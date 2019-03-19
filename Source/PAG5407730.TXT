@@ -1,0 +1,471 @@
+﻿OBJECT Page 5407730 Whse. Multi Picking MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommissionierung Multipicking;
+               ENU=Whse. Multi Picking MDE];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2000000026;
+    DataCaptionExpr=DataCaptionExpr_G;
+    SourceTableView=SORTING(Number) WHERE(Number=CONST(1));
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 InitQuantity;
+
+                 // Vorbelegen der Felder mit der Beschreibung...
+                 WhseShipmentMDE_GC.InitAllTextsShownInMDEPage_TwoStepMultiWhseShpts(InfoText_G,PackageText_G,WhseShptNoText_G,FromBinText_G,FromContainerText_G,BarcodeText_G,RemainQuantityText_G,QuantityText_G,SKUInfoText_G,
+                                                                                     Quantity_G,PickingLineMDETEMP_GTT."Remaining Quantity",PickingLineMDETEMP_GTT."Quantity in Package");
+
+                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                 ShowNextItemToPickInfoText(ShowOption_G::Current);
+
+                 SuccessText_G := '.';
+
+                 // Vorbelegung der Style Expression um leere / erfasste Felder farbig darzustellen...
+                 WhseShipmentMDE_GC.SetStyleExpressionMDEPage_TwoStepMultiWhseShpts(Input_G,PackageNo_G,WhseShptNo_G,FromBin_G,FromContainer_G,Barcode_G,Quantity_G,
+                                                                                    InfoTextStyleExpression_G,PackageStyleExpression_G,WhseShptNoText_G,
+                                                                                    FromBinStyleExpression_G,FromContainerStyleExpression_G,BarcodeStyleExpression_G,QuantityStyleExpression_G);
+               END;
+
+    OnClosePage=VAR
+                  WhseShipmentMDE_LC@5079200 : Codeunit 5407678;
+                BEGIN
+                  WhseShipmentMDE_LC.CheckCloseForm__TwoStepMultiWhseShpt(WarehouseShipmentHeader_GTT,NOT SkipAksQuestionInClosingForm_G);
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       WarehouseShipmentHeader_GTT.CALCFIELDS("Total Quantity Outstanding","Quantity in Package");
+
+                       // Wenn nichts mehr zu kommissionieren ist, dann Page schließen...
+                       CheckIfPickingLineIsEmpty;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079217 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079230 ;1   ;Action    ;
+                      Name=UpdateQty;
+                      CaptionML=[DEU=Menge ändern;
+                                 ENU=Update Quantity];
+                      Promoted=Yes;
+                      Image=Add;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseReceiptMDE_LC@5079202 : Codeunit 5407673;
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                                 ErrorText_L@5079201 : Text;
+                               BEGIN
+                                 // Deaktivieren des Controles...
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 CLEAR(InformationMDE_LC);
+                                 IF NOT InformationMDE_LC.GetQuantityPage_Process(Quantity_G) THEN BEGIN
+                                   CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+                                   GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+                                   CLEAR(Input_G);
+                                 END;
+
+                                 // Aktivieren des Controles...
+                                 CurrPage.BeMobileControl.Activate;
+
+                                 // Anzeige der gescannten Werte....
+                                 ShowNextItemToPickInfoText(ShowOption_G::Current);
+                               END;
+                                }
+      { 5079229 ;1   ;Action    ;
+                      Name=Picture;
+                      CaptionML=[DEU=Bild;
+                                 ENU=Picture];
+                      Promoted=Yes;
+                      Image=Picture;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseReceiptMDE_LC@5079202 : Codeunit 5407673;
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                               BEGIN
+                                 // Deaktivieren des Controles...
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 IF NOT InformationMDE_LC.SKUInformationShowPicture(Barcode_G) THEN BEGIN
+                                   CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+                                   GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+                                   CLEAR(Input_G);
+                                 END;
+
+                                 // Aktivieren des Controles...
+                                 CurrPage.BeMobileControl.Activate;
+                               END;
+                                }
+      { 5079209 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079220 ;1   ;Action    ;
+                      Name=Whse. Shpt. Statistic;
+                      CaptionML=[DEU=WA Statistik;
+                                 ENU=Whse. Shpt. Statistic];
+                      Promoted=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhsShipInfoMDE_LP@5079200 : Page 5407695;
+                               BEGIN
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 CLEAR(WhsShipInfoMDE_LP);
+                                 WhsShipInfoMDE_LP.SetWhsShipmentNo(WarehouseShipmentHeader_GTT."No.");
+                                 WhsShipInfoMDE_LP.SetToDisableScanner(TRUE);
+                                 WhsShipInfoMDE_LP.RUNMODAL;
+
+                                 CurrPage.BeMobileControl.Activate;
+                               END;
+                                }
+      { 5079221 ;1   ;Action    ;
+                      CaptionML=[DEU=Paket Statistik;
+                                 ENU=Package Statistic];
+                      Promoted=Yes;
+                      Image=StatisticsDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PackageInfoMDE_LP@5079200 : Page 5407700;
+                               BEGIN
+                                 IF PackageNo_G <> '' THEN BEGIN
+                                   CLEAR(PackageInfoMDE_LP);
+                                   PackageInfoMDE_LP.SetToDisableScanner(TRUE);
+                                   PackageInfoMDE_LP.SetPackageNo(PackageNo_G);
+                                   PackageInfoMDE_LP.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 5079222 ;1   ;Action    ;
+                      Name=First Item;
+                      CaptionML=[DEU=<< - Erster Artikel;
+                                 ENU=<< - First Item];
+                      Promoted=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::First);
+                               END;
+                                }
+      { 5079223 ;1   ;Action    ;
+                      Name=Item Before;
+                      CaptionML=[DEU=< - Vorheriger Artikel;
+                                 ENU=< - Item before];
+                      Promoted=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::before);
+                               END;
+                                }
+      { 5079224 ;1   ;Action    ;
+                      Name=Next Item;
+                      CaptionML=[DEU=> - Nächster Artikel;
+                                 ENU=> - Next Item];
+                      Promoted=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::Next);
+                               END;
+                                }
+      { 5079225 ;1   ;Action    ;
+                      Name=Last Item;
+                      CaptionML=[DEU=>> - Letzter Artikel;
+                                 ENU=>> - Last Item];
+                      Promoted=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::Last);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr=WhseShptText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079206;2;Field     ;
+                SourceExpr=InfoText_G;
+                Editable=false;
+                StyleExpr=InfoTextStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Input_G;
+                OnValidate=BEGIN
+                             ProcessInput();
+                           END;
+
+                ShowCaption=No }
+
+    { 5079228;2;Field     ;
+                SourceExpr=WhseShptNoText_G }
+
+    { 5079213;2;Field     ;
+                SourceExpr=PackageText_G;
+                Editable=false;
+                StyleExpr=PackageStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079201;2;Field     ;
+                SourceExpr=FromBinText_G;
+                Editable=false;
+                StyleExpr=FromBinStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079207;2;Field     ;
+                SourceExpr=FromContainerText_G;
+                Editable=false;
+                StyleExpr=FromContainerStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079210;2;Field     ;
+                SourceExpr=BarcodeText_G;
+                Editable=false;
+                StyleExpr=BarcodeStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079211;2;Field     ;
+                SourceExpr=SKUInfoText_G;
+                Editable=false;
+                StyleExpr=BarcodeStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079226;2;Field     ;
+                SourceExpr=RemainQuantityText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079212;2;Field     ;
+                SourceExpr=QuantityText_G;
+                Editable=false;
+                StyleExpr=QuantityStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079227;2;Field     ;
+                SourceExpr=NextItemToPickText_G;
+                Editable=false;
+                Style=StandardAccent;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079215;2;Field     ;
+                SourceExpr=SuccessText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      "----Werte-------"@5079218 : Integer;
+      WarehouseShipmentHeader_GTT@5079224 : TEMPORARY Record 7320;
+      PickingLineMDETEMP_GTT@5079231 : TEMPORARY Record 5407673;
+      WhseShptText_G@5079243 : Text;
+      Input_G@5079200 : Text;
+      FromLocation_G@5079216 : Code[10];
+      FromBin_G@5079202 : Code[20];
+      PackageNo_G@5079206 : Code[20];
+      WhseShptNo_G@5079245 : Code[20];
+      FromContainer_G@5079203 : Code[20];
+      Barcode_G@5079205 : Code[20];
+      ItemNo_G@5079228 : Code[20];
+      ItemVariant_G@5079229 : Code[10];
+      Quantity_G@5079213 : Decimal;
+      RemainQuantity_G@5079240 : Decimal;
+      QuantityPicked_G@5079241 : Decimal;
+      ShowOption_G@5079238 : 'First,before,Current,Next,Last';
+      "----Info Texte zu den Werten----"@5079219 : Integer;
+      InfoText_G@5079201 : Text;
+      FromBinText_G@5079211 : Text;
+      PackageText_G@5079207 : Text;
+      WhseShptNoText_G@5079246 : Text;
+      FromContainerText_G@5079210 : Text;
+      BarcodeText_G@5079208 : Text;
+      RemainQuantityText_G@5079239 : Text;
+      QuantityText_G@5079212 : Text;
+      SKUInfoText_G@5079217 : Text;
+      SuccessText_G@5079230 : Text;
+      NextItemToPickText_G@5079237 : Text;
+      "---Style Expression zu den Werten----"@5079220 : Integer;
+      WhseShptNoStyleExpression_G@5079244 : Text;
+      InfoTextStyleExpression_G@5079227 : Text;
+      FromBinStyleExpression_G@5079226 : Text;
+      PackageStyleExpression_G@5079204 : Text;
+      FromContainerStyleExpression_G@5079225 : Text;
+      BarcodeStyleExpression_G@5079223 : Text;
+      QuantityStyleExpression_G@5079222 : Text;
+      DataCaptionExpr_G@5079235 : Text;
+      SkipAksQuestionInClosingForm_G@5079236 : Boolean;
+      "---------------------"@5079214 : Integer;
+      GeneralMDE_GC@5079233 : Codeunit 5407672;
+      WhseShipmentMDE_GC@5079232 : Codeunit 5407678;
+      BEWarehouseSetup_GT@5079215 : Record 5232650;
+      Text001_G@5079209 : TextConst 'DEU="Kommissionierung Multi Pick ";ENU=Picking';
+      Text002_G@5079221 : TextConst 'DEU=WA: %1 (%2/%3);ENU=Ship: %1 (%2/%3)';
+      Text003_G@5079234 : TextConst 'DEU=Warenausgangsbeleg vollständig kommissioniert!;ENU=Document picked ready!';
+      Text004_G@5079242 : TextConst 'DEU=Es gibt noch zu kommissionierende Artikel für diesen WA. Diese liegen jedoch nicht in der Kommissionierzone.;ENU=Qty. to the Whse. Shpt. Doc. existing, but this quantity are not in the picking zone.';
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      WhseShipmentMDE_LC@5079200 : Codeunit 5407678;
+    BEGIN
+      CurrPage.BeMobileControl.Deactivate;
+
+      // Verarbeitung der gescannten Werte....
+      // Fkt. tauschen
+      CLEAR(WhseShipmentMDE_LC);
+      IF NOT WhseShipmentMDE_LC.TwoStepMultiWhseShpt_Process(WarehouseShipmentHeader_GTT,PickingLineMDETEMP_GTT,Input_G,PackageNo_G,WhseShptNo_G,
+       FromLocation_G,FromBin_G,FromContainer_G,Barcode_G,ItemNo_G,ItemVariant_G,Quantity_G,InfoText_G,SuccessText_G)
+      THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+        GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+        CLEAR(Input_G);
+      END ELSE BEGIN
+        // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+        ShowNextItemToPickInfoText(ShowOption_G::Current);
+
+        // Wenn nichts mehr zu kommissionieren ist, dann Page schließen...
+        CheckIfPickingLineIsEmpty;
+      END;
+
+      CurrPage.BeMobileControl.Activate;
+    END;
+
+    LOCAL PROCEDURE InitQuantity@5079201();
+    BEGIN
+      GeneralMDE_GC.SetInitQuantity(Quantity_G);
+    END;
+
+    PROCEDURE Set2StepPickingBin@5079202(FromLocation_P@5079203 : Code[10];FromBin_P@5079204 : Code[20]) : Boolean;
+    BEGIN
+      FromLocation_G := FromLocation_P;
+      FromBin_G := FromBin_P;
+
+      EXIT(PickingLineMDETEMP_GTT.CreatePickingLinesFor2StepMultiPicking(WarehouseShipmentHeader_GTT,PickingLineMDETEMP_GTT,FromLocation_G,FromBin_G));
+    END;
+
+    LOCAL PROCEDURE ShowNextItemToPickInfoText@5079206(ShowOption_P@5079200 : 'First,before,Current,Next,Last');
+    BEGIN
+      // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+      WhseShipmentMDE_GC.SetNextItemToPickInfoText(PickingLineMDETEMP_GTT,NextItemToPickText_G,ShowOption_P,PackageNo_G,FromLocation_G,FromBin_G,FromContainer_G,Barcode_G,ItemNo_G,ItemVariant_G,Quantity_G,InfoText_G);
+
+      // Anzeige der gescannten Werte....
+      PickingLineMDETEMP_GTT.CALCFIELDS("Quantity in Package");
+      WhseShipmentMDE_GC.GetShownValues_TwoStepMultiWhseShpts(PackageNo_G,WhseShptNo_G,FromBin_G,FromContainer_G,Barcode_G,Quantity_G,
+                                                              PickingLineMDETEMP_GTT."Remaining Quantity",PickingLineMDETEMP_GTT."Quantity in Package",
+                                                              PackageText_G,WhseShptNoText_G,FromBinText_G,FromContainerText_G,BarcodeText_G,QuantityText_G,SKUInfoText_G,RemainQuantityText_G);
+
+      // Farbige Anzeige der gescannten Werte...
+        WhseShipmentMDE_GC.SetStyleExpressionMDEPage_TwoStepMultiWhseShpts(Input_G,PackageNo_G,WhseShptNo_G,FromBin_G,FromContainer_G,Barcode_G,Quantity_G,
+                                                                           InfoTextStyleExpression_G,PackageStyleExpression_G,WhseShptNoStyleExpression_G,
+                                                                           FromBinStyleExpression_G,FromContainerStyleExpression_G,BarcodeStyleExpression_G,QuantityStyleExpression_G);
+
+
+      IF PackageNo_G = '' THEN
+        WhseShptText_G := ''
+      ELSE
+        WhseShptText_G := STRSUBSTNO(Text002_G,WarehouseShipmentHeader_GTT."No.",WarehouseShipmentHeader_GTT."Total Quantity Outstanding",WarehouseShipmentHeader_GTT."Quantity in Package")
+    END;
+
+    LOCAL PROCEDURE CheckIfPickingLineIsEmpty@5079205();
+    VAR
+      ShowMessageText_L@5079200 : Text;
+    BEGIN
+      // Wenn nichts mehr zu kommissionieren ist, dann Page schließen...
+      IF PickingLineMDETEMP_GTT.ISEMPTY THEN BEGIN
+        //COMMIT;  --> Prüfen ob notwendig!!!
+
+        SkipAksQuestionInClosingForm_G := TRUE;
+        ShowMessageText_L := Text003_G;
+
+        IF WarehouseShipmentHeader_GTT.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            WarehouseShipmentHeader_GTT.CALCFIELDS("Total Quantity Outstanding","Quantity in Package");
+
+            IF WarehouseShipmentHeader_GTT."Total Quantity Outstanding" <> WarehouseShipmentHeader_GTT."Quantity in Package" THEN BEGIN
+              ShowMessageText_L := Text004_G;
+              WarehouseShipmentHeader_GTT.FINDLAST;
+              SkipAksQuestionInClosingForm_G := FALSE;
+            END;
+          UNTIL WarehouseShipmentHeader_GTT.NEXT = 0;
+        END;
+        GeneralMDE_GC.ShowMessageText(ShowMessageText_L);
+
+        CurrPage.CLOSE;
+      END;
+    END;
+
+    PROCEDURE SetPackageNo@5079200(PackageNo_P@5079200 : Code[20]);
+    BEGIN
+      PackageNo_G := PackageNo_P;
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(25);
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+      Input_G := barcode;
+
+      ProcessInput();
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

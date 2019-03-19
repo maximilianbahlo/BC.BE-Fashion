@@ -1,0 +1,164 @@
+﻿OBJECT Table 5079348 Sales Bonus Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Verkaufsprämien Artikel;
+               ENU=Sales Bonus Items];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Artikel,Marke,Kreditor,Verkäufer;
+                                                                    ENU=Item,Brand,Vendor,Sales Person];
+                                                   OptionString=Item,Brand,Vendor,Sales Person }
+    { 2   ;   ;Code                ;Code20        ;TableRelation=IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(Brand)) Brand
+                                                                 ELSE IF (Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Type=CONST(Sales Person)) Salesperson/Purchaser;
+                                                   OnValidate=BEGIN
+                                                                IF Type = Type::Item THEN BEGIN
+                                                                  Subtype := Subtype::" ";
+                                                                  "Sub Code" := '';
+                                                                END ELSE BEGIN
+                                                                  "Item Variant" := '';
+                                                                  Colour := '';
+                                                                  "Size Run" := '';
+                                                                  Size := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 3   ;   ;Item Variant        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Code));
+                                                   OnValidate=BEGIN
+                                                                IF "Item Variant" <> '' THEN BEGIN
+                                                                  ItemVariant_GT.GET(Code,"Item Variant");
+                                                                  VALIDATE(Colour,ItemVariant_GT.Colour);
+                                                                  VALIDATE("Size Run",ItemVariant_GT."Size Run");
+                                                                  VALIDATE(Size,ItemVariant_GT.Size);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Variante;
+                                                              ENU=Variant Code] }
+    { 4   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Code));
+                                                   OnValidate=BEGIN
+                                                                FashionGetVariant(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 27.10.15 Code10 => Code35 }
+    { 5   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Code));
+                                                   OnValidate=BEGIN
+                                                                FashionGetVariant(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 6   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   OnValidate=BEGIN
+                                                                FashionGetVariant(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 7   ;   ;Subtype             ;Option        ;OnValidate=BEGIN
+                                                                IF Subtype = Subtype::" " THEN
+                                                                  "Sub Code" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Unterart;
+                                                              ENU=Subtype];
+                                                   OptionCaptionML=[DEU=" ,Abteilung,Hauptwarengruppe,Warengruppe";
+                                                                    ENU=" ,Division,Main Waregroup,Item Category"];
+                                                   OptionString=[ ,Division,Main Waregroup,Item Category] }
+    { 8   ;   ;Sub Code            ;Code10        ;TableRelation=IF (Subtype=CONST(Division)) Division
+                                                                 ELSE IF (Subtype=CONST(Main Waregroup)) "Main Waregroup"
+                                                                 ELSE IF (Subtype=CONST(Item Category)) "Item Category";
+                                                   CaptionML=[DEU=Untercode;
+                                                              ENU=Sub Code] }
+    { 10  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 12  ;   ;Bonus Code          ;Code10        ;TableRelation="Sales Bonus";
+                                                   CaptionML=[DEU=Bonuscode;
+                                                              ENU=Bonus Code] }
+    { 13  ;   ;Bonus Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Bonus".Amount WHERE (Code=FIELD(Bonus Code)));
+                                                   CaptionML=[DEU=Prämienwert;
+                                                              ENU=Bonus Amount];
+                                                   Editable=No }
+    { 14  ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 15  ;   ;End Date            ;Date          ;CaptionML=[DEU=Endedatum;
+                                                              ENU=End Date] }
+    { 16  ;   ;Bonus Type          ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Bonus".Type WHERE (Code=FIELD(Bonus Code)));
+                                                   CaptionML=[DEU=Bonusart;
+                                                              ENU=Bonus Type];
+                                                   OptionCaptionML=[DEU=Betrag,Prozent;
+                                                                    ENU=Amount,Percent];
+                                                   OptionString=Amount,Percent;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Type,Code,Item Variant,Colour,Size Run,Size,Subtype,Sub Code,Location Code,Start Date;
+                                                   Clustered=Yes }
+    {    ;Bonus Code,Start Date                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ItemVariant_GT@1117300000 : Record 5401;
+      Text5079200_G@1117300001 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename is not allowed.';
+
+    PROCEDURE FashionGetVariant@5079200(VAR SalesBonusItem_PT@1003 : Record 5079348);
+    VAR
+      ItemVariant_LT@1002 : Record 5401;
+    BEGIN
+        IF (SalesBonusItem_PT.Code <> '') THEN BEGIN
+          IF (SalesBonusItem_PT.Colour = '') OR (SalesBonusItem_PT."Size Run" = '') OR (SalesBonusItem_PT.Size = '') THEN BEGIN
+            IF SalesBonusItem_PT."Item Variant" <> '' THEN
+              SalesBonusItem_PT."Item Variant" := '';
+          END ELSE BEGIN
+            IF SalesBonusItem_PT."Item Variant" <> '' THEN BEGIN
+              ItemVariant_LT.GET(Code,SalesBonusItem_PT."Item Variant");
+              SalesBonusItem_PT.TESTFIELD(Colour,ItemVariant_LT.Colour);
+              SalesBonusItem_PT.TESTFIELD("Size Run",ItemVariant_LT."Size Run");
+              SalesBonusItem_PT.TESTFIELD(Size,ItemVariant_LT.Size);
+            END ELSE BEGIN
+              ItemVariant_LT.SETRANGE("Item No.",SalesBonusItem_PT.Code);
+              ItemVariant_LT.SETRANGE(Colour,SalesBonusItem_PT.Colour);
+              ItemVariant_LT.SETRANGE("Size Run",SalesBonusItem_PT."Size Run");
+              ItemVariant_LT.SETRANGE(Size,SalesBonusItem_PT.Size);
+              ItemVariant_LT.FIND('-');
+              SalesBonusItem_PT."Item Variant" := ItemVariant_LT.Code
+            END;
+          END;
+        END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

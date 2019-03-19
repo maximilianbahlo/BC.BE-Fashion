@@ -1,0 +1,375 @@
+﻿OBJECT Codeunit 5079250 Item Update Analysis View
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5079342;
+    Permissions=TableData 5079342=rm,
+                TableData 364=r,
+                TableData 5079340=rimd;
+    OnRun=BEGIN
+            MaxNumber_G := 2147483647;
+            IF Code <> '' THEN
+              IF CONFIRM(Text5079200_G,TRUE,TABLECAPTION,Code) THEN BEGIN
+                Rec.MODIFY;
+                UpdateOne(Rec,2,TRUE);
+              END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1000 : TextConst 'DEU=Möchten Sie die %1 %2 aktualisieren?;ENU=Do you want to update %1 %2?';
+      Text5079205_G@1001 : TextConst 'DEU=Analyseansicht             #1############################\\;ENU=Analysis View     #1############################\\';
+      Text5079206_G@1002 : TextConst 'DEU=Tabelle wird aktualisiert  #2############################\;ENU=Updating table    #2############################\';
+      Text5079207_G@1003 : TextConst 'DEU=Geschwindigkeit:   (Posten)#4########\;ENU=Speed: (Entries/s)#4########\';
+      Text5079208_G@1004 : TextConst 'DEU=Durchschn. Geschwindigkeit #5########\;ENU=Average Speed     #5########\';
+      AnalysisView_GT@1005 : Record 5079342;
+      AnalysisViewEntry_GT@1008 : Record 5079340;
+      ItemAnalysisViewText_GT@1007 : Record 5079341;
+      TempAnalysisViewEntry_GT@1010 : TEMPORARY Record 5079340;
+      TempAnalysisViewFilter_GT@1012 : TEMPORARY Record 364;
+      TempDimBuf_GT@1013 : TEMPORARY Record 360;
+      ValueEntry_GT@1117300000 : Record 5802;
+      Window_G@1117300001 : Dialog;
+      PrevCalculatedPostingDate_G@1117300006 : Date;
+      PrevPostingDate_G@1117300005 : Date;
+      StartTime_G@1117300007 : DateTime;
+      WinTime0_G@1117300010 : Time;
+      WinTime1_G@1117300009 : Time;
+      WinTime2_G@1117300008 : Time;
+      LedgEntryDimEntryNo_G@1117300004 : Integer;
+      MaxNumber_G@1015 : Integer;
+      NoOfEntries_G@1019 : Integer;
+      WinLastEntryNo_G@1022 : Integer;
+      WinPrevEntryNo_G@1023 : Integer;
+      WinTotalCounter_G@1117300011 : Integer;
+      WinUpdateCounter_G@1024 : Integer;
+      Text5079209_G@1030 : TextConst 'DEU=#6############### @3@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\;ENU=#6############### @3@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\';
+      Text5079210_G@1031 : TextConst 'DEU=Zusammenfassen;ENU=Summarizing';
+      Text5079211_G@1032 : TextConst 'DEU=Datenbank wird aktualisiert;ENU=Updating Database';
+      Text5079220_G@1029 : TextConst 'DEU=Posten                     #7########\;ENU=Entries                     #7########\';
+      Text5079221_G@1033 : TextConst 'DEU=Zeit                       #8########\;ENU=Time                      #8########\';
+      FilterIsInitialized_G@1117300002 : Boolean;
+      ShowProgressWindow_G@1117300003 : Boolean;
+
+    LOCAL PROCEDURE CalculatePeriodStart@5079207(PostingDate_P@1000 : Date;DateCompression_P@1001 : Integer) : Date;
+    VAR
+      AccountingPeriod_LT@1002 : Record 50;
+    BEGIN
+      IF PostingDate_P = CLOSINGDATE(PostingDate_P) THEN
+        EXIT(PostingDate_P);
+
+      CASE DateCompression_P OF
+        AnalysisView_GT."Date Compression"::Week :
+          PostingDate_P := CALCDATE('<CW+1D-1W>',PostingDate_P);
+        AnalysisView_GT."Date Compression"::Month :
+          PostingDate_P := CALCDATE('<CM+1D-1M>',PostingDate_P);
+        AnalysisView_GT."Date Compression"::Quarter :
+          PostingDate_P := CALCDATE('<CQ+1D-1Q>',PostingDate_P);
+        AnalysisView_GT."Date Compression"::Year :
+          PostingDate_P := CALCDATE('<CY+1D-1Y>',PostingDate_P);
+        AnalysisView_GT."Date Compression"::Period :
+          BEGIN
+            IF PostingDate_P <> PrevPostingDate_G THEN BEGIN
+              PrevPostingDate_G := PostingDate_P;
+              AccountingPeriod_LT.SETRANGE("Starting Date",0D,PostingDate_P);
+              IF AccountingPeriod_LT.FIND('+') THEN BEGIN
+                PrevCalculatedPostingDate_G := AccountingPeriod_LT."Starting Date"
+              END ELSE
+                PrevCalculatedPostingDate_G := PostingDate_P;
+            END;
+            PostingDate_P := PrevCalculatedPostingDate_G;
+          END;
+      END;
+      EXIT(PostingDate_P);
+    END;
+
+    LOCAL PROCEDURE FilterIncludesBlanks@5079213(VAR TheFilter_P@1000 : Code[250]) : Boolean;
+    VAR
+      TempDimBuf2_LT@1001 : TEMPORARY Record 360;
+    BEGIN
+      WITH TempDimBuf2_LT DO BEGIN
+        INIT;
+        INSERT;
+        SETFILTER("Dimension Code",TheFilter_P);
+        EXIT(FIND('-'));
+      END;
+    END;
+
+    LOCAL PROCEDURE FindNextLedgerEntryNo@5079204(ActualEntryNo_P@1001 : Integer);
+    VAR
+      AnalysisViewFilter_LT@1117300000 : Record 364;
+      Found_L@1005 : Boolean;
+    BEGIN
+      IF NOT FilterIsInitialized_G THEN BEGIN
+        LedgEntryDimEntryNo_G := 0;
+        TempAnalysisViewFilter_GT.DELETEALL;
+        TempDimBuf_GT.DELETEALL;
+        AnalysisViewFilter_LT.SETRANGE("Analysis View Code",AnalysisView_GT.Code);
+        AnalysisViewFilter_LT.SETFILTER("Dimension Value Filter",'<>%1','');
+        IF AnalysisViewFilter_LT.FIND('-') THEN
+          REPEAT
+            TempAnalysisViewFilter_GT.INIT;
+            TempAnalysisViewFilter_GT."Dimension Code" := AnalysisViewFilter_LT."Dimension Code";
+            TempAnalysisViewFilter_GT."Dimension Value Filter" := AnalysisViewFilter_LT."Dimension Value Filter";
+            TempAnalysisViewFilter_GT.INSERT;
+            TempDimBuf_GT.INIT;
+            TempDimBuf_GT."Dimension Code" := AnalysisViewFilter_LT."Dimension Code";
+            IF FilterIncludesBlanks(AnalysisViewFilter_LT."Dimension Value Filter") THEN
+              TempDimBuf_GT."Dimension Value Code" := '*';
+            TempDimBuf_GT.INSERT;
+          UNTIL AnalysisViewFilter_LT.NEXT = 0
+        ELSE
+          LedgEntryDimEntryNo_G := MaxNumber_G;  // No filters are set
+        FilterIsInitialized_G := TRUE;
+      END;
+      // Synchronize TempDimBuf_GT with ActualEntryNo_L and check for match
+      IF LedgEntryDimEntryNo_G < ActualEntryNo_P THEN BEGIN
+        Found_L := FALSE;
+        LedgEntryDimEntryNo_G := ActualEntryNo_P;
+        WHILE (NOT Found_L) AND (LedgEntryDimEntryNo_G > 0) DO BEGIN
+          Found_L := TRUE;
+          IF TempDimBuf_GT.FIND('-') THEN
+            REPEAT
+              IF TempDimBuf_GT."Line No." < LedgEntryDimEntryNo_G THEN BEGIN
+                TempAnalysisViewFilter_GT.GET('',TempDimBuf_GT."Dimension Code");
+                TempDimBuf_GT.MODIFY;
+              END;
+              Found_L :=
+                Found_L AND
+                ((TempDimBuf_GT."Line No." = LedgEntryDimEntryNo_G) OR
+                (TempDimBuf_GT."Dimension Value Code" = '*') AND
+                (TempDimBuf_GT."Line No." >= LedgEntryDimEntryNo_G));
+
+              IF TempDimBuf_GT."Dimension Value Code" = '*' THEN BEGIN
+                IF (TempDimBuf_GT."Line No." = MaxNumber_G) OR
+                   (LedgEntryDimEntryNo_G > 0) AND (TempDimBuf_GT."Line No." < LedgEntryDimEntryNo_G)
+                THEN
+                  LedgEntryDimEntryNo_G := LedgEntryDimEntryNo_G + 1;
+              END ELSE BEGIN
+                IF (TempDimBuf_GT."Line No." = 0) OR
+                   (LedgEntryDimEntryNo_G > 0) AND (TempDimBuf_GT."Line No." > LedgEntryDimEntryNo_G)
+                THEN
+                  LedgEntryDimEntryNo_G := TempDimBuf_GT."Line No.";
+              END;
+            UNTIL (TempDimBuf_GT.NEXT = 0) OR (LedgEntryDimEntryNo_G = 0);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FlushAnalysisViewEntry@5079208();
+    BEGIN
+      IF ShowProgressWindow_G THEN
+        Window_G.UPDATE(6,Text5079211_G);
+      IF TempAnalysisViewEntry_GT.FIND('-') THEN
+        REPEAT
+          AnalysisViewEntry_GT.INIT;
+          AnalysisViewEntry_GT := TempAnalysisViewEntry_GT;
+          IF NOT AnalysisViewEntry_GT.INSERT THEN BEGIN
+            AnalysisViewEntry_GT.FIND;
+            AnalysisViewEntry_GT.Amount :=
+              AnalysisViewEntry_GT.Amount + TempAnalysisViewEntry_GT.Amount;
+            AnalysisViewEntry_GT.MODIFY;
+          END;
+        UNTIL TempAnalysisViewEntry_GT.NEXT = 0;
+      TempAnalysisViewEntry_GT.DELETEALL;
+      NoOfEntries_G := 0;
+      IF ShowProgressWindow_G THEN
+        Window_G.UPDATE(6,Text5079210_G);
+    END;
+
+    LOCAL PROCEDURE InitWindow@5079210();
+    BEGIN
+      Window_G.OPEN(
+        Text5079205_G +
+        Text5079206_G +
+        Text5079209_G +
+        Text5079207_G +
+        Text5079208_G +
+        Text5079220_G +
+        Text5079221_G);
+      Window_G.UPDATE(6,Text5079210_G);
+
+      StartTime_G := CURRENTDATETIME;
+    END;
+
+    PROCEDURE Update@5079201(VAR NewAnalysisView_PT@1000 : Record 5079342;Which_P@1001 : 'Ledger Entries,Budget Entries,Both';ShowWindow_P@1002 : Boolean);
+    BEGIN
+      MaxNumber_G := 2147483647;
+      NewAnalysisView_PT.TESTFIELD(Blocked,FALSE);
+      UpdateOne(NewAnalysisView_PT,Which_P,ShowWindow_P);
+    END;
+
+    PROCEDURE UpdateAll@5079200(Which_P@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting_P@1001 : Boolean);
+    VAR
+      AnalysisView2_LT@1002 : Record 5079342;
+    BEGIN
+      MaxNumber_G := 2147483647;
+      AnalysisView2_LT.SETRANGE(Blocked,FALSE);
+      IF DirectlyFromPosting_P THEN
+        AnalysisView2_LT.SETRANGE("Update on Posting",TRUE);
+
+      AnalysisView2_LT.LOCKTABLE;
+      IF AnalysisView2_LT.FIND('-') THEN
+        REPEAT
+          UpdateOne(AnalysisView2_LT,Which_P,NOT DirectlyFromPosting_P);
+        UNTIL AnalysisView2_LT.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateAnalysisViewEntry@5079206(DimValue1_P@1000 : Code[20];DimValue2_P@1001 : Code[20];DimValue3_P@1002 : Code[20];DimValue4_P@1003 : Code[20]);
+    VAR
+      ValueEntry_LT@1010 : Record 5802;
+      ValueEntryRecRef_LTR@1117300000 : RecordRef;
+      PostingDate_L@1004 : Date;
+      PostingDateVJ_L@1013 : Date;
+      tempDec_L@1117300002 : Decimal;
+      EntryNo_L@1005 : Integer;
+      tempInt_L@1006 : Integer;
+    BEGIN
+      PostingDate_L := ValueEntry_GT."Posting Date";
+      IF PostingDate_L < AnalysisView_GT."Starting Date" THEN BEGIN
+        PostingDate_L := AnalysisView_GT."Starting Date" - 1;
+        EntryNo_L := 0;
+      END ELSE BEGIN
+        PostingDate_L := CalculatePeriodStart(PostingDate_L,AnalysisView_GT."Date Compression");
+        IF PostingDate_L < AnalysisView_GT."Starting Date" THEN
+          PostingDate_L := AnalysisView_GT."Starting Date";
+        IF (AnalysisView_GT."Date Compression" = AnalysisView_GT."Date Compression"::None) THEN
+          EntryNo_L := ValueEntry_GT."Entry No."
+        ELSE
+          EntryNo_L := 0;
+      END;
+
+      TempAnalysisViewEntry_GT."Analysis View Code" := AnalysisView_GT.Code;
+      TempAnalysisViewEntry_GT."Posting Date" := PostingDate_L;
+      TempAnalysisViewEntry_GT."Dimension 1 Value Code" := DimValue1_P;
+      TempAnalysisViewEntry_GT."Dimension 2 Value Code" := DimValue2_P;
+      TempAnalysisViewEntry_GT."Dimension 3 Value Code" := DimValue3_P;
+      TempAnalysisViewEntry_GT."Dimension 4 Value Code" := DimValue4_P;
+      TempAnalysisViewEntry_GT."Entry No." := EntryNo_L;
+
+      ItemAnalysisViewText_GT.RESET;
+      IF ItemAnalysisViewText_GT.FIND('-') THEN BEGIN
+        PostingDateVJ_L := ValueEntry_GT."Posting Date";
+        PostingDateVJ_L := CALCDATE('<-1Y>',PostingDateVJ_L);
+        REPEAT
+          IF ItemAnalysisViewText_GT.Vorjahresvergleichswert = TRUE THEN
+            TempAnalysisViewEntry_GT."Posting Date" := CALCDATE('<+1Y>',PostingDate_L)
+          ELSE
+            TempAnalysisViewEntry_GT."Posting Date" := PostingDate_L;
+
+          IF (ValueEntry_GT."Item Ledger Entry Type" = ItemAnalysisViewText_GT."Item Ledger Entry Type") OR
+           (ItemAnalysisViewText_GT."Item Ledger Entry Type" = ItemAnalysisViewText_GT."Item Ledger Entry Type" :: " ")
+          THEN BEGIN
+            TempAnalysisViewEntry_GT."Item Entry Type" := ItemAnalysisViewText_GT."Item Analysis View Code";
+
+            CLEAR(tempInt_L);
+            tempInt_L := ItemAnalysisViewText_GT."Value Entry Fieldnumber";
+
+            ValueEntry_LT.RESET;
+            ValueEntry_LT.SETRANGE("Entry No.",ValueEntry_GT."Entry No.");
+            IF ValueEntry_LT.FIND('-') THEN;
+            ValueEntryRecRef_LTR.GETTABLE(ValueEntry_LT);
+            CLEAR(tempDec_L);
+            IF EVALUATE(tempDec_L,FORMAT(ValueEntryRecRef_LTR.FIELD(ItemAnalysisViewText_GT."Value Entry Fieldnumber"))) THEN;
+
+            IF TempAnalysisViewEntry_GT.FIND THEN BEGIN
+              IF NOT ItemAnalysisViewText_GT.Vorjahresvergleichswert THEN BEGIN
+                TempAnalysisViewEntry_GT.Amount := TempAnalysisViewEntry_GT.Amount + tempDec_L;
+                TempAnalysisViewEntry_GT.MODIFY;
+              END;
+            END ELSE BEGIN
+              TempAnalysisViewEntry_GT.Amount := tempDec_L;
+              IF (TempAnalysisViewEntry_GT.Amount <> 0) AND (TempAnalysisViewEntry_GT."Posting Date" <= WORKDATE) THEN BEGIN
+                TempAnalysisViewEntry_GT.INSERT;
+                NoOfEntries_G := NoOfEntries_G + 1;
+              END;
+            END;
+          END;
+        UNTIL ItemAnalysisViewText_GT.NEXT = 0;
+      END;
+
+      IF NoOfEntries_G >= 10000 THEN
+        FlushAnalysisViewEntry();
+    END;
+
+    LOCAL PROCEDURE UpdateOne@5079202(VAR NewAnalysisView_PT@1000 : Record 5079342;Which_P@1001 : 'Ledger Entries,Budget Entries,Both';ShowWindow_P@1002 : Boolean);
+    VAR
+      LastEntryNo_L@1003 : Integer;
+    BEGIN
+      AnalysisView_GT := NewAnalysisView_PT;
+      AnalysisView_GT.TESTFIELD(Blocked,FALSE);
+      ShowProgressWindow_G := ShowWindow_P;
+      IF ShowProgressWindow_G THEN
+        InitWindow;
+
+      IF Which_P IN [Which_P::"Ledger Entries",Which_P::Both] THEN BEGIN
+        ValueEntry_GT.RESET;
+        ValueEntry_GT.SETRANGE("Entry No.",AnalysisView_GT."Last Entry No." + 1,MaxNumber_G);
+        IF ValueEntry_GT.FIND('+') THEN BEGIN
+          LastEntryNo_L := ValueEntry_GT."Entry No.";
+          IF ShowProgressWindow_G THEN
+            UpdateWindowHeader(DATABASE::"Analysis View Entry",ValueEntry_GT."Entry No.");
+          ValueEntry_GT.SETRANGE("Entry No.",AnalysisView_GT."Last Entry No." + 1,LastEntryNo_L);
+          // UpdateEntries;
+          AnalysisView_GT."Last Entry No." := LastEntryNo_L;
+        END;
+      END;
+
+      AnalysisView_GT."Last Date Updated" := TODAY;
+      AnalysisView_GT.MODIFY;
+
+      IF ShowProgressWindow_G THEN
+        Window_G.CLOSE;
+    END;
+
+    LOCAL PROCEDURE UpdateWindowCounter@5079211(EntryNo_P@1000 : Integer);
+    BEGIN
+      WinUpdateCounter_G := WinUpdateCounter_G + 1;
+      WinTime2_G := TIME;
+      IF (WinTime2_G > WinTime1_G + 1000) OR (EntryNo_P = WinLastEntryNo_G) THEN BEGIN
+        IF WinLastEntryNo_G <> 0 THEN
+          Window_G.UPDATE(3,100*(100 * EntryNo_P DIV WinLastEntryNo_G));
+        WinPrevEntryNo_G := EntryNo_P;
+        WinTotalCounter_G := WinTotalCounter_G + WinUpdateCounter_G;
+        IF WinTime2_G <> WinTime1_G THEN
+          Window_G.UPDATE(4,ROUND(WinUpdateCounter_G * (1000 / (WinTime2_G - WinTime1_G)),1));
+        IF WinTime2_G <> WinTime0_G THEN
+          Window_G.UPDATE(5,ROUND(WinTotalCounter_G * (1000 / (WinTime2_G - WinTime0_G)),1));
+        Window_G.UPDATE(7,WinTotalCounter_G);
+        Window_G.UPDATE(8,ROUND(((CURRENTDATETIME - StartTime_G) / 1000) / 60));
+        WinTime1_G := WinTime2_G;
+        WinUpdateCounter_G := 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateWindowHeader@5079212(TableID_P@1000 : Integer;EntryNo_P@1001 : Integer);
+    VAR
+      Object_LT@1002 : Record 2000000001;
+    BEGIN
+      WinLastEntryNo_G := EntryNo_P;
+      WinPrevEntryNo_G := 0;
+      WinTotalCounter_G := 0;
+      Object_LT.GET(Object_LT.Type::Table,'',TableID_P);
+      Window_G.UPDATE(1,AnalysisView_GT.Code);
+      Window_G.UPDATE(2,Object_LT.Name);
+      Window_G.UPDATE(3,0);
+      Window_G.UPDATE(4,0);
+      Window_G.UPDATE(5,0);
+      WinTime0_G := TIME;
+      WinTime1_G := WinTime0_G;
+      WinTime2_G := WinTime0_G;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,274 @@
+﻿OBJECT Page 5138708 Model Property
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modelleigenschaften;
+               ENU=Model Property];
+    SourceTable=Table5138680;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       TypeOnFormat;
+                       PropertyOnFormat;
+                       DescriptionPropertyOnFormat;
+                       PropertyClassOnFormat;
+                       ValueOnFormat;
+                       DescriptionOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300005;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1119402000;2 ;Action    ;
+                      CaptionML=[DEU=&Vorlage übernehmen;
+                                 ENU=Get &Template];
+                      Promoted=Yes;
+                      Image=ApplyTemplate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_l@1119402001 : TextConst 'DEU=Wollen Sie die Vorlage %1 für Artikel %2 übernehmen (bestehende Zeilen werden gelöscht)?;ENU=Get Template %1 for Item %2 (Existing lines will be deleted)?';
+                                 ModPropTempl_LT@1119402002 : Record 5138686;
+                               BEGIN
+                                 ModPropTempl_LT.RESET;
+                                 IF PAGE.RUNMODAL(PAGE::"Property Template",ModPropTempl_LT) = ACTION::LookupOK THEN BEGIN
+                                   IF NOT CONFIRM(Text001_l,FALSE,ModPropTempl_LT.Code,GETFILTER("Item No.")) THEN
+                                     EXIT;
+                                   GetTemplate(ModPropTempl_LT);
+                                 END;
+                               END;
+                                }
+      { 1119402001;2 ;Separator  }
+      { 1117300006;2 ;Action    ;
+                      CaptionML=[DEU=Lösche leere Sätze;
+                                 ENU=Delete empty records];
+                      Promoted=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ModProp_GT.RESET;
+                                 ModProp_GT.SETRANGE(ModProp_GT."Item No.","Item No.");
+                                 IF ModProp_GT.FIND('-') THEN REPEAT
+                                   IF (ModProp_GT.Value='') AND (ModProp_GT.Description='') AND (ModProp_GT."Description 2"='') THEN
+                                     ModProp_GT.DELETE;
+                                 UNTIL ModProp_GT.NEXT=0;
+                               END;
+                                }
+      { 1117300007;2 ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Eigenschaften kopieren;
+                                 ENU=Copy properties];
+                      Promoted=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ModProp_LT@1117300000 : Record 5138680;
+                                 ModProp2_LT@1117300005 : Record 5138680;
+                                 Item_LT@1117300003 : Record 27;
+                                 NextLine_L@1117300004 : Integer;
+                                 Window_L@1117300007 : Dialog;
+                                 Count1@1117300008 : Integer;
+                                 a@1117300009 : Integer;
+                                 b@1117300011 : Integer;
+                               BEGIN
+                                 Item_LT.RESET;
+                                 IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                   IF Item_LT."No." = "Item No." THEN
+                                     ERROR(Text002);
+                                   Window_L.OPEN('Eigenschaftszeile     #1########## @2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\'+
+                                                'Eigenschaftstextzeile #3########## @4@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+
+                                   a := 0;
+                                   ModProp_LT.RESET;
+                                   ModProp_LT.SETRANGE("Item No.","Item No.");
+                                   IF ModProp_LT.FIND('+') THEN
+                                     NextLine_L := ModProp_LT."Line No." + 10000
+                                   ELSE
+                                     NextLine_L := 10000;
+
+                                   ModProp_LT.RESET;
+                                   ModProp2_LT.RESET;
+                                   ModProp2_LT.SETRANGE("Item No.",Item_LT."No.");
+                                   Count1 := ModProp2_LT.COUNT;
+                                   IF ModProp2_LT.FIND('-') THEN REPEAT
+                                     b := 0;
+                                     Window_L.UPDATE(1,ModProp2_LT."Line No.");
+                                     a += 1;
+                                     Window_L.UPDATE(2,ROUND(a*9999/Count1,1));
+                                     ModProp_LT := ModProp2_LT;
+                                     ModProp_LT."Item No."       := "Item No.";
+                                     ModProp_LT."Line No." := NextLine_L;
+                                     NextLine_L += 10000;
+                                     ModProp_LT.INSERT;
+                                   UNTIL ModProp2_LT.NEXT = 0;
+                                   Window_L.CLOSE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1140000;2;Field     ;
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 1140002;2;Field     ;
+                SourceExpr="Property Group";
+                Visible=FALSE }
+
+    { 1119402006;2;Field  ;
+                SourceExpr="Property Group Description";
+                Visible=FALSE }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="Property Group Description 2";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Type;
+                Style=Strong;
+                StyleExpr=TypeEmphasize }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Property;
+                Style=Strong;
+                StyleExpr=PropertyEmphasize;
+                OnValidate=BEGIN
+                             PropertyOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Description Property";
+                Style=Strong;
+                StyleExpr="Description PropertyEmphasize" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Property Class";
+                Style=Strong;
+                StyleExpr="Property ClassEmphasize" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Colour Position" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Value;
+                Style=Strong;
+                StyleExpr=ValueEmphasize;
+                OnValidate=BEGIN
+                             ValueOnAfterValidate;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=DescriptionEmphasize;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Description 2" }
+
+    { 1140004;2;Field     ;
+                SourceExpr="Controlling finished";
+                Visible=FALSE }
+
+    { 1140006;2;Field     ;
+                SourceExpr="Finishing Date";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ModProp_GT@1117300000 : Record 5138680;
+      Text002@1117300002 : TextConst 'DEU=Sie können nicht die Eigenschaften des Artikels in sich selbst kopieren.;ENU=To copy properties is allowed only from other items.';
+      TypeEmphasize@19012868 : Boolean INDATASET;
+      PropertyEmphasize@19035282 : Boolean INDATASET;
+      "Description PropertyEmphasize"@19037851 : Boolean INDATASET;
+      "Property ClassEmphasize"@19067548 : Boolean INDATASET;
+      ValueEmphasize@19010359 : Boolean INDATASET;
+      DescriptionEmphasize@19010547 : Boolean INDATASET;
+
+    LOCAL PROCEDURE PropertyOnAfterValidate@19072075();
+    BEGIN
+      CurrPage.UPDATE;
+      CALCFIELDS("Description Property");
+    END;
+
+    LOCAL PROCEDURE ValueOnAfterValidate@19056024();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE TypeOnFormat@19025827();
+    BEGIN
+      TypeEmphasize := Headline;
+    END;
+
+    LOCAL PROCEDURE PropertyOnFormat@19077444();
+    BEGIN
+      PropertyEmphasize := Headline;
+    END;
+
+    LOCAL PROCEDURE DescriptionPropertyOnFormat@19042712();
+    BEGIN
+      "Description PropertyEmphasize" := Headline;
+    END;
+
+    LOCAL PROCEDURE PropertyClassOnFormat@19064987();
+    BEGIN
+      "Property ClassEmphasize" := Headline;
+    END;
+
+    LOCAL PROCEDURE ValueOnFormat@19012237();
+    BEGIN
+      ValueEmphasize := Headline;
+    END;
+
+    LOCAL PROCEDURE DescriptionOnFormat@19023855();
+    BEGIN
+      DescriptionEmphasize := Headline;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,136 @@
+﻿OBJECT Table 5053509 POS Webservice Control
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Webservicesteuerung;
+               ENU=POS Webservice Control;
+               ESP=Control Webservice TPV;
+               FRA=Contrôle service Web caisse;
+               ITA=Controllo servizio web POS;
+               DES=POS Webservicesteuerung;
+               DEA=POS Webservicesteuerung];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Webservice Type     ;Option        ;CaptionML=[DEU=Auswahlverkauf;
+                                                              ENU=Selection Sale;
+                                                              ESP=Venta selección;
+                                                              FRA=Vente sélection;
+                                                              ITA=Vendita selezione;
+                                                              DES=Auswahlverkauf;
+                                                              DEA=Auswahlverkauf];
+                                                   OptionCaptionML=[DEU=Empty,Selection,RegisterSelection,Customer,VoucherSale,VoucherPayment,RegisterCashierStart,RegisterCashierEnd,CheckCashierChange;
+                                                                    ENU=Empty,Selection,RegisterSelection,Customer,VoucherSale,VoucherPayment,RegisterCashierStart,RegisterCashierEnd,CheckCashierChange;
+                                                                    ESP=Empty,Selection,RegisterSelection,Customer,VoucherSale,VoucherPayment,RegisterCashierStart,RegisterCashierEnd,CheckCashierChange;
+                                                                    FRA=Empty,Selection,RegisterSelection,Customer,VoucherSale,VoucherPayment,RegisterCashierStart,RegisterCashierEnd,CheckCashierChange;
+                                                                    ITA=Empty,Selection,RegisterSelection,Customer,VoucherSale,VoucherPayment,RegisterCashierStart,RegisterCashierEnd,CheckCashierChange;
+                                                                    DES=Empty,Selection,RegisterSelection,Customer,VoucherSale,VoucherPayment,RegisterCashierStart,RegisterCashierEnd,CheckCashierChange;
+                                                                    DEA=Empty,Selection,RegisterSelection,Customer,VoucherSale,VoucherPayment,RegisterCashierStart,RegisterCashierEnd,CheckCashierChange];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9 }
+    { 20  ;   ;Voucher No.         ;Code20        ;CaptionML=[DEU=Gutscheinnr.;
+                                                              ENU=Voucher No.;
+                                                              ESP=Nº vale;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. voucher;
+                                                              DES=Gutscheinnr.;
+                                                              DEA=Gutscheinnr.] }
+    { 21  ;   ;Voucher Amount      ;Decimal       ;CaptionML=[DEU=Gutscheinbetrag;
+                                                              ENU=Voucher Amount;
+                                                              ESP=Importe vale;
+                                                              FRA=Montant bon;
+                                                              ITA=Importo voucher;
+                                                              DES=Gutscheinbetrag;
+                                                              DEA=Gutscheinbetrag];
+                                                   DecimalPlaces=2:2 }
+    { 30  ;   ;Giftcard No.        ;Code20        ;CaptionML=[DEU=Giftcard Nr.;
+                                                              ENU=Giftcard No.;
+                                                              ESP=Nº tarjeta regalo;
+                                                              FRA=Nº carte cadeau;
+                                                              ITA=Buono regalo num.;
+                                                              DES=Giftcard Nr.;
+                                                              DEA=Giftcard Nr.] }
+    { 31  ;   ;Giftcard Amount     ;Decimal       ;CaptionML=[DEU=Giftcardbetrag;
+                                                              ENU=Giftcard Amount;
+                                                              ESP=Importe tarjeta regalo;
+                                                              FRA=Montant carte cadeau;
+                                                              ITA=Importo buono regalo;
+                                                              DES=Giftcardbetrag;
+                                                              DEA=Giftcardbetrag];
+                                                   DecimalPlaces=2:2 }
+    { 40  ;   ;Customer No.        ;Code20        ;CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.;
+                                                              ESP=Nº cliente;
+                                                              FRA=Nº client;
+                                                              ITA=Num. cliente;
+                                                              DES=Debitorennr.;
+                                                              DEA=Debitorennr.] }
+    { 41  ;   ;Cashier Code        ;Code10        ;CaptionML=[DEU=Kassierercode;
+                                                              ENU=Cashier Code;
+                                                              ESP=Código cajero;
+                                                              FRA=Code caissier;
+                                                              ITA=Codice cassiere;
+                                                              DES=Kassierercode;
+                                                              DEA=Kassierercode] }
+    { 42  ;   ;Check after Input   ;Boolean       ;CaptionML=[DEU=Prüfen nach Eingabe;
+                                                              ENU=Check after Input;
+                                                              ESP=Comprobar después entrada;
+                                                              FRA=Contrôler après entrée;
+                                                              ITA=Controllare dopo l'inserimento;
+                                                              DES=Prüfen nach Eingabe;
+                                                              DEA=Prüfen nach Eingabe] }
+    { 50  ;   ;Collective Sale Document No.;Code20;CaptionML=[DEU=Sammelkaufbelegnr.;
+                                                              ENU=Collective Sale Document No.;
+                                                              ESP=Sammelkaufbelegnr.;
+                                                              FRA=Sammelkaufbelegnr.;
+                                                              ITA=Sammelkaufbelegnr.;
+                                                              DES=Sammelkaufbelegnr.;
+                                                              DEA=Sammelkaufbelegnr.] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Webservice-Type
+          0 - Empty
+          1 - Selection
+          2 - RegisterSelection
+          3 - Customer
+          4 - VoucherSale       (nicht ausprogrammiert)
+          5 - VoucherPayment    (nicht ausprogrammiert)
+          6 - RegisterCashierStart  (Schubladenverwaltung)
+          7 - RegisterCashierEnd    (Schubladenverwaltung)
+          8 - CheckCashierChange    (Schubladenverwaltung)
+    }
+    END.
+  }
+}
+

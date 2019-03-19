@@ -1,0 +1,204 @@
+﻿OBJECT Table 5079282 Advanced Inventory Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EWB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterte Bestandsauskunft;
+               ENU=Advanced Inventory Information];
+    LookupPageID=Page5232691;
+    DrillDownPageID=Page5232691;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type;
+                                                              FRA=Type ligne];
+                                                   OptionCaptionML=[DEU=------------------------,Bestand,Auftrag,Bestellung,Lagerort,Auftragsdetail,Bestellungsdetail,Montage Zugang,Montage Zugang Details,Umlagerungsausgang,Umlagerungsausgang Detail,Umlagerungseingang,Umlagerungseingang Detail,Montage Verbrauch,Montage Verbrauch Details,,,Theoretischer Bestand,Avis, Avis Detail,Produktion Zugang,Produktionszugang Detail,Produktionsverbrauch,Produktionsverbrauch Detail;
+                                                                    ENU=------------------------,Inventory,Sales Order,Purchase Order,Location,Sales Order Detail,Purchase Order Detail,Assembly Output,Assembly Output Detail,Transfer Shipment,Transfer Shipment Detail,Transfer Receipt,Transfer Receipt Detail,Assembly Cons.,Assembly Cons. Detail,,,Theoretical Inventory,Advice Order,Advice Order Detail,Production Output,Production Output Detail,Production Consumption,Production Consumption Detail];
+                                                   OptionString=Separator,Inventory,Sales Order,Purchase Order,Location,Sales Order Detail,Purchase Order Detail,Assembly Output,Assembly Output Detail,Transfer Shipment,Transfer Shipment Detail,Transfer Receipt,Transfer Receipt Detail,Assembly Cons.,Assembly Cons. Detail,,,TheoreticalInv,Advice Order,Advice Order Detail,Production Output,Production Output Detail,Production Consumption,Production Consumption Detail }
+    { 4   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+    { 5   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 6   ;   ;Colour              ;Code20        ;CaptionML=[DEU=Farbe;
+                                                              ENU=Colour] }
+    { 7   ;   ;Size Run            ;Code10        ;CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 8   ;   ;Item Layout         ;Code10        ;CaptionML=[DEU=Artikelaufmachung;
+                                                              ENU=Item Layout] }
+    { 9   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 10  ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location Code] }
+    { 11  ;   ;Calendar Week       ;Integer       ;CaptionML=[DEU=KW;
+                                                              ENU=CW];
+                                                   BlankZero=Yes }
+    { 12  ;   ;Calendar Year       ;Integer       ;CaptionML=[DEU=Jahr;
+                                                              ENU=Year];
+                                                   BlankZero=Yes }
+    { 13  ;   ;From Date           ;Date          ;CaptionML=[DEU=KW Von Datum;
+                                                              ENU=CW From Date] }
+    { 14  ;   ;To Date             ;Date          ;CaptionML=[DEU=KW Bis Datum;
+                                                              ENU=CW To Date] }
+    { 15  ;   ;Text                ;Text150       ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+    { 16  ;   ;Item Description    ;Text50        ;CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 17  ;   ;Colour Text         ;Text30        ;CaptionML=[DEU=Farbtext;
+                                                              ENU=Colour Text];
+                                                   Editable=No }
+    { 18  ;   ;Order Type (variable);Code10       ;CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type] }
+    { 19  ;   ;Total Quantity      ;Code20        ;CaptionML=[DEU=Gesamt;
+                                                              ENU=Total] }
+    { 20  ;   ;Activity Date       ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 21  ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Mandant;
+                                                              ENU=Company Name] }
+    { 101 ;   ;Variant 1           ;Code10        ;CaptionML=[DEU=Variante 1;
+                                                              ENU=Variant 1] }
+    { 102 ;   ;Variant 2           ;Code10        ;CaptionML=[DEU=Variante 2;
+                                                              ENU=Variant 2;
+                                                              ROM=marime 2] }
+    { 103 ;   ;Variant 3           ;Code10        ;CaptionML=[DEU=Variante 3;
+                                                              ENU=Variant 3;
+                                                              ROM=marime 3] }
+    { 104 ;   ;Variant 4           ;Code10        ;CaptionML=[DEU=Variante 4;
+                                                              ENU=Variant 4] }
+    { 105 ;   ;Variant 5           ;Code10        ;CaptionML=[DEU=Variante 5;
+                                                              ENU=Variant 5] }
+    { 106 ;   ;Variant 6           ;Code10        ;CaptionML=[DEU=Variante 6;
+                                                              ENU=Variant 6] }
+    { 107 ;   ;Variant 7           ;Code10        ;CaptionML=[DEU=Variante 7;
+                                                              ENU=Variant 7] }
+    { 108 ;   ;Variant 8           ;Code10        ;CaptionML=[DEU=Variante 8;
+                                                              ENU=Variant 8] }
+    { 109 ;   ;Variant 9           ;Code10        ;CaptionML=[DEU=Variante 9;
+                                                              ENU=Variant 9] }
+    { 110 ;   ;Variant 10          ;Code10        ;CaptionML=[DEU=Variante 10;
+                                                              ENU=Variant 10] }
+    { 111 ;   ;Variant 11          ;Code10        ;CaptionML=[DEU=Variante 11;
+                                                              ENU=Variant 11] }
+    { 112 ;   ;Variant 12          ;Code10        ;CaptionML=[DEU=Variante 12;
+                                                              ENU=Variant 12] }
+    { 113 ;   ;Variant 13          ;Code10        ;CaptionML=[DEU=Variante 13;
+                                                              ENU=Variant 13] }
+    { 114 ;   ;Variant 14          ;Code10        ;CaptionML=[DEU=Variante 14;
+                                                              ENU=Variant 14] }
+    { 115 ;   ;Variant 15          ;Code10        ;CaptionML=[DEU=Variante 15;
+                                                              ENU=Variant 15] }
+    { 116 ;   ;Variant 16          ;Code10        ;CaptionML=[DEU=Variante 16;
+                                                              ENU=Variant 16] }
+    { 117 ;   ;Variant 17          ;Code10        ;CaptionML=[DEU=Variante 17;
+                                                              ENU=Variant 17] }
+    { 118 ;   ;Variant 18          ;Code10        ;CaptionML=[DEU=Variante 18;
+                                                              ENU=Variant 18] }
+    { 119 ;   ;Variant 19          ;Code10        ;CaptionML=[DEU=Variante 19;
+                                                              ENU=Variant 19] }
+    { 120 ;   ;Variant 20          ;Code10        ;CaptionML=[DEU=Variante 20;
+                                                              ENU=Variant 20] }
+    { 201 ;   ;Value 1             ;Code20        ;CaptionML=[DEU=Wert 1;
+                                                              ENU=Value 1] }
+    { 202 ;   ;Value 2             ;Code20        ;CaptionML=[DEU=Wert 2;
+                                                              ENU=Value 2] }
+    { 203 ;   ;Value 3             ;Code20        ;CaptionML=[DEU=Wert 3;
+                                                              ENU=Value 3] }
+    { 204 ;   ;Value 4             ;Code20        ;CaptionML=[DEU=Wert 4;
+                                                              ENU=Value 4] }
+    { 205 ;   ;Value 5             ;Code20        ;CaptionML=[DEU=Wert 5;
+                                                              ENU=Value 5] }
+    { 206 ;   ;Value 6             ;Code20        ;CaptionML=[DEU=Wert 6;
+                                                              ENU=Value 6] }
+    { 207 ;   ;Value 7             ;Code20        ;CaptionML=[DEU=Wert 7;
+                                                              ENU=Value 7] }
+    { 208 ;   ;Value 8             ;Code20        ;CaptionML=[DEU=Wert 8;
+                                                              ENU=Value 8] }
+    { 209 ;   ;Value 9             ;Code20        ;CaptionML=[DEU=Wert 9;
+                                                              ENU=Value 9] }
+    { 210 ;   ;Value 10            ;Code20        ;CaptionML=[DEU=Wert 10;
+                                                              ENU=Value 10] }
+    { 211 ;   ;Value 11            ;Code20        ;CaptionML=[DEU=Wert 11;
+                                                              ENU=Value 11] }
+    { 212 ;   ;Value 12            ;Code20        ;CaptionML=[DEU=Wert 12;
+                                                              ENU=Value 12] }
+    { 213 ;   ;Value 13            ;Code20        ;CaptionML=[DEU=Wert 13;
+                                                              ENU=Value 13] }
+    { 214 ;   ;Value 14            ;Code20        ;CaptionML=[DEU=Wert 14;
+                                                              ENU=Value 14] }
+    { 215 ;   ;Value 15            ;Code20        ;CaptionML=[DEU=Wert 15;
+                                                              ENU=Value 15] }
+    { 216 ;   ;Value 16            ;Code20        ;CaptionML=[DEU=Wert 16;
+                                                              ENU=Value 16] }
+    { 217 ;   ;Value 17            ;Code20        ;CaptionML=[DEU=Wert 17;
+                                                              ENU=Value 17] }
+    { 218 ;   ;Value 18            ;Code20        ;CaptionML=[DEU=Wert 18;
+                                                              ENU=Value 18] }
+    { 219 ;   ;Value 19            ;Code20        ;CaptionML=[DEU=Wert 19;
+                                                              ENU=Value 19] }
+    { 220 ;   ;Value 20            ;Code20        ;CaptionML=[DEU=Wert 20;
+                                                              ENU=Value 20] }
+    { 300 ;   ;Calendar Week Sorting;Integer      ;CaptionML=[DEU=KW Sortierung;
+                                                              ENU=CW];
+                                                   BlankZero=Yes }
+    { 301 ;   ;Calendar Year Sorting;Integer      ;CaptionML=[DEU=Jahr Sortierung;
+                                                              ENU=Year];
+                                                   BlankZero=Yes }
+    { 302 ;   ;Item No. 2          ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item."No. 2" WHERE (No.=FIELD(Item No.)));
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              // Fashion...
+                                                              Item_LT.RESET;
+                                                              Item_LT.GET("Item No.");
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN;
+                                                              // ...Fashion
+                                                            END;
+
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Sales Item / Material No.];
+                                                   Editable=No }
+    { 303 ;   ;Line Type 2         ;Option        ;CaptionML=[DEU=Zeilenart 2;
+                                                              ENU=Line Type 2;
+                                                              FRA=Type ligne 2];
+                                                   OptionCaptionML=[DEU=------------------------,Bestand,Lagerort,Gesamt,Detail,Theoretischer Bestand;
+                                                                    ENU=------------------------,Inventory,Location,Total,Detail,Theoretical Inventory];
+                                                   OptionString=Separator,Inventory,Location,Total,Detail,TheoreticalInv }
+    { 304 ;   ;Option Order        ;Boolean       ;CaptionML=[DEU=Optionauftrag;
+                                                              ENU=Option Order] }
+    { 310 ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   NotBlank=No }
+    { 311 ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditorenname;
+                                                              ENU=Vendor Name] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Item No.,Colour,Size Run,Location Code,Calendar Year Sorting,Calendar Week Sorting,Line Type,Calendar Year,Calendar Week;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item No.,Colour,Size Run,Calendar Year Sorting,Calendar Week Sorting,Line Type,Calendar Year,Calendar Week }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

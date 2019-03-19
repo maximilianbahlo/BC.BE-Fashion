@@ -1,0 +1,2474 @@
+﻿OBJECT Codeunit 5079208 Advanced Inv.Information Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EWB;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      AdvancedInventoryInformation_GTT@71003 : TEMPORARY Record 5079282;
+      ItemNoFilter_G@71002 : Text[100];
+      ColourFilter_G@71001 : Text[100];
+      LocationFilter_G@71005 : Text[100];
+      SizeFilter_G@71800 : Text[100];
+      ItemNo2Filter_G@71801 : Text[100];
+
+    PROCEDURE "###General###"@71000();
+    BEGIN
+    END;
+
+    PROCEDURE SetTextIndentation@71021(Indentation_P@71000 : Integer) : Text;
+    VAR
+      Spaces_L@71001 : Text;
+      i@71002 : Integer;
+    BEGIN
+      IF Indentation_P = 0 THEN
+        EXIT('');
+
+      FOR i := 1 TO Indentation_P * 3 DO BEGIN
+        IF Spaces_L <> '' THEN
+          Spaces_L := Spaces_L + ' '
+        ELSE
+          Spaces_L := ' ';
+      END;
+
+      EXIT(Spaces_L);
+    END;
+
+    PROCEDURE SetLocationFilter@71020(VAR Location_R@71001 : Text);
+    VAR
+      FashionSetup_LT@71000 : Record 5079200;
+    BEGIN
+      FashionSetup_LT.GET;
+      Location_R := FashionSetup_LT."Central Warehouse Whole Sale";
+    END;
+
+    PROCEDURE SetGlobalFilters@71002(ItemNoFilter_P@71000 : Text[100];ColourFilter_P@71009 : Text[100];LocationFilter_P@71001 : Text[100];SizeFilter_P@71800 : Text[100];ItemNo2Filter_P@71801 : Text[100]);
+    BEGIN
+      ItemNoFilter_G := ItemNoFilter_P;
+      ColourFilter_G := ColourFilter_P;
+      LocationFilter_G := LocationFilter_P;
+      SizeFilter_G := SizeFilter_P;
+      ItemNo2Filter_G := ItemNo2Filter_P;
+    END;
+
+    PROCEDURE CheckGlobalFiltersEmpty@71014() : Boolean;
+    BEGIN
+      IF (ItemNoFilter_G = '') AND
+        (ColourFilter_G = '') AND
+        (LocationFilter_G = '') AND
+        (SizeFilter_G = '') AND
+        (ItemNo2Filter_G = '') THEN
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckIfVariantExist@71012(ItemNo_P@71003 : Code[20];Colour_P@71002 : Code[10];SizeRun_P@71001 : Code[10];VAR ItemVariant_RTT@71800 : TEMPORARY Record 5401) : Boolean;
+    VAR
+      ItemVariant_LT@71004 : Record 5401;
+    BEGIN
+      ItemVariant_RTT.RESET;
+      IF NOT ItemVariant_RTT.ISEMPTY THEN
+        ItemVariant_RTT.DELETEALL;
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETCURRENTKEY("Item No.", Colour, "Size Run", "Sequence Size");
+      ItemVariant_LT.SETRANGE("Item No.", ItemNo_P);
+      ItemVariant_LT.SETRANGE(Colour, Colour_P);
+      ItemVariant_LT.SETRANGE("Size Run", SizeRun_P);
+      ItemVariant_LT.SETFILTER(Size, SizeFilter_G);
+      IF ItemVariant_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      ItemVariant_LT.FIND('-');
+      REPEAT
+        IF NOT ItemVariant_RTT.GET(ItemVariant_LT."Item No.", ItemVariant_LT.Code) THEN BEGIN
+          ItemVariant_RTT.INIT;
+          ItemVariant_RTT := ItemVariant_LT;
+          ItemVariant_RTT.INSERT;
+        END;
+      UNTIL ItemVariant_LT.NEXT = 0;
+
+      EXIT(NOT ItemVariant_RTT.ISEMPTY);
+    END;
+
+    PROCEDURE CheckIfInventoryForLocationExist@71011(LocationFilter_P@71000 : Text[100];VAR ItemVariant_PTT@71800 : TEMPORARY Record 5401) : Boolean;
+    VAR
+      ItemLedgerEntry_LT@71801 : Record 32;
+    BEGIN
+
+
+      ItemVariant_PTT.RESET;
+      ItemVariant_PTT.SETCURRENTKEY("Item No.", Colour, "Size Run", "Sequence Size");
+      IF ItemVariant_PTT.FINDSET THEN BEGIN
+
+        ItemLedgerEntry_LT.RESET;
+        ItemLedgerEntry_LT.SETCURRENTKEY("Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Location Code", "Posting Date");
+        IF LocationFilter_P <> '' THEN
+          ItemLedgerEntry_LT.SETFILTER("Location Code", LocationFilter_P);
+
+        ItemLedgerEntry_LT.SETRANGE("Item No.", ItemVariant_PTT."Item No.");
+        ItemLedgerEntry_LT.CALCSUMS(Quantity);
+        IF ItemLedgerEntry_LT.Quantity = 0 THEN
+          EXIT(FALSE);
+
+        REPEAT
+          ItemLedgerEntry_LT.SETRANGE("Variant Code", ItemVariant_PTT.Code);
+          ItemLedgerEntry_LT.CALCSUMS(Quantity);
+          IF ItemLedgerEntry_LT.Quantity <> 0 THEN
+            EXIT(TRUE);
+        UNTIL ItemVariant_PTT.NEXT = 0;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CheckIfSalesQuantityExist@71013(LocationFilter_P@71006 : Text[100];ItemNo_P@71005 : Code[20];Colour_P@71004 : Code[10];SizeRun_P@71003 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationSO_LQ@71001 : Query 5407631;
+    BEGIN
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationSO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+      AdvancedInvInformationSO_LQ.SETRANGE(No_Filter, ItemNo_P);
+      AdvancedInvInformationSO_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationSO_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationSO_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+      AdvancedInvInformationSO_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationSO_LQ.OPEN;
+      EXIT(AdvancedInvInformationSO_LQ.READ);
+    END;
+
+    PROCEDURE CheckIfPurchaseQuantityExist@71023(LocationFilter_P@71006 : Text[100];ItemNo_P@71005 : Code[20];Colour_P@71004 : Code[10];SizeRun_P@71003 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationPO_LQ@71001 : Query 5407630;
+    BEGIN
+      CLEAR(AdvancedInvInformationPO_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationPO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+      AdvancedInvInformationPO_LQ.SETRANGE(No_Filter, ItemNo_P);
+      AdvancedInvInformationPO_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationPO_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationPO_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+      AdvancedInvInformationPO_LQ.SETFILTER(Variant_Code, '<>%1', '');
+      AdvancedInvInformationPO_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationPO_LQ.OPEN;
+      EXIT(AdvancedInvInformationPO_LQ.READ);
+    END;
+
+    LOCAL PROCEDURE CheckIfAssemblyConsumptionQuantityExist@71807(LocationFilter_P@71803 : Text[100];ItemNo_P@71802 : Code[20];Colour_P@71801 : Code[10];SizeRun_P@71800 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationAC_LQ@71804 : Query 5407632;
+    BEGIN
+
+      CLEAR(AdvancedInvInformationAC_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationAC_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+      AdvancedInvInformationAC_LQ.SETRANGE(No_Filter, ItemNo_P);
+      AdvancedInvInformationAC_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationAC_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationAC_LQ.SETFILTER(Remaining_Quantity_Filter, '>0');
+      AdvancedInvInformationAC_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationAC_LQ.OPEN;
+      EXIT(AdvancedInvInformationAC_LQ.READ);
+    END;
+
+    LOCAL PROCEDURE CheckIfAssemblyOutputQuantityExist@71815(LocationFilter_P@71803 : Text[100];ItemNo_P@71802 : Code[20];Colour_P@71801 : Code[10];SizeRun_P@71800 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationAO_LQ@71804 : Query 5407633;
+    BEGIN
+      //Verbrauch von Material (Artikel) für Montage
+      CLEAR(AdvancedInvInformationAO_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationAO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+      AdvancedInvInformationAO_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+      AdvancedInvInformationAO_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationAO_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationAO_LQ.SETFILTER(Remaining_Quantity_Filter, '>0');
+      AdvancedInvInformationAO_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationAO_LQ.OPEN;
+      EXIT(AdvancedInvInformationAO_LQ.READ);
+    END;
+
+    LOCAL PROCEDURE CheckIfTransferShipmentQuantityExist@71804(LocationFilter_P@71803 : Text[100];ItemNo_P@71802 : Code[20];Colour_P@71801 : Code[10];SizeRun_P@71800 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationTS_LQ@71804 : Query 5407634;
+    BEGIN
+      //Umlagerungsausgang
+      CLEAR(AdvancedInvInformationTS_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationTS_LQ.SETFILTER(From_Location_Filter, LocationFilter_P);
+      AdvancedInvInformationTS_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+      AdvancedInvInformationTS_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationTS_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationTS_LQ.SETFILTER(Outstanding_Quantity_Filter, '>0');
+      AdvancedInvInformationTS_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationTS_LQ.OPEN;
+      EXIT(AdvancedInvInformationTS_LQ.READ);
+    END;
+
+    LOCAL PROCEDURE CheckIfTransferReceiptQuantityExist@71805(LocationFilter_P@71803 : Text[100];ItemNo_P@71802 : Code[20];Colour_P@71801 : Code[10];SizeRun_P@71800 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationTR_LQ@71804 : Query 5407634;
+      QutstQtyFound_L@71805 : Boolean;
+      TransferQtyFound_L@71806 : Boolean;
+    BEGIN
+      //Umlagerungseingang
+      QutstQtyFound_L := FALSE;
+      TransferQtyFound_L := FALSE;
+
+      //### Restmenge prüfen:
+      CLEAR(AdvancedInvInformationTR_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETFILTER(To_Location_Filter, LocationFilter_P);
+      AdvancedInvInformationTR_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+      AdvancedInvInformationTR_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationTR_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationTR_LQ.SETFILTER(Outstanding_Quantity_Filter, '>0');
+      AdvancedInvInformationTR_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationTR_LQ.OPEN;
+      QutstQtyFound_L := AdvancedInvInformationTR_LQ.READ;
+
+      //### jetzt auf Menge in Transit prüfen:
+      CLEAR(AdvancedInvInformationTR_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETFILTER(To_Location_Filter, LocationFilter_P);
+      AdvancedInvInformationTR_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+      AdvancedInvInformationTR_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationTR_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationTR_LQ.SETFILTER(Qty_in_Transit_Filter, '>0');
+      AdvancedInvInformationTR_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationTR_LQ.OPEN;
+      TransferQtyFound_L := AdvancedInvInformationTR_LQ.READ;
+
+      EXIT(QutstQtyFound_L OR TransferQtyFound_L);
+    END;
+
+    PROCEDURE CheckIfAdviceQuantityExist@5079209(LocationFilter_P@71006 : Text[100];ItemNo_P@71005 : Code[20];Colour_P@71004 : Code[10];SizeRun_P@71003 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationAD_LQ@71001 : Query 5407635;
+    BEGIN
+      CLEAR(AdvancedInvInformationAD_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationAD_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+      AdvancedInvInformationAD_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+      AdvancedInvInformationAD_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationAD_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationAD_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+      AdvancedInvInformationAD_LQ.SETFILTER(Variant_Code, '<>%1', '');
+      AdvancedInvInformationAD_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationAD_LQ.OPEN;
+      EXIT(AdvancedInvInformationAD_LQ.READ);
+    END;
+
+    PROCEDURE CheckIfProductionOutputQuantityExist@5079205(LocationFilter_P@71006 : Text[100];ItemNo_P@71005 : Code[20];Colour_P@71004 : Code[10];SizeRun_P@71003 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationPRO_LQ@71001 : Query 5407636;
+    BEGIN
+      CLEAR(AdvancedInvInformationPRO_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationPRO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+      AdvancedInvInformationPRO_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+      AdvancedInvInformationPRO_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationPRO_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationPRO_LQ.SETFILTER(RemainingQtyBase_Filter, '>0');
+      AdvancedInvInformationPRO_LQ.SETFILTER(Variant_Code, '<>%1', '');
+      AdvancedInvInformationPRO_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationPRO_LQ.OPEN;
+      EXIT(AdvancedInvInformationPRO_LQ.READ);
+    END;
+
+    PROCEDURE CheckIfProductionConsumptionQuantityExist@5079216(LocationFilter_P@71006 : Text[100];ItemNo_P@71005 : Code[20];Colour_P@71004 : Code[10];SizeRun_P@71003 : Code[10]) : Boolean;
+    VAR
+      AdvancedInvInformationPRL_LQ@71001 : Query 5407637;
+    BEGIN
+      CLEAR(AdvancedInvInformationPRL_LQ);
+      IF LocationFilter_P <> '' THEN
+        AdvancedInvInformationPRL_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+      AdvancedInvInformationPRL_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+      AdvancedInvInformationPRL_LQ.SETRANGE(Colour_Filter, Colour_P);
+      AdvancedInvInformationPRL_LQ.SETRANGE(Size_Run_Filter, SizeRun_P);
+      AdvancedInvInformationPRL_LQ.SETFILTER(RemainingQtyBase_Filter, '>0');
+      AdvancedInvInformationPRL_LQ.SETFILTER(Variant_Code, '<>%1', '');
+      AdvancedInvInformationPRL_LQ.TOPNUMBEROFROWS(1);
+      AdvancedInvInformationPRL_LQ.OPEN;
+      EXIT(AdvancedInvInformationPRL_LQ.READ);
+    END;
+
+    PROCEDURE GetCustomerName@71017(Customer_P@71000 : Code[20]) : Text;
+    VAR
+      Customer_LT@71001 : Record 18;
+    BEGIN
+      IF Customer_LT.GET(Customer_P) THEN
+        EXIT(Customer_LT.Name);
+    END;
+
+    PROCEDURE GetVendorName@71027(Vendor_P@71000 : Code[20]) : Text;
+    VAR
+      Vendor_LT@71001 : Record 23;
+    BEGIN
+      IF Vendor_LT.GET(Vendor_P) THEN
+        EXIT(Vendor_LT.Name);
+    END;
+
+    PROCEDURE GetItemDescription@71009(VAR AdvancedInventoryInformation_PTT@71000 : TEMPORARY Record 5079282) : Text;
+    VAR
+      Item_LT@71001 : Record 27;
+    BEGIN
+      IF Item_LT.GET(AdvancedInventoryInformation_PTT."Item No.") THEN
+        EXIT(Item_LT.Description);
+    END;
+
+    PROCEDURE GetColourText@71004(VAR AdvancedInventoryInformation_PTT@71000 : TEMPORARY Record 5079282) : Text;
+    VAR
+      ColoursAssigned_LT@71001 : Record 5079216;
+    BEGIN
+      IF ColoursAssigned_LT.GET(AdvancedInventoryInformation_PTT."Item No.", AdvancedInventoryInformation_PTT.Colour) THEN
+        EXIT(ColoursAssigned_LT."Colour Description");
+    END;
+
+    PROCEDURE CopyMainInventoryLineInformations@71001(VAR AdvancedInventoryInformation_PTT@71000 : TEMPORARY Record 5079282);
+    BEGIN
+      AdvancedInventoryInformation_GTT := AdvancedInventoryInformation_PTT;
+    END;
+
+    PROCEDURE "###Calculation###"@71006();
+    BEGIN
+    END;
+
+    PROCEDURE CreateAdvancedInventoryMatrix@1117300002(VAR AdvancedInventoryInformation_RTT@5079200 : TEMPORARY Record 5079282;GroupLocations_P@71801 : Boolean);
+    VAR
+      Item_LT@71001 : Record 27;
+      ColoursAssigned_LT@71002 : Record 5079216;
+      SizeRunsAssigned_LT@71003 : Record 5079206;
+      DialogMgt_LC@71004 : Codeunit 5232540;
+      TextArray_L@71006 : ARRAY [5] OF Text[100];
+      CountArray_L@71005 : ARRAY [5] OF Integer;
+      Text001_L@71007 : TextConst 'DEU=Erstelle Matrix;ENU=Create Matrix';
+      NextEntryNo_L@71009 : Integer;
+      ItemVariant_LTT@71800 : TEMPORARY Record 5401;
+    BEGIN
+      AdvancedInventoryInformation_RTT.RESET;
+      IF NOT AdvancedInventoryInformation_RTT.ISEMPTY THEN
+        AdvancedInventoryInformation_RTT.DELETEALL;
+
+      IF CheckGlobalFiltersEmpty THEN
+        EXIT;
+
+      TextArray_L[1] := Item_LT.TABLECAPTION;
+      TextArray_L[2] := ColoursAssigned_LT.TABLECAPTION;
+
+      NextEntryNo_L := 1;
+
+      //### Artikel
+      Item_LT.RESET;
+      IF ItemNoFilter_G <> '' THEN
+        Item_LT.SETFILTER("No.",ItemNoFilter_G);
+
+      IF ItemNo2Filter_G <> '' THEN
+        Item_LT.SETFILTER("No. 2",ItemNo2Filter_G);
+
+      IF Item_LT.FINDSET THEN BEGIN
+        CountArray_L[1] := Item_LT.COUNT;
+        DialogMgt_LC.OpenDialogMultiLine(2, TextArray_L, Text001_L);
+        DialogMgt_LC.SetCountArray(2, CountArray_L);
+        DialogMgt_LC.UpdateCountArray(1, Item_LT.COUNT, FALSE);
+        REPEAT
+          DialogMgt_LC.UpdateDialogMultiLine(1, 10);
+
+          //### Artikelfarben
+          ColoursAssigned_LT.RESET;
+          ColoursAssigned_LT.SETRANGE("Item No.", Item_LT."No.");
+          IF ColourFilter_G <> '' THEN
+            ColoursAssigned_LT.SETFILTER("Colour Code", ColourFilter_G);
+          IF ColoursAssigned_LT.FINDSET THEN BEGIN
+            CountArray_L[2] := ColoursAssigned_LT.COUNT;
+            DialogMgt_LC.UpdateCountArray(2, ColoursAssigned_LT.COUNT, FALSE);
+            REPEAT
+              DialogMgt_LC.UpdateDialogMultiLine(2, 0);
+
+              //### Größengänge
+              SizeRunsAssigned_LT.RESET;
+              SizeRunsAssigned_LT.SETCURRENTKEY("Item No.", "Size Run");
+              SizeRunsAssigned_LT.SETRANGE("Item No.", Item_LT."No.");
+              IF SizeRunsAssigned_LT.FINDSET THEN BEGIN
+                REPEAT
+
+                  //### Prüfe ob Artikel/Farbe/GG überhaupt Variante besitzt
+                  IF CheckIfVariantExist(Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run", ItemVariant_LTT) AND
+                    (CheckIfInventoryForLocationExist(LocationFilter_G, ItemVariant_LTT) OR
+                     CheckIfSalesQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") OR
+                     CheckIfPurchaseQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") OR
+                     CheckIfAssemblyOutputQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") OR
+                     CheckIfAssemblyConsumptionQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") OR
+                     CheckIfTransferShipmentQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") OR
+                     CheckIfTransferReceiptQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run"))
+
+                     THEN BEGIN
+
+                    //### Bestandszeile
+                    InsertItemInventoryLine(AdvancedInventoryInformation_RTT,
+                                            Item_LT."No.",
+                                            ColoursAssigned_LT."Colour Code",
+                                            SizeRunsAssigned_LT."Size Run",
+                                            NextEntryNo_L,
+                                            ItemVariant_LTT,
+                                            Item_LT);
+
+                    //### Bestandszeilen pro Lagerort
+                    InsertLocationInventoryLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, ItemVariant_LTT, Item_LT);
+
+                    //### VK-Aufträge
+                    InsertSalesOrderLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Bestellungen
+                    InsertPurchaseOrderLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Avise
+                    InsertAdviceLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Montage Verbrauch
+                    InsertAssemblyConsumptionLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Montage Zugang:
+                    InsertAssemblyOutputLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Umlagerungsausgang:
+                    InsertTransferShipmentLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Umlagerungseingang:
+                    InsertTransferReceiptLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Produktion Zugang
+                    InsertProductionOutput(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+
+                    //### Produktion Verbrauch
+                    InsertProductionConsumption(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                  END;
+
+                UNTIL SizeRunsAssigned_LT.NEXT = 0;
+              END;
+            UNTIL ColoursAssigned_LT.NEXT = 0;
+          END;
+
+        UNTIL Item_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      AdvancedInventoryInformation_RTT.RESET;
+      IF AdvancedInventoryInformation_RTT.FINDFIRST THEN;
+
+      ConvertToDate2Friday(AdvancedInventoryInformation_RTT);
+
+      //### 2. Durchlauf: Umsortieren und Einfügen von Leerzeilen, Summenzeilen, theoret. Beständen, etc.
+      ResortTempTable(AdvancedInventoryInformation_RTT, GroupLocations_P);
+    END;
+
+    PROCEDURE CalculateInventory@71016(LocationFilter_P@71000 : Text[100];ItemNo_P@71001 : Code[20];Variant_P@71002 : Code[10];VAR Quantity_R@71004 : Decimal);
+    VAR
+      FashionStat_LT@71800 : Record 5079260;
+      ItemVariant_LT@71801 : Record 5401;
+      InventoryPerLocation_LQ@5079200 : Query 5232711;
+    BEGIN
+      CLEAR(Quantity_R);
+      CLEAR(InventoryPerLocation_LQ);
+      InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,ItemNo_P);
+      InventoryPerLocation_LQ.SETRANGE(Variant_Filter,Variant_P);
+      InventoryPerLocation_LQ.SETFILTER(Location_Filter,LocationFilter_P);
+      InventoryPerLocation_LQ.OPEN;
+      WHILE InventoryPerLocation_LQ.READ DO
+        Quantity_R += InventoryPerLocation_LQ.InventoryQty_Sum;
+
+      //STATT:
+      {
+      CLEAR(Quantity_R);
+
+      FashionStat_LT.RESET;
+
+      IF LocationFilter_P <> '' THEN
+        FashionStat_LT.SETFILTER(LocFT, LocationFilter_P);
+
+      IF ItemNo_P <> '' THEN
+        FashionStat_LT.SETRANGE(ItemFT, ItemNo_P);
+
+      IF ItemVariant_LT.GET(ItemNo_P, Variant_P) THEN  BEGIN
+        FashionStat_LT.SETRANGE(SizeRunFT, ItemVariant_LT."Size Run");
+        FashionStat_LT.SETRANGE(SizeFT, ItemVariant_LT.Size);
+        FashionStat_LT.SETRANGE(ColourFT, ItemVariant_LT.Colour);
+        FashionStat_LT.CALCFIELDS("Inventory Quantity");
+        Quantity_R := FashionStat_LT."Inventory Quantity";
+      END ELSE BEGIN
+        Quantity_R := 0;
+      END;
+      }
+    END;
+
+    PROCEDURE CalculateSalesQuantity@71024(Location_P@71008 : Code[10];DocumentNo_P@71007 : Code[20];ItemNo_P@71001 : Code[20];Variant_P@71002 : Code[10];StartDate_P@71006 : Date;EndDate_P@71005 : Date;VAR Quantity_R@71004 : Decimal);
+    VAR
+      AdvancedInvInformationSO_LQ@71003 : Query 5407631;
+    BEGIN
+      CLEAR(Quantity_R);
+      CLEAR(AdvancedInvInformationSO_LQ);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationSO_LQ.SETRANGE(Location_Code_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationSO_LQ.SETRANGE(Document_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationSO_LQ.SETRANGE(No_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationSO_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationSO_LQ.SETRANGE(Shipment_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationSO_LQ.SETFILTER(Shipment_Date, '>=%1', StartDate_P);
+        END;
+      END;
+      AdvancedInvInformationSO_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+
+      AdvancedInvInformationSO_LQ.OPEN;
+      WHILE AdvancedInvInformationSO_LQ.READ DO
+        Quantity_R += AdvancedInvInformationSO_LQ.Outstanding_Quantity_Base;
+      AdvancedInvInformationSO_LQ.CLOSE;
+    END;
+
+    PROCEDURE CalculatePurchaseQuantity@71032(Location_P@71008 : Code[10];DocumentNo_P@71007 : Code[20];ItemNo_P@71001 : Code[20];Variant_P@71002 : Code[10];StartDate_P@71006 : Date;EndDate_P@71005 : Date;VAR Quantity_R@71004 : Decimal);
+    VAR
+      AdvancedInvInformationPO_LQ@71003 : Query 5407630;
+    BEGIN
+      CLEAR(Quantity_R);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationPO_LQ.SETRANGE(Location_Code_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationPO_LQ.SETRANGE(Document_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationPO_LQ.SETRANGE(No_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationPO_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationPO_LQ.SETRANGE(Expected_Receipt_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationPO_LQ.SETFILTER(Expected_Receipt_Date, '>=%1', StartDate_P);
+        END;
+      END;
+      AdvancedInvInformationPO_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+
+      AdvancedInvInformationPO_LQ.OPEN;
+      WHILE AdvancedInvInformationPO_LQ.READ DO
+        Quantity_R += AdvancedInvInformationPO_LQ.Outstanding_Quantity_Base;
+      AdvancedInvInformationPO_LQ.CLOSE;
+    END;
+
+    PROCEDURE CalculateAdviceQuantity@5079208(Location_P@71008 : Code[10];DocumentNo_P@71007 : Code[20];ItemNo_P@71001 : Code[20];Variant_P@71002 : Code[10];StartDate_P@71006 : Date;EndDate_P@71005 : Date;VAR Quantity_R@71004 : Decimal);
+    VAR
+      AdvancedInvInformationAD_LQ@71003 : Query 5407635;
+    BEGIN
+      CLEAR(Quantity_R);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationAD_LQ.SETRANGE(Location_Code_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationAD_LQ.SETRANGE(Document_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationAD_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationAD_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationAD_LQ.SETRANGE(Expected_Receipt_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationAD_LQ.SETFILTER(Expected_Receipt_Date, '>=%1', StartDate_P);
+        END;
+      END;
+      AdvancedInvInformationAD_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+
+      AdvancedInvInformationAD_LQ.OPEN;
+      WHILE AdvancedInvInformationAD_LQ.READ DO
+        Quantity_R += AdvancedInvInformationAD_LQ.Outstanding_Quantity_Base;
+      AdvancedInvInformationAD_LQ.CLOSE;
+    END;
+
+    PROCEDURE CalculateProductionOutputQuantity@5079202(Location_P@71008 : Code[10];DocumentNo_P@71007 : Code[20];ItemNo_P@71001 : Code[20];Variant_P@71002 : Code[10];StartDate_P@71006 : Date;EndDate_P@71005 : Date;VAR Quantity_R@71004 : Decimal);
+    VAR
+      AdvancedInvInformationPRO_LQ@71003 : Query 5407636;
+    BEGIN
+      CLEAR(Quantity_R);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationPRO_LQ.SETRANGE(Location_Code_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationPRO_LQ.SETRANGE(ProdOrderNo_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationPRO_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationPRO_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationPRO_LQ.SETRANGE(Due_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationPRO_LQ.SETFILTER(Due_Date, '>=%1', StartDate_P);
+        END;
+      END;
+      AdvancedInvInformationPRO_LQ.SETFILTER(RemainingQtyBase_Filter, '>0');
+
+      AdvancedInvInformationPRO_LQ.OPEN;
+      WHILE AdvancedInvInformationPRO_LQ.READ DO
+        Quantity_R += AdvancedInvInformationPRO_LQ.RemainingQtyBase;
+      AdvancedInvInformationPRO_LQ.CLOSE;
+    END;
+
+    PROCEDURE CalculateProductionConsumptionQuantity@5079204(Location_P@71008 : Code[10];DocumentNo_P@71007 : Code[20];ItemNo_P@71001 : Code[20];Variant_P@71002 : Code[10];StartDate_P@71006 : Date;EndDate_P@71005 : Date;VAR Quantity_R@71004 : Decimal);
+    VAR
+      AdvancedInvInformationPRL_LQ@71003 : Query 5407637;
+    BEGIN
+      CLEAR(Quantity_R);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationPRL_LQ.SETRANGE(Location_Code_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationPRL_LQ.SETRANGE(Prod_Order_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationPRL_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationPRL_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationPRL_LQ.SETRANGE(Due_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationPRL_LQ.SETFILTER(Due_Date, '>=%1', StartDate_P);
+        END;
+      END;
+      AdvancedInvInformationPRL_LQ.SETFILTER(RemainingQtyBase_Filter, '>0');
+
+      AdvancedInvInformationPRL_LQ.OPEN;
+      WHILE AdvancedInvInformationPRL_LQ.READ DO
+        Quantity_R += AdvancedInvInformationPRL_LQ.Remaining_Qty_Base;
+      AdvancedInvInformationPRL_LQ.CLOSE;
+    END;
+
+    PROCEDURE "###InsertLines###"@71005();
+    BEGIN
+    END;
+
+    PROCEDURE InsertItemInventoryLine@71007(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;ItemNo_P@71002 : Code[20];Colour_P@71003 : Code[10];SizeRun_P@71004 : Code[10];VAR NextEntryNo_P@71001 : Integer;VAR ItemVariant_PTT@71800 : Record 5401;Item_PT@71801 : Record 27);
+    VAR
+      Text001_L@71006 : TextConst 'DEU=Bestand für Farbe %1 %2;ENU=Inventory for colour %1 %2';
+    BEGIN
+      AdvancedInventoryInformation_RTT.INIT;
+      AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_P;
+      NextEntryNo_P += 1;
+      AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::Inventory;
+      AdvancedInventoryInformation_RTT.Indentation := 0;
+      AdvancedInventoryInformation_RTT."Item No." := ItemNo_P;
+      AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
+      AdvancedInventoryInformation_RTT."Item Description" := GetItemDescription(AdvancedInventoryInformation_RTT);
+      AdvancedInventoryInformation_RTT.Colour := Colour_P;
+      AdvancedInventoryInformation_RTT."Colour Text" := GetColourText(AdvancedInventoryInformation_RTT);
+      AdvancedInventoryInformation_RTT."Size Run" := SizeRun_P;
+      AdvancedInventoryInformation_RTT.Text :=
+        SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
+        + STRSUBSTNO(Text001_L, AdvancedInventoryInformation_RTT.Colour, AdvancedInventoryInformation_RTT."Colour Text");
+
+      InsertDateInformation(AdvancedInventoryInformation_RTT, WORKDATE);
+
+      InsertVariants(AdvancedInventoryInformation_RTT, ItemVariant_PTT);
+
+      //### Hauptzeile merken u.a. wegen Varianten RecRef
+      CopyMainInventoryLineInformations(AdvancedInventoryInformation_RTT);
+
+      InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+      AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Inventory;
+      AdvancedInventoryInformation_RTT.INSERT;
+    END;
+
+    PROCEDURE InsertLocationInventoryLines@71008(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71001 : Integer;VAR ItemVariant_PTT@71800 : TEMPORARY Record 5401;Item_PT@71801 : Record 27) : Boolean;
+    VAR
+      Text001_L@71003 : TextConst 'DEU=Lagerorte;ENU=Locations';
+      Text002_L@71006 : TextConst 'DEU=Bestand auf Lagerort %1 %2;ENU=Inventory for location %1 %2';
+      Location_LT@71007 : Record 14;
+      LineCreated_L@71002 : Boolean;
+    BEGIN
+      Location_LT.RESET;
+      IF LocationFilter_G <> '' THEN
+        Location_LT.SETFILTER(Code, LocationFilter_G);
+      IF Location_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF CheckIfInventoryForLocationExist(Location_LT.Code, ItemVariant_PTT) THEN BEGIN
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::Location;
+            AdvancedInventoryInformation_RTT.Indentation := 1;
+            AdvancedInventoryInformation_RTT."Item No." := ItemVariant_PTT."Item No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
+            AdvancedInventoryInformation_RTT."Location Code" := Location_LT.Code;
+            AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
+                                                     + STRSUBSTNO(Text002_L, Location_LT.Code, Location_LT.Name);
+            InsertDateInformation(AdvancedInventoryInformation_RTT, WORKDATE);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Location;
+            AdvancedInventoryInformation_RTT.INSERT;
+            IF NOT LineCreated_L THEN
+              LineCreated_L := TRUE;
+          END;
+        UNTIL Location_LT.NEXT = 0;
+      END;
+
+      EXIT(LineCreated_L);
+    END;
+
+    PROCEDURE InsertSalesOrderLines@71015(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71001 : Integer;Item_PT@71801 : Record 27;GroupLocations_P@71802 : Boolean) : Boolean;
+    VAR
+      Location_LT@71008 : Record 14;
+    BEGIN
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertSalesOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertSalesOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertSalesOrderLinesDetail@71884(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationSO_LQ@71805 : Query 5407631;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Auftrag %2 - %3;ENU=%1 - Sales Order %2 - %3';
+      xDate_L@71807 : Date;
+    BEGIN
+      IF CheckIfSalesQuantityExist(LocationFilter_P,
+                                   AdvancedInventoryInformation_GTT."Item No.",
+                                   AdvancedInventoryInformation_GTT.Colour,
+                                   AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationSO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+        AdvancedInvInformationSO_LQ.SETRANGE(No_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationSO_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationSO_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationSO_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+        AdvancedInvInformationSO_LQ.OPEN;
+
+        WHILE AdvancedInvInformationSO_LQ.READ DO BEGIN
+
+          IF (xDocumentNo_L <> AdvancedInvInformationSO_LQ.Document_No)
+            OR (xDate_L <> AdvancedInvInformationSO_LQ.Shipment_Date)  THEN
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationSO_LQ.Document_No;
+            xDate_L := AdvancedInvInformationSO_LQ.Shipment_Date;
+
+            //### Auftragsdetails:
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationSO_LQ.Location_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationSO_LQ.Document_No;
+            AdvancedInventoryInformation_RTT."Order Type (variable)" := AdvancedInvInformationSO_LQ.Order_Type_variable;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationSO_LQ.Shipment_Date;
+            AdvancedInventoryInformation_RTT."Option Order" := AdvancedInvInformationSO_LQ.Option_Order;
+              AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + STRSUBSTNO(Text001_L,
+                                                                                                             AdvancedInvInformationSO_LQ.Order_Type_variable,
+                                                                                                             AdvancedInvInformationSO_LQ.Document_No,
+                                                                                                             GetCustomerName(AdvancedInvInformationSO_LQ.Sell_to_Customer_No));
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationSO_LQ.Shipment_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertPurchaseOrderLines@71019(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71001 : Integer;Item_PT@71801 : Record 27;GroupLocations_P@71802 : Boolean) : Boolean;
+    VAR
+      Location_LT@71008 : Record 14;
+    BEGIN
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertPurchaseOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertPurchaseOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertPurchaseOrderLinesDetail@71878(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationPO_LQ@71805 : Query 5407630;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Bestellung %2 - %3;ENU=%1 - Purchase Order %2 - %3';
+      xDate_L@71807 : Date;
+    BEGIN
+      //### Detailzeilen EK-Bestellungen:
+
+      IF CheckIfPurchaseQuantityExist(LocationFilter_P,
+                                      AdvancedInventoryInformation_GTT."Item No.",
+                                      AdvancedInventoryInformation_GTT.Colour,
+                                      AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationPO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+        AdvancedInvInformationPO_LQ.SETRANGE(No_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationPO_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationPO_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationPO_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+        AdvancedInvInformationPO_LQ.OPEN;
+
+        WHILE AdvancedInvInformationPO_LQ.READ DO BEGIN
+          IF (xDocumentNo_L <> AdvancedInvInformationPO_LQ.Document_No)
+            OR (xDate_L <> AdvancedInvInformationPO_LQ.Expected_Receipt_Date) THEN
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationPO_LQ.Document_No;
+            xDate_L := AdvancedInvInformationPO_LQ.Expected_Receipt_Date;
+
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationPO_LQ.Location_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationPO_LQ.Document_No;
+            AdvancedInventoryInformation_RTT."Order Type (variable)" := AdvancedInvInformationPO_LQ.Order_Type_variable;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationPO_LQ.Expected_Receipt_Date;
+            AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + STRSUBSTNO(Text001_L,
+                                                                                                                 AdvancedInvInformationPO_LQ.Order_Type_variable,
+                                                                                                                 AdvancedInvInformationPO_LQ.Document_No,
+                                                                                                                 AdvancedInvInformationPO_LQ.Buy_from_Vendor_No,
+                                                                                                                 GetVendorName(AdvancedInvInformationPO_LQ.Buy_from_Vendor_No));
+
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationPO_LQ.Expected_Receipt_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertAdviceLines@5079201(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71001 : Integer;Item_PT@71801 : Record 27;GroupLocations_P@71802 : Boolean) : Boolean;
+    VAR
+      Location_LT@71008 : Record 14;
+    BEGIN
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertAdviceLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertAdviceLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertAdviceLinesDetail@5079200(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationAD_LQ@71805 : Query 5407635;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Avis %2 - %3;ENU=%1 - Advice %2 - %3';
+      xDate_L@71807 : Date;
+    BEGIN
+      //### Detailzeilen EK-Bestellungen:
+      IF CheckIfAdviceQuantityExist(LocationFilter_P,
+                                    AdvancedInventoryInformation_GTT."Item No.",
+                                    AdvancedInventoryInformation_GTT.Colour,
+                                    AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationAD_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+        AdvancedInvInformationAD_LQ.SETRANGE(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationAD_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationAD_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationAD_LQ.SETFILTER(OutstQtyBase_Filter, '>0');
+        AdvancedInvInformationAD_LQ.OPEN;
+
+        WHILE AdvancedInvInformationAD_LQ.READ DO BEGIN
+          IF (xDocumentNo_L <> AdvancedInvInformationAD_LQ.Document_No)
+            OR (xDate_L <> AdvancedInvInformationAD_LQ.Expected_Receipt_Date) THEN
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationAD_LQ.Document_No;
+            xDate_L := AdvancedInvInformationAD_LQ.Expected_Receipt_Date;
+
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Advice Order Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAD_LQ.Location_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationAD_LQ.Document_No;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationAD_LQ.Expected_Receipt_Date;
+            AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + STRSUBSTNO(Text001_L,
+                                                                                                                 AdvancedInvInformationAD_LQ.Order_Type_variable,
+                                                                                                                 AdvancedInvInformationAD_LQ.Document_No,
+                                                                                                                 AdvancedInvInformationAD_LQ.Buy_from_Vendor_No,
+                                                                                                                 GetVendorName(AdvancedInvInformationAD_LQ.Buy_from_Vendor_No));
+
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationAD_LQ.Expected_Receipt_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertProductionOutput@5079207(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71001 : Integer;Item_PT@71801 : Record 27;GroupLocations_P@71802 : Boolean) : Boolean;
+    VAR
+      Location_LT@71008 : Record 14;
+    BEGIN
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertProductionOutputDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertProductionOutputDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertProductionOutputDetail@5079206(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationPRO_LQ@71805 : Query 5407636;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Produktionszugang %2 - %3;ENU=%1 - Prod.Output %2 - %3';
+      xDate_L@71807 : Date;
+    BEGIN
+      //### Detailzeilen FA Zugang:
+      IF CheckIfProductionOutputQuantityExist(LocationFilter_P,
+                                              AdvancedInventoryInformation_GTT."Item No.",
+                                              AdvancedInventoryInformation_GTT.Colour,
+                                              AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationPRO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+        AdvancedInvInformationPRO_LQ.SETRANGE(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationPRO_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationPRO_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationPRO_LQ.SETFILTER(RemainingQtyBase_Filter, '>0');
+        AdvancedInvInformationPRO_LQ.OPEN;
+
+        WHILE AdvancedInvInformationPRO_LQ.READ DO BEGIN
+          IF (xDocumentNo_L <> AdvancedInvInformationPRO_LQ.Prod_Order_No)
+            OR (xDate_L <> AdvancedInvInformationPRO_LQ.Due_Date) THEN
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationPRO_LQ.Prod_Order_No;
+            xDate_L := AdvancedInvInformationPRO_LQ.Due_Date;
+
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Production Output Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationPRO_LQ.Location_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationPRO_LQ.Prod_Order_No;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationPRO_LQ.Due_Date;
+            AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + STRSUBSTNO(Text001_L,
+                                                                                                                 '',
+                                                                                                                 AdvancedInvInformationPRO_LQ.Prod_Order_No,
+                                                                                                                 '',
+                                                                                                                 GetVendorName(''));
+
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationPRO_LQ.Due_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertProductionConsumption@5079214(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71001 : Integer;Item_PT@71801 : Record 27;GroupLocations_P@71802 : Boolean) : Boolean;
+    VAR
+      Location_LT@71008 : Record 14;
+    BEGIN
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertProductionConsumptionDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertProductionConsumptionDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertProductionConsumptionDetail@5079213(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationPRL_LQ@71805 : Query 5407637;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Produktionszugang %2 - %3;ENU=%1 - Prod.Output %2 - %3';
+      xDate_L@71807 : Date;
+    BEGIN
+      //### Detailzeilen FA Verbrauch:
+      IF CheckIfProductionConsumptionQuantityExist(LocationFilter_P,
+                                                    AdvancedInventoryInformation_GTT."Item No.",
+                                                    AdvancedInventoryInformation_GTT.Colour,
+                                                    AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationPRL_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+        AdvancedInvInformationPRL_LQ.SETRANGE(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationPRL_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationPRL_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationPRL_LQ.SETFILTER(RemainingQtyBase_Filter, '>0');
+        AdvancedInvInformationPRL_LQ.OPEN;
+
+        WHILE AdvancedInvInformationPRL_LQ.READ DO BEGIN
+          IF (xDocumentNo_L <> AdvancedInvInformationPRL_LQ.Prod_Order_No)
+            OR (xDate_L <> AdvancedInvInformationPRL_LQ.Due_Date) THEN
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationPRL_LQ.Prod_Order_No;
+            xDate_L := AdvancedInvInformationPRL_LQ.Due_Date;
+
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationPRL_LQ.Location_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationPRL_LQ.Prod_Order_No;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationPRL_LQ.Due_Date;
+            AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + STRSUBSTNO(Text001_L,
+                                                                                                                 '',
+                                                                                                                 AdvancedInvInformationPRL_LQ.Prod_Order_No,
+                                                                                                                 '',
+                                                                                                                 GetVendorName(''));
+
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationPRL_LQ.Due_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertAssemblyConsumptionLines@71803(VAR AdvancedInventoryInformation_RTT@71801 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71800 : Integer;Item_PT@71813 : Record 27;GroupLocations_P@71809 : Boolean) : Boolean;
+    VAR
+      Location_LT@71808 : Record 14;
+    BEGIN
+      //Assembly Lines
+      IF GroupLocations_P THEN BEGIN
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertAssemblyConsumptionLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertAssemblyConsumptionLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertAssemblyConsumptionLinesDetail@71854(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationAC_LQ@71805 : Query 5407632;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Montage;ENU=%1 - Assembly comsumption';
+    BEGIN
+      //### Montageverbrauch Detailzeilen
+
+      IF CheckIfAssemblyConsumptionQuantityExist(LocationFilter_P,
+                                                AdvancedInventoryInformation_GTT."Item No.",
+                                                AdvancedInventoryInformation_GTT.Colour,
+                                                AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationAC_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+        AdvancedInvInformationAC_LQ.SETRANGE(No_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationAC_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationAC_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationAC_LQ.SETFILTER(Remaining_Quantity_Filter, '>0');
+        AdvancedInvInformationAC_LQ.OPEN;
+        WHILE AdvancedInvInformationAC_LQ.READ DO BEGIN
+          IF (xDocumentNo_L <> AdvancedInvInformationAC_LQ.Document_No) THEN BEGIN
+            xDocumentNo_L := AdvancedInvInformationAC_LQ.Document_No;
+
+            //### Montagedetails
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAC_LQ.Location_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationAC_LQ.Document_No;
+
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationAC_LQ.Due_Date;
+            AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
+                                                       + STRSUBSTNO(Text001_L,AdvancedInvInformationAC_LQ.Document_No);
+
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationAC_LQ.Due_Date);
+
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertAssemblyOutputLines@71825(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71001 : Integer;Item_PT@71801 : Record 27;GroupLocations_P@71800 : Boolean) : Boolean;
+    VAR
+      Location_LT@71008 : Record 14;
+    BEGIN
+      //Assembly Header
+
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertAssemblyOutputLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertAssemblyOutputLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertAssemblyOutputLinesDetail@71839(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationAO_LQ@71805 : Query 5407633;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Montagezugang;ENU=%1 - Assembly Output';
+      xDate_L@71807 : Date;
+    BEGIN
+      //### Montagezugänge
+
+      IF CheckIfAssemblyOutputQuantityExist(LocationFilter_P,
+                                            AdvancedInventoryInformation_GTT."Item No.",
+                                            AdvancedInventoryInformation_GTT.Colour,
+                                            AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationAO_LQ.SETFILTER(Location_Code_Filter, LocationFilter_P);
+        AdvancedInvInformationAO_LQ.SETRANGE(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationAO_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationAO_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationAO_LQ.SETFILTER(Remaining_Quantity_Filter, '>0');
+        AdvancedInvInformationAO_LQ.OPEN;
+
+        WHILE AdvancedInvInformationAO_LQ.READ DO BEGIN
+
+          IF (xDocumentNo_L <> AdvancedInvInformationAO_LQ.Document_No)
+            OR (xDate_L <> AdvancedInvInformationAO_LQ.Due_Date) THEN
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationAO_LQ.Document_No;
+            xDate_L := AdvancedInvInformationAO_LQ.Due_Date;
+
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAO_LQ.Location_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationAO_LQ.Document_No;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationAO_LQ.Due_Date;
+            AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
+                                                       + STRSUBSTNO(Text001_L, AdvancedInvInformationAO_LQ.Document_No);
+
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationAO_LQ.Due_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertTransferShipmentLines@71801(VAR AdvancedInventoryInformation_RTT@71801 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71800 : Integer;Item_PT@71813 : Record 27;GroupLocations_P@71814 : Boolean) : Boolean;
+    VAR
+      Location_LT@71808 : Record 14;
+    BEGIN
+      //Umlagerungsausgänge
+
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertTransferShipmentLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertTransferShipmentLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertTransferShipmentLinesDetail@71820(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71800 : Record 27;LocationFilter_P@71804 : Text[100]);
+    VAR
+      AdvancedInvInformationTR_LQ@71805 : Query 5407634;
+      xDocumentNo_L@71806 : Code[20];
+      Text001_L@71807 : TextConst 'DEU=%1 - Umlagerungsausgang;ENU=%1 - Transfer Shipment';
+      xDate_L@71801 : Date;
+    BEGIN
+      //### Funktion erstellt nur Detailzeilen (mit KW und Belegnummern); die Summenzeilen werden erst später eingefügt
+      IF CheckIfTransferShipmentQuantityExist(LocationFilter_P,
+                                              AdvancedInventoryInformation_GTT."Item No.",
+                                              AdvancedInventoryInformation_GTT.Colour,
+                                              AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationTR_LQ.SETFILTER(From_Location_Filter, LocationFilter_P);
+        AdvancedInvInformationTR_LQ.SETRANGE(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationTR_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationTR_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationTR_LQ.SETFILTER(Outstanding_Quantity_Filter, '>0');
+        AdvancedInvInformationTR_LQ.OPEN;
+
+        WHILE AdvancedInvInformationTR_LQ.READ DO BEGIN
+
+          IF (xDocumentNo_L <> AdvancedInvInformationTR_LQ.Document_No)
+            OR (xDate_L <> AdvancedInvInformationTR_LQ.Shipment_Date) THEN
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationTR_LQ.Document_No;
+            xDate_L := AdvancedInvInformationTR_LQ.Shipment_Date;
+
+            //### Detailzeilen (Belege):
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationTR_LQ.Transfer_from_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationTR_LQ.Document_No;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationTR_LQ.Shipment_Date;
+              AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
+                                                       + STRSUBSTNO(Text001_L, AdvancedInvInformationTR_LQ.Document_No);
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationTR_LQ.Shipment_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertTransferReceiptLines@71802(VAR AdvancedInventoryInformation_RTT@71801 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71800 : Integer;Item_PT@71813 : Record 27;GroupLocations_P@71814 : Boolean) : Boolean;
+    VAR
+      Location_LT@71808 : Record 14;
+    BEGIN
+      //Umlagerungseingänge
+
+      IF GroupLocations_P THEN BEGIN
+
+        //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
+        Location_LT.RESET;
+        IF LocationFilter_G <> '' THEN
+          Location_LT.SETFILTER(Code, LocationFilter_G);
+
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            InsertTransferReceiptLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
+          UNTIL Location_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        //### ohne Lagerortgruppierung:
+        InsertTransferReceiptLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertTransferReceiptLinesDetail@71831(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;Item_PT@71801 : Record 27;LocationFilter_P@71800 : Text[100]);
+    VAR
+      AdvancedInvInformationTR_LQ@71805 : Query 5407634;
+      xDocumentNo_L@71804 : Code[20];
+      Text001_L@71806 : TextConst 'DEU=%1 - Umlagerungseingang;ENU=%1 - Transfer Receipt';
+      xDate_L@71807 : Date;
+    BEGIN
+      //### Funktion erstellt nur Detailzeilen (mit KW und Belegnummern);
+      IF CheckIfTransferReceiptQuantityExist(LocationFilter_P,
+                                             AdvancedInventoryInformation_GTT."Item No.",
+                                             AdvancedInventoryInformation_GTT.Colour,
+                                             AdvancedInventoryInformation_GTT."Size Run") THEN BEGIN
+        AdvancedInvInformationTR_LQ.SETFILTER(To_Location_Filter, LocationFilter_P);
+        AdvancedInvInformationTR_LQ.SETRANGE(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
+        AdvancedInvInformationTR_LQ.SETRANGE(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
+        AdvancedInvInformationTR_LQ.SETRANGE(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+        AdvancedInvInformationTR_LQ.SETFILTER(Outstanding_Quantity_Filter, '>0');
+        AdvancedInvInformationTR_LQ.OPEN;
+
+        WHILE AdvancedInvInformationTR_LQ.READ DO BEGIN
+
+          IF (xDocumentNo_L <> AdvancedInvInformationTR_LQ.Document_No)
+            OR (xDate_L <> AdvancedInvInformationTR_LQ.Shipment_Date) THEN        //### BEDAV SCH ASH 160413
+          BEGIN
+            xDocumentNo_L := AdvancedInvInformationTR_LQ.Document_No;
+            xDate_L := AdvancedInvInformationTR_LQ.Shipment_Date;                 //### BEDAV SCH ASH 160413
+
+            //### Detailzeilen (Belege):
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+            AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+            NextEntryNo_R += 1;
+            AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt Detail";
+            AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
+            AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
+            AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
+            AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
+            AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
+            AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationTR_LQ.Transfer_to_Code;
+            AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationTR_LQ.Document_No;
+            AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationTR_LQ.Shipment_Date;
+              AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
+                                                       + STRSUBSTNO(Text001_L, AdvancedInvInformationTR_LQ.Document_No);
+            InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationTR_LQ.Shipment_Date);
+            InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+            AdvancedInventoryInformation_RTT.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertEmptyLine@1140011(VAR AdvancedInventoryInformation_RTT@71003 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71000 : Integer;Indented_P@71004 : Boolean);
+    VAR
+      Text001_L@71001 : TextConst 'DEU=----------;ENU=----------';
+      Text002_L@71002 : TextConst 'DEU=------------------------;ENU=------------------------';
+    BEGIN
+      EXIT;   //### BEDAV SCH ASH 151210 : deaktiviert
+
+      AdvancedInventoryInformation_RTT.INIT;
+      AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+      NextEntryNo_R += 1;
+      AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::Separator;
+      AdvancedInventoryInformation_RTT."Item No." := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+      AdvancedInventoryInformation_RTT."Item Description" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+      AdvancedInventoryInformation_RTT.Colour := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+      AdvancedInventoryInformation_RTT."Colour Text" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+      AdvancedInventoryInformation_RTT."Size Run" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+      AdvancedInventoryInformation_RTT."Item Layout" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+
+      AdvancedInventoryInformation_RTT."Document No." := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+      AdvancedInventoryInformation_RTT."Location Code" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+
+      IF Indented_P THEN
+        AdvancedInventoryInformation_RTT.Indentation := 1;
+      AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text002_L;
+      AdvancedInventoryInformation_RTT."Total Quantity" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 1" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 2" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 3" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 4" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 5" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 6" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 7" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 8" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 9" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 10" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 11" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 12" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 13" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 14" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 15" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 16" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 17" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 18" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 19" := Text001_L;
+      AdvancedInventoryInformation_RTT."Value 20" := Text001_L;
+
+      AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Separator;
+
+      AdvancedInventoryInformation_RTT.INSERT;
+    END;
+
+    PROCEDURE InsertVariants@71003(VAR AdvancedInventoryInformation_RTT@71005 : TEMPORARY Record 5079282;VAR ItemVariant_PTT@71800 : Record 5401);
+    VAR
+      ItemVariant_LT@71004 : Record 5401;
+      RecordRef_LRR@71003 : RecordRef;
+      FieldRef_LFR@71001 : FieldRef;
+      FieldCounter_L@71000 : Integer;
+    BEGIN
+      ItemVariant_PTT.RESET;
+      ItemVariant_PTT.SETCURRENTKEY("Item No.", Colour, "Size Run", "Sequence Size");
+      IF ItemVariant_PTT.FINDSET THEN BEGIN
+        RecordRef_LRR.GETTABLE(AdvancedInventoryInformation_RTT);
+        FieldCounter_L := 1;
+        REPEAT
+          FieldRef_LFR := RecordRef_LRR.FIELD(100 + FieldCounter_L);
+          FieldRef_LFR.VALUE(ItemVariant_PTT.Code);
+          FieldCounter_L := FieldCounter_L + 1;
+        UNTIL (ItemVariant_PTT.NEXT = 0) OR (FieldCounter_L = 20);
+        RecordRef_LRR.SETTABLE(AdvancedInventoryInformation_RTT);
+      END;
+    END;
+
+    PROCEDURE InsertDateInformation@71010(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282;Date_P@71001 : Date);
+    VAR
+      NewDate_L@71800 : Date;
+    BEGIN
+      IF Date_P <> 0D THEN BEGIN
+        AdvancedInventoryInformation_RTT."From Date" := CALCDATE('<-CW>',Date_P);
+        AdvancedInventoryInformation_RTT."To Date" := CALCDATE('<CW>',Date_P);
+        AdvancedInventoryInformation_RTT."Calendar Week" := DATE2DWY(Date_P,2);
+        AdvancedInventoryInformation_RTT."Calendar Year" := DATE2DWY(Date_P,3);
+
+        //### KW-Gruppierung für Sortierung (alte Belege müssen in kommender KW angezeigt werden):
+        IF WORKDATE <= Date_P THEN BEGIN
+          //### Belegdatum liegt in Zukunft: normale Einsortierung in die KW:
+          AdvancedInventoryInformation_RTT."Calendar Week Sorting" := AdvancedInventoryInformation_RTT."Calendar Week";
+          AdvancedInventoryInformation_RTT."Calendar Year Sorting" := AdvancedInventoryInformation_RTT."Calendar Year";
+        END ELSE BEGIN
+          //### Belegdatum liegt in Vergangenheit: Einsortierung kommende KW (Basis: WORKDATE):
+          NewDate_L := CALCDATE('<+CW>', WORKDATE);
+          AdvancedInventoryInformation_RTT."Calendar Week Sorting" := DATE2DWY(NewDate_L, 2);
+          AdvancedInventoryInformation_RTT."Calendar Year Sorting" := DATE2DWY(NewDate_L, 3);
+
+          //### Summenzeilen für alte Belege : alles bis Ende der akt. KW:
+          AdvancedInventoryInformation_RTT."From Date" := 0D;
+          AdvancedInventoryInformation_RTT."To Date" := NewDate_L;
+        END;
+      END ELSE BEGIN
+        AdvancedInventoryInformation_RTT."From Date" := Date_P;
+        AdvancedInventoryInformation_RTT."To Date" := Date_P;
+        AdvancedInventoryInformation_RTT."Calendar Week" := 0;
+        AdvancedInventoryInformation_RTT."Calendar Year" := 0;
+      END;
+    END;
+
+    PROCEDURE InsertQuantityInformation@71018(VAR AdvancedInventoryInformation_RTT@71000 : TEMPORARY Record 5079282);
+    VAR
+      Quantity_L@71004 : Decimal;
+      TotalQuantity_L@71005 : Decimal;
+      RecordRef_LRR@71003 : RecordRef;
+      FieldCounter_L@71002 : Integer;
+      FieldRef_LFR@71001 : FieldRef;
+      TextVar_L@71800 : Text;
+    BEGIN
+      RecordRef_LRR.GETTABLE(AdvancedInventoryInformation_RTT);
+      FieldCounter_L := 1;
+      REPEAT
+        FieldRef_LFR := RecordRef_LRR.FIELD(100 + FieldCounter_L);
+        IF FORMAT(FieldRef_LFR.VALUE) <> '' THEN BEGIN
+
+          TextVar_L := FORMAT(FieldRef_LFR.VALUE);
+
+          CASE AdvancedInventoryInformation_RTT."Line Type" OF
+            AdvancedInventoryInformation_RTT."Line Type"::Inventory:
+              BEGIN
+                CalculateInventory(LocationFilter_G,
+                                   AdvancedInventoryInformation_RTT."Item No.",
+                                   FORMAT(FieldRef_LFR.VALUE),
+                                   Quantity_L);
+
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::Location:
+              BEGIN
+                CalculateInventory(AdvancedInventoryInformation_RTT."Location Code",
+                                   AdvancedInventoryInformation_RTT."Item No.",
+                                   FORMAT(FieldRef_LFR.VALUE),
+                                   Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Sales Order":
+              BEGIN
+                CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                       '',
+                                       AdvancedInventoryInformation_RTT."Item No.",
+                                       FORMAT(FieldRef_LFR.VALUE),
+                                       AdvancedInventoryInformation_RTT."From Date",
+                                       AdvancedInventoryInformation_RTT."To Date",
+                                       Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail":
+              BEGIN
+                CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                       AdvancedInventoryInformation_RTT."Document No.",
+                                       AdvancedInventoryInformation_RTT."Item No.",
+                                       FORMAT(FieldRef_LFR.VALUE),
+                                       AdvancedInventoryInformation_RTT."From Date",
+                                       AdvancedInventoryInformation_RTT."To Date",
+                                       Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order":
+              BEGIN
+                CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                          '',
+                                          AdvancedInventoryInformation_RTT."Item No.",
+                                          FORMAT(FieldRef_LFR.VALUE),
+                                          AdvancedInventoryInformation_RTT."From Date",
+                                          AdvancedInventoryInformation_RTT."To Date",
+                                          Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order Detail":
+              BEGIN
+                CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                          AdvancedInventoryInformation_RTT."Document No.",
+                                          AdvancedInventoryInformation_RTT."Item No.",
+                                          FORMAT(FieldRef_LFR.VALUE),
+                                          AdvancedInventoryInformation_RTT."From Date",
+                                          AdvancedInventoryInformation_RTT."To Date",
+                                          Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output":
+              BEGIN
+                CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                '',
+                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                FORMAT(FieldRef_LFR.VALUE),
+                                                AdvancedInventoryInformation_RTT."From Date",
+                                                AdvancedInventoryInformation_RTT."To Date",
+                                                Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output Detail":
+              BEGIN
+                CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                AdvancedInventoryInformation_RTT."Document No.",
+                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                FORMAT(FieldRef_LFR.VALUE),
+                                                AdvancedInventoryInformation_RTT."From Date",
+                                                AdvancedInventoryInformation_RTT."To Date",
+                                                Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment":
+              BEGIN
+                CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                  '',
+                                                  AdvancedInventoryInformation_RTT."Item No.",
+                                                  FORMAT(FieldRef_LFR.VALUE),
+                                                  AdvancedInventoryInformation_RTT."From Date",
+                                                  AdvancedInventoryInformation_RTT."To Date",
+                                                  Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail":
+              BEGIN
+                CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                  AdvancedInventoryInformation_RTT."Document No.",
+                                                  AdvancedInventoryInformation_RTT."Item No.",
+                                                  FORMAT(FieldRef_LFR.VALUE),
+                                                  AdvancedInventoryInformation_RTT."From Date",
+                                                  AdvancedInventoryInformation_RTT."To Date",
+                                                  Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt":
+              BEGIN
+                CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                 '',
+                                                 AdvancedInventoryInformation_RTT."Item No.",
+                                                 FORMAT(FieldRef_LFR.VALUE),
+                                                 AdvancedInventoryInformation_RTT."From Date",
+                                                 AdvancedInventoryInformation_RTT."To Date",
+                                                 Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt Detail":
+              BEGIN
+                CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                 AdvancedInventoryInformation_RTT."Document No.",
+                                                 AdvancedInventoryInformation_RTT."Item No.",
+                                                 FORMAT(FieldRef_LFR.VALUE),
+                                                 AdvancedInventoryInformation_RTT."From Date",
+                                                 AdvancedInventoryInformation_RTT."To Date",
+                                                 Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.":
+              BEGIN
+                CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                             '',
+                                                             AdvancedInventoryInformation_RTT."Item No.",
+                                                             FORMAT(FieldRef_LFR.VALUE),
+                                                             AdvancedInventoryInformation_RTT."From Date",
+                                                             AdvancedInventoryInformation_RTT."To Date",
+                                                             Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail":
+              BEGIN
+                CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                             AdvancedInventoryInformation_RTT."Document No.",
+                                                             AdvancedInventoryInformation_RTT."Item No.",
+                                                             FORMAT(FieldRef_LFR.VALUE),
+                                                             AdvancedInventoryInformation_RTT."From Date",
+                                                             AdvancedInventoryInformation_RTT."To Date",
+                                                             Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Advice Order":
+              BEGIN
+                CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                        '',
+                                        AdvancedInventoryInformation_RTT."Item No.",
+                                        FORMAT(FieldRef_LFR.VALUE),
+                                        AdvancedInventoryInformation_RTT."From Date",
+                                        AdvancedInventoryInformation_RTT."To Date",
+                                        Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Advice Order Detail":
+              BEGIN
+                CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                        AdvancedInventoryInformation_RTT."Document No.",
+                                        AdvancedInventoryInformation_RTT."Item No.",
+                                        FORMAT(FieldRef_LFR.VALUE),
+                                        AdvancedInventoryInformation_RTT."From Date",
+                                        AdvancedInventoryInformation_RTT."To Date",
+                                        Quantity_L);
+              END;
+
+            AdvancedInventoryInformation_RTT."Line Type"::"Production Output":
+              BEGIN
+                CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                  '',
+                                                  AdvancedInventoryInformation_RTT."Item No.",
+                                                  FORMAT(FieldRef_LFR.VALUE),
+                                                  AdvancedInventoryInformation_RTT."From Date",
+                                                  AdvancedInventoryInformation_RTT."To Date",
+                                                  Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Production Output Detail":
+              BEGIN
+                CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                  AdvancedInventoryInformation_RTT."Document No.",
+                                                  AdvancedInventoryInformation_RTT."Item No.",
+                                                  FORMAT(FieldRef_LFR.VALUE),
+                                                  AdvancedInventoryInformation_RTT."From Date",
+                                                  AdvancedInventoryInformation_RTT."To Date",
+                                                  Quantity_L);
+              END;
+
+            AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption":
+              BEGIN
+                CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                      '',
+                                                      AdvancedInventoryInformation_RTT."Item No.",
+                                                      FORMAT(FieldRef_LFR.VALUE),
+                                                      AdvancedInventoryInformation_RTT."From Date",
+                                                      AdvancedInventoryInformation_RTT."To Date",
+                                                      Quantity_L);
+              END;
+            AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail":
+              BEGIN
+                CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                        AdvancedInventoryInformation_RTT."Document No.",
+                                                        AdvancedInventoryInformation_RTT."Item No.",
+                                                        FORMAT(FieldRef_LFR.VALUE),
+                                                        AdvancedInventoryInformation_RTT."From Date",
+                                                        AdvancedInventoryInformation_RTT."To Date",
+                                                        Quantity_L);
+              END;
+          END;
+
+          //bei abgehenden Mengen '-' davorsetzen
+          CASE AdvancedInventoryInformation_RTT."Line Type" OF
+            AdvancedInventoryInformation_RTT."Line Type"::"Sales Order",
+            AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail",
+            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment",
+            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail",
+            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.",
+            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail",
+            AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption",
+            AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail":
+            BEGIN
+              Quantity_L := -Quantity_L;
+            END;
+          END;
+
+          FieldRef_LFR := RecordRef_LRR.FIELD(200 + FieldCounter_L);
+          IF Quantity_L <> 0 THEN
+            FieldRef_LFR.VALUE(Quantity_L)
+          ELSE
+            FieldRef_LFR.VALUE('');
+
+          TotalQuantity_L := TotalQuantity_L + Quantity_L;
+        END;
+
+        FieldCounter_L := FieldCounter_L + 1;
+      UNTIL FieldCounter_L = 20;
+      RecordRef_LRR.SETTABLE(AdvancedInventoryInformation_RTT);
+
+      IF TotalQuantity_L <> 0 THEN
+        AdvancedInventoryInformation_RTT."Total Quantity" := FORMAT(TotalQuantity_L)
+      ELSE
+        AdvancedInventoryInformation_RTT."Total Quantity" := '';
+    END;
+
+    LOCAL PROCEDURE InsertTotalLine@71814(VAR AdvancedInventoryInformation_RTT@71803 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71802 : Integer;LocationCode_P@71804 : Code[10];VAR AdvancedInventoryInformationDetail_PTT@71812 : TEMPORARY Record 5079282);
+    VAR
+      Text001_L@71801 : TextConst 'DEU=Umlagerungsausgang KW %1 %2;ENU=Transfer Shipment CW %1 %2';
+      Text002_L@71807 : TextConst 'DEU=Umlagerungseingang KW %1 %2;ENU=Transfer Receipt CW %1 %2';
+      Text_L@71810 : Text;
+      Text003_L@71808 : TextConst 'DEU=Montagezugang KW %1 %2;ENU=Assembly Output CW %1 %2';
+      Text005_L@71811 : TextConst 'DEU=Montageverbrauch KW %1 %2;ENU=Assembly comsumption CW %1 %2';
+      Text006_L@71800 : TextConst 'DEU=Bestellungen KW %1 %2;ENU=Purchase Orders CW %1 %2';
+      Text007_L@71805 : TextConst 'DEU=Aufträge KW %1 %2;ENU=Sales Orders CW %1 %2';
+      Text008_L@5079200 : TextConst 'DEU=Avis KW %1 %2';
+      Text009_L@5079201 : TextConst 'DEU=Prod. Zugang KW %1 %2';
+      Text010_L@5079202 : TextConst 'DEU=Prod. Verbrauch KW %1 %2';
+    BEGIN
+      //### Funktion erstellt nur Kopfzeile (mit KW und Zeilenart) zu bereits vorhandenen Detailzeilen
+
+      AdvancedInventoryInformation_RTT.INIT;
+      AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+
+      //### anhand der übergebenen Detailzeile die entsprechende Zeilenart der Summenzeile auswählen:
+      CASE AdvancedInventoryInformationDetail_PTT."Line Type" OF
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Sales Order Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Sales Order";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Purchase Order Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Purchase Order";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Output Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Output";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Shipment Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Shipment";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Receipt Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Receipt";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Cons. Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Cons.";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Advice Order Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Advice Order";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Output Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Output";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Consumption Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Consumption";
+        AdvancedInventoryInformationDetail_PTT."Line Type"::"Advice Order Detail" :
+          AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Advice Order";
+
+        ELSE
+          EXIT;   //### Abbruch wenn andere Zeile (Separator, Bestand, etc.)
+      END;
+
+      AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+      NextEntryNo_R += 1;
+
+      AdvancedInventoryInformation_RTT.Indentation := GetIndentationTotalLines();
+      AdvancedInventoryInformation_RTT."Item No." := AdvancedInventoryInformationDetail_PTT."Item No.";
+      AdvancedInventoryInformation_RTT."Vendor No." := AdvancedInventoryInformationDetail_PTT."Vendor No."; //BEDAV SCH BL 15.01.2016
+      AdvancedInventoryInformation_RTT."Item No. 2" := AdvancedInventoryInformationDetail_PTT."Item No. 2";
+      AdvancedInventoryInformation_RTT."Location Code" := LocationCode_P;       //### leer oder Lagerort (bei Lagerortgruppierung)
+      AdvancedInventoryInformation_RTT."Size Run" := AdvancedInventoryInformationDetail_PTT."Size Run";
+      AdvancedInventoryInformation_RTT.Colour := AdvancedInventoryInformationDetail_PTT.Colour;
+      AdvancedInventoryInformation_RTT."Variant 1" := AdvancedInventoryInformationDetail_PTT."Variant 1";
+      AdvancedInventoryInformation_RTT."Variant 2" := AdvancedInventoryInformationDetail_PTT."Variant 2";
+      AdvancedInventoryInformation_RTT."Variant 3" := AdvancedInventoryInformationDetail_PTT."Variant 3";
+      AdvancedInventoryInformation_RTT."Variant 4" := AdvancedInventoryInformationDetail_PTT."Variant 4";
+      AdvancedInventoryInformation_RTT."Variant 5" := AdvancedInventoryInformationDetail_PTT."Variant 5";
+      AdvancedInventoryInformation_RTT."Variant 6" := AdvancedInventoryInformationDetail_PTT."Variant 6";
+      AdvancedInventoryInformation_RTT."Variant 7" := AdvancedInventoryInformationDetail_PTT."Variant 7";
+      AdvancedInventoryInformation_RTT."Variant 8" := AdvancedInventoryInformationDetail_PTT."Variant 8";
+      AdvancedInventoryInformation_RTT."Variant 9" := AdvancedInventoryInformationDetail_PTT."Variant 9";
+      AdvancedInventoryInformation_RTT."Variant 10" := AdvancedInventoryInformationDetail_PTT."Variant 10";
+      AdvancedInventoryInformation_RTT."Variant 11" := AdvancedInventoryInformationDetail_PTT."Variant 11";
+      AdvancedInventoryInformation_RTT."Variant 12" := AdvancedInventoryInformationDetail_PTT."Variant 12";
+      AdvancedInventoryInformation_RTT."Variant 13" := AdvancedInventoryInformationDetail_PTT."Variant 13";
+      AdvancedInventoryInformation_RTT."Variant 14" := AdvancedInventoryInformationDetail_PTT."Variant 14";
+      AdvancedInventoryInformation_RTT."Variant 15" := AdvancedInventoryInformationDetail_PTT."Variant 15";
+      AdvancedInventoryInformation_RTT."Variant 16" := AdvancedInventoryInformationDetail_PTT."Variant 16";
+      AdvancedInventoryInformation_RTT."Variant 17" := AdvancedInventoryInformationDetail_PTT."Variant 17";
+      AdvancedInventoryInformation_RTT."Variant 18" := AdvancedInventoryInformationDetail_PTT."Variant 18";
+      AdvancedInventoryInformation_RTT."Variant 19" := AdvancedInventoryInformationDetail_PTT."Variant 19";
+      AdvancedInventoryInformation_RTT."Variant 20" := AdvancedInventoryInformationDetail_PTT."Variant 20";
+
+
+      InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInventoryInformationDetail_PTT."Activity Date");
+
+      //### dyn. Beschreibung:
+      CASE AdvancedInventoryInformation_RTT."Line Type" OF
+        AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment" : Text_L := Text001_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt" : Text_L := Text002_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output" : Text_L := Text003_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons." : Text_L := Text005_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order" : Text_L := Text006_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Sales Order" : Text_L := Text007_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Advice Order" : Text_L := Text008_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Production Output" : Text_L := Text009_L;
+        AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption" : Text_L := Text010_L;
+
+      END;
+
+      //### KW und Jahr aus Sortierfeldern übernehmen (wichtig für alte Belege --> kommen in Folgewoche der aktuellen KW):
+      AdvancedInventoryInformation_RTT."Calendar Week" := AdvancedInventoryInformation_RTT."Calendar Week Sorting";
+      AdvancedInventoryInformation_RTT."Calendar Year" := AdvancedInventoryInformation_RTT."Calendar Year Sorting";
+
+      AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) +
+            STRSUBSTNO(Text_L, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
+
+      InsertQuantityInformation(AdvancedInventoryInformation_RTT);
+      AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Total;
+      AdvancedInventoryInformation_RTT.INSERT;
+    END;
+
+    LOCAL PROCEDURE CalculateAssemblyConsumptionQuantity@71818(Location_P@71806 : Code[10];DocumentNo_P@71805 : Code[20];ItemNo_P@71804 : Code[20];Variant_P@71803 : Code[10];StartDate_P@71802 : Date;EndDate_P@71801 : Date;VAR Quantity_R@71800 : Decimal);
+    VAR
+      AdvancedInvInformationAC_LQ@71807 : Query 5407632;
+    BEGIN
+      //Mengen Montageverbrauch
+      CLEAR(Quantity_R);
+      CLEAR(AdvancedInvInformationAC_LQ);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationAC_LQ.SETRANGE(Location_Code_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationAC_LQ.SETRANGE(Document_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationAC_LQ.SETRANGE(No_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationAC_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationAC_LQ.SETRANGE(Due_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationAC_LQ.SETFILTER(Due_Date, '>=%1', StartDate_P);
+        END;
+      END;
+
+      AdvancedInvInformationAC_LQ.SETFILTER(Remaining_Quantity_Filter, '>0');
+
+      AdvancedInvInformationAC_LQ.OPEN;
+      WHILE AdvancedInvInformationAC_LQ.READ DO
+        Quantity_R += AdvancedInvInformationAC_LQ.Remaining_Quantity;
+      AdvancedInvInformationAC_LQ.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CalculateAssemblyOutputQuantity@71809(Location_P@71807 : Code[10];DocumentNo_P@71806 : Code[20];ItemNo_P@71805 : Code[20];Variant_P@71804 : Code[10];StartDate_P@71803 : Date;EndDate_P@71802 : Date;VAR Quantity_R@71801 : Decimal);
+    VAR
+      AdvancedInvInformationAO_LQ@71800 : Query 5407633;
+    BEGIN
+      CLEAR(Quantity_R);
+      CLEAR(AdvancedInvInformationAO_LQ);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationAO_LQ.SETFILTER(Location_Code_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationAO_LQ.SETRANGE(Document_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationAO_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationAO_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationAO_LQ.SETRANGE(Due_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationAO_LQ.SETFILTER(Due_Date, '>=%1', StartDate_P);
+        END;
+      END;
+      AdvancedInvInformationAO_LQ.SETFILTER(Remaining_Quantity_Filter, '>0');
+
+      AdvancedInvInformationAO_LQ.OPEN;
+      WHILE AdvancedInvInformationAO_LQ.READ DO
+        Quantity_R += AdvancedInvInformationAO_LQ.Remaining_Quantity;
+      AdvancedInvInformationAO_LQ.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CalculateTransferShipmentQuantity@71810(Location_P@71806 : Code[10];DocumentNo_P@71805 : Code[20];ItemNo_P@71804 : Code[20];Variant_P@71803 : Code[10];StartDate_P@71802 : Date;EndDate_P@71801 : Date;VAR Quantity_R@71800 : Decimal);
+    VAR
+      AdvancedInvInformationTR_LQ@71807 : Query 5407634;
+    BEGIN
+      CLEAR(Quantity_R);
+      CLEAR(AdvancedInvInformationTR_LQ);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(From_Location_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(Document_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationTR_LQ.SETRANGE(Shipment_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationTR_LQ.SETFILTER(Shipment_Date, '>=%1', StartDate_P);
+        END;
+      END;
+      AdvancedInvInformationTR_LQ.SETFILTER(Outstanding_Quantity_Filter, '>0');
+
+      AdvancedInvInformationTR_LQ.OPEN;
+      WHILE AdvancedInvInformationTR_LQ.READ DO
+        Quantity_R += AdvancedInvInformationTR_LQ.Outstanding_Quantity;
+      AdvancedInvInformationTR_LQ.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CalculateTransferReceiptQuantity@71811(Location_P@71806 : Code[10];DocumentNo_P@71805 : Code[20];ItemNo_P@71804 : Code[20];Variant_P@71803 : Code[10];StartDate_P@71802 : Date;EndDate_P@71801 : Date;VAR Quantity_R@71800 : Decimal);
+    VAR
+      AdvancedInvInformationTR_LQ@71807 : Query 5407634;
+    BEGIN
+      CLEAR(Quantity_R);
+      CLEAR(AdvancedInvInformationTR_LQ);
+
+      IF Location_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(To_Location_Filter, Location_P);
+
+      IF DocumentNo_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(Document_No_Filter, DocumentNo_P);
+
+      IF ItemNo_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(ItemNo_Filter, ItemNo_P);
+
+      IF Variant_P <> '' THEN
+        AdvancedInvInformationTR_LQ.SETRANGE(Variant_Code_Filter, Variant_P);
+
+      IF EndDate_P <> 0D THEN BEGIN
+        AdvancedInvInformationTR_LQ.SETRANGE(Shipment_Date, StartDate_P, EndDate_P);
+      END ELSE BEGIN
+        IF StartDate_P <> 0D THEN BEGIN
+          AdvancedInvInformationTR_LQ.SETFILTER(Shipment_Date, '>=%1', StartDate_P);
+        END;
+      END;
+
+      AdvancedInvInformationTR_LQ.OPEN;
+      WHILE AdvancedInvInformationTR_LQ.READ DO
+        Quantity_R += (AdvancedInvInformationTR_LQ.Outstanding_Quantity + AdvancedInvInformationTR_LQ.Qty_in_Transit);
+
+      AdvancedInvInformationTR_LQ.CLOSE;
+    END;
+
+    PROCEDURE OpenDocument@71800(VAR AdvancedInventoryInformation_PTT@71800 : TEMPORARY Record 5079282);
+    VAR
+      AssemblyHeader_LT@71801 : Record 900;
+      SalesHeader_LT@71802 : Record 36;
+      PurchaseHeader_LT@71803 : Record 38;
+      TransferHeader_LT@71805 : Record 5740;
+      ProductionOrder_LT@5079200 : Record 5405;
+      AdviceHeader_LT@5079201 : Record 5079418;
+    BEGIN
+      IF AdvancedInventoryInformation_PTT."Document No." = '' THEN
+        EXIT;
+
+      CASE AdvancedInventoryInformation_PTT."Line Type" OF
+        //### Montagezugang,
+          AdvancedInventoryInformation_PTT."Line Type"::"Assembly Output Detail",
+          AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail",
+          AdvancedInventoryInformation_PTT."Line Type"::"16" :
+          BEGIN
+            AssemblyHeader_LT.RESET;
+            AssemblyHeader_LT.GET(AssemblyHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
+            AssemblyHeader_LT.SETRECFILTER;
+            PAGE.RUN(PAGE::"Assembly Order", AssemblyHeader_LT);
+          END;
+
+        //### VK-Auftrag:
+        AdvancedInventoryInformation_PTT."Line Type"::"Sales Order Detail" :
+          BEGIN
+            SalesHeader_LT.RESET;
+            SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
+            SalesHeader_LT.SETRECFILTER;
+            PAGE.RUN(PAGE::"Fashion Sales Order", SalesHeader_LT);
+          END;
+
+        //### EK-Bestellung:
+        AdvancedInventoryInformation_PTT."Line Type"::"Purchase Order Detail" :
+          BEGIN
+            PurchaseHeader_LT.RESET;
+            PurchaseHeader_LT.GET(PurchaseHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
+            PurchaseHeader_LT.SETRECFILTER;
+            PAGE.RUN(PAGE::"Fashion Purchase Order", PurchaseHeader_LT);
+          END;
+
+        //### Montageverbrauch:
+        AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail":
+          BEGIN
+            //### BEDAV SCH ASH 151126 : PA statt MA:
+      //      AssemblyHeader_LT.RESET;
+      //      AssemblyHeader_LT.GET(AssemblyHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
+      //      AssemblyHeader_LT.SETRECFILTER;
+      //      PAGE.RUN(PAGE::"Assembly Order", AssemblyHeader_LT);
+            //### ...BEDAV SCH ASH 151126
+          END;
+
+        //### Umlagerung (Eingang + Ausgang):
+        AdvancedInventoryInformation_PTT."Line Type"::"Transfer Shipment Detail",
+        AdvancedInventoryInformation_PTT."Line Type"::"Transfer Receipt Detail" :
+          BEGIN
+            TransferHeader_LT.RESET;
+            TransferHeader_LT.GET(AdvancedInventoryInformation_PTT."Document No.");
+            TransferHeader_LT.SETRECFILTER;
+            PAGE.RUN(PAGE::"Transfer Order", TransferHeader_LT);
+          END;
+
+        //### Produktion:
+        AdvancedInventoryInformation_PTT."Line Type"::"Production Consumption",
+        AdvancedInventoryInformation_PTT."Line Type"::"Production Consumption Detail",
+        AdvancedInventoryInformation_PTT."Line Type"::"Production Output",
+        AdvancedInventoryInformation_PTT."Line Type"::"Production Output Detail":
+          BEGIN
+            ProductionOrder_LT.RESET;
+            ProductionOrder_LT.SETRANGE("No.",AdvancedInventoryInformation_PTT."Document No.");
+            ProductionOrder_LT.FINDFIRST;
+            PAGE.RUN(PAGE::"Firm Planned Prod. Order", ProductionOrder_LT);
+          END;
+
+        //### Avise
+        AdvancedInventoryInformation_PTT."Line Type"::"Advice Order Detail":
+          BEGIN
+            AdviceHeader_LT.RESET;
+            AdviceHeader_LT.GET(AdvancedInventoryInformation_PTT."Document No.");
+            AdviceHeader_LT.SETRECFILTER;
+            PAGE.RUN(PAGE::Advice, AdviceHeader_LT);
+          END;
+      END;
+    END;
+
+    PROCEDURE CallFromOrderProposalLine@71816(OrderProposalLine_PT@71800 : Record 5232711);
+    VAR
+      AdvancedInventoryInformation_LP@71801 : Page 5232691;
+    BEGIN
+      CLEAR(AdvancedInventoryInformation_LP);
+      AdvancedInventoryInformation_LP.SetItemFilter(OrderProposalLine_PT."Item No.");
+      AdvancedInventoryInformation_LP.SetColourFilter(OrderProposalLine_PT.Colour);
+      AdvancedInventoryInformation_LP.RUN;
+    END;
+
+    LOCAL PROCEDURE ResortTempTable@71817(VAR AdvancedInventoryInformation_RTT@71800 : TEMPORARY Record 5079282;GroupLocations_P@71803 : Boolean);
+    VAR
+      Location_LT@71806 : Record 14;
+      AdvancedInvInfo_LTT@71801 : TEMPORARY Record 5079282;
+      LastLine_LTT@71804 : TEMPORARY Record 5079282;
+      TheoreticalInventory_LTT@71805 : TEMPORARY Record 5079282;
+      NewEntryNo_L@71802 : Integer;
+    BEGIN
+      AdvancedInvInfo_LTT.RESET;
+      AdvancedInvInfo_LTT.DELETEALL;
+
+      //### temp. Arbeitstabelle erstellen:
+      AdvancedInventoryInformation_RTT.RESET;
+      IF AdvancedInventoryInformation_RTT.FINDSET() THEN BEGIN
+        REPEAT
+          AdvancedInvInfo_LTT.INIT;
+          AdvancedInvInfo_LTT.TRANSFERFIELDS(AdvancedInventoryInformation_RTT);
+
+          //fehlerhafte Lagerorte rausschmeißen:
+          IF Location_LT.GET(AdvancedInventoryInformation_RTT."Location Code") OR
+            (AdvancedInventoryInformation_RTT."Line Type 2" IN
+              [AdvancedInventoryInformation_RTT."Line Type 2"::Inventory, AdvancedInventoryInformation_RTT."Line Type 2"::Location]) THEN
+            AdvancedInvInfo_LTT.INSERT;
+
+        UNTIL AdvancedInventoryInformation_RTT.NEXT = 0;
+      END;
+
+      //### Zieltabelle leeren:
+      AdvancedInventoryInformation_RTT.RESET;
+      AdvancedInventoryInformation_RTT.DELETEALL;
+
+
+      //### Zieltabelle wieder füllen mit neuer Sortierung/Gruppierung/etc. :
+      AdvancedInvInfo_LTT.RESET;
+
+      NewEntryNo_L := 0;
+
+
+      //### getrennte Verarbeitung für Ansicht mit und ohne Lagerortgruppierung:
+      IF GroupLocations_P THEN BEGIN
+
+      //################################
+      //### mit Lagerortgruppierung: ###
+      //################################
+        AdvancedInvInfo_LTT.SETCURRENTKEY("Item No.", Colour, "Size Run", "Location Code", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
+
+        IF AdvancedInvInfo_LTT.FINDSET() THEN BEGIN
+          REPEAT
+            NewEntryNo_L += 1;
+
+            //### th. Bestand:
+            //### wenn KW-Wechsel :
+            //### - wenn letzte Zeile eine Detailzeile war, dann theor. Bestand einfügen
+            //### - sonst: theor. Bestand zurücksetzen
+            IF (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") OR
+                (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") OR
+                (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) THEN BEGIN
+              IF (LastLine_LTT."Line Type 2" = LastLine_LTT."Line Type 2"::Detail) THEN BEGIN
+                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, TRUE);
+              END;
+            END;
+
+            //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
+            IF (AdvancedInvInfo_LTT."Item No." <> LastLine_LTT."Item No.") OR
+                (AdvancedInvInfo_LTT.Colour <> LastLine_LTT.Colour) OR
+                (AdvancedInvInfo_LTT."Size Run" <> LastLine_LTT."Size Run") THEN BEGIN
+              InitTheoreticalInventoryLine(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+            END;
+
+            //### bei Lagerortwechsel :
+            IF (LastLine_LTT."Location Code" <> AdvancedInvInfo_LTT."Location Code") THEN BEGIN
+
+              //### Zeile für theor. Bestand initialisieren:
+              InitTheoreticalInventoryLine(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+
+              //### Leerzeile nach Bestandszeilen:
+              IF  (LastLine_LTT."Location Code" <> '') THEN BEGIN
+                InsertEmptyLine(AdvancedInventoryInformation_RTT, NewEntryNo_L, TRUE);
+              END;
+            END;
+
+            //### Summenzeilen einfügen:
+            IF  (AdvancedInvInfo_LTT."Line Type" <> LastLine_LTT."Line Type") OR
+                (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") OR
+                (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") THEN BEGIN
+
+              InsertTotalLine(AdvancedInventoryInformation_RTT,
+                              NewEntryNo_L,
+                              AdvancedInvInfo_LTT."Location Code",
+                              AdvancedInvInfo_LTT);
+            END;
+
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT.TRANSFERFIELDS(AdvancedInvInfo_LTT);
+            AdvancedInventoryInformation_RTT."Entry No." := NewEntryNo_L;
+            AdvancedInventoryInformation_RTT.INSERT;
+
+            //### theoretischen Bestand hochrechnen:
+            IF AdvancedInvInfo_LTT."Line Type 2" IN [AdvancedInvInfo_LTT."Line Type 2"::Location, AdvancedInvInfo_LTT."Line Type 2"::Detail] THEN BEGIN
+              UpdateTheorecitalInventory(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+            END;
+
+            //### letzte Zeile merken für Leerzeilen etc.:
+            LastLine_LTT := AdvancedInvInfo_LTT;
+          UNTIL AdvancedInvInfo_LTT.NEXT = 0;
+
+          //### nochmal theor. Bestand:
+          NewEntryNo_L += 1;
+          InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, TRUE);
+        END;
+
+
+      END ELSE BEGIN
+
+      //#################################
+      //### ohne Lagerortgruppierung: ###
+      //#################################
+
+        AdvancedInvInfo_LTT.SETCURRENTKEY("Item No.", Colour, "Size Run", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
+
+        IF AdvancedInvInfo_LTT.FINDSET() THEN BEGIN
+          REPEAT
+            NewEntryNo_L += 1;
+
+            //### th. Bestand:
+            //### wenn KW-Wechsel :
+            //### - wenn letzte Zeile eine Detailzeile war, dann theor. Bestand einfügen
+            //### - sonst: theor. Bestand zurücksetzen
+            IF (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") OR
+                (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") OR
+                (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) THEN BEGIN
+              IF (LastLine_LTT."Line Type 2" = LastLine_LTT."Line Type 2"::Detail) THEN BEGIN
+                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, TRUE);
+              END;
+            END;
+
+            //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
+            IF (AdvancedInvInfo_LTT."Item No." <> LastLine_LTT."Item No.") OR
+                (AdvancedInvInfo_LTT.Colour <> LastLine_LTT.Colour) OR
+                (AdvancedInvInfo_LTT."Size Run" <> LastLine_LTT."Size Run") THEN BEGIN
+              InitTheoreticalInventoryLine(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+            END;
+
+            //### Leerzeile vor Bestandszeilen:
+            IF (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) THEN
+              InsertEmptyLine(AdvancedInventoryInformation_RTT, NewEntryNo_L, TRUE);
+
+            //### Summenzeilen einfügen:
+            IF  (AdvancedInvInfo_LTT."Line Type" <> LastLine_LTT."Line Type") OR
+                (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") OR
+                (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") THEN BEGIN
+              InsertTotalLine(AdvancedInventoryInformation_RTT,
+                              NewEntryNo_L,
+                              '',
+                              AdvancedInvInfo_LTT);
+            END;
+
+            AdvancedInventoryInformation_RTT.INIT;
+            AdvancedInventoryInformation_RTT.TRANSFERFIELDS(AdvancedInvInfo_LTT);
+            AdvancedInventoryInformation_RTT."Entry No." := NewEntryNo_L;
+            AdvancedInventoryInformation_RTT.INSERT;
+
+            //### theoretischen Bestand hochrechnen:
+            IF AdvancedInvInfo_LTT."Line Type 2" IN [AdvancedInvInfo_LTT."Line Type 2"::Location, AdvancedInvInfo_LTT."Line Type 2"::Detail] THEN BEGIN
+              UpdateTheorecitalInventory(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+            END;
+
+            //### letzte Zeile merken für Leerzeilen etc.:
+            LastLine_LTT := AdvancedInvInfo_LTT;
+          UNTIL AdvancedInvInfo_LTT.NEXT = 0;
+
+          //### nochmal theor. Bestand:
+          NewEntryNo_L += 1;
+          InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, TRUE);
+        END;
+      END;
+      //### ...BEDAV SCH ASH 151124
+    END;
+
+    LOCAL PROCEDURE GetIndentationDetailLines@71822() : Integer;
+    BEGIN
+      EXIT(3);
+    END;
+
+    LOCAL PROCEDURE GetIndentationTotalLines@71824() : Integer;
+    BEGIN
+      EXIT(2);
+    END;
+
+    LOCAL PROCEDURE InitTheoreticalInventoryLine@71834(VAR TheoreticalInventoryLine_RTT@71800 : TEMPORARY Record 5079282;VAR AdvancedInventoryInformation_PTT@71801 : TEMPORARY Record 5079282);
+    BEGIN
+      //### Zeile für theoretischen Bestand initialisieren:
+      TheoreticalInventoryLine_RTT.INIT;
+      TheoreticalInventoryLine_RTT."Item No." := AdvancedInventoryInformation_PTT."Item No.";
+      TheoreticalInventoryLine_RTT."Vendor No." := AdvancedInventoryInformation_PTT."Vendor No."; //BEDAV SCH BL 15.01.2016
+      TheoreticalInventoryLine_RTT."Item No. 2" := AdvancedInventoryInformation_PTT."Item No. 2";
+      TheoreticalInventoryLine_RTT."Item Description" := AdvancedInventoryInformation_PTT."Item Description";
+      TheoreticalInventoryLine_RTT.Colour := AdvancedInventoryInformation_PTT.Colour;
+      TheoreticalInventoryLine_RTT."Colour Text" := AdvancedInventoryInformation_PTT."Colour Text";
+      TheoreticalInventoryLine_RTT."Size Run" := AdvancedInventoryInformation_PTT."Size Run";
+      TheoreticalInventoryLine_RTT."Location Code" := AdvancedInventoryInformation_PTT."Location Code";
+    END;
+
+    LOCAL PROCEDURE UpdateTheorecitalInventory@71851(VAR TheoreticalInventoryLine_RTT@71801 : TEMPORARY Record 5079282;VAR AdvancedInventoryInformation_PTT@71800 : TEMPORARY Record 5079282);
+    VAR
+      SrcRecRef_LRR@71802 : RecordRef;
+      DestRecRef_LRR@71803 : RecordRef;
+      SrcFieldRef_LFR@71804 : FieldRef;
+      DestFieldRef_LFR@71805 : FieldRef;
+      FieldCounter_L@71806 : Integer;
+      TotalQuantity_L@71807 : Decimal;
+      SrcQty_L@71809 : Decimal;
+      DestQty_L@71810 : Decimal;
+    BEGIN
+      //### Berechnung des theoretischen Bestandes:
+      SrcRecRef_LRR.GETTABLE(AdvancedInventoryInformation_PTT);
+      DestRecRef_LRR.GETTABLE(TheoreticalInventoryLine_RTT);
+      FieldCounter_L := 1;
+      TotalQuantity_L := 0;
+      REPEAT
+        SrcFieldRef_LFR := SrcRecRef_LRR.FIELD(200 + FieldCounter_L);
+        DestFieldRef_LFR := DestRecRef_LRR.FIELD(200 + FieldCounter_L);
+
+        IF NOT EVALUATE(SrcQty_L, FORMAT(SrcFieldRef_LFR.VALUE)) THEN
+          SrcQty_L := 0;
+        IF NOT EVALUATE(DestQty_L, FORMAT(DestFieldRef_LFR.VALUE)) THEN
+          DestQty_L := 0;
+
+        //### Wert addieren/subtrahieren:
+        IF SrcQty_L <> 0 THEN BEGIN
+          CASE AdvancedInventoryInformation_PTT."Line Type" OF
+
+            //### Zugänge:
+            AdvancedInventoryInformation_PTT."Line Type"::Location,
+            AdvancedInventoryInformation_PTT."Line Type"::"Purchase Order Detail",
+            AdvancedInventoryInformation_PTT."Line Type"::"Assembly Output Detail",
+            AdvancedInventoryInformation_PTT."Line Type"::"Transfer Receipt Detail" ,
+            AdvancedInventoryInformation_PTT."Line Type"::"Production Output Detail",
+            AdvancedInventoryInformation_PTT."Line Type"::"Advice Order Detail":
+              BEGIN
+                DestQty_L := DestQty_L + SrcQty_L;
+              END;
+
+            //### Abgänge:
+            AdvancedInventoryInformation_PTT."Line Type"::"Sales Order Detail",
+            AdvancedInventoryInformation_PTT."Line Type"::"Transfer Shipment Detail",
+            AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail",
+            AdvancedInventoryInformation_PTT."Line Type"::"Production Consumption Detail":
+              BEGIN
+                //Abgänge sind jetzt negativ hinterlegt, daher jetzt addieren
+                DestQty_L := DestQty_L + SrcQty_L;
+              END;
+
+            ELSE EXIT;
+          END;
+        END;
+
+        //### Menge zurückschreiben:
+        DestFieldRef_LFR := DestRecRef_LRR.FIELD(200 + FieldCounter_L);
+        IF DestQty_L <> 0 THEN
+          DestFieldRef_LFR.VALUE(DestQty_L)
+        ELSE
+          DestFieldRef_LFR.VALUE('');
+
+        TotalQuantity_L := TotalQuantity_L + DestQty_L;
+
+        FieldCounter_L += 1;
+      UNTIL FieldCounter_L = 20;
+      DestRecRef_LRR.SETTABLE(TheoreticalInventoryLine_RTT);
+
+      //### Summe:
+      IF TotalQuantity_L <> 0 THEN
+        TheoreticalInventoryLine_RTT."Total Quantity" := FORMAT(TotalQuantity_L)
+      ELSE
+        TheoreticalInventoryLine_RTT."Total Quantity" := '';
+    END;
+
+    LOCAL PROCEDURE InsertTheoreticalInventoryLine@71845(VAR AdvancedInventoryInformation_RTT@71802 : TEMPORARY Record 5079282;VAR TheoreticalInventoryLine_PTT@71803 : TEMPORARY Record 5079282;VAR LastLine_PTT@71805 : TEMPORARY Record 5079282;VAR NextEntryNo_R@71801 : Integer;Indented_P@71800 : Boolean);
+    VAR
+      Text001_L@71804 : TextConst 'DEU=Theoretischer Bestand;ENU=Theoretical Inventory';
+    BEGIN
+      //### Zeile mit theoretischem Bestand einfügen:
+
+      AdvancedInventoryInformation_RTT.INIT;
+      AdvancedInventoryInformation_RTT := TheoreticalInventoryLine_PTT;     //### Summen aus kumulierter Zeile übernehmen
+      AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
+      NextEntryNo_R += 1;
+
+      AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::TheoreticalInv;
+      AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::TheoreticalInv;
+      AdvancedInventoryInformation_RTT.Indentation := GetIndentationTotalLines();
+      AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text001_L;
+
+      AdvancedInventoryInformation_RTT."Calendar Week" := LastLine_PTT."Calendar Week Sorting";
+      AdvancedInventoryInformation_RTT."Calendar Year" := LastLine_PTT."Calendar Year Sorting";
+      AdvancedInventoryInformation_RTT."Calendar Week Sorting" := LastLine_PTT."Calendar Week Sorting";
+      AdvancedInventoryInformation_RTT."Calendar Year Sorting" := LastLine_PTT."Calendar Year Sorting";
+      AdvancedInventoryInformation_RTT."Item No." := LastLine_PTT."Item No.";
+      AdvancedInventoryInformation_RTT.Colour := LastLine_PTT.Colour;
+      AdvancedInventoryInformation_RTT."Variant 1" := LastLine_PTT."Variant 1";
+      AdvancedInventoryInformation_RTT."Variant 2" := LastLine_PTT."Variant 2";
+      AdvancedInventoryInformation_RTT."Variant 3" := LastLine_PTT."Variant 3";
+      AdvancedInventoryInformation_RTT."Variant 4" := LastLine_PTT."Variant 4";
+      AdvancedInventoryInformation_RTT."Variant 5" := LastLine_PTT."Variant 5";
+      AdvancedInventoryInformation_RTT."Variant 6" := LastLine_PTT."Variant 6";
+      AdvancedInventoryInformation_RTT."Variant 7" := LastLine_PTT."Variant 7";
+      AdvancedInventoryInformation_RTT."Variant 8" := LastLine_PTT."Variant 8";
+      AdvancedInventoryInformation_RTT."Variant 9" := LastLine_PTT."Variant 9";
+      AdvancedInventoryInformation_RTT."Variant 10" := LastLine_PTT."Variant 10";
+      AdvancedInventoryInformation_RTT."Variant 11" := LastLine_PTT."Variant 11";
+      AdvancedInventoryInformation_RTT."Variant 12" := LastLine_PTT."Variant 12";
+      AdvancedInventoryInformation_RTT."Variant 13" := LastLine_PTT."Variant 13";
+      AdvancedInventoryInformation_RTT."Variant 14" := LastLine_PTT."Variant 14";
+      AdvancedInventoryInformation_RTT."Variant 15" := LastLine_PTT."Variant 15";
+      AdvancedInventoryInformation_RTT."Variant 16" := LastLine_PTT."Variant 16";
+      AdvancedInventoryInformation_RTT."Variant 17" := LastLine_PTT."Variant 17";
+      AdvancedInventoryInformation_RTT."Variant 18" := LastLine_PTT."Variant 18";
+      AdvancedInventoryInformation_RTT."Variant 19" := LastLine_PTT."Variant 19";
+      AdvancedInventoryInformation_RTT."Variant 20" := LastLine_PTT."Variant 20";
+
+      AdvancedInventoryInformation_RTT.INSERT;
+    END;
+
+    LOCAL PROCEDURE ConvertToDate2Friday@71808(VAR AdvancedInventoryInformation_RTT@71800 : TEMPORARY Record 5079282);
+    VAR
+      DayNumber_L@71801 : Integer;
+    BEGIN
+
+      AdvancedInventoryInformation_RTT.RESET;
+      AdvancedInventoryInformation_RTT.SETFILTER("To Date",'<>%1',0D);
+      IF AdvancedInventoryInformation_RTT.FINDSET THEN BEGIN
+        REPEAT
+          DayNumber_L := DATE2DWY(AdvancedInventoryInformation_RTT."To Date",1);
+          CASE DayNumber_L OF
+            6:
+            BEGIN
+              AdvancedInventoryInformation_RTT."To Date" := CALCDATE('<-1D>',AdvancedInventoryInformation_RTT."To Date");
+              AdvancedInventoryInformation_RTT.MODIFY;
+            END;
+            7:
+            BEGIN
+              AdvancedInventoryInformation_RTT."To Date" := CALCDATE('<-2D>',AdvancedInventoryInformation_RTT."To Date");
+              AdvancedInventoryInformation_RTT.MODIFY;
+            END;
+          END;
+        UNTIL AdvancedInventoryInformation_RTT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

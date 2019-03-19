@@ -1,0 +1,86 @@
+﻿OBJECT Page 5053707 Backoffice POS Process Closing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Backoffice Kassenabschluss;
+               ENU=Backoffice POS Closing;
+               ESP=Volver Oficina de arqueo;
+               FRA=Retour encaissant Bureau haut;
+               ITA=Back Office incassare up;
+               DES=Backoffice Kassenabschluss;
+               DEA=Backoffice Kassenabschluss];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    PageType=Card;
+    OnOpenPage=VAR
+                 POSSetup_LT@1117300000 : Record 5053260;
+                 TEXT001_L@1117300001 : TextConst 'DEU=Kassenabschluss nur im Back-Office erlaubt!;ENU=POS Closing only in the ERP-System!;ESP=saldo en efectivo sólo en la oficina de apoyo permitido!;FRA=Le solde de trésorerie que dans le back-office permis!;ITA=saldo di cassa solo nel back office permesso!;DES=Kassenabschluss nur im Back-Office erlaubt!;DEA=Kassenabschluss nur im Back-Office erlaubt!';
+               BEGIN
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300010;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300011;1 ;Action    ;
+                      CaptionML=[DEU=Kassenabschluss starten;
+                                 ENU=Start POS Closing;
+                                 ESP=Comience arqueo;
+                                 FRA=Commencer à décaisser up;
+                                 ITA=Inizia incassare up;
+                                 DES=Kassenabschluss starten;
+                                 DEA=Kassenabschluss starten];
+                      Image=CostEntries;
+                      OnAction=VAR
+                                 POSFunctions_LC@1117300000 : Codeunit 5053261;
+                               BEGIN
+                                 POSFunctions_LC.CashierClosingBackoffice(CashierCode);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                CaptionML=[DEU=Kassenabschluss BackOffice;
+                           ENU=Backoffice POS Process Closing;
+                           ESP=oficina de devolución de dinero equilibrio;
+                           FRA=back office solde de trésorerie;
+                           ITA=Cash equilibrio back office;
+                           DES=Kassenabschluss Backoffice;
+                           DEA=Kassenabschluss Backoffice];
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                Name=CashierCode;
+                CaptionML=[DEU=Kassierercode;
+                           ESP=código de cajero;
+                           FRA=Code caissier;
+                           ITA=codice cassiere;
+                           DES=Kassierercode;
+                           DEA=Kassierercode];
+                SourceExpr=CashierCode }
+
+  }
+  CODE
+  {
+    VAR
+      CashierCode@1117300000 : Code[10];
+
+    BEGIN
+    END.
+  }
+}
+

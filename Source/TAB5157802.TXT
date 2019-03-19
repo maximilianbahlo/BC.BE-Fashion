@@ -1,0 +1,582 @@
+﻿OBJECT Table 5157802 OPplus Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,11;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnModify=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnDelete=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    CaptionML=[DEU=OPplus Einrichtung;
+               ENU=OPplus Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code20        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Filename Pmt. Interface File;Code80;CaptionML=[DEU=Standard- Zlg. Importdatei;
+                                                              ENU=Default Pmt. Import File] }
+    { 3   ;   ;Pmt. Import Journal Nos.;Code20    ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Zlg. Import Journalnummern;
+                                                              ENU=Pmt. Import Journal Nos.] }
+    { 4   ;   ;Consider Payment Date;Boolean      ;CaptionML=[DEU=Zahlungsdatum berücksichtigen;
+                                                              ENU=Consider Payment Date] }
+    { 5   ;   ;Allow Multiple Payment;Boolean     ;CaptionML=[DEU=Mehrfachzahlung zulassen;
+                                                              ENU=Allow Multiple Payment] }
+    { 6   ;   ;Split Posting with Ext. Appl.;Boolean;
+                                                   CaptionML=[DEU=Buchung im Erw. Ausgleich splitten;
+                                                              ENU=Split Posting with Ext. Appl.] }
+    { 7   ;   ;Limit Apply Pmt. Discount;Decimal  ;CaptionML=[DEU=Grenzwert Skontoausbuchung;
+                                                              ENU=Limit Apply Pmt. Discount] }
+    { 8   ;   ;Close Ext. Apply with Enter;Boolean;CaptionML=[DEU=Ausgleich mit Enter verlassen;
+                                                              ENU=Close Ext. Apply with Enter] }
+    { 9   ;   ;ESC equals OK in Ext. Apply;Boolean;CaptionML=[DEU=ESC wie OK im Erw. Ausgleich;
+                                                              ENU=ESC equals OK in Ext. Apply] }
+    { 10  ;   ;Pmt. Discount Tolerance Days;Integer;
+                                                   CaptionML=[DEU=Skontotoleranztage;
+                                                              ENU=Pmt. Discount Tolerance Days] }
+    { 11  ;   ;Min. Length Customer No.;Integer   ;CaptionML=[DEU=Min. Länge Debitornummer;
+                                                              ENU=Min. Length Customer No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 12  ;   ;Poole Position Cust. Doc. No.;Integer;
+                                                   CaptionML=[DEU=Deb. Belegnummer Beginn ab;
+                                                              ENU=Cust. Document No. Offset] }
+    { 13  ;   ;Valid Signs in Document;Code20     ;CaptionML=[DEU=Gültige Zeichen im Beleg;
+                                                              ENU=Valid Signs in Document] }
+    { 14  ;   ;Pmt. Discount Tolerance Amount;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF "Pmt. Discount Tolerance Amount" = 0 THEN
+                                                                  "Pmt. Discount Tolerance %" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Skontotoleranzbetrag;
+                                                              ENU=Pmt. Discount Tolerance Amount] }
+    { 15  ;   ;Color Applied Entry ;Integer       ;CaptionML=[DEU=Farbe Ausgleich gefunden;
+                                                              ENU=Color Applied Entry] }
+    { 16  ;   ;Color Local Application;Integer    ;CaptionML=[DEU=Farbe Lokaler Ausgleich;
+                                                              ENU=Color Local Apply] }
+    { 17  ;   ;Color Partial Application;Integer  ;CaptionML=[DEU=Farbe Teilausgleich;
+                                                              ENU=Color Partial Apply] }
+    { 18  ;   ;Skip Leading Zero   ;Boolean       ;CaptionML=[DEU=Führende Nullen überlesen;
+                                                              ENU=Skip Leading Zero] }
+    { 19  ;   ;Min. Length Vendor No.;Integer     ;CaptionML=[DEU=Min. Länge Kreditornummer;
+                                                              ENU=Min. Length Vendor No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 20  ;   ;Post Pmt. Sum       ;Boolean       ;CaptionML=[DEU=Zlg. Summe buchen;
+                                                              ENU=Post Pmt. Sum] }
+    { 21  ;   ;Text Pmt. Application Posting;Text30;
+                                                   CaptionML=[DEU=Text Ausgleichsbuchung Zahlung;
+                                                              ENU=Text Pmt. Application Posting] }
+    { 22  ;   ;Text Balance Posting;Text30        ;CaptionML=[DEU=Text Saldobuchung;
+                                                              ENU=Text Balance Posting] }
+    { 23  ;   ;Text Pmt. Sum Posting;Text30       ;CaptionML=[DEU=Text Summenbuchung Zlg.;
+                                                              ENU=Text Pmt. Sum Posting] }
+    { 24  ;   ;Text Rounding Posting;Text30       ;CaptionML=[DEU=Text Rundungsbuchung;
+                                                              ENU=Text Rounding Posting] }
+    { 25  ;   ;Text Application Posting;Text30    ;CaptionML=[DEU=Text Ausgleichsbuchung;
+                                                              ENU=Text Application Posting] }
+    { 26  ;   ;Delete Import File  ;Option        ;CaptionML=[DEU=Import File löschen;
+                                                              ENU=Delete Import File];
+                                                   OptionCaptionML=[DEU=Fragen,Ja,Nein;
+                                                                    ENU=Ask,Yes,No];
+                                                   OptionString=Ask,Yes,No }
+    { 27  ;   ;Poole Pos. Cust. Ext. Doc. No.;Integer;
+                                                   CaptionML=[DEU=Ext. Deb. Belegnummer Beginn ab;
+                                                              ENU=Ext. Cust. Document No. Offset] }
+    { 28  ;   ;Analyze Cust. Doc. No.;Boolean     ;InitValue=Yes;
+                                                   CaptionML=[DEU=Debitor Belegnr. analysieren;
+                                                              ENU=Analyze Customer Doc. No.] }
+    { 29  ;   ;Analyze Cust. Ext. Doc. No.;Boolean;InitValue=No;
+                                                   CaptionML=[DEU=Debitor Ext. Belegnr. analysieren;
+                                                              ENU=Analyze Customer Ext. Doc. No.] }
+    { 30  ;   ;Analyze Vend. Doc. No.;Boolean     ;InitValue=No;
+                                                   CaptionML=[DEU=Kreditor Belegnr. analysieren;
+                                                              ENU=Analyze Vendor Doc. No.] }
+    { 31  ;   ;Analyze Vend. Ext. Doc. No.;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=Kreditor Ext. Belegnr. analysieren;
+                                                              ENU=Analyze Ext. Vendor Doc. No.] }
+    { 32  ;   ;Min. Length Customer Doc. No.;Integer;
+                                                   CaptionML=[DEU=Min. Länge Debitor Belegnr.;
+                                                              ENU=Min. Length Customer Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 33  ;   ;Min. Length Vendor Doc. No.;Integer;CaptionML=[DEU=Min. Länge Kreditor Belegnr.;
+                                                              ENU=Min. Length Vendor Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 34  ;   ;Min. Length Cust. Ext. Doc.;Integer;CaptionML=[DEU=Min. Länge Debitor Ext. Belegnr.;
+                                                              ENU=Min. Length Customer Ext. Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 35  ;   ;Min. Length Vendor Ext. Doc.;Integer;
+                                                   CaptionML=[DEU=Min. Länge Kreditor Ext. Belegnr.;
+                                                              ENU=Min. Length Vendor Ext. Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 36  ;   ;Use Appl. Texts in Single App.;Boolean;
+                                                   CaptionML=[DEU=Ausgleichstexte bei Einzelausgleich verwenden;
+                                                              ENU=Use Appl. Texts in Single Application] }
+    { 37  ;   ;Dim. for Pmt. Disc. Corr.;Option   ;InitValue=Gen. Jnl. Line (if empty VAT Entry);
+                                                   CaptionML=[DEU=Dimension für Skontokorrektur;
+                                                              ENU=Dimensions for Pmt. Disc. Corr.];
+                                                   OptionCaptionML=[DEU=MWST. Posten,Fibu Buch.-Blattzeile (immer),Nicht leere Fibu Buch.-Blattzeile,Sachkonto (immer),Fibu Buch.-Blattzeile (wenn MWSt Posten leer),Sachkonto (wenn MWSt Posten leer);
+                                                                    ENU=VAT Entries,Gen. Jnl. Line (Always),Not Empty Gen. Jnl. Line,G/L Account (Always),Gen. Jnl. Line (if empty VAT Entry),G/L Account (if empty VAT Entry)];
+                                                   OptionString=VAT Entries,Gen. Jnl. Line (Always),Not Empty Gen. Jnl. Line,G/L Account (Always),Gen. Jnl. Line (if empty VAT Entry),G/L Account (if empty VAT Entry) }
+    { 38  ;   ;Dim. for Apply Line Details;Option ;CaptionML=[DEU=Dimension für Ausgleichsdetailposten;
+                                                              ENU=Dim. for Apply Line Details];
+                                                   OptionCaptionML=[DEU=Fibu Buch.-Blattzeile,Ausgeglichener Posten,Nicht leere Fibu Buch.-Blattzeile;
+                                                                    ENU=Gen. Jnl. Line,Applied Entry,Not Empty Gen. Jnl. Line];
+                                                   OptionString=Gen. Jnl. Line,Applied Entry,Not Empty Gen. Jnl. Line }
+    { 39  ;   ;Analyze Customer Bank Acc. No.;Boolean;
+                                                   CaptionML=[DEU=Debitor Bankverbindung analysieren;
+                                                              ENU=Analyze Customer Bank Acc. No.] }
+    { 40  ;   ;Analyze Vendor Bank Acc. No.;Boolean;
+                                                   CaptionML=[DEU=Kreditor Bankverbindung analysieren;
+                                                              ENU=Analyze Vendor Bank Acc. No.] }
+    { 41  ;   ;Bank Import Interface;Code20       ;TableRelation="CSV Port" WHERE (BankImport=CONST(Yes));
+                                                   CaptionML=[DEU=Standardschnittstelle;
+                                                              ENU=Default Interface] }
+    { 42  ;   ;MT940 Import Path   ;Text100       ;OnValidate=BEGIN
+                                                                IF STRLEN("MT940 Import Path") > 0 THEN BEGIN
+                                                                  IF COPYSTR("MT940 Import Path",STRLEN("MT940 Import Path"),1) <> '\' THEN
+                                                                    "MT940 Import Path" := "MT940 Import Path" + '\';
+                                                                  IF "MT940 Import Path" = "MT940 Backup Path" THEN
+                                                                    ERROR(Text5157803,FIELDCAPTION("MT940 Import Path"),FIELDCAPTION("MT940 Backup Path"));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Importpfad  MT940;
+                                                              ENU=MT940 Import Path] }
+    { 43  ;   ;MT940 Backup Path   ;Text100       ;OnValidate=BEGIN
+                                                                IF STRLEN("MT940 Backup Path") > 0 THEN BEGIN
+                                                                  IF COPYSTR("MT940 Backup Path",STRLEN("MT940 Backup Path"),1) <> '\' THEN
+                                                                    "MT940 Backup Path" := "MT940 Backup Path" + '\';
+                                                                  IF "MT940 Import Path" = "MT940 Backup Path" THEN
+                                                                    ERROR(Text5157803,FIELDCAPTION("MT940 Import Path"),FIELDCAPTION("MT940 Backup Path"));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Backup-Pfad  MT940;
+                                                              ENU=MT940 Backup Path] }
+    { 44  ;   ;MT940 File Extension;Code10        ;OnValidate=BEGIN
+                                                                IF STRLEN("MT940 File Extension") > 0 THEN
+                                                                  IF COPYSTR("MT940 File Extension",1,2) <> '*.' THEN BEGIN
+                                                                    IF COPYSTR("MT940 File Extension",1,1) IN ['*','.'] THEN
+                                                                      "MT940 File Extension" := COPYSTR("MT940 File Extension",2);
+                                                                    "MT940 File Extension" := '*.' + "MT940 File Extension";
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Dateierweiterung  MT940;
+                                                              ENU=MT940 File Extension] }
+    { 45  ;   ;Association Nos.    ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Verbandsnummern;
+                                                              ENU=Association Nos.] }
+    { 46  ;   ;Pmt. Import Interface Nos.;Code20  ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Zlg. Import Schnittstellennummern;
+                                                              ENU=Pmt. Import Interface Nos.] }
+    { 47  ;   ;Color Appl. Status Open;Integer    ;CaptionML=[DEU=Farbe Ausgleichsstatus Offen;
+                                                              ENU=Color Appl. Status Open] }
+    { 48  ;   ;Color Appl. Status Accounted;Integer;
+                                                   CaptionML=[DEU=Farbe Ausgleichsstatus Kontiert;
+                                                              ENU=Color Appl. Status Accounted] }
+    { 49  ;   ;Color Appl. Status Finished;Integer;CaptionML=[DEU=Farbe Ausgleichsstatus Erledigt;
+                                                              ENU=Color Appl. Status Finished] }
+    { 50  ;   ;Print Cash Report when Posting;Boolean;
+                                                   CaptionML=[DEU=Kassenbuch beim Buchen autom. drucken;
+                                                              ENU=Print Cash Report when Posting] }
+    { 51  ;   ;URL latest Rates    ;Text250       ;CaptionML=[DEU=URL neueste Kurse;
+                                                              ENU=URL latest Rates] }
+    { 52  ;   ;URL all previous Rates;Text250     ;CaptionML=[DEU=URL alle vorherigen Kurse;
+                                                              ENU=URL all previous Rates] }
+    { 53  ;   ;Regard On Hold on Cust. Ent.;Boolean;
+                                                   InitValue=No;
+                                                   CaptionML=[DEU=Abwarten bei Deb. Posten berücksichtigen;
+                                                              ENU=Regard On Hold on Cust. Entries] }
+    { 54  ;   ;Regard On Hold on Vend. Ent.;Boolean;
+                                                   InitValue=No;
+                                                   CaptionML=[DEU=Abwarten bei Kred. Posten berücksichtigen;
+                                                              ENU=Regard On Hold on Vend. Entries] }
+    { 55  ;   ;Analyze Sales Orders;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Aufträge analysieren;
+                                                              ENU=Analyze Sales Orders] }
+    { 56  ;   ;Analyze Purch. Orders;Boolean      ;InitValue=No;
+                                                   CaptionML=[DEU=Bestellungen analysieren;
+                                                              ENU=Analyze Purch. Orders] }
+    { 57  ;   ;Insert Customer Bank Acc. No.;Boolean;
+                                                   CaptionML=[DEU=Debitor Bankverbindung einfügen;
+                                                              ENU=Insert Customer Bank Acc. No.] }
+    { 58  ;   ;Insert Vendor Bank Acc. No.;Boolean;CaptionML=[DEU=Kreditor Bankverbindung einfügen;
+                                                              ENU=Insert Vendor Bank Acc. No.] }
+    { 59  ;   ;Color Appl. Status System;Integer  ;CaptionML=[DEU=Farbe Ausgleichsstatus Automatisch;
+                                                              ENU=Color Appl. Status System] }
+    { 60  ;   ;Analyze Cust. Ledger Amount;Boolean;CaptionML=[DEU=Debitorenposten Betrag analysieren;
+                                                              ENU=Analyze Cust. Ledger Amount] }
+    { 61  ;   ;Analyze Vendor Ledger Amount;Boolean;
+                                                   CaptionML=[DEU=Kreditorenposten Betrag analysieren;
+                                                              ENU=Analyze Vendor Ledger Amount] }
+    { 62  ;   ;Priority Search Bank Accounts;Option;
+                                                   CaptionML=[DEU=Priorität Bankkontensuche;
+                                                              ENU=Priority Search Bank Accounts];
+                                                   OptionCaptionML=[DEU=Vor Verwendungszweck,Nach Verwendungszweck;
+                                                                    ENU=Before Purpose Texts,After Purpose Texts];
+                                                   OptionString=Before Purpose Texts,After Purpose Texts }
+    { 63  ;   ;Filter Customer No. ;Text50        ;CaptionML=[DEU=Filter Debitorennr.;
+                                                              ENU=Filter Customer No.] }
+    { 64  ;   ;Filter Vendor No.   ;Text50        ;CaptionML=[DEU=Filter Kreditorennr.;
+                                                              ENU=Filter Vendor No.] }
+    { 65  ;   ;Filter Customer Document No.;Text50;CaptionML=[DEU=Filter Debitor Belegnr.;
+                                                              ENU=Filter Customer Document No.] }
+    { 66  ;   ;Customer Balance Application;Boolean;
+                                                   CaptionML=[DEU=Debitor Saldomethode;
+                                                              ENU=Customer Balance Application] }
+    { 67  ;   ;Vendor Balance Application;Boolean ;CaptionML=[DEU=Kreditor Saldomethode;
+                                                              ENU=Vendor Balance Application] }
+    { 68  ;   ;Customer Acc. without Entries;Boolean;
+                                                   CaptionML=[DEU=Debitorkontierung ohne Posten akzeptieren;
+                                                              ENU=Accept Customer accounting without entries] }
+    { 69  ;   ;Vendor Acc. without Entries;Boolean;CaptionML=[DEU=Kreditorkontierung ohne Posten akzeptieren;
+                                                              ENU=Accept Vendor accounting without entries] }
+    { 70  ;   ;Max. Length Customer Doc. No.;Integer;
+                                                   CaptionML=[DEU=Max. Länge Debitor Belegnr.;
+                                                              ENU=Max. Length Customer Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 71  ;   ;Max. Length Vendor Doc. No.;Integer;CaptionML=[DEU=Max. Länge Kreditor Belegnr.;
+                                                              ENU=Max. Length Vendor Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 72  ;   ;Max. Length Cust. Ext. Doc.;Integer;CaptionML=[DEU=Max. Länge Debitor Ext. Belegnr.;
+                                                              ENU=Max. Length Customer Ext. Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 73  ;   ;Max. Length Vendor Ext. Doc.;Integer;
+                                                   CaptionML=[DEU=Max. Länge Kreditor Ext. Belegnr.;
+                                                              ENU=Max. Length Vendor Ext. Doc. No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 74  ;   ;Max. Length Customer No.;Integer   ;CaptionML=[DEU=Max. Länge Debitornummer;
+                                                              ENU=Max. Length Customer No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 75  ;   ;Max. Length Vendor No.;Integer     ;CaptionML=[DEU=Max. Länge Kreditornummer;
+                                                              ENU=Max. Length Vendor No.];
+                                                   MinValue=0;
+                                                   MaxValue=20 }
+    { 76  ;   ;Poole Position Vend. Doc. No.;Integer;
+                                                   CaptionML=[DEU=Kred. Belegnummer Beginn ab;
+                                                              ENU=Vend. Document No. Offset] }
+    { 77  ;   ;Poole Pos. Vend. Ext. Doc. No.;Integer;
+                                                   CaptionML=[DEU=Ext. Kred. Belegnummer Beginn ab;
+                                                              ENU=Ext. Vend. Document No. Offset] }
+    { 78  ;   ;URL Rates latest 90 Days;Text250   ;CaptionML=[DEU=URL Kurse letzte 90 Tage;
+                                                              ENU=URL Rates latest 90 Days] }
+    { 79  ;   ;Cust. Document No. Length;Integer  ;CaptionML=[DEU=Deb. Belegnummer Länge;
+                                                              ENU=Cust. Document No. Length];
+                                                   MinValue=0 }
+    { 80  ;   ;Ext. Cust. Document No. Length;Integer;
+                                                   CaptionML=[DEU=Ext. Deb. Belegnummer Länge;
+                                                              ENU=Ext. Cust. Document No. Length];
+                                                   MinValue=0 }
+    { 81  ;   ;Vend. Document No. Length;Integer  ;CaptionML=[DEU=Kred. Belegnummer Länge;
+                                                              ENU=Vend. Document No. Length];
+                                                   MinValue=0 }
+    { 82  ;   ;Ext. Vend. Document No. Length;Integer;
+                                                   CaptionML=[DEU=Ext. Kred. Belegnummer Länge;
+                                                              ENU=Ext. Vend. Document No. Length];
+                                                   MinValue=0 }
+    { 83  ;   ;Hyperlink Color     ;Boolean       ;CaptionML=[DEU=Hyperlink Farbe;
+                                                              ENU=Hyperlink Color] }
+    { 84  ;   ;Allow Document Date From;Date      ;CaptionML=[DEU=Belegdatum zugel. ab;
+                                                              ENU=Allow Document Date From] }
+    { 85  ;   ;Allow Document Date To;Date        ;CaptionML=[DEU=Belegdatum zugel. bis;
+                                                              ENU=Allow Document Date To] }
+    { 86  ;   ;On Hold Returned Direct Debit;Code3;CaptionML=[DEU=Abwarten bei Rücklastschrift;
+                                                              ENU=On Hold Returned Direct Debit] }
+    { 87  ;   ;Analyze Pmt. Transactions;Boolean  ;InitValue=No;
+                                                   CaptionML=[DEU=Zahlungstransaktionen analysieren;
+                                                              ENU=Analyze Pmt. Transactions] }
+    { 88  ;   ;Priority Search Pmt. Transact.;Option;
+                                                   CaptionML=[DEU=Priorität Zlg. Transaktionssuche;
+                                                              ENU=Priority Search Pmt. Transactions];
+                                                   OptionCaptionML=[DEU=Vor Verwendungszweck,Nach Verwendungszweck;
+                                                                    ENU=Before Purpose Texts,After Purpose Texts];
+                                                   OptionString=Before Purpose Texts,After Purpose Texts }
+    { 93  ;   ;Default URL for ECB Import;Option  ;CaptionML=[DEU=Vorgabe URL für EZB Import;
+                                                              ENU=Default URL for ECB Import];
+                                                   OptionCaptionML=[DEU=Neueste,Letzte 90 Tage,Vorherige;
+                                                                    ENU=Latest,Last 90 Days,Previous];
+                                                   OptionString=Latest,Last 90 Days,Previous }
+    { 94  ;   ;Exch. Rate LCY applies FCY;Option  ;CaptionML=[DEU=Kurs FW mit MW ausgleichen;
+                                                              ENU=Exch. Rate LCY applies FCY];
+                                                   OptionCaptionML=[DEU=Standard,Buch.-Blattzeile;
+                                                                    ENU=Standard,GenJnlLine];
+                                                   OptionString=Standard,GenJnlLine }
+    { 95  ;   ;Exch. Rate FCY applies FCY;Option  ;CaptionML=[DEU=Kurs FW in FW ausgleichen;
+                                                              ENU=Exch. Rate FCY applies FCY];
+                                                   OptionCaptionML=[DEU=Standard,Urspr. Faktor;
+                                                                    ENU=Standard,Original Factor];
+                                                   OptionString=Standard,Original Factor }
+    { 96  ;   ;Calc Gain/Loss on G/L Account;Option;
+                                                   CaptionML=[DEU=Kursdifferenzen auf Sachkonten berechnen;
+                                                              ENU=Calc. Gain/Loss on G/L Account];
+                                                   OptionCaptionML=[DEU=Standard,Ja,Nein;
+                                                                    ENU=Standard,Yes,No];
+                                                   OptionString=Standard,Yes,No }
+    { 97  ;   ;Create Pmt. Import Logfile;Boolean ;CaptionML=[DEU=Logfile beim Zahlungsimport erstellen;
+                                                              ENU=Create Pmt. Import Logfile] }
+    { 100 ;   ;Logfile Path Name   ;Text100       ;CaptionML=[DEU=Logfile Pfad und Name;
+                                                              ENU=Logfile Path Name] }
+    { 101 ;   ;Cash Book Balance Check;Option     ;CaptionML=[DEU=Kassenbuch Saldoprüfung;
+                                                              ENU=Cash Book Balance Check];
+                                                   OptionCaptionML=[DEU=Bei Eingabe,Beim Buchen,Keine;
+                                                                    ENU=On Input,On Post,None];
+                                                   OptionString=On Input,On Post,None }
+    { 102 ;   ;Start EA editable   ;Boolean       ;CaptionML=[DEU=Erw. Ausgleich im Editiermodus starten;
+                                                              ENU=Start Ext. Application in Edit Mode] }
+    { 103 ;   ;Update Version      ;Code10        ;CaptionML=[DEU=Update Version;
+                                                              ENU=Update Version];
+                                                   Editable=No }
+    { 104 ;   ;Call before Directory Import;Text100;
+                                                   CaptionML=[DEU=Vor Verzeichnisimport aufrufen;
+                                                              ENU=Call before Directory Import] }
+    { 106 ;   ;Create Local Temporary File;Boolean;CaptionML=[DEU=Lokale temporäre Datei erzeugen;
+                                                              ENU=Create Local Temporary File] }
+    { 107 ;   ;Blocked Bank Acc. Nos.;Code20      ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie gesperrte Bankkonten;
+                                                              ENU=Blocked Bank Account Nos.] }
+    { 108 ;   ;Use Account-Texts for Entries;Boolean;
+                                                   CaptionML=[DEU=Sachkontentexte in Posten übernehmen Einkauf;
+                                                              ENU=Use Account-Texts for Entries Purchase] }
+    { 109 ;   ;Days Due Consideration;Integer     ;CaptionML=[DEU=Tage Fälligkeitsberücksichtigung;
+                                                              ENU=Days Due Consideration] }
+    { 110 ;   ;Commit after Entries;Integer       ;CaptionML=[DEU=Commit nach n importierten Posten;
+                                                              ENU=Commit after n imported Entries];
+                                                   MinValue=0;
+                                                   MaxValue=1000 }
+    { 111 ;   ;Wait MS after Commit;Integer       ;CaptionML=[DEU=n ms nach Commit warten;
+                                                              ENU=Wait n ms after Commit];
+                                                   MinValue=0;
+                                                   MaxValue=10000 }
+    { 112 ;   ;Pmt. Discount Tolerance %;Decimal  ;OnValidate=BEGIN
+                                                                IF "Pmt. Discount Tolerance %" <> 0 THEN
+                                                                  TESTFIELD("Pmt. Discount Tolerance Amount");
+                                                              END;
+
+                                                   CaptionML=[DEU=Skontotoleranz %;
+                                                              ENU=Pmt. Discount Tolerance %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 113 ;   ;Search Cust./Vend. over Assoc.;Boolean;
+                                                   CaptionML=[DEU=Verbundene Posten über Verbandsnr. suchen;
+                                                              ENU=Search for Linked Entries via Association No.];
+                                                   Description=EXT }
+    { 114 ;   ;Action if Balance in Appl.;Option  ;CaptionML=[DEU=Aktion, wenn Ausgleichssaldo <> 0;
+                                                              ENU=Action if Balance in Application <> 0];
+                                                   OptionCaptionML=[DEU=Neue Zeile,Optionen;
+                                                                    ENU=New Line,Options];
+                                                   OptionString=NewLine,Options }
+    { 115 ;   ;Posting Method in Ext. App.;Option ;CaptionML=[DEU=Buchungsmethode im Erw. Ausgleich;
+                                                              ENU=Posting Method in Ext. Application];
+                                                   OptionCaptionML=[DEU=Ausgleich splitten (OPplus Standard),Eine Ausgleichszeile (NAV Standard);
+                                                                    ENU=Application splitting (OPplus Standard),One Application Line (NAV Standard)];
+                                                   OptionString=ApplicationLineSplitting,SingleApplicationLine }
+    { 116 ;   ;CAMT Import Path    ;Text100       ;OnValidate=BEGIN
+                                                                IF STRLEN("CAMT Import Path") > 0 THEN BEGIN
+                                                                  IF COPYSTR("CAMT Import Path",STRLEN("CAMT Import Path"),1) <> '\' THEN
+                                                                    "CAMT Import Path" := "CAMT Import Path" + '\';
+                                                                  IF "CAMT Import Path" = "CAMT Backup Path" THEN
+                                                                    ERROR(Text5157803,FIELDCAPTION("CAMT Import Path"),FIELDCAPTION("CAMT Backup Path"));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Importpfad CAMT;
+                                                              ENU=CAMT Import Path] }
+    { 117 ;   ;CAMT Backup Path    ;Text100       ;OnValidate=BEGIN
+                                                                IF STRLEN("CAMT Backup Path") > 0 THEN BEGIN
+                                                                  IF COPYSTR("CAMT Backup Path",STRLEN("CAMT Backup Path"),1) <> '\' THEN
+                                                                    "CAMT Backup Path" := "CAMT Backup Path" + '\';
+                                                                  IF "CAMT Import Path" = "CAMT Backup Path" THEN
+                                                                    ERROR(Text5157803,FIELDCAPTION("CAMT Import Path"),FIELDCAPTION("CAMT Backup Path"));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Backup-Pfad CAMT;
+                                                              ENU=CAMT Backup Path] }
+    { 118 ;   ;CAMT File Extension ;Code10        ;OnValidate=BEGIN
+                                                                IF STRLEN("CAMT File Extension") > 0 THEN
+                                                                  IF COPYSTR("CAMT File Extension",1,2) <> '*.' THEN BEGIN
+                                                                    IF COPYSTR("CAMT File Extension",1,1) IN ['*','.'] THEN
+                                                                      "CAMT File Extension" := COPYSTR("CAMT File Extension",2);
+                                                                    "CAMT File Extension" := '*.' + "CAMT File Extension";
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Dateierweiterung CAMT;
+                                                              ENU=CAMT File Extension] }
+    { 121 ;   ;Def. Appl. Bal. Debit Acc.;Code20  ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                IF "Def. Appl. Bal. Debit Acc." <> '' THEN
+                                                                  TESTFIELD("Action if Balance in Appl.","Action if Balance in Appl."::Options);
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorgabe Ausgleichssaldo Sollkonto;
+                                                              ENU=Default Application Bal. Debit Account] }
+    { 122 ;   ;Def. Appl. Bal. Credit Acc.;Code20 ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                IF "Def. Appl. Bal. Credit Acc." <> '' THEN
+                                                                  TESTFIELD("Action if Balance in Appl.","Action if Balance in Appl."::Options);
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorgabe Ausgleichssaldo Habenkonto;
+                                                              ENU=Default Application Bal. Credit Account] }
+    { 123 ;   ;Def. Action if Bal. in Appl.;Option;OnValidate=BEGIN
+                                                                IF "Def. Action if Bal. in Appl." > 0 THEN
+                                                                  TESTFIELD("Action if Balance in Appl.","Action if Balance in Appl."::Options);
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorgabe für Aktion, wenn Ausgleichssaldo <> 0;
+                                                              ENU=Default Action if Balance in Application];
+                                                   OptionCaptionML=[DEU=" ,Eine neue Zeile bilden,Als Überzahlung buchen,Als Skonto ausbuchen,Über Sachkonto ausbuchen";
+                                                                    ENU=" ,Create a new line,Keep payment open,Post as payment discount,Create a new G/L Line"];
+                                                   OptionString=[ ,NewLine,KeepPayment,PmtDiscount,NewAccount];
+                                                   BlankZero=Yes }
+    { 124 ;   ;Analyze Reminder/Fin. Charge;Boolean;
+                                                   CaptionML=[DEU=Mahnung/Zinsrechnung analysieren;
+                                                              ENU=Analyze Reminder/Fin. Charge] }
+    { 125 ;   ;Always fill Application Info;Boolean;
+                                                   CaptionML=[DEU=Ausgleichsinfo immer füllen;
+                                                              ENU=Always fill Application Info] }
+    { 126 ;   ;Open Ext. App. with Filter;Boolean ;CaptionML=[DEU=Erw. Ausgleich ggf. gefiltert auf "Nur ausgeglichene" öffnen;
+                                                              ENU=Open Ext. Application with filter on "Applied only" if any.] }
+    { 127 ;   ;Pmt. Discount if overpaid;Boolean  ;CaptionML=[DEU=Skonto auch bei Überzahlung;
+                                                              ENU=Payment Discount if overpaid] }
+    { 128 ;   ;No. of Character Statement No.;Integer;
+                                                   CaptionML=[DEU=Anzahl Zeichen Auszugnummer;
+                                                              ENU=No. of Character Statement No.] }
+    { 129 ;   ;Pmt. Disc. Tol. Multiple App.;Boolean;
+                                                   CaptionML=[DEU=Skontotoleranz auch bei Mehrfachausgleich;
+                                                              ENU=Payment Discount Tolance if Multiple Application] }
+    { 130 ;   ;Document Date filled by;Option     ;CaptionML=[DEU=Belegdatum füllen mit;
+                                                              ENU=Document Date filled by];
+                                                   OptionCaptionML=[DEU=Valuta Datum,Buchungsdatum;
+                                                                    ENU=Value Date,Posting Date];
+                                                   OptionString=Value Date,Posting Date }
+    { 131 ;   ;Pmt. Method Code Returned DD;Code10;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=Zahlungsform bei Rücklastschrift;
+                                                              ENU=Payment Method Returned Direct Debit] }
+    { 132 ;   ;Use Acc.-Texts for Entries Sa.;Boolean;
+                                                   CaptionML=[DEU=Sachkontentexte in Posten übernehmen Verkauf;
+                                                              ENU=Use Account-Texts for Entries Sales] }
+    { 133 ;   ;Analyze Sales Shipment;Boolean     ;InitValue=Yes;
+                                                   CaptionML=[DEU=Verkaufslieferungen analysieren;
+                                                              ENU=Analyze Sales Shipment] }
+    { 136 ;   ;Codeunit Webservice ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
+                                                   CaptionML=[DEU=Codeunit Webservice;
+                                                              ENU=Codeunit Webservice] }
+    { 137 ;   ;Unzip CAMT Archive  ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Unzip CAMT Archive" THEN BEGIN
+                                                                  IF (COPYSTR("CAMT Import Path",1,2) <> '\\') OR (COPYSTR("CAMT Backup Path",1,2) <> '\\') THEN
+                                                                    MESSAGE(UnzipArchiveMsg);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Entpacke CAMT Archiv;
+                                                              ENU=Unzip CAMT Archive] }
+    { 138 ;   ;CAMT Archive File Mask;Text30      ;CaptionML=[DEU=CAMT Archiv Dateifilter;
+                                                              ENU=CAMT Archive File Mask] }
+    { 139 ;   ;Priority Search Accounts;Option    ;CaptionML=[DEU=Priorität Kontensuche;
+                                                              ENU=Priority Search Accounts];
+                                                   OptionCaptionML=[DEU=Beleg vor Personenkonto,Personenkonto vor Beleg;
+                                                                    ENU=Entry before Account,Account before Entry];
+                                                   OptionString=Entry,Account }
+    { 142 ;   ;Keep Dim. Validating Bal. Acc.;Boolean;
+                                                   CaptionML=[DEU=Dimensionen bei Gegenkontovalidierung beibehalten;
+                                                              ENU=Keep Dimensions Validating Balance Account] }
+    { 143 ;   ;Default G/L Acc. for BC Code;Code20;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Vorgabe Sachkonto für GV Code;
+                                                              ENU=Default G/L Acc. for BC Code] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5157803@5157803 : TextConst 'DEU=%1 und %2 dürfen nicht gleich sein.;ENU=%1 and %2 may not be identical.';
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      UnzipArchiveMsg@5157804 : TextConst 'DEU=Wenn Sie ein Archiv entpacken möchten, so müssen Sie als Import- und Backuppfad einen UNC Pfad verwenden.;ENU=If you want to unzip an archive, you have to setup an UNC Path for the import and backup path.';
+
+    PROCEDURE GetPath@5157806();
+    BEGIN
+      // Empty Function with OPplus 10.00 - Used in Trigger Mgt.
+    END;
+
+    PROCEDURE GetExtendedText@5157804() : Text[30];
+    VAR
+      Text5157802@5157802 : TextConst 'DEU=DETAILPOSTEN;ENU=DETAILPOSTEN';
+    BEGIN
+      EXIT(Text5157802);
+    END;
+
+    PROCEDURE ShowPurposeText@5157810();
+    VAR
+      Text001@5157804 : TextConst 'DEU=Bitte verwenden Sie folgende "Prozentcodes":\1: Belegnr.\2: Zahlbetrag\3: Skonto\4: Skonto (in Prozent)\5: Kontonr.\6: Kontoname\7: Externe Belegnr.\8: Ext. Belegnr. wenn gefüllt, sonst Belegnr.\9: Belegnr. (debitorisch) Ext. Belegnr. (kreditorisch)\10: Belegart (1. Zeichen)\11: Auftraggeber;ENU=Please use the following "Percent Codes":\1: Document No.\2: Pmt. Amount\3: Pmt. Discount Amt.\4: Pmt. Discount (in percent)\5: Account No.\6: Account Name\7: External Document No.\8: Ext. Document No. (if not empty, else Document No.)\9: Document No. (with Customer) Ext. Document No. (with Vendor)\10: Document Type (1st letter)\11: Orderer';
+    BEGIN
+      MESSAGE(Text001);
+    END;
+
+    PROCEDURE ShowPmtImpPurposeText@5157803();
+    VAR
+      Text001@5157804 : TextConst 'DEU=Bitte verwenden Sie folgende "Prozentcodes":\1: Tag    \2: Kalenderwoche    \3: Monat    \4: Monat (als Text)    \5: Akt. Buch.-Periode (als Text)    \6: Jahr    \7: Vormonat    \8: Vormonat (als Text)    \9: Vorjahr\10: Textauswahl 1\11: Textauswahl 2;ENU=Please use the following "Percent Codes":\1: Day\2: Week\3: Month\4: Month (as text)\5: Act. Acc. Period (as text)\6: Year\7: Last month\8: Last month (as text)\9: Last Year\10: Text Extract 1\11: Text Extract 2';
+    BEGIN
+      MESSAGE(Text001);
+    END;
+
+    PROCEDURE GetVersion@5157802();
+    BEGIN
+      OPPLicInfo.GetVersion;
+    END;
+
+    PROCEDURE ShowCSVPortText@5157805();
+    VAR
+      Text001@5157802 : TextConst 'DEU=Bitte verwenden Sie folgende "Prozentcodes":\1: Heute    \2: Arbeitsdatum    \3: Monatsletzter des vergangenen Monats    \4: Monatsletzter    \Um Spalten zu verknüpfen verwenden Sie bitte ''#'' und Spaltennummer (z.B.:%1%2);ENU="Please use the following ""Percent Codes"":\1: Today \2: Workdate \3: last Day of last Month    \4: Last Day of Month    \to connect Rows use ''#'' and column no.(like: %1%2) "';
+    BEGIN
+      MESSAGE(Text001,'#10','#58');
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

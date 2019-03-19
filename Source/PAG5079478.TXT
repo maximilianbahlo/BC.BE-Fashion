@@ -1,0 +1,282 @@
+﻿OBJECT Page 5079478 IN ORDRSP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN ORDRSP;
+               ENU=IN ORDRSP];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079469;
+    PageType=Document;
+    OnAfterGetRecord=BEGIN
+                       GetEdiPartner;
+                       CreatePurchOrderEditable_G := NOT EDIPartner_GT."IN ORDRSP Create Purch. Order";
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300017;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+1;
+                      CaptionML=[DEU=1 - Prüfe IN ORDRSP;
+                                 ENU=Check &IN ORDRSP];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INORDRSPMgt_LC@1117300000 : Codeunit 5079466;
+                                 Text001_L@1117300001 : TextConst 'DEU=Wollen Sie %1 %2 prüfen?;ENU=Check %1 %2 and create possible conversions?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE,TABLECAPTION,"No.") THEN
+                                   INORDRSPMgt_LC.CheckINORDRSP(Rec);
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+2;
+                      CaptionML=[DEU=2 - Verarbeite IN ORDRSP;
+                                 ENU=&Verarbeite IN ORDRSP];
+                      Promoted=Yes;
+                      Image=New;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INORDRSPMgt_LC@71500 : Codeunit 5079466;
+                               BEGIN
+                                 INORDRSPMgt_LC.StartProcessInORDRSP(Rec,FALSE);
+                               END;
+                                }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=DEU=&Beleg manuell archivieren;
+                      Image=DeleteAllBreakpoints;
+                      OnAction=VAR
+                                 INORDRSPHeader_LT@71502 : Record 5079469;
+                                 RecRef_LTR@71500 : RecordRef;
+                                 EDIMgt_LC@71501 : Codeunit 5079459;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INORDRSPHeader_LT);
+                                 RecRef_LTR.GETTABLE(INORDRSPHeader_LT);
+                                 EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079203;2;Group     ;
+                GroupType=Group }
+
+    { 1117300000;3;Field  ;
+                SourceExpr="No." }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Has Error";
+                Editable=False }
+
+    { 1117300014;3;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079211;2;Group     ;
+                GroupType=Group }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Document created" }
+
+    { 5079210;3;Field     ;
+                SourceExpr="Document Creation Date" }
+
+    { 5079212;3;Field     ;
+                SourceExpr="Document Creation Time" }
+
+    { 5079208;3;Field     ;
+                SourceExpr="Document Type" }
+
+    { 5079209;3;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079204;2;Group     ;
+                GroupType=Group }
+
+    { 71512;3  ;Field     ;
+                SourceExpr="Record Key";
+                Editable=False }
+
+    { 71511;3  ;Field     ;
+                SourceExpr="Message Name";
+                Editable=False }
+
+    { 1117300032;3;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 71509;3  ;Field     ;
+                SourceExpr="Receiver Name" }
+
+    { 1117300034;3;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1000000042;1;Part   ;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079479 }
+
+    { 5079207;1;Group     ;
+                CaptionML=[DEU=Interne Felder;
+                           ENU=Internal Fields] }
+
+    { 71507;2  ;Field     ;
+                SourceExpr="EDI Partner Code";
+                Editable=False }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="EDI Partner Description" }
+
+    { 71518;2  ;Field     ;
+                SourceExpr="GLN Participant Name" }
+
+    { 1117300038;2;Field  ;
+                Name=<EDI Partner Description>;
+                SourceExpr="GLN Vendor (internal)" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Pay-to Vendor No." }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Currency Code (internal)" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Currency Factor (internal)" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Order Response No. (internal)" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Order Response Date (internal)" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Vendor Order No. (internal)" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Customer Order No. (internal)" }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=Verarbeitung;
+                           ENU=Processing];
+                GroupType=Group }
+
+    { 71510;2  ;Field     ;
+                SourceExpr="Create Purch. Order";
+                Editable=CreatePurchOrderEditable_G }
+
+    { 71517;1  ;Group     ;
+                CaptionML=DEU=Datei Informationen;
+                Editable=False;
+                GroupType=Group }
+
+    { 71514;2  ;Field     ;
+                SourceExpr="File Name";
+                Editable=False }
+
+    { 71516;2  ;Field     ;
+                SourceExpr="Import Date";
+                Editable=False }
+
+    { 71515;2  ;Field     ;
+                SourceExpr="Import Time";
+                Editable=False }
+
+    { 71513;2  ;Field     ;
+                SourceExpr="Event No.";
+                Editable=False }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 71503;1  ;Part      ;
+                CaptionML=[DEU=EDI Absender Informationen;
+                           ENU=EDI Sender Information];
+                SubPageLink=GLN=FIELD(GLN Vendor),
+                            Source Type=CONST(Vendor);
+                PagePartID=Page5407760;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 71501;1  ;Part      ;
+                CaptionML=[DEU=EDI Fehlercode Kopf Informationen;
+                           ENU=EDI Error Code Header FactBox];
+                SubPageLink=Source Type=CONST(5079469),
+                            Source No.=FIELD(No.),
+                            Source Line No.=CONST(0);
+                PagePartID=Page5407756;
+                PartType=Page }
+
+    { 71506;1  ;Part      ;
+                Name=EDI Error Code Subfrom FactBox;
+                CaptionML=[DEU=EDI Fehlercode Zeilen Informationen;
+                           ENU=EDI Error Code Lines FactBox];
+                SubPageLink=Source Type=CONST(5079470),
+                            Source No.=FIELD(Document No.),
+                            Source Line No.=FIELD(Line No.);
+                PagePartID=Page5407756;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 71500;1  ;Part      ;
+                CaptionML=[DEU=Bisherige EDI Artikel Informationen;
+                           ENU=EDI Item Information];
+                SubPageLink=Code=FIELD("EAN (internal)");
+                PagePartID=Page5407762;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      EDIPartner_GT@71501 : Record 5407700;
+      CreatePurchOrderEditable_G@71500 : Boolean;
+
+    PROCEDURE GetEdiPartner@71503();
+    BEGIN
+      IF EDIPartner_GT.Code <> "EDI Partner Code" THEN
+        IF EDIPartner_GT.GET("EDI Partner Code") THEN;
+    END;
+
+    BEGIN
+    {
+      BEDAV BL 02.02.2017 : Layout angepasst
+    }
+    END.
+  }
+}
+

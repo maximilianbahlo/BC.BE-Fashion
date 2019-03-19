@@ -1,0 +1,122 @@
+﻿OBJECT Table 5053298 POS Voucher Event Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Gutscheinvorgangsposten;
+               ENU=POS Voucher Event Entry;
+               ESP=POS artículos proceso bono;
+               FRA=POS éléments de processus de coupon;
+               ITA=articoli di processo buono POS;
+               DES=POS Gutscheinvorgangsposten;
+               DEA=POS Gutscheinvorgangsposten];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.;
+                                                              ESP=Ser.;
+                                                              FRA=Ser.;
+                                                              ITA=Ser.;
+                                                              DES=Lfd. Nr.;
+                                                              DEA=Lfd. Nr.] }
+    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=fecha;
+                                                              FRA=date;
+                                                              ITA=data;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 3   ;   ;Time                ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time;
+                                                              ESP=tiempo;
+                                                              FRA=temps;
+                                                              ITA=tempo;
+                                                              DES=Zeit;
+                                                              DEA=Zeit] }
+    { 4   ;   ;Voucher No.         ;Code20        ;CaptionML=[DEU=Gutscheinnr.;
+                                                              ENU=Voucher No.;
+                                                              ESP=Gutscheinnr.;
+                                                              FRA=Gutscheinnr.;
+                                                              ITA=Gutscheinnr.;
+                                                              DES=Gutscheinnr.;
+                                                              DEA=Gutscheinnr.] }
+    { 5   ;   ;Event               ;Option        ;CaptionML=[DEU=Vorgang;
+                                                              ENU=Event;
+                                                              ESP=proceso;
+                                                              FRA=processus;
+                                                              ITA=processo;
+                                                              DES=Vorgang;
+                                                              DEA=Vorgang];
+                                                   OptionCaptionML=[DEU=Autorisierung,Registrierung,Verkauf,Storno,Einlösung;
+                                                                    ENU=Authorization,Registration,Disposal,Storno,Redeem;
+                                                                    ESP=Autorización, registro, venta, cancelación, reembolso;
+                                                                    FRA=Autorisation, l'enregistrement, la vente, l'annulation, le rachat;
+                                                                    ITA=Autorizzazione, immatricolazione, la vendita, la cancellazione, la redenzione;
+                                                                    DES=Autorisierung,Registrierung,Verkauf,Storno,Einlösung;
+                                                                    DEA=Autorisierung,Registrierung,Verkauf,Storno,Einlösung];
+                                                   OptionString=Authorization,Registration,Disposal,Storno,Redeem }
+    { 6   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount;
+                                                              ESP=cantidad;
+                                                              FRA=montant;
+                                                              ITA=importo;
+                                                              DES=Betrag;
+                                                              DEA=Betrag] }
+    { 7   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=ubicación de almacenamiento;
+                                                              FRA=emplacement de stockage;
+                                                              ITA=posizione di memorizzazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 8   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=caja;
+                                                              FRA=caisse;
+                                                              ITA=cassa;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 9   ;   ;POS Process No.     ;Integer       ;TableRelation="POS Process"."POS Process No.";
+                                                   CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Kassenvorgangsnr.;
+                                                              FRA=Kassenvorgangsnr.;
+                                                              ITA=Kassenvorgangsnr.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 10  ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnr.;
+                                                              ENU=Receipt No.;
+                                                              ESP=Bonnr.;
+                                                              FRA=Bonnr.;
+                                                              ITA=Bonnr.;
+                                                              DES=Bonnr.;
+                                                              DEA=Bonnr.] }
+    { 11  ;   ;Receipt Line No.    ;Integer       ;CaptionML=[DEU=Bonzeilennr.;
+                                                              ENU=Receipt Line No.;
+                                                              ESP=Bonzeilennr.;
+                                                              FRA=Bonzeilennr.;
+                                                              ITA=Bonzeilennr.;
+                                                              DES=Bonzeilennr.;
+                                                              DEA=Bonzeilennr.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

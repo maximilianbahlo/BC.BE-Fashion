@@ -1,0 +1,544 @@
+﻿OBJECT Page 5079332 Freight Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versandpapier;
+               ENU=Freight Document];
+    SourceTable=Table5079332;
+    PageType=Document;
+    OnInit=BEGIN
+             "Up to Shipment No.Editable" := TRUE;
+             "Shipment No.Editable" := TRUE;
+             "Up to Customer No.Editable" := TRUE;
+             "Customer No.Editable" := TRUE;
+             "No. of Bills of LadingEnable" := TRUE;
+             "Bill of Lading FormEnable" := TRUE;
+             NoofHangingGoodsLabelEnable := TRUE;
+             "No. of DPD LabelEnable" := TRUE;
+             "No. of Package LabelEnable" := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       EditEinst(Rec);
+
+                       IF "Bill of Lading" THEN BEGIN
+                         "Bill of Lading FormEnable" := TRUE;
+                         "No. of Bills of LadingEnable" := TRUE;
+                       END ELSE BEGIN
+                         "Bill of Lading FormEnable" := FALSE;
+                         "No. of Bills of LadingEnable" := FALSE;
+                       END;
+
+                       IF "Package Label" THEN BEGIN
+                         "No. of Package LabelEnable" := TRUE;
+                       END ELSE BEGIN
+                         "No. of Package LabelEnable" := FALSE;
+                       END;
+
+                       IF "DPD Label" THEN BEGIN
+                         "No. of DPD LabelEnable" := TRUE;
+                       END ELSE BEGIN
+                         "No. of DPD LabelEnable" := FALSE;
+                       END;
+
+                       IF "Hanging Goods Label" THEN BEGIN
+                         NoofHangingGoodsLabelEnable := TRUE;
+                       END ELSE BEGIN
+                         NoofHangingGoodsLabelEnable := FALSE;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=&Hole Lieferungen;
+                                 ENU=Get Documents now?];
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text5079204_G,FALSE) THEN
+                                   EXIT;
+                                 GetDocument(Rec);
+                               END;
+                                }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print] }
+      { 45      ;2   ;Action    ;
+                      CaptionML=[DEU=Frachtpapiere;
+                                 ENU=Bill of Lading];
+                      OnAction=VAR
+                                 FreightDocHead_LT@1001 : Record 5079332;
+                                 FreightDocLine_LT@1002 : Record 5079333;
+                                 PaperQty_L@1000000001 : Integer;
+                               BEGIN
+                                 TESTFIELD("Bill of Lading");
+                                 TESTFIELD("Bill of Lading Form");
+                                 TESTFIELD("No. of Bills of Lading");
+                                 FreightDocLine_LT.RESET;
+                                 FreightDocLine_LT.SETRANGE("Document No.","No.");
+                                 FreightDocLine_LT.SETRANGE("Bill of Lading",TRUE);
+                                 FreightDocLine_LT.SETFILTER("No. of Bill of Lading",'>%1',0);
+                                 FreightDocLine_LT.SETFILTER("Bill of Lading Form",'<>%1',FreightDocLine_LT."Bill of Lading Form"::" ");
+                                 IF NOT FreightDocLine_LT.FIND('-') THEN
+                                   ERROR(Text5079201_G)
+                                 ELSE
+                                   REPEAT
+                                     PaperQty_L += FreightDocLine_LT."No. of Bill of Lading";
+                                   UNTIL FreightDocLine_LT.NEXT = 0;
+
+                                 IF CONFIRM(Text5079200_G,FALSE,PaperQty_L) THEN BEGIN
+                                   FreightDocHead_LT.SETRANGE("No.","No.");
+                                   CASE "Bill of Lading Form" OF
+                                     "Bill of Lading Form"::Default :
+                                       REPORT.RUNMODAL(REPORT::"Freight Bill of Lading",FALSE,TRUE,FreightDocHead_LT);
+                                     "Bill of Lading Form"::Nedlloyd :
+                                       REPORT.RUNMODAL(REPORT::"Freight Nedlloyd Label",FALSE,TRUE,FreightDocHead_LT);
+                                     "Bill of Lading Form"::Fashionet :
+                                       REPORT.RUNMODAL(REPORT::"Freight DTL Label",FALSE,TRUE,FreightDocHead_LT);
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 43      ;2   ;Separator  }
+      { 40      ;2   ;Action    ;
+                      CaptionML=[DEU=Paketaufkleber;
+                                 ENU=Package Label];
+                      OnAction=VAR
+                                 FreightDocHead_LT@1117300003 : Record 5079332;
+                                 FreightDocLine_LT@1117300002 : Record 5079333;
+                                 PaperQty_L@1117300001 : Integer;
+                               BEGIN
+                                 TESTFIELD("Package Label");
+                                 TESTFIELD("No. of Package Label");
+                                 FreightDocLine_LT.RESET;
+                                 FreightDocLine_LT.SETRANGE("Document No.","No.");
+                                 FreightDocLine_LT.SETRANGE("Package Label",TRUE);
+                                 FreightDocLine_LT.SETFILTER("No. of Package Label",'>%1',0);
+                                 IF NOT FreightDocLine_LT.FIND('-') THEN
+                                   ERROR(Text5079201_G)
+                                 ELSE
+                                   REPEAT
+                                     PaperQty_L += FreightDocLine_LT."No. of Package Label";
+                                   UNTIL FreightDocLine_LT.NEXT = 0;
+
+
+                                 IF CONFIRM(Text5079202_G,FALSE,PaperQty_L) THEN BEGIN
+                                   FreightDocHead_LT.SETRANGE("No.","No.");
+                                   REPORT.RUNMODAL(REPORT::"Freight Package Label",FALSE,TRUE,FreightDocHead_LT);
+                                 END;
+                               END;
+                                }
+      { 42      ;2   ;Action    ;
+                      CaptionML=[DEU=DPD Aufkleber;
+                                 ENU=DPD Label];
+                      OnAction=VAR
+                                 FreightDocHead_LT@1117300003 : Record 5079332;
+                                 FreightDocLine_LT@1117300002 : Record 5079333;
+                                 DPDQuantity_L@1003 : Integer;
+                               BEGIN
+                                 TESTFIELD("DPD Label");
+                                 TESTFIELD("No. of DPD Label");
+                                 FreightDocLine_LT.RESET;
+                                 FreightDocLine_LT.SETRANGE("Document No.","No.");
+                                 FreightDocLine_LT.SETRANGE("DPD Label",TRUE);
+                                 FreightDocLine_LT.SETFILTER("No. of DPD Label",'>%1',0);
+                                 IF NOT FreightDocLine_LT.FIND('-') THEN
+                                   ERROR(Text5079201_G)
+                                 ELSE
+                                   REPEAT
+                                     DPDQuantity_L += FreightDocLine_LT."No. of DPD Label";
+                                   UNTIL FreightDocLine_LT.NEXT = 0;
+
+                                 IF CONFIRM(Text5079203_G,FALSE,DPDQuantity_L) THEN BEGIN
+                                   FreightDocHead_LT.SETRANGE("No.","No.");
+                                   REPORT.RUNMODAL(REPORT::"Freight DPD Label",FALSE,TRUE,FreightDocHead_LT);
+                                 END;
+                               END;
+                                }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=Aufkleber für Hängeteile;
+                                 ENU=Label for Hanging Goods];
+                      OnAction=VAR
+                                 FreightDocHead_LT@1117300003 : Record 5079332;
+                                 FreightDocLine_LT@1117300002 : Record 5079333;
+                                 PaperQty_L@1117300001 : Integer;
+                               BEGIN
+                                 TESTFIELD("Hanging Goods Label");
+                                 TESTFIELD("No. of Hanging Goods Label");
+                                 FreightDocLine_LT.RESET;
+                                 FreightDocLine_LT.SETRANGE("Document No.","No.");
+                                 FreightDocLine_LT.SETRANGE("Hanging Goods Label",TRUE);
+                                 FreightDocLine_LT.SETFILTER("No. of Hanging Goods Label",'>%1',0);
+                                 IF NOT FreightDocLine_LT.FIND('-') THEN
+                                   ERROR(Text5079201_G)
+                                 ELSE
+                                   REPEAT
+                                     PaperQty_L += FreightDocLine_LT."No. of Hanging Goods Label";
+                                   UNTIL FreightDocLine_LT.NEXT = 0;
+
+                                 IF CONFIRM(Text5079205_G,FALSE,PaperQty_L) THEN BEGIN
+                                   FreightDocHead_LT.SETRANGE("No.","No.");
+                                   REPORT.RUNMODAL(REPORT::"Freight Label Hanging Goods",FALSE,TRUE,FreightDocHead_LT);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 22  ;2   ;Field     ;
+                SourceExpr="Document Type";
+                ValuesAllowed=[Whs.Shipment;Customer];
+                OnValidate=BEGIN
+                             IF "Document Type" = "Document Type"::Customer THEN
+                               CustomerDocumentTypeOnValidate;
+                             IF "Document Type" = "Document Type"::"Whs.Shipment" THEN
+                               WhsShipmentDocumentTypeOnValid;
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Sending Date";
+                OnValidate=BEGIN
+                             SendingDateOnAfterValidate;
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Customer No.";
+                Editable="Customer No.Editable";
+                OnValidate=BEGIN
+                             CustomerNoOnAfterValidate;
+                           END;
+                            }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=bis;
+                           ENU=to];
+                SourceExpr="Up to Customer No.";
+                Editable="Up to Customer No.Editable";
+                OnValidate=BEGIN
+                             UptoCustomerNoOnAfterValidate;
+                           END;
+                            }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="Shipment No.";
+                Editable="Shipment No.Editable";
+                OnValidate=BEGIN
+                             ShipmentNoOnAfterValidate;
+                           END;
+                            }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=bis;
+                           ENU=to];
+                SourceExpr="Up to Shipment No.";
+                Editable="Up to Shipment No.Editable";
+                OnValidate=BEGIN
+                             UptoShipmentNoOnAfterValidate;
+                           END;
+                            }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Bill of Lading Form";
+                Enabled="Bill of Lading FormEnable";
+                OnValidate=BEGIN
+                             BillofLadingFormOnAfterValidat;
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Shipping Service";
+                OnValidate=BEGIN
+                             ShippingServiceOnAfterValidate;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Shipping Agent Code";
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             ShippingAgentCodeOnAfterValida;
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Free of Charge" }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Hang/Lie Goods" }
+
+    { 36  ;2   ;Field     ;
+                CaptionClass=Text19010637 }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="Bill of Lading";
+                OnValidate=BEGIN
+                             BillofLadingOnAfterValidate;
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="No. of Bills of Lading";
+                Enabled="No. of Bills of LadingEnable";
+                OnValidate=BEGIN
+                             NoofBillsofLadingOnAfterValida;
+                           END;
+                            }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Package Label";
+                OnValidate=BEGIN
+                             PackageLabelOnAfterValidate;
+                           END;
+                            }
+
+    { 37  ;2   ;Field     ;
+                SourceExpr="No. of Package Label";
+                Enabled="No. of Package LabelEnable";
+                OnValidate=BEGIN
+                             NoofPackageLabelOnAfterValidat;
+                           END;
+                            }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="DPD Label";
+                OnValidate=BEGIN
+                             DPDLabelOnAfterValidate;
+                           END;
+                            }
+
+    { 39  ;2   ;Field     ;
+                SourceExpr="No. of DPD Label";
+                Enabled="No. of DPD LabelEnable";
+                OnValidate=BEGIN
+                             NoofDPDLabelOnAfterValidate;
+                           END;
+                            }
+
+    { 34  ;2   ;Field     ;
+                SourceExpr="Hanging Goods Label";
+                OnValidate=BEGIN
+                             HangingGoodsLabelOnAfterValida;
+                           END;
+                            }
+
+    { 41  ;2   ;Field     ;
+                SourceExpr="No. of Hanging Goods Label";
+                Enabled=NoofHangingGoodsLabelEnable;
+                OnValidate=BEGIN
+                             NoofHangingGoodsLabelOnAfterVa;
+                           END;
+                            }
+
+    { 21  ;1   ;Part      ;
+                SubPageView=SORTING(Document No.,Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079333 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1117300000 : TextConst 'DEU=Frachtpapiere drucken? (%1 Stück);ENU=Print Bill of Lading (%1 pieces)';
+      Text5079201_G@1117300001 : TextConst 'DEU=Nichts zu drucken.;ENU=Nothing to print.';
+      Text5079202_G@1117300002 : TextConst 'DEU=Paketaufkleber drucken? (%1 Stück);ENU=Print Package Label (%1 pieces)?';
+      Text5079203_G@1117300003 : TextConst 'DEU=DPD-Aufkleber drucken? (%1 Stück);ENU=Print DPD Label (%1 pieces)?';
+      Text5079204_G@1117300004 : TextConst 'DEU=Belege jetzt holen?;ENU=Get Documents now?';
+      Text5079205_G@1000000000 : TextConst 'DEU=Hängeteile Aufkleber drucken? (%1 Stück);ENU=Print Hanging Goods Label? (%1 pieces)';
+      "No. of Package LabelEnable"@19063991 : Boolean INDATASET;
+      "No. of DPD LabelEnable"@19043729 : Boolean INDATASET;
+      NoofHangingGoodsLabelEnable@19045897 : Boolean INDATASET;
+      "Bill of Lading FormEnable"@19005045 : Boolean INDATASET;
+      "No. of Bills of LadingEnable"@19047286 : Boolean INDATASET;
+      "Customer No.Editable"@19062884 : Boolean INDATASET;
+      "Up to Customer No.Editable"@19042178 : Boolean INDATASET;
+      "Shipment No.Editable"@19057765 : Boolean INDATASET;
+      "Up to Shipment No.Editable"@19025201 : Boolean INDATASET;
+      Text19010637@19052725 : TextConst 'DEU=Anzahl;ENU=Quantity';
+
+    PROCEDURE EditEinst@1(VAR FreightDocHead_PT@1000 : Record 5079332);
+    BEGIN
+      CASE FreightDocHead_PT."Document Type" OF
+        FreightDocHead_PT."Document Type"::"Whs.Shipment": BEGIN
+          "Customer No.Editable" := TRUE;
+          "Up to Customer No.Editable" := FALSE;
+          "Shipment No.Editable" := TRUE;
+          "Up to Shipment No.Editable" := TRUE;
+        END;
+        FreightDocHead_PT."Document Type"::Customer:   BEGIN
+          "Customer No.Editable" := TRUE;
+          "Up to Customer No.Editable" := TRUE;
+          "Shipment No.Editable" := FALSE;
+          "Up to Shipment No.Editable" := FALSE;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CustomerNoOnAfterValidate@19016267();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE SendingDateOnAfterValidate@19037114();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ShippingAgentCodeOnAfterValida@19008956();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ShippingServiceOnAfterValidate@19044358();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE BillofLadingFormOnAfterValidat@19020610();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE NoofBillsofLadingOnAfterValida@19038449();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE PackageLabelOnAfterValidate@19055429();
+    BEGIN
+      IF "Package Label" THEN BEGIN
+        "No. of Package LabelEnable" := TRUE;
+      END ELSE BEGIN
+        "No. of Package LabelEnable" := FALSE;
+      END;
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE DPDLabelOnAfterValidate@19037069();
+    BEGIN
+      IF "DPD Label" THEN BEGIN
+        "No. of DPD LabelEnable" := TRUE;
+      END ELSE BEGIN
+        "No. of DPD LabelEnable" := FALSE;
+      END;
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE HangingGoodsLabelOnAfterValida@19058293();
+    BEGIN
+      IF "Hanging Goods Label" THEN BEGIN
+        NoofHangingGoodsLabelEnable := TRUE;
+      END ELSE BEGIN
+        NoofHangingGoodsLabelEnable := FALSE;
+      END;
+
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE NoofPackageLabelOnAfterValidat@19008980();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE NoofDPDLabelOnAfterValidate@19008638();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE NoofHangingGoodsLabelOnAfterVa@19029518();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE UptoCustomerNoOnAfterValidate@19028942();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE BillofLadingOnAfterValidate@19016543();
+    BEGIN
+      IF "Bill of Lading" THEN BEGIN
+        "Bill of Lading FormEnable" := TRUE;
+        "No. of Bills of LadingEnable" := TRUE;
+      END ELSE BEGIN
+        "Bill of Lading FormEnable" := FALSE;
+        "No. of Bills of LadingEnable" := FALSE;
+      END;
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE CustomerDocumentTypeOnAfterVal@19068966();
+    BEGIN
+      EditEinst(Rec);
+    END;
+
+    LOCAL PROCEDURE WhsShipmentDocumentTypeOnAfter@19066535();
+    BEGIN
+      EditEinst(Rec);
+    END;
+
+    LOCAL PROCEDURE ShipmentNoOnAfterValidate@19031806();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE UptoShipmentNoOnAfterValidate@19023948();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE WhsShipmentDocumentTypeOnValid@19025128();
+    BEGIN
+      WhsShipmentDocumentTypeOnAfter;
+    END;
+
+    LOCAL PROCEDURE CustomerDocumentTypeOnValidate@19054498();
+    BEGIN
+      CustomerDocumentTypeOnAfterVal;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

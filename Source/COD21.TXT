@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00,NAVDACH11.00,FN7.04;
   }
   PROPERTIES
   {
@@ -64,6 +64,10 @@
         END ELSE
           IF NOT OnlyStopTime THEN
             TESTFIELD("Item No.");
+        // Fashion...
+        IF ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN  // Revaluation = Neubewertung (des EK)
+          CODEUNIT.RUN(CODEUNIT::"Fashion Check Mgt.",ItemJnlLine);
+        // ...Fashion
 
         IF Item.GET("Item No.") THEN
           Item.TESTFIELD("Base Unit of Measure");
@@ -132,8 +136,15 @@
             IF ("Quantity (Base)" = 0) AND ("Invoiced Qty. (Base)" = 0) THEN
               ERROR(Text007);
           END;
-          TESTFIELD("Qty. (Calculated)",0);
-          TESTFIELD("Qty. (Phys. Inventory)",0);
+
+          // Fashion BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll  ...
+          // statt: TESTFIELD("Qty. (Calculated)",0);
+          // statt: TESTFIELD("Qty. (Phys. Inventory)",0);
+          IF NOT "Cr. Phys. Invt. for Con. Item" THEN BEGIN
+            TESTFIELD("Qty. (Calculated)",0);
+            TESTFIELD("Qty. (Phys. Inventory)",0);
+          END;
+          // ... Fashion BEDAV CZ 27.04.16
         END ELSE
           CheckPhysInventory(ItemJnlLine);
 
@@ -416,6 +427,16 @@
           No[2] := "Salespers./Purch. Code";
           TableID[3] := DATABASE::"Work Center";
           No[3] := "Work Center No.";
+          // Fashion...
+          // DIM vom Lagerort
+          TableID[4] := DATABASE::Location;
+          No[4] := "Location Code";
+
+          IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
+            TableID[5] := DATABASE::Location;
+            No[5] := "New Location Code";
+          END;
+          // ...Fashion
           IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
             IF "Line No." <> 0 THEN
               ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
@@ -517,6 +538,10 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll
+    }
     END.
   }
 }

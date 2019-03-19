@@ -1,0 +1,1616 @@
+﻿OBJECT Report 5157892 Vendor Create Pmt. Suggestion
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditor Zahlungsvorschlag erstellen;
+               ENU=Vendor Create Pmt. Proposal];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   PaymentSetup.GET;
+                   GLSetup.GET;
+                   SetupOPplus;
+                   PmtTools.OnInitReportPmtSuggestion(PaymentProposal,PreSetHeader,PaymentSetup."Vendor Discount Option");
+                 END;
+
+    OnPreReport=BEGIN
+                  PmtTools.OnPreReportPmtSuggestion(PaymentProposal,FirstLine,LineNo,PreSetHeader);
+                  VendLedgEntries2.COPYFILTERS("Vendor Ledger Entry");
+                  ActLang := CurrReport.LANGUAGE;
+                  GLSetup.TESTFIELD("LCY Code");
+                END;
+
+    OnPostReport=BEGIN
+                   PmtTools.OnPostReportPmtSuggestion(PaymentProposalTemplate,PaymentProposal,PaymentHead,PaymentLine,Customer,Vendor,CustLedgEntries,"Vendor Ledger Entry",FirstLine,LineNo,
+                                                      PreSetHeader,CreatedMessage,PmtDescription,IsAutomaticSuggestion,1);
+                 END;
+
+  }
+  DATASET
+  {
+    { 3182;    ;DataItem;                    ;
+               DataItemTable=Table23;
+               DataItemTableView=WHERE(Blocked=CONST(" "));
+               OnPreDataItem=BEGIN
+                               IF GUIALLOWED THEN
+                                 Dlg.OPEN(TABLECAPTION + '\' +
+                                   PADSTR(FIELDCAPTION("No."),20) + ' ' + Text008 + '\' +
+                                   PADSTR(VendLedgEntries.FIELDCAPTION("Document No."),20) + ' ' + Text012,"No.");
+                               // gbedv EXT -------------------------------------------------- BEGIN
+                               IF OPplusExtEnabled THEN
+                                 "C/VLink".SETCURRENTKEY("Vendor No.","Customer No.");
+                               // gbedv EXT -------------------------------------------------- END
+                               PreCollectVendors;
+                               CurrReport.BREAK;
+                             END;
+
+               ReqFilterFields=No.,Payment Method Code,Currency Code,Balance (LCY) }
+
+    { 4114;    ;DataItem;                    ;
+               DataItemTable=Table25;
+               DataItemTableView=SORTING(Entry No.);
+               MaxIteration=1;
+               OnPreDataItem=BEGIN
+                               CurrReport.BREAK;
+                             END;
+
+               ReqFilterFields=Payment Method Code,Document Type,Document No.,Currency Code }
+
+    { 5157802; ;DataItem;CollectEntries      ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               IF VendTemp.FINDSET THEN
+                                 SETRANGE(Number,1,VendTemp.COUNT)
+                               ELSE
+                                 SETRANGE(Number,0,-1)
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF Number > 1 THEN
+                                    VendTemp.NEXT;
+
+                                  Vendor.GET(VendTemp."No.");
+                                  NewLang := Language.GetLanguageID(Vendor."Language Code");
+                                  CurrReport.LANGUAGE := NewLang;
+
+                                  // gbedv EXT -------------------------------------------------- BEGIN
+                                  IF OPplusExtEnabled THEN
+                                    IF PaymentProposal."Only settled Accounts" THEN BEGIN
+                                      "C/VLink".RESET;
+                                      "C/VLink".SETRANGE("Vendor No.",Vendor."No.");
+                                      IF NOT "C/VLink".FINDFIRST THEN
+                                        CurrReport.SKIP;
+                                    END;
+                                  // gbedv EXT -------------------------------------------------- END
+                                  IF GUIALLOWED THEN
+                                    Dlg.UPDATE(1,Vendor."No.");
+                                  GetEntries;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                CurrReport.LANGUAGE := ActLang;
+                                IF GUIALLOWED THEN
+                                  Dlg.CLOSE;
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Kreditor Zahlungsvorschlag erstellen;
+                 ENU=Vendor Create Pmt. Suggestion];
+      SaveValues=Yes;
+      OnInit=BEGIN
+               FirstDiscountDateEditable := TRUE;
+             END;
+
+      OnOpenPage=VAR
+                   GLAcc2@5157803 : Record 15;
+                   BankAcc2@5157802 : Record 270;
+                 BEGIN
+                   PaymentProposalTemplate.Name := '';
+                   PaymentProposalTemplate.Description := '';
+                   IF NOT PreSetHeader THEN BEGIN
+                     PaymentProposal."Due Date" := CALCDATE(PaymentSetup."Pmt. Interval Due Date",WORKDATE);
+                     PaymentProposal."Discount Date" := CALCDATE(PaymentSetup."Pmt. Interval",WORKDATE);
+                     CASE PaymentSetup."Vendor Discount Option" OF
+                       PaymentSetup."Vendor Discount Option"::"Always Discount":
+                         PaymentProposal.DiscountOption := PaymentProposal.DiscountOption::"Always Discount";
+                       PaymentSetup."Vendor Discount Option"::"As Entered":
+                         PaymentProposal.DiscountOption := PaymentProposal.DiscountOption::"Entered Date";
+                       PaymentSetup."Vendor Discount Option"::"Always in Period":
+                         PaymentProposal.DiscountOption := PaymentProposal.DiscountOption::"Always in Period";
+                       PaymentSetup."Vendor Discount Option"::None:
+                         PaymentProposal.DiscountOption := PaymentProposal.DiscountOption::None;
+                     END;
+                     IF PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Always in Period" THEN BEGIN
+                       FirstDiscountDateEditable := TRUE;
+                       PaymentProposal."First Discount Date" := PaymentProposal."Discount Date";
+                       PaymentProposal."Last Discount Date" := CALCDATE(
+                         PaymentSetup."Interval Disc. Option inPeriod",PaymentProposal."Discount Date");
+                     END ELSE BEGIN
+                       FirstDiscountDateEditable := FALSE;
+                       PaymentProposal."First Discount Date" := 0D;
+                       PaymentProposal."Last Discount Date" := 0D;
+                     END;
+                     PaymentProposal."Include All" := PaymentSetup."Show all Open Entries";
+                     PaymentProposal."Posting Date" := WORKDATE;
+                     PaymentProposal."Execution Date" := WORKDATE;
+                     PaymentProposal."With Backlog" := PaymentSetup."With Backlog";
+                     PaymentProposal."Summarize Per Pmt. Head" := PaymentSetup."Summarize Per Pmt. Head";
+                     PmtDescription := Text004 + FORMAT(PaymentProposal."Posting Date");
+                     // gbedv EXT -------------------------------------------------- BEGIN
+                     PaymentProposal."Association Payment" := PaymentSetup."Association Payment";
+                     PaymentProposal."Pmt. CV Settling" := PaymentSetup."Cust. / Vend. Linking";
+                     IF NOT PaymentProposal."Pmt. CV Settling" THEN
+                       PaymentProposal."Only settled Accounts" := FALSE;
+                     // gbedv EXT -------------------------------------------------- END
+                   END ELSE BEGIN
+                     PaymentProposal := PaymentProposal2;
+                     IF PaymentProposal."Due Date" = 0D THEN
+                       PaymentProposal."Due Date" := CALCDATE(PaymentSetup."Pmt. Interval Due Date",WORKDATE);
+                     IF PaymentProposal."Discount Date" = 0D THEN
+                       PaymentProposal."Discount Date" := CALCDATE(PaymentSetup."Pmt. Interval",WORKDATE);
+                     PmtDescription := PaymentProposal.Description;
+                   END;
+
+                   PaymentHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
+                   PaymentHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
+
+                   RequestEditable := PaymentHead.ISEMPTY;
+                   // gbedv EXT ------------------------------------------------- BEGIN
+                   IF OPplusExtEnabled THEN
+                     IF RequestEditable AND PaymentProposal."Pmt. CV Settling" THEN
+                       OnlyClearingEditable := TRUE
+                     ELSE
+                       OnlyClearingEditable := FALSE;
+                   // gbedv EXT ------------------------------------------------- END
+
+                   IF PaymentProposal."Bal. Account No." <> '' THEN BEGIN
+                     CASE PaymentProposal."Bal. Account Type" OF
+                       PaymentProposal."Bal. Account Type"::"G/L Account": BEGIN
+                         IF NOT GLAcc2.GET(PaymentProposal."Bal. Account No.") THEN
+                           PaymentProposal."Bal. Account No." := '';
+                       END;
+                       PaymentProposal."Bal. Account Type"::"Bank Account": BEGIN
+                         IF NOT BankAcc2.GET(PaymentProposal."Bal. Account No.") THEN BEGIN
+                           PaymentProposal."Bal. Account No." := '';
+                           PaymentProposal."Bal. Account Type" := PaymentProposal."Bal. Account Type"::"G/L Account";
+                         END;
+                       END;
+                     END;
+                   END;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5157802;2;Field     ;
+                  CaptionML=[DEU=Fälligkeit berücksichtigen bis;
+                             ENU=Last Due Date];
+                  SourceExpr=PaymentProposal."Due Date";
+                  Importance=Promoted;
+                  OnValidate=BEGIN
+                               IF PaymentProposal."Discount Date" < PaymentProposal."Due Date" THEN
+                                 PaymentProposal."Discount Date" := PaymentProposal."Due Date";
+                             END;
+                              }
+
+      { 5157805;2;Field     ;
+                  CaptionML=[DEU=Skontofälligkeit berücksichtigen bis;
+                             ENU=Last Pmt. Discount Date];
+                  SourceExpr=PaymentProposal."Discount Date";
+                  Importance=Promoted;
+                  OnValidate=BEGIN
+                               IF PaymentProposal."Discount Date" < PaymentProposal."Due Date" THEN
+                                 ERROR(Text015);
+                             END;
+                              }
+
+      { 5157814;2;Field     ;
+                  CaptionML=[DEU=Skontooptionen;
+                             ENU=Pmt. Discount Options];
+                  OptionCaptionML=[DEU=Generell Skonto,Wie eingegeben,,,Generell im Zeitraum,Kein Skonto;
+                                   ENU=Always Discount,As Entered,,,Always in Period,None];
+                  SourceExpr=PaymentProposal.DiscountOption;
+                  Importance=Promoted;
+                  OnValidate=BEGIN
+                               IF PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Always in Period" THEN BEGIN
+                                 FirstDiscountDateEditable := TRUE;
+                                 PaymentProposal."First Discount Date" := PaymentProposal."Discount Date";
+                                 PaymentProposal."Last Discount Date" := CALCDATE(
+                                   PaymentSetup."Interval Disc. Option inPeriod",PaymentProposal."Discount Date");
+                               END ELSE BEGIN
+                                 FirstDiscountDateEditable := FALSE;
+                                 PaymentProposal."First Discount Date" := 0D;
+                                 PaymentProposal."Last Discount Date" := 0D;
+                               END;
+                             END;
+                              }
+
+      { 5157813;2;Field     ;
+                  CaptionML=[DEU=Skontofälligkeit Zeitraum von;
+                             ENU=Pmt. Discount Date Period from];
+                  SourceExpr=PaymentProposal."First Discount Date";
+                  Importance=Promoted;
+                  Editable=FirstDiscountDateEditable }
+
+      { 5157808;2;Field     ;
+                  CaptionML=[DEU=Skontofälligkeit Zeitraum bis;
+                             ENU=Pmt. Discount Date Period to];
+                  SourceExpr=PaymentProposal."Last Discount Date";
+                  Importance=Promoted;
+                  Editable=FirstDiscountDateEditable }
+
+      { 5157809;2;Field     ;
+                  Name=ReqPostingDate;
+                  CaptionML=[DEU=Buchungsdatum;
+                             ENU=Posting Date];
+                  SourceExpr=PaymentProposal."Posting Date";
+                  Importance=Promoted;
+                  Editable=RequestEditable;
+                  OnValidate=BEGIN
+                               PaymentProposalPostingDateOnAf;
+                             END;
+                              }
+
+      { 5157826;2;Field     ;
+                  Name=ReqExecDate;
+                  CaptionML=[DEU=Ausführungsdatum;
+                             ENU=Execution Date];
+                  SourceExpr=PaymentProposal."Execution Date";
+                  Importance=Promoted;
+                  Editable=RequestEditable;
+                  OnValidate=BEGIN
+                               PaymentProposalExecutionDateOn;
+                             END;
+                              }
+
+      { 1000000000;2;Field  ;
+                  Name=ReqBalAccountType;
+                  CaptionML=[DEU=Zahlung von Kontoart;
+                             ENU=Payment Account Type];
+                  SourceExpr=PaymentProposal."Bal. Account Type";
+                  Importance=Promoted;
+                  Editable=RequestEditable;
+                  OnValidate=BEGIN
+                               IF PaymentProposal."Bal. Account No." <> '' THEN
+                                 PaymentProposal."Bal. Account No." := '';
+                             END;
+                              }
+
+      { 5157816;2;Field     ;
+                  Name=ReqBankAccountNo;
+                  CaptionML=[DEU=Zahlung von Kontonr.;
+                             ENU=Payment Account No.];
+                  SourceExpr=PaymentProposal."Bal. Account No.";
+                  Importance=Promoted;
+                  Editable=RequestEditable;
+                  OnValidate=BEGIN
+                               IF PaymentProposal."Bal. Account No." <> '' THEN
+                                 CASE PaymentProposal."Bal. Account Type" OF
+                                   PaymentProposal."Bal. Account Type"::"G/L Account":
+                                     GLAcc.GET(PaymentProposal."Bal. Account No.");
+                                   PaymentProposal."Bal. Account Type"::"Bank Account":
+                                     BankAcc.GET(PaymentProposal."Bal. Account No.");
+                                 END;
+                             END;
+
+                  OnLookup=BEGIN
+                             CASE PaymentProposal."Bal. Account Type" OF
+                               PaymentProposal."Bal. Account Type"::"G/L Account":
+                                 IF PAGE.RUNMODAL(0,GLAcc) = ACTION::LookupOK THEN
+                                   PaymentProposal."Bal. Account No." := GLAcc."No.";
+                               PaymentProposal."Bal. Account Type"::"Bank Account":
+                                 IF PAGE.RUNMODAL(0,BankAcc) = ACTION::LookupOK THEN
+                                   PaymentProposal."Bal. Account No." := BankAcc."No.";
+                             END;
+                           END;
+                            }
+
+      { 1000000001;2;Field  ;
+                  CaptionML=[DEU=Verwende Zahlungsartencode;
+                             ENU=Use Payment Type Code];
+                  SourceExpr=PaymentProposal."Use Payment Type Code";
+                  TableRelation="Payment Type Code" WHERE (Inactive=CONST(No));
+                  Enabled=RequestEditable }
+
+      { 5157807;2;Field     ;
+                  CaptionML=[DEU=Zeilensortierung;
+                             ENU=Line Sorting];
+                  OptionCaptionML=[DEU=Fälligkeitsdatum,Belegdatum,Belegnummer,Externe Belegnummer;
+                                   ENU=Due Date,Document Date,Document No.,External Document No.];
+                  SourceExpr=PaymentProposal."Line Sorting";
+                  Importance=Additional;
+                  Enabled=RequestEditable }
+
+      { 5157803;2;Field     ;
+                  CaptionML=[DEU=Pro ZV-Kopf summieren;
+                             ENU=Summarize per Pmt. Head];
+                  SourceExpr=PaymentProposal."Summarize Per Pmt. Head";
+                  Importance=Additional }
+
+      { 5157815;2;Field     ;
+                  CaptionML=[DEU=Alle offenen Posten anzeigen;
+                             ENU=Show all open entries];
+                  SourceExpr=PaymentProposal."Include All";
+                  Importance=Additional }
+
+      { 5157822;2;Field     ;
+                  CaptionML=[DEU=Inkl. Überhang;
+                             ENU=With Backlog];
+                  SourceExpr=PaymentProposal."With Backlog";
+                  Importance=Additional }
+
+      { 5157806;2;Field     ;
+                  Name=ReqAssociationPmt;
+                  CaptionML=[DEU=Verbandszahlung;
+                             ENU=Association Pmt.];
+                  SourceExpr=PaymentProposal."Association Payment";
+                  Importance=Additional;
+                  Enabled=OPplusExtEnabled;
+                  Editable=RequestEditable }
+
+      { 5157818;2;Field     ;
+                  Name=ReqCVSettling;
+                  CaptionML=[DEU=Deb. / Kred. Verrechnung;
+                             ENU=Cust. / Vend. Linking];
+                  SourceExpr=PaymentProposal."Pmt. CV Settling";
+                  Importance=Additional;
+                  Enabled=OPplusExtEnabled;
+                  Editable=RequestEditable;
+                  OnValidate=BEGIN
+                               // gbedv EXT ------------------------------------------------- BEGIN
+                               IF NOT PaymentProposal."Pmt. CV Settling" THEN BEGIN
+                                 OnlyClearingEditable := FALSE;
+                                 PaymentProposal."Only settled Accounts" := FALSE;
+                               END ELSE
+                                 OnlyClearingEditable := TRUE;
+                               // gbedv EXT ------------------------------------------------- END
+                             END;
+                              }
+
+      { 5157804;2;Field     ;
+                  Name=OnlyCVSettling;
+                  CaptionML=[DEU=Nur Verrechnungskonten;
+                             ENU=Only clearing accounts];
+                  SourceExpr=PaymentProposal."Only settled Accounts";
+                  Importance=Additional;
+                  Enabled=OPplusExtEnabled;
+                  Editable=OnlyClearingEditable }
+
+      { 5157812;2;Field     ;
+                  Name=Include OnHold;
+                  CaptionML=[DEU="""abwarten"" einbeziehen";
+                             ENU=include "on Hold"];
+                  SourceExpr=PaymentProposal."Include on Hold";
+                  Importance=Additional }
+
+      { 5157810;2;Field     ;
+                  DrillDown=No;
+                  CaptionML=[DEU=Als Vorlage speichern;
+                             ENU=Save as Template];
+                  SourceExpr=PaymentProposalTemplate.Name;
+                  Importance=Additional;
+                  LookupPageID=Payment Proposal Templates;
+                  DrillDownPageID=Payment Proposal Templates;
+                  OnValidate=BEGIN
+                               PaymentProposalTemplateNameOnA;
+                             END;
+
+                  OnLookup=BEGIN
+                             PaymentProposalTemplate.SETRANGE(Type,PaymentProposalTemplate.Type::Vendor);
+                             IF PAGE.RUNMODAL(0,PaymentProposalTemplate) = ACTION::LookupOK THEN
+                               PaymentProposalTemplate.GET(PaymentProposalTemplate.Type::Vendor,PaymentProposalTemplate.Name);
+                           END;
+                            }
+
+      { 5157820;2;Field     ;
+                  CaptionML=[DEU=Vorlage Beschreibung;
+                             ENU=Template Description];
+                  SourceExpr=PaymentProposalTemplate.Description;
+                  Importance=Additional }
+
+      { 5157824;2;Field     ;
+                  CaptionML=[DEU=Buchungstext;
+                             ENU=Description];
+                  SourceExpr=PmtDescription;
+                  Importance=Additional }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157806 : Record 98;
+      PaymentSetup@5157819 : Record 5157892;
+      PaymentProposal@5157815 : Record 5157895;
+      PaymentProposal2@5157826 : Record 5157895;
+      PaymentHead@5157849 : Record 5157896;
+      PaymentHead2@5157809 : Record 5157896;
+      PaymentHead3@5157811 : Record 5157896;
+      PaymentLine@5157820 : Record 5157897;
+      PaymentLine3@5157838 : Record 5157897;
+      SinglePmtBankAccount@5157822 : Record 5157900;
+      GLAcc@5157835 : Record 15;
+      OPPAccountSetting@5157855 : Record 5157832;
+      Vendor2@5157830 : Record 23;
+      Customer@5157824 : Record 18;
+      CustomerTemp@5157823 : TEMPORARY Record 18;
+      CustomerTemp2@5157831 : TEMPORARY Record 18;
+      CustVendLink@5157825 : Record 5157815;
+      CustLedgEntries@5157828 : Record 21;
+      VendLedgEntries@5157829 : Record 25;
+      VendLedgEntries2@5157818 : Record 25;
+      BankAcc@5157843 : Record 270;
+      PmtMethod@5157804 : Record 289;
+      VendBankAccount@5157848 : Record 288;
+      PaymentProposalTemplate@5157837 : Record 5157901;
+      Association@5157841 : Record 5157814;
+      AssociationTemp@5157885 : TEMPORARY Record 5157814;
+      CVLinkTemp@5157887 : TEMPORARY Record 5157815;
+      PaymentType@5157845 : Record 5157893;
+      BankAccMandate@5157876 : Record 5157913;
+      OPPLicenseInfo@5157862 : Codeunit 5158000;
+      PmtTools@5157832 : Codeunit 5157892;
+      FillMyPayment@5157879 : Codeunit 5157897;
+      VendorNo@5157842 : Code[20];
+      TestPmtMethodCode@5157840 : Code[10];
+      TestPmtBankCode@5157851 : Code[20];
+      TestMandateID@5157866 : Code[35];
+      PmtDescription@5157846 : Text[50];
+      PmtDiscDate@5157827 : Date;
+      DiscountOK@5157807 : Boolean;
+      PaymentOK@5157808 : Boolean;
+      PreSetHeader@5157821 : Boolean;
+      IsApplied@5157814 : Boolean;
+      Text004@5157816 : TextConst 'DEU="Zahllauf vom ";ENU="Pmt. Proposal of "';
+      LimitExceeded@5157847 : Boolean;
+      LineNo@5157810 : Integer;
+      LineNo2@5157836 : Integer;
+      FirstLine@5157839 : Integer;
+      Dlg@5157833 : Dialog;
+      Text008@5157834 : TextConst 'DEU=#1############;ENU=#1############';
+      Text012@5157850 : TextConst 'DEU=#2############;ENU=#2############';
+      RequestEditable@5157857 : Boolean INDATASET;
+      OPplusSetupRead@5157854 : Boolean;
+      OPplusExtEnabled@5157853 : Boolean INDATASET;
+      OPplusVALEnabled@5157852 : Boolean INDATASET;
+      "C/VLink"@5157805 : Record 5157815;
+      OnlyClearingEditable@5157856 : Boolean INDATASET;
+      EntryCounter@5157860 : Integer;
+      Text017@5157867 : TextConst 'DEU=dummy;ENU=dummy';
+      Text015@5157868 : TextConst 'DEU=Das Feld "Skontofälligkeit berücksichtigen bis" muss größer sein, als das Feld "Fälligkeit berücksichtigen bis".;ENU=The value of "Last Pmt. Discount Date" has to be higher than the value of "Last Due Date".';
+      Language@5157872 : Record 8;
+      ActLang@5157874 : Integer;
+      NewLang@5157873 : Integer;
+      FirstDiscountDateEditable@5157844 : Boolean INDATASET;
+      MaxDocNewHead@5157659 : Integer;
+      SearchPmtMethodCode@5157859 : Code[10];
+      PurposeText_SEPA@5157861 : Text[500];
+      CreatedMessage@5157870 : Boolean;
+      DefaultSearchBank@5157871 : TEMPORARY Record 288;
+      EntryCountTableTemp@5157875 : TEMPORARY Record 5157893;
+      IsAutomaticSuggestion@5157880 : Boolean;
+      VendTemp@5157881 : TEMPORARY Record 23;
+      MethodBank@5157803 : Record 288;
+      PaymentMethodTemp@5157802 : TEMPORARY Record 289;
+      RefTypeLastHeader@5157812 : ' ,Unstructured,Structured';
+      MakeNewHeader@5157813 : Boolean;
+      RemInfRefType@5157817 : ' ,Unstructured,Structured';
+
+    LOCAL PROCEDURE NewLine@5157802(CheckBank@5157810 : Boolean;CurrCode@5157803 : Code[10];PmtMethodCode@5157804 : Code[10];PmtBankCode@5157806 : Code[20];MandateID@5157807 : Code[35];RemInfRefType@5157809 : ' ,Unstructured,Structured');
+    VAR
+      Vendor3@5157802 : Record 23;
+      OK@5157805 : Boolean;
+      LastDefaultSearchBank@5157808 : Code[20];
+    BEGIN
+      LastDefaultSearchBank := DefaultSearchBank.Code;
+      // Delete Counter only if no single pmt. bank account is in use
+      // If single pmt. bank account, then subtract one entry
+      IF CheckBank THEN BEGIN
+        IF EntryCounter < PaymentType."Limit Lines per Head" THEN
+          CLEAR(DefaultSearchBank);
+        IF PaymentType."Limit Lines per Head" <> 1 THEN
+          IF EntryCountTableTemp.GET(PaymentHead2."Payment Type Code") THEN
+            IF EntryCountTableTemp."Limit Lines per Head" > 1 THEN
+              EntryCountTableTemp.DELETE;
+      END ELSE BEGIN
+        IF PaymentType."Limit Lines per Head" <> 1 THEN
+          IF EntryCountTableTemp.GET(PaymentHead2."Payment Type Code") THEN
+            IF EntryCountTableTemp."Limit Lines per Head" > 1 THEN BEGIN
+              EntryCountTableTemp."Limit Lines per Head" := EntryCountTableTemp."Limit Lines per Head" - 1;
+              EntryCountTableTemp.MODIFY;
+            END;
+      END;
+      LineNo := LineNo + 10000;
+      PaymentHead.INIT;
+      PaymentHead."Gen. Journal Template" := PaymentProposal."Journal Template Name";
+      PaymentHead."Gen. Journal Batch" := PaymentProposal."Journal Batch Name";
+      PaymentHead."Gen. Journal Line" := LineNo;
+
+      IF VendorNo <> Vendor3."No." THEN BEGIN
+        Vendor3.GET(VendorNo);
+        IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,Vendor3."No.") THEN
+          CLEAR(OPPAccountSetting);
+      END;
+      PaymentHead."Account Type" := PaymentHead."Account Type"::Vendor;
+      PaymentHead."Posting Date" := PaymentProposal."Posting Date";
+      PaymentHead.VALIDATE("Account No.",Vendor3."No.");
+      PaymentHead."Payment Type Code" := PaymentHead2."Payment Type Code";
+      PaymentHead."Bal. Account Type" := PaymentProposal."Bal. Account Type";
+      IF PaymentHead."Bal. Account Type" = PaymentProposal."Bal. Account Type"::"Bank Account" THEN BEGIN
+        IF PmtMethod."Default Pmt. Bank Account No." <> '' THEN
+          PaymentHead.VALIDATE("Bal. Account No.",PmtMethod."Default Pmt. Bank Account No.")
+        ELSE
+          PaymentHead.VALIDATE("Bal. Account No.",PaymentProposal."Bal. Account No.");
+      END ELSE
+        PaymentHead.VALIDATE("Bal. Account No.",PaymentProposal."Bal. Account No.");
+      IF PmtMethod."Default Instruction Code" <> '' THEN
+        PaymentHead."Instruction 1" := PmtMethod."Default Instruction Code"
+      ELSE IF PaymentType."Default Instruction Code" <> '' THEN
+        PaymentHead."Instruction 1" := PaymentType."Default Instruction Code";
+      PaymentHead.Priority := Vendor.Priority;
+
+      // gbedv AT ----------------------------------------------------------------- begin
+      PaymentHead."Customer Reference No." := VendLedgEntries."Customer Reference No.";
+      // gbedv AT ----------------------------------------------------------------- end
+      IF PaymentHead."Payment Type Code" = PmtTools.GetISOPMT THEN
+        PaymentHead."ISO Pmt. Transaction SvcLvl" := PaymentType."ISO Pmt. Default Trans. SvcLvl";
+      PaymentHead."Remittance Inform. Ref. Type" := RemInfRefType;
+      PaymentHead.INSERT;
+      LineNo2 := 10000;
+
+      IF PmtBankCode <> '' THEN
+        PaymentHead."Int. Bank Code" := PmtBankCode
+      ELSE
+        PaymentHead."Int. Bank Code" := Text017;
+
+      IF PmtMethodCode <> '' THEN
+        PaymentHead."Int. Pmt. Method Code" := PmtMethodCode
+      ELSE
+        PaymentHead."Int. Pmt. Method Code" := Text017;
+
+      IF MandateID <> '' THEN
+        PaymentHead."Int. Mandate ID" := MandateID
+      ELSE
+        PaymentHead."Int. Mandate ID" := Text017;
+
+      IF PaymentType.Code <> PaymentHead."Payment Type Code" THEN
+        PaymentType.GET(PaymentHead."Payment Type Code");
+
+      IF PaymentType."Fixed Currency Code" <> '' THEN BEGIN
+        IF GLSetup."LCY Code" = PaymentType."Fixed Currency Code" THEN
+          PaymentHead."Pmt. Currency Code" := ''
+        ELSE
+          PaymentHead."Pmt. Currency Code" := PaymentType."Fixed Currency Code";
+      END ELSE IF PaymentType."Separate Currency" THEN
+        PaymentHead."Pmt. Currency Code" := CurrCode
+      ELSE
+        PaymentHead."Pmt. Currency Code" := '';
+
+      IF PmtMethodCode <> '' THEN
+        PaymentHead."Orig. Payment Method" := PmtMethodCode;
+
+      FillMyPayment.FillMyPmtHeadFromVendor(PaymentHead,Vendor3);
+      IF NOT CheckBank THEN
+        EXIT;
+
+      VendBankAccount.RESET;
+      VendBankAccount.SETRANGE("Vendor No.",PaymentHead."Account No.");
+      VendBankAccount.SETFILTER("Valid to",'%1|>=%2',0D,PaymentProposal."Execution Date");
+
+      IF PmtBankCode <> '' THEN BEGIN
+        VendBankAccount.SETRANGE(Code,PmtBankCode);
+        OK := VendBankAccount.FINDFIRST;
+      END ELSE
+        PmtTools.SearchDefaultVendBank(DefaultSearchBank,VendBankAccount,OK,PaymentHead."Account No.",SearchPmtMethodCode,
+          PaymentHead."Payment Type Code",PmtBankCode);
+      IF OK THEN
+        PaymentHead.VALIDATE("Bank Code",VendBankAccount.Code);
+
+      IF ((DefaultSearchBank.Code = '') AND (PmtBankCode = '')) OR ((PmtBankCode <> '') AND OK AND (LastDefaultSearchBank = ''))
+      THEN BEGIN
+        PmtTools.SearchDefaultVendBank(DefaultSearchBank,VendBankAccount,OK,PaymentHead."Account No.",SearchPmtMethodCode,
+          PaymentHead."Payment Type Code",PmtBankCode);
+        IF DefaultSearchBank.Code = VendBankAccount.Code THEN
+          DefaultSearchBank := VendBankAccount;
+      END ELSE IF DefaultSearchBank.Code = '' THEN
+        PmtTools.SearchDefaultVendBank(DefaultSearchBank,VendBankAccount,OK,PaymentHead."Account No.",SearchPmtMethodCode,
+          PaymentHead."Payment Type Code",PmtBankCode);
+      IF PaymentHead."Payment Type Code" IN [PmtTools.GetSepaDD,PmtTools.GetSepaB2B,PmtTools.GetSepaCor1]
+      THEN BEGIN
+        IF MandateID = '' THEN BEGIN
+          IF NOT BankAccMandate.GET(PaymentHead."Mandate ID") THEN
+            CLEAR(BankAccMandate);
+          MandateID := BankAccMandate."Mandate ID";
+        END;
+        IF MandateID <> '' THEN BEGIN
+          BankAccMandate.GET(MandateID);
+          PaymentHead."Mandate ID" := MandateID;
+          PaymentHead."Mandate Date" := BankAccMandate."Mandate Date";
+          IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"Recurrent Payment" THEN BEGIN
+            CASE BankAccMandate."Mandate Status" OF
+              0 : PaymentHead."Mandate Status" := '';
+              BankAccMandate."Mandate Status"::FRST : PaymentHead."Mandate Status" := 'FRST';
+              BankAccMandate."Mandate Status"::RCUR : PaymentHead."Mandate Status" := 'RCUR';
+              BankAccMandate."Mandate Status"::FNAL : PaymentHead."Mandate Status" := 'FNAL';
+            END;
+          END ELSE
+            PaymentHead."Mandate Status" := 'OOFF';
+          PaymentHead."Mandate Type" := BankAccMandate."Mandate Type";
+          PaymentHead."Alt. Creditor Identifier" := BankAccMandate."Alt. Creditor Identifier";
+          PaymentHead."SEPA Due Days" := PmtTools.GetSEPADueDays(
+            BankAccMandate."Mandate Type",BankAccMandate."Mandate Frequency",BankAccMandate."Mandate Status",
+            PaymentHead."Payment Type Code");
+        END ELSE
+          PaymentHead."SEPA Due Days" := 0;
+      END ELSE BEGIN
+        PaymentHead."Mandate ID" := '';
+        PaymentHead."Mandate Date" := 0D;
+        PaymentHead."Mandate Status" := '';
+        PaymentHead."Mandate Type" := PaymentHead."Mandate Type"::CORE;
+        PaymentHead."Alt. Creditor Identifier" := '';
+      END;
+
+      IF (UPPERCASE(PaymentHead."Int. Bank Code") = UPPERCASE(Text017)) AND (PaymentHead."Bank Code" <> '') THEN
+        PaymentHead."Int. Bank Code" := PaymentHead."Bank Code";
+      IF (UPPERCASE(PaymentHead."Int. Mandate ID") = UPPERCASE(Text017)) AND (PaymentHead."Mandate ID" <> '') THEN
+        PaymentHead."Int. Mandate ID" := PaymentHead."Mandate ID";
+      IF OPPAccountSetting."Trading Type" <> OPPAccountSetting."Trading Type"::" " THEN BEGIN
+        CASE OPPAccountSetting."Trading Type" OF
+          OPPAccountSetting."Trading Type"::Transit: PaymentHead."Trading Type" := PaymentHead."Trading Type"::Transit;
+          OPPAccountSetting."Trading Type"::Service: PaymentHead."Trading Type" := PaymentHead."Trading Type"::Service;
+          OPPAccountSetting."Trading Type"::Capital: PaymentHead."Trading Type" := PaymentHead."Trading Type"::Capital;
+        END;
+      END ELSE BEGIN
+        CASE PaymentSetup."Default Trading Type Vendor" OF
+          PaymentSetup."Default Trading Type Vendor"::Transit: PaymentHead."Trading Type" := PaymentHead."Trading Type"::Transit;
+          PaymentSetup."Default Trading Type Vendor"::Service: PaymentHead."Trading Type" := PaymentHead."Trading Type"::Service;
+          PaymentSetup."Default Trading Type Vendor"::Capital: PaymentHead."Trading Type" := PaymentHead."Trading Type"::Capital;
+        END;
+      END;
+
+      IF OPPAccountSetting."Service No." <> '' THEN
+        PaymentHead."Service No." := OPPAccountSetting."Service No."
+      ELSE
+        PaymentHead."Service No." := PaymentSetup."Default Service No. Vendor";
+
+      IF PaymentType."Instruction Codes Evaluated" THEN
+        IF OPPAccountSetting."Default Instruction Code" <> '' THEN
+          PaymentHead."Instruction 1" := OPPAccountSetting."Default Instruction Code";
+
+      IF PaymentType."Fees allowed" THEN
+        CASE OPPAccountSetting."Default Charges" OF
+          OPPAccountSetting."Default Charges"::Share : PaymentHead.Charges := PaymentHead.Charges::Share;
+          OPPAccountSetting."Default Charges"::Orderer : PaymentHead.Charges := PaymentHead.Charges::Orderer;
+          OPPAccountSetting."Default Charges"::Beneficiary : PaymentHead.Charges := PaymentHead.Charges::Beneficiary;
+        END;
+    END;
+
+    PROCEDURE SetPmtHeader@5157804(_PmtProposal@5157802 : Record 5157895;Created@5157803 : Boolean);
+    BEGIN
+      PreSetHeader := TRUE;
+      CreatedMessage := Created;
+      PaymentProposal := _PmtProposal;
+      PaymentProposal2 := PaymentProposal;
+      PmtDescription := PaymentProposal.Description;
+      PaymentHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
+      PaymentHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
+      IF PaymentHead.FINDLAST THEN
+        LineNo := PaymentHead."Gen. Journal Line" + 10000
+      ELSE
+        LineNo := 0;
+    END;
+
+    LOCAL PROCEDURE GetEntries@5157805();
+    BEGIN
+      EntryCountTableTemp.DELETEALL;
+      CLEAR(DefaultSearchBank);
+      PaymentMethodTemp.DELETEALL;
+      Vendor2.RESET;
+      VendLedgEntries.RESET;
+      VendLedgEntries.COPYFILTERS(VendLedgEntries2);
+      LineNo2 := 0;
+
+      VendorNo := Vendor."No.";
+      CASE PaymentProposal."Line Sorting" OF
+      // Due date
+        0: VendLedgEntries.SETCURRENTKEY("Vendor No.",Open,Positive,"Due Date","Currency Code");
+      // Document Date
+        1: VendLedgEntries.SETCURRENTKEY("Vendor No.",Open,"Document Date");
+      // Document No.
+        2: VendLedgEntries.SETCURRENTKEY("Document No.","Vendor No.");
+      // External Document No.
+        3: VendLedgEntries.SETCURRENTKEY("External Document No.","Vendor No.");
+      END;
+      VendLedgEntries.SETRANGE("Vendor No.",Vendor."No.");
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF PaymentProposal."Association Payment" AND (Vendor."Association No." <> '') AND OPplusExtEnabled THEN BEGIN
+        IF NOT AssociationTemp.GET(AssociationTemp.Type::Vendor,Vendor."Association No.") THEN BEGIN
+          PaymentProposal.TESTFIELD("Summarize Per Pmt. Head",FALSE);
+          Association.GET(Association.Type::Vendor,Vendor."Association No.");
+          Association.TESTFIELD("Leading Account No.");
+          AssociationTemp.Type := Association.Type;
+          AssociationTemp."No." := Association."No.";
+          AssociationTemp.INSERT;
+          VendorNo := Association."Leading Account No.";
+          VendLedgEntries.SETCURRENTKEY("Association No.",Open,"Document Date");
+          VendLedgEntries.SETRANGE("Association No.",Vendor."Association No.");
+          VendLedgEntries.SETRANGE("Vendor No.");
+        END ELSE
+          // Nothing
+          VendLedgEntries.SETFILTER("Association No.",Text017);
+      END;
+      // gbedv EXT -------------------------------------------------- END
+      VendLedgEntries.SETRANGE(Open,TRUE);
+
+      IF VendLedgEntries.FINDSET(FALSE,FALSE) THEN BEGIN
+        PurposeText_SEPA := '';
+        REPEAT
+          IF GUIALLOWED THEN
+            IF OPPLicenseInfo.DoDlgUpdate THEN
+              Dlg.UPDATE(2,VendLedgEntries."Document No.");
+          GetVLEntries;
+        UNTIL VendLedgEntries.NEXT = 0;
+      END;
+
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF PaymentProposal."Pmt. CV Settling" AND OPplusExtEnabled THEN BEGIN
+        PaymentProposal.TESTFIELD("Summarize Per Pmt. Head",FALSE);
+        CustomerTemp.RESET;
+        CustomerTemp2.RESET;
+        CustomerTemp.DELETEALL;
+        CustomerTemp2.DELETEALL;
+        CustVendLink.RESET;
+        CustVendLink.SETCURRENTKEY("Vendor No.","Customer No.");
+        CustVendLink.SETRANGE("Vendor No.",Vendor."No.");
+        CustVendLink.SETFILTER("Customer No.",'<>%1','');
+        IF CustVendLink.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF NOT CVLinkTemp.GET(CustVendLink."Customer No.",CustVendLink."Vendor No.") THEN BEGIN
+              IF Customer.GET(CustVendLink."Customer No.") THEN BEGIN
+                IF NOT CustomerTemp.GET(Customer."No.") THEN BEGIN
+                  CustomerTemp.INIT;
+                  CustomerTemp := Customer;
+                  CustomerTemp.INSERT;
+                  CVLinkTemp.INIT;
+                  CVLinkTemp := CustVendLink;
+                  CVLinkTemp.INSERT;
+                END;
+              END;
+            END;
+          UNTIL CustVendLink.NEXT = 0;
+
+        IF PaymentProposal."Association Payment" THEN BEGIN
+          IF Vendor."Association No." <> '' THEN BEGIN
+            Vendor2.SETCURRENTKEY("Association No.");
+            Vendor2.SETRANGE("Association No.",Vendor."Association No.");
+            Vendor2.SETFILTER("No.",'<>%1',Vendor."No.");
+            IF Vendor2.FINDSET(FALSE,FALSE) THEN
+              REPEAT
+                CustVendLink.SETRANGE("Vendor No.",Vendor2."No.");
+                IF CustVendLink.FINDSET(FALSE,FALSE) THEN
+                  REPEAT
+                    IF NOT CVLinkTemp.GET(CustVendLink."Customer No.",CustVendLink."Vendor No.") THEN BEGIN
+                      IF NOT CustomerTemp.GET(CustVendLink."Customer No.") THEN BEGIN
+                        IF Customer.GET(CustVendLink."Customer No.") THEN BEGIN
+                          CustomerTemp.INIT;
+                          CustomerTemp := Customer;
+                          CustomerTemp.INSERT;
+                          CVLinkTemp.INIT;
+                          CVLinkTemp := CustVendLink;
+                          CVLinkTemp.INSERT;
+                        END;
+                      END;
+                    END;
+                  UNTIL CustVendLink.NEXT = 0;
+              UNTIL Vendor2.NEXT = 0;
+          END;
+
+          Customer.RESET;
+          Customer.SETCURRENTKEY("Association No.");
+          IF CustomerTemp.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF CustomerTemp."Association No." <> '' THEN BEGIN
+                Customer.SETRANGE("Association No.",CustomerTemp."Association No.");
+                Customer.SETFILTER("No.",'<>%1',CustomerTemp."No.");
+                IF Customer.FINDSET(FALSE,FALSE) THEN
+                  REPEAT
+                    IF NOT CustomerTemp.GET(Customer."No.") THEN BEGIN
+                      IF NOT CustomerTemp2.GET(Customer."No.") THEN BEGIN
+                        CustomerTemp2.INIT;
+                        CustomerTemp2 := Customer;
+                        CustomerTemp2.INSERT;
+                      END;
+                    END;
+                  UNTIL Customer.NEXT = 0;
+              END;
+            UNTIL CustomerTemp.NEXT = 0;
+        END;
+        IF CustomerTemp2.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF NOT CustomerTemp.GET(CustomerTemp2."No.") THEN BEGIN
+              CustomerTemp.INIT;
+              CustomerTemp := CustomerTemp2;
+              CustomerTemp.INSERT;
+            END;
+          UNTIL CustomerTemp2.NEXT = 0;
+
+        IF CustomerTemp.FINDSET(FALSE,FALSE) THEN BEGIN
+          CASE PaymentProposal."Line Sorting" OF
+          // Due Date
+            0: CustLedgEntries.SETCURRENTKEY("Customer No.",Open,Positive,"Due Date","Currency Code");
+          // Document Date
+            1: CustLedgEntries.SETCURRENTKEY("Customer No.",Open,"Document Date");
+          // Document No.
+            2: CustLedgEntries.SETCURRENTKEY("Document No.","Customer No.");
+          // External Document No.
+            3: CustLedgEntries.SETCURRENTKEY("Document Type","External Document No.","Customer No.");
+          END;
+          REPEAT
+            CustLedgEntries.SETRANGE("Customer No.",CustomerTemp."No.");
+            CustLedgEntries.SETRANGE(Open,TRUE);
+            CustLedgEntries.SETFILTER("Document Type",VendLedgEntries2.GETFILTER("Document Type"));
+            CustLedgEntries.SETFILTER("Document No.",VendLedgEntries2.GETFILTER("Document No."));
+            IF CustLedgEntries.FINDSET(FALSE,FALSE) THEN BEGIN
+              REPEAT
+                IF GUIALLOWED THEN
+                  IF OPPLicenseInfo.DoDlgUpdate THEN
+                    Dlg.UPDATE(2,CustLedgEntries."Document No.");
+                GetCLEntries;
+              UNTIL CustLedgEntries.NEXT = 0;
+            END;
+          UNTIL CustomerTemp.NEXT(1) = 0;
+        END;
+      END;
+      // gbedv EXT -------------------------------------------------- BEGIN
+    END;
+
+    LOCAL PROCEDURE GetCLEntries@5157808();
+    VAR
+      PaymentLine4@5157802 : Record 5157897;
+    BEGIN
+      // gbedv EXT -------------------------------------------------- BEGIN
+      // Only once per Payment Proposal
+      IF (PmtTools.CheckEntryApplied(CustLedgEntries."Entry No.",CustLedgEntries."Customer No.",CustLedgEntries."Document Type",CustLedgEntries."Document No.",2,IsApplied)) AND
+         (NOT PaymentProposal."Include All")
+      THEN
+        EXIT;
+
+      IF Customer."No." <> CustLedgEntries."Customer No." THEN
+        Customer.GET(CustLedgEntries."Customer No.");
+
+      IF CEPaymentDue OR PaymentProposal."Include All" THEN BEGIN
+        CustLedgEntries.CALCFIELDS(Amount,"Remaining Amount","Original Amount",
+          "Original Amt. (LCY)","Remaining Amt. (LCY)","Amount (LCY)");
+        // if settled take Payment method from Vendor
+        IF CustLedgEntries."Payment Method Code" = '' THEN
+          CustLedgEntries."Payment Method Code" := Vendor."Payment Method Code";
+        CLEAR(PmtMethod);
+        IF PmtMethod.GET(CustLedgEntries."Payment Method Code") THEN
+          PaymentHead2."Payment Type Code" := PmtMethod."Default Payment Type Code"
+        ELSE
+          PaymentHead2."Payment Type Code" := PmtTools.GetBlocked;
+        IF PaymentHead2."Payment Type Code" = '' THEN
+          PaymentHead2."Payment Type Code" := PmtTools.GetBlocked;
+        IF (PaymentHead2."Payment Type Code" = PmtTools.GetBlocked) AND (PaymentSetup."Default Payment Type Vendor" <> '') AND
+           (PmtMethod."Default Payment Type Code" = '')
+        THEN
+          PaymentHead2."Payment Type Code" := PaymentSetup."Default Payment Type Vendor";
+        IF PaymentType.Code <> PaymentHead2."Payment Type Code" THEN
+          IF NOT PaymentType.GET(PaymentHead2."Payment Type Code") THEN
+            PaymentHead2."Payment Type Code" := PmtTools.GetBlocked;
+        IF PaymentType."Settled Payment Type Code" <> '' THEN
+          PaymentHead2."Payment Type Code" := PaymentType."Settled Payment Type Code";
+        IF PaymentProposal."Use Payment Type Code" <> '' THEN
+          PaymentHead2."Payment Type Code" := PaymentProposal."Use Payment Type Code";
+        IF PaymentType.Code <> PaymentHead2."Payment Type Code" THEN
+          IF NOT PaymentType.GET(PaymentHead2."Payment Type Code") THEN
+            PaymentHead2."Payment Type Code" := PmtTools.GetBlocked;
+
+        PaymentHead3.RESET;
+        PaymentHead3.SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch",
+          "Account Type","Account No.","Payment Type Code");
+        PaymentHead3.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
+        PaymentHead3.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
+        PaymentHead3.SETRANGE("Account Type",PaymentHead3."Account Type"::Vendor);
+        PaymentHead3.SETRANGE("Account No.",VendorNo);
+        PaymentHead3.SETRANGE("Payment Type Code",PaymentHead2."Payment Type Code");
+        PaymentHead3.SETRANGE("Single Payment",FALSE);
+        IF PaymentType."Separate Currency" THEN
+          PaymentHead3.SETRANGE("Pmt. Currency Code",CustLedgEntries."Currency Code")
+        ELSE
+          PaymentHead3.SETRANGE("Pmt. Currency Code");
+
+      // Payment Method
+        IF PmtMethod."Separate Pmt. Proposal Head" THEN BEGIN
+          PaymentHead3.SETRANGE("Int. Pmt. Method Code",CustLedgEntries."Payment Method Code");
+          TestPmtMethodCode := CustLedgEntries."Payment Method Code";
+          IF SearchPmtMethodCode <> TestPmtMethodCode THEN
+            CLEAR(DefaultSearchBank);
+        END ELSE BEGIN
+          PaymentHead3.SETRANGE("Int. Pmt. Method Code",Text017);
+          TestPmtMethodCode := '';
+        END;
+
+        SearchPmtMethodCode := CustLedgEntries."Payment Method Code";
+        PmtTools.CalcUserDefValues(PaymentType,PmtMethod,OPPAccountSetting."Limit Lines per Head",OPPAccountSetting."Min. Pos. Payment Note",1);
+        PmtTools.CalcMaxLines(EntryCountTableTemp,EntryCounter,PaymentHead2."Payment Type Code");
+
+        PmtTools.CheckNewHead(PaymentType,PaymentHead,PaymentHead3,PmtMethod,LimitExceeded,CustLedgEntries."Remaining Amt. (LCY)",EntryCounter,
+          MaxDocNewHead,CustLedgEntries."Document No.",CustLedgEntries."External Document No.",PurposeText_SEPA);
+
+        SinglePmtBankAccount.RESET;
+        SinglePmtBankAccount.SETRANGE("Account Type",SinglePmtBankAccount."Account Type"::Customer);
+        SinglePmtBankAccount.SETRANGE("Entry No.",CustLedgEntries."Entry No.");
+        SinglePmtBankAccount.SETRANGE("Document Type",CustLedgEntries."Document Type");
+        SinglePmtBankAccount.SETRANGE("Document No.",CustLedgEntries."Document No.");
+        SinglePmtBankAccount.SETRANGE("Account No.",CustLedgEntries."Customer No.");
+        IF SinglePmtBankAccount.FINDSET THEN BEGIN
+          NewLine(FALSE,CustLedgEntries."Currency Code",TestPmtMethodCode,'','',RemInfRefType);
+          PmtTools.FillPmtHeadFromSinglePayment(PaymentHead,SinglePmtBankAccount,BankAccMandate);
+        END ELSE IF PmtMethod."Single Payment" THEN BEGIN
+          NewLine(TRUE,CustLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType);
+          PaymentHead."Single Payment" := TRUE;
+        END ELSE IF NOT PaymentHead3.FINDLAST THEN
+          NewLine(TRUE,CustLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType)
+        ELSE IF LimitExceeded THEN
+          NewLine(TRUE,CustLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType)
+        ELSE BEGIN
+          PaymentHead := PaymentHead3;
+          PaymentLine3.SETRANGE("Journal Template Name",PaymentProposal."Journal Template Name");
+          PaymentLine3.SETRANGE("Journal Batch Name",PaymentProposal."Journal Batch Name");
+          PaymentLine3.SETRANGE("Journal Line No.",PaymentHead."Gen. Journal Line");
+          IF PaymentLine3.FINDLAST THEN
+            LineNo2 := PaymentLine3."Line No." + 10000
+          ELSE
+            LineNo2 := 10000;
+        END;
+        PaymentLine4.RESET;
+        PaymentLine4.SETRANGE("Journal Template Name",PaymentProposal."Journal Template Name");
+        PaymentLine4.SETRANGE("Journal Batch Name",PaymentProposal."Journal Batch Name");
+        PaymentLine4.SETRANGE("Journal Line No.",PaymentHead."Gen. Journal Line");
+        PaymentLine4.SETRANGE("Account Type",PaymentHead."Account Type");
+        PaymentLine4.SETRANGE("Account No.",PaymentHead."Account No.");
+        PaymentLine4.SETRANGE("Applies-to Doc. Type",CustLedgEntries."Document Type");
+        PaymentLine4.SETRANGE("Applies-to Doc. No.",CustLedgEntries."Document No.");
+        IF NOT PaymentLine4.FINDFIRST THEN BEGIN
+          // insert new payment line
+          PmtTools.FillNewPmtLine(PaymentHead."Account Type"::Customer,PaymentProposal,PaymentHead,PaymentLine,LineNo2,CustLedgEntries,
+            VendLedgEntries,PaymentOK,DiscountOK,FALSE);
+          LineNo2 := LineNo2 + 10000;
+          // gbedv EXT -------------------------------------------------- BEGIN
+          IF OPplusExtEnabled THEN
+            PaymentLine."Association Sort Code" := Customer."Association Sort Code";
+          // gbedv EXT -------------------------------------------------- END
+          // gbedv VAL -------------------------------------------------- BEGIN
+          IF OPplusVALEnabled THEN BEGIN
+            CustLedgEntries.CALCFIELDS("Entry Comment");
+            PaymentLine."Entry Comment" := CustLedgEntries."Entry Comment";
+          END;
+          // gbedv VAL -------------------------------------------------- END
+          PaymentLine."Sales/Purch. (LCY)" := CustLedgEntries."Sales (LCY)";
+          // call publisher event
+          OnAfterFillPaymentLineFromCustEntry(PaymentLine,CustLedgEntries,PaymentProposal);
+          PmtTools.FinishPaymentLine(PaymentLine,PaymentProposal,IsApplied,CustLedgEntries."Posting Date");
+
+          PaymentHead.MODIFY;
+        END ELSE
+          LineNo2 := LineNo2 + 10000;
+      END;
+      // gbedv EXT -------------------------------------------------- BEGIN
+    END;
+
+    LOCAL PROCEDURE GetVLEntries@5157807();
+    VAR
+      PaymentLine4@5157802 : Record 5157897;
+    BEGIN
+      IF (PmtTools.CheckEntryApplied(VendLedgEntries."Entry No.",VendLedgEntries."Vendor No.",VendLedgEntries."Document Type",VendLedgEntries."Document No.",1,IsApplied)) AND
+         (NOT PaymentProposal."Include All")
+      THEN
+        EXIT;
+
+      IF PaymentProposal."Association Payment" THEN BEGIN
+        IF (Vendor2."No." <> VendLedgEntries."Vendor No.") OR
+           (Vendor2."Association No." <> VendLedgEntries."Association No.")
+        THEN
+          IF VendLedgEntries."Association No." <> '' THEN BEGIN
+            Association.GET(Association.Type::Vendor,VendLedgEntries."Association No.");
+            Association.TESTFIELD("Leading Account No.");
+            Vendor2.GET(Association."Leading Account No.");
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,Vendor2."No.") THEN
+              CLEAR(OPPAccountSetting);
+          END ELSE BEGIN
+            Vendor2.GET(VendLedgEntries."Vendor No.");
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,Vendor2."No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+      END ELSE BEGIN
+        IF Vendor2."No." <> VendLedgEntries."Vendor No." THEN BEGIN
+          Vendor2.GET(VendLedgEntries."Vendor No.");
+          IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,Vendor2."No.") THEN
+            CLEAR(OPPAccountSetting);
+        END;
+      END;
+
+      IF VEPaymentDue OR PaymentProposal."Include All" THEN BEGIN
+        IF (VendLedgEntries."Vendor No." <> DefaultSearchBank."Vendor No.") AND (DefaultSearchBank."Vendor No." <> VendorNo) THEN
+          CLEAR(DefaultSearchBank);
+        VendLedgEntries.CALCFIELDS(Amount,"Remaining Amount","Original Amount",
+          "Original Amt. (LCY)","Remaining Amt. (LCY)","Amount (LCY)");
+
+        IF VendLedgEntries."Payment Method Code" = '' THEN
+          VendLedgEntries."Payment Method Code" := Vendor2."Payment Method Code";
+
+        CLEAR(PmtMethod);
+        IF PmtMethod.GET(VendLedgEntries."Payment Method Code") THEN
+          PaymentHead2."Payment Type Code" := PmtMethod."Default Payment Type Code"
+        ELSE
+          PaymentHead2."Payment Type Code" := PmtTools.GetBlocked;
+        IF PaymentHead2."Payment Type Code" = '' THEN
+          PaymentHead2."Payment Type Code" := PmtTools.GetBlocked;
+        IF (PaymentHead2."Payment Type Code" = PmtTools.GetBlocked) AND (PaymentSetup."Default Payment Type Vendor" <> '') AND
+           (PmtMethod."Default Payment Type Code" = '')
+        THEN
+          PaymentHead2."Payment Type Code" := PaymentSetup."Default Payment Type Vendor";
+        IF PaymentProposal."Use Payment Type Code" <> '' THEN
+          PaymentHead2."Payment Type Code" := PaymentProposal."Use Payment Type Code";
+
+        IF PaymentType.Code <> PaymentHead2."Payment Type Code" THEN
+          IF NOT PaymentType.GET(PaymentHead2."Payment Type Code") THEN
+            PaymentHead2."Payment Type Code" := PmtTools.GetBlocked;
+
+        CheckRemInfRefType(VendLedgEntries,RemInfRefType);
+        PaymentHead3.RESET;
+        PaymentHead3.SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch",
+          "Account Type","Account No.","Payment Type Code");
+        PaymentHead3.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
+        PaymentHead3.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
+        PaymentHead3.SETRANGE("Account Type",PaymentHead3."Account Type"::Vendor);
+        PaymentHead3.SETRANGE("Account No.",VendorNo);
+        PaymentHead3.SETRANGE("Payment Type Code",PaymentHead2."Payment Type Code");
+        PaymentHead3.SETRANGE("Single Payment",FALSE);
+        PaymentHead3.SETRANGE("Remittance Inform. Ref. Type",RemInfRefType);
+        IF PaymentType."Separate Currency" THEN
+          PaymentHead3.SETRANGE("Pmt. Currency Code",VendLedgEntries."Currency Code")
+        ELSE
+          PaymentHead3.SETRANGE("Pmt. Currency Code");
+
+      // Setfilter for Int. Pmt. Method Code, Int. Bank Code, Int. Mandate ID to find the correct payment head
+        SetIntFieldFilters;
+
+        SearchPmtMethodCode := VendLedgEntries."Payment Method Code";
+
+        PaymentHead3.SETFILTER("Customer Reference No.",'''''');
+
+        PmtTools.CalcUserDefValues(PaymentType,PmtMethod,OPPAccountSetting."Limit Lines per Head",OPPAccountSetting."Min. Pos. Payment Note",1);
+        PmtTools.CalcMaxLines(EntryCountTableTemp,EntryCounter,PaymentType.Code);
+
+        PmtTools.CheckNewHead(PaymentType,PaymentHead,PaymentHead3,PmtMethod,LimitExceeded,VendLedgEntries."Remaining Amt. (LCY)",EntryCounter,
+          MaxDocNewHead,VendLedgEntries."Document No.",VendLedgEntries."External Document No.",PurposeText_SEPA);
+
+        CheckMakeNewPmtPropHeader(VendLedgEntries,PaymentHead3,MakeNewHeader);
+        SinglePmtBankAccount.RESET;
+        SinglePmtBankAccount.SETRANGE("Account Type",SinglePmtBankAccount."Account Type"::Vendor);
+        SinglePmtBankAccount.SETRANGE("Entry No.",VendLedgEntries."Entry No.");
+        SinglePmtBankAccount.SETRANGE("Document Type",VendLedgEntries."Document Type");
+        SinglePmtBankAccount.SETRANGE("Document No.",VendLedgEntries."Document No.");
+        SinglePmtBankAccount.SETRANGE("Account No.",VendLedgEntries."Vendor No.");
+        IF SinglePmtBankAccount.FINDSET THEN BEGIN
+          NewLine(FALSE,VendLedgEntries."Currency Code",TestPmtMethodCode,'','',RemInfRefType);
+          PmtTools.FillPmtHeadFromSinglePayment(PaymentHead,SinglePmtBankAccount,BankAccMandate);
+        END ELSE IF PmtMethod."Single Payment" THEN BEGIN
+          NewLine(TRUE,VendLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType);
+          PaymentHead."Single Payment" := TRUE;
+        END ELSE IF VendLedgEntries."Customer Reference No." <> '' THEN BEGIN
+          NewLine(TRUE,VendLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType);
+          RefTypeLastHeader := RefTypeLastHeader::Structured;
+        END ELSE IF MakeNewHeader THEN BEGIN
+         IF RemInfRefType = RemInfRefType::Structured THEN BEGIN
+          NewLine(TRUE,VendLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType);
+           RefTypeLastHeader := RefTypeLastHeader::Structured;
+         END ELSE IF RemInfRefType = RemInfRefType::Unstructured THEN BEGIN
+           NewLine(TRUE,VendLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType);
+           RefTypeLastHeader := RefTypeLastHeader::Unstructured;
+         END;
+        END ELSE IF NOT PaymentHead3.FINDLAST THEN
+          NewLine(TRUE,VendLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType)
+        ELSE IF LimitExceeded THEN
+          NewLine(TRUE,VendLedgEntries."Currency Code",TestPmtMethodCode,TestPmtBankCode,TestMandateID,RemInfRefType)
+        ELSE BEGIN
+          PaymentHead := PaymentHead3;
+          PaymentLine3.SETRANGE("Journal Template Name",PaymentProposal."Journal Template Name");
+          PaymentLine3.SETRANGE("Journal Batch Name",PaymentProposal."Journal Batch Name");
+          PaymentLine3.SETRANGE("Journal Line No.",PaymentHead."Gen. Journal Line");
+          IF PaymentLine3.FINDLAST THEN
+            LineNo2 := PaymentLine3."Line No." + 10000
+          ELSE
+            LineNo2 := 10000;
+        END;
+        PaymentLine4.RESET;
+        PaymentLine4.SETRANGE("Journal Template Name",PaymentProposal."Journal Template Name");
+        PaymentLine4.SETRANGE("Journal Batch Name",PaymentProposal."Journal Batch Name");
+        PaymentLine4.SETRANGE("Journal Line No.",PaymentHead."Gen. Journal Line");
+        PaymentLine4.SETRANGE("Account Type",PaymentHead."Account Type");
+        PaymentLine4.SETRANGE("Account No.",PaymentHead."Account No.");
+        PaymentLine4.SETRANGE("Applies-to Doc. Type",VendLedgEntries."Document Type");
+        PaymentLine4.SETRANGE("Applies-to Doc. No.",VendLedgEntries."Document No.");
+        IF NOT PaymentLine4.FINDFIRST THEN BEGIN
+          // insert new payment line
+          PmtTools.FillNewPmtLine(PaymentHead."Account Type"::Vendor,PaymentProposal,PaymentHead,PaymentLine,LineNo2,CustLedgEntries,
+            VendLedgEntries,PaymentOK,DiscountOK,FALSE);
+          LineNo2 := LineNo2 + 10000;
+          // gbedv EXT -------------------------------------------------- BEGIN
+          IF OPplusExtEnabled THEN
+            PaymentLine."Association Sort Code" := Vendor2."Association Sort Code";
+          // gbedv EXT -------------------------------------------------- END
+          // gbedv VAL -------------------------------------------------- BEGIN
+          IF OPplusVALEnabled THEN BEGIN
+            VendLedgEntries.CALCFIELDS("Entry Comment");
+            PaymentLine."Entry Comment" := VendLedgEntries."Entry Comment";
+          END;
+          // gbedv VAL -------------------------------------------------- END
+          PaymentLine."Sales/Purch. (LCY)" := VendLedgEntries."Purchase (LCY)";
+          PaymentLine."Customer Reference No." := VendLedgEntries."Customer Reference No.";
+          // call publisher event
+          OnAfterFillPaymentLineFromVendEntry(PaymentLine,VendLedgEntries,PaymentProposal);
+          PmtTools.FinishPaymentLine(PaymentLine,PaymentProposal,IsApplied,VendLedgEntries."Posting Date");
+
+          PaymentHead.MODIFY;
+        END ELSE
+          LineNo2 := LineNo2 + 10000;
+      END;
+    END;
+
+    LOCAL PROCEDURE VEPaymentDue@5157803() : Boolean;
+    BEGIN
+      IF (VendLedgEntries."On Hold" <> '') AND (NOT PaymentProposal."Include on Hold") THEN BEGIN
+        DiscountOK := FALSE;
+        PaymentOK := FALSE;
+        EXIT(FALSE);
+      END ELSE BEGIN
+        DiscountOK := TRUE;
+        PaymentOK := TRUE;
+      END;
+
+      PmtDiscDate := 01011900D;
+      IF VendLedgEntries."Remaining Pmt. Disc. Possible" <> 0 THEN BEGIN
+        IF VendLedgEntries."Pmt. Discount Date" > PmtDiscDate THEN
+          PmtDiscDate := VendLedgEntries."Pmt. Discount Date";
+        // call publisher event
+        OnAfterCalcPmtDiscDateFromVendEntry(VendLedgEntries,PmtDiscDate,PaymentProposal);
+
+        IF PaymentSetup."Pmt. Dics. Tolerance accepted" THEN
+          IF VendLedgEntries."Pmt. Disc. Tolerance Date" > PmtDiscDate THEN
+            PmtDiscDate := VendLedgEntries."Pmt. Disc. Tolerance Date";
+        IF PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Always in Period" THEN BEGIN
+          IF ((PmtDiscDate <= PaymentProposal."Discount Date") AND (PmtDiscDate >= PaymentProposal."First Discount Date")) OR
+             ((VendLedgEntries."Pmt. Discount Date" <= PaymentProposal."Last Discount Date") AND
+             (VendLedgEntries."Pmt. Discount Date" >= PaymentProposal."First Discount Date"))
+          THEN
+            EXIT(TRUE)
+          ELSE BEGIN
+            IF ((PmtDiscDate >= PaymentProposal."Posting Date") AND
+               (PmtDiscDate <= PaymentProposal."Discount Date") AND
+               (VendLedgEntries."Remaining Pmt. Disc. Possible" <> 0))
+            THEN
+              EXIT(TRUE);
+          END;
+        END;
+
+        IF PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Next Date" THEN
+          PmtDiscDate := CALCDATE(PaymentSetup."Pmt. Interval",PmtDiscDate);
+        IF (PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Always Discount") AND
+           ((PmtDiscDate <= PaymentProposal."Discount Date") OR
+            (VendLedgEntries."Due Date" <= PaymentProposal."Due Date"))
+        THEN
+          EXIT(TRUE);
+      END;
+
+      IF ((PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Entered Date") OR
+          (PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Next Date")) AND
+         ((PmtDiscDate >= PaymentProposal."Posting Date") AND
+          (PmtDiscDate <= PaymentProposal."Discount Date") AND
+          (VendLedgEntries."Remaining Pmt. Disc. Possible" <> 0))
+      THEN
+        EXIT(TRUE);
+
+      DiscountOK := FALSE;
+
+      IF VendLedgEntries."Due Date" <= PaymentProposal."Due Date" THEN BEGIN
+        IF ((PmtDiscDate >= PaymentProposal."Posting Date") AND
+            (VendLedgEntries."Remaining Pmt. Disc. Possible" <> 0))
+        THEN
+          DiscountOK := TRUE;
+        EXIT(TRUE);
+      END;
+      PaymentOK := FALSE;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CEPaymentDue@5157809() : Boolean;
+    BEGIN
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF (CustLedgEntries."On Hold" <> '') AND (NOT PaymentProposal."Include on Hold") THEN BEGIN
+        DiscountOK := FALSE;
+        PaymentOK := FALSE;
+        EXIT(FALSE);
+      END ELSE BEGIN
+        DiscountOK := TRUE;
+        PaymentOK := TRUE;
+      END;
+
+      PmtDiscDate := 01011900D;
+      IF CustLedgEntries."Remaining Pmt. Disc. Possible" <> 0 THEN BEGIN
+        IF CustLedgEntries."Pmt. Discount Date" > PmtDiscDate THEN
+          PmtDiscDate := CustLedgEntries."Pmt. Discount Date";
+        // call publisher event
+        OnAfterCalcPmtDiscDateFromCustEntry(CustLedgEntries,PmtDiscDate,PaymentProposal);
+
+        IF PaymentSetup."Pmt. Dics. Tolerance accepted" THEN
+          IF CustLedgEntries."Pmt. Disc. Tolerance Date" > PmtDiscDate THEN
+            PmtDiscDate := CustLedgEntries."Pmt. Disc. Tolerance Date";
+        IF PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Always in Period" THEN BEGIN
+          IF ((PmtDiscDate <= PaymentProposal."Discount Date") AND (PmtDiscDate >= PaymentProposal."First Discount Date")) OR
+             ((CustLedgEntries."Pmt. Discount Date" <= PaymentProposal."Last Discount Date") AND
+             (CustLedgEntries."Pmt. Discount Date" >= PaymentProposal."First Discount Date"))
+          THEN
+            EXIT(TRUE)
+          ELSE BEGIN
+            IF ((PmtDiscDate >= PaymentProposal."Posting Date") AND
+               (PmtDiscDate <= PaymentProposal."Discount Date") AND
+               (CustLedgEntries."Remaining Pmt. Disc. Possible" <> 0))
+            THEN
+              EXIT(TRUE);
+          END;
+        END;
+        IF PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Next Date" THEN
+          PmtDiscDate := CALCDATE(PaymentSetup."Pmt. Interval",PmtDiscDate);
+        IF (PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Always Discount") AND
+           ((PmtDiscDate <= PaymentProposal."Discount Date") OR
+            (CustLedgEntries."Due Date" <= PaymentProposal."Due Date"))
+        THEN
+          EXIT(TRUE);
+      END;
+
+      IF ((PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Entered Date") OR
+          (PaymentProposal.DiscountOption = PaymentProposal.DiscountOption::"Next Date")) AND
+         ((PmtDiscDate >= PaymentProposal."Posting Date") AND
+          (PmtDiscDate <= PaymentProposal."Discount Date") AND
+          (CustLedgEntries."Remaining Pmt. Disc. Possible" <> 0))
+      THEN
+        EXIT(TRUE);
+
+      DiscountOK := FALSE;
+
+      IF CustLedgEntries."Due Date" <= PaymentProposal."Due Date" THEN BEGIN
+        IF ((PmtDiscDate >= PaymentProposal."Posting Date") AND
+            (CustLedgEntries."Remaining Pmt. Disc. Possible" <> 0))
+        THEN
+          DiscountOK := TRUE;
+        EXIT(TRUE);
+      END;
+      PaymentOK := FALSE;
+
+      EXIT(FALSE);
+      // gbedv EXT -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE PaymentProposalPostingDateOnAf@5157821();
+    BEGIN
+      PmtDescription := Text004 + FORMAT(PaymentProposal."Posting Date");
+      PaymentProposal."Execution Date" := PaymentProposal."Posting Date";
+      IF PaymentProposal."Execution Date" < TODAY THEN
+        PaymentProposal."Execution Date" := TODAY;
+    END;
+
+    LOCAL PROCEDURE PaymentProposalTemplateNameOnA@5157817();
+    BEGIN
+      IF PaymentProposalTemplate.GET(PaymentProposalTemplate.Type::Vendor,PaymentProposalTemplate.Name) THEN;
+    END;
+
+    LOCAL PROCEDURE PaymentProposalExecutionDateOn@5157816();
+    BEGIN
+      PmtDescription := Text004 + FORMAT(PaymentProposal."Posting Date");
+    END;
+
+    LOCAL PROCEDURE SetupOPplus@5157813();
+    BEGIN
+      IF OPplusSetupRead THEN
+        EXIT;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OPplusExtEnabled := OPPLicenseInfo.IsExtended;
+      // gbedv EXT ------------------------------------------------- END
+      // gbedv VAL ------------------------------------------------- BEGIN
+      OPplusVALEnabled := OPPLicenseInfo.IsVaL;
+      // gbedv VAL ------------------------------------------------- END
+      OPplusSetupRead := TRUE;
+    END;
+
+    PROCEDURE CheckPercentCodes@5157812(Text@5157802 : Text[250]) : Text[250];
+    VAR
+      NewText@5157803 : Text[1024];
+      Pos@5157804 : Integer;
+      Found@5157805 : Boolean;
+    BEGIN
+      // with STRSUBSTNO only 15 placeholders can be used
+      // further placeholders can bei used by function
+      // which can be extended via copy & paste for new placeholders
+      Found := FALSE;
+
+      IF STRPOS(Text,'%16') > 0 THEN BEGIN
+        Pos := STRPOS(Text,'%16');
+        NewText := COPYSTR(Text,1,Pos-1);
+        NewText := NewText + PaymentHead."Our Account No.";
+        NewText := NewText + COPYSTR(Text,Pos + 3);
+        Found := TRUE;
+      END;
+
+      IF Found THEN
+        EXIT(NewText)
+      ELSE
+        EXIT(Text);
+    END;
+
+    PROCEDURE SetAutomaticPara@5157810();
+    BEGIN
+      IsAutomaticSuggestion := TRUE;
+    END;
+
+    LOCAL PROCEDURE PreCollectVendors@5157811();
+    VAR
+      VendWithEntries@5157802 : Query 5157893;
+      Vend@5157803 : Record 23;
+      VLEntry@5157804 : Record 25;
+      Association2@5157805 : Record 5157814;
+      Vend2@5157806 : Record 23;
+    BEGIN
+      VendTemp.RESET;
+      VendTemp.DELETEALL;
+      Vend.RESET;
+      Vend.COPYFILTERS(Vendor);
+      Vend.FILTERGROUP(2);
+      IF Vendor.GETFILTER("No.") <> '' THEN
+        VendWithEntries.SETFILTER(No,Vendor.GETFILTER("No."));
+      VendWithEntries.OPEN;
+      WHILE VendWithEntries.READ DO BEGIN
+        // Check Filter
+        Vend.SETRANGE("No.",VendWithEntries.No);
+        IF NOT Vend.ISEMPTY THEN BEGIN
+          VLEntry.SETRANGE("Vendor No.",VendWithEntries.No);
+          IF NOT VLEntry.ISEMPTY THEN  BEGIN
+            VendTemp."No." := VendWithEntries.No;
+            IF Vend2.GET(VendWithEntries.No) THEN
+              VendTemp.TRANSFERFIELDS(Vend2);
+            VendTemp.INSERT;
+          END;
+        END;
+      END;
+      VendWithEntries.CLOSE;
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF OPplusExtEnabled THEN BEGIN
+        IF PaymentProposal."Association Payment" THEN BEGIN
+          Vend.RESET;
+          Vend.SETCURRENTKEY("Association No.");
+          Vend.COPYFILTERS(Vendor);
+          Vend.FILTERGROUP(2);
+          Association2.SETRANGE(Type,Association2.Type::Vendor);
+          IF Association2.FINDSET THEN BEGIN
+            REPEAT
+              IF Vendor.GETFILTER("No.") <> '' THEN
+                Vend.SETFILTER("No.",Vendor.GETFILTER("No."));
+              Vend.SETRANGE("Association No.",Association2."No.");
+              IF Vend.FINDSET THEN BEGIN
+                REPEAT
+                  IF NOT VendTemp.GET(Vend."No.") THEN BEGIN
+                    VendTemp."No." := Vend."No.";
+                    IF Vend2.GET(Vend."No.") THEN
+                      VendTemp.TRANSFERFIELDS(Vend2);
+                    VendTemp.INSERT;
+                  END;
+                UNTIL Vend.NEXT = 0;
+              END;
+            UNTIL Association2.NEXT = 0;
+          END;
+        END;
+        IF PaymentProposal."Pmt. CV Settling" THEN BEGIN
+          Vend.RESET;
+          Vend.COPYFILTERS(Vendor);
+          Vend.FILTERGROUP(2);
+          CustVendLink.RESET;
+          CustVendLink.SETCURRENTKEY("Vendor No.","Customer No.");
+          CustVendLink.SETFILTER("Vendor No.",'<>%1','');
+          CustVendLink.SETFILTER("Customer No.",'<>%1','');
+          IF CustVendLink.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              Vend.SETRANGE("No.",CustVendLink."Vendor No.");
+              IF Vend.FINDFIRST THEN BEGIN
+                IF NOT VendTemp.GET(Vend."No.") THEN BEGIN
+                  VendTemp."No." := Vend."No.";
+                  IF Vend2.GET(Vend."No.") THEN
+                    VendTemp.TRANSFERFIELDS(Vend2);
+                  VendTemp.INSERT;
+                END;
+              END;
+            UNTIL CustVendLink.NEXT = 0;
+        END;
+      END;
+      // gbedv EXT -------------------------------------------------- BEGIN
+      VendTemp.SETVIEW(Vendor.GETVIEW);
+    END;
+
+    LOCAL PROCEDURE SetIntFieldFilters@5157818();
+    VAR
+      OK@5157802 : Boolean;
+      LastDefaultSearchBank@5157803 : TEMPORARY Record 288;
+    BEGIN
+      // Payment Method
+      IF PmtMethod."Separate Pmt. Proposal Head" THEN BEGIN
+        PaymentHead3.SETRANGE("Int. Pmt. Method Code",VendLedgEntries."Payment Method Code");
+        TestPmtMethodCode := VendLedgEntries."Payment Method Code";
+      END ELSE BEGIN
+        PaymentHead3.SETRANGE("Int. Pmt. Method Code",Text017);
+        TestPmtMethodCode := '';
+      END;
+
+      // Payment Method Bank Account Combination
+      IF NOT PaymentMethodTemp.GET(VendLedgEntries."Payment Method Code") THEN BEGIN
+        PaymentMethodTemp.INIT;
+        PaymentMethodTemp.Code := VendLedgEntries."Payment Method Code";
+        PaymentMethodTemp.INSERT;
+      END;
+
+      VendBankAccount.SETFILTER("Valid to",'%1|>=%2',0D,PaymentProposal."Execution Date");
+
+      // Payment Bank Code in Entry
+      IF VendLedgEntries."Recipient Bank Account" <> '' THEN BEGIN
+        IF (DefaultSearchBank.Code <> '') AND (DefaultSearchBank.Code = VendLedgEntries."Recipient Bank Account") THEN
+          PaymentHead3.SETFILTER("Int. Bank Code",'%1|%2',VendLedgEntries."Recipient Bank Account",Text017)
+        ELSE
+          PaymentHead3.SETRANGE("Int. Bank Code",VendLedgEntries."Recipient Bank Account");
+        TestPmtBankCode := VendLedgEntries."Recipient Bank Account";
+      END ELSE BEGIN
+      // Search Default Bank Code or Use already used default combination
+      // First Run / Default Bank is empty
+        IF DefaultSearchBank.Code = '' THEN BEGIN
+      // calculate default for first payment method
+          OK := FALSE;
+          IF (VendorNo <> VendLedgEntries."Vendor No.") AND (VendorNo = Association."Leading Account No.") THEN
+            PmtTools.SearchDefaultVendBank(DefaultSearchBank,VendBankAccount,OK,VendorNo,VendLedgEntries."Payment Method Code",
+              PaymentType.Code,'')
+          ELSE
+            PmtTools.SearchDefaultVendBank(DefaultSearchBank,VendBankAccount,OK,VendLedgEntries."Vendor No.",VendLedgEntries."Payment Method Code",
+              PaymentType.Code,'');
+          PaymentMethodTemp."Default Pmt. Bank Account No." := DefaultSearchBank.Code;
+          PaymentMethodTemp.MODIFY;
+          IF DefaultSearchBank.Code <> '' THEN BEGIN
+            PaymentHead3.SETFILTER("Int. Bank Code",'%1|%2',DefaultSearchBank.Code,Text017);
+            TestPmtBankCode := DefaultSearchBank.Code;
+          END ELSE BEGIN
+            PaymentHead3.SETRANGE("Int. Bank Code",Text017);
+            TestPmtBankCode := '';
+          END;
+      // Second or higher Run / Default Bank is not empty
+        END ELSE BEGIN
+          IF SearchPmtMethodCode <> VendLedgEntries."Payment Method Code" THEN BEGIN
+      // default for new payment method already calculated
+            IF PaymentMethodTemp."Default Pmt. Bank Account No." <> '' THEN BEGIN
+              IF MethodBank.GET(VendLedgEntries."Vendor No.",PaymentMethodTemp."Default Pmt. Bank Account No.") THEN
+                DefaultSearchBank := MethodBank;
+            END ELSE BEGIN
+      // calculate new default for new payment method
+              OK := FALSE;
+              LastDefaultSearchBank := DefaultSearchBank;
+              IF (VendorNo <> VendLedgEntries."Vendor No.") AND (VendorNo = Association."Leading Account No.") THEN
+                PmtTools.SearchDefaultVendBank(DefaultSearchBank,VendBankAccount,OK,VendorNo,VendLedgEntries."Payment Method Code",
+                  PaymentType.Code,'')
+              ELSE
+                PmtTools.SearchDefaultVendBank(DefaultSearchBank,VendBankAccount,OK,VendLedgEntries."Vendor No.",VendLedgEntries."Payment Method Code",
+                  PaymentType.Code,'');
+              PaymentMethodTemp."Default Pmt. Bank Account No." := DefaultSearchBank.Code;
+              PaymentMethodTemp.MODIFY;
+      // important to clear the default if there's a new default incoming
+              IF LastDefaultSearchBank.Code <> DefaultSearchBank.Code THEN
+                CLEAR(DefaultSearchBank);
+            END;
+          END;
+          PaymentHead3.SETFILTER("Int. Bank Code",'%1|%2',DefaultSearchBank.Code,Text017);
+          TestPmtBankCode := DefaultSearchBank.Code;
+        END;
+      END;
+
+      // Mandate ID
+      TestMandateID := '';
+      IF VendLedgEntries."Mandate ID" <> '' THEN BEGIN
+        IF (DefaultSearchBank.Code <> '') AND (DefaultSearchBank."Mandate ID" = VendLedgEntries."Mandate ID") THEN
+          PaymentHead3.SETFILTER("Int. Mandate ID",'%1|%2',VendLedgEntries."Mandate ID",Text017)
+        ELSE
+          PaymentHead3.SETRANGE("Int. Mandate ID",VendLedgEntries."Mandate ID");
+        TestMandateID := VendLedgEntries."Mandate ID";
+      END ELSE BEGIN
+        IF VendLedgEntries."Recipient Bank Account" = '' THEN BEGIN
+          IF DefaultSearchBank."Mandate ID" <> '' THEN BEGIN
+            PaymentHead3.SETFILTER("Int. Mandate ID",'%1|%2',DefaultSearchBank."Mandate ID",Text017);
+            TestMandateID := DefaultSearchBank."Mandate ID";
+          END ELSE BEGIN
+            PaymentHead3.SETRANGE("Int. Mandate ID",Text017);
+            TestMandateID := '';
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157806();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillPaymentLineFromCustEntry@5157814(VAR PmtLine@5157804 : Record 5157897;CustEntry@5157802 : Record 21;PmtProposal@5157803 : Record 5157895);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillPaymentLineFromVendEntry@5157815(VAR PmtLine@5157804 : Record 5157897;VendEntry@5157802 : Record 25;PmtProposal@5157803 : Record 5157895);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscDateFromCustEntry@5157819(CustLedgEntry@5157802 : Record 21;VAR PmtDiscDate@5157803 : Date;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscDateFromVendEntry@5157820(VendLedgEntry@5157803 : Record 25;VAR PmtDiscDate@5157802 : Date;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE CheckMakeNewPmtPropHeader@5157822(VAR VendLedgEntry@5157802 : Record 25;VAR PmtHead@5157803 : Record 5157896;VAR MakeNewHeader@5157804 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE CheckRemInfRefType@5157824(VAR VendLedgEntry@5157802 : Record 25;VAR RemInfRefType@5157803 : ' ,Unstructured,Structured');
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+      EXT  01.11.08   Extended Application (Extension)
+      VAL  01.11.08   Views and Lists
+      AT   30.08.11   OPplus Payment AT
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

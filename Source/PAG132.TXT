@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=31.03.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,OPP10.00,INS,FN11.01,EDI,EMail,PROV;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufsrechnung;
                ENU=Posted Sales Invoice];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table112;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -24,6 +25,9 @@
                  OfficeMgt@1001 : Codeunit 1630;
                BEGIN
                  SetSecurityFilterOnRespCenter;
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 INSEnabled := OPPLicenseMgt.IsINS;
+                 // gbedv OPP ------------------------------------------------- END
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
 
                  IsOfficeAddin := OfficeMgt.IsAvailable;
@@ -142,6 +146,17 @@
                                  PaymentServiceSetup.ChangePaymentServicePostedInvoice(Rec);
                                END;
                                 }
+      { 5157808 ;2   ;Separator  }
+      { 5157806 ;2   ;Action    ;
+                      Name=<Action5157804>;
+                      CaptionML=[DEU=Ratenzahlungsplan;
+                                 ENU=Installment Plan];
+                      RunObject=Page 5483211;
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(21));
+                      RunPageLink=Document No.=FIELD(No.);
+                      Enabled=INSEnabled;
+                      Image=Allocate }
       { 45      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;
@@ -193,6 +208,33 @@
                                 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
+      { 5079201 ;1   ;ActionGroup;
+                      CaptionML=[DEU=EDI;
+                                 ENU=EDI];
+                      Description=FN EDI }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Errichte OUT INVOIC;
+                                 ENU=Create OUT INVOIC];
+                      Description=FN EDI;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@5079201 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
+                                 Text002_L@5079200 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
+                                 EDIExportHandler_LT@5079203 : Record 5407710;
+                                 EDIExportMgt_LC@5079202 : Codeunit 5407707;
+                               BEGIN
+                                 // Fashion...
+                                 // BEDAV BL 17.05.2016 ...
+                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Invoice Header",0,"No.",
+                                                 EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
+
+                                 // ... BEDAV BL 17.05.2016
+                                 // ...Fashion
+                               END;
+                                }
       { 5       ;1   ;Action    ;
                       Name=SendCustom;
                       Ellipsis=Yes;
@@ -269,6 +311,18 @@
                       Image=Log;
                       OnAction=BEGIN
                                  ShowActivityLog;
+                               END;
+                                }
+      { 5079209 ;1   ;Action    ;
+                      CaptionML=[DEU=Erstelle E-Mail Batch FN;
+                                 ENU=Create E-Mail Batch FN];
+                      Image=MailAttachment;
+                      OnAction=VAR
+                                 EMailDocumentMgt_LC@5079200 : Codeunit 5079207;
+                               BEGIN
+                                 // Fashion BEDAV SF 23.03.16
+                                 CLEAR(EMailDocumentMgt_LC);
+                                 EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(DATABASE::"Sales Invoice Header",0,"No.");
                                END;
                                 }
       { 23      ;1   ;ActionGroup;
@@ -385,6 +439,32 @@
                                  CurrPage.CLOSE;
                                END;
                                 }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU=Keine Provision;
+                                 ENU=No Commission];
+                      Image=DeactivateDiscounts;
+                      OnAction=VAR
+                                 CommissionMgt_LC@73300 : Codeunit 5079326;
+                               BEGIN
+                                 // beterna MTH 07.03.17...
+                                 CLEAR(CommissionMgt_LC);
+                                 CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec,TRUE);
+                                 // ...beterna MTH 07.03.17
+                               END;
+                                }
+      { 5079211 ;2   ;Action    ;
+                      CaptionML=[DEU=Provision erlauben;
+                                 ENU=Commission allowed];
+                      Image=ActivateDiscounts;
+                      OnAction=VAR
+                                 CommissionMgt_LC@73300 : Codeunit 5079326;
+                               BEGIN
+                                 // beterna MTH 07.03.18...
+                                 CLEAR(CommissionMgt_LC);
+                                 CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec,FALSE);
+                                 // ...beterna MTH 07.03.18
+                               END;
+                                }
       { 51      ;1   ;ActionGroup;
                       CaptionML=[DEU=Rechnung;
                                  ENU=Invoice];
@@ -417,6 +497,53 @@
                                  ShowCanceledOrCorrCrMemo;
                                END;
                                 }
+      { 5079206 ;2   ;Action    ;
+                      CaptionML=[DEU=Aufträge;
+                                 ENU=Sales &Orders];
+                      Description=FN;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AvailabilityCalcMgt_LC@1117300000 : Codeunit 5079201;
+                               BEGIN
+                                 AvailabilityCalcMgt_LC.ShowSalesOrdersFromInvoice("No.");  // Fashion
+                               END;
+                                }
+      { 5079207 ;2   ;Action    ;
+                      CaptionML=[DEU=A&rchivierte Aufträge;
+                                 ENU=A&rchived Sales Orders];
+                      Description=FN;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
+                               BEGIN
+                                 AvailabilityCalcMgt_LC.ShowArchSalesOrdersFromInvoice("No.");  // Fashion
+                               END;
+                                }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=E-Mail Posten;
+                                 ENU=E-Mail Entries];
+                      RunObject=Page 5232566;
+                      RunPageLink=Source Type=CONST(112),
+                                  Source No.=FIELD(No.);
+                      Image=Entries }
+      { 5079204 ;1   ;ActionGroup;
+                      CaptionML=[DEU=EDI;
+                                 ENU=EDI];
+                      Description=FN EDI }
+      { 5079205 ;2   ;Action    ;
+                      CaptionML=[DEU=OUT INVOIC;
+                                 ENU=OUT INVOIC];
+                      Description=FN EDI;
+                      RunObject=Page 5407768;
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Source Type=CONST(112),
+                                  Source No.=FIELD(No.),
+                                  Source Subtype=CONST(0);
+                      Promoted=Yes;
+                      Image=List;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -534,6 +661,14 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
+    { 5157803;2;Field     ;
+                SourceExpr="Installment Template Type";
+                Enabled=INSEnabled }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Installment Template";
+                Enabled=INSEnabled }
+
     { 3   ;2   ;Group     ;
                 Visible=DocExcStatusVisible;
                 GroupType=Group }
@@ -642,6 +777,10 @@
                 SourceExpr=Closed;
                 Importance=Promoted }
 
+    { 5079213;2;Field     ;
+                SourceExpr="No Commission";
+                Editable=false }
+
     { 83  ;2   ;Group     ;
                 CaptionML=[DEU=Arbeitsbeschreibung;
                            ENU=Work Description];
@@ -654,6 +793,9 @@
                 Editable=FALSE;
                 MultiLine=Yes;
                 ShowCaption=No }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Payment Method Description" }
 
     { 54  ;1   ;Part      ;
                 Name=SalesInvLines;
@@ -709,6 +851,9 @@
                 SourceExpr="Payment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Payment Terms Description" }
 
     { 15  ;2   ;Group     ;
                 Visible=PaymentServiceVisible;
@@ -776,6 +921,9 @@
                 SourceExpr="Location Code";
                 Importance=Additional;
                 Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Shipment Method Description" }
 
     { 53  ;1   ;Group     ;
                 CaptionML=[DEU=Lieferung und Abrechnung;
@@ -1033,7 +1181,11 @@
       PaymentServiceEnabled@1008 : Boolean;
       DocExcStatusVisible@1006 : Boolean;
       IsOfficeAddin@1009 : Boolean;
+      SalesInvoiceHeaderExtended_GT@5079200 : Record 5232542;
       IsFoundationEnabled@1011 : Boolean;
+      "+++OPplus+++"@5157802 : Integer;
+      OPPLicenseMgt@5157803 : Codeunit 5158000;
+      INSEnabled@5157807 : Boolean INDATASET;
 
     LOCAL PROCEDURE UpdatePaymentService@7();
     VAR
@@ -1044,6 +1196,21 @@
     END;
 
     BEGIN
+    {
+      Fashion EDI,EMail
+
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+      BEDAV SF 23.03.16 E-Mail --> Manuellen Posten erzeugen
+      BEDAV BL 17.05.2016 - OUT INVOIC Aktionen beabeitet
+      beterna USC 05.05.2017 - SalesInvoiceHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16       OPplus Installments
+      -----------------------------------------------------
+      beterna MTH 07.03.18 Provision für Beleg schaltbar
+    }
     END.
   }
 }

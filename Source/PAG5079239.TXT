@@ -1,0 +1,163 @@
+﻿OBJECT Page 5079239 Agent List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Vertreterliste;
+               ENU=Agent List];
+    SourceTable=Table5079239;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      Name=SubAgents;
+                      CaptionML=[DEU=Untervertreter;
+                                 ENU=Sub Agents];
+                      ActionContainerType=RelatedInformation }
+      { 5079201 ;1   ;Action    ;
+                      Name=SubAgent;
+                      CaptionML=[DEU=Untervertreter;
+                                 ENU=Sub Agents];
+                      RunObject=Page 5232633;
+                      RunPageLink=Main Agent No.=FIELD(Code);
+                      Promoted=Yes;
+                      Image=ContactPerson;
+                      PromotedCategory=Process;
+                      RunPageMode=View }
+      { 5079211 ;1   ;Action    ;
+                      CaptionML=[DEU=Auftrag Provisionszeilen;
+                                 ENU=Order Commission Lines];
+                      RunObject=Page 5232630;
+                      RunPageLink=Type=CONST(Sale),
+                                  Document Type=CONST(Order),
+                                  Agent No.=FIELD(Code);
+                      Image=Documents }
+      { 5079210 ;1   ;Action    ;
+                      CaptionML=[DEU=Geb. Rechnung Provisionszeilen;
+                                 ENU=Posted Inv. Commission Lines];
+                      RunObject=Page 5232632;
+                      RunPageLink=Type=CONST(Sale),
+                                  Source Document Type=CONST(Invoice),
+                                  Agent No.=FIELD(Code);
+                      Image=Documents }
+      { 5079209 ;1   ;Action    ;
+                      CaptionML=[DEU=Geb. Gutschriften Provisionszeilen;
+                                 ENU=Posted Cr. Memos Commission Lines];
+                      RunObject=Page 5232632;
+                      RunPageLink=Type=CONST(Sale),
+                                  Source Document Type=CONST(Credit Memo),
+                                  Agent No.=FIELD(Code);
+                      Image=Documents }
+      { 5079208 ;1   ;Action    ;
+                      CaptionML=[DEU=Provisionsabrechnungen;
+                                 ENU=Commission Documents];
+                      RunObject=Page 5079327;
+                      RunPageLink=Agent No.=FIELD(Code);
+                      Image=Compress }
+      { 5079207 ;    ;ActionContainer;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Functions];
+                      ActionContainerType=ActionItems }
+      { 5079206 ;1   ;Action    ;
+                      CaptionML=[DEU=Abrechnung für markierte Vertreter erzeugen;
+                                 ENU=Create Commission for marked Agents];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Agent_LT@66000 : Record 5079239;
+                                 CommissionMgt_LC@66001 : Codeunit 5079326;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Agent_LT);
+                                 CLEAR(CommissionMgt_LC);
+                                 CommissionMgt_LC.CreateCommissionsPerAgent(Agent_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Commission %" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Commission Code" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="No Commission" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Only Paid Documents" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No. of Sub Agents" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Accounting Type" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Assigned No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="G/L Account Commission" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter_FN@3() : Text;
+    VAR
+      Agent@1001 : Record 5079239;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      //BEDAV CLI 23.09.15 ..
+      CurrPage.SETSELECTIONFILTER(Agent);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForAgent_FN(Agent));
+      //.. BEDAV CLI 23.09.15
+    END;
+
+    BEGIN
+    {
+      Fashion PROV
+      BEDAV SF 22.04.15 Stapel Prov für Vertreter
+      BEDAV CLI 23.09.15 Fkt. GetSelectionFilter_FN
+      BEDAV USC 13.07.16 Anzeige Belegzeilen (Ticket 724)
+    }
+    END.
+  }
+}
+

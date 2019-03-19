@@ -1,0 +1,44 @@
+﻿OBJECT Codeunit 5407827 T_14_Location_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.01.18;
+    Time=12:00:00;
+    Version List=FN10.07;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,14,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifyEvent_FN@5079201(VAR Rec@5079200 : Record 14;VAR xRec@5079201 : Record 14;RunTrigger@5079202 : Boolean);
+    BEGIN
+      // beterna OST 12.01.18
+      WebshopCallUpdateLocationFromLocation(Rec,xRec);
+    END;
+
+    LOCAL PROCEDURE WebshopCallUpdateLocationFromLocation@5079202(VAR Rec@5079201 : Record 14;VAR xRec@5079200 : Record 14);
+    VAR
+      WebshopMgt_LC@5079202 : Codeunit 5407541;
+    BEGIN
+      // beterna OST 12.01.18
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      WebshopMgt_LC.CallUpdateLocationFromLocation(Rec,xRec,'');   // Fashion BE.Commerce
+    END;
+
+    BEGIN
+    {
+      beterna OST 12.01.18 Objekt angelegt
+    }
+    END.
+  }
+}
+

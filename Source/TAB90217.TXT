@@ -1,0 +1,41 @@
+﻿OBJECT Table 90217 SQL Mig. Dimensionset
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.04.17;
+    Time=10:28:53;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Migration Dimensionsset;
+               ENU=Migration Dimensionset];
+    LookupPageID=Page90226;
+    DrillDownPageID=Page90226;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Target Company      ;Text30        ;CaptionML=[DEU=Ziel Mandant;
+                                                              ENU=Target Company] }
+    { 20  ;   ;Dimension 1         ;Code20        ;CaptionML=[DEU=Dimension 1;
+                                                              ENU=Dimension 1] }
+    { 30  ;   ;Dimension 2         ;Code20        ;CaptionML=[DEU=Dimension 2;
+                                                              ENU=Dimension 2] }
+    { 1000;   ;Dimension Set ID    ;Integer        }
+  }
+  KEYS
+  {
+    {    ;Target Company,Dimension 1,Dimension 2  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

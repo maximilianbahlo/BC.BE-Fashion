@@ -1,0 +1,428 @@
+﻿OBJECT Page 5407713 Weight - Shipment Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,MDE,Weight;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Waage - Versand;
+               ENU=Weight - Shipment];
+    DataCaptionExpr=DataCaptionExpr_G;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text000_G;
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 ClearFields;
+                 CurrPage.UPDATE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079238 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079239 ;1   ;Action    ;
+                      CaptionML=[DEU=WA Beleg öffnen;
+                                 ENU=Open Whse. Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Card;
+                      OnAction=BEGIN
+                                 WeightShipmentMgt_GC.OpenWhsShipmentForPosting(WarehouseShipmentHeader_GT);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 5079242 ;1   ;Action    ;
+                      CaptionML=[DEU=Zusteller, etc. ändern;
+                                 ENU=Change Shipping Agent, etc.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ChangeCustomer;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PackageHeader_LT@5079201 : Record 5079415;
+                                 WeightShipmentChangeValue_LC@5079200 : Page 5407734;
+                               BEGIN
+                                 PackageHeader_LT.RESET;
+                                 PackageHeader_LT := PackageHeader_GT;
+                                 PackageHeader_LT.SETRANGE("No.",PackageHeader_LT."No.");
+                                 CLEAR(WeightShipmentChangeValue_LC);
+                                 WeightShipmentChangeValue_LC.GETRECORD(PackageHeader_LT);
+                                 WeightShipmentChangeValue_LC.SETTABLEVIEW(PackageHeader_LT);
+                                 WeightShipmentChangeValue_LC.LOOKUPMODE(TRUE);
+                                 WeightShipmentChangeValue_LC.RUNMODAL;
+                                 WeightShipmentMgt_GC.UpdateValues(WarehouseShipmentHeader_GT,PackageHeader_GT,ShippingAgent_GT,ShippingAgent_G);
+                               END;
+                                }
+      { 5079241 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      Image=Print }
+      { 5079240 ;2   ;Action    ;
+                      CaptionML=[DEU=Paketinhaltsliste;
+                                 ENU=Package Content List];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PackageHeader_GT.PrintPackageContentList(WarehouseShipmentHeader_GT,PackageHeader_GT,FALSE);
+                               END;
+                                }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=[DEU=Standard Etikett;
+                                 ENU=Base Label];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintCover;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PackageHeader_GT.PrintDefaultLabel(PackageHeader_GT,TRUE);
+                               END;
+                                }
+      { 5079207 ;2   ;Action    ;
+                      CaptionML=[DEU=Zusteller / Zustellertransportart Etikett;
+                                 ENU=" Single Label (Shipping Agent)"];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintReport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PackageHeader_GT.PrintShippingAgentLabel(PackageHeader_GT,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079202;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5079204;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079200;2;Field     ;
+                OptionCaptionML=[DEU=Paket,Versandeinheit,Zusteller,Gewicht;
+                                 ENU=Package,Shipping Unit,Shipping Agent,Weight];
+                SourceExpr=NextInput_G;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Input_G;
+                OnValidate=BEGIN
+                             ValidateInput();
+                           END;
+
+                ShowCaption=No }
+
+    { 5079235;2;Field     ;
+                Name=FocusHandler;
+                CaptionML=DEU=FocusHandler;
+                ControlAddIn=[BEDAV.BeConstruction.NavAddins.FocusHandler;PublicKeyToken=f0efb8837083a750] }
+
+    { 5079234;2;Field     ;
+                Name=PingPong;
+                CaptionML=DEU=PingPong;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
+
+    { 5079206;2;Group     ;
+                CaptionML=[DEU=Warenausgangsnr.;
+                           ENU=Warehouse Shipment No.];
+                GroupType=Group }
+
+    { 5079205;3;Field     ;
+                CaptionML=[DEU=Warenausgangsnr.;
+                           ENU=Warehouse Shipment No.];
+                SourceExpr=WarehouseShipmentHeader_GT."No.";
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079208;3;Field     ;
+                CaptionML=[DEU=Scannen beendet;
+                           ENU=Scann finished];
+                SourceExpr=WarehouseShipmentHeader_GT."Scan Complete";
+                Editable=false;
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 5079226;2;Group     ;
+                CaptionML=[DEU=Paket;
+                           ENU=Package];
+                GroupType=Group }
+
+    { 5079209;3;Field     ;
+                CaptionML=[DEU=Paketnr.;
+                           ENU=Package No.];
+                SourceExpr=PackageHeader_GT."No.";
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079227;3;Field     ;
+                CaptionML=[DEU=Anzahl Pakete;
+                           ENU=No. of Packages];
+                SourceExpr=NoOfPackages_G;
+                Editable=false }
+
+    { 5079211;2;Group     ;
+                CaptionML=[DEU=Versandeinheit;
+                           ENU=Shipping Unit];
+                GroupType=Group }
+
+    { 5079210;3;Field     ;
+                CaptionML=[DEU=Versandeinheit;
+                           ENU=Shipping Unit];
+                SourceExpr=ShippingUnit_GT.Code + ' - ' + ShippingUnit_GT.Description;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079212;3;Field     ;
+                SourceExpr=ShippingUnit_GT.Description;
+                Visible=false;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079236;2;Group     ;
+                CaptionML=[DEU=Debitor;
+                           ENU=Customer];
+                GroupType=Group }
+
+    { 5079213;3;Field     ;
+                CaptionML=[DEU=Debitornr.;
+                           ENU=Customer No.];
+                SourceExpr=WarehouseShipmentHeader_GT."Destination No." + ' - ' + WarehouseShipmentHeader_GT."Customer Name";
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079214;3;Field     ;
+                CaptionML=[DEU=Debitorname;
+                           ENU=Customer Name];
+                SourceExpr=WarehouseShipmentHeader_GT."Customer Name";
+                Visible=false;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079237;2;Part      ;
+                Name=SubForm;
+                CaptionML=[DEU=Pakete;
+                           ENU=Packages];
+                PagePartID=Page5407714;
+                PartType=Page }
+
+    { 5079231;1;Group     ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping];
+                GroupType=Group }
+
+    { 5079225;2;Group     ;
+                CaptionML=[DEU=Lieferbedingung;
+                           ENU=Shipment Method];
+                GroupType=Group }
+
+    { 5079224;3;Field     ;
+                CaptionML=[DEU=Lieferbedingung;
+                           ENU=Shipment Method];
+                SourceExpr=WarehouseShipmentHeader_GT."Shipment Method Code" + ' - ' + WarehouseShipmentHeader_GT."Shipment Method Description";
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079223;3;Field     ;
+                SourceExpr=WarehouseShipmentHeader_GT."Shipment Method Description";
+                Visible=false;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079222;2;Group     ;
+                CaptionML=[DEU=Zusteller;
+                           ENU=Shipping Agent];
+                GroupType=Group }
+
+    { 5079221;3;Field     ;
+                SourceExpr=ShippingAgent_GT.Code + ' - ' + ShippingAgent_GT.Name;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079220;3;Field     ;
+                SourceExpr=ShippingAgent_GT.Name;
+                Visible=false;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079219;2;Group     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Adress];
+                GroupType=Group }
+
+    { 5079218;3;Field     ;
+                CaptionML=[DEU=PLZ + ' ' + Ort;
+                           ENU=Post Code];
+                SourceExpr=WarehouseShipmentHeader_GT."Ship-to Post Code";
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079217;3;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                SourceExpr=WarehouseShipmentHeader_GT."Ship-to City";
+                Visible=false;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079216;3;Field     ;
+                CaptionML=[DEU=Land;
+                           ENU=Country];
+                SourceExpr=WarehouseShipmentHeader_GT."Ship-to Country/Region Code";
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079215;2;Part      ;
+                Name=SubAttachments;
+                CaptionML=[DEU=Debitor externe Dokumente;
+                           ENU=Customer external Documents];
+                PagePartID=Page5407717;
+                PartType=Page }
+
+    { 5079228;2;Part      ;
+                Name=AdditionalComments;
+                PagePartID=Page5407720;
+                PartType=Page }
+
+    { 5079233;1;Group     ;
+                CaptionML=[DEU=Bemerkungen;
+                           ENU=Comments];
+                GroupType=Group }
+
+    { 5079232;2;Part      ;
+                Name=SubCommentCust;
+                CaptionML=[DEU=Debitor;
+                           ENU=Customer];
+                PagePartID=Page5407715;
+                PartType=Page }
+
+    { 5079230;2;Part      ;
+                Name=SubComment;
+                CaptionML=[DEU=Aufträge;
+                           ENU=Sales Orders];
+                PagePartID=Page5407716;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      BEWarehouseSetup_GT@5079247 : Record 5232650;
+      WarehouseShipmentHeader_GT@5079219 : Record 7320;
+      PackageHeader_GT@5079216 : Record 5079415;
+      WarehouseCommentLine_GTT@5079201 : TEMPORARY Record 5770;
+      ShippingAgent_GT@5079215 : Record 291;
+      ShippingUnit_GT@5079213 : Record 5407698;
+      GeneralMDE_GC@5079250 : Codeunit 5407672;
+      WeightShipmentMgt_GC@5079203 : Codeunit 5407681;
+      Input_G@5079218 : Text[30];
+      NextInput_G@5079217 : 'Package,Shipping Unit,Shipping Agent,Weight';
+      ShippingAgent_G@5079214 : Code[10];
+      LastWhsShipNo_G@5079212 : Code[20];
+      NoOfPackages_G@5079211 : Integer;
+      Weight_G@5079210 : Decimal;
+      PackageType_G@5079200 : Code[10];
+      Text000_G@5079249 : TextConst 'DEU=Versand - Waage;ENU=Shipping - Weight';
+      DataCaptionExpr_G@5079248 : Text;
+      UpdateAdditionalCommentLine_G@5079202 : Boolean;
+      CurrPageCLOSE_G@5079204 : Boolean;
+      ClearFields_G@5079205 : Boolean;
+
+    PROCEDURE ValidateInput@1117300000();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=%1 (%2) nicht vorhanden.;ENU=%1 (%2) not found.';
+    BEGIN
+      WeightShipmentMgt_GC.ValidateInput(NextInput_G,
+                                         Input_G,
+                                         WarehouseShipmentHeader_GT,
+                                         PackageHeader_GT,
+                                         WarehouseCommentLine_GTT,
+                                         ShippingAgent_GT,
+                                         ShippingUnit_GT,
+                                         Weight_G,
+                                         PackageType_G,
+                                         ShippingAgent_G,
+                                         LastWhsShipNo_G,
+                                         NoOfPackages_G,
+                                         UpdateAdditionalCommentLine_G,
+                                         CurrPageCLOSE_G,
+                                         ClearFields_G);
+
+
+      IF CurrPageCLOSE_G THEN
+        CurrPage.CLOSE;
+
+      IF ClearFields_G THEN
+        ClearFields;
+
+      IF UpdateAdditionalCommentLine_G THEN
+        CurrPage.AdditionalComments.PAGE.SetRecordsForPage(WarehouseCommentLine_GTT);
+
+      CurrPage.SubForm.PAGE.FilterLines(WarehouseShipmentHeader_GT."No.",PackageHeader_GT."No.");
+      CurrPage.SubComment.PAGE.FiltereLines(WarehouseShipmentHeader_GT."No.");
+      CurrPage.SubCommentCust.PAGE.FiltereLines(WarehouseShipmentHeader_GT."Destination No.");
+
+      CurrPage.PingPong.Ping(0);
+    END;
+
+    PROCEDURE ClearFields@1117300001();
+    BEGIN
+      CurrPage.SubForm.PAGE.FilterLines('','');
+      CurrPage.SubComment.PAGE.FiltereLines('');
+      CurrPage.SubCommentCust.PAGE.FiltereLines('');
+      CurrPage.SubAttachments.PAGE.FilterLines('');
+
+      CLEAR(WarehouseShipmentHeader_GT);
+      CLEAR(PackageHeader_GT);
+      CLEAR(ShippingAgent_GT);
+      CLEAR(ShippingAgent_G);
+      CLEAR(ShippingUnit_GT);
+      CLEAR(NoOfPackages_G);
+      WarehouseCommentLine_GTT.DELETEALL;
+
+      LastWhsShipNo_G :='';
+      NextInput_G := NextInput_G::Package;
+    END;
+
+    EVENT BeMobileControl@-5079204::OnAddInReady@6();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(BEWarehouseSetup_GT."Phone Client Control Size");
+    END;
+
+    EVENT BeMobileControl@-5079204::OnScan@7(barcode@5079200 : Text);
+    BEGIN
+    END;
+
+    EVENT BeMobileControl@-5079204::OnError@8(message@5079200 : Text);
+    BEGIN
+    END;
+
+    EVENT FocusHandler@-5079235::AddinReady@2();
+    BEGIN
+    END;
+
+    EVENT PingPong@-5079234::AddInReady@2();
+    BEGIN
+    END;
+
+    EVENT PingPong@-5079234::Pong@3();
+    BEGIN
+      CurrPage.FocusHandler.SelectControl(PAGE::"Weight - Shipment Card",5079203);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

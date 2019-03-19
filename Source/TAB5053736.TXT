@@ -1,0 +1,69 @@
+﻿OBJECT Table 5053736 Tax Free Print Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.08.17;
+    Time=14:25:36;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tax-Free Druckzeilen;
+               ENU=Tax-Free Print Lines];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.] }
+    { 5   ;   ;Document No.        ;Integer       ;CaptionML=[DEU=Dokumentennr.;
+                                                              ENU=Document No.] }
+    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 7   ;   ;Formatting          ;Code10        ;CaptionML=[DEU=Formatierung;
+                                                              ENU=Formatting] }
+    { 8   ;   ;Text                ;Text50        ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+    { 9   ;   ;Barcode             ;Text50        ;CaptionML=[DEU=Barcode;
+                                                              ENU=Barcode] }
+    { 10  ;   ;Duplicate           ;Boolean       ;CaptionML=[DEU=Nachdruck;
+                                                              ENU=Duplicate] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.,Document No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetNextDocumentNo@1117300000(Receipt_PT@1117300000 : Record 5053252) : Integer;
+    BEGIN
+
+      SETRANGE(Location, Receipt_PT.Location);
+      SETRANGE(POS, Receipt_PT.POS);
+      SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+      SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+      IF FINDLAST() THEN
+        EXIT("Document No." + 1)
+      ELSE
+        EXIT(1);
+    END;
+
+    BEGIN
+    {
+
+      TC100022
+    }
+    END.
+  }
+}
+

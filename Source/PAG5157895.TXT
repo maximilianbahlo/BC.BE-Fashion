@@ -1,0 +1,270 @@
+﻿OBJECT Page 5157895 Payment Proposal List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsübersicht;
+               ENU=Payment Proposal List];
+    InsertAllowed=No;
+    DeleteAllowed=Yes;
+    ModifyAllowed=No;
+    SourceTable=Table5157896;
+    PageType=List;
+    CardPageID=Pmt. Proposal Card;
+    OnOpenPage=BEGIN
+                 PmtHeadVisible := NOT CurrPage.LOOKUPMODE;
+                 IF NOT MarkMergeVisible THEN
+                   MergeVisible := TRUE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157827 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157810 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+      { 5157805 ;1   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Image=Customer;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+
+                                 PmtProposalHead.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                 IF NOT PmtProposalHead.FINDFIRST THEN
+                                   ERROR(NoHeadErr);
+                                 IF PmtProposalHead."Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Card",GenJnlLIne);
+                               END;
+                                }
+      { 5157807 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      Image=CustomerLedger;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 PmtProposalHead.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                 IF NOT PmtProposalHead.FINDFIRST THEN
+                                   ERROR(NoHeadErr);
+                                 IF PmtProposalHead."Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Entries",GenJnlLIne);
+                               END;
+                                }
+      { 5157819 ;1   ;Action    ;
+                      CaptionML=[DEU=Bankk&onten;
+                                 ENU=Bank Accounts];
+                      Image=BankAccount;
+                      OnAction=BEGIN
+                                 PmtTools.OpenBankAccFromProposal(Rec);
+                               END;
+                                }
+      { 5157822 ;1   ;Action    ;
+                      CaptionML=[DEU=ZV-Köpfe zusammenfassen;
+                                 ENU=Merge Pmt. Proposal Heads];
+                      Visible=MergeVisible;
+                      Image=BlanketOrder;
+                      OnAction=BEGIN
+                                 PmtTools.MergePmtPropHead(Rec);
+                               END;
+                                }
+      { 5157823 ;1   ;Action    ;
+                      CaptionML=[DEU=Markierung für Zusammenfassung;
+                                 ENU=Mark for Merge];
+                      Promoted=Yes;
+                      Visible=MarkMergeVisible;
+                      Image=Suggest;
+                      OnAction=BEGIN
+                                 "Merge Mark" := TRUE;
+                                 MODIFY;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157829;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157828;1;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater;
+                FreezeColumnID=Name }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Account Type" }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Account No." }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Merge Mark";
+                Visible=MarkMergeVisible;
+                Enabled=MarkMergeVisible }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5157831;2;Field     ;
+                SourceExpr=Name }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Bank Code";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           PmtTools.OpenBankAccFromProposal(Rec);
+                         END;
+                          }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Bank Name";
+                Visible=FALSE }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Bank Branch No.";
+                Visible=FALSE }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Bank Account No.";
+                Visible=FALSE }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Bank BIC Code";
+                Visible=FALSE }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Bank IBAN Code";
+                Visible=FALSE }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Orderer Bank Suppl. Branch Cd." }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Search Name" }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Post Code" }
+
+    { 5157833;2;Field     ;
+                SourceExpr=City }
+
+    { 5157802;2;Field     ;
+                SourceExpr=Errortext;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157803;2;Field     ;
+                SourceExpr=WarningText }
+
+    { 5157837;2;Field     ;
+                SourceExpr="Orig. Payment Method" }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Payment Type Code" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Bal. Account No." }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Pmt. Currency Code" }
+
+    { 5157838;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                SourceExpr="Payment Amount" }
+
+    { 5157825;2;Field     ;
+                SourceExpr=Priority;
+                Visible=FALSE }
+
+    { 5157820;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157821;1;Part      ;
+                SubPageView=SORTING(Gen. Journal Template,Gen. Journal Batch,Gen. Journal Line);
+                SubPageLink=Gen. Journal Template=FIELD(Gen. Journal Template),
+                            Gen. Journal Batch=FIELD(Gen. Journal Batch),
+                            Gen. Journal Line=FIELD(Gen. Journal Line);
+                PagePartID=Page5157935;
+                PartType=Page }
+
+    { 5157826;1;Part      ;
+                SubPageView=SORTING(Table Name,No.,Line No.);
+                SubPageLink=Table Name=CONST(Bank Account Mandat),
+                            No.=FIELD(Mandate ID);
+                PagePartID=Page5157934;
+                PartType=Page }
+
+    { 5157812;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157809;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Navigate@5157802 : Page 344;
+      PmtHeadVisible@5157803 : Boolean INDATASET;
+      PmtTools@5157804 : Codeunit 5157892;
+      NoHeadErr@5157805 : TextConst 'DEU=Es ist kein Zahlungsvorschlagskopf vorhanden.;ENU=There is no Payment Head available.';
+      PmtProposalHead@5157806 : Record 5157896;
+      MarkMergeVisible@5157807 : Boolean INDATASET;
+      MergeVisible@5157808 : Boolean INDATASET;
+      NoAccError@5157809 : TextConst 'DEU=Es ist kein Konto angegeben.;ENU=There''s no Account in this Payment Head.';
+
+    PROCEDURE SetMarkMerge@5157803();
+    BEGIN
+      MarkMergeVisible := TRUE;
+      MergeVisible := FALSE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

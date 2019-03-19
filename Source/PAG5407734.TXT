@@ -1,0 +1,126 @@
+﻿OBJECT Page 5407734 Weight - Shipment Change Value
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,MDE,Weight;
+  }
+  PROPERTIES
+  {
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079415;
+    PageType=Card;
+    OnClosePage=VAR
+                  WeightShipmentMgt_LC@5079200 : Codeunit 5407681;
+                BEGIN
+
+                  CLEAR(WeightShipmentMgt_LC);
+                  WeightShipmentMgt_LC.ChangeValuesFromPackage(Rec,ShippingAgent_LT.Code,ShippingAgentServices_LT.Code,TRUE);
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       IF NOT ShippingAgent_LT.GET("Shipping Agent Code") THEN
+                         CLEAR(ShippingAgent_LT);
+
+
+                       IF NOT ShippingAgentServices_LT.GET("Shipping Agent Code","Shipping Agent Service Code") THEN
+                         CLEAR(ShippingAgentServices_LT);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No.";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Shipment No.";
+                Editable=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Ship-to Name";
+                Editable=false }
+
+    { 5079208;2;Group     ;
+                Name=ChangeValues;
+                CaptionML=[DEU=Anzupassende Werte;
+                           ENU=Values to Change];
+                GroupType=Group }
+
+    { 5079211;3;Group     ;
+                Name=Shipping Agent;
+                CaptionML=[DEU=Zusteller;
+                           ENU=Shipping Agent];
+                GroupType=Group }
+
+    { 5079209;4;Field     ;
+                SourceExpr=ShippingAgent_LT.Code;
+                TableRelation="Shipping Agent";
+                OnValidate=BEGIN
+                             CLEAR(ShippingAgentServices_LT);
+                           END;
+
+                ShowCaption=No }
+
+    { 5079210;4;Field     ;
+                SourceExpr=ShippingAgent_LT.Name;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079212;3;Group     ;
+                Name=Shipping Agent Service;
+                CaptionML=[DEU=Zusteller Transportart;
+                           ENU=Shipping Agent Service];
+                GroupType=Group }
+
+    { 5079213;4;Field     ;
+                SourceExpr=ShippingAgentServices_LT.Code;
+                TableRelation="Shipping Agent Services".Code;
+                OnLookup=BEGIN
+                           ShippingAgentServices_LT.RESET;
+                           ShippingAgentServices_LT.SETRANGE("Shipping Agent Code",ShippingAgent_LT.Code);
+                           IF PAGE.RUNMODAL(0,ShippingAgentServices_LT) = ACTION::LookupOK THEN
+                             ShippingAgentServices_LT.GET(ShippingAgentServices_LT."Shipping Agent Code",ShippingAgentServices_LT.Code);
+                         END;
+
+                ShowCaption=No }
+
+    { 5079214;4;Field     ;
+                SourceExpr=ShippingAgentServices_LT.Description;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079205;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079206;1;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5079207;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      ShippingAgent_LT@5079200 : Record 291;
+      ShippingAgentServices_LT@5079201 : Record 5790;
+
+    BEGIN
+    END.
+  }
+}
+

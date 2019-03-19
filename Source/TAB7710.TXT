@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN10.05;
   }
   PROPERTIES
   {
@@ -22,6 +22,8 @@
 
     CaptionML=[DEU=MDE-Benutzer;
                ENU=ADCS User];
+    LookupPageID=Page7710;
+    DrillDownPageID=Page7710;
   }
   FIELDS
   {
@@ -63,6 +65,11 @@
     END;
 
     BEGIN
+    {
+      BE-Fashion
+
+      beterna USC 03.07.17 LookupPageID und DrillDownPageID ergänzt
+    }
     END.
   }
 }

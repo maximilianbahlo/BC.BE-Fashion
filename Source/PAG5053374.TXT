@@ -1,0 +1,437 @@
+﻿OBJECT Page 5053374 POS Import Journal Ln SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU="POS Import Buchblattzeilen ";
+               ENU=POS Import Journal Ln SubPage;
+               ESP=líneas POS importación Buchenblatt;
+               FRA=lignes POS importation Buchenblatt;
+               ITA=Linee POS Import Buchenblatt;
+               DES="POS Import Buchblattzeilen ";
+               DEA="POS Import Buchblattzeilen "];
+    SourceTable=Table5053340;
+    DelayedInsert=Yes;
+    SourceTableView=SORTING(POS Document No.)
+                    ORDER(Ascending);
+    PageType=ListPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 CLEAR(DocNo_G);
+               END;
+
+    OnAfterGetRecord=VAR
+                       POSGenJournalLine_LT@1117300000 : Record 5053340;
+                     BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                       DocNo_G := "POS Document No.";
+
+                       IF Transferred THEN
+                         StyleText_G := 'Ambiguous'
+                       ELSE
+                         StyleText_G := 'None';
+                     END;
+
+    OnNewRecord=BEGIN
+                  LineNo_G := xRec."Line No.";
+                  "External Document No." := xRec."External Document No.";
+                  "General Journal Doc. No." := xRec."General Journal Doc. No.";
+                END;
+
+    OnInsertRecord=VAR
+                     POSImportJournalonlinePOS_LT@1117300000 : Record 5053308;
+                     POSGenJournalLine_LT@1117300001 : Record 5053340;
+                     LineNo_L@1117300003 : Integer;
+                   BEGIN
+                     POSImportJournalonlinePOS_LT.RESET();
+                     POSImportJournalonlinePOS_LT.SETRANGE("POS Document No.",DocNo_G);
+                     IF POSImportJournalonlinePOS_LT.FINDFIRST() THEN BEGIN
+                       "Journal Template Name" := POSImportJournalonlinePOS_LT."Journal Template Name";
+                       "Journal Batch Name" := POSImportJournalonlinePOS_LT."Journal Batch Name";
+                       "POS Document No." := POSImportJournalonlinePOS_LT."POS Document No.";
+                       "Posting Date" := POSImportJournalonlinePOS_LT.Date;
+                       Location := POSImportJournalonlinePOS_LT.Location;
+                       POS := POSImportJournalonlinePOS_LT.POS;
+                       LineNo_L := LineNo_G +1;
+                       POSGenJournalLine_LT.RESET();
+                       POSGenJournalLine_LT.SETRANGE("POS Document No.",DocNo_G);
+                       POSGenJournalLine_LT.SETRANGE("Line No.",LineNo_L);
+                       IF NOT POSGenJournalLine_LT.ISEMPTY() THEN
+                         REPEAT
+                           LineNo_L := LineNo_L +1;
+                           POSGenJournalLine_LT.SETRANGE("Line No.",LineNo_L);
+                         UNTIL POSGenJournalLine_LT.ISEMPTY();
+                       IF LineNo_L <> 0 THEN BEGIN
+                         "Line No." := LineNo_L;
+                         EXIT;
+                       END;
+
+                       POSGenJournalLine_LT.RESET();
+                       POSGenJournalLine_LT.SETRANGE("POS Document No.",DocNo_G);
+                       IF POSGenJournalLine_LT.FINDLAST() THEN BEGIN
+                         "Line No." := POSGenJournalLine_LT."Line No." + 10000;
+                       END;
+                     END;
+                   END;
+
+    OnAfterGetCurrRecord=VAR
+                           POSGenJournalLine_LT@1117300000 : Record 5053340;
+                         BEGIN
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300032;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300033;1 ;Action    ;
+                      Name=Dimensions;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions;
+                                 ESP=dimensiones;
+                                 FRA=Dimensions;
+                                 ITA=dimensioni;
+                                 DES=Dimensionen;
+                                 DEA=Dimensionen];
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 1117300034;1 ;Action    ;
+                      Name=Fehler Zeile;
+                      ShortCutKey=Ctrl+F9;
+                      RunObject=Page 5053389;
+                      RunPageView=SORTING(POS Document No.,Line No.);
+                      RunPageLink=POS Document No.=FIELD(POS Document No.),
+                                  Line No.=FIELD(Line No.) }
+      { 1117300035;1 ;Action    ;
+                      Name=Fehler Gesamt;
+                      ShortCutKey=Ctrl+F10;
+                      RunObject=Page 5053389;
+                      RunPageView=SORTING(POS Document No.,Line No.);
+                      RunPageLink=POS Document No.=FIELD(POS Document No.),
+                                  Line No.=CONST(0) }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Line No.";
+                Editable=false;
+                Style=None;
+                StyleExpr=StyleText_G }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Account Type";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Account No.";
+                StyleExpr=StyleText_G;
+                OnValidate=VAR
+                             POSImportJournalonlinePOS_LT@1117300000 : Record 5053308;
+                           BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Document Type";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300041;2;Field  ;
+                SourceExpr=ActionType }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="General Journal Doc. No.";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="POS Document No.";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Amount (LCY)";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300042;2;Field  ;
+                SourceExpr=Amount }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Balance (LCY)";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Currency Code";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Currency Factor";
+                Editable=True;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="VAT Base Amount";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="VAT %";
+                Editable=TRUE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="VAT Amount";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                              CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="VAT Difference";
+                Editable=TRUE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="External Document No.";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Gen. Posting Type";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Bal. Account Type";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Bal. Account No.";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Bal. Gen. Posting Type";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Bal. Gen. Bus. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Bal. Gen. Prod. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Bal. VAT Bus. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Bal. VAT Prod. Posting Group";
+                Visible=FALSE;
+                StyleExpr=StyleText_G }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Bal. VAT %";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Bal. VAT Amount";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                StyleExpr=StyleText_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Applies-to Doc. Type";
+                StyleExpr=StyleText_G }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Applies-to Doc. No.";
+                StyleExpr=StyleText_G }
+
+    { 1117300040;2;Field  ;
+                SourceExpr=Transferred;
+                Editable=false;
+                StyleExpr=StyleText_G }
+
+  }
+  CODE
+  {
+    VAR
+      ShortcutDimCode@1117300001 : ARRAY [8] OF Code[20];
+      DocNo_G@1117300002 : Code[20];
+      POSGenJnlCheck_GC@1117300000 : Codeunit 5053350;
+      POSImportCard_GP@1117300003 : Page 5053370;
+      POSGenJournalLine_GT@1117300004 : Record 5053340;
+      StyleText_G@1117300005 : Text;
+      LineNo_G@1117300006 : Integer;
+
+    BEGIN
+    END.
+  }
+}
+

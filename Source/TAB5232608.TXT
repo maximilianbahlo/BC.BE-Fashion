@@ -1,0 +1,74 @@
+﻿OBJECT Table 5232608 Control Line Company Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+               ENU=Control Line Company Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Name        ;Text50         }
+    { 10  ;   ;Show in EDI Control Center;Boolean ;InitValue=Yes;
+                                                   CaptionML=[DEU=Anzeige Mandant in EDI Kontrollpage;
+                                                              ENU=Show in EDI Control Center] }
+    { 11  ;   ;Show in IC Control Center;Boolean  ;InitValue=Yes;
+                                                   CaptionML=[DEU=Anzeige Mandant in IC Kontrollpage;
+                                                              ENU=Show in IC Control Center] }
+    { 12  ;   ;Show in Job Que Contol Center;Boolean;
+                                                   InitValue=Yes;
+                                                   CaptionML=[DEU=Anzeige Mandant in Aufgabenwarteschlangepage;
+                                                              ENU=Show in Job Que Contol Center] }
+    { 13  ;   ;Show in WWS Control Center;Boolean ;InitValue=Yes;
+                                                   CaptionML=[DEU=Anzeige Mandant in WWS Kontrollpage;
+                                                              ENU=Show in WWS Control Center] }
+    { 14  ;   ;Show in POS Control Center;Boolean ;InitValue=Yes;
+                                                   CaptionML=[DEU=Anzeige Mandant in Kassen Kontrollzentrum;
+                                                              ENU=Show in POS Control Center] }
+    { 15  ;   ;Show in FICO Control Center;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=Anzeige Mandant in FICO Kontrollzentrum;
+                                                              ENU=Show in FICO Control Center];
+                                                   Description=BE.Terna FL 20.03.17 - Ticket 807 }
+  }
+  KEYS
+  {
+    {    ;Company Name                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InitTable@5079200();
+    VAR
+      ControlLineCompanySetup_LT@5079201 : Record 5232608;
+      Company_LT@5079200 : Record 2000000006;
+    BEGIN
+      Company_LT.RESET;
+      IF Company_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF NOT ControlLineCompanySetup_LT.GET(Company_LT.Name) THEN BEGIN
+            ControlLineCompanySetup_LT.RESET;
+            ControlLineCompanySetup_LT.INIT;
+            ControlLineCompanySetup_LT."Company Name" := Company_LT.Name;
+            ControlLineCompanySetup_LT.INSERT;
+          END;
+        UNTIL Company_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 - Objekt NEU
+      #807 BE.Terna FL 20.03.17 Feld 15
+    }
+    END.
+  }
+}
+

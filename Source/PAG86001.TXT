@@ -1,0 +1,44 @@
+﻿OBJECT Page 86001 Company View
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.01.15;
+    Time=12:00:00;
+    Version List=No. Series Creation;
+  }
+  PROPERTIES
+  {
+    CaptionML=[ENU=Company View;
+               DES=Mandantenübersicht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2000000006;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Name }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectedRecords@1117300002(VAR Company_PT@1117300000 : Record 2000000006);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Company_PT);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

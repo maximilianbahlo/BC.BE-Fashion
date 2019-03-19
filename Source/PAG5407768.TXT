@@ -1,0 +1,159 @@
+﻿OBJECT Page 5407768 EDI Export Handler List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EDI Export Verwaltung Übersicht;
+               ENU=EDI Export Handler List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407710;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 71508   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 71510   ;1   ;Action    ;
+                      Name=Start Create Documents;
+                      CaptionML=[DEU=Erstelle Export Belege;
+                                 ENU=Create Export Documents];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EDIExportHandler_LT@5079201 : Record 5407710;
+                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
+                               BEGIN
+                                 CLEAR(EDIExportMgt_LC);
+                                 EDIExportHandler_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(EDIExportHandler_LT);
+                                 EDIExportMgt_LC.StartCalcEntriesForCreate(EDIExportHandler_LT);
+                               END;
+                                }
+      { 71511   ;1   ;Action    ;
+                      Name=Start Export Documents;
+                      CaptionML=[DEU=Exportiere Belege;
+                                 ENU=Export Documents];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExportFile;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EDIExportHandler_LT@5079201 : Record 5407710;
+                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
+                               BEGIN
+                                 CLEAR(EDIExportMgt_LC);
+                                 EDIExportHandler_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(EDIExportHandler_LT);
+                                 EDIExportMgt_LC.ProcessEntryForExport(EDIExportHandler_LT);
+                               END;
+                                }
+      { 71509   ;1   ;Action    ;
+                      Name=Delete Export Entries with Errors;
+                      CaptionML=[DEU=Storniere Export Einträge mit Fehlern;
+                                 ENU=Delete Export Entries with Erorr];
+                      Image=DeleteQtyToHandle;
+                      OnAction=VAR
+                                 EDIExportHandler_LT@71500 : Record 5407710;
+                                 EDIExportMgt_LC@71501 : Codeunit 5407707;
+                               BEGIN
+                                 EDIExportHandler_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(EDIExportHandler_LT);
+
+                                 CLEAR(EDIExportMgt_LC);
+                                 EDIExportMgt_LC.CancelExportEntry(EDIExportHandler_LT);
+                               END;
+                                }
+      { 71512   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 71513   ;1   ;Action    ;
+                      Name=Assigned Documents;
+                      CaptionML=DEU=zugehörige Belege öffnen;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(EDIExportMgt_GC);
+                                 EDIExportMgt_GC.OpenDocuments(Rec);
+                               END;
+                                }
+      { 72300   ;1   ;Action    ;
+                      Name=Source Document;
+                      CaptionML=DEU=Ursprungsbeleg öffnen;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(EDIExportMgt_GC);
+                                 EDIExportMgt_GC.OpenSourceDocument(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71501;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 71502;2  ;Field     ;
+                SourceExpr="Entry No." }
+
+    { 71503;2  ;Field     ;
+                SourceExpr=Status }
+
+    { 71504;2  ;Field     ;
+                SourceExpr="EDI Document Type" }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="Source Type" }
+
+    { 71506;2  ;Field     ;
+                SourceExpr="Source Subtype" }
+
+    { 71507;2  ;Field     ;
+                SourceExpr="Source No." }
+
+    { 71514;2  ;Field     ;
+                SourceExpr="Has Error" }
+
+    { 71515;2  ;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Cancel User" }
+
+    { 71516;   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 71518;1  ;Part      ;
+                CaptionML=[DEU=Fehler Informationen;
+                           ENU=EDI Error FactBox];
+                SubPageLink=Source Type=CONST(71552),
+                            Source Line No.=FIELD(Entry No.);
+                PagePartID=Page5407756;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      EDIExportMgt_GC@5079200 : Codeunit 5407707;
+
+    BEGIN
+    END.
+  }
+}
+

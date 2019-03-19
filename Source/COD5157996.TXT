@@ -1,0 +1,294 @@
+﻿OBJECT Codeunit 5157996 OPplus Global Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.01.18;
+    Time=12:00:00;
+    Version List=OPP11.00.01,11;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPTriggerMgt@5157805 : Codeunit 5158001;
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      FinanceTools@5157839 : Codeunit 5157802;
+      VALTools@5157840 : Codeunit 5157862;
+      AnalysisTools@5157841 : Codeunit 5157882;
+      PmtTools@5157842 : Codeunit 5157892;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGenJnlLine@5157855(VAR Rec@5157802 : Record 81;RunTrigger@5157805 : Boolean);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        FinanceTools.DeleteAppLineDetails(Rec);
+        IF Rec."Reopen-to ID" <> '' THEN
+          FinanceTools.ClearCustReopenEntry(Rec,Rec);
+        IF Rec."Application Status" = Rec."Application Status"::Complete THEN
+          FinanceTools.ClearApplnEntry(Rec);
+        FinanceTools.DeletePmtEntryInfos(Rec);
+      END;
+      // gbedv EA -------------------------------------------------- END
+      // gbedv PMT ------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsPmt THEN
+        PmtTools.OnDeleteGenJnlLine(Rec);
+      // gbedv PMT ------------------------------------------------- END
+      // gbedv VAL ------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsVaL THEN
+        VALTools.DeleteCommentLines(Rec);
+      // gbedv VAL ------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Table,287,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyCustBank@5157867(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;RunTrigger@5157805 : Boolean);
+    VAR
+      PmtTools@5157804 : Codeunit 5157892;
+      FinanceTools@5157811 : Codeunit 5157802;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF OPPLicInfo.IsPmt THEN BEGIN
+        IF ((Rec."Mandate ID" <> '') AND (Rec."Mandate ID" = xRec."Mandate ID")) OR
+           ((xRec."Mandate ID" = '') AND (Rec."Mandate ID" <> ''))
+        THEN
+          PmtTools.CustBankMand2BankMand(Rec);
+      END;
+      // gbedv PMT -------------------------------------------------- END
+      // gbedv EA --------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        IF (Rec."Bank Branch No." <> xRec."Bank Branch No.") OR (Rec."Bank Account No." <> xRec."Bank Account No.") OR
+           (Rec.IBAN <> xRec.IBAN) OR (Rec."Hash Value Branch / Acc. No." = '') OR
+           (Rec."Hash Value IBAN" = '') OR (Rec."Hash Value SWIFT / Acc. No." = '')
+        THEN
+          FinanceTools.CreateHashValue(Rec."Bank Account No.",Rec."Bank Branch No.",Rec.IBAN,Rec."SWIFT Code",
+            Rec."Hash Value Branch / Acc. No.",Rec."Hash Value IBAN",Rec."Hash Value SWIFT / Acc. No.");
+      END;
+      // gbedv EA --------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Table,288,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyVendBank@5157866(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;RunTrigger@5157805 : Boolean);
+    VAR
+      PmtTools@5157804 : Codeunit 5157892;
+      FinanceTools@5157811 : Codeunit 5157802;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF OPPLicInfo.IsPmt THEN BEGIN
+        IF ((Rec."Mandate ID" <> '') AND (Rec."Mandate ID" = xRec."Mandate ID")) OR
+           ((xRec."Mandate ID" = '') AND (Rec."Mandate ID" <> ''))
+        THEN
+          PmtTools.VendBankMand2BankMand(Rec);
+      END;
+      // gbedv PMT -------------------------------------------------- END
+      // gbedv EA --------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        IF (Rec."Bank Branch No." <> xRec."Bank Branch No.") OR (Rec."Bank Account No." <> xRec."Bank Account No.") OR
+           (Rec.IBAN <> xRec.IBAN) OR (Rec."Hash Value Branch / Acc. No." = '') OR
+           (Rec."Hash Value IBAN" = '') OR (Rec."Hash Value SWIFT / Acc. No." = '')
+        THEN
+          FinanceTools.CreateHashValue(Rec."Bank Account No.",Rec."Bank Branch No.",Rec.IBAN,Rec."SWIFT Code",
+            Rec."Hash Value Branch / Acc. No.",Rec."Hash Value IBAN",Rec."Hash Value SWIFT / Acc. No.");
+      END;
+      // gbedv EA --------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Table,17,OnAfterCopyGLEntryFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyGLEntryFromGenJnl@5157833(VAR GLEntry@5157802 : Record 17;VAR GenJournalLine@5157803 : Record 81);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        FinanceTools.UpdateGLEntry1(GLEntry,GenJournalLine);
+      // gbedv EA -------------------------------------------------- END
+      // // CHG_001793 -
+      // gbedv VAL ------------------------------------------------- BEGIN
+      // IF OPPLicInfo.IsVaL THEN
+      //    VALTools.UpdateGLEntry(GenJournalLine,GLEntry);
+      // gbedv VAL ------------------------------------------------- END
+      // CHG_001793 +
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsAnalysis THEN
+        AnalysisTools.UpdateGLEntry(GLEntry,GenJournalLine);
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Table,21,OnAfterCopyCustLedgerEntryFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyCustEntryFromGenJnl@5157830(VAR CustLedgerEntry@5157802 : Record 21;VAR GenJournalLine@5157803 : Record 81);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        FinanceTools.UpdateCLEntry(CustLedgerEntry,GenJournalLine);
+      // gbedv EA -------------------------------------------------- END
+      // CHG_001793 -
+      // gbedv VAL ------------------------------------------------- BEGIN
+      // IF OPPLicInfo.IsVaL THEN
+      //   VALTools.UpdateCLEntry(CustLedgerEntry,GenJournalLine);
+      // gbedv VAL ------------------------------------------------- END
+      // gbedv PMT ------------------------------------------------- BEGIN
+      // IF OPPLicInfo.IsPmt THEN
+      //   PmtTools.UpdateCLEntry(CustLedgerEntry,GenJournalLine);
+      // gbedv PMT ------------------------------------------------- END
+      // CHG_001793 +
+    END;
+
+    [EventSubscriber(Table,25,OnAfterCopyVendLedgerEntryFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyVendEntryFromGenJnl@5157829(VAR VendorLedgerEntry@5157802 : Record 25;VAR GenJournalLine@5157803 : Record 81);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        FinanceTools.UpdateVLEntry(VendorLedgerEntry,GenJournalLine);
+      // gbedv EA -------------------------------------------------- END
+      // CHG_001793 -
+      // gbedv VAL ------------------------------------------------- BEGIN
+      // IF OPPLicInfo.IsVaL THEN
+      //   VALTools.UpdateVLEntry(VendorLedgerEntry,GenJournalLine);
+      // gbedv VAL ------------------------------------------------- END
+      // CHG_001793 +
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsAnalysis THEN
+        AnalysisTools.UpdateVLEntry(VendorLedgerEntry,GenJournalLine);
+      // gbedv TAX ------------------------------------------------- END
+      // CHG_001793 -
+      // gbedv PMT ------------------------------------------------- BEGIN
+      // IF OPPLicInfo.IsPmt THEN
+      //   PmtTools.UpdateVLEntry(VendorLedgerEntry,GenJournalLine);
+      // gbedv PMT ------------------------------------------------- END
+      // CHG_001793 +
+    END;
+
+    [EventSubscriber(Table,254,OnAfterCopyFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyVATEntryFromGenJnl@5157832(VAR VATEntry@5157802 : Record 254;GenJournalLine@5157803 : Record 81);
+    VAR
+      OPPDimTools@5157804 : Codeunit 5157812;
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        OPPDimTools.UpdateVATEntry(VATEntry,GenJournalLine);
+      // gbedv DC -------------------------------------------------- END
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsAnalysis THEN
+        AnalysisTools.UpdateVATEntry(VATEntry,GenJournalLine);
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Codeunit,103,OnBeforeCustLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCustLedgEntryModify@5157809(VAR CustLedgEntry@5157802 : Record 21;FromCustLedgEntry@5157803 : Record 21);
+    VAR
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+      VALSetup@5157805 : Record 5157863;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      CustLedgEntry."Reopen-to ID" := FromCustLedgEntry."Reopen-to ID";
+      // gbedv EA -------------------------------------------------- END
+      // gbedv VAL ------------------------------------------------- BEGIN
+      CustLedgEntry.Description := FromCustLedgEntry.Description;
+      // gbedv VAL ------------------------------------------------- END
+
+      IF CustLedgEntry.Open THEN BEGIN
+        // gbedv VAL ------------------------------------------------- BEGIN
+        IF OPPLicenseInfo.IsVaL THEN BEGIN
+          VALSetup.GET;
+          IF VALSetup."Cust. Ext. Doc. No. Changeable" THEN
+            CustLedgEntry."External Document No." := FromCustLedgEntry."External Document No.";
+        END;
+        // gbedv VAL ------------------------------------------------- END
+        // gbedv PMT ------------------------------------------------- BEGIN
+        CustLedgEntry."Payment Method Code" := FromCustLedgEntry."Payment Method Code";
+        CustLedgEntry."Recipient Bank Account" := FromCustLedgEntry."Recipient Bank Account";
+        CustLedgEntry."Mandate ID" := FromCustLedgEntry."Mandate ID";
+        // gbedv PMT ------------------------------------------------- END
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,113,OnBeforeVendLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeVendLedgEntryModify@5157824(VAR VendLedgEntry@5157802 : Record 25;FromVendLedgEntry@5157803 : Record 25);
+    VAR
+      OPPLicenseInfo@5157805 : Codeunit 5158000;
+      VALSetup@5157804 : Record 5157863;
+    BEGIN
+      // gbedv VAL ------------------------------------------------- BEGIN
+      VendLedgEntry.Description := FromVendLedgEntry.Description;
+      // gbedv VAL ------------------------------------------------- END
+
+      IF VendLedgEntry.Open THEN BEGIN
+        // gbedv VAL ------------------------------------------------- BEGIN
+        IF OPPLicenseInfo.IsVaL THEN BEGIN
+          VALSetup.GET;
+          IF VALSetup."Vend. Ext. Doc. No. Changeable" THEN
+            VendLedgEntry."External Document No." := FromVendLedgEntry."External Document No.";
+        END;
+        // gbedv VAL ------------------------------------------------- END
+        // gbedv PMT ------------------------------------------------- BEGIN
+        VendLedgEntry."Payment Method Code" := FromVendLedgEntry."Payment Method Code";
+        VendLedgEntry."Recipient Bank Account" := FromVendLedgEntry."Recipient Bank Account";
+        VendLedgEntry."Mandate ID" := FromVendLedgEntry."Mandate ID";
+        VendLedgEntry."Customer Reference No." := FromVendLedgEntry."Customer Reference No.";
+        // gbedv PMT ------------------------------------------------- END
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeValidateEvent,"Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlAccNo@5157805(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      OPPTriggerMgt.FillAppliedInfo(Rec,xRec,TRUE,TRUE,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeValidateEvent,"Bal. Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlBalAccNo@5157812(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      OPPTriggerMgt.FillAppliedInfo(Rec,xRec,FALSE,TRUE,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateFindRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateFindRecords@5157822(VAR DocumentEntry@5157802 : Record 265;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text);
+    BEGIN
+      OPPTriggerMgt.NavigateFindEntriesOPplus(DocumentEntry,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateShowRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateShowRecords@5157823(TableID@5157802 : Integer;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text;ItemTrackingSearch@5157805 : Boolean);
+    BEGIN
+      OPPTriggerMgt.NavigateShowEntriesOPplus(TableID,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostInvPostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostInvPostBufferSales@5157802(VAR GenJnlLine@5157802 : Record 81;VAR InvoicePostBuffer@5157803 : Record 49;SalesHeader@5157804 : Record 36);
+    BEGIN
+      OPPTriggerMgt.UpdGenJnlLineFromSalesLine(GenJnlLine,InvoicePostBuffer,SalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostInvPostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostInvPostBufferPurch@5157803(VAR GenJnlLine@5157802 : Record 81;VAR InvoicePostBuffer@5157803 : Record 49;VAR PurchHeader@5157804 : Record 38);
+    BEGIN
+      OPPTriggerMgt.UpdGenJnlLineFromPurchLine(GenJnlLine,InvoicePostBuffer,PurchHeader);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  01.09.14   OPplus Foundation
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001793  04.01.2018  gbedv.ar    OnAfterCopyGLEntryFromGenJnl, OnAfterCopyCustEntryFromGenJnl, OnAfterCopyCustEntryFromGenJnl "Entry No." is needed
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,377 @@
+﻿OBJECT Table 5053425 G/LAccount_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Name;
+    CaptionML=[DEU=Sachkonto_Repl;
+               ENU=G/L Account_Repl;
+               ESP=Cuenta L/M_Repl;
+               FRA=Compte général_Repl;
+               ITA=Conto Co.ge_Repl;
+               DES=Sachkonto_Repl;
+               DEA=Sachkonto_Repl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;AltSearchField=Search Name;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.;
+                                                              ESP=Nº;
+                                                              FRA=Nº;
+                                                              ITA=Num.;
+                                                              DES=Nr.;
+                                                              DEA=Nr.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name;
+                                                              ESP=Name;
+                                                              FRA=Name;
+                                                              ITA=Name;
+                                                              DES=Name;
+                                                              DEA=Name] }
+    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Name;
+                                                              ESP=Buscar nombre;
+                                                              FRA=Terme recherche;
+                                                              ITA=Ricerca nome;
+                                                              DES=Suchbegriff;
+                                                              DEA=Suchbegriff] }
+    { 4   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type;
+                                                              ESP=Tipo cuenta;
+                                                              FRA=Type compte;
+                                                              ITA=Tipo conto;
+                                                              DES=Kontoart;
+                                                              DEA=Kontoart];
+                                                   OptionCaptionML=[DEU=Konto,Überschrift,Summe,Von-Summe,Bis-Summe;
+                                                                    ENU=Posting,Heading,Total,Begin-Total,End-Total;
+                                                                    ESP=Publicando,Encabezado,Total,Comienzo-Total,Final-total;
+                                                                    FRA=Imputable,Titre,Total,Début total,Fin total;
+                                                                    ITA=Registrazione,titolo,totale,totale inizio,totale fine;
+                                                                    DES=Konto,Überschrift,Summe,Von-Summe,Bis-Summe;
+                                                                    DEA=Konto,Überschrift,Summe,Von-Summe,Bis-Summe];
+                                                   OptionString=Posting,Heading,Total,Begin-Total,End-Total }
+    { 6   ;   ;Global Dimension 1 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code;
+                                                              ESP=Código 1 dimensión global;
+                                                              FRA=Code global dimension 1;
+                                                              ITA=Codice dimensione shortcut globale 1;
+                                                              DES=Globaler Dimensionscode 1;
+                                                              DEA=Globaler Dimensionscode 1];
+                                                   CaptionClass='1,1,1' }
+    { 7   ;   ;Global Dimension 2 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code;
+                                                              ESP=Código 2 dimensión global;
+                                                              FRA=Code global dimension 2;
+                                                              ITA=Codice dimensione shortcut globale 2;
+                                                              DES=Globaler Dimensionscode 2;
+                                                              DEA=Globaler Dimensionscode 2];
+                                                   CaptionClass='1,1,2' }
+    { 9   ;   ;Income/Balance      ;Option        ;CaptionML=[DEU=GuV/Bilanz;
+                                                              ENU=Income/Balance;
+                                                              ESP=Ingresos/Balance;
+                                                              FRA=Gestion/Bilan;
+                                                              ITA=Incasso/saldo;
+                                                              DES=GuV/Bilanz;
+                                                              DEA=GuV/Bilanz];
+                                                   OptionCaptionML=[DEU=GuV,Bilanz;
+                                                                    ENU=Income Statement,Balance Sheet;
+                                                                    ESP=Declaración de ingresos, hoja de balance;
+                                                                    FRA=Gestion,Bilan;
+                                                                    ITA=Conto economico,stato patrimoniale;
+                                                                    DES=GuV,Bilanz;
+                                                                    DEA=GuV,Bilanz];
+                                                   OptionString=Income Statement,Balance Sheet }
+    { 10  ;   ;Debit/Credit        ;Option        ;CaptionML=[DEU=Soll/Haben;
+                                                              ENU=Debit/Credit;
+                                                              ESP=Débito/Crédito;
+                                                              FRA=Débit/crédit;
+                                                              ITA=Debito/credito;
+                                                              DES=Soll/Haben;
+                                                              DEA=Soll/Haben];
+                                                   OptionCaptionML=[DEU=Beides,Soll,Haben;
+                                                                    ENU=Both,Debit,Credit;
+                                                                    ESP=Ambos, Débito, Crédito;
+                                                                    FRA=Les deux,Débit,Crédit;
+                                                                    ITA=Entrambi,debito,credito;
+                                                                    DES=Beides,Soll,Haben;
+                                                                    DEA=Beides,Soll,Haben];
+                                                   OptionString=Both,Debit,Credit }
+    { 11  ;   ;No. 2               ;Code20        ;CaptionML=[DEU=Nummer 2;
+                                                              ENU=No. 2;
+                                                              ESP=Nº2;
+                                                              FRA=Nº 2;
+                                                              ITA=Num. 2;
+                                                              DES=Nummer 2;
+                                                              DEA=Nummer 2] }
+    { 13  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked;
+                                                              ESP=Bloqueado;
+                                                              FRA=Bloqué;
+                                                              ITA=Bloccato;
+                                                              DES=Gesperrt;
+                                                              DEA=Gesperrt] }
+    { 14  ;   ;Direct Posting      ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Direkt;
+                                                              ENU=Direct Posting;
+                                                              ESP=Publicación directa;
+                                                              FRA=Imputation direct;
+                                                              ITA=Registrazione diretta;
+                                                              DES=Direkt;
+                                                              DEA=Direkt] }
+    { 16  ;   ;Reconciliation Account;Boolean     ;CaptionML=[DEU=Abstimmbar;
+                                                              ENU=Reconciliation Account;
+                                                              ESP=Cuenta conciliación;
+                                                              FRA=Compte de simulation;
+                                                              ITA=Conto di riconciliazione;
+                                                              DES=Abstimmbar;
+                                                              DEA=Abstimmbar] }
+    { 17  ;   ;New Page            ;Boolean       ;CaptionML=[DEU=Neue Seite;
+                                                              ENU=New Page;
+                                                              ESP=Nueva página;
+                                                              FRA=Nouvelle page;
+                                                              ITA=Nuova pagina;
+                                                              DES=Neue Seite;
+                                                              DEA=Neue Seite] }
+    { 18  ;   ;No. of Blank Lines  ;Integer       ;CaptionML=[DEU=Leerzeilen;
+                                                              ENU=No. of Blank Lines;
+                                                              ESP=Nº de líneas en blanco;
+                                                              FRA=Nbre lignes blanches;
+                                                              ITA=Num. di righe vuote;
+                                                              DES=Leerzeilen;
+                                                              DEA=Leerzeilen];
+                                                   MinValue=0 }
+    { 19  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation;
+                                                              ESP=Indentación;
+                                                              FRA=Indentation;
+                                                              ITA=Rientranza;
+                                                              DES=Einrückung;
+                                                              DEA=Einrückung];
+                                                   MinValue=0 }
+    { 26  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified;
+                                                              ESP=Fecha última modificación;
+                                                              FRA=Date dernière modif.;
+                                                              ITA=Ultima data modificata;
+                                                              DES=Korrigiert am;
+                                                              DEA=Korrigiert am];
+                                                   Editable=No }
+    { 34  ;   ;Totaling            ;Text250       ;CaptionML=[DEU=Zusammenzählung;
+                                                              ENU=Totaling;
+                                                              ESP=Total;
+                                                              FRA=Somme;
+                                                              ITA=Somma;
+                                                              DES=Zusammenzählung;
+                                                              DEA=Zusammenzählung] }
+    { 39  ;   ;Consol. Translation Method;Option  ;CaptionML=[DEU=Konsol. Umrechnungsmethode;
+                                                              ENU=Consol. Translation Method;
+                                                              ESP=Método traducción cons.;
+                                                              FRA=Consolider la méthode de traduction;
+                                                              ITA=Metodo di traduzione consolidato;
+                                                              DES=Konsol. Umrechnungsmethode;
+                                                              DEA=Konsol. Umrechnungsmethode];
+                                                   OptionCaptionML=[DEU=Durchschnittskurs (manuell),Ultimokurs,Historischer Kurs,Mischkurs,Eigenkapitalkurs;
+                                                                    ENU=Average Rate (Manual),Closing Rate,Historical Rate,Composite Rate,Equity Rate;
+                                                                    ESP=╓ndice medio (manual),╓ndice de cierre, ╓ndice histórico, ╓ndice compuesto, ╓ndice de activos;
+                                                                    FRA=Taux moyen (manuel),Cours de clôture,Taux historique,Taux composite,Taux des fonds propres;
+                                                                    ITA=Tasso Medio (manuale),tasso di chiusura,tasso storico,tasso composito,tasso del capitale proprio;
+                                                                    DES=Durchschnittskurs (manuell),Ultimokurs,Historischer Kurs,Mischkurs,Eigenkapitalkurs;
+                                                                    DEA=Durchschnittskurs (manuell),Ultimokurs,Historischer Kurs,Mischkurs,Eigenkapitalkurs];
+                                                   OptionString=Average Rate (Manual),Closing Rate,Historical Rate,Composite Rate,Equity Rate }
+    { 40  ;   ;Consol. Debit Acc.  ;Code20        ;CaptionML=[DEU=Konsol. Sollkonto;
+                                                              ENU=Consol. Debit Acc.;
+                                                              ESP=Cuenta débito consol.;
+                                                              FRA=Compte débit consolidation;
+                                                              ITA=Conto con saldo passivo consol.;
+                                                              DES=Konsol. Sollkonto;
+                                                              DEA=Konsol. Sollkonto] }
+    { 41  ;   ;Consol. Credit Acc. ;Code20        ;CaptionML=[DEU=Konsol. Habenkonto;
+                                                              ENU=Consol. Credit Acc.;
+                                                              ESP=Cuenta crédito consol.;
+                                                              FRA=Compte crédit consolidation;
+                                                              ITA=Conto con saldo attivo consol.;
+                                                              DES=Konsol. Habenkonto;
+                                                              DEA=Konsol. Habenkonto] }
+    { 43  ;   ;Gen. Posting Type   ;Option        ;CaptionML=[DEU=Buchungsart;
+                                                              ENU=Gen. Posting Type;
+                                                              ESP=Tipo publicación general;
+                                                              FRA=Type compta. TVA;
+                                                              ITA=Tipo registrazione di base;
+                                                              DES=Buchungsart;
+                                                              DEA=Buchungsart];
+                                                   OptionCaptionML=[DEU=" ,Einkauf,Verkauf";
+                                                                    ENU=" ,Purchase,Sale";
+                                                                    ESP=" ,Compra,Venta";
+                                                                    FRA=" ,Achat,Vente";
+                                                                    ITA=" ,Acquisto,vendita";
+                                                                    DES=" ,Einkauf,Verkauf";
+                                                                    DEA=" ,Einkauf,Verkauf"];
+                                                   OptionString=[ ,Purchase,Sale] }
+    { 44  ;   ;Gen. Bus. Posting Group;Code10     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group;
+                                                              ESP=Grupo publicación negocios general;
+                                                              FRA=Groupe comptabilisation commerciale;
+                                                              ITA=Gruppo di registrazione vendite di base;
+                                                              DES=Geschäftsbuchungsgruppe;
+                                                              DEA=Geschäftsbuchungsgruppe] }
+    { 45  ;   ;Gen. Prod. Posting Group;Code10    ;CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group;
+                                                              ESP=Grupo publicación producto general;
+                                                              FRA=Groupe compta. marché;
+                                                              ITA=Gruppo di registrazione prodotti di base;
+                                                              DES=Produktbuchungsgruppe;
+                                                              DEA=Produktbuchungsgruppe] }
+    { 46  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture;
+                                                              ESP=Imagen;
+                                                              FRA=Image;
+                                                              ITA=Immagine;
+                                                              DES=Bild;
+                                                              DEA=Bild];
+                                                   SubType=Bitmap }
+    { 49  ;   ;Automatic Ext. Texts;Boolean       ;CaptionML=[DEU=Automat. Textbaustein;
+                                                              ENU=Automatic Ext. Texts;
+                                                              ESP=Textos ext. automáticos;
+                                                              FRA=Textes étendus automatiques;
+                                                              ITA=Elementi testo automatici;
+                                                              DES=Automat. Textbaustein;
+                                                              DEA=Automat. Textbaustein] }
+    { 54  ;   ;Tax Area Code       ;Code20        ;CaptionML=[DEU=Steuergebietscode;
+                                                              ENU=Tax Area Code;
+                                                              ESP=Código área fiscal;
+                                                              FRA=Code zone recouvrement;
+                                                              ITA=Codice area fiscale;
+                                                              DES=Steuergebietscode;
+                                                              DEA=Steuergebietscode] }
+    { 55  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+                                                              ENU=Tax Liable;
+                                                              ESP=Sujeto a impuestos;
+                                                              FRA=Soumis à recouvrement;
+                                                              ITA=Soggetto a imposta;
+                                                              DES=Steuerpflichtig;
+                                                              DEA=Steuerpflichtig] }
+    { 56  ;   ;Tax Group Code      ;Code10        ;CaptionML=[DEU=Steuergruppencode;
+                                                              ENU=Tax Group Code;
+                                                              ESP=Código grupo fiscal;
+                                                              FRA=Code groupe taxes;
+                                                              ITA=Codice gruppo fiscale;
+                                                              DES=Steuergruppencode;
+                                                              DEA=Steuergruppencode] }
+    { 57  ;   ;VAT Bus. Posting Group;Code10      ;CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group;
+                                                              ESP=Grupo publicación negocios IVA;
+                                                              FRA=Groupe compta. marché TVA;
+                                                              ITA=IVA gruppo registrazione vendite;
+                                                              DES=MwSt.-Geschäftsbuchungsgruppe;
+                                                              DEA=MwSt.-Geschäftsbuchungsgruppe] }
+    { 58  ;   ;VAT Prod. Posting Group;Code10     ;CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group;
+                                                              ESP=Grupo publicación prod. IVA;
+                                                              FRA=Groupe compta. produit TVA;
+                                                              ITA=IVA gruppo registrazione prodotto;
+                                                              DES=MwSt.-Produktbuchungsgruppe;
+                                                              DEA=MwSt.-Produktbuchungsgruppe] }
+    { 63  ;   ;Exchange Rate Adjustment;Option    ;CaptionML=[DEU=Kursregulierung;
+                                                              ENU=Exchange Rate Adjustment;
+                                                              ESP=Ajuste tipo cambio;
+                                                              FRA=Ajustement taux de change;
+                                                              ITA=Regolazione tasso di cambio;
+                                                              DES=Kursregulierung;
+                                                              DEA=Kursregulierung];
+                                                   OptionCaptionML=[DEU=Keine Regulierung,Betrag regulieren,Betrag (BW) regulieren;
+                                                                    ENU=No Adjustment,Adjust Amount,Adjust Additional-Currency Amount;
+                                                                    ESP=Sin ajuste, Ajuste importe, Ajuste importe divisa adicional;
+                                                                    FRA=Aucun ajustement,Ajuster montant,Ajuster montant DR;
+                                                                    ITA=No regolazione,regolare importo,regolare importo valuta aggiuntiva;
+                                                                    DES=Keine Regulierung,Betrag regulieren,Betrag (BW) regulieren;
+                                                                    DEA=Keine Regulierung,Betrag regulieren,Betrag (BW) regulieren];
+                                                   OptionString=No Adjustment,Adjust Amount,Adjust Additional-Currency Amount }
+    { 66  ;   ;Default IC Partner G/L Acc. No;Code20;
+                                                   CaptionML=[DEU=Vorg.-IC-Partner Sachkontonr.;
+                                                              ENU=Default IC Partner G/L Acc. No;
+                                                              ESP=Nº cuenta L/M socio IC predeterminada;
+                                                              FRA=N° cpte gén par déf parten IC;
+                                                              ITA=Num. conto Co.ge partner IC di default;
+                                                              DES=Vorg.-IC-Partner Sachkontonr.;
+                                                              DEA=Vorg.-IC-Partner Sachkontonr.] }
+    { 1100;   ;Cost Type No.       ;Code20        ;CaptionML=[DEU=Kostenartnr.;
+                                                              ENU=Cost Type No.;
+                                                              ESP=Nº tipo coste;
+                                                              FRA=Nº type coût;
+                                                              ITA=Tipo costo num.;
+                                                              DES=Kostenartnr.;
+                                                              DEA=Kostenartnr.];
+                                                   Editable=No }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5079200;;Create Cr. Memo     ;Boolean       ;CaptionML=[DEU=Errichte Gutschrift;
+                                                              ENU=Create Cr. Memo;
+                                                              ESP=construir el crédito;
+                                                              FRA=construire de crédit;
+                                                              ITA=costruire di credito;
+                                                              DES=Errichte Gutschrift;
+                                                              DEA=Errichte Gutschrift];
+                                                   Description=FN }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Name,Income/Balance,Blocked,Direct Posting }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

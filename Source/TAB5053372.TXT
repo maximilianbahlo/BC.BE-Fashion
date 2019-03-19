@@ -1,0 +1,348 @@
+﻿OBJECT Table 5053372 POSProcess_Trans
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassenvorgang Transfer;
+               ENU=POS Process Transfer;
+               ESP=Transferencia proceso TPV;
+               FRA=Transfert processus caisse;
+               ITA=Trasferimento processo POS num.;
+               DES=Kassenvorgang Transfer;
+               DEA=Kassenvorgang Transfer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort];
+                                                   NotBlank=Yes }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse];
+                                                   NotBlank=Yes }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;POS Mode            ;Option        ;CaptionML=[DEU=Kassenmodus;
+                                                              ENU=POS Mode;
+                                                              ESP=Modo TPV;
+                                                              FRA=Mode caisse;
+                                                              ITA=Modalità POS;
+                                                              DES=Kassenmodus;
+                                                              DEA=Kassenmodus];
+                                                   OptionCaptionML=[DEU=beendet,Kassenstart,Kassenbetrieb,Kassenabschluss;
+                                                                    ENU=Finished,Start Mode,Sales Mode,Closing Mode;
+                                                                    ESP=Acabado, Modo inicio, Modo ventas, Modo cierre;
+                                                                    FRA=terminé,mode ouverture,mode vente,mode clôture;
+                                                                    ITA=Terminato,modalità avvio,modalità vendite,modalità chiusura;
+                                                                    DES=beendet,Kassenstart,Kassenbetrieb,Kassenabschluss;
+                                                                    DEA=beendet,Kassenstart,Kassenbetrieb,Kassenabschluss];
+                                                   OptionString=Finished,Start Mode,Sales Mode,Closing Mode }
+    { 5   ;   ;Cashier Code        ;Code10        ;CaptionML=[DEU=Kassierercode;
+                                                              ENU=Cashier Code;
+                                                              ESP=Código cajero;
+                                                              FRA=Code caissier;
+                                                              ITA=Codice cassiere;
+                                                              DES=Kassierercode;
+                                                              DEA=Kassierercode] }
+    { 6   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 7   ;   ;Time                ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Zeit;
+                                                              DEA=Zeit] }
+    { 8   ;   ;Closing Date        ;Date          ;CaptionML=[DEU=Endedatum;
+                                                              ENU=Closing Date;
+                                                              ESP=Fecha de cierre;
+                                                              FRA=Date clôture;
+                                                              ITA=Data chiusura;
+                                                              DES=Endedatum;
+                                                              DEA=Endedatum] }
+    { 10  ;   ;Cash Money at Start ;Decimal       ;CaptionML=[DEU=Bar-Anfangsbestand;
+                                                              ENU=Cash Money at Start;
+                                                              ESP=Dinero en efectivo en inicio;
+                                                              FRA=Montant liquide initial;
+                                                              ITA=Denaro contante all'avvio;
+                                                              DES=Bar-Anfangsbestand;
+                                                              DEA=Bar-Anfangsbestand] }
+    { 14  ;   ;Cash Money Closing Balance;Decimal ;CaptionML=[DEU=Bar-Endbestand;
+                                                              ENU=Cash Money Closing Balance;
+                                                              ESP=Balance cierre dinero efectivo;
+                                                              FRA=Solde clôture liquide;
+                                                              ITA=Saldo chiusura denaro contante;
+                                                              DES=Bar-Endbestand;
+                                                              DEA=Bar-Endbestand] }
+    { 15  ;   ;Check Closing Balance;Decimal      ;CaptionML=[DEU=Scheck-Endbestand;
+                                                              ENU=Check Closing Balance;
+                                                              ESP=Comprobar balance cierre;
+                                                              FRA=Solde clôture chèques;
+                                                              ITA=Saldo chiusura assegni;
+                                                              DES=Scheck-Endbestand;
+                                                              DEA=Scheck-Endbestand] }
+    { 16  ;   ;Voucher Closing Balance;Decimal    ;CaptionML=[DEU=Gutschein-Endbestand;
+                                                              ENU=Voucher Closing Balance;
+                                                              ESP=Balance cierre vale;
+                                                              FRA=Solde clôture bons;
+                                                              ITA=Saldo chiusura voucher;
+                                                              DES=Gutschein-Endbestand;
+                                                              DEA=Gutschein-Endbestand] }
+    { 17  ;   ;Cashier Name        ;Text20        ;CaptionML=[DEU=Kassierer Name;
+                                                              ENU=Cashier Name;
+                                                              ESP=Nombre cajero;
+                                                              FRA=Nom caissier;
+                                                              ITA=Nome cassiere;
+                                                              DES=Kassierer Name;
+                                                              DEA=Kassierer Name] }
+    { 18  ;   ;Estimated Balance   ;Decimal       ;CaptionML=[DEU=Soll-Endbestand;
+                                                              ENU=Estimated Balance;
+                                                              ESP=Balance estimado;
+                                                              FRA=Solde attendu;
+                                                              ITA=Saldo stimato;
+                                                              DES=Soll-Endbestand;
+                                                              DEA=Soll-Endbestand];
+                                                   Editable=No }
+    { 19  ;   ;Change-Withdrawal   ;Decimal       ;CaptionML=[DEU=Wechselgeld Entnahme;
+                                                              ENU=Change Withdrawal;
+                                                              ESP=Retirada cambio;
+                                                              FRA=Retrait monnaie;
+                                                              ITA=Prelievo moneta;
+                                                              DES=Wechselgeld Entnahme;
+                                                              DEA=Wechselgeld Entnahme];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 20  ;   ;Change Registered   ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Wechselgeld erfasst;
+                                                              ENU=Change Registered;
+                                                              ESP=Cambio registrado;
+                                                              FRA=Monnaie enregistrée;
+                                                              ITA=Moneta registrata;
+                                                              DES=Wechselgeld erfasst;
+                                                              DEA=Wechselgeld erfasst];
+                                                   Editable=No }
+    { 21  ;   ;Daily Closing Cashier Code;Code10  ;CaptionML=[DEU=Kassierer Kassenabschluss;
+                                                              ENU=Daily Closing Cashier;
+                                                              ESP=Cajero cierre diario;
+                                                              FRA=Caissier clôture journalière;
+                                                              ITA=Cassiere chiusura giornaliera;
+                                                              DES=Kassierer Kassenabschluss;
+                                                              DEA=Kassierer Kassenabschluss] }
+    { 23  ;   ;Automatic Customer Discount;Boolean;CaptionML=[DEU=Automatischer Kundenrabatt;
+                                                              ENU=Automatic Customer Discount;
+                                                              ESP=Descuento cliente automático;
+                                                              FRA=Réduction client automatique;
+                                                              ITA=Sconto automatico cliente;
+                                                              DES=Automatischer Kundenrabatt;
+                                                              DEA=Automatischer Kundenrabatt] }
+    { 24  ;   ;Automatic Quantity Discount;Boolean;CaptionML=[DEU=Automatischer Mengenrabatt;
+                                                              ENU=Automatic Quantity Discount;
+                                                              ESP=Descuento cantidad automático;
+                                                              FRA=Réduction quantité automatique;
+                                                              ITA=Sconto automatico quantità;
+                                                              DES=Automatischer Mengenrabatt;
+                                                              DEA=Automatischer Mengenrabatt] }
+    { 25  ;   ;Cash to Bank        ;Decimal       ;CaptionML=[DEU=Bar an Bank;
+                                                              ENU=Cash to Bank;
+                                                              ESP=Bar en el Bank;
+                                                              FRA=Bar à la Banque;
+                                                              ITA=Bar presso la Bank;
+                                                              DES=Bar an Bank;
+                                                              DEA=Bar an Bank] }
+    { 26  ;   ;New Change-Withdrawal;Decimal      ;CaptionML=[DEU="Neu Wechselgeldentnahme ";
+                                                              ENU=New Change-Withdrawal;
+                                                              ESP=Cambio-efectivo nuevo;
+                                                              FRA=Nouveau retrait monnaie;
+                                                              ITA=Nuovo prelievo moneta;
+                                                              DES="Neu Wechselgeldentnahme ";
+                                                              DEA="Neu Wechselgeldentnahme "];
+                                                   DecimalPlaces=2:2 }
+    { 31  ;   ;Finished            ;Boolean       ;CaptionML=[DEU=abgeschlossen;
+                                                              ENU=Finished;
+                                                              ESP=Acabado;
+                                                              FRA=terminé;
+                                                              ITA=Terminato;
+                                                              DES=abgeschlossen;
+                                                              DEA=abgeschlossen] }
+    { 52  ;   ;Date Inventory File ;Date          ;CaptionML=[DEU=Datum Lagerdatei;
+                                                              ENU=Date Inventory File;
+                                                              ESP=Fecha archivo inventario;
+                                                              FRA=Date fichier Stock;
+                                                              ITA=Data file magazzino;
+                                                              DES=Datum Lagerdatei;
+                                                              DEA=Datum Lagerdatei] }
+    { 53  ;   ;Time Inventory File ;Time          ;CaptionML=[DEU=Zeit Lagerdatei;
+                                                              ENU=Time Inventory File;
+                                                              ESP=Hora archivo inventario;
+                                                              FRA=Heure fichier Stock;
+                                                              ITA=Ora file magazzino;
+                                                              DES=Zeit Lagerdatei;
+                                                              DEA=Zeit Lagerdatei] }
+    { 100 ;   ;Start Time          ;Time          ;CaptionML=[DEU=Beginnzeit;
+                                                              ENU=Start Time;
+                                                              ESP=Hora inicio;
+                                                              FRA=Heure démarrage;
+                                                              ITA=Ora inizio;
+                                                              DES=Beginnzeit;
+                                                              DEA=Beginnzeit] }
+    { 101 ;   ;Closing Time        ;Time          ;CaptionML=[DEU=Endezeit;
+                                                              ENU=Closing Time;
+                                                              ESP=Hora cierre;
+                                                              FRA=Heure clôture;
+                                                              ITA=Ora chiusura;
+                                                              DES=Endezeit;
+                                                              DEA=Endezeit] }
+    { 102 ;   ;User-ID             ;Code10        ;CaptionML=[DEU=User-ID;
+                                                              ENU=User-ID;
+                                                              ESP=User-ID;
+                                                              FRA=User-ID;
+                                                              ITA=User-ID;
+                                                              DES=User-ID;
+                                                              DEA=User-ID] }
+    { 103 ;   ;Change Register     ;Integer       ;CaptionML=[DEU=Anfangsbestand registriert;
+                                                              ENU=Change Register;
+                                                              ESP=Cambiar registro;
+                                                              FRA=Fond de caisse initial enregistré;
+                                                              ITA=Registrare moneta;
+                                                              DES=Anfangsbestand registriert;
+                                                              DEA=Anfangsbestand registriert] }
+    { 113 ;   ;Closing Balance F. Currency;Decimal;CaptionML=[DEU=Endbestand Fremdwährung;
+                                                              ENU=Closing Balance F. Currency;
+                                                              ESP=Cierre balance divisas extranjeras;
+                                                              FRA=Solde clôture devises;
+                                                              ITA=Valuta estera saldo di chiusura;
+                                                              DES=Endbestand Fremdwährung;
+                                                              DEA=Endbestand Fremdwährung];
+                                                   Editable=No }
+    { 2000;   ;Frequency count     ;Integer       ;CaptionML=[DEU=Frequenzzählerstand;
+                                                              ENU=Frequency count;
+                                                              ESP=Recuento frecuencia;
+                                                              FRA=Compte fréquence;
+                                                              ITA=Contatore frequenza;
+                                                              DES=Frequenzzählerstand;
+                                                              DEA=Frequenzzählerstand] }
+    { 2001;   ;Number of Customers ;Integer       ;CaptionML=[DEU=Anzahl Kunden;
+                                                              ENU=Number of Customers;
+                                                              ESP=Número de clientes;
+                                                              FRA=Nombre de clients;
+                                                              ITA=Numero di clienti;
+                                                              DES=Anzahl Kunden;
+                                                              DEA=Anzahl Kunden] }
+    { 2002;   ;Repl Reserve Integer;Integer       ;CaptionML=[DEU=Repl Reserve Integer;
+                                                              ENU=Repl Reserve Integer;
+                                                              ESP=Repl Reserve Integer;
+                                                              FRA=Repl Reserve Integer;
+                                                              ITA=Repl Reserve Integer5;
+                                                              DES=Repl Reserve Integer;
+                                                              DEA=Repl Reserve Integer] }
+    { 2003;   ;Repl Reserve Decimal1;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal1;
+                                                              ENU=Repl Reserve Decimal1;
+                                                              ESP=Repl Reserve Decimal1;
+                                                              FRA=Repl Reserve Decimal1;
+                                                              ITA=Repl Reserve Decimal1;
+                                                              DES=Repl Reserve Decimal1;
+                                                              DEA=Repl Reserve Decimal1] }
+    { 2004;   ;Repl Reserve Decimal2;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal2;
+                                                              ENU=Repl Reserve Decimal2;
+                                                              ESP=Repl Reserve Decimal2;
+                                                              FRA=Repl Reserve Decimal2;
+                                                              ITA=Repl Reserve Decimal2;
+                                                              DES=Repl Reserve Decimal2;
+                                                              DEA=Repl Reserve Decimal2] }
+    { 2005;   ;Repl Reserve Decimal3;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal3;
+                                                              ENU=Repl Reserve Decimal3;
+                                                              ESP=Repl Reserve Decimal3;
+                                                              FRA=Repl Reserve Decimal3;
+                                                              ITA=Repl Reserve Decimal3;
+                                                              DES=Repl Reserve Decimal3;
+                                                              DEA=Repl Reserve Decimal3] }
+    { 2006;   ;Repl Reserve Text1  ;Text50        ;CaptionML=[DEU=Repl Reserve Text1;
+                                                              ENU=Repl Reserve Text1;
+                                                              ESP=Repl Reserve Text1;
+                                                              FRA=Repl Reserve Text1;
+                                                              ITA=Repl Reserve Text1;
+                                                              DES=Repl Reserve Text1;
+                                                              DEA=Repl Reserve Text1] }
+    { 2007;   ;Repl Reserve Text2  ;Text50        ;CaptionML=[DEU=Repl Reserve Text2;
+                                                              ENU=Repl Reserve Text2;
+                                                              ESP=Repl Reserve Text2;
+                                                              FRA=Repl Reserve Text2;
+                                                              ITA=Repl Reserve Text2;
+                                                              DES=Repl Reserve Text2;
+                                                              DEA=Repl Reserve Text2] }
+    { 2008;   ;Repl Reserve Text3  ;Text50        ;CaptionML=[DEU=Repl Reserve Text3;
+                                                              ENU=Repl Reserve Text3;
+                                                              ESP=Repl Reserve Text3;
+                                                              FRA=Repl Reserve Text3;
+                                                              ITA=Repl Reserve Text3;
+                                                              DES=Repl Reserve Text3;
+                                                              DEA=Repl Reserve Text3] }
+    { 10000;  ;XML Export          ;Boolean       ;CaptionML=[DEU=XML Export;
+                                                              ENU=XML Export;
+                                                              ESP=XML Export;
+                                                              FRA=XML Export;
+                                                              ITA=XML Export;
+                                                              DES=XML Export;
+                                                              DEA=XML Export] }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=SQL archiviert;
+                                                              ENU=SQL archived;
+                                                              ESP=Archivado en SQL;
+                                                              FRA=SQL archivé;
+                                                              ITA=Archiviato SQL;
+                                                              DES=SQL archiviert;
+                                                              DEA=SQL archiviert] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

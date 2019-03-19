@@ -1,0 +1,556 @@
+﻿OBJECT Codeunit 5407675 Others MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE "-----Entnahme/Zugang-----"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPagePosNegAdj@5079203(VAR InfoText_P@5079207 : Text;VAR ReasonText_P@5079206 : Text;VAR ContainerText_P@5079205 : Text;VAR BinText_P@5079204 : Text;VAR BarcodeText_P@5079203 : Text;VAR SKUInfoText_P@5079201 : Text;VAR QuantityText_P@5079202 : Text;Quantity_P@5079208 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitReasonText(1,'');
+
+      ReasonText_P := GeneralMDE_LC.InitReasonText(0,'');
+      ContainerText_P := GeneralMDE_LC.InitContainerText(0,'');
+      BinText_P := GeneralMDE_LC.InitBinText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPagePosNegAdj@5079250(InfoText_P@5079207 : Text;Reason_P@5079215 : Code[10];Container_P@5079216 : Code[20];Bin_P@5079206 : Code[20];Barcode_P@5079203 : Code[20];Quantity_P@5079202 : Decimal;VAR InfoTextStyleExpression_P@5079213 : Text;VAR ReasonStypeExpression_P@5079200 : Text;VAR ContainerStyleExpression_P@5079204 : Text;VAR BinStyleExpression_P@5079212 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR QuantityStyleExpression_P@5079208 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in Rot dargestellt werden
+      ReasonStypeExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Reason_P);
+      ContainerStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Container_P);
+      BinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Bin_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+    END;
+
+    PROCEDURE PosNegAdjGetShownValues@5079202(Reason_P@5079203 : Code[10];Container_P@5079204 : Code[20];Bin_P@5079208 : Code[20];Barcode_P@5079205 : Code[20];Quantity_P@5079202 : Decimal;VAR ReasonText_P@5079201 : Text;VAR ContainerText_P@5079206 : Text;VAR BinText_P@5079214 : Text;VAR BarcodeText_P@5079211 : Text;VAR QuantityText_P@5079210 : Text;VAR SKUInfoText_P@5079209 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      ReasonText_P := GeneralMDE_LC.InitReasonText(2,Reason_P);
+      ContainerText_P := GeneralMDE_LC.InitContainerText(2,Container_P);
+      BinText_P := GeneralMDE_LC.InitBinText(2,Bin_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE PosNegAdjProcess@5079201(PostingType_P@5079206 : 'PosAdjustment,NegAdjustment';VAR Input_P@5079200 : Text;VAR Reason_P@5079228 : Code[10];VAR Container_P@5079207 : Code[20];VAR Bin_P@5079208 : Code[20];VAR Location_P@5079203 : Code[10];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079213 : Code[20];VAR ItemVariant_P@5079214 : Code[10];VAR Quantity_P@5079204 : Decimal;VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      UserSetup_LT@5079224 : Record 91;
+      ItemJournalLine_LTT@5079212 : TEMPORARY Record 83;
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Colour_L@5079215 : Code[10];
+      SizeRun_L@5079216 : Code[10];
+      Size_L@5079217 : Code[10];
+      SerialNo_L@5079218 : Code[20];
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      EntryType_L@5079222 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      ErrorText_L@5079223 : Text;
+      Text002_L@5079225 : TextConst 'DEU=MDE ZU AB';
+      TextSuccessPosAdj_L@5079227 : TextConst 'DEU=" %1 erfolgreich auf %2 zugebucht.";ENU=" %1 put on %2."';
+      TextSuccessNegAdj_L@5079211 : TextConst 'DEU=" %1 erfolgreich von %2 entnommen.";ENU=" %1 taken from %2."';
+    BEGIN
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Reason Code":
+          BEGIN
+            GeneralMDE_LC.GetReasonCode(Input_P,Reason_P);
+
+            InfoText_P := GeneralMDE_LC.InitContainerText(1,'');
+          END;
+
+        ScanType_L::"Container No.":
+          BEGIN
+            GeneralMDE_LC.GetContainer(Input_P,Container_P);
+
+            InfoText_P := GeneralMDE_LC.InitBinText(1,'');
+          END;
+
+        ScanType_L::"Bin Code":
+          BEGIN
+            GeneralMDE_LC.GetBin(Input_P,Location_P,Bin_P);
+
+            InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+          END;
+
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+            InfoText_P := GeneralMDE_LC.InitReasonText(1,'');
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+      UserSetup_LT.GET(USERID);
+      UserSetup_LT.TESTFIELD("Whse. Pos. & Neg. Adj. allowed",TRUE);
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      Further_L := (Reason_P <> '') AND (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0) AND
+                   ((Container_P <> '') OR (Bin_P <> ''));
+
+
+      IF Further_L THEN BEGIN
+        // ggf. weitere Prüfungen die nur ausgeführt werden müssen, wenn die Verarbeitung / Buchung / etc. durchgeführt wird....
+
+        // Betroffene Artikel aus Behälter oder Artikel-Variante einlagern....
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.DELETEALL;
+
+        GeneralMDE_LC.CompressItemVariantAndContainer(ItemJournalLine_LTT,FALSE,Container_P,Location_P,Bin_P,'','',Barcode_P,ItemNo_P,ItemVariant_P,Quantity_P);
+
+        // Prüfung Lagerbestand auf abgebendem Lagerort ausreichend....
+        IF PostingType_P = PostingType_P::NegAdjustment THEN BEGIN
+
+          ItemJournalLine_LTT.RESET;
+          ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+          REPEAT
+            GeneralMDE_LC.CheckQuantityInBin(ItemJournalLine_LTT."Item No.",ItemJournalLine_LTT."Variant Code",ItemJournalLine_LTT."Location Code",'',ItemJournalLine_LTT."Bin Code",ItemJournalLine_LTT.Quantity)
+          UNTIL ItemJournalLine_LTT.NEXT = 0;
+        END;
+
+        // Buchung......
+        CASE PostingType_P OF
+          PostingType_P::PosAdjustment :
+            EntryType_L := EntryType_L::"Positive Adjmt.";
+          PostingType_P::NegAdjustment :
+            EntryType_L := EntryType_L::"Negative Adjmt.";
+        END;
+
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+        REPEAT
+          GeneralMDE_LC.CreateAndPostStock(EntryType_L,             // Postenart
+                             ItemJournalLine_LTT."Item No.",        // Artikel Nr.
+                             ItemJournalLine_LTT."Variant Code",    // Variantencode
+                             ItemJournalLine_LTT."Location Code",   // von Lagerort
+                             ItemJournalLine_LTT."Bin Code",        // von Stellplatz
+                             ItemJournalLine_LTT."Location Code",   // an Lagerot
+                             ItemJournalLine_LTT."Bin Code",        // an Stellplatz
+                             ItemJournalLine_LTT.Quantity,          // Menge
+                             DATABASE::"Warehouse Journal Line",    // Source Type
+                             0,                                     // Source Subtype
+                             STRSUBSTNO(Text002_L,FORMAT(TODAY,6)), // Soure No.
+                             0,                                     // Source Line No.
+                             STRSUBSTNO(Text002_L,FORMAT(TODAY),6), // Document No.
+                             Container_P,                           // von Behälter
+                             '',                                    // an Behälter
+                             Reason_P,                              // Ursachen Code
+                             0,                                     // Whse. Dokumententyp (Optionswert) --> Buchblatt
+                             TRUE);                                 // Buchen der erstellen Zeile (ja/nein)
+
+        UNTIL ItemJournalLine_LTT.NEXT = 0;
+
+        // Text für erfolgreiche Verarbeitung...
+        CASE PostingType_P OF
+          PostingType_P::PosAdjustment :
+            SuccessText_P := STRSUBSTNO(TextSuccessPosAdj_L,GeneralMDE_LC.InitItemText(2,ItemJournalLine_LTT."EAN-Code"),GeneralMDE_LC.InitBinText(2,ItemJournalLine_LTT."Bin Code"));
+          PostingType_P::NegAdjustment :
+            SuccessText_P := STRSUBSTNO(TextSuccessNegAdj_L,GeneralMDE_LC.InitItemText(2,ItemJournalLine_LTT."EAN-Code"),GeneralMDE_LC.InitBinText(2,ItemJournalLine_LTT."Bin Code"));
+        END;
+
+        InfoText_P := GeneralMDE_LC.InitReasonText(0,'');
+
+        // anschließend die gescannten Werte zurücksetzen...
+        // ggf. gewisse Init Werte nicht zurücksetzen... Wie von Bin, etc...
+
+        CLEAR(Reason_P);
+        CLEAR(Bin_P);
+        CLEAR(Container_P);
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+        GeneralMDE_LC.SetInitQuantity(Quantity_P);
+
+      END;
+    END;
+
+    PROCEDURE "-----Stellplatzuordnung anlegen/löschen-----"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageCrDelBinContent@5079206(VAR InfoText_P@5079207 : Text;VAR BinText_P@5079204 : Text;VAR BarcodeText_P@5079203 : Text;VAR SKUInfoText_P@5079201 : Text);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+
+      BinText_P := GeneralMDE_LC.InitBinText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageCrDelBinContent@5079205(InfoText_P@5079207 : Text;Bin_P@5079206 : Code[20];Barcode_P@5079203 : Code[20];VAR InfoTextStyleExpression_P@5079213 : Text;VAR BinStyleExpression_P@5079212 : Text;VAR BarcodeStyleExpression_P@5079209 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in Rot dargestellt werden
+      BinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Bin_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+    END;
+
+    PROCEDURE CreateDeleteBinContentGetShownValues@5079208(Bin_P@5079208 : Code[20];Barcode_P@5079205 : Code[20];VAR BinText_P@5079214 : Text;VAR BarcodeText_P@5079211 : Text;VAR SKUInfoText_P@5079209 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      BinText_P := GeneralMDE_LC.InitBinText(2,Bin_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE CreateDeleteBinContentProcess@5079207(CreateDeleteBinContentType_P@5079202 : 'CreateBinContent,DeleteBinContent';VAR Input_P@5079210 : Text;VAR Bin_P@5079207 : Code[20];VAR Location_P@5079206 : Code[10];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079204 : Code[20];VAR ItemVariant_P@5079203 : Code[10];VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079200 : Text);
+    VAR
+      Text001_L@5079208 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079219 : Integer;
+      GeneralMDE_LC@5079218 : Codeunit 5407672;
+      ScanType_L@5079217 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079216 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079215 : Integer;
+      Colour_L@5079214 : Code[10];
+      SizeRun_L@5079213 : Code[10];
+      Size_L@5079212 : Code[10];
+      SerialNo_L@5079211 : Code[20];
+      ErrorText_L@5079209 : Text;
+      TextSuccessCreateBinContent_L@5079221 : TextConst 'DEU=Für %1 %2 zugeordnet;ENU=For %1 %2 assigned';
+      TextSuccessDeleteBinContent_L@5079220 : TextConst 'DEU=Für %1 %2 gelöscht;ENU=For %1 %2 delete';
+    BEGIN
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+
+        ScanType_L::"Bin Code":
+          BEGIN
+            GeneralMDE_LC.GetBin(Input_P,Location_P,Bin_P);
+
+            InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+          END;
+
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+            InfoText_P := GeneralMDE_LC.InitBinText(1,'');
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      Further_L := (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Bin_P <> '');
+
+
+      IF Further_L THEN BEGIN
+        // ggf. weitere Prüfungen die nur ausgeführt werden müssen, wenn die Verarbeitung / Buchung / etc. durchgeführt wird....
+        CASE CreateDeleteBinContentType_P OF
+          CreateDeleteBinContentType_P::CreateBinContent : BEGIN
+            InsertBinContent(ItemNo_P,ItemVariant_P,Bin_P,Location_P);
+            SuccessText_P := STRSUBSTNO(TextSuccessCreateBinContent_L,GeneralMDE_LC.InitItemText(2,Barcode_P),GeneralMDE_LC.InitBinText(2,Bin_P));
+
+          END;
+
+          CreateDeleteBinContentType_P::DeleteBinContent : BEGIN
+            DelteFixedBin(Location_P,Bin_P,ItemNo_P,ItemVariant_P);
+            SuccessText_P := STRSUBSTNO(TextSuccessDeleteBinContent_L,GeneralMDE_LC.InitItemText(2,Barcode_P),GeneralMDE_LC.InitBinText(2,Bin_P));
+          END;
+        END;
+
+
+        InfoText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+
+        // anschließend die gescannten Werte zurücksetzen...
+        // ggf. gewisse Init Werte nicht zurücksetzen... Wie von Bin, etc...
+
+        CLEAR(Bin_P);
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+      END;
+    END;
+
+    PROCEDURE InsertBinContent@1119402032(VAR Item_P@1119402008 : Code[20];VAR ItemVariant_P@1119402007 : Code[20];VAR Bin_P@1119402006 : Code[20];LocationCode_P@1119402004 : Code[20]);
+    VAR
+      BEWarehouseSetup_LT@1119402015 : Record 5232650;
+      BinContent_LT@1119402001 : Record 7302;
+      Item_LT@1119402000 : Record 27;
+      Bin_LT@1119402010 : Record 7354;
+      Zone_LT@1119402012 : Record 7300;
+      ItemVariant_LT@1119402014 : Record 5401;
+    BEGIN
+      BEWarehouseSetup_LT.GET;
+      Item_LT.GET(Item_P);
+      Bin_LT.GET(LocationCode_P,Bin_P);
+      IF NOT Zone_LT.GET(LocationCode_P, Bin_LT."Zone Code") THEN
+        CLEAR(Zone_LT);
+
+      IF NOT BinContent_LT.GET(LocationCode_P,Bin_P,Item_P,ItemVariant_P,Item_LT."Base Unit of Measure") THEN BEGIN
+        // falls eindeutige Artikelstellplätze gefordert sind:
+        //  - Kennzeichen 'Standard' bei allen anderen entfernen
+        IF BEWarehouseSetup_LT."Unique Bin Code" THEN BEGIN
+          BinContent_LT.RESET;
+          //z.Z. kein optimalerer Schlüssel vorhanden
+          BinContent_LT.SETCURRENTKEY("Location Code","Item No.","Variant Code");
+          BinContent_LT.SETRANGE("Location Code",LocationCode_P);
+          BinContent_LT.SETRANGE("Zone Code",Zone_LT.Code);
+          BinContent_LT.SETRANGE("Item No.",Item_P);
+          BinContent_LT.SETRANGE("Variant Code",ItemVariant_P);
+          IF NOT BinContent_LT.ISEMPTY THEN
+            BinContent_LT.MODIFYALL(Default, FALSE);
+        END;
+
+        // Bin Content anlegen:
+        BinContent_LT.INIT;
+        BinContent_LT."Location Code" := LocationCode_P;
+        BinContent_LT."Bin Code" := Bin_P;
+        BinContent_LT.VALIDATE("Item No.",Item_P);
+        BinContent_LT."Item Description" := Item_LT.Description;
+        BinContent_LT.VALIDATE("Zone Code",Bin_LT."Zone Code");
+        BinContent_LT."Bin Type Code" := Bin_LT."Bin Type Code";
+        BinContent_LT."Warehouse Class Code" := Bin_LT."Warehouse Class Code";
+        BinContent_LT."Bin Ranking" := Zone_LT."Zone Ranking";
+        BinContent_LT."Variant Code" := ItemVariant_P;
+        BinContent_LT."Item Category Code" := Item_LT."Item Category Code";
+        BinContent_LT."Unit of Measure Code" := Item_LT."Base Unit of Measure";
+        //!!BinContent_LT.Fixed := TRUE;     //Wird automatisch entsprechend der Zoneneinrichtung durch Validate(Zone,...) gefüllt!!!
+        BinContent_LT.Default := TRUE;
+        IF ItemVariant_LT.GET(Item_P, ItemVariant_P) THEN BEGIN
+          BinContent_LT."Size Run" := ItemVariant_LT."Size Run";
+          BinContent_LT.Size := ItemVariant_LT.Size;
+          BinContent_LT.Colour := ItemVariant_LT.Colour;
+        END;
+
+        BinContent_LT.INSERT;
+      END;
+    END;
+
+    PROCEDURE DelteFixedBin@1119402081(LocationCode_P@1119402000 : Code[10];Bin_P@1119402001 : Code[20];ItemNo_P@1119402002 : Code[20];VariantCode_P@1119402003 : Code[10]);
+    VAR
+      BinContent_LT@1119402004 : Record 7302;
+      Text001_L@1119402006 : TextConst 'DEU=Stellplatz %1 für Artikel %2 löschen?';
+      GeneralMDE_LC@5079200 : Codeunit 5407672;
+    BEGIN
+      BinContent_LT.RESET;
+      BinContent_LT.SETCURRENTKEY("Item No.");
+      BinContent_LT.SETRANGE("Location Code",LocationCode_P);
+      BinContent_LT.SETRANGE("Bin Code",Bin_P);
+      BinContent_LT.SETRANGE("Item No.",ItemNo_P);
+      BinContent_LT.SETRANGE("Variant Code",VariantCode_P);
+      IF BinContent_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          BinContent_LT.DELETE(TRUE)
+        UNTIL BinContent_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "----Min / Max Mengen für Lagerplatzinhalt----"@5079209();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageMinMaxBinContent@5079212(VAR InfoText_P@5079207 : Text;VAR BinText_P@5079204 : Text;VAR BarcodeText_P@5079203 : Text;VAR SKUInfoText_P@5079201 : Text;VAR MinQtyText_P@5079200 : Text;VAR MaxQtyText_P@5079202 : Text;MinQuantity_P@5079206 : Decimal;MaxQuantity_P@5079205 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitBinText(0,'');
+
+      BinText_P := GeneralMDE_LC.InitBinText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+      MinQtyText_P := GeneralMDE_LC.InitMinQuantityText(2,MinQuantity_P);
+      MaxQtyText_P := GeneralMDE_LC.InitMaxQuantityText(2,MaxQuantity_P);
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageMinMaxBinContent@5079211(InfoText_P@5079207 : Text;Bin_P@5079206 : Code[20];Barcode_P@5079203 : Code[20];MinQuantityEntered_P@5079208 : Boolean;MaxQuantityEntered_P@5079205 : Boolean;VAR InfoTextStyleExpression_P@5079213 : Text;VAR BinStyleExpression_P@5079212 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR MinQtyStyleExpression_P@5079201 : Text;VAR MaxQtyStyleExpression_P@5079200 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in Rot dargestellt werden
+      BinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Bin_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+
+      MinQtyStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalFieldEntered(MinQuantityEntered_P);
+      MaxQtyStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalFieldEntered(MaxQuantityEntered_P);
+    END;
+
+    PROCEDURE MinMaxBinContentGetShownValues@5079210(Bin_P@5079208 : Code[20];Barcode_P@5079205 : Code[20];MinQuantity_P@5079201 : Decimal;MaxQuantity_P@5079200 : Decimal;VAR BinText_P@5079214 : Text;VAR BarcodeText_P@5079211 : Text;VAR SKUInfoText_P@5079209 : Text;VAR MinQtyText_P@5079203 : Text;VAR MaxQtyText_P@5079202 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      BinText_P := GeneralMDE_LC.InitBinText(2,Bin_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      MinQtyText_P := GeneralMDE_LC.InitMinQuantityText(2,MinQuantity_P);
+      MaxQtyText_P := GeneralMDE_LC.InitMaxQuantityText(2,MaxQuantity_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE SetMinMaxQuantityInBinContentProcess@5079219(VAR Input_P@5079224 : Text;VAR Bin_P@5079223 : Code[20];VAR Location_P@5079222 : Code[10];VAR Barcode_P@5079210 : Code[20];VAR ItemNo_P@5079207 : Code[20];VAR ItemVariant_P@5079206 : Code[10];VAR MinQuantityEntered_P@5079226 : Boolean;VAR MaxQuantityEntred_P@5079225 : Boolean;VAR MinQuantity_P@5079203 : Decimal;VAR MaxQuantity_P@5079202 : Decimal;VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079200 : Text);
+    VAR
+      Text001_L@5079208 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079219 : Integer;
+      BinContent_LT@5079204 : Record 7302;
+      Bin_LT@5079220 : Record 7354;
+      GeneralMDE_LC@5079218 : Codeunit 5407672;
+      ScanType_L@5079217 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079216 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079215 : Integer;
+      Colour_L@5079214 : Code[10];
+      SizeRun_L@5079213 : Code[10];
+      Size_L@5079212 : Code[10];
+      SerialNo_L@5079211 : Code[20];
+      ErrorText_L@5079209 : Text;
+      Text002_L@5079205 : TextConst 'DEU=Max. Menge (%1) darf nicht kleiner Min. Menge (%2) sein.;ENU=Max. quantity (%1) could not be less then Min quantity (%2).';
+      TextSuccessMinMaxBinContent_L@5079221 : TextConst 'DEU=Für %1 %2 Min-/Max- Mengen zugeordnet.;ENU=For %1 %2 Min- / Max Quantities assigned.';
+    BEGIN
+      CLEAR(SuccessText_P);
+
+        // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P <> '' THEN BEGIN
+
+        // Entscheidung was gescannt wurde.................
+        GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+        // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+        CASE ScanType_L OF
+
+          ScanType_L::"Bin Code":
+            BEGIN
+              GeneralMDE_LC.GetBin(Input_P,Location_P,Bin_P);
+
+              InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+            END;
+
+
+          ScanType_L::Barcode:
+            BEGIN
+              GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+              InfoText_P := GeneralMDE_LC.InitMinQuantityText(1,0);
+            END;
+
+          ELSE
+            ERROR(STRSUBSTNO(Text001_L,Input_P));
+        END;
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      Further_L := (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Bin_P <> '') AND MinQuantityEntered_P AND MaxQuantityEntred_P;
+
+
+      IF Further_L THEN BEGIN
+        // ggf. weitere Prüfungen die nur ausgeführt werden müssen, wenn die Verarbeitung / Buchung / etc. durchgeführt wird....
+        IF MaxQuantity_P < MinQuantity_P THEN BEGIN
+
+          ERROR(Text002_L,MaxQuantity_P,MinQuantity_P);
+        END;
+
+        BinContent_LT.RESET;
+        BinContent_LT.SETRANGE("Location Code",Location_P);
+        BinContent_LT.SETRANGE("Bin Code",Bin_P);
+        BinContent_LT.SETRANGE("Item No.",ItemNo_P);
+        BinContent_LT.SETRANGE("Variant Code",ItemVariant_P);
+        IF BinContent_LT.FINDFIRST THEN BEGIN
+          BinContent_LT.VALIDATE("Min. Qty.",MinQuantity_P);
+          BinContent_LT.VALIDATE("Max. Qty.",MaxQuantity_P);
+          BinContent_LT.MODIFY;
+        END ELSE BEGIN
+          Bin_LT.GET(Location_P,Bin_P);
+
+          CLEAR(BinContent_LT);
+          BinContent_LT.RESET;
+          BinContent_LT.INIT;
+          BinContent_LT.VALIDATE("Location Code",Location_P);
+          BinContent_LT.VALIDATE("Zone Code",Bin_LT."Zone Code");
+          BinContent_LT.VALIDATE("Bin Code",Bin_P);
+          BinContent_LT.VALIDATE("Item No.",ItemNo_P);
+          BinContent_LT.VALIDATE("Variant Code",ItemVariant_P);
+          BinContent_LT.VALIDATE("Min. Qty.",MinQuantity_P);
+          BinContent_LT.VALIDATE("Max. Qty.",MaxQuantity_P);
+          BinContent_LT.INSERT;
+        END;
+
+        SuccessText_P := STRSUBSTNO(TextSuccessMinMaxBinContent_L,GeneralMDE_LC.InitItemText(2,Barcode_P),GeneralMDE_LC.InitBinText(2,Bin_P));
+
+        InfoText_P := GeneralMDE_LC.InitBinText(0,'');
+
+        // anschließend die gescannten Werte zurücksetzen...
+        // ggf. gewisse Init Werte nicht zurücksetzen... Wie von Bin, etc...
+
+        CLEAR(Bin_P);
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+        CLEAR(MinQuantityEntered_P);
+        CLEAR(MaxQuantityEntred_P);
+        CLEAR(MinQuantity_P);
+        CLEAR(MaxQuantity_P);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

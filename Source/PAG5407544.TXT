@@ -1,0 +1,58 @@
+﻿OBJECT Page 5407544 Notification Template View
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,NOT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benachrichtigung Vorlage Übersicht;
+               ENU=Notification Template View];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5232610;
+    PageType=List;
+    CardPageID=Notification Template Card;
+  }
+  CONTROLS
+  {
+    { 5079207;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079206;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079203;2;Field     ;
+                SourceExpr="No. of Receipents" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,156 @@
+﻿OBJECT Table 5053436 CurrencyExchangeRate_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Currency Code;
+    CaptionML=[DEU=Währungswechselkurs_Repl;
+               ENU=Currency Exchange Rate_Repl;
+               ESP=Tipo cambio divisa_Repl;
+               FRA=Taux de change devise_Repl;
+               ITA=Tasso di cambio_Repl;
+               DES=Währungswechselkurs_Repl;
+               DEA=Währungswechselkurs_Repl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 2   ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date;
+                                                              ESP=Fecha de inicio;
+                                                              FRA=Date début;
+                                                              ITA=Data d'inizio;
+                                                              DES=Startdatum;
+                                                              DEA=Startdatum];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Exchange Rate Amount;Decimal       ;CaptionML=[DEU=Wechselkursbetrag;
+                                                              ENU=Exchange Rate Amount;
+                                                              ESP=Importe tipo cambio;
+                                                              FRA=Montant taux de change;
+                                                              ITA=Importo tasso di cambio;
+                                                              DES=Wechselkursbetrag;
+                                                              DEA=Wechselkursbetrag];
+                                                   DecimalPlaces=1:6;
+                                                   MinValue=0 }
+    { 4   ;   ;Adjustment Exch. Rate Amount;Decimal;
+                                                   CaptionML=[DEU=Regulierung Wechselkursbetrag;
+                                                              ENU=Adjustment Exch. Rate Amount;
+                                                              ESP=Importe tipo cambio ajuste;
+                                                              FRA=Montant taux de change ajust.;
+                                                              ITA=Regolazione importo tasso di cambio;
+                                                              DES=Regulierung Wechselkursbetrag;
+                                                              DEA=Regulierung Wechselkursbetrag];
+                                                   DecimalPlaces=1:6;
+                                                   MinValue=0 }
+    { 5   ;   ;Relational Currency Code;Code10    ;CaptionML=[DEU=Bezug auf Währungscode;
+                                                              ENU=Relational Currency Code;
+                                                              ESP=Código divisa relacional;
+                                                              FRA=Code devise liée;
+                                                              ITA=Codice valuta relazionale;
+                                                              DES=Bezug auf Währungscode;
+                                                              DEA=Bezug auf Währungscode] }
+    { 6   ;   ;Relational Exch. Rate Amount;Decimal;
+                                                   CaptionML=[DEU=Bezug auf Wechselkursbetrag;
+                                                              ENU=Relational Exch. Rate Amount;
+                                                              ESP=Importe tipo cambio relacional;
+                                                              FRA=Montant taux de change lié;
+                                                              ITA=Regolazione importo tasso di cambio relazionale;
+                                                              DES=Bezug auf Wechselkursbetrag;
+                                                              DEA=Bezug auf Wechselkursbetrag];
+                                                   DecimalPlaces=1:6;
+                                                   MinValue=0 }
+    { 7   ;   ;Fix Exchange Rate Amount;Option    ;CaptionML=[DEU=Fester Wechselkursbetrag;
+                                                              ENU=Fix Exchange Rate Amount;
+                                                              ESP=Fijar importe tipo cambio;
+                                                              FRA=Fixer montant taux de change;
+                                                              ITA=Fissare importo tasso di cambio;
+                                                              DES=Fester Wechselkursbetrag;
+                                                              DEA=Fester Wechselkursbetrag];
+                                                   OptionCaptionML=[DEU=Währung,Bezug auf Währung,Beide;
+                                                                    ENU=Currency,Relational Currency,Both;
+                                                                    ESP=Divisa,Divisa relacional,Ambas;
+                                                                    FRA=Devise,Devise liée,Les deux;
+                                                                    ITA=Valuta,valuta relazionale,entrambi;
+                                                                    DES=Währung,Bezug auf Währung,Beide;
+                                                                    DEA=Währung,Bezug auf Währung,Beide];
+                                                   OptionString=Currency,Relational Currency,Both }
+    { 8   ;   ;Relational Adjmt Exch Rate Amt;Decimal;
+                                                   CaptionML=[DEU=Bez. a. Reg.-Wechselkursbetrag;
+                                                              ENU=Relational Adjmt Exch Rate Amt;
+                                                              ESP=Importe tipo cambio ajuste relacional;
+                                                              FRA=Montant taux change lié ajust.;
+                                                              ITA=Regolazione importo tasso di cambio relazionale;
+                                                              DES=Bez. a. Reg.-Wechselkursbetrag;
+                                                              DEA=Bez. a. Reg.-Wechselkursbetrag];
+                                                   DecimalPlaces=1:6;
+                                                   MinValue=0 }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+  }
+  KEYS
+  {
+    {    ;Currency Code,Starting Date             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

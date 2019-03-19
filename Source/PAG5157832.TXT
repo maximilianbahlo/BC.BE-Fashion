@@ -1,0 +1,149 @@
+﻿OBJECT Page 5157832 BC Code Accounting Rules
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=GV Code Kontierungsregeln;
+               ENU=BC Code Accounting Rules];
+    SourceTable=Table5157811;
+    SourceTableView=SORTING(No.)
+                    WHERE(Field No.=CONST(42));
+    PageType=ListPlus;
+    CardPageID=Accounting Rule;
+    OnNewRecord=BEGIN
+                  "Field No." := xRec."Field No.";
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5157806 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157807 ;1   ;ActionGroup }
+      { 5157805 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Erw. Kontierungsregeln;
+                                 ENU=Adv. Accounting Rules];
+                      RunObject=Page 5157996;
+                      RunPageView=SORTING(No.,Line No.)
+                                  ORDER(Ascending);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157814;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157813;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Import to Account No. }
+
+    { 5157811;2;Field     ;
+                SourceExpr=Catchword }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Catchword 2" }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Import to Account Type" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Import to Account No." }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Pmt. Import Interface Code" }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Document Type" }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Account Type" }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Account No." }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Posting Description";
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Document Type 2nd Line" }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Account Type 2nd Line" }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Account No. 2nd Line" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Posting Description 2nd Line";
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Amount 2nd Line" }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Shortcut Dim. 1 Code 2nd Line" }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Shortcut Dim. 2 Code 2nd Line" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="No. of Adv. Accounting Rules";
+                Visible=False }
+
+    { 5157828;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157827;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157826;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPplusSetup@5157802 : Record 5157802;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

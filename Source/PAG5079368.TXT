@@ -1,0 +1,695 @@
+﻿OBJECT Page 5079368 Transfer Line Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Umlagerungszeile Matrix;
+               ENU=Transfer Line Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079202;
+    PageType=Worksheet;
+    OnInit=BEGIN
+             Field20Visible := TRUE;
+             Field19Visible := TRUE;
+             Field18Visible := TRUE;
+             Field17Visible := TRUE;
+             Field16Visible := TRUE;
+             Field15Visible := TRUE;
+             Field14Visible := TRUE;
+             Field13Visible := TRUE;
+             Field12Visible := TRUE;
+             Field11Visible := TRUE;
+             Field10Visible := TRUE;
+             Field9Visible := TRUE;
+             Field8Visible := TRUE;
+             Field7Visible := TRUE;
+             Field6Visible := TRUE;
+             Field5Visible := TRUE;
+             Field4Visible := TRUE;
+             Field3Visible := TRUE;
+             Field2Visible := TRUE;
+             Field20Editable := TRUE;
+             Field19Editable := TRUE;
+             Field18Editable := TRUE;
+             Field17Editable := TRUE;
+             Field16Editable := TRUE;
+             Field15Editable := TRUE;
+             Field14Editable := TRUE;
+             Field13Editable := TRUE;
+             Field12Editable := TRUE;
+             Field11Editable := TRUE;
+             Field10Editable := TRUE;
+             Field9Editable := TRUE;
+             Field8Editable := TRUE;
+             Field7Editable := TRUE;
+             Field6Editable := TRUE;
+             Field5Editable := TRUE;
+             Field4Editable := TRUE;
+             Field3Editable := TRUE;
+             Field2Editable := TRUE;
+             Field1Editable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 MatrixMgt_GC.CreateMatrixFromTransferLine(TransferLine_GT,MatrixBufferTemp_GTT);
+                 SetupMatrixForm;
+                 DisplaySizes;
+                 DisbandMatrixFromActionMenü_G :=FALSE;//BEDAV SF 18.03.16
+               END;
+
+    OnClosePage=BEGIN
+                  //BEDAV SF 18.03.16...
+                  IF NOT DisbandMatrixFromActionMenü_G THEN
+                    DisbandMatrix(TRUE);
+                  //...BEDAV SF 18.03.16
+                END;
+
+    OnFindRecord=VAR
+                   Found_L@1117300000 : Boolean;
+                 BEGIN
+                   MatrixBufferTemp_GTT.COPY(Rec);
+                   Found_L := MatrixBufferTemp_GTT.FIND(Which);
+                   Rec := MatrixBufferTemp_GTT;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@1117300000 : Integer;
+                 BEGIN
+                   MatrixBufferTemp_GTT.COPY(Rec);
+                   ResultSteps_L := MatrixBufferTemp_GTT.NEXT(Steps);
+                   Rec := MatrixBufferTemp_GTT;
+                   EXIT(ResultSteps_L);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       SetFieldsEditable;
+                       FieldsOnFormat;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     ModifyTempRecord;
+                     EXIT(FALSE);
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           MatrixBufferTemp_GTT.GET("Entry No. Size");
+                           MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G,MatrixBufferTemp_GTT);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079232 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079231 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5079230 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrix auflösen;
+                                 ENU=Disband Matrix];
+                      Promoted=Yes;
+                      Image=RefreshLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MatrixMgt_LC@5079200 : Codeunit 5079202;
+                               BEGIN
+                                 //BEDAV SF 18.03.16...
+                                 DisbandMatrix(FALSE);
+                                 DisbandMatrixFromActionMenü_G := TRUE;
+                                 //...BEDAV SF 18.03.16
+                                 //STATT:
+                                 {
+                                 MatrixMgt_LC.DisbandMatrixIntoTransferLine(MatrixBufferTemp_GTT,TransferLine_GT);
+
+                                 MatrixBufferTemp_GTT.RESET;
+                                 MatrixBufferTemp_GTT.DELETEALL;
+                                 }
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079229;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079228;1;Field     ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 5079227;1;Field     ;
+                SourceExpr="Description 3";
+                Editable=FALSE }
+
+    { 5079226;1;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5079225;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079224;2;Field     ;
+                SourceExpr=Colour;
+                Editable=FALSE }
+
+    { 5079223;2;Field     ;
+                CaptionML=[DEU=Farbbeschreibung;
+                           ENU=Colour Description];
+                SourceExpr="Description 2";
+                Editable=FALSE }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Line Type";
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Field 1";
+                CaptionClass=SizeCaptions_G[1];
+                Editable=Field1Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 1","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 1"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Field 2";
+                CaptionClass=SizeCaptions_G[2];
+                Visible=Field2Visible;
+                Editable=Field2Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 2","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 2"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Field 3";
+                CaptionClass=SizeCaptions_G[3];
+                Visible=Field3Visible;
+                Editable=Field3Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 3","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 3"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Field 4";
+                CaptionClass=SizeCaptions_G[4];
+                Visible=Field4Visible;
+                Editable=Field4Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 4","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 4"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Field 5";
+                CaptionClass=SizeCaptions_G[5];
+                Visible=Field5Visible;
+                Editable=Field5Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 5","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 5"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Field 6";
+                CaptionClass=SizeCaptions_G[6];
+                Visible=Field6Visible;
+                Editable=Field6Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 6","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 6"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Field 7";
+                CaptionClass=SizeCaptions_G[7];
+                Visible=Field7Visible;
+                Editable=Field7Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 7","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 7"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Field 8";
+                CaptionClass=SizeCaptions_G[8];
+                Visible=Field8Visible;
+                Editable=Field8Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 8","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 8"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Field 9";
+                CaptionClass=SizeCaptions_G[9];
+                Visible=Field9Visible;
+                Editable=Field9Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 9","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 9"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Field 10";
+                CaptionClass=SizeCaptions_G[10];
+                Visible=Field10Visible;
+                Editable=Field10Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 10","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 10"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Field 11";
+                CaptionClass=SizeCaptions_G[11];
+                Visible=Field11Visible;
+                Editable=Field11Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 11","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 11"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Field 12";
+                CaptionClass=SizeCaptions_G[12];
+                Visible=Field12Visible;
+                Editable=Field12Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 12","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 12"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Field 13";
+                CaptionClass=SizeCaptions_G[13];
+                Visible=Field13Visible;
+                Editable=Field13Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 13","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 13"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Field 14";
+                CaptionClass=SizeCaptions_G[14];
+                Visible=Field14Visible;
+                Editable=Field14Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 14","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 14"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Field 15";
+                CaptionClass=SizeCaptions_G[15];
+                Visible=Field15Visible;
+                Editable=Field15Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 15","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 15"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Field 16";
+                CaptionClass=SizeCaptions_G[16];
+                Visible=Field16Visible;
+                Editable=Field16Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 16","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 16"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Field 17";
+                CaptionClass=SizeCaptions_G[17];
+                Visible=Field17Visible;
+                Editable=Field17Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 17","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 17"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Field 18";
+                CaptionClass=SizeCaptions_G[18];
+                Visible=Field18Visible;
+                Editable=Field18Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 18","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 18"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Field 19";
+                CaptionClass=SizeCaptions_G[19];
+                Visible=Field19Visible;
+                Editable=Field19Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 19","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 19"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Field 20";
+                CaptionClass=SizeCaptions_G[20];
+                Visible=Field20Visible;
+                Editable=Field20Editable;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 20","Line Type" = "Line Type"::Quantity);
+                             MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 20"));
+                             ModifyTempRecord;
+                             UpdateTotals(MatrixBufferTemp_GTT,"Entry No. Size");
+                           END;
+                            }
+
+    { 5079200;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Quantity Total";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixBufferTemp_GTT@5079264 : TEMPORARY Record 5079202;
+      TransferLine_GT@5079263 : Record 5741;
+      SizeCaptions_G@5079262 : ARRAY [20] OF Code[30];
+      MatrixMgt_GC@5079261 : Codeunit 5079202;
+      FieldsEmphasize@5079260 : Boolean INDATASET;
+      Field1Editable@5079239 : Boolean INDATASET;
+      Field2Editable@5079238 : Boolean INDATASET;
+      Field3Editable@5079237 : Boolean INDATASET;
+      Field4Editable@5079236 : Boolean INDATASET;
+      Field5Editable@5079235 : Boolean INDATASET;
+      Field6Editable@5079234 : Boolean INDATASET;
+      Field7Editable@5079233 : Boolean INDATASET;
+      Field8Editable@5079232 : Boolean INDATASET;
+      Field9Editable@5079231 : Boolean INDATASET;
+      Field10Editable@5079230 : Boolean INDATASET;
+      Field11Editable@5079229 : Boolean INDATASET;
+      Field12Editable@5079228 : Boolean INDATASET;
+      Field13Editable@5079227 : Boolean INDATASET;
+      Field14Editable@5079226 : Boolean INDATASET;
+      Field15Editable@5079225 : Boolean INDATASET;
+      Field16Editable@5079224 : Boolean INDATASET;
+      Field17Editable@5079223 : Boolean INDATASET;
+      Field18Editable@5079222 : Boolean INDATASET;
+      Field19Editable@5079221 : Boolean INDATASET;
+      Field20Editable@5079220 : Boolean INDATASET;
+      Field2Visible@5079218 : Boolean INDATASET;
+      Field3Visible@5079217 : Boolean INDATASET;
+      Field4Visible@5079216 : Boolean INDATASET;
+      Field5Visible@5079215 : Boolean INDATASET;
+      Field6Visible@5079214 : Boolean INDATASET;
+      Field7Visible@5079213 : Boolean INDATASET;
+      Field8Visible@5079212 : Boolean INDATASET;
+      Field9Visible@5079211 : Boolean INDATASET;
+      Field10Visible@5079210 : Boolean INDATASET;
+      Field11Visible@5079209 : Boolean INDATASET;
+      Field12Visible@5079208 : Boolean INDATASET;
+      Field13Visible@5079207 : Boolean INDATASET;
+      Field14Visible@5079206 : Boolean INDATASET;
+      Field15Visible@5079205 : Boolean INDATASET;
+      Field16Visible@5079204 : Boolean INDATASET;
+      Field17Visible@5079203 : Boolean INDATASET;
+      Field18Visible@5079202 : Boolean INDATASET;
+      Field19Visible@5079201 : Boolean INDATASET;
+      Field20Visible@5079200 : Boolean INDATASET;
+      "DisbandMatrixFromActionMenü_G"@5079219 : Boolean;
+
+    PROCEDURE SetupMatrixForm@5079208();
+    BEGIN
+      FILTERGROUP(2);
+      SETFILTER("Line Type",'<>%1',"Line Type"::Size);
+      FILTERGROUP(0);
+    END;
+
+    PROCEDURE CheckIfLineTypeEditable@5079207(MatrixBuffer_PT@5079200 : Record 5079202) : Boolean;
+    BEGIN
+      EXIT(MatrixBuffer_PT."Line Type" = MatrixBuffer_PT."Line Type"::Quantity);
+    END;
+
+    PROCEDURE CheckIfLineTypeBold@5079206(MatrixBuffer_PT@5079200 : Record 5079202) : Boolean;
+    BEGIN
+      EXIT(MatrixBuffer_PT."Line Type" IN [MatrixBuffer_PT."Line Type"::Size,MatrixBuffer_PT."Line Type"::Total]);
+    END;
+
+    LOCAL PROCEDURE ModifyTempRecord@5079205();
+    BEGIN
+      MatrixBufferTemp_GTT := Rec;
+      MatrixBufferTemp_GTT."Line Modified" := TRUE;
+      MatrixBufferTemp_GTT.MODIFY;
+    END;
+
+    PROCEDURE SetTransferLine@5079204(TransferLine_PT@5079200 : Record 5741);
+    BEGIN
+      TransferLine_GT := TransferLine_PT;
+    END;
+
+    PROCEDURE UpdateTotals@5079203(VAR MatrixBuffer_PT@5079201 : Record 5079202;EntryNoSize_P@5079200 : Integer);
+    VAR
+      MatrixMgt_LC@5079202 : Codeunit 5079202;
+    BEGIN
+      MatrixMgt_LC.CreateTotals(MatrixBuffer_PT,EntryNoSize_P);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE DisplaySizes@5079202();
+    VAR
+      IntegerBuffer_L@1119402001 : Integer;
+      MatrixMgt_LC@1119402000 : Codeunit 5079202;
+    BEGIN
+      IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(MatrixBufferTemp_GTT);
+
+      Field2Visible := IntegerBuffer_L > 1;
+      Field3Visible := IntegerBuffer_L > 2;
+      Field4Visible := IntegerBuffer_L > 3;
+      Field5Visible := IntegerBuffer_L > 4;
+      Field6Visible := IntegerBuffer_L > 5;
+      Field7Visible := IntegerBuffer_L > 6;
+      Field8Visible := IntegerBuffer_L > 7;
+      Field9Visible := IntegerBuffer_L > 8;
+      Field10Visible := IntegerBuffer_L > 9;
+      Field11Visible := IntegerBuffer_L > 10;
+      Field12Visible := IntegerBuffer_L > 11;
+      Field13Visible := IntegerBuffer_L > 12;
+      Field14Visible := IntegerBuffer_L > 13;
+      Field15Visible := IntegerBuffer_L > 14;
+      Field16Visible := IntegerBuffer_L > 15;
+      Field17Visible := IntegerBuffer_L > 16;
+      Field18Visible := IntegerBuffer_L > 17;
+      Field19Visible := IntegerBuffer_L > 18;
+      Field20Visible := IntegerBuffer_L > 19;
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@5079201();
+    VAR
+      Editable_L@5079201 : Boolean;
+      LineEditable_L@5079200 : Boolean;
+    BEGIN
+      LineEditable_L := CheckIfLineTypeEditable(Rec);
+
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 1"));
+      Field1Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 2"));
+      Field2Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 3"));
+      Field3Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 4"));
+      Field4Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 5"));
+      Field5Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 6"));
+      Field6Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 7"));
+      Field7Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 8"));
+      Field8Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 9"));
+      Field9Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 10"));
+      Field10Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 11"));
+      Field11Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 12"));
+      Field12Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 13"));
+      Field13Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 14"));
+      Field14Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 15"));
+      Field15Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 16"));
+      Field16Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 17"));
+      Field17Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 18"));
+      Field18Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 19"));
+      Field19Editable := Editable_L;
+      Editable_L := LineEditable_L AND
+        MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 20"));
+      Field20Editable := Editable_L;
+    END;
+
+    LOCAL PROCEDURE FieldsOnFormat@5079200();
+    BEGIN
+      FieldsEmphasize := CheckIfLineTypeBold(Rec);
+    END;
+
+    LOCAL PROCEDURE DisbandMatrix@5079209(AskConfirm_P@5079201 : Boolean);
+    VAR
+      MatrixMgt_LC@5079200 : Codeunit 5079202;
+      Text001_L@5079202 : TextConst 'DEU=Wollen Sie die Matrix auflösen?;ENU=Would you like to disband the Matrix?';
+    BEGIN
+      //BEDAV SF 18.03.16
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L) THEN
+          EXIT;
+      END;
+      MatrixMgt_LC.DisbandMatrixIntoTransferLine(MatrixBufferTemp_GTT,TransferLine_GT);
+
+      MatrixBufferTemp_GTT.RESET;
+      MatrixBufferTemp_GTT.DELETEALL;
+    END;
+
+    BEGIN
+    {
+      BEDAV SF 18.03.16 neue Fkt. DisbandMatrix und Trigger OnClosePage() angefügt
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=31.03.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00,NAVDACH11.00,FN11.01,Bonus,IC,KONSI,PREV;
   }
   PROPERTIES
   {
@@ -29,9 +29,12 @@
                                                    OptionString=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output }
     { 5   ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
                                                                  ELSE IF (Source Type=CONST(Vendor)) Vendor
-                                                                 ELSE IF (Source Type=CONST(Item)) Item;
+                                                                 ELSE IF (Source Type=CONST(Item)) Item
+                                                                 ELSE IF (Source Type=CONST(Contact)) Contact
+                                                                 ELSE IF (Source Type=CONST(Employee)) Employee;
                                                    CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.] }
+                                                              ENU=Source No.];
+                                                   Description=Fashion Source Typ Contact,Employee added }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
     { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
@@ -96,9 +99,10 @@
                                                    CaptionClass='1,1,2' }
     { 41  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
-                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel";
-                                                                    ENU=" ,Customer,Vendor,Item"];
-                                                   OptionString=[ ,Customer,Vendor,Item] }
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel,Kunde,Mitarbeiter";
+                                                                    ENU=" ,Customer,Vendor,Item,Contact,Employee"];
+                                                   OptionString=[ ,Customer,Vendor,Item,Contact,Employee];
+                                                   Description=Fashion Source Typ Contact,Employee added }
     { 43  ;   ;Cost Amount (Actual);Decimal       ;CaptionML=[DEU=Einstandsbetrag (tatsächl.);
                                                               ENU=Cost Amount (Actual)];
                                                    AutoFormatType=1 }
@@ -260,30 +264,307 @@
     { 6602;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
                                                    CaptionML=[DEU=Reklamationsgrundcode;
                                                               ENU=Return Reason Code] }
+    { 5079201;;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code];
+                                                   Description=FN, beterna USC 28.02.18 Code10 => Code20 }
+    { 5079202;;Product Group Code  ;Code10        ;TableRelation="Product Group";
+                                                   CaptionML=[DEU=Produktgruppencode;
+                                                              ENU=Product Group Code];
+                                                   Description=FN }
+    { 5079204;;Ident Numbers Type  ;Option        ;CaptionML=[DEU=Identnummerntyp;
+                                                              ENU=Ident Numbers Type];
+                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
+                                                                    ENU=Default,Single Ident,Group Ident,EAN];
+                                                   OptionString=Default,Single Ident,Group Ident,EAN;
+                                                   Description=FN }
+    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Description=FN }
+    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=FN }
+    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5079217;;Statistic Colour Code;Code10       ;TableRelation="Statistic Colour";
+                                                   CaptionML=[DEU=Statistikfarbcode;
+                                                              ENU=Statistic Colour Code];
+                                                   Description=FN BEDAV USC 15.10.15 }
+    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code];
+                                                   Description=FN }
+    { 5079225;;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=FN Fashion Code20 -> Code35 }
+    { 5079226;;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   Description=FN }
+    { 5079230;;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saisoncode;
+                                                              ENU=Season Code];
+                                                   Description=FN }
+    { 5079231;;Sales Zone          ;Code10        ;TableRelation="Sales Zone";
+                                                   CaptionML=[DEU=Verkaufszonencode;
+                                                              ENU=Sales Zone Code];
+                                                   Description=FN }
+    { 5079256;;Order Season        ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Auftragssaisoncode;
+                                                              ENU=Order Season Code];
+                                                   Description=FN }
+    { 5079257;;Season Type         ;Option        ;CaptionML=[DEU=Saisonkennzeichen;
+                                                              ENU=Season Type];
+                                                   OptionCaptionML=[DEU=Ganzjahr,Sommer,Winter;
+                                                                    ENU=Complete Year,Summer,Winter];
+                                                   OptionString=Complete Year,Summer,Winter;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079265;;Brand               ;Code10        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Brand];
+                                                   Description=FN }
+    { 5079280;;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Divison Code];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079281;;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup";
+                                                   CaptionML=[DEU=Hauptwarengruppencode;
+                                                              ENU=Main Waregroup Code];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079282;;Campaign No.        ;Code20        ;TableRelation=Campaign;
+                                                   CaptionML=[DEU=Aktion;
+                                                              ENU=Campaign No.];
+                                                   Description=FN }
+    { 5079310;;Label Price (LCY)   ;Decimal       ;CaptionML=[DEU=Etikettenpreis (MW);
+                                                              ENU=Label Price (LCY)];
+                                                   Description=FN }
+    { 5079311;;Phys. Inventory     ;Boolean       ;CaptionML=[DEU=Inventur;
+                                                              ENU=Phys. Inventory];
+                                                   Description=FN }
+    { 5079315;;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
+                                                              ENU=Gross Sales Price (L.];
+                                                   Description=FN }
+    { 5079336;;Cash Register No.   ;Code10        ;CaptionML=[DEU=Kassennr.;
+                                                              ENU=Cash Register No.];
+                                                   Description=FN }
+    { 5079351;;FDim1               ;Code20        ;TableRelation="Fashion Dimension 1".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 1;
+                                                              ENU=Fashion Dimension 1 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,1,1' }
+    { 5079352;;FDim2               ;Code20        ;TableRelation="Fashion Dimension 2".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 2;
+                                                              ENU=Fashion Dimension 2 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,2,1' }
+    { 5079353;;FDim3               ;Code20        ;TableRelation="Fashion Dimension 3".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 3;
+                                                              ENU=Fashion Dimension 3 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,3,1' }
+    { 5079354;;FDim4               ;Code20        ;TableRelation="Fashion Dimension 4".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 4;
+                                                              ENU=Fashion Dimension 4 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,4,1' }
+    { 5079355;;FDim5               ;Code20        ;TableRelation="Fashion Dimension 5".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 5;
+                                                              ENU=Fashion Dimension 5 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,5,1' }
+    { 5079356;;FDim6               ;Code20        ;TableRelation="Fashion Dimension 6".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 6;
+                                                              ENU=Fashion Dimension 6 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,6,1' }
+    { 5079357;;FDim7               ;Code20        ;TableRelation="Fashion Dimension 7".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 7;
+                                                              ENU=Fashion Dimension 7 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,7,1' }
+    { 5079358;;FDim8               ;Code20        ;TableRelation="Fashion Dimension 8".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 8;
+                                                              ENU=Fashion Dimension 8 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,8,1' }
+    { 5079359;;FDim9               ;Code20        ;TableRelation="Fashion Dimension 9".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 9;
+                                                              ENU=Fashion Dimension 9 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,9,1' }
+    { 5079360;;FDim10              ;Code20        ;TableRelation="Fashion Dimension 10".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 10;
+                                                              ENU=Fashion Dimension 10 Code];
+                                                   Description=FN;
+                                                   CaptionClass='12,10,1' }
+    { 5079361;;Agent No.           ;Code20        ;TableRelation=Agent;
+                                                   CaptionML=[DEU=Vertreternr.;
+                                                              ENU=Agent No.];
+                                                   Description=FN }
+    { 5079363;;Order Type (fix)    ;Option        ;CaptionML=[DEU=Auftragsart (fix);
+                                                              ENU=Order Type (fix)];
+                                                   OptionCaptionML=[DEU=" ,Vororder,Nachorder,Muster,Posten";
+                                                                    ENU=" ,Preorder,Immediatly Order,Sample,Special"];
+                                                   OptionString=[ ,Preorder,Immediatly Order,Sample,Special];
+                                                   Description=FN }
+    { 5079365;;Realized Gross Sales Price (L.;Decimal;
+                                                   CaptionML=[DEU=Erzielter Brutto-VK (MW);
+                                                              ENU=Realized Gross Sales Price (L.];
+                                                   Description=FN }
+    { 5079366;;Realized Gross Sales Amount;Decimal;CaptionML=[DEU=Erzielter Brutto-Wert (MW);
+                                                              ENU=Realized Gross Sales Amount];
+                                                   Description=FN }
+    { 5079367;;Order Type (variable);Code10       ;TableRelation=IF (Item Ledger Entry Type=CONST(Purchase)) "Order Type".Code WHERE (Type=CONST(Purchase))
+                                                                 ELSE IF (Item Ledger Entry Type=CONST(Sale)) "Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)];
+                                                   Description=FN }
+    { 5079368;;Discount Amount Gross (LCY);Decimal;CaptionML=[DEU=Rabattbetrag Brutto (MW);
+                                                              ENU=Discount Amount Gross (LCY)];
+                                                   Description=FN }
+    { 5079369;;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+                                                              ENU=Serial No.];
+                                                   Description=FN }
+    { 5079370;;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+                                                              ENU=Lot No.];
+                                                   Description=FN }
+    { 5079371;;Sale Time           ;Time          ;CaptionML=[DEU=Verkaufszeit;
+                                                              ENU=Saletime];
+                                                   Description=FN }
+    { 5079372;;Equation Location Code;Code10      ;TableRelation=Location;
+                                                   CaptionML=[DEU=Ausgleichslagerortcode;
+                                                              ENU=Equation Location Code];
+                                                   Description=FN }
+    { 5079376;;Salesperson Sale    ;Boolean       ;CaptionML=[DEU=Personalverkauf;
+                                                              ENU=Salesperson Sale];
+                                                   Description=FN }
+    { 5079382;;Purchase Type       ;Option        ;CaptionML=[DEU=Einkaufsart;
+                                                              ENU=Purchase Type];
+                                                   OptionCaptionML=[DEU=Normal,Kommissionsware;
+                                                                    ENU=Default,Consigned Goods];
+                                                   OptionString=Default,Consigned Goods;
+                                                   Description=FN }
+    { 5079385;;Cost Amount (LCY)   ;Decimal       ;CaptionML=[DEU=Einstandsbetrag (MW);
+                                                              ENU=Cost Amount (LCY)];
+                                                   Description=FN }
+    { 5079386;;Fashion Quantity    ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   Description=FN }
+    { 5079387;;To Real. Net Sales Am. (LCY);Decimal;
+                                                   CaptionML=[DEU=Zu erzielender Netto-Wert (MW);
+                                                              ENU=To Real. Net Sales Am. (LCY)];
+                                                   Description=FN }
+    { 5079388;;Gross Sales Amount (LCY);Decimal   ;CaptionML=[DEU=Bruttobetrag (MW);
+                                                              ENU=Gross Sales Amount (LCY)];
+                                                   Description=FN }
+    { 5079389;;Cost Amount Change (LCY);Decimal   ;CaptionML=[DEU=Einstandswertänderung;
+                                                              ENU=Cost Amount Change (LCY)];
+                                                   Description=FN }
+    { 5079390;;Shipment Posted     ;Boolean       ;CaptionML=[DEU=Lieferung gebucht;
+                                                              ENU=Shipment Posted];
+                                                   Description=FN }
+    { 5079440;;Sales Report Created;Boolean       ;CaptionML=[DEU=Sales Report Erstellt;
+                                                              ENU=Sales Report Created];
+                                                   Description=FN }
+    { 5079441;;Valuation Price     ;Decimal       ;CaptionML=[DEU=Bewertungspreis;
+                                                              ENU=Valuation Price];
+                                                   Description=FN }
+    { 5079442;;Contact No.         ;Code20        ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Kontaktnr.;
+                                                              ENU=Contact No.];
+                                                   Description=FN Bonus }
+    { 5232661;;Is IC Sale          ;Boolean       ;CaptionML=[ENU=Is IC Sale;
+                                                              DES=Ist IC Verkauf];
+                                                   Description=FN IC }
+    { 5407700;;Retail Consigment Type;Option      ;CaptionML=[DEU=Retail Konsignationsart;
+                                                              ENU=Retail Consigment Type];
+                                                   OptionCaptionML=[DEU=" ,Konsignation (Bestand),Konsignation (ohne Bestand)";
+                                                                    ENU=" ,Consignment (Inventory),Consignment (No Inventory)"];
+                                                   OptionString=[ ,Consignment (Inventory),Consignment (No Inventory)];
+                                                   Description=FN KONSI BEDAV CZ 12.02.16 }
+    { 5407701;;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
+                                                              ENU=VAT Bus. Posting Gr. (Price)];
+                                                   Description=FN KONSI BEDAV CZ 12.02.16, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5407702;;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group];
+                                                   Description=FN KONSI BEDAV CZ 12.02.16, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5407703;;Is Innercompany Posting;Boolean    ;CaptionML=[DEU=Ist Innercompany Buchung;
+                                                              ENU=Is Innercompany Posting];
+                                                   Description=FN BEDAV TJ 08.02.17 }
   }
   KEYS
   {
-    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
     {    ;Item Ledger Entry No.,Entry Type        ;SumIndexFields=Invoiced Quantity,Sales Amount (Expected),Sales Amount (Actual),Cost Amount (Expected),Cost Amount (Actual),Cost Amount (Non-Invtbl.),Cost Amount (Expected) (ACY),Cost Amount (Actual) (ACY),Cost Amount (Non-Invtbl.)(ACY),Purchase Amount (Actual),Purchase Amount (Expected),Discount Amount }
     { No ;Item Ledger Entry No.,Document No.,Document Line No.;
-                                                   MaintainSQLIndex=No }
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
     {    ;Item No.,Posting Date,Item Ledger Entry Type,Entry Type,Variance Type,Item Charge No.,Location Code,Variant Code;
                                                    SumIndexFields=Invoiced Quantity,Sales Amount (Expected),Sales Amount (Actual),Cost Amount (Expected),Cost Amount (Actual),Cost Amount (Non-Invtbl.),Purchase Amount (Actual),Expected Cost Posted to G/L,Cost Posted to G/L,Item Ledger Entry Quantity,Cost Amount (Expected) (ACY),Cost Amount (Actual) (ACY) }
     { No ;Item No.,Posting Date,Item Ledger Entry Type,Entry Type,Variance Type,Item Charge No.,Location Code,Variant Code,Global Dimension 1 Code,Global Dimension 2 Code,Source Type,Source No.;
-                                                   SumIndexFields=Invoiced Quantity,Sales Amount (Expected),Sales Amount (Actual),Cost Amount (Expected),Cost Amount (Actual),Cost Amount (Non-Invtbl.),Purchase Amount (Actual),Expected Cost Posted to G/L,Cost Posted to G/L,Item Ledger Entry Quantity }
-    {    ;Document No.                             }
+                                                   SumIndexFields=Invoiced Quantity,Sales Amount (Expected),Sales Amount (Actual),Cost Amount (Expected),Cost Amount (Actual),Cost Amount (Non-Invtbl.),Purchase Amount (Actual),Expected Cost Posted to G/L,Cost Posted to G/L,Item Ledger Entry Quantity;
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Document No.                            ;MaintainSIFTIndex=No }
     {    ;Item No.,Valuation Date,Location Code,Variant Code;
-                                                   SumIndexFields=Cost Amount (Expected),Cost Amount (Actual),Cost Amount (Expected) (ACY),Cost Amount (Actual) (ACY),Item Ledger Entry Quantity }
+                                                   SumIndexFields=Cost Amount (Expected),Cost Amount (Actual),Cost Amount (Expected) (ACY),Cost Amount (Actual) (ACY),Item Ledger Entry Quantity;
+                                                   SIFTLevelsToMaintain=[{Item No.,Valuation Date:Year},
+                                                                         {Item No.,Valuation Date:Month},
+                                                                         {Item No.,Valuation Date:Day},
+                                                                         {Item No.,Valuation Date:Day,Location Code,Variant Code}] }
     {    ;Source Type,Source No.,Item No.,Posting Date,Entry Type,Adjustment,Item Ledger Entry Type;
                                                    SumIndexFields=Discount Amount,Cost Amount (Non-Invtbl.),Cost Amount (Actual),Cost Amount (Expected),Sales Amount (Actual),Sales Amount (Expected),Invoiced Quantity }
-    {    ;Item Charge No.,Inventory Posting Group,Item No. }
-    {    ;Capacity Ledger Entry No.,Entry Type    ;SumIndexFields=Cost Amount (Actual),Cost Amount (Actual) (ACY) }
-    {    ;Order Type,Order No.,Order Line No.      }
+    {    ;Item Charge No.,Inventory Posting Group,Item No.;
+                                                   MaintainSIFTIndex=No }
+    {    ;Capacity Ledger Entry No.,Entry Type    ;SumIndexFields=Cost Amount (Actual),Cost Amount (Actual) (ACY);
+                                                   KeyGroups=Item(MFG);
+                                                   MaintainSQLIndex=No }
+    {    ;Order Type,Order No.,Order Line No.     ;KeyGroups=Item(MFG);
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
     { No ;Source Type,Source No.,Global Dimension 1 Code,Global Dimension 2 Code,Item No.,Posting Date,Entry Type,Adjustment;
                                                    SumIndexFields=Discount Amount,Cost Amount (Non-Invtbl.),Cost Amount (Actual),Cost Amount (Expected),Sales Amount (Actual),Sales Amount (Expected),Invoiced Quantity }
-    {    ;Job No.,Job Task No.,Document No.        }
+    {    ;Job No.,Job Task No.,Document No.       ;MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
     {    ;Item Ledger Entry Type,Posting Date,Item No.,Inventory Posting Group,Dimension Set ID;
                                                    SumIndexFields=Invoiced Quantity,Sales Amount (Actual),Purchase Amount (Actual) }
+    {    ;Item No.,Variant Code,Colour,Size Run,Size,Item Ledger Entry Type,Location Code,Entry Type,Phys. Inventory,Drop Shipment,Item Category Code,Posting Date;
+                                                   SumIndexFields=Realized Gross Sales Amount,Cost Amount (LCY),Discount Amount Gross (LCY),Discount Amount,Item Ledger Entry Quantity,Gross Sales Amount (LCY),Invoiced Quantity,To Real. Net Sales Am. (LCY),Sales Amount (Actual);
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Location Code,Item Category Code,Vendor No.,Season,Item Ledger Entry Type,Entry Type,Posting Date,Phys. Inventory;
+                                                   SumIndexFields=Realized Gross Sales Amount,Cost Amount (LCY),Discount Amount Gross (LCY),Sales Amount (Actual),Discount Amount,Item Ledger Entry Quantity,Gross Sales Amount (LCY);
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Source Type,Source No.,Item Ledger Entry Type,Item No.,Posting Date;
+                                                   SumIndexFields=Discount Amount,Cost Amount (Non-Invtbl.),Sales Amount (Actual),Realized Gross Sales Amount;
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Location Code,Item Category Code,Brand,Item Ledger Entry Type,Entry Type,Phys. Inventory,Source Type,Source No.,Purchase Type,Posting Date;
+                                                   SumIndexFields=Realized Gross Sales Amount,Cost Amount (LCY),Discount Amount Gross (LCY),Discount Amount,Item Ledger Entry Quantity,Gross Sales Amount (LCY),Invoiced Quantity,To Real. Net Sales Am. (LCY),Sales Amount (Actual);
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item Ledger Entry Type,Sales Report Created,Expected Cost,Adjustment,Vendor No.,Location Code;
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Lot No.,Serial No.,Location Code,Item Ledger Entry Type,Posting Date;
+                                                   SumIndexFields=Item Ledger Entry Quantity }
+    {    ;Item No.,Location Code,Item Ledger Entry Type,Colour,Season,Posting Date;
+                                                   SumIndexFields=Item Ledger Entry Quantity;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item No.,Colour,Location Code,Item Ledger Entry Type,Posting Date,Size Run,Size,Is IC Sale;
+                                                   SumIndexFields=Item Ledger Entry Quantity }
     { No ;Item Ledger Entry No.,Valuation Date     }
   }
   FIELDGROUPS
@@ -567,6 +848,27 @@
     END;
 
     BEGIN
+    {
+      Fashion Keys:  Item No.,Variant Code,Colour,Size Run,Size,Item Ledger Entry Type,Location Code,Entry Type,Phys. Inventory,Drop Shipment,Item Category Code,Posting Date  => Item
+                     Location Code,Item Category Code,Vendor No.,Season,Item Ledger Entry Type,Entry Type,Posting Date,Phys. Inventory  => Locationcode
+                     Source Type,Source No.,Item Ledger Entry Type,Item No.,Posting Date  => Kontakte
+                     Location Code,Item Category Code,Brand,Item Ledger Entry Type,Entry Type,Phys. Inventory,Source Type,Source No.,Purchase Type,Posting Date  => Statistik
+                     Item Ledger Entry Type,Sales Report Created,Expected Cost,Adjustment,Vendor No.,Location Code  => EDI Salesreport
+                     Lot No.,Serial No.,Location Code,Item Ledger Entry Type,Posting Date  => IDNR-Karte
+                     Item No.,Location Code,Item Ledger Entry Type,Colour,Season,Posting Date  => Preisverwaltung
+                     Item No.,Colour,Location Code,Item Ledger Entry Type,Posting Date,Size Run,Size,Is IC Sale
+      Fashion diverse Schlüssel sind auf MaitainSQLIndex nein gestellt und können bei Bedarf aktiviert werden
+
+      Fashion Bonus, IC, KONSI, PREV
+
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV USC 30.03.16 TableRelations ergänzt (#599)
+      BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
+      BEDAV TJ 08.02.17 new field 5407703
+      beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
+      beterna USC 28.02.2018 #1074 Code10 => Code20 bei Item Category Code
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    }
     END.
   }
 }

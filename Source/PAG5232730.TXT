@@ -1,0 +1,761 @@
+﻿OBJECT Page 5232730 Sales per Loc. and Period
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkauf pro Lagerort und Periode;
+               ENU=Sales per Location an Period];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table14;
+    DataCaptionExpr=Text001_G;
+    SourceTableView=WHERE(Active=CONST(Yes),
+                          Shop=CONST(Yes));
+    PageType=Document;
+    ShowFilter=Yes;
+    OnOpenPage=VAR
+                 FirstMonth_L@71500 : Date;
+                 LastMonth_L@71501 : Date;
+               BEGIN
+                 FirstMonth_L := CALCDATE('<-CM>',WORKDATE);
+                 LastMonth_L := CALCDATE('<CM>',WORKDATE);
+                 DateFilter_G := FORMAT(FirstMonth_L) + '..' + FORMAT(LastMonth_L);
+
+                 SetColumns(SetWanted_G::First);
+                 SETFILTER(Code,BranchFilter_G);
+
+                 PeriodType_G := PeriodType_G::Day;
+                 SetColumns(SetWanted_G::First);
+                 Type_G := 0;
+                 ValueType_G := ValueType_G::Gross;
+                 QtyType_G := 0;
+
+                 // AttachedToCompany_G := COMPANYNAME;
+                 // SETFILTER("Attached to Company",AttachedToCompany_G);
+
+                 StartCalculation_G := FALSE;
+               END;
+
+    OnAfterGetRecord=VAR
+                       Index_L@1117300000 : Integer;
+                     BEGIN
+                       CLEAR(MATRIX_CellData_G);
+                       FOR Index_L := 1 TO CurrSetLength_G DO BEGIN
+                         MATRIXOnAfterGetRecord(Index_L);
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300024;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300030;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1117300028;1 ;Action    ;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=ENU=Previous Set;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::Previous);
+                               END;
+                                }
+      { 1117300027;1 ;Action    ;
+                      CaptionML=[DEU=Vorherige Spalte;
+                                 ENU=Previous Column];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::PreviousColumn);
+                               END;
+                                }
+      { 1117300026;1 ;Action    ;
+                      CaptionML=[DEU=Nächste Spalte;
+                                 ENU=Next Column];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::NextColumn);
+                               END;
+                                }
+      { 1117300025;1 ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=ENU=Next Set;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::Next);
+                               END;
+                                }
+      { 71504   ;1   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=DEU=Berechne Werte;
+                      Promoted=No;
+                      PromotedIsBig=Yes;
+                      Image=CalculateCost;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 StartCalculation_G := TRUE;
+                                 CurrPage.UPDATE(TRUE);
+                                 StartCalculation_G := FALSE;
+
+                                 //StartCalculation;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300029;2;Field  ;
+                CaptionML=[DEU=Filialfilter;
+                           ENU=Branch Filter];
+                SourceExpr=BranchFilter_G;
+                TableRelation=Location WHERE (Active=CONST(Yes));
+                OnValidate=BEGIN
+                             SetBranchFilter;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 1117300031;2;Field  ;
+                CaptionML=[DEU=Artikelkategoriefilter;
+                           ENU=Item Category Filter];
+                SourceExpr=ItemCategoryFilter_G;
+                TableRelation="Item Category";
+                Visible=False;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 1117300032;2;Field  ;
+                CaptionML=[DEU=Artikelnummernfilter;
+                           ENU=Item No. Filter];
+                SourceExpr=ItemNoFilter_G;
+                TableRelation=Item;
+                Visible=False;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 1117300007;2;Field  ;
+                CaptionML=[DEU=Datumsfilter;
+                           ENU=Date Filter];
+                SourceExpr=DateFilter_G;
+                OnValidate=VAR
+                             ApplicationManagement@1001 : Codeunit 1;
+                           BEGIN
+                             IF ApplicationManagement.MakeDateFilter(DateFilter_G) = 0 THEN;
+                             SetColumns(SetWanted_G::First);
+                           END;
+                            }
+
+    { 1117300009;2;Field  ;
+                CaptionML=[DEU=Anzeigen nach;
+                           ENU=View by];
+                OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
+                                 ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                SourceExpr=PeriodType_G;
+                OnValidate=BEGIN
+                             SetColumns(SetWanted_G::First);
+                           END;
+                            }
+
+    { 1117300008;2;Field  ;
+                CaptionML=[DEU=Anzeigen als;
+                           ENU=View as];
+                OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
+                                 ENU=Net Change,Balance at Date];
+                SourceExpr=QtyType_G;
+                Visible=fALSE;
+                OnValidate=BEGIN
+                             QtyTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 71503;2  ;Field     ;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                OptionCaptionML=[DEU=Verkauf,Einkauf,Zugang,Abgang,Bestand;
+                                 ENU=Sales,Purchase,Positive Adjt.,Negative Adjt.,Inventory];
+                SourceExpr=Type_G;
+                OnValidate=BEGIN
+                             IF Type_G = 4 THEN
+                               QtyType_G := 1
+                             ELSE
+                               QtyType_G := 0;
+
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 1117300033;2;Field  ;
+                CaptionML=[DEU=Anzeigen als;
+                           ENU=Show As];
+                OptionCaptionML=[DEU=Wert Real. Brutto-VK,Wert Real. Netto-VK,Wert Einstandspreis,Wert Erw. Brutto-Lagerwert,Menge;
+                                 ENU=Real. Gross Sales Amount,Net Sales Amount,Purchase Amount,Exp. Sales Value,Menge];
+                SourceExpr=ValueType_G;
+                OnValidate=BEGIN
+                             ValueTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300023;2;Field  ;
+                CaptionML=[DEU=Spaltennamen anzeigen;
+                           ENU=Show Column Name];
+                SourceExpr=ShowColumnName_G;
+                Visible=False;
+                OnValidate=BEGIN
+                             ShowColumnNameOnPush;
+                           END;
+                            }
+
+    { 71505;2  ;Field     ;
+                CaptionML=[DEU=Berechnen;
+                           ENU=Calculate];
+                SourceExpr=StartCalculation_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300006;1;Group  ;
+                CaptionML=DEU=Zeilen;
+                GroupType=Group }
+
+    { 1117300010;2;Group  ;
+                GroupType=Repeater }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;3;Field  ;
+                SourceExpr=Name }
+
+    { 1117300004;3;Field  ;
+                SourceExpr=Address;
+                Visible=False }
+
+    { 1117300005;3;Field  ;
+                SourceExpr=City;
+                Visible=False }
+
+    { 1117300022;3;Field  ;
+                Name=Field1;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[1];
+                CaptionClass='3,' + MatrixColumnCaptions_G[1];
+                Visible=Field1Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(1);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(1);
+                            END;
+                             }
+
+    { 1117300021;3;Field  ;
+                Name=Field2;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[2];
+                CaptionClass='3,' + MatrixColumnCaptions_G[2];
+                Visible=Field2Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(2);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(2);
+                            END;
+                             }
+
+    { 1117300020;3;Field  ;
+                Name=Field3;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[3];
+                CaptionClass='3,' + MatrixColumnCaptions_G[3];
+                Visible=Field3Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(3);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(3);
+                            END;
+                             }
+
+    { 1117300019;3;Field  ;
+                Name=Field4;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[4];
+                CaptionClass='3,' + MatrixColumnCaptions_G[4];
+                Visible=Field4Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(4);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(4);
+                            END;
+                             }
+
+    { 1117300018;3;Field  ;
+                Name=Field5;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[5];
+                CaptionClass='3,' + MatrixColumnCaptions_G[5];
+                Visible=Field5Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(5);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(5);
+                            END;
+                             }
+
+    { 1117300017;3;Field  ;
+                Name=Field6;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[6];
+                CaptionClass='3,' + MatrixColumnCaptions_G[6];
+                Visible=Field6Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(6);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(6);
+                            END;
+                             }
+
+    { 1117300016;3;Field  ;
+                Name=Field7;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[7];
+                CaptionClass='3,' + MatrixColumnCaptions_G[7];
+                Visible=Field7Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(7);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(7);
+                            END;
+                             }
+
+    { 1117300015;3;Field  ;
+                Name=Field8;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[8];
+                CaptionClass='3,' + MatrixColumnCaptions_G[8];
+                Visible=Field8Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(8);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(8);
+                            END;
+                             }
+
+    { 1117300014;3;Field  ;
+                Name=Field9;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[9];
+                CaptionClass='3,' + MatrixColumnCaptions_G[9];
+                Visible=Field9Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(9);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(9);
+                            END;
+                             }
+
+    { 1117300013;3;Field  ;
+                Name=Field10;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[10];
+                CaptionClass='3,' + MatrixColumnCaptions_G[10];
+                Visible=Field10Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(10);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(10);
+                            END;
+                             }
+
+    { 1117300012;3;Field  ;
+                Name=Field11;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[11];
+                CaptionClass='3,' + MatrixColumnCaptions_G[11];
+                Visible=Field11Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(11);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(11);
+                            END;
+                             }
+
+    { 1117300011;3;Field  ;
+                Name=Field12;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[12];
+                CaptionClass='3,' + MatrixColumnCaptions_G[12];
+                Visible=Field12Visible_G;
+                Editable=False;
+                OnValidate=BEGIN
+                             QtyValidate(12);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(12);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixRecords_GT@1117300008 : ARRAY [12] OF Record 2000000007;
+      PeriodType_G@1117300007 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+      QtyType_G@1117300006 : 'Net Change,Balance at Date';
+      ValueType_G@1117300027 : 'Gross,Net,Purchase,Sales Value,Quantity';
+      DateFilter_G@1117300005 : Text[30];
+      ShowColumnName_G@1117300023 : Boolean;
+      MatrixColumnCaptions_G@1117300004 : ARRAY [12] OF Text[1024];
+      ColumnSet_G@1117300003 : Text[1024];
+      SetWanted_G@1117300002 : 'First,Previous,Same,Next,PreviousColumn,NextColumn';
+      PKFirstRecInCurrSet_G@1117300001 : Text[100];
+      CurrSetLength_G@1117300000 : Integer;
+      MATRIX_CellData_G@1117300009 : ARRAY [12] OF Decimal;
+      BranchFilter_G@1117300024 : Text[100];
+      ItemNoFilter_G@1117300025 : Text[100];
+      ItemCategoryFilter_G@1117300026 : Text[100];
+      Field1Visible_G@1117300021 : Boolean INDATASET;
+      Field2Visible_G@1117300020 : Boolean INDATASET;
+      Field3Visible_G@1117300019 : Boolean INDATASET;
+      Field4Visible_G@1117300018 : Boolean INDATASET;
+      Field5Visible_G@1117300017 : Boolean INDATASET;
+      Field6Visible_G@1117300016 : Boolean INDATASET;
+      Field7Visible_G@1117300015 : Boolean INDATASET;
+      Field8Visible_G@1117300014 : Boolean INDATASET;
+      Field9Visible_G@1117300013 : Boolean INDATASET;
+      Field10Visible_G@1117300012 : Boolean INDATASET;
+      Field11Visible_G@1117300011 : Boolean INDATASET;
+      Field12Visible_G@1117300010 : Boolean INDATASET;
+      Text001_G@1117300022 : TextConst 'DEU=Verkauf pro Lagerort und Periode;ENU=Sales per Location an Period ML';
+      "###OL###"@71500 : Integer;
+      AttachedToCompany_G@71501 : Text;
+      Type_G@71502 : '0,1,2,3,4,5,6,7,8,9,10';
+      StartCalculation_G@71503 : Boolean;
+
+    PROCEDURE StartCalculation@71501();
+    VAR
+      DialogMgt_LC@71500 : Codeunit 5232540;
+      Text001_L@71501 : TextConst 'DEU="Berechne Werte: ";ENU="Calc. Values: "';
+      Index_L@71502 : Integer;
+    BEGIN
+      IF FINDSET THEN BEGIN
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(COUNT,Text001_L);
+        REPEAT
+          DialogMgt_LC.UpdateDialog(0);
+          FOR Index_L := 1 TO CurrSetLength_G DO BEGIN
+            MATRIXOnAfterGetRecord(Index_L);
+          END;
+        UNTIL NEXT = 0;
+        DialogMgt_LC.CloseDialog();
+      END;
+
+      IF FINDFIRST THEN;
+    END;
+
+    PROCEDURE SetColumns@6(SetWanted_P@1001 : 'Initial,Previous,Same,Next,PreviousSet,NextSet');
+    VAR
+      MatrixMgt_LC@1000 : Codeunit 9200;
+    BEGIN
+      MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P,ARRAYLEN(MatrixRecords_GT),ShowColumnName_G,PeriodType_G,DateFilter_G,PKFirstRecInCurrSet_G,
+        MatrixColumnCaptions_G,ColumnSet_G,CurrSetLength_G,MatrixRecords_GT);
+      SetMatrix;
+    END;
+
+    PROCEDURE SetMatrix@1102601000();
+    VAR
+      Index_L@1117300000 : Integer;
+    BEGIN
+      FOR Index_L := 1 TO ARRAYLEN(MatrixRecords_GT) DO BEGIN
+        IF MatrixColumnCaptions_G[Index_L] = '' THEN
+          MatrixColumnCaptions_G[Index_L] := ' ';
+      END;
+
+      SetVisible;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE QtyTypeOnAfterValidate@19050715();
+    BEGIN
+      SetMatrix;
+    END;
+
+    LOCAL PROCEDURE ValueTypeOnAfterValidate@1117300001();
+    BEGIN
+      SetMatrix;
+    END;
+
+    LOCAL PROCEDURE MatrixOnDrillDown@1099(ColumnID@1009 : Integer);
+    VAR
+      ValueEntry_LT@1117300000 : Record 5802;
+      Location_LT@71500 : Record 14;
+    BEGIN
+      Location_LT.GET(Code);
+
+      Location_LT.TESTFIELD("Attached to Company",COMPANYNAME);
+
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Location Code","Item Ledger Entry Type","Posting Date","Item No.","Item Category Code");
+      ValueEntry_LT.SETRANGE("Location Code",Code);
+      ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale);
+      SetDateFilter(ColumnID,ValueEntry_LT);
+      ValueEntry_LT.SETFILTER("Item No.",ItemNoFilter_G);
+      ValueEntry_LT.SETFILTER("Item Category Code",ItemCategoryFilter_G);
+      PAGE.RUN(0,ValueEntry_LT);
+    END;
+
+    LOCAL PROCEDURE MATRIXOnAfterGetRecord@1102(ColumnOrdinal_P@1000 : Integer);
+    VAR
+      ValueEntry_LT@1117300001 : Record 5802;
+      Location_LT@71501 : Record 14;
+      StockValueEntry_LT@71504 : Record 5232589;
+      "---OL---"@71505 : Integer;
+      SalesMgtOL_LC@71506 : Codeunit 15;
+    BEGIN
+      Location_LT.GET(Code);
+
+      MATRIX_CellData_G[ColumnOrdinal_P] := 0;
+      IF NOT StartCalculation_G THEN
+        EXIT;
+      //SetDateFilter(ColumnOrdinal_P,ValueEntry_LT);
+
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Location Code","Item Ledger Entry Type","Posting Date","Item No.","Item Category Code");
+      ValueEntry_LT.CHANGECOMPANY(Location_LT."Attached to Company");
+      ValueEntry_LT.SETRANGE("Location Code",Code);
+      IF Type_G IN [0] THEN
+        ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale)
+      ELSE IF Type_G IN [1] THEN
+        ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Purchase)
+      ELSE IF Type_G IN [2] THEN
+        ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::"Positive Adjmt.")
+      ELSE IF Type_G IN [3] THEN
+        ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::"Negative Adjmt.");
+      SetDateFilter(ColumnOrdinal_P,ValueEntry_LT);
+      ValueEntry_LT.SETFILTER("Item No.",ItemNoFilter_G);
+      ValueEntry_LT.SETFILTER("Item Category Code",ItemCategoryFilter_G);
+      IF NOT ValueEntry_LT.ISEMPTY THEN BEGIN
+        CASE Type_G OF
+          0:        // Verkäufe
+            BEGIN
+              IF ValueType_G = ValueType_G::Gross THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Realized Gross Sales Amount");
+                MATRIX_CellData_G[ColumnOrdinal_P] := - ValueEntry_LT."Realized Gross Sales Amount";
+              END ELSE IF ValueType_G = ValueType_G::Net THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Sales Amount (Actual)","Sales Amount (Expected)");
+                MATRIX_CellData_G[ColumnOrdinal_P] :=  ValueEntry_LT."Sales Amount (Actual)" +
+                                                       ValueEntry_LT."Sales Amount (Expected)";
+              END ELSE IF ValueType_G = ValueType_G::Quantity THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                MATRIX_CellData_G[ColumnOrdinal_P] := - ValueEntry_LT."Item Ledger Entry Quantity";
+              END ELSE IF ValueType_G = ValueType_G::Purchase THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Cost Amount (Expected)","Cost Amount (Actual)");
+                MATRIX_CellData_G[ColumnOrdinal_P] := - ValueEntry_LT."Cost Amount (Actual)" +
+                                                      - ValueEntry_LT."Cost Amount (Expected)";
+              END;
+            END;
+          1:        // Einkauf
+            BEGIN
+              IF ValueType_G = ValueType_G::Quantity THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
+              END ELSE IF ValueType_G = ValueType_G::Purchase THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Cost Amount (Expected)","Cost Amount (Actual)");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Cost Amount (Actual)" +
+                                                      ValueEntry_LT."Cost Amount (Expected)";
+              END;
+            END;
+          2:        // Zugänge
+            BEGIN
+              IF ValueType_G = ValueType_G::Quantity THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
+              END ELSE IF ValueType_G = ValueType_G::Purchase THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Cost Amount (Expected)","Cost Amount (Actual)");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Cost Amount (Actual)" +
+                                                      ValueEntry_LT."Cost Amount (Expected)";
+              END;
+            END;
+          3:        // Abgänge
+            BEGIN
+              IF ValueType_G = ValueType_G::Quantity THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
+              END ELSE IF ValueType_G = ValueType_G::Purchase THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Cost Amount (Expected)","Cost Amount (Actual)");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Cost Amount (Actual)" +
+                                                      ValueEntry_LT."Cost Amount (Expected)";
+              END;
+            END;
+          4:      // Bestand
+            BEGIN
+              IF ValueType_G = ValueType_G::Quantity THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
+              END ELSE IF ValueType_G = ValueType_G::Purchase THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Cost Amount (Expected)","Cost Amount (Actual)");
+                MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Cost Amount (Actual)" +
+                                                      ValueEntry_LT."Cost Amount (Expected)";
+              END;
+            END;
+        END;
+      END ELSE
+        MATRIX_CellData_G[ColumnOrdinal_P] := 0;
+
+      // VK - Lagerwert
+      StockValueEntry_LT.RESET;
+      StockValueEntry_LT.SETRANGE("Location Code",Code);
+      StockValueEntry_LT.CHANGECOMPANY(Location_LT."Attached to Company");
+      StockValueEntry_LT.SETFILTER("Posting Date",ValueEntry_LT.GETFILTER("Posting Date"));
+      IF Type_G IN [0] THEN
+        StockValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale)
+      ELSE IF Type_G IN [1] THEN
+        StockValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Purchase)
+      ELSE IF Type_G IN [2] THEN
+        StockValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::"Positive Adjmt.")
+      ELSE IF Type_G IN [3] THEN
+        StockValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::"Negative Adjmt.");
+      IF NOT StockValueEntry_LT.ISEMPTY THEN BEGIN
+        IF ValueType_G = ValueType_G::"Sales Value" THEN BEGIN
+          StockValueEntry_LT.CALCSUMS("Sales Stock Value");
+          IF Type_G = 0 THEN
+            MATRIX_CellData_G[ColumnOrdinal_P] := - StockValueEntry_LT."Sales Stock Value"
+          ELSE
+            MATRIX_CellData_G[ColumnOrdinal_P] := StockValueEntry_LT."Sales Stock Value";
+
+        END;
+      END;
+    END;
+
+    PROCEDURE SetVisible@1();
+    BEGIN
+      Field1Visible_G := MatrixColumnCaptions_G[1] <> '';
+      Field2Visible_G := MatrixColumnCaptions_G[2] <> '';
+      Field3Visible_G := MatrixColumnCaptions_G[3] <> '';
+      Field4Visible_G := MatrixColumnCaptions_G[4] <> '';
+      Field5Visible_G := MatrixColumnCaptions_G[5] <> '';
+      Field6Visible_G := MatrixColumnCaptions_G[6] <> '';
+      Field7Visible_G := MatrixColumnCaptions_G[7] <> '';
+      Field8Visible_G := MatrixColumnCaptions_G[8] <> '';
+      Field9Visible_G := MatrixColumnCaptions_G[9] <> '';
+      Field10Visible_G := MatrixColumnCaptions_G[10] <> '';
+      Field11Visible_G := MatrixColumnCaptions_G[11] <> '';
+      Field12Visible_G := MatrixColumnCaptions_G[12] <> '';
+    END;
+
+    LOCAL PROCEDURE QtyValidate@1117300007(ColumnID@1102601000 : Integer);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ShowColumnNameOnPush@19040364();
+    BEGIN
+      SetColumns(SetWanted_G::Same);
+
+      //SetMatrix;
+    END;
+
+    LOCAL PROCEDURE SetDateFilter@1097(ColumnID_P@1000 : Integer;VAR ValueEntry_PT@1117300000 : Record 5802);
+    BEGIN
+      IF DateFilter_G <> '' THEN
+        MatrixRecords_GT[ColumnID_P].SETFILTER("Period Start",DateFilter_G)
+      ELSE
+        MatrixRecords_GT[ColumnID_P].SETRANGE("Period Start");
+
+      IF QtyType_G = QtyType_G::"Net Change" THEN
+        IF MatrixRecords_GT[ColumnID_P]."Period Start" = MatrixRecords_GT[ColumnID_P]."Period End" THEN
+          ValueEntry_PT.SETRANGE("Posting Date",MatrixRecords_GT[ColumnID_P]."Period Start")
+        ELSE
+          ValueEntry_PT.SETRANGE("Posting Date",MatrixRecords_GT[ColumnID_P]."Period Start",MatrixRecords_GT[ColumnID_P]."Period End")
+      ELSE
+        ValueEntry_PT.SETRANGE("Posting Date",0D,MatrixRecords_GT[ColumnID_P]."Period End");
+    END;
+
+    PROCEDURE SetBranchFilter@1117300000();
+    BEGIN
+      SETFILTER(Code,BranchFilter_G);
+    END;
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 Objekt NEU
+    }
+    END.
+  }
+}
+

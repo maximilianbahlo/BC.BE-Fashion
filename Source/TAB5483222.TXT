@@ -1,0 +1,385 @@
+﻿OBJECT Table 5483222 FA Template Depreciation Book
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,FA;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               LOCKTABLE;
+               FA.LOCKTABLE;
+               DeprBook.LOCKTABLE;
+               FA.GET("FA Template No.");
+               DeprBook.GET("Depreciation Book Code");
+               Description := FA.Description;
+               IF ("No. of Depreciation Years" <> 0) OR ("No. of Depreciation Months" <> 0) THEN
+                 DeprBook.TESTFIELD("Fiscal Year 365 Days",FALSE);
+             END;
+
+    OnModify=BEGIN
+               "Last Date Modified" := TODAY;
+               LOCKTABLE;
+               DeprBook.LOCKTABLE;
+               DeprBook.GET("Depreciation Book Code");
+               IF ("No. of Depreciation Years" <> 0) OR ("No. of Depreciation Months" <> 0) THEN
+                 DeprBook.TESTFIELD("Fiscal Year 365 Days",FALSE);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text000,TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=Anlagenvorlagen-AfA-Buch;
+               ENU=FA Template Depreciation Book];
+  }
+  FIELDS
+  {
+    { 1   ;   ;FA Template No.     ;Code20        ;TableRelation="Fixed Asset Template";
+                                                   CaptionML=[DEU=Anlagenvorlagennr.;
+                                                              ENU=FA Template No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Depreciation Book Code;Code10      ;TableRelation="Depreciation Book";
+                                                   CaptionML=[DEU=AfA Buchcode;
+                                                              ENU=Depreciation Book Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Depreciation Method ;Option        ;OnValidate=BEGIN
+                                                                CASE "Depreciation Method" OF
+                                                                  "Depreciation Method"::"Straight-Line":
+                                                                    BEGIN
+                                                                      "Declining-Balance %" := 0;
+                                                                      "Depreciation Table Code" := '';
+                                                                      "Use DB% First Fiscal Year" := FALSE;
+                                                                    END;
+                                                                  "Depreciation Method"::"Declining-Balance 1",
+                                                                  "Depreciation Method"::"Declining-Balance 2":
+                                                                    BEGIN
+                                                                      "Straight-Line %" := 0;
+                                                                      "No. of Depreciation Years" := 0;
+                                                                      "No. of Depreciation Months" := 0;
+                                                                      "Fixed Depr. Amount" := 0;
+                                                                      "Depreciation Table Code" := '';
+                                                                      "Use DB% First Fiscal Year" := FALSE;
+                                                                    END;
+                                                                  "Depreciation Method"::"DB1/SL",
+                                                                  "Depreciation Method"::"DB2/SL":
+                                                                    BEGIN
+                                                                      "Depreciation Table Code" := '';
+                                                                    END;
+                                                                  "Depreciation Method"::"User-Defined":
+                                                                    BEGIN
+                                                                      "Straight-Line %" := 0;
+                                                                      "No. of Depreciation Years" := 0;
+                                                                      "No. of Depreciation Months" := 0;
+                                                                      "Fixed Depr. Amount" := 0;
+                                                                      "Declining-Balance %" := 0;
+                                                                      "Use DB% First Fiscal Year" := FALSE;
+                                                                    END;
+                                                                  "Depreciation Method"::Manual:
+                                                                    BEGIN
+                                                                      "Straight-Line %" := 0;
+                                                                      "No. of Depreciation Years" := 0;
+                                                                      "No. of Depreciation Months" := 0;
+                                                                      "Fixed Depr. Amount" := 0;
+                                                                      "Declining-Balance %" := 0;
+                                                                      "Depreciation Table Code" := '';
+                                                                      "Use DB% First Fiscal Year" := FALSE;
+                                                                    END;
+                                                                END;
+                                                                TestHalfYearConventionMethod;
+                                                              END;
+
+                                                   CaptionML=[DEU=AfA-Methode;
+                                                              ENU=Depreciation Method];
+                                                   OptionCaptionML=[DEU=Linear,Degressiv 1,Degressiv 2,Degr1/Linear,Degr2/Linear,Tabelle,Manuell;
+                                                                    ENU=Straight-Line,Declining-Balance 1,Declining-Balance 2,DB1/SL,DB2/SL,User-Defined,Manual];
+                                                   OptionString=Straight-Line,Declining-Balance 1,Declining-Balance 2,DB1/SL,DB2/SL,User-Defined,Manual }
+    { 5   ;   ;Straight-Line %     ;Decimal       ;OnValidate=BEGIN
+                                                                IF ("Straight-Line %" <> 0) AND NOT LinearMethod THEN
+                                                                  DeprMethodError;
+                                                                AdjustLinearMethod("No. of Depreciation Years","Fixed Depr. Amount");
+                                                              END;
+
+                                                   CaptionML=[DEU=Lineare AfA %;
+                                                              ENU=Straight-Line %];
+                                                   DecimalPlaces=2:8;
+                                                   MinValue=0 }
+    { 6   ;   ;No. of Depreciation Years;Decimal  ;OnValidate=VAR
+                                                                DeprBook2@5157802 : Record 5611;
+                                                              BEGIN
+                                                                DeprBook2.GET("Depreciation Book Code");
+                                                                DeprBook2.TESTFIELD("Fiscal Year 365 Days",FALSE);
+
+                                                                IF ("No. of Depreciation Years" <> 0) AND NOT LinearMethod THEN
+                                                                  DeprMethodError;
+
+                                                                "No. of Depreciation Months" := ROUND("No. of Depreciation Years" * 12,0.00000001);
+                                                                AdjustLinearMethod("Straight-Line %","Fixed Depr. Amount");
+                                                              END;
+
+                                                   CaptionML=[DEU=Nutzungsdauer i. Jahren;
+                                                              ENU=No. of Depreciation Years];
+                                                   DecimalPlaces=2:8;
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 7   ;   ;No. of Depreciation Months;Decimal ;OnValidate=VAR
+                                                                DeprBook2@5157802 : Record 5611;
+                                                              BEGIN
+                                                                DeprBook2.GET("Depreciation Book Code");
+                                                                DeprBook2.TESTFIELD("Fiscal Year 365 Days",FALSE);
+
+                                                                IF ("No. of Depreciation Months" <> 0) AND NOT LinearMethod THEN
+                                                                  DeprMethodError;
+
+                                                                "No. of Depreciation Years" := ROUND("No. of Depreciation Months" / 12,0.00000001);
+                                                                AdjustLinearMethod("Straight-Line %","Fixed Depr. Amount");
+                                                              END;
+
+                                                   CaptionML=[DEU=Nutzungsdauer i. Monaten;
+                                                              ENU=No. of Depreciation Months];
+                                                   DecimalPlaces=2:8;
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 8   ;   ;Fixed Depr. Amount  ;Decimal       ;OnValidate=BEGIN
+                                                                IF ("Fixed Depr. Amount" <> 0) AND NOT LinearMethod THEN
+                                                                  DeprMethodError;
+                                                                AdjustLinearMethod("Straight-Line %","No. of Depreciation Years");
+                                                              END;
+
+                                                   CaptionML=[DEU=Fester AfA-Betrag;
+                                                              ENU=Fixed Depr. Amount];
+                                                   MinValue=0;
+                                                   AutoFormatType=1 }
+    { 9   ;   ;Declining-Balance % ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Declining-Balance %" >= 100 THEN
+                                                                  FIELDERROR("Declining-Balance %",Text001);
+                                                                IF ("Declining-Balance %" <> 0) AND NOT DecliningMethod THEN
+                                                                  DeprMethodError;
+                                                              END;
+
+                                                   CaptionML=[DEU=Degressive AfA %;
+                                                              ENU=Declining-Balance %];
+                                                   DecimalPlaces=2:8;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 10  ;   ;Depreciation Table Code;Code10     ;TableRelation="Depreciation Table Header";
+                                                   OnValidate=BEGIN
+                                                                IF ("Depreciation Table Code" <> '') AND NOT UserDefinedMethod THEN
+                                                                  DeprMethodError;
+                                                              END;
+
+                                                   CaptionML=[DEU=AfA-Tabellencode;
+                                                              ENU=Depreciation Table Code] }
+    { 11  ;   ;Final Rounding Amount;Decimal      ;CaptionML=[DEU=Nullgrenze;
+                                                              ENU=Final Rounding Amount];
+                                                   MinValue=0;
+                                                   AutoFormatType=1 }
+    { 12  ;   ;Ending Book Value   ;Decimal       ;CaptionML=[DEU=Erinnerungswert;
+                                                              ENU=Ending Book Value];
+                                                   MinValue=0;
+                                                   AutoFormatType=1 }
+    { 13  ;   ;FA Posting Group    ;Code10        ;TableRelation="FA Posting Group";
+                                                   CaptionML=[DEU=Anlagenbuchungsgruppe;
+                                                              ENU=FA Posting Group] }
+    { 40  ;   ;FA Exchange Rate    ;Decimal       ;CaptionML=[DEU=Anlagenwechselkurs;
+                                                              ENU=FA Exchange Rate];
+                                                   DecimalPlaces=4:4;
+                                                   MinValue=0 }
+    { 41  ;   ;Fixed Depr. Amount below Zero;Decimal;
+                                                   OnValidate=BEGIN
+                                                                "Depr. below Zero %" := 0;
+                                                                IF "Fixed Depr. Amount below Zero" > 0 THEN BEGIN
+                                                                  DeprBook.GET("Depreciation Book Code");
+                                                                  DeprBook.TESTFIELD("Allow Depr. below Zero",TRUE);
+                                                                  TESTFIELD("Use FA Ledger Check",TRUE);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Fest. AfA-Betrag unter null;
+                                                              ENU=Fixed Depr. Amount below Zero];
+                                                   MinValue=0;
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 42  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 44  ;   ;Use FA Ledger Check ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF NOT "Use FA Ledger Check" THEN BEGIN
+                                                                  DeprBook.GET("Depreciation Book Code");
+                                                                  DeprBook.TESTFIELD("Use FA Ledger Check",FALSE);
+                                                                  TESTFIELD("Fixed Depr. Amount below Zero",0);
+                                                                  TESTFIELD("Depr. below Zero %",0);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Vor Buchung prüfen;
+                                                              ENU=Use FA Ledger Check] }
+    { 46  ;   ;Depr. below Zero %  ;Decimal       ;OnValidate=BEGIN
+                                                                "Fixed Depr. Amount below Zero" := 0;
+                                                                IF "Depr. below Zero %" > 0 THEN BEGIN
+                                                                  DeprBook.GET("Depreciation Book Code");
+                                                                  DeprBook.TESTFIELD("Allow Depr. below Zero",TRUE);
+                                                                  TESTFIELD("Use FA Ledger Check",TRUE);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=AfA unter null in %;
+                                                              ENU=Depr. below Zero %];
+                                                   DecimalPlaces=2:8;
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 52  ;   ;Accum. Depr. % (Custom 1);Decimal  ;CaptionML=[DEU=Kumul. AfA % (Sonder-AfA);
+                                                              ENU=Accum. Depr. % (Custom 1)];
+                                                   DecimalPlaces=2:8;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   BlankZero=Yes }
+    { 53  ;   ;Depr. This Year % (Custom 1);Decimal;
+                                                   CaptionML=[DEU=Sonder-AfA %  dieses Jahr;
+                                                              ENU=Depr. This Year % (Custom 1)];
+                                                   DecimalPlaces=2:8;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   BlankZero=Yes }
+    { 54  ;   ;Property Class (Custom 1);Option   ;CaptionML=[DEU=Eigensch.-Klasse (Sonder-AfA);
+                                                              ENU=Property Class (Custom 1)];
+                                                   OptionCaptionML=[DEU=" ,Unbeweglich,Beweglich";
+                                                                    ENU=" ,Personal Property,Real Property"];
+                                                   OptionString=[ ,Personal Property,Real Property] }
+    { 55  ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 58  ;   ;FA Add.-Currency Factor;Decimal    ;CaptionML=[DEU=Anlagenwährungsfaktor (BW);
+                                                              ENU=FA Add.-Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0 }
+    { 59  ;   ;Use Half-Year Convention;Boolean   ;OnValidate=BEGIN
+                                                                TestHalfYearConventionMethod;
+                                                              END;
+
+                                                   CaptionML=[DEU=US-Halbjahresregel verwenden;
+                                                              ENU=Use Half-Year Convention] }
+    { 60  ;   ;Use DB% First Fiscal Year;Boolean  ;OnValidate=BEGIN
+                                                                IF "Use DB% First Fiscal Year" THEN
+                                                                  IF NOT (("Depreciation Method" = "Depreciation Method"::"DB1/SL") OR
+                                                                    ("Depreciation Method" = "Depreciation Method"::"DB2/SL"))
+                                                                  THEN
+                                                                    DeprMethodError;
+                                                              END;
+
+                                                   CaptionML=[DEU=Degr. AfA % im ersten GJ verw.;
+                                                              ENU=Use DB% First Fiscal Year] }
+    { 63  ;   ;Ignore Def. Ending Book Value;Boolean;
+                                                   CaptionML=[DEU=Erinnerungsstandardwert ignorieren;
+                                                              ENU=Ignore Def. Ending Book Value] }
+  }
+  KEYS
+  {
+    {    ;FA Template No.,Depreciation Book Code  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@5483220 : TextConst 'DEU=Sie können ein %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+      Text001@5483221 : TextConst 'DEU=darf nicht 100 sein;ENU=must not be 100';
+      Text003@5483223 : TextConst 'DEU=darf nicht %1 sein;ENU=must not be %1';
+      Text004@5483224 : TextConst 'DEU=unbenannt;ENU=untitled';
+      FA@5483225 : Record 5483221;
+      DeprBook@5483226 : Record 5611;
+
+    LOCAL PROCEDURE AdjustLinearMethod@5483220(VAR Amount1@5483220 : Decimal;VAR Amount2@5483221 : Decimal);
+    BEGIN
+      Amount1 := 0;
+      Amount2 := 0;
+      IF "No. of Depreciation Years" = 0 THEN BEGIN
+        "No. of Depreciation Months" := 0;
+      END;
+    END;
+
+    PROCEDURE GetExchangeRate@5483221() : Decimal;
+    VAR
+      DeprBook2@5483220 : Record 5611;
+    BEGIN
+      DeprBook2.GET("Depreciation Book Code");
+      IF NOT DeprBook2."Use FA Exch. Rate in Duplic." THEN
+        EXIT(0);
+      IF "FA Exchange Rate" > 0 THEN
+        EXIT("FA Exchange Rate");
+      EXIT(DeprBook2."Default Exchange Rate");
+    END;
+
+    PROCEDURE LinearMethod@5483222() : Boolean;
+    BEGIN
+      EXIT(
+        "Depreciation Method" IN
+        ["Depreciation Method"::"Straight-Line",
+        "Depreciation Method"::"DB1/SL",
+        "Depreciation Method"::"DB2/SL"]);
+    END;
+
+    PROCEDURE DecliningMethod@5483223() : Boolean;
+    BEGIN
+      EXIT(
+        "Depreciation Method" IN
+        ["Depreciation Method"::"Declining-Balance 1",
+        "Depreciation Method"::"Declining-Balance 2",
+        "Depreciation Method"::"DB1/SL",
+        "Depreciation Method"::"DB2/SL"]);
+    END;
+
+    PROCEDURE UserDefinedMethod@5483224() : Boolean;
+    BEGIN
+      EXIT("Depreciation Method" = "Depreciation Method"::"User-Defined");
+    END;
+
+    PROCEDURE TestHalfYearConventionMethod@5483225() : Boolean;
+    BEGIN
+      IF "Depreciation Method" IN
+        ["Depreciation Method"::"Declining-Balance 2",
+        "Depreciation Method"::"DB2/SL",
+        "Depreciation Method"::"User-Defined"]
+      THEN
+        TESTFIELD("Use Half-Year Convention",FALSE);
+    END;
+
+    PROCEDURE DeprMethodError@5483226();
+    BEGIN
+      FIELDERROR("Depreciation Method",STRSUBSTNO(Text003,"Depreciation Method"));
+    END;
+
+    PROCEDURE Caption@5483227() : Text[120];
+    VAR
+      FA2@5483220 : Record 5483221;
+      DeprBook2@5483221 : Record 5611;
+    BEGIN
+
+      IF "FA Template No." = '' THEN
+        EXIT(Text004);
+      FA2.GET("FA Template No.");
+      DeprBook2.GET("Depreciation Book Code");
+      EXIT(
+        STRSUBSTNO(
+          '%1 %2 %3 %4',"FA Template No.",FA.Description,"Depreciation Book Code",DeprBook.Description));
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

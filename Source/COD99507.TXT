@@ -1,0 +1,90 @@
+﻿OBJECT Codeunit 99507 Process Dialog
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.01.12;
+    Time=15:52:30;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Window@1040000 : Dialog;
+      SessionID_G@1040007 : Integer;
+      CurrTime@1040006 : Time;
+      UserProfile@1040005 : Text[50];
+      Activity@1040004 : Text[100];
+      CurrWorkDate@1040003 : Date;
+      Loop@1040002 : Integer;
+      SubActivity@1040001 : Text[50];
+
+    PROCEDURE OpenDialog@10();
+    BEGIN
+      IF NOT GUIALLOWED THEN
+        EXIT;
+
+      Window.OPEN(
+        'Session          #1######   Time  #2######\'+
+        'User Profile     #3##############################\'+
+        'Activity         #4##############################\'+
+        'Subactivity      #7##############################\'+
+        'Workdate         #5######   Loop  #6######\');
+    END;
+
+    PROCEDURE UpdateDialog@11(NewSessionID@1040000 : Integer;NewCurrTime@1040001 : Time;NewUserProfile@1040002 : Text[50];NewActivity@1040003 : Text[100];NewCurrWorkDate@1040004 : Date;NewLoop@1040005 : Integer;NewSubActivity@1040006 : Text[50]);
+    BEGIN
+      IF NOT GUIALLOWED THEN
+        EXIT;
+
+      IF NewSessionID <> 0 THEN
+        SessionID_G := NewSessionID;
+      IF NewCurrTime <> 0T THEN
+        CurrTime := NewCurrTime;
+      IF NewUserProfile <> '' THEN
+        UserProfile := NewUserProfile;
+      IF NewActivity <> '' THEN
+        Activity := NewActivity;
+      IF NewCurrWorkDate <> 0D THEN
+        CurrWorkDate := NewCurrWorkDate;
+      IF NewLoop <> -1 THEN
+        Loop := NewLoop;
+      IF NewSubActivity <> '' THEN
+        SubActivity := NewSubActivity;
+
+      Window.UPDATE(1,SESSIONID);
+      Window.UPDATE(2,FORMAT(CurrTime));
+      Window.UPDATE(3,UserProfile);
+      Window.UPDATE(4,Activity);
+      Window.UPDATE(5,CurrWorkDate);
+      Window.UPDATE(6,Loop);
+      Window.UPDATE(7,SubActivity);
+    END;
+
+    PROCEDURE CloseDialog@12();
+    BEGIN
+      Window.CLOSE;
+    END;
+
+    PROCEDURE CleanupValues@13();
+    BEGIN
+      CLEAR(SessionID_G);
+      CLEAR(CurrTime);
+      CLEAR(UserProfile);
+      CLEAR(Activity);
+      CLEAR(CurrWorkDate);
+      CLEAR(Loop);
+      CLEAR(SubActivity);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

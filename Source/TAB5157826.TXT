@@ -1,0 +1,43 @@
+﻿OBJECT Table 5157826 Token Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.04.16;
+    Time=12:00:00;
+    Version List=OPP9.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Token Buffer;
+               ENU=Token Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.01.16   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

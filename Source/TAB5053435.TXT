@@ -1,0 +1,212 @@
+﻿OBJECT Table 5053435 VATPostingSetup_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Buchungsmatrix Einr._Repl;
+               ENU=VAT Posting Setup_Repl;
+               ESP=Ajuste publicación IVA_Repl;
+               FRA=Paramètres compta. TVA_Repl;
+               ITA=Impostazioni registrazione IVA_Repl;
+               DES=MwSt.-Buchungsmatrix Einr._Repl;
+               DEA=MwSt.-Buchungsmatrix Einr._Repl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;VAT Bus. Posting Group;Code10      ;CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group;
+                                                              ESP=Grupo publicación negocios IVA;
+                                                              FRA=Groupe compta. marché TVA;
+                                                              ITA=IVA gruppo registrazione vendite;
+                                                              DES=MwSt.-Geschäftsbuchungsgruppe;
+                                                              DEA=MwSt.-Geschäftsbuchungsgruppe] }
+    { 2   ;   ;VAT Prod. Posting Group;Code10     ;CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group;
+                                                              ESP=Grupo publicación prod. IVA;
+                                                              FRA=Groupe compta. produit TVA;
+                                                              ITA=IVA gruppo registrazione prodotto;
+                                                              DES=MwSt.-Produktbuchungsgruppe;
+                                                              DEA=MwSt.-Produktbuchungsgruppe] }
+    { 3   ;   ;VAT Calculation Type;Option        ;CaptionML=[DEU=MwSt.-Berechnungsart;
+                                                              ENU=VAT Calculation Type;
+                                                              ESP=Tipo cálculo IVA;
+                                                              FRA=Mode calcul TVA;
+                                                              ITA=Tipo di calcolo IVA;
+                                                              DES=MwSt.-Berechnungsart;
+                                                              DEA=MwSt.-Berechnungsart];
+                                                   OptionCaptionML=[DEU=Normale MwSt.,Erwerbsbesteuerung,Nur MwSt.,Verkaufssteuer;
+                                                                    ENU=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax;
+                                                                    ESP=IVA normal,Iva inversión sujeto pasivo,IVA completo,Impuesto sobre ventas;
+                                                                    FRA=Normal,Intracomm.,Correctif,Sales Tax;
+                                                                    ITA=IVA normale,IVA a carico del destinatario,IVA completa,imposta sulle vendite;
+                                                                    DES=Normale MwSt.,Erwerbsbesteuerung,Nur MwSt.,Verkaufssteuer;
+                                                                    DEA=Normale MwSt.,Erwerbsbesteuerung,Nur MwSt.,Verkaufssteuer];
+                                                   OptionString=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax }
+    { 4   ;   ;VAT %               ;Decimal       ;CaptionML=[DEU=MwSt. %;
+                                                              ENU=VAT %;
+                                                              ESP=% IVA;
+                                                              FRA=% TVA;
+                                                              ITA=IVA %;
+                                                              DES=MwSt. %;
+                                                              DEA=MwSt. %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 5   ;   ;Unrealized VAT Type ;Option        ;CaptionML=[DEU=Unreal. MwSt.-Art;
+                                                              ENU=Unrealized VAT Type;
+                                                              ESP=Tipo IVA no realizado;
+                                                              FRA=Type TVA sur encaissement;
+                                                              ITA=Tipo IVA non realizzata;
+                                                              DES=Unreal. MwSt.-Art;
+                                                              DEA=Unreal. MwSt.-Art];
+                                                   OptionCaptionML=[DEU=" ,Prozentsatz,Erste,Letzte,Erste (ganz bezahlt),Letzte (ganz bezahlt)";
+                                                                    ENU=" ,Percentage,First,Last,First (Fully Paid),Last (Fully Paid)";
+                                                                    ESP=" ,Porcentaje, Primero, Θltimo, Primero (completamente pagado), Θltimo (completamente pagado)";
+                                                                    FRA=" ,Pourcentage,Premier,Dernier,Premier (payé entièrement),Dernier (payé entièrement)";
+                                                                    ITA=" ,Percentuale,primo,ultimo,primo (pagato interamente),ultimo (pagato interamente)";
+                                                                    DES=" ,Prozentsatz,Erste,Letzte,Erste (ganz bezahlt),Letzte (ganz bezahlt)";
+                                                                    DEA=" ,Prozentsatz,Erste,Letzte,Erste (ganz bezahlt),Letzte (ganz bezahlt)"];
+                                                   OptionString=[ ,Percentage,First,Last,First (Fully Paid),Last (Fully Paid)] }
+    { 6   ;   ;Adjust for Payment Discount;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=Skonto berichtigen;
+                                                              ENU=Adjust for Payment Discount;
+                                                              ESP=Ajuste para descuento pago;
+                                                              FRA=Ajust. TVA si escompte.;
+                                                              ITA=Correggere per sconto pagamento;
+                                                              DES=Skonto berichtigen;
+                                                              DEA=Skonto berichtigen] }
+    { 7   ;   ;Sales VAT Account   ;Code20        ;CaptionML=[DEU=Umsatzsteuerkonto;
+                                                              ENU=Sales VAT Account;
+                                                              ESP=Cuenta IVA ventas;
+                                                              FRA=Compte TVA vente;
+                                                              ITA=Conto IVA sulle vendite;
+                                                              DES=Umsatzsteuerkonto;
+                                                              DEA=Umsatzsteuerkonto] }
+    { 8   ;   ;Sales VAT Unreal. Account;Code20   ;CaptionML=[DEU=Unreal. Umsatzsteuerkonto;
+                                                              ENU=Sales VAT Unreal. Account;
+                                                              ESP=Cuenta IVA no realizado ventas;
+                                                              FRA=Cpte TVA/sur encaissement vente;
+                                                              ITA=Conto IVA non realizzata sulle vendite;
+                                                              DES=Unreal. Umsatzsteuerkonto;
+                                                              DEA=Unreal. Umsatzsteuerkonto] }
+    { 9   ;   ;Purchase VAT Account;Code20        ;CaptionML=[DEU=Vorsteuerkonto;
+                                                              ENU=Purchase VAT Account;
+                                                              ESP=Cuenta IVA compras;
+                                                              FRA=Compte TVA achat;
+                                                              ITA=Conto IVA sugli acquisti;
+                                                              DES=Vorsteuerkonto;
+                                                              DEA=Vorsteuerkonto] }
+    { 10  ;   ;Purch. VAT Unreal. Account;Code20  ;CaptionML=[DEU=Unreal. Vorsteuerkonto;
+                                                              ENU=Purch. VAT Unreal. Account;
+                                                              ESP=Cuenta IVA no realizado compras;
+                                                              FRA=Cpte TVA/décaissement achat;
+                                                              ITA=Conto IVA sugli acquisti non realizzata;
+                                                              DES=Unreal. Vorsteuerkonto;
+                                                              DEA=Unreal. Vorsteuerkonto] }
+    { 11  ;   ;Reverse Chrg. VAT Acc.;Code20      ;CaptionML=[DEU=Erwerbssteuerkonto;
+                                                              ENU=Reverse Chrg. VAT Acc.;
+                                                              ESP=Cuenta IVA cargo anulación;
+                                                              FRA=Compte TVA due intracomm.;
+                                                              ITA=Conto IVA inversione contabile;
+                                                              DES=Erwerbssteuerkonto;
+                                                              DEA=Erwerbssteuerkonto] }
+    { 12  ;   ;Reverse Chrg. VAT Unreal. Acc.;Code20;
+                                                   CaptionML=[DEU=Unreal. Erwerbssteuerkonto;
+                                                              ENU=Reverse Chrg. VAT Unreal. Acc.;
+                                                              ESP=Cuenta IVA no realizado cargo anulación;
+                                                              FRA=Cpte TVA due intra./décaisst;
+                                                              ITA=Conto IVA inversione contabile non realizzata;
+                                                              DES=Unreal. Erwerbssteuerkonto;
+                                                              DEA=Unreal. Erwerbssteuerkonto] }
+    { 13  ;   ;VAT Identifier      ;Code10        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+                                                              ENU=VAT Identifier;
+                                                              ESP=Identificador IVA;
+                                                              FRA=Identifiant TVA;
+                                                              ITA=Identificazione IVA;
+                                                              DES=MwSt.-Kennzeichen;
+                                                              DEA=MwSt.-Kennzeichen] }
+    { 14  ;   ;EU Service          ;Boolean       ;CaptionML=[DEU=EU-Service;
+                                                              ENU=EU Service;
+                                                              ESP=Servicio UE;
+                                                              FRA=Service UE;
+                                                              ITA=Servizio UE;
+                                                              DES=EU-Service;
+                                                              DEA=EU-Service] }
+    { 15  ;   ;VAT Clause Code     ;Code10        ;CaptionML=[DEU=MwSt.-Klauselcode;
+                                                              ENU=VAT Clause Code;
+                                                              ESP=Código cláusula IVA;
+                                                              FRA=Code clause TVA;
+                                                              ITA=Codice clausola IVA;
+                                                              DES=MwSt.-Klauselcode;
+                                                              DEA=MwSt.-Klauselcode] }
+    { 16  ;   ;Certificate of Supply Required;Boolean;
+                                                   CaptionML=[DEU=Gelangensbestätigung erforderlich;
+                                                              ENU=Certificate of Supply Required;
+                                                              ESP=Certificado de suministro necesario;
+                                                              FRA=Attestation de réception requise;
+                                                              ITA=Certificato di fornitura richiesto;
+                                                              DES=Gelangensbestätigung erforderlich;
+                                                              DEA=Gelangensbestätigung erforderlich] }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+  }
+  KEYS
+  {
+    {    ;VAT Bus. Posting Group,VAT Prod. Posting Group;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

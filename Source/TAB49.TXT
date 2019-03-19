@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00,FA;
   }
   PROPERTIES
   {
@@ -131,6 +131,11 @@
                                                               ENU=Use Duplication List] }
     { 5614;   ;Fixed Asset Line No.;Integer       ;CaptionML=[DEU=Anlagenzeilennr.;
                                                               ENU=Fixed Asset Line No.] }
+    { 5483220;;FA Error Entry No.  ;Integer       ;TableRelation="FA Ledger Entry";
+                                                   CaptionML=[DEU=Anlagenstornoposten Lfd. Nr.;
+                                                              ENU=FA Error Entry No.];
+                                                   BlankZero=Yes;
+                                                   Description=FA }
   }
   KEYS
   {
@@ -147,6 +152,9 @@
 
     [External]
     PROCEDURE PrepareSales@1(VAR SalesLine@1000 : Record 37);
+    VAR
+      "+++OPplus+++"@5483220 : Integer;
+      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       CLEAR(Rec);
       Type := SalesLine.Type;
@@ -168,6 +176,9 @@
         "Depr. until FA Posting Date" := SalesLine."Depr. until FA Posting Date";
         "Duplicate in Depreciation Book" := SalesLine."Duplicate in Depreciation Book";
         "Use Duplication List" := SalesLine."Use Duplication List";
+        // gbedv FA -------------------------------------------------- BEGIN
+        OPplusTriggerMgt.PrepareSalesPurch(Rec,SalesLine."No.",SalesLine."Qty. to Invoice (Base)");
+        // gbedv FA -------------------------------------------------- END
       END;
 
       IF "VAT Calculation Type" = "VAT Calculation Type"::"Sales Tax" THEN
@@ -252,6 +263,9 @@
 
     [External]
     PROCEDURE PreparePurchase@6(VAR PurchLine@1000 : Record 39);
+    VAR
+      "+++OPplus+++"@5483220 : Integer;
+      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       CLEAR(Rec);
       Type := PurchLine.Type;
@@ -280,6 +294,9 @@
         "Maintenance Code" := PurchLine."Maintenance Code";
         "Insurance No." := PurchLine."Insurance No.";
         "Budgeted FA No." := PurchLine."Budgeted FA No.";
+        // gbedv FA -------------------------------------------------- BEGIN
+        OPplusTriggerMgt.PrepareSalesPurch(Rec,PurchLine."No.",PurchLine."Qty. to Invoice (Base)");
+        // gbedv FA -------------------------------------------------- END
       END;
 
       IF "VAT Calculation Type" = "VAT Calculation Type"::"Sales Tax" THEN
@@ -459,6 +476,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+                      - New Field added
+                      - Function PrepareSales and PreparePurchase changed
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,131 @@
+﻿OBJECT Page 5053436 POS-WS Selection Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webservice Auswahlverkauf;
+               ENU=Webservice Selection Sale;
+               ESP=Selección servicio Web Venta;
+               FRA=Service Web Vente de sélection;
+               ITA=selezione servizio Web Sale;
+               DES=Webservice Auswahlverkauf;
+               DEA=Webservice Auswahlverkauf];
+    SourceTable=Table5053322;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Entry No." }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Client Location" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Client POS" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Ser. No." }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Salesperson Code" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Item Variant" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Discount Reason" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Customer No." }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Quantity }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Sales Price" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Realised Cross Sales Amount" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Description 2" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Selection Location" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Identification No." }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Ident No." }
+
+    { 1117300024;2;Field  ;
+                SourceExpr=EAN }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Receipt Column" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Line Type" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Price Change" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Campaign Code" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Receipt Line Entry No." }
+
+    { 1117300035;2;Field  ;
+                SourceExpr=Sale }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

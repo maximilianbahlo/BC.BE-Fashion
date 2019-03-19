@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.02;
   }
   PROPERTIES
   {
@@ -65,12 +65,14 @@
 
       FromProdBOMComponent.SETRANGE("Production BOM No.",BOMHeaderNo);
       FromProdBOMComponent.SETRANGE("Version Code",FromVersionCode);
+      FromProdBOMComponent.SETRANGE("Base BOM",TRUE);  // Fashion
 
       IF FromProdBOMComponent.FIND('-') THEN
         REPEAT
           ToProdBOMComponent := FromProdBOMComponent;
           ToProdBOMComponent."Production BOM No." := CurrentBOMHeader."No.";
           ToProdBOMComponent."Version Code" := ToVersionCode;
+          ToProdBOMComponent."Model No." := CurrentBOMHeader."Model No.";  // Fashion
           ToProdBOMComponent.INSERT;
         UNTIL FromProdBOMComponent.NEXT = 0;
 
@@ -82,6 +84,7 @@
           ToProdBOMCompComment := FromProdBOMCompComment;
           ToProdBOMCompComment."Production BOM No." := CurrentBOMHeader."No.";
           ToProdBOMCompComment."Version Code" := ToVersionCode;
+          ToProdBOMComponent."Model No." := CurrentBOMHeader."Model No.";  // Fashion
           ToProdBOMCompComment.INSERT;
         UNTIL FromProdBOMCompComment.NEXT = 0;
     END;

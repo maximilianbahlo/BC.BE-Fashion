@@ -1,0 +1,90 @@
+﻿OBJECT Page 5407642 MDM Check Fields to set up
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MDM Feldprüfung;
+               ENU=MDM Check Fields to set up];
+    InsertAllowed=No;
+    SourceTable=Table5407637;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5407634 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5407633 ;1   ;Action    ;
+                      CaptionML=[DEU=Feldprüfung;
+                                 ENU=Check MDM Fields];
+                      RunObject=Report 5407620;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5407632;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407631;1;Group     ;
+                GroupType=Group }
+
+    { 5407630;2;Field     ;
+                SourceExpr=COUNT;
+                Editable=false }
+
+    { 5407629;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5407628;2;Field     ;
+                SourceExpr="Table No.";
+                Editable=FALSE }
+
+    { 5407627;2;Field     ;
+                SourceExpr="Field No.";
+                Editable=FALSE }
+
+    { 5407626;2;Field     ;
+                SourceExpr="Table Caption";
+                Editable=FALSE }
+
+    { 5407625;2;Field     ;
+                SourceExpr="Table Name";
+                Editable=FALSE }
+
+    { 5407624;2;Field     ;
+                SourceExpr="Field Caption";
+                Editable=FALSE }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Field Name";
+                Editable=FALSE }
+
+    { 5407622;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Length;
+                Editable=FALSE }
+
+    { 5407621;2;Field     ;
+                SourceExpr=Type;
+                Editable=FALSE }
+
+    { 5407620;2;Field     ;
+                SourceExpr="No MDM Field" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,125 @@
+﻿OBJECT Page 5407585 Webshop Document Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopbelegzeilen;
+               ENU=Webshop Document Lines];
+    SourceTable=Table5407561;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                Enabled=false;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Line No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Document created" }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Warning }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Unit Price" }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079228;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Description 2" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Line Type" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Line Discount Amount" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Total Line Amount" }
+
+    { 5079215;2;Field     ;
+                SourceExpr=itemNumber }
+
+    { 5079216;2;Field     ;
+                SourceExpr=variant }
+
+    { 5079217;2;Field     ;
+                SourceExpr=singlePrice }
+
+    { 5079218;2;Field     ;
+                SourceExpr=amount }
+
+    { 5079219;2;Field     ;
+                SourceExpr=type }
+
+    { 5079220;2;Field     ;
+                SourceExpr=voucherCode }
+
+    { 5079221;2;Field     ;
+                SourceExpr=discountAmount }
+
+    { 5079227;2;Field     ;
+                SourceExpr=lineDescription }
+
+    { 5079226;2;Field     ;
+                SourceExpr=lineDescription2 }
+
+    { 5079224;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079223;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079222;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

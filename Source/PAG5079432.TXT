@@ -1,0 +1,183 @@
+﻿OBJECT Page 5079432 IN DESADV Archive Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079484;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="EAN (internal)" }
+
+    { 5079239;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Delivery Qty (internal)" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Location Code (internal)" }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Location Name (int.)" }
+
+    { 5079251;2;Field     ;
+                SourceExpr="Purchase Price (int.)" }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Purchase Order No. (int.)" }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Purchase Order Line No. (int.)" }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Whse. Rcpt. No. (int.)" }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Whse. Rcpt. Line No. (int.)" }
+
+    { 5079247;2;Field     ;
+                SourceExpr="Delivery Receipt No. (int.)" }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Vendor No. (int.)" }
+
+    { 5079249;2;Field     ;
+                SourceExpr="Vendor Order No. (int.)" }
+
+    { 5079252;2;Field     ;
+                SourceExpr="VERPAC Line No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Record Key" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Position No." }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Vendor Order No." }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Delivery Receipt No." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Delivery Receipt Date" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Shipping Date" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Customer Order No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Order Position No." }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Order Date" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="GLN Customer" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="GLN Vendor" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="GLN Consignee" }
+
+    { 5079219;2;Field     ;
+                SourceExpr=EAN }
+
+    { 5079253;2;Field     ;
+                SourceExpr="Origin EAN" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079222;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Delivery Qty" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Measuring Unit" }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Order Response No." }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Customer Item No." }
+
+    { 5079229;2;Field     ;
+                SourceExpr="GLN Distributive Channel" }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Additional Partner ID Vendor" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="GLN Branch" }
+
+    { 5079232;2;Field     ;
+                SourceExpr="GLN Carrier" }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Purchasing Dept. Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=EPC }
+
+    { 5079201;2;Field     ;
+                SourceExpr=EK }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 02.02.2017 : Layout
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,889 @@
+﻿OBJECT Page 5053370 POS Import Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.08.17;
+    Time=14:09:49;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=POS Import Karte;
+               ENU=POS Import Card;
+               ESP=Importación tarjeta POS;
+               FRA=Importation carte POS;
+               ITA=Scheda POS Import;
+               DES=POS Import Karte;
+               DEA=POS Import Karte];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053308;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Archiv,Navigate;
+                                ENU=new,Process,Reports,Archive,Navigate;
+                                ESP=Nueva operación, informes, archivos, navegar;
+                                FRA=De nouvelles opérations, des rapports, des archives, Navigation;
+                                ITA=Nuove, funzionamento, relazioni, archivi, Naviga;
+                                DES=Neu,Vorgang,Berichte,Archiv,Navigate;
+                                DEA=Neu,Vorgang,Berichte,Archiv,Navigate];
+    OnOpenPage=VAR
+                 StartTime_L@1117300001 : Time;
+                 Utility_LC@1117300000 : Codeunit 5053330;
+               BEGIN
+                 SELECTLATESTVERSION;
+               END;
+
+    OnAfterGetRecord=VAR
+                       GenJournalBatch_LT@72300 : Record 232;
+                       Text001_L@72301 : TextConst 'DEU=Bitte Nummerserie im Buchblattname %1 entfernen!;ENU=Remove No. Series in Journal Batch Name %1!;ESP=Por favor, elimine serie de números en el nombre de la hoja del libro %1!;FRA=S''il vous plaît supprimer le numéro de série dans le nom feuille de livre %1!;ITA=Si prega di rimuovere il numero di serie nella scheda libro nome %1!;DES=Bitte Nummerserie im Buchblattname %1 entfernen!;DEA=Bitte Nummerserie im Buchblattname %1 entfernen!';
+                       POSGenJournalLine_LT@1117300002 : Record 5053340;
+                       StartTime_L@1117300001 : Time;
+                     BEGIN
+                       POSGenJournalLine_LT.RESET;
+                       POSGenJournalLine_LT.SETRANGE("POS Document No.","POS Document No.");
+                       IF NOT POSGenJournalLine_LT.ISEMPTY THEN BEGIN
+                         SetBalancePaymentType;
+                         CALCFIELDS(ErrorLines);
+                         CALCFIELDS(Balance);
+                         CALCFIELDS(ErrorLinesPOSCheck);
+                         CASE TRUE OF
+                           (ROUND("Balance Paymenttypes",0.01) <> 0) OR (Balance <> 0) OR (ErrorLines > 0)   : Status := Status::Error;
+                           (ErrorLinesPOSCheck > 0)                                                          : Status := Status::Check;
+                           ELSE
+                             Status := Status::Open;
+                         END;
+                       END;
+
+                       SetColor;
+                       SetVisible;
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           CashRegister_LT@1117300000 : Record 5053250;
+                           StartTime_L@1117300002 : Time;
+                           Utility_LC@1117300001 : Codeunit 5053330;
+                         BEGIN
+                           POSGenJournalLine_GT.RESET;
+                           POSGenJournalLine_GT.SETRANGE("POS Document No.","POS Document No.");
+                           IF POSGenJournalLine_GT.FINDSET THEN
+                             REPEAT
+                               CLEAR(POSGenJnlCheck_GC);
+                               POSGenJnlCheck_GC.RUN(POSGenJournalLine_GT);
+                             UNTIL POSGenJournalLine_GT.NEXT = 0;
+                           "Status checked" := TRUE;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300057;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300056;1 ;ActionGroup;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&osting;
+                                 ESP=Bu;
+                                 FRA=Bu;
+                                 ITA=bu;
+                                 DES=Bu&chen;
+                                 DEA=Bu&chen];
+                      Image=Post }
+      { 1117300055;2 ;Action    ;
+                      Name=Posting;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost;
+                                 ESP=Bu;
+                                 FRA=Bu;
+                                 ITA=bu;
+                                 DES=Bu&chen;
+                                 DEA=Bu&chen];
+                      Promoted=Yes;
+                      Enabled=Visible_GenJnlLn_G;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Posting(FALSE);
+                               END;
+                                }
+      { 1117300054;2 ;Action    ;
+                      Name=Post+Print;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print;
+                                 ESP=Libro y d;
+                                 FRA=Livre et d;
+                                 ITA=Libro e d;
+                                 DES=Buchen und d&rucken;
+                                 DEA=Buchen und d&rucken];
+                      Promoted=Yes;
+                      Enabled=Visible_GenJnlLn_G;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSSetup_LT@1117300010 : Record 5053260;
+                                 POSImportPosting_LC@1117300008 : Codeunit 5053344;
+                                 Text001_L@1117300009 : TextConst 'DEU=Sie dürfen nicht am gleichen Tag buchen!;ENU=Do not post on the same day!;ESP=No se puede reservar en el mismo día!;FRA=Vous ne pouvez pas réserver le même jour!;ITA=Non è possibile prenotare lo stesso giorno!;DES=Sie dürfen nicht am gleichen Tag buchen!;DEA=Sie dürfen nicht am gleichen Tag buchen!';
+                               BEGIN
+                                 Posting(TRUE);
+                               END;
+                                }
+      { 1117300053;2 ;Action    ;
+                      Name=Status to Open;
+                      CaptionML=[DEU=Status auf Offen;
+                                 ENU=Status to Open;
+                                 ESP=De estado para abrir;
+                                 FRA=Etat pour ouvrir;
+                                 ITA=Stato per aprire;
+                                 DES=Status auf Offen;
+                                 DEA=Status auf Offen];
+                      Visible=false;
+                      Image=OpenJournal;
+                      OnAction=VAR
+                                 POSGenJournalLog_LT@1117300000 : Record 5053342;
+                                 POSGenJournalLine_LT@1117300001 : Record 5053340;
+                               BEGIN
+                                 IF Status = Status::Processed THEN BEGIN
+                                   Status := Status::Open;
+                                   "Reset Status" := TRUE;
+                                   MODIFY;
+
+                                   POSGenJournalLog_LT.RESET;
+                                   POSGenJournalLog_LT.SETRANGE("POS Document No.","POS Document No.");
+                                   IF POSGenJournalLog_LT.FINDSET THEN BEGIN
+                                     REPEAT
+                                       POSGenJournalLine_LT.INIT;
+                                       POSGenJournalLine_LT.TRANSFERFIELDS(POSGenJournalLog_LT);
+                                       POSGenJournalLine_LT."Line No." := POSGenJournalLog_LT."POS Line No";
+                                       POSGenJournalLine_LT.INSERT;
+                                     UNTIL POSGenJournalLog_LT.NEXT = 0;
+                                     POSGenJournalLog_LT.DELETEALL;
+                                   CurrPage.CLOSE;
+                                   END;
+                                 END ELSE
+                                   EXIT;
+                               END;
+                                }
+      { 1117300051;2 ;Action    ;
+                      Name=ValidateStatus;
+                      CaptionML=[DEU=Status prüfen;
+                                 ENU=Validate Status;
+                                 ESP=Verificar estado;
+                                 FRA=Vérifier l'état;
+                                 ITA=Verifica stato;
+                                 DES=Status prüfen;
+                                 DEA=Status prüfen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Completed;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSGenJnlErrorText_LT@1117300000 : Record 5053347;
+                               BEGIN
+                                 ValidateStatus(TRUE,FALSE);
+                               END;
+                                }
+      { 1117300050;2 ;Action    ;
+                      Name=ResetGL;
+                      CaptionML=[DEU=Buchblattzeilen zurücksetzen;
+                                 ENU=Reset general journal lines;
+                                 ESP=Restablecer líneas;
+                                 FRA=Réinitialiser lignes;
+                                 ITA=Ripristinare le linee;
+                                 DES=Buchblattzeilen zurücksetzen;
+                                 DEA=Buchblattzeilen zurücksetzen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reuse;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FinanceManagement_LC@1117300000 : Codeunit 5053340;
+                               BEGIN
+                                 FinanceManagement_LC.ResetGeneralJournalLine(Rec);
+                               END;
+                                }
+      { 1117300048;1 ;ActionGroup;
+                      CaptionML=[DEU=Berichte;
+                                 ENU=Reports;
+                                 ESP=informes;
+                                 FRA=rapports;
+                                 ITA=rapporti;
+                                 DES=Berichte;
+                                 DEA=Berichte] }
+      { 1117300047;2 ;Action    ;
+                      Name=Testbericht;
+                      CaptionML=[DEU=Testbericht;
+                                 ESP=revisión;
+                                 FRA=examen;
+                                 ITA=recensione;
+                                 DES=Testbericht;
+                                 DEA=Testbericht];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=TestReport;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 POSGenJnlLn_LT@1117300000 : Record 5053340;
+                                 Text_NotFoundLines@1117300001 : TextConst 'DEU=Es sind keine Buchungszeilen vorhanden!;ENU=Not found Gournal Lines!;ESP=No hay artículos de línea disponible!;FRA=Il n''y a pas de postes disponibles!;ITA=Non ci sono voci disponibili!;DES=Es sind keine Buchungszeilen vorhanden!;DEA=Es sind keine Buchungszeilen vorhanden!';
+                               BEGIN
+                                 POSGenJnlLn_LT.RESET();
+                                 POSGenJnlLn_LT.SETRANGE("Journal Template Name","Journal Template Name");
+                                 POSGenJnlLn_LT.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                 POSGenJnlLn_LT.SETRANGE(Location,Location);
+                                 POSGenJnlLn_LT.SETRANGE(POS,POS);
+                                 POSGenJnlLn_LT.SETRANGE("Posting Date",Date);
+                                 //POSGenJnlLn_LT.SETRANGE("General Journal Doc. No.","POS Document No.");
+                                 POSGenJnlLn_LT.SETRANGE("POS Document No.","POS Document No.");
+                                 IF NOT POSGenJnlLn_LT.FINDFIRST THEN
+                                   ERROR(Text_NotFoundLines)
+                                 ELSE
+                                   REPORT.RUNMODAL(5053341,TRUE,TRUE,POSGenJnlLn_LT);
+                               END;
+                                }
+      { 1117300046;2 ;Action    ;
+                      Name=TestberichtGebucht;
+                      CaptionML=[DEU=Gebuchte Buchblattzeilen;
+                                 ENU=Posted G/L Lines;
+                                 ESP=límites de hoja libro Reservados;
+                                 FRA=Réservée lignes de feuille de livre;
+                                 ITA=linee di foglio del libro prenotate;
+                                 DES=Gebuchte Buchblattzeilen;
+                                 DEA=Gebuchte Buchblattzeilen];
+                      Promoted=Yes;
+                      Visible=Visible_PostedGenJnlLn_G;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 StartPostedGenJnlReport;
+                               END;
+                                }
+      { 1117300045;2 ;Action    ;
+                      Name=T-Konten vor Buchung;
+                      CaptionML=[DEU=T-Konten vor Buchung;
+                                 ESP=T-cuentas antes de reservar;
+                                 FRA=T-comptes avant de réserver;
+                                 ITA=T-conti prima di prenotare;
+                                 DES=T-Konten vor Buchung;
+                                 DEA=T-Konten vor Buchung];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=TestReport;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 POSGenJnlLn_LT@1117300000 : Record 5053340;
+                                 Text_NotFoundLines@1117300001 : TextConst 'DEU=Es sind keine Buchungszeilen vorhanden!;ENU=Not found Gournal Lines!;ESP=No hay artículos de línea disponible!;FRA=Il n''y a pas de postes disponibles!;ITA=Non ci sono voci disponibili!;DES=Es sind keine Buchungszeilen vorhanden!;DEA=Es sind keine Buchungszeilen vorhanden!';
+                               BEGIN
+                                 POSGenJnlLn_LT.RESET();
+                                 POSGenJnlLn_LT.SETRANGE("Journal Template Name","Journal Template Name");
+                                 POSGenJnlLn_LT.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                 POSGenJnlLn_LT.SETRANGE(Location,Location);
+                                 POSGenJnlLn_LT.SETRANGE(POS,POS);
+                                 POSGenJnlLn_LT.SETRANGE("Posting Date",Date);
+                                 POSGenJnlLn_LT.SETRANGE("POS Document No.","POS Document No.");
+                                 IF NOT POSGenJnlLn_LT.FINDFIRST THEN
+                                   ERROR(Text_NotFoundLines)
+                                 ELSE
+                                   REPORT.RUNMODAL(5053340,TRUE,TRUE,POSGenJnlLn_LT);
+                               END;
+                                }
+      { 1117300038;2 ;Action    ;
+                      Name=POS Final Report;
+                      CaptionML=[DEU=Kassenabschlussbericht;
+                                 ENU=POS Final Report;
+                                 ESP=Efectivo Informe Final;
+                                 FRA=Rapport final de trésorerie;
+                                 ITA=Cash Rapporto finale;
+                                 DES=Kassenabschlussbericht;
+                                 DEA=Kassenabschlussbericht];
+                      Promoted=Yes;
+                      Visible=false;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 POSProcess_LT@1117300000 : Record 5053253;
+                                 Text_NotFoundProcess@1117300001 : TextConst 'DEU=Es wurde kein passender Kassenvorgang gefunden! Achtung: Es wird das Anfangsdatum des Kassenvorgangs benötigt.;ENU=There was no suitable POS Process found! Caution: Is needed, the start date of the POS Process.;ESP=No puede encontrar un adecuado proceso de pago!;FRA=Vous ne trouvez pas un processus de paiement approprié!;ITA=Impossibile trovare un adeguato processo di checkout!;DES=Es wurde kein passender Kassenvorgang gefunden! Achtung: Es wird das Anfangsdatum des Kassenvorgangs benötigt.;DEA=Es wurde kein passender Kassenvorgang gefunden! Achtung: Es wird das Anfangsdatum des Kassenvorgangs benötigt.';
+                               BEGIN
+                                 POSProcess_LT.RESET;
+                                 POSProcess_LT.SETRANGE(Location,Location);
+                                 POSProcess_LT.SETRANGE(POS,POS);
+                                 POSProcess_LT.SETRANGE(Date,Date);
+                                 IF POSProcess_LT.FINDFIRST THEN
+                                   REPORT.RUNMODAL(5053260,TRUE,TRUE,POSProcess_LT)
+                                 ELSE
+                                   MESSAGE(Text_NotFoundProcess);
+                               END;
+                                }
+      { 1117300037;2 ;Action    ;
+                      Name=WWS Check;
+                      CaptionML=[DEU=ERP Buchungsübersicht;
+                                 ENU=ERP Checklist;
+                                 ESP=ERP resumen de la reserva;
+                                 FRA=Résumé de la réservation ERP;
+                                 ITA=ERP sintesi di prenotazione;
+                                 DES=ERP Buchungsübersicht;
+                                 DEA=ERP Buchungsübersicht];
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 POSImportJournalonlinePOS_LT@1117300000 : Record 5053308;
+                               BEGIN
+                                 POSImportJournalonlinePOS_LT.RESET;
+                                 POSImportJournalonlinePOS_LT.SETRANGE(Location,Location);
+                                 POSImportJournalonlinePOS_LT.SETRANGE(POS,POS);
+                                 POSImportJournalonlinePOS_LT.SETRANGE(Date,Date);
+                                 IF POSImportJournalonlinePOS_LT.FINDFIRST THEN
+                                   REPORT.RUNMODAL(5053342,TRUE,TRUE,POSImportJournalonlinePOS_LT);
+                               END;
+                                }
+      { 1117300036;2 ;Action    ;
+                      Name=Besides Jorunal Report;
+                      CaptionML=[DEU=Nebenbuch Bericht;
+                                 ENU=Besides Journal Report;
+                                 ESP=Informe del libro subridor;
+                                 FRA=Prochain rapport du livre;
+                                 ITA=Prossimo rapporto book;
+                                 DES=Nebenbuch Bericht;
+                                 DEA=Nebenbuch Bericht];
+                      Image=report;
+                      OnAction=VAR
+                                 POSBesidesJournalLine_LT@1117300000 : Record 5053341;
+                               BEGIN
+                                 POSBesidesJournalLine_LT.RESET;
+                                 POSBesidesJournalLine_LT.SETRANGE("POS Document No.","POS Document No.");
+                                 IF POSBesidesJournalLine_LT.FINDFIRST THEN
+                                   REPORT.RUNMODAL(5053343,TRUE,TRUE,POSBesidesJournalLine_LT);
+                               END;
+                                }
+      { 1117300034;2 ;Action    ;
+                      Name=Difference Report;
+                      CaptionML=[DEU=Differenzbericht;
+                                 ENU=Difference Report;
+                                 ESP=informe de diferencias;
+                                 FRA=rapport de différence;
+                                 ITA=rapporto di differenza;
+                                 DES=Differenzbericht;
+                                 DEA=Differenzbericht];
+                      Image=report;
+                      OnAction=VAR
+                                 POSImportJournalonlinePOS_LT@1117300000 : Record 5053308;
+                               BEGIN
+                                 POSImportJournalonlinePOS_LT.RESET;
+                                 POSImportJournalonlinePOS_LT.SETRANGE(Location,Location);
+                                 POSImportJournalonlinePOS_LT.SETRANGE(POS,POS);
+                                 POSImportJournalonlinePOS_LT.SETRANGE(Date,Date);
+                                 IF POSImportJournalonlinePOS_LT.FINDFIRST THEN
+                                   REPORT.RUNMODAL(5053344,TRUE,TRUE,POSImportJournalonlinePOS_LT);
+                               END;
+                                }
+      { 1117300033;1 ;ActionGroup;
+                      CaptionML=[DEU=Archiv;
+                                 ENU=Archive;
+                                 ESP=archivo;
+                                 FRA=Archive;
+                                 ITA=archivio;
+                                 DES=Archiv;
+                                 DEA=Archiv];
+                      ActionContainerType=NewDocumentItems }
+      { 1117300031;2 ;Action    ;
+                      CaptionML=[DEU=Konten Schnellsuche;
+                                 ENU=Account Search;
+                                 ESP=Cuentas Búsqueda Rápida;
+                                 FRA=Comptes Recherche rapide;
+                                 ITA=Conti Ricerca veloce;
+                                 DES=Konten Schnellsuche;
+                                 DEA=Konten Schnellsuche];
+                      RunObject=Page 5053390;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ShowMatrix;
+                      PromotedCategory=Category4 }
+      { 1117300029;2 ;Action    ;
+                      Name=POS Gen. Journal Log;
+                      CaptionML=[DEU=Buch.-Blattzeilen Archiv;
+                                 ENU=POS Gen. Journal Log;
+                                 ESP=líneas del diario de archivo;
+                                 FRA=lignes journal archivent;
+                                 ITA=Archivio linee Journal;
+                                 DES=Buch.-Blattzeilen Archiv;
+                                 DEA=Buch.-Blattzeilen Archiv];
+                      RunObject=Page 5053388;
+                      RunPageLink=POS Document No.=FIELD(POS Document No.);
+                      Promoted=Yes;
+                      Visible=false;
+                      Image=Archive;
+                      PromotedCategory=Category4 }
+      { 1117300023;2 ;Action    ;
+                      CaptionML=[DEU=Kassenvorgangs Übersicht;
+                                 ENU=POS Process List;
+                                 ESP=Introducción al proceso de pago y envío;
+                                 FRA=Présentation du processus checkout;
+                                 ITA=Panoramica del processo di checkout;
+                                 DES=Kassenvorgangs Übersicht;
+                                 DEA=Kassenvorgangs Übersicht];
+                      Promoted=Yes;
+                      Image=ListPage;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 POSProcess_LT@1117300000 : Record 5053253;
+                                 Text001_L@1117300001 : TextConst 'DEU=Kein passender Kassenvorgang gefunden.;ENU=There are no pos process.;ESP=¿No ve el proceso de pago se encuentran.;FRA=Vous ne trouvez pas le processus de paiement trouvé.;ITA=Non vedere il processo di checkout trovato.;DES=Kein passender Kassenvorgang gefunden.;DEA=Kein passender Kassenvorgang gefunden.';
+                               BEGIN
+                                 POSProcess_LT.RESET;
+                                 POSProcess_LT.SETRANGE(Location,Location);
+                                 POSProcess_LT.SETRANGE(POS,POS);
+                                 POSProcess_LT.SETRANGE(Date,Date);
+                                 CASE POSProcess_LT.COUNT OF
+                                   0 : MESSAGE(Text001_L);
+                                   1 :
+                                     BEGIN
+                                       IF POSProcess_LT.FINDFIRST THEN
+                                         IF PAGE.RUNMODAL(5053280,POSProcess_LT) = ACTION::LookupOK THEN;
+                                     END;
+                                   ELSE
+                                     BEGIN
+                                       POSProcess_LT.SETRANGE(Date);
+                                       IF POSProcess_LT.FINDSET THEN
+                                         IF PAGE.RUNMODAL(5053281,POSProcess_LT) = ACTION::LookupOK THEN;
+                                     END;
+                                 END;
+                               END;
+                                }
+      { 1117300022;1 ;ActionGroup;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate;
+                                 ESP=Navigate;
+                                 FRA=Navigate;
+                                 ITA=Navigate;
+                                 DES=Navigate;
+                                 DEA=Navigate] }
+      { 1117300019;2 ;Action    ;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate;
+                                 ESP=Navigate;
+                                 FRA=Navigate;
+                                 ITA=Navigate;
+                                 DES=Navigate;
+                                 DEA=Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 Navigate_LP@1117300000 : Page 344;
+                               BEGIN
+                                 Navigate_LP.SetDoc(Date,"POS Document No.");
+                                 Navigate_LP.RUN;
+                               END;
+                                }
+      { 1117300018;1 ;ActionGroup;
+                      Name=Journals;
+                      CaptionML=[DEU=Buch.-Blätter;
+                                 ENU=Journals;
+                                 ESP=Buch. Hojas;
+                                 FRA=Buch. Feuilles;
+                                 ITA=Buch. Foglie;
+                                 DES=Buch.-Blätter;
+                                 DEA=Buch.-Blätter];
+                      ActionContainerType=NewDocumentItems }
+      { 1117300017;2 ;Action    ;
+                      Name=Page Item Journal;
+                      CaptionML=[DEU=Artikel Buch.-Blatt;
+                                 ENU=Item Journal;
+                                 ESP=artículo de revista;
+                                 FRA=Journal de l'article;
+                                 ITA=articolo di giornale;
+                                 DES=Artikel Buch.-Blatt;
+                                 DEA=Artikel Buch.-Blatt];
+                      RunObject=Page 40;
+                      RunPageLink=Document No.=FIELD(POS Document No.),
+                                  Entry Type=CONST(Sale);
+                      Image=ItemLines;
+                      OnAction=VAR
+                                 ItemJournalLine_LT@1117300000 : Record 83;
+                                 CashRegisterSetup_LT@1117300001 : Record 5053250;
+                               BEGIN
+                               END;
+                                }
+      { 1117300016;2 ;Action    ;
+                      Name=Page Item Reclass. Journal;
+                      CaptionML=[DEU=Umlagerungs Buch.-Blatt;
+                                 ENU=Item Reclass. Journal;
+                                 ESP=Diario reordenamiento;
+                                 FRA=Journal réagencement;
+                                 ITA=Journal riassetto;
+                                 DES=Umlagerungs Buch.-Blatt;
+                                 DEA=Umlagerungs Buch.-Blatt];
+                      RunObject=Page 393;
+                      RunPageLink=Document No.=FIELD(POS Document No.);
+                      Image=ItemLines }
+      { 1117300014;2 ;Action    ;
+                      Name=Page Res. Journal;
+                      CaptionML=[DEU=Ressourcen Buch.-Blatt;
+                                 ENU=Resource Journal;
+                                 ESP=recursos revista;
+                                 FRA=revue des ressources;
+                                 ITA=risorse ufficiale;
+                                 DES=Ressourcen Buch.-Blatt;
+                                 DEA=Ressourcen Buch.-Blatt];
+                      RunObject=Page 207;
+                      RunPageLink=Document No.=FIELD(POS Document No.);
+                      Image=ItemLines }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Kassen Nebenbuch;
+                                 ENU=POS Besides Journal;
+                                 ESP=Dinero en efectivo mayores auxiliares;
+                                 FRA=sous-grand livre de trésorerie;
+                                 ITA=Cash sub-ledger;
+                                 DES=Kassen Nebenbuch;
+                                 DEA=Kassen Nebenbuch];
+                      RunObject=Page 5053380;
+                      RunPageLink=POS Document No.=FIELD(POS Document No.);
+                      Image=JobJournal }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300020;2;Group  ;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Location;
+                Editable=FALSE }
+
+    { 1117300003;3;Field  ;
+                SourceExpr=POS;
+                Editable=FALSE }
+
+    { 1117300004;3;Field  ;
+                SourceExpr=Date;
+                Editable=FALSE }
+
+    { 1117300005;3;Field  ;
+                SourceExpr="POS Document No.";
+                Editable=FALSE }
+
+    { 1117300039;3;Field  ;
+                SourceExpr="Reset Status";
+                Editable=false }
+
+    { 1117300040;3;Field  ;
+                SourceExpr="Posting Error";
+                Editable=false;
+                StyleExpr=StyleText_G }
+
+    { 1117300041;3;Field  ;
+                SourceExpr="Posting Error Text1";
+                Editable=false }
+
+    { 1117300042;3;Field  ;
+                SourceExpr="Posting Error Text2";
+                Editable=false }
+
+    { 1117300030;2;Group  ;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 1117300011;3;Field  ;
+                Name=Journal Template Name;
+                CaptionML=[DEU=Buchblattvorlage;
+                           ENU=Journal Template Name;
+                           ESP=plantilla de la hoja de papel;
+                           FRA=modèle de feuille de papier;
+                           ITA=modello di foglio di carta;
+                           DES=Buchblattvorlage;
+                           DEA=Buchblattvorlage];
+                SourceExpr="Journal Template Name";
+                Editable=FALSE }
+
+    { 1117300012;3;Field  ;
+                Name=Journal Batch Name;
+                CaptionML=[DEU=Buchblattname;
+                           ENU=Journal Batch Name;
+                           ESP=Hoja de libro Nombre;
+                           FRA=Livre Nom de la feuille;
+                           ITA=Libro Nome foglio;
+                           DES=Buchblattname;
+                           DEA=Buchblattname];
+                SourceExpr="Journal Batch Name";
+                Editable=FALSE }
+
+    { 1117300044;3;Field  ;
+                SourceExpr="Compensation Account";
+                Editable=false }
+
+    { 1117300024;3;Field  ;
+                SourceExpr=Status;
+                Editable=false;
+                StyleExpr=StyleText_G }
+
+    { 1117300028;2;Group  ;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 1117300021;3;Field  ;
+                DrillDown=Yes;
+                SourceExpr="Sum Payment Journal";
+                DrillDownPageID=POS Import Journal Ln SubPage }
+
+    { 1117300027;3;Field  ;
+                SourceExpr=SumPaymentJournalPosted }
+
+    { 1117300025;3;Field  ;
+                SourceExpr="Sum Payment Receipts" }
+
+    { 1117300032;3;Field  ;
+                SourceExpr="Sum Cash to Bank" }
+
+    { 1117300026;3;Field  ;
+                SourceExpr="Balance Paymenttypes";
+                Editable=false;
+                StyleExpr=StyleText2_G }
+
+    { 1117300006;1;Part   ;
+                Name=POS General Journal Lines SubPage;
+                CaptionML=[DEU=Buchblattzeilen;
+                           ENU=Posting Lines;
+                           ESP=línea de la hoja de papel;
+                           FRA=ligne de feuille de papier;
+                           ITA=linea foglio di carta;
+                           DES=Buchblattzeilen;
+                           DEA=Buchblattzeilen];
+                SubPageView=SORTING(POS Document No.);
+                SubPageLink=POS Document No.=FIELD(POS Document No.);
+                PagePartID=Page5053374;
+                Visible=Visible_GenJnlLn_G;
+                Editable=TRUE;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 1117300049;1;Part   ;
+                CaptionML=[DEU=Fehler Buchblattzeilen;
+                           ENU=POS Gen. Journal Error;
+                           ESP=Error de línea de la hoja de papel;
+                           FRA=Erreur ligne de feuille de papier;
+                           ITA=Errore linea di fogli di carta;
+                           DES=Fehler Buchblattzeilen;
+                           DEA=Fehler Buchblattzeilen];
+                SubPageLink=POS Document No.=FIELD(POS Document No.);
+                PagePartID=Page5053389;
+                Visible=Visible_ErrorGenJnlLn_G;
+                PartType=Page }
+
+    { 1117300035;1;Part   ;
+                CaptionML=[DEU=verbuchte Buchblattzeilen;
+                           ENU=posted General Journal Lines;
+                           ESP=líneas Buchenblatt publicados;
+                           FRA=affichées lignes Buchenblatt;
+                           ITA=Linee Buchenblatt inviato;
+                           DES=verbuchte Buchblattzeilen;
+                           DEA=verbuchte Buchblattzeilen];
+                SubPageView=SORTING(POS Document No.);
+                SubPageLink=POS Document No.=FIELD(POS Document No.);
+                PagePartID=Page5053388;
+                Visible=Visible_PostedGenJnlLn_G;
+                Editable=false;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 1117300052;1;Part   ;
+                CaptionML=[DEU=Zahlungsmittelübersicht;
+                           ENU=Tender List;
+                           ESP=Descripción general de efectivo;
+                           FRA=Aperçu de trésorerie;
+                           ITA=Panoramica Cash;
+                           DES=Zahlungsmittelübersicht;
+                           DEA=Zahlungsmittelübersicht];
+                SubPageLink=Branch=FIELD(Location),
+                            POS=FIELD(POS),
+                            Date-Filter=FIELD(Date);
+                PagePartID=Page5053372;
+                PartType=Page }
+
+    { 1117300008;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300007;1;Part   ;
+                Name=Statistic_FactBox;
+                CaptionML=[DEU=Import Statistik;
+                           ENU=Statistic;
+                           ESP=las estadísticas de importación;
+                           FRA=statistiques à l'importation;
+                           ITA=statistiche sulle importazioni;
+                           DES=Import Statistik;
+                           DEA=Import Statistik];
+                SubPageView=SORTING(Location,POS,Date,POS Document No.)
+                            ORDER(Ascending);
+                SubPageLink=Location=FIELD(Location),
+                            POS=FIELD(POS),
+                            Date=FIELD(Date);
+                PagePartID=Page5053377;
+                PartType=Page }
+
+    { 1117300015;1;Part   ;
+                Name=Journal_Line_Factbox;
+                CaptionML=[DEU=Buchblattzeilen Statistik;
+                           ESP=estadísticas de la línea Buchenblatt;
+                           FRA=les statistiques en ligne Buchenblatt;
+                           ITA=statistiche linea Buchenblatt;
+                           DES=Buchblattzeilen Statistik;
+                           DEA=Buchblattzeilen Statistik];
+                SubPageView=SORTING(Journal Template Name,Journal Batch Name,Line No.,POS Document No.)
+                            ORDER(Ascending);
+                SubPageLink=Journal Template Name=FIELD(Journal Template Name),
+                            Journal Batch Name=FIELD(Journal Batch Name),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page5053373;
+                ProviderID=1117300006;
+                PartType=Page }
+
+    { 1117300066;1;Part   ;
+                SubPageLink=OP DateFilter=FIELD(Date);
+                PagePartID=Page5053376;
+                Visible=Visible_OPFactBox_G;
+                Editable=false;
+                PartType=Page }
+
+    { 1117300043;1;Part   ;
+                CaptionML=[DEU=ERP Statistik;
+                           ENU=ERP Statistic;
+                           ESP=estadísticas ERP;
+                           FRA=Statistiques ERP;
+                           ITA=Statistiche ERP;
+                           DES=ERP Statistik;
+                           DEA=ERP Statistik];
+                SubPageLink=Location=FIELD(Location),
+                            POS=FIELD(POS),
+                            POS Document No.=FIELD(POS Document No.);
+                PagePartID=Page5053379;
+                Visible=true;
+                Editable=false;
+                PartType=Page }
+
+    { 1117300009;1;Part   ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 1117300010;1;Part   ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1117300000 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.;ESP=No hay nada de reserva.;FRA=Il n''y a rien à réserver.;ITA=Non c''è niente di prenotare.;DES=Es gibt nichts zu buchen.;DEA=Es gibt nichts zu buchen.';
+      POSGenJournalLine_GT@1117300005 : Record 5053340;
+      POSGenJnlCheck_GC@1117300004 : Codeunit 5053350;
+      StyleText_G@1117300001 : Text;
+      StyleText2_G@1117300007 : Text;
+      Visible_GenJnlLn_G@1117300002 : Boolean;
+      Visible_PostedGenJnlLn_G@1117300003 : Boolean;
+      Visible_ErrorGenJnlLn_G@1117300006 : Boolean;
+      Text001@72300 : TextConst 'DEU=Möchten Sie den Import buchen?;ENU=Do you want to post this import?;ESP=¿Le gustaría reservar la importación?;FRA=Voulez-vous réserver l''importation?;ITA=Volete prenotare l''importazione?;DES=Möchten Sie den Import buchen?;DEA=Möchten Sie den Import buchen?';
+      Visible_OPFactBox_G@1117300008 : Boolean;
+
+    LOCAL PROCEDURE SetVisible@1117300000();
+    VAR
+      POSGenJournalLine_LT@1117300000 : Record 5053340;
+      POSGenJournalLog_LT@1117300001 : Record 5053342;
+      POSGenJnlErrorText_LT@1117300002 : Record 5053347;
+      POSSetup_LT@1117300003 : Record 5053260;
+    BEGIN
+      POSGenJournalLine_LT.RESET;
+      POSGenJournalLine_LT.SETRANGE("POS Document No.","POS Document No.");
+      IF POSGenJournalLine_LT.FINDSET THEN
+        Visible_GenJnlLn_G := TRUE;
+
+      POSGenJournalLog_LT.RESET;
+      POSGenJournalLog_LT.SETRANGE("POS Document No.","POS Document No.");
+      IF POSGenJournalLog_LT.FINDSET THEN
+        Visible_PostedGenJnlLn_G := TRUE;
+
+      POSGenJnlErrorText_LT.RESET;
+      POSGenJnlErrorText_LT.SETRANGE("POS Document No.","POS Document No.");
+      IF POSGenJnlErrorText_LT.FINDSET THEN
+        Visible_ErrorGenJnlLn_G := TRUE;
+
+      // TC100026 +++
+      IF POSSetup_LT.GET AND POSSetup_LT."Create OP Journal" THEN
+        Visible_OPFactBox_G := TRUE;
+      // TC100026 ---
+    END;
+
+    PROCEDURE SetColor@1117300001();
+    BEGIN
+      CASE Status OF
+        Status::Error : StyleText_G := 'Unfavorable';
+        Status::Check : StyleText_G := 'StrongAccent';
+        Status::Open  : StyleText_G := 'Favorable';
+      END;
+
+      IF "Balance Paymenttypes" = 0 THEN
+        StyleText2_G := 'Favorable'
+      ELSE
+        StyleText2_G := 'Unfavorable';
+    END;
+
+    PROCEDURE StartPostedGenJnlReport@1117300008();
+    VAR
+      POSGenJournalLog_LT@1117300000 : Record 5053342;
+      Text_NotFoundLines@1117300001 : TextConst 'DEU=Es sind keine Buchungszeilen vorhanden!;ENU=Not found Gournal Lines!;ESP=No hay artículos de línea disponible!;FRA=Il n''y a pas de postes disponibles!;ITA=Non ci sono voci disponibili!;DES=Es sind keine Buchungszeilen vorhanden!;DEA=Es sind keine Buchungszeilen vorhanden!';
+    BEGIN
+      POSGenJournalLog_LT.RESET();
+      POSGenJournalLog_LT.SETRANGE("Journal Template Name","Journal Template Name");
+      POSGenJournalLog_LT.SETRANGE("Journal Batch Name","Journal Batch Name");
+      POSGenJournalLog_LT.SETRANGE(Location,Location);
+      POSGenJournalLog_LT.SETRANGE(POS,POS);
+      POSGenJournalLog_LT.SETRANGE("Posting Date",Date);
+      //POSGenJnlLn_LT.SETRANGE("General Journal Doc. No.","POS Document No.");
+      POSGenJournalLog_LT.SETRANGE("POS Document No.","POS Document No.");
+      IF NOT POSGenJournalLog_LT.FINDFIRST THEN
+        ERROR(Text_NotFoundLines)
+      ELSE
+        REPORT.RUNMODAL(5053345,TRUE,TRUE,POSGenJournalLog_LT);
+    END;
+
+    PROCEDURE Posting@1117300009(Print_R@1117300003 : Boolean);
+    VAR
+      POSSetup_LT@1117300001 : Record 5053260;
+      POSImportPosting_LC@1117300000 : Codeunit 5053344;
+      Text001_L@1117300002 : TextConst 'DEU=Sie dürfen nicht am gleichen Tag buchen!;ENU=Do not post on the same day!;ESP=No se puede reservar en el mismo día!;FRA=Vous ne pouvez pas réserver le même jour!;ITA=Non è possibile prenotare lo stesso giorno!;DES=Sie dürfen nicht am gleichen Tag buchen!;DEA=Sie dürfen nicht am gleichen Tag buchen!';
+    BEGIN
+      ValidateStatus(TRUE,FALSE);
+
+      IF NOT CONFIRM(Text001,TRUE) THEN
+        EXIT;
+
+      POSSetup_LT.GET();
+      IF POSSetup_LT."Block Today's Posting (GL)" THEN
+        IF Date = TODAY THEN
+          ERROR(Text001_L);
+
+      POSImportPosting_LC.Posting(Rec);
+
+      COMMIT;
+
+      IF Print_R THEN
+        StartPostedGenJnlReport;
+
+      IF "Posting Error" THEN
+        MESSAGE("Posting Error Text1")
+      ELSE
+        CurrPage.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

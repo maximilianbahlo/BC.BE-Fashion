@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00,FA;
   }
   PROPERTIES
   {
@@ -69,6 +69,9 @@
       DisposalAmount@1025 : Decimal;
       BookValueEntry@1026 : Boolean;
       NetDisp@1028 : Boolean;
+      "+++OPplus+++"@5483220 : Integer;
+      GlobalFALedgerEntry@5483221 : Record 5601;
+      OPplusTriggerMgt@5483222 : Codeunit 5158001;
 
     [External]
     PROCEDURE InsertMaintenanceAccNo@5(VAR MaintenanceLedgEntry@1000 : Record 5625);
@@ -109,6 +112,12 @@
 
       DimensionSetIDArr[1] := DimSetID;
 
+      // gbedv FA -------------------------------------------------- BEGIN
+      IF NOT OPplusTriggerMgt.FillAllocationBufferFromFA(GlobalFALedgerEntry,
+        TempFAGLPostBuf,FAPostingType,AllocAmount,TotalAllocAmount,DeprBookCode,PostingGrCode,
+        GlobalDim1Code,GlobalDim2Code,GLAccNo,DimSetID,NextEntryNo,GLEntryNo,NumberOfEntries,
+        AutomaticEntry,Correction,OrgGenJnlLine,NetDisp) THEN
+      // gbedv FA -------------------------------------------------- END
       WITH FAAlloc DO BEGIN
         RESET;
         SETRANGE(Code,PostingGrCode);
@@ -166,6 +175,9 @@
     PROCEDURE InsertBalAcc@9(VAR FALedgEntry@1000 : Record 5601);
     BEGIN
       // Called from codeunit 5632
+      // gbedv FA -------------------------------------------------- BEGIN
+      GlobalFALedgerEntry := FALedgEntry;
+      // gbedv FA -------------------------------------------------- END
       WITH FALedgEntry DO
         InsertBufferBalAcc(
           GetPostingType(FALedgEntry),-Amount,"Depreciation Book Code",
@@ -201,6 +213,13 @@
       Description2@1001 : Text[50];
       FAAddCurrExchRate2@1002 : Decimal;
     BEGIN
+      // gbedv FA -------------------------------------------------- BEGIN
+      GlobalFALedgerEntry."FA No." := GenJnlLine."Account No.";
+      IF GenJnlLine."Posting Date" <> 0D THEN
+        GlobalFALedgerEntry."Posting Date" := GenJnlLine."Posting Date"
+      ELSE
+        GlobalFALedgerEntry."Posting Date" := GenJnlLine."FA Posting Date";
+      // gbedv FA -------------------------------------------------- END
       TempFAGLPostBuf.DELETEALL;
       WITH GenJnlLine DO BEGIN
         RESET;
@@ -324,6 +343,10 @@
             END;
           FAPostingType::Gain:
             BEGIN
+              // gbedv FA -------------------------------------------------- BEGIN
+              IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(GlobalFALedgerEntry,FAPostingGr,FAPostingType,GLAccNo) THEN
+              // gbedv FA -------------------------------------------------- END
+
               GLAccNo := GetGainsAccountOnDisposal;
               CALCFIELDS("Allocated Gain %");
               IF "Allocated Gain %" > 100 THEN
@@ -331,6 +354,9 @@
             END;
           FAPostingType::Loss:
             BEGIN
+              // gbedv FA -------------------------------------------------- BEGIN
+              IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(GlobalFALedgerEntry,FAPostingGr,FAPostingType,GLAccNo) THEN
+              // gbedv FA -------------------------------------------------- END
               GLAccNo := GetLossesAccountOnDisposal;
               CALCFIELDS("Allocated Loss %");
               IF "Allocated Loss %" > 100 THEN
@@ -468,6 +494,9 @@
         GLAmount := GainLossAmount
       ELSE
         GLAmount := FADeprBook."Gain/Loss";
+      // gbedv FA -------------------------------------------------- BEGIN
+      OPplusTriggerMgt.GetSalesAccNo(TempFAGLPostBuf,FAPostingGr2);
+      // gbedv FA -------------------------------------------------- END
       IF GLAmount <= 0 THEN
         TempFAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalGain
       ELSE
@@ -589,6 +618,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

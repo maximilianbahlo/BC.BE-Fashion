@@ -1,0 +1,49 @@
+﻿OBJECT Page 5407822 TEST Main Waregroup Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,TEST FL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=DEU=Warengruppe auswählen;
+    SourceTable=Table5079281;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Division;
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetFiterOnRecord@5079200(DivisionFilter_P@5079200 : Code[10]);
+    BEGIN
+      SETFILTER(Division,DivisionFilter_P);
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

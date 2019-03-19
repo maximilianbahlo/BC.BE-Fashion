@@ -1,0 +1,112 @@
+﻿OBJECT Page 5232569 Package Archive List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,FK;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Paketarchivübersicht;
+               ENU=Package Archive List];
+    SourceTable=Table5079423;
+    PageType=List;
+    CardPageID=Package Archive;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1119402001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1119402009;2;Field  ;
+                SourceExpr="Shipment No." }
+
+    { 1119402011;2;Field  ;
+                SourceExpr=Status }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Shipping Unit" }
+
+    { 1119402013;2;Field  ;
+                SourceExpr=Weight }
+
+    { 1119402017;2;Field  ;
+                SourceExpr="Tracking ID" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Manual Package" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Package was weighted";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Label Printed";
+                Editable=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Label Printed at Date";
+                Importance=Additional;
+                Editable=false }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Label Printed from User";
+                Importance=Additional;
+                Editable=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Ship. Consolidation No.";
+                Editable=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Shipping Agent Code";
+                Editable=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Shipping Agent Name" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Shipping Agent Service Code";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Shipping Agent Service Descr." }
+
+    { 5079212;2;Field     ;
+                SourceExpr="1 Step Multip. Colour assigned" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="1 Step Multip. Colour Picture";
+                RowSpan=1;
+                ColumnSpan=1 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

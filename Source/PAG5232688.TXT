@@ -1,0 +1,63 @@
+﻿OBJECT Page 5232688 In-Season Subpage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,TRACK;
+  }
+  PROPERTIES
+  {
+    CaptionML=DEU=Tracking;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407606;
+    PageType=CardPart;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                CaptionML=DEU=.;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                SourceExpr="First Receipt Date" }
+
+    { 1117300002;1;Field  ;
+                SourceExpr="First Gross Sales Price" }
+
+    { 1117300003;1;Field  ;
+                SourceExpr="First Reduction Date" }
+
+    { 1117300004;1;Field  ;
+                SourceExpr="Gr. Sales Pr. after first Red." }
+
+    { 1117300005;1;Field  ;
+                SourceExpr="Second Reduction Date" }
+
+    { 1117300006;1;Field  ;
+                SourceExpr="Gr. Sales Pr. after sec. Red." }
+
+    { 1117300007;1;Field  ;
+                SourceExpr="Reference Price" }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetCurrRec@1117300000(VAR ControllingMatrix_PT@1117300000 : Record 5407606);
+    BEGIN
+      RESET;
+      DELETEALL;
+      Rec := ControllingMatrix_PT;
+      INSERT;
+      IF NOT FINDFIRST THEN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

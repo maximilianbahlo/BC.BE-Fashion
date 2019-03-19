@@ -1,0 +1,586 @@
+﻿OBJECT Table 5407730 Admeas. Prod. Recording Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Maßtabelle Produktentwicklung Erfassungszeile;
+               ENU=Admeas. Prod. Recording Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Admeas. Prod. Dev. Doc. No.;Code20 ;CaptionML=[DEU=Maßtabelle Produktentwicklung Nr.;
+                                                              ENU=Admeas. Prod. Dev. Doc. No.] }
+    { 2   ;   ;Recording No.       ;Integer       ;CaptionML=[DEU=Erfassungsnr.;
+                                                              ENU=Recording No.] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Modellnr.;
+                                                              ENU=Item No.] }
+    { 5   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 6   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 7   ;   ;Line Type           ;Option        ;InitValue=Admeasurement;
+                                                   CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line];
+                                                   OptionCaptionML=[DEU=Größe,Maß;
+                                                                    ENU=Size,Admeasurement];
+                                                   OptionString=Size,Admeasurement }
+    { 8   ;   ;Admeasurement Code  ;Code10        ;CaptionML=[DEU=Maßpunkt;
+                                                              ENU=Admeasurement Code] }
+    { 9   ;   ;Admeas. Scale No.   ;Code20        ;TableRelation="Admeasurement Scale";
+                                                   CaptionML=[DEU=Maßtabellennr.;
+                                                              ENU=Admeas. Scale No.] }
+    { 10  ;   ;Admeas. Scale Line No.;Integer     ;CaptionML=[DEU=Maßtabelle Zeilennr.;
+                                                              ENU=Admeas. Scale Line No.] }
+    { 11  ;   ;Tolerance           ;Decimal       ;CaptionML=[DEU=Toleranz;
+                                                              ENU=Tolerance];
+                                                   Description=beterna FD 25.07.17 }
+    { 101 ;   ;Size 1              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 1"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 1"),"Size 1");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 1;
+                                                              ENU=Size 1] }
+    { 102 ;   ;Size 2              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 2"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 2"),"Size 2");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 2;
+                                                              ENU=Size 2] }
+    { 103 ;   ;Size 3              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 3"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 3"),"Size 3");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 3;
+                                                              ENU=Size 3] }
+    { 104 ;   ;Size 4              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 4"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 4"),"Size 4");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 4;
+                                                              ENU=Size 4] }
+    { 105 ;   ;Size 5              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 5"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 5"),"Size 5");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 5;
+                                                              ENU=Size 5] }
+    { 106 ;   ;Size 6              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 6"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 6"),"Size 6");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 6;
+                                                              ENU=Size 6] }
+    { 107 ;   ;Size 7              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 7"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 7"),"Size 7");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 7;
+                                                              ENU=Size 7] }
+    { 108 ;   ;Size 8              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 8"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 8"),"Size 8");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 8;
+                                                              ENU=Size 8] }
+    { 109 ;   ;Size 9              ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 9"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 9"),"Size 9");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 9;
+                                                              ENU=Size 9] }
+    { 110 ;   ;Size 10             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 10"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 10"),"Size 10");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 10;
+                                                              ENU=Size 10] }
+    { 111 ;   ;Size 11             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 11"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 11"),"Size 11");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 11;
+                                                              ENU=Size 11] }
+    { 112 ;   ;Size 12             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 12"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 12"),"Size 12");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 12;
+                                                              ENU=Größe 12] }
+    { 113 ;   ;Size 13             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 13"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 13"),"Size 13");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 13;
+                                                              ENU=Size 13] }
+    { 114 ;   ;Size 14             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 14"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 14"),"Size 14");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 14;
+                                                              ENU=Size 14];
+                                                   Editable=Yes }
+    { 115 ;   ;Size 15             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 15"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 15"),"Size 15");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 15;
+                                                              ENU=Size 15] }
+    { 116 ;   ;Size 16             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 16"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 16"),"Size 16");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 16;
+                                                              ENU=Size 16] }
+    { 117 ;   ;Size 17             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 17"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 17"),"Size 17");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 17;
+                                                              ENU=Size 17] }
+    { 118 ;   ;Size 18             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 18"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 18"),"Size 18");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 18;
+                                                              ENU=Size 18] }
+    { 119 ;   ;Size 19             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 19"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 19"),"Size 19");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 19;
+                                                              ENU=Size 19] }
+    { 120 ;   ;Size 20             ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 20"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 20"),"Size 20");
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe 20;
+                                                              ENU=Size 20];
+                                                   Editable=Yes }
+    { 201 ;   ;Difference 1        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 1"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 202 ;   ;Difference 2        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 2"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 203 ;   ;Difference 3        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 3"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 204 ;   ;Difference 4        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 4"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 205 ;   ;Difference 5        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 5"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 206 ;   ;Difference 6        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 6"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 207 ;   ;Difference 7        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 7"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 208 ;   ;Difference 8        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 8"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 209 ;   ;Difference 9        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 9"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 210 ;   ;Difference 10       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 10"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 211 ;   ;Difference 11       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 11"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 212 ;   ;Difference 12       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 12"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 213 ;   ;Difference 13       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 13"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 214 ;   ;Difference 14       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 14"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   Editable=Yes }
+    { 215 ;   ;Difference 15       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 15"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 216 ;   ;Difference 16       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 16"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 217 ;   ;Difference 17       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 17"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 218 ;   ;Difference 18       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 18"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 219 ;   ;Difference 19       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 19"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 220 ;   ;Difference 20       ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 20"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   Editable=Yes }
+    { 301 ;   ;Reference 1         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 1"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 1"),"Size 1");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 1;
+                                                              ENU=Reference 1] }
+    { 302 ;   ;Reference 2         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 2"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 2"),"Size 2");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 2;
+                                                              ENU=Reference 2] }
+    { 303 ;   ;Reference 3         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 3"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 3"),"Size 3");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 3;
+                                                              ENU=Reference 3] }
+    { 304 ;   ;Reference 4         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 4"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 4"),"Size 4");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 4;
+                                                              ENU=Referenz 4] }
+    { 305 ;   ;Reference 5         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 5"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 5"),"Size 5");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 5;
+                                                              ENU=Reference 5] }
+    { 306 ;   ;Reference 6         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 6"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 6"),"Size 6");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 6;
+                                                              ENU=Reference 6] }
+    { 307 ;   ;Reference 7         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 7"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 7"),"Size 7");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 7;
+                                                              ENU=Reference 7] }
+    { 308 ;   ;Reference 8         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 8"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 8"),"Size 8");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 8;
+                                                              ENU=Reference 8] }
+    { 309 ;   ;Reference 9         ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 9"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 9"),"Size 9");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 9;
+                                                              ENU=Reference 9] }
+    { 310 ;   ;Reference 10        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 10"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 10"),"Size 10");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 10;
+                                                              ENU=Reference 10] }
+    { 311 ;   ;Reference 11        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 11"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 11"),"Size 11");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 11;
+                                                              ENU=Reference 11] }
+    { 312 ;   ;Reference 12        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 12"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 12"),"Size 12");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 12;
+                                                              ENU=Reference 12] }
+    { 313 ;   ;Reference 13        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 13"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 13"),"Size 13");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 13;
+                                                              ENU=Reference 13] }
+    { 314 ;   ;Reference 14        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 14"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 14"),"Size 14");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 14;
+                                                              ENU=Reference 14];
+                                                   Editable=Yes }
+    { 315 ;   ;Reference 15        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 15"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 15"),"Size 15");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 15;
+                                                              ENU=Reference 15] }
+    { 316 ;   ;Reference 16        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 16"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 16"),"Size 16");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 16;
+                                                              ENU=Reference 16] }
+    { 317 ;   ;Reference 17        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 17"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 17"),"Size 17");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 17;
+                                                              ENU=Reference 17] }
+    { 318 ;   ;Reference 18        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 18"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 18"),"Size 18");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 18;
+                                                              ENU=Reference 18] }
+    { 319 ;   ;Reference 19        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 19"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 19"),"Size 19");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 19;
+                                                              ENU=Reference 19] }
+    { 320 ;   ;Reference 20        ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(FIELDNO("Size 20"));
+                                                                CalculateDifference(Rec,FIELDNO("Size 20"),"Size 20");
+                                                              END;
+
+                                                   CaptionML=[DEU=Referenz 20;
+                                                              ENU=Referenz 20];
+                                                   Editable=Yes }
+  }
+  KEYS
+  {
+    {    ;Admeas. Prod. Dev. Doc. No.,Recording No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PDMSetup_GT@61700 : Record 5138661;
+      PDMSetupRead_G@61701 : Boolean;
+
+    PROCEDURE FormatField@1117300000(FieldNo_P@1117300003 : Integer);
+    VAR
+      AdmProdDevRecLine_LT@1117300002 : Record 5407730;
+      RecRef_LRR@1117300000 : RecordRef;
+      Fieldref_LFR@1117300001 : FieldRef;
+      CodeBuffer_L@1117300004 : Code[10];
+      DecBuffer_L@1117300005 : Decimal;
+    BEGIN
+      CLEAR(RecRef_LRR);
+      CLEAR(CodeBuffer_L);
+      AdmProdDevRecLine_LT := Rec;
+      AdmProdDevRecLine_LT.SETRECFILTER;
+      RecRef_LRR.GETTABLE(AdmProdDevRecLine_LT);
+      Fieldref_LFR := RecRef_LRR.FIELD(FieldNo_P);
+
+      CodeBuffer_L := Fieldref_LFR.VALUE;
+      IF NOT EVALUATE(DecBuffer_L,CodeBuffer_L) THEN
+        EXIT;
+
+      IF DecBuffer_L MOD 1 = 0 THEN
+        Fieldref_LFR.VALUE := FORMAT(DecBuffer_L,0,'<Precision,1:1><Standard Format,0>');
+      RecRef_LRR.MODIFY;
+      GET("Admeas. Prod. Dev. Doc. No.","Recording No.","Line No.");
+    END;
+
+    PROCEDURE CalculateDifference@1140000(VAR AdmeasureLine_PT@1140002 : Record 5407730;CurrFieldNo_P@1140001 : Integer;Value_P@1140000 : Code[20]);
+    VAR
+      RecRef_LRR@1140003 : RecordRef;
+      FieldRef_LFR@1140004 : FieldRef;
+      DecBuffer_L@1140005 : Decimal;
+      RefValue_L@5079200 : Decimal;
+    BEGIN
+      CLEAR(RecRef_LRR);
+      RecRef_LRR.GETTABLE(AdmeasureLine_PT);
+      FieldRef_LFR := RecRef_LRR.FIELD(CurrFieldNo_P + 200);
+      IF EVALUATE(RefValue_L,FORMAT(FieldRef_LFR.VALUE)) THEN;
+      FieldRef_LFR := RecRef_LRR.FIELD(CurrFieldNo_P + 100);
+      CLEAR(DecBuffer_L);
+      IF EVALUATE(DecBuffer_L,Value_P) THEN
+        FieldRef_LFR.VALUE := FORMAT(ROUND(DecBuffer_L - RefValue_L,0.00001),0,'<Precision,1:1><Standard Format,0>')
+      ELSE
+        FieldRef_LFR.VALUE := FORMAT(DecBuffer_L,0,'<Precision,1:1><Standard Format,0>');
+      RecRef_LRR.SETTABLE(AdmeasureLine_PT);
+    END;
+
+    PROCEDURE CalcStyleEmphasis@61700(AdmeasProdRecordingLine_PT@61707 : Record 5407730;xRefValue_P@61700 : Code[20];RefValue_P@61704 : Code[20];nRefValue_P@61708 : Code[20];Diff_P@61703 : Code[20];VAR Style_P@61701 : Text);
+    VAR
+      xRefValue_L@61711 : Decimal;
+      RefValue_L@61710 : Decimal;
+      nRefValue_L@61709 : Decimal;
+      RefDiff_L@61706 : Decimal;
+      xDiff_L@61713 : Decimal;
+      nDiff_L@61714 : Decimal;
+      Diff_L@61705 : Decimal;
+      Tolerance_L@61712 : Decimal;
+    BEGIN
+      // beterna FD 25.07.17
+      GetPDMSetup();
+      IF NOT EVALUATE(Diff_L,Diff_P) THEN
+        Diff_L := 0;
+
+      IF AdmeasProdRecordingLine_PT.Tolerance > 0 THEN
+        Tolerance_L := AdmeasProdRecordingLine_PT.Tolerance
+      ELSE BEGIN
+        IF NOT EVALUATE(xRefValue_L,xRefValue_P) THEN
+          xRefValue_L := 0;
+        IF NOT EVALUATE(RefValue_L,RefValue_P) THEN
+          RefValue_L := 0;
+        IF NOT EVALUATE(nRefValue_L,nRefValue_P) THEN
+          nRefValue_L := 0;
+
+        IF (xRefValue_L = RefValue_L) AND (RefValue_L = nRefValue_L) AND (RefValue_L = 0) THEN
+          EXIT;
+
+        IF xRefValue_L > 0 THEN
+          xDiff_L := ABS(xRefValue_L - RefValue_L);
+
+        IF nRefValue_L > 0 THEN
+          nDiff_L := ABS(nRefValue_L - RefValue_L);
+
+        IF (xDiff_L <> 0) AND (nDiff_L <> 0) THEN
+          RefDiff_L := (xDiff_L + nDiff_L) / 2
+        ELSE BEGIN
+          IF xDiff_L = 0 THEN
+            RefDiff_L := nDiff_L;
+          IF nDiff_L = 0 THEN
+            RefDiff_L := xDiff_L;
+        END;
+
+        Tolerance_L := RefDiff_L * PDMSetup_GT."Admeas. Scale Tolerance Factor";
+      END;
+
+      IF ((ABS(Diff_L) >= Tolerance_L) AND (Tolerance_L > 0))
+        OR ((Tolerance_L = 0) AND (ABS(Diff_L) > 0))
+      THEN
+        Style_P := 'Unfavorable'
+      ELSE BEGIN
+        IF ABS(Diff_L) > 0 THEN
+          Style_P := 'Strong'
+        ELSE
+          Style_P := 'Standard';
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPDMSetup@61708();
+    BEGIN
+      // beterna FD 25.07.17
+      IF NOT PDMSetupRead_G THEN
+        PDMSetup_GT.GET;
+      PDMSetupRead_G := TRUE;
+    END;
+
+    BEGIN
+    {
+      beterna FD 25.07.17  - Toleranz
+    }
+    END.
+  }
+}
+

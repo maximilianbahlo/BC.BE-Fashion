@@ -1,0 +1,41 @@
+﻿OBJECT Page 5053517 Base Unit Factor Select List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Basiseinheitfaktorauswahl Liste;
+               ENU=Base Unit Factor Selection List;
+               ESP=factor de unidad base lista;
+               FRA=Facteur unité de base liste;
+               ITA=Unità base fattore lista;
+               DES=Basiseinheitfaktorauswahl Liste;
+               DEA=Basiseinheitfaktorauswahl Liste];
+    SourceTable=Table5053517;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

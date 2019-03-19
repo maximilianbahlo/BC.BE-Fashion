@@ -1,0 +1,183 @@
+﻿OBJECT Page 5407728 Two Step Pick DeStacking MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Nachsortierung Abstapeln;
+               ENU=Whse. Replenish DeStacking MDE];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2000000026;
+    DataCaptionExpr=DataCaptionExpr_G;
+    SourceTableView=SORTING(Number) WHERE(Number=CONST(1));
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 // Vorbelegen der Felder mit der Beschreibung...
+                 WhseShipmentMDE_GC.InitAllTextsShownInMDEPage_TwoStepPickingDestacking(InfoText_G,TransportMediumText_G,ToBinText_G);
+
+                 WhseShipmentMDE_GC.SetStyleExpressionMDEPage_TwoStepPickingDestacking(Input_G,TransportMedium_G,ToBin_G,InfoTextStyleExpression_G,TransportMediumStyleExpression_G,ToBinStyleExpression_G);
+                 SuccessText_G := '.';
+
+                 IF WarehouseActivityHeader_GT."No." = '' THEN
+                   DocumentNoCaption_G := '.'
+                 ELSE
+                   DocumentNoCaption_G := STRSUBSTNO(Text002_G,WarehouseActivityHeader_GT."No.",WarehouseActivityHeader_GT."Total Quantity Outstand. Place");
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr=DocumentNoCaption_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079206;2;Field     ;
+                SourceExpr=InfoText_G;
+                Editable=false;
+                StyleExpr=InfoTextStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Input_G;
+                OnValidate=BEGIN
+                             ProcessInput();
+                           END;
+
+                ShowCaption=No }
+
+    { 5079220;2;Field     ;
+                SourceExpr=TransportMediumText_G;
+                Editable=false;
+                StyleExpr=TransportMediumStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079201;2;Field     ;
+                SourceExpr=ToBinText_G;
+                Editable=false;
+                StyleExpr=ToBinStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079215;2;Field     ;
+                SourceExpr=SuccessText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      "----Werte-------"@5079218 : Integer;
+      WarehouseActivityHeader_GT@5079224 : Record 5766;
+      Input_G@5079200 : Text;
+      TransportMedium_G@5079207 : Code[20];
+      ToLocation_G@5079216 : Code[10];
+      ToBin_G@5079202 : Code[20];
+      "----Info Texte zu den Werten----"@5079219 : Integer;
+      InfoText_G@5079201 : Text;
+      TransportMediumText_G@5079206 : Text;
+      ToBinText_G@5079211 : Text;
+      SuccessText_G@5079230 : Text;
+      "---Style Expression zu den Werten----"@5079220 : Integer;
+      InfoTextStyleExpression_G@5079227 : Text;
+      TransportMediumStyleExpression_G@5079204 : Text;
+      ToBinStyleExpression_G@5079226 : Text;
+      DataCaptionExpr_G@5079235 : Text;
+      DocumentNoCaption_G@5079205 : Text;
+      WhseActivityHeaderIsFinish_G@5079208 : Boolean;
+      "---------------------"@5079214 : Integer;
+      GeneralMDE_GC@5079233 : Codeunit 5407672;
+      WhseShipmentMDE_GC@5079203 : Codeunit 5407678;
+      MovementMDE_GCss@5079243 : Codeunit 5407676;
+      BEWarehouseSetup_GT@5079215 : Record 5232650;
+      Text001_G@5079209 : TextConst 'DEU=2. Stufige Komm. Abstapeln;ENU=2 Step Pick DE-Stacking';
+      Text002_G@5079221 : TextConst 'DEU=Beleg: %1 (%2);ENU=Document: %1 (%2)';
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      WhseShipmentMDE_LC@5079200 : Codeunit 5407678;
+    BEGIN
+      CurrPage.BeMobileControl.Deactivate;
+
+      // Verarbeitung der gescannten Werte....
+      CLEAR(WhseShipmentMDE_LC);
+      IF NOT WhseShipmentMDE_LC.TwoStepPickingDestacking_Process(WarehouseActivityHeader_GT,Input_G,TransportMedium_G,ToLocation_G,ToBin_G,InfoText_G,SuccessText_G,WhseActivityHeaderIsFinish_G) THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+        GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+        CLEAR(Input_G);
+      END ELSE BEGIN
+        // Anzeige der gescannten Werte....
+        WhseShipmentMDE_GC.GetShownValues_TwoStepPickingDestacking(TransportMedium_G,ToBin_G,TransportMediumText_G,ToBinText_G);
+
+        // Farbige Anzeige der gescannten Werte...
+        WhseShipmentMDE_GC.SetStyleExpressionMDEPage_TwoStepPickingDestacking(Input_G,TransportMedium_G,ToBin_G,InfoTextStyleExpression_G,TransportMediumStyleExpression_G,ToBinStyleExpression_G);
+
+        WarehouseActivityHeader_GT.CALCFIELDS("Total Quantity Outstand. Place");
+        IF WarehouseActivityHeader_GT."No." = '' THEN
+          DocumentNoCaption_G := '.'
+        ELSE
+          DocumentNoCaption_G := STRSUBSTNO(Text002_G,WarehouseActivityHeader_GT."No.",WarehouseActivityHeader_GT."Total Quantity Outstand. Place");
+
+        // Page Schließen, wenn Beleg fertig umgelagert wurde...
+        IF WhseActivityHeaderIsFinish_G THEN
+          CurrPage.CLOSE;
+      END;
+
+      CurrPage.BeMobileControl.Activate;
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(25);
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+      Input_G := barcode;
+
+      ProcessInput();
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

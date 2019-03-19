@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00,FN7.05,INV;
   }
   PROPERTIES
   {
@@ -76,6 +76,9 @@
                 ToolTipML=[DEU=Gibt die Artikelnummer der Tabelle "Inventurauftragszeile" an.;
                            ENU=Specifies the Item No. of the table physical inventory order line.];
                 SourceExpr="Item No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -227,6 +230,9 @@
     END;
 
     BEGIN
+    {
+        Fashion INV
+    }
     END.
   }
 }

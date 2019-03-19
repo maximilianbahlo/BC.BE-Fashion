@@ -1,0 +1,325 @@
+﻿OBJECT Page 5157886 Ext. G/L Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Sachkonten;
+               ENU=Ext. G/L Account];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table15;
+    DataCaptionFields=Search Name;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       NameIndent := 0;
+                       NameOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157814 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157813 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount] }
+      { 5157811 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 17;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Budget Filter=FIELD(Budget Filter),
+                                  Business Unit Filter=FIELD(Business Unit Filter);
+                      Image=Card }
+      { 5157815 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      Image=GLRegisters;
+                      OnAction=VAR
+                                 GLEntry2@5157802 : Record 17;
+                                 GLAcc@5157804 : Record 15;
+                                 LicInfo@5157803 : Codeunit 5158000;
+                               BEGIN
+                                 // gbedv VAL -------------------------------------------------- BEGIN
+                                 GLEntry2.RESET;
+                                 GLEntry2.SETRANGE("G/L Account No.","No.");
+                                 GLAcc.RESET;
+                                 GLAcc.SETRANGE("No.","No.");
+                                 IF NOT LicInfo.IsVaL THEN
+                                   PAGE.RUNMODAL(PAGE::"General Ledger Entries",GLEntry2)
+                                 ELSE
+                                   PAGE.RUNMODAL(PAGE::"Ext. General Ledger Entries",GLAcc);
+                                 // gbedv VAL -------------------------------------------------- END
+                               END;
+                                }
+      { 5157829 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(G/L Account),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 5157828 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(15),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 5157827 ;2   ;Action    ;
+                      CaptionML=[DEU=&Textbausteine;
+                                 ENU=E&xtended Texts];
+                      RunObject=Page 391;
+                      RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
+                      RunPageLink=Table Name=CONST(G/L Account),
+                                  No.=FIELD(No.);
+                      Image=Text }
+      { 5157826 ;2   ;Action    ;
+                      CaptionML=[DEU=Liquidität;
+                                 ENU=Receivables-Payables];
+                      RunObject=Page 159;
+                      Image=ReceivablesPayables }
+      { 5157825 ;2   ;Action    ;
+                      CaptionML=[DEU=Verwendungsübersicht;
+                                 ENU=Where-Used List];
+                      Image=Track;
+                      OnAction=VAR
+                                 CalcGLAccWhereUsed@5157802 : Codeunit 100;
+                               BEGIN
+                                 CalcGLAccWhereUsed.CheckGLAcc("No.");
+                               END;
+                                }
+      { 5157824 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Saldo;
+                                 ENU=&Balance] }
+      { 5157823 ;2   ;Action    ;
+                      CaptionML=[DEU=Sachk&ontensaldo;
+                                 ENU=G/L &Account Balance];
+                      RunObject=Page 415;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Business Unit Filter=FIELD(Business Unit Filter);
+                      Promoted=Yes;
+                      Image=GLAccountBalance;
+                      PromotedCategory=Process }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=&Saldo;
+                                 ENU=G/L &Balance];
+                      RunObject=Page 414;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      Image=GLBalance;
+                      PromotedCategory=Process }
+      { 5157821 ;2   ;Action    ;
+                      CaptionML=[DEU=Saldo nach &Dimension;
+                                 ENU=G/L Balance by &Dimension];
+                      RunObject=Page 408;
+                      Promoted=Yes;
+                      Image=GLBalanceDimension;
+                      PromotedCategory=Process }
+      { 5157820 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5157819 ;1   ;Action    ;
+                      CaptionML=[DEU=Rohbilanz;
+                                 ENU=Trial Balance];
+                      RunObject=Report 6;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5157818 ;1   ;Action    ;
+                      CaptionML=[DEU=Rohbilanz nach Periode;
+                                 ENU=Trial Balance by Period];
+                      RunObject=Report 38;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5157817 ;1   ;Action    ;
+                      CaptionML=[DEU=Sachkonto - Kontoblatt;
+                                 ENU=Detail Trial Balance];
+                      RunObject=Report 4;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5157816 ;1   ;Action    ;
+                      CaptionML=[DEU=Fibujournal;
+                                 ENU=G/L Register];
+                      RunObject=Report 3;
+                      Promoted=Yes;
+                      Image=GLRegisters;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5157835;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157834;1;Group     ;
+                IndentationColumnName=NameIndent;
+                IndentationControls=Name;
+                GroupType=Repeater }
+
+    { 5157833;2;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=NameEmphasize }
+
+    { 5157832;2;Field     ;
+                SourceExpr=Name;
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=NameEmphasize }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Income/Balance";
+                Editable=FALSE }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Account Type";
+                Editable=FALSE }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Account Group 1";
+                CaptionClass='5157850,1' }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Account Group 2";
+                CaptionClass='5157850,2' }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Account Group 3";
+                CaptionClass='5157850,3' }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Account Group 4";
+                CaptionClass='5157850,4' }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Acc. Schedule Name 1" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Acc. Schedule Line 1" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Acc. Schedule Name 2" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Acc. Schedule Line 2" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Acc. Schedule Name 3" }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Acc. Schedule Line 3" }
+
+    { 5157839;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157838;1;Part      ;
+                SubPageLink=Table ID=CONST(15),
+                            No.=FIELD(No.);
+                PagePartID=Page9083;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5157837;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157836;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      NameEmphasize@5157802 : Boolean INDATASET;
+      NameIndent@5157803 : Integer INDATASET;
+
+    PROCEDURE SetSelection@5157804(VAR GLAcc@5157802 : Record 15);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(GLAcc);
+    END;
+
+    PROCEDURE GetSelectionFilter@5157803() : Code[80];
+    VAR
+      GLAcc@5157807 : Record 15;
+      FirstAcc@5157806 : Text[20];
+      LastAcc@5157805 : Text[20];
+      SelectionFilter@5157804 : Code[80];
+      GLAccCount@5157803 : Integer;
+      More@5157802 : Boolean;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(GLAcc);
+      GLAcc.SETCURRENTKEY("No.");
+      GLAccCount := GLAcc.COUNT;
+      IF GLAccCount > 0 THEN BEGIN
+        GLAcc.FINDSET;
+        WHILE GLAccCount > 0 DO BEGIN
+          GLAccCount := GLAccCount - 1;
+          GLAcc.MARKEDONLY(FALSE);
+          FirstAcc := GLAcc."No.";
+          LastAcc := FirstAcc;
+          More := GLAccCount > 0;
+          WHILE More DO
+            IF GLAcc.NEXT = 0 THEN
+              More := FALSE
+            ELSE
+              IF NOT GLAcc.MARK THEN
+                More := FALSE
+              ELSE BEGIN
+                LastAcc := GLAcc."No.";
+                GLAccCount := GLAccCount - 1;
+                IF GLAccCount = 0 THEN
+                  More := FALSE;
+              END;
+          IF SelectionFilter <> '' THEN
+            SelectionFilter := SelectionFilter + '|';
+          IF FirstAcc = LastAcc THEN
+            SelectionFilter := SelectionFilter + FirstAcc
+          ELSE
+            SelectionFilter := SelectionFilter + FirstAcc + '..' + LastAcc;
+          IF GLAccCount > 0 THEN BEGIN
+            GLAcc.MARKEDONLY(TRUE);
+            GLAcc.NEXT;
+          END;
+        END;
+      END;
+      EXIT(SelectionFilter);
+    END;
+
+    LOCAL PROCEDURE NameOnFormat@5157802();
+    BEGIN
+      NameIndent := Indentation;
+      NameEmphasize := "Account Type" <> "Account Type"::Posting;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,147 @@
+﻿OBJECT Table 5407558 Webshop Daily Sales Price
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Webshop Channel Code,Item No.,Item Variant,Sales Code;
+    OnInsert=BEGIN
+               "Calculate Date" := CURRENTDATETIME;
+             END;
+
+    OnModify=BEGIN
+               "Calculate Date" := CURRENTDATETIME;
+             END;
+
+    CaptionML=[DEU=Webshop Verkaufspreis;
+               ENU=E-Commerce Daily Sales Price];
+    LookupPageID=Page5407580;
+    DrillDownPageID=Page5407580;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code] }
+    { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 3   ;   ;Item Variant        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ItemVariant_LT@5079200 : Record 5401;
+                                                              BEGIN
+                                                                IF ItemVariant_LT.GET("Item No.","Item Variant") THEN BEGIN
+                                                                  "Size Run" := ItemVariant_LT."Size Run";
+                                                                  Size := ItemVariant_LT.Size;
+                                                                  Colour := ItemVariant_LT.Colour;
+                                                                END ELSE BEGIN
+                                                                  "Size Run" := '';
+                                                                  Size := '';
+                                                                  Colour := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=DEU=Artikelvariante }
+    { 4   ;   ;Sales Type          ;Option        ;CaptionML=[DEU=Verkaufsart;
+                                                              ENU=Sales Type];
+                                                   OptionCaptionML=[DEU=Debitor,Debitorenpreisgruppe,Alle Debitoren,Kampagne;
+                                                                    ENU=Customer,Customer Price Group,All Customers,Campaign];
+                                                   OptionString=Customer,Customer Price Group,All Customers,Campaign }
+    { 5   ;   ;Sales Code          ;Code20        ;TableRelation=IF (Sales Type=CONST(Customer Price Group)) "Customer Price Group"
+                                                                 ELSE IF (Sales Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Sales Type=CONST(Campaign)) Campaign;
+                                                   CaptionML=[DEU=Verkaufscode;
+                                                              ENU=Sales Code] }
+    { 6   ;   ;Size Run            ;Code10        ;TableRelation=IF (Item No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.))
+                                                                 ELSE IF (Item No.=FILTER('')) "Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 7   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 8   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 20.10.15 Code10 => Code35 }
+    { 9   ;   ;Calculate Date      ;DateTime      ;CaptionML=[DEU=Berechnungsdatum;
+                                                              ENU=Calculate Date] }
+    { 10  ;   ;Current Unit Price  ;Decimal       ;CaptionML=[DEU=Aktueller Verkaufspreis;
+                                                              ENU=Current Unit Price];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 11  ;   ;Old Unit Price      ;Decimal       ;CaptionML=[DEU=Alter Verkaufspreis;
+                                                              ENU=Old Unit Price];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 12  ;   ;Current Label Price ;Decimal       ;CaptionML=[DEU=Aktueller Etikettenpreis;
+                                                              ENU=Current Label Price];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 13  ;   ;Old Label Price     ;Decimal       ;CaptionML=[DEU=Alter Etikettenpreis;
+                                                              ENU=Old Label Price];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 14  ;   ;Currency            ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währung;
+                                                              ENU=Currency] }
+    { 15  ;   ;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig.;ENU=No. 2 is not unique.';
+                                                              BEGIN
+                                                                // Fashion..
+                                                                IF "Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
+                                                                    VALIDATE("Item No.",Item_LT."No.");
+                                                                  END ELSE
+                                                                    ERROR(Text001_L);
+                                                                END;
+                                                                // ..Fashion
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              // Fashion..
+                                                              Item_LT.RESET;
+                                                              IF "Item No." <> ''  THEN
+                                                                Item_LT.GET("Item No.");
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Item No. 2",Item_LT."No. 2");
+                                                              END;
+                                                              // ..Fashion
+                                                            END;
+
+                                                   CaptionML=[DEU=Nr. 2;
+                                                              ENU=No. 2] }
+    { 16  ;   ;Price Includes VAT  ;Boolean       ;CaptionML=[DEU=VK-Preis inkl. MwSt.;
+                                                              ENU=Price Includes VAT];
+                                                   Description=BEDAV SF 16.02.16 }
+  }
+  KEYS
+  {
+    {    ;Webshop Channel Code,Item No.,Item Variant,Sales Type,Sales Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV SF 16.02.16 new field Price Includes VAT
+    }
+    END.
+  }
+}
+

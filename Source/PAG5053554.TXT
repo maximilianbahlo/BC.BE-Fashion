@@ -1,0 +1,94 @@
+﻿OBJECT Page 5053554 Data Transfer XML Archive Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=XML-Datentransferarchiv Karte;
+               ENU=Data Transfer XML Archive Card;
+               ESP=la transferencia de datos XML Archivo Mapa;
+               FRA=données XML transfert Archive Carte;
+               ITA=il trasferimento di dati XML Archive Mappa;
+               DES=XML-Datentransferarchiv Karte;
+               DEA=XML-Datentransferarchiv Karte];
+    SourceTable=Table5053551;
+    PageType=Card;
+    OnAfterGetRecord=BEGIN
+                       CurrPage.XmlContentSubPage.PAGE.Initialize(Rec);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Receipt Line No." }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Receipt Date" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Receipt Time" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Record Type ID" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="POS Document No." }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Archived at" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Archived Time" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Error Message" }
+
+    { 1117300015;1;Part   ;
+                Name=XmlContentSubPage;
+                CaptionML=[DEU=Inhalt;
+                           ENU=Daten;
+                           ESP=contenido;
+                           FRA=content;
+                           ITA=contenuto;
+                           DES=Inhalt;
+                           DEA=Inhalt];
+                PagePartID=Page5053555;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

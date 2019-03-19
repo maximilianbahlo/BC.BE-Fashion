@@ -1,0 +1,44 @@
+﻿OBJECT Codeunit 5407702 EDI Import Start Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            EDISetup_LT@71500 : Record 5079440;
+            INPRICATHeader_LT@72304 : Record 5079450;
+            INORDRSPHeader_LT@72305 : Record 5079469;
+            INDESADVHeader_LT@72306 : Record 5079481;
+            ININVOICHeader_LT@72307 : Record 5079475;
+            EDIMgt_LC@71501 : Codeunit 5079459;
+            INPRICATMgt_LC@72300 : Codeunit 5079464;
+            INORDRSPMgt_LC@72301 : Codeunit 5079466;
+            INDESADVMgt_LC@72302 : Codeunit 5079467;
+            ININVOICMgt_LC@72303 : Codeunit 5079468;
+          BEGIN
+            EDISetup_LT.GET;
+
+            // 0. Import der EDI Nachrichten
+            EDIMgt_LC.StartEdiProcessMgt(DATABASE::"EDI File Browser",'',0,TRUE,TRUE);
+
+            // 1. Stapelverarbeitung für bereits importierte und stehen gebliebene Nachrichten
+            // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."PRICAT Message Name",TRUE,TRUE);
+            // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDRSP Message name",TRUE,TRUE);
+            // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."DESADV Message name",TRUE,TRUE);
+            // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."INVOIC Message name",TRUE,TRUE);
+            // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDERS Message name",TRUE,TRUE);
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

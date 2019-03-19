@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,OPP11.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,12 @@
     ModifyAllowed=No;
     SourceTable=Table297;
     PageType=Document;
+    OnOpenPage=BEGIN
+                 // gbedv VAL ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv VAL ------------------------------------------------- END
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -127,6 +133,17 @@
                                  Navigate;
                                END;
                                 }
+      { 5157803 ;1   ;Separator  }
+      { 5157802 ;1   ;Action    ;
+                      Name=CancelReminder;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mahnung annullieren;
+                                 ENU=Cancel Reminder];
+                      Promoted=Yes;
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=CancelledEntries;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -217,6 +234,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Printed" }
 
+    { 5157804;2;Field     ;
+                SourceExpr="Salesperson Code";
+                Visible=OPplusVALEnabled;
+                Enabled=OPplusVALEnabled }
+
     { 29  ;1   ;Part      ;
                 Name=ReminderLines;
                 ApplicationArea=#Basic,#Suite;
@@ -304,8 +326,33 @@
       IssuedReminderHeader@1000 : Record 297;
       CurrExchRate@1001 : Record 330;
       ChangeExchangeRate@1002 : Page 511;
+      "+++OPplus+++"@5157803 : Integer;
+      OPplusVALEnabled@5157802 : Boolean INDATASET;
+
+    PROCEDURE "++++OPplus++++"@5157802();
+    BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      // gbedv VAL -------------------------------------------------- BEGIN
+      OPplusVALEnabled := OPPLicenseInfo.IsVaL;
+      // gbedv VAL -------------------------------------------------- END
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  24.11.17   Views and Lists
+                      - New Action Button
+      -----------------------------------------------------
+    }
     END.
   }
 }

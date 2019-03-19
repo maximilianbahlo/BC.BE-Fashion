@@ -1,0 +1,212 @@
+﻿OBJECT Page 5483211 Installment Plan
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00,INS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ratenzahlungsplan;
+               ENU=Installment Plan];
+    SourceTable=Table5483210;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 PostingDate := TODAY;
+                 CASE "Source Table" OF
+                   21:
+                     BEGIN
+                       IF "Entry Entry No." <> 0 THEN
+                         IF CLEntry.GET("Entry Entry No.") THEN
+                           PostingDate := CLEntry."Posting Date";
+                     END;
+                   25:
+                     BEGIN
+                       IF "Entry Entry No." <> 0 THEN
+                         IF VLEntry.GET("Entry Entry No.") THEN
+                           PostingDate := VLEntry."Posting Date";
+                     END;
+                   36:
+                     BEGIN
+                       IF "Entry Entry No." <> 0 THEN
+                         IF SalesHeader.GET("Document Type","Document No.") THEN
+                           PostingDate := SalesHeader."Posting Date";
+                     END;
+                   38:
+                     BEGIN
+                       IF "Entry Entry No." <> 0 THEN
+                         IF PurchHeader.GET("Document Type","Document No.") THEN
+                           PostingDate := PurchHeader."Posting Date";
+                     END;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157825 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157824 ;1   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=&Buchen;
+                                 ENU=&Post];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Post;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF PostingDate = 0D THEN
+                                   ERROR(PostingDateErr);
+                                 INSTools.PostInstallment(Rec,PostingDate);
+                               END;
+                                }
+      { 5157823 ;1   ;Action    ;
+                      CaptionML=[DEU=Vorlage anwenden;
+                                 ENU=Use Template];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyTemplate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 INSTools.UseTemplate(Rec);
+                               END;
+                                }
+      { 5157814 ;1   ;Action    ;
+                      CaptionML=[DEU=Rest in Zeile übernehmen;
+                                 ENU=Take rest in line];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AllocatedCapacity;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 INSTools.TakeRestInLine(Rec);
+                               END;
+                                }
+      { 5157826 ;1   ;Action    ;
+                      CaptionML=[DEU=Rest in Zeile addieren;
+                                 ENU=Add rest to line];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 INSTools.AddRestToLine(Rec);
+                               END;
+                                }
+      { 5157813 ;1   ;Action    ;
+                      CaptionML=[DEU=Nur Offene Positionen;
+                                 ENU=Only Open Entries];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GETFILTER(Posted) <> '' THEN
+                                   SETRANGE(Posted)
+                                 ELSE
+                                   SETRANGE(Posted,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157822;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157821;1;Group     ;
+                CaptionML=[DEU=Buchungsinformationen;
+                           ENU=Posting Information];
+                GroupType=Group }
+
+    { 5157820;2;Field     ;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date];
+                SourceExpr=PostingDate }
+
+    { 5157819;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Due Date" }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Rate of Amount" }
+
+    { 5157816;2;Field     ;
+                SourceExpr=Amount }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 5157812;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157809;2;Field     ;
+                SourceExpr=Posted }
+
+    { 5157808;2;Field     ;
+                SourceExpr=Reversed }
+
+    { 5157807;1;Group      }
+
+    { 5157806;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157805;3;Group     ;
+                CaptionML=[DEU=Restbetrag;
+                           ENU=Remaining Amount] }
+
+    { 5157804;4;Field     ;
+                SourceExpr=FORMAT("Remaining Amount",0,'<Sign><Integer Thousand><Decimals,3>');
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157811;3;Group     ;
+                CaptionML=[DEU=Restprozent;
+                           ENU=Remaining Percent];
+                GroupType=Group }
+
+    { 5157810;4;Field     ;
+                SourceExpr=FORMAT("Remaining Percent",0,'<Sign><Integer Thousand><Decimals,3>');
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157803;3;Group     ;
+                CaptionML=[DEU=Gesamtbetrag;
+                           ENU=Total Amount] }
+
+    { 5157802;4;Field     ;
+                SourceExpr=FORMAT("Total Amount",0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      INSTools@5157807 : Codeunit 5483207;
+      PostingDate@5157806 : Date;
+      CLEntry@5157805 : Record 21;
+      VLEntry@5157804 : Record 25;
+      SalesHeader@5157803 : Record 36;
+      PurchHeader@5157802 : Record 38;
+      PostingDateErr@5157808 : TextConst 'DEU=Sie müssen ein Buchungsdatum angeben.;ENU=You have to enter a posting date.';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

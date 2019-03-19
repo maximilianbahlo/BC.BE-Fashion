@@ -1,0 +1,83 @@
+﻿OBJECT Table 5079265 Opening Times
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Location Code;
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Öffnungszeiten;
+               ENU=Opening Times];
+    LookupPageID=Page5079265;
+    DrillDownPageID=Page5079265;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 2   ;   ;Weekday             ;Option        ;CaptionML=[DEU=Wochentag;
+                                                              ENU=Weekday];
+                                                   OptionCaptionML=[DEU=Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag;
+                                                                    ENU=Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday];
+                                                   OptionString=Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday }
+    { 3   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 4   ;   ;Open from           ;Time          ;OnValidate=BEGIN
+                                                                CalculateHours();
+                                                              END;
+
+                                                   CaptionML=[DEU=Geöffnet von;
+                                                              ENU=Open from] }
+    { 5   ;   ;Open till           ;Time          ;OnValidate=BEGIN
+                                                                CalculateHours();
+                                                              END;
+
+                                                   CaptionML=[DEU=Geöffnet bis;
+                                                              ENU=Open till] }
+    { 6   ;   ;Open from (2)       ;Time          ;OnValidate=BEGIN
+                                                                CalculateHours();
+                                                              END;
+
+                                                   CaptionML=[DEU=Geöffnet von (2);
+                                                              ENU=Open from (2)] }
+    { 7   ;   ;Open till (2)       ;Time          ;OnValidate=BEGIN
+                                                                CalculateHours();
+                                                              END;
+
+                                                   CaptionML=[DEU=Geöffnet bis (2);
+                                                              ENU=Open till (2)] }
+    { 10  ;   ;Hours               ;Decimal       ;CaptionML=[DEU=Stunden;
+                                                              ENU=Hours] }
+  }
+  KEYS
+  {
+    {    ;Location Code,Start Date,Weekday        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename is not allowed.';
+
+    PROCEDURE CalculateHours@5079200();
+    BEGIN
+      Hours := 0;
+      IF ("Open from" <> 0T) AND ("Open till" <> 0T) THEN
+        Hours := ROUND(("Open till" - "Open from") / 3600000);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

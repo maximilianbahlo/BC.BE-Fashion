@@ -1,0 +1,86 @@
+﻿OBJECT Page 5407564 Webshop Categories Ass. Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopkategorien zugeordnet Sub;
+               ENU=Webshop Categories Assigned Sub];
+    SourceTable=Table5407547;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 50002   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50003   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeilen;
+                                 ENU=Lines] }
+      { 50004   ;2   ;Action    ;
+                      CaptionML=[DEU=Kopiere Eigenschaften an Artikelauswahlen;
+                                 ENU=Copy to Item Selections];
+                      Image=Copy;
+                      OnAction=VAR
+                                 WebshopCategoryAssigned_LT@50000 : Record 5407547;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(WebshopCategoryAssigned_LT);
+                                 CopyCategeorieToItems(WebshopCategoryAssigned_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079206;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079205;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Webshop Channel Code";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Webshop Category Code" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Main Category" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Description;
+                OnLookup=VAR
+                           WebshopTextMgt_LC@50001 : Codeunit 5407544;
+                           WebshopCategory_LT@50002 : Record 5407546;
+                         BEGIN
+                           WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Webshop Category",
+                                                                      "Webshop Channel Code",
+                                                                      "Webshop Category Code",
+                                                                      '',
+                                                                      '',
+                                                                      TRUE,
+                                                                      FALSE,
+                                                                      WebshopCategory_LT.FIELDNO(Description));
+                         END;
+                          }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Webshop Category Path";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP10.00,FN9.01;
   }
   PROPERTIES
   {
@@ -81,6 +81,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Scheme" }
 
+    { 5157802;2;Field     ;
+                SourceExpr="Default Length Branch Code" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Default Length Account No." }
+
+    { 5157804;2;Field     ;
+                SourceExpr="ISO Bank Code" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -98,7 +107,38 @@
   CODE
   {
 
+    PROCEDURE GetSelectionFilter_FN@5079201() : Text;
+    VAR
+      CountryRegion_LT@5079201 : Record 9;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
     BEGIN
+      // BEDAV CLI 03.08.15..
+      CurrPage.SETSELECTIONFILTER(CountryRegion_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForCountryRegionCode_FN(CountryRegion_LT));
+      // ..BEDAV CLI 03.08.15
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.02.13   OPplus Granule
+                      - New Field added
+      -----------------------------------------------------
+      Fashion
+      BEDAV CLI 17.12.15 Fkt. GetSelectionFilter_FN
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.02.13   OPplus Granule
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

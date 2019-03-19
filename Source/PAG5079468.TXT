@@ -1,0 +1,224 @@
+﻿OBJECT Page 5079468 IN SLSRPT Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079461;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 5079206 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079205 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fun&ktion;
+                                 ENU=Fun&ction] }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Setze ignoriere Zeile (Auswahl);
+                                 ENU=Set ignore Line (Selection)];
+                      Image=Approve;
+                      OnAction=VAR
+                                 INSLSRPTLine_LT@71000 : Record 5079461;
+                                 INSLSRPTMgt_LC@5079200 : Codeunit 5079462;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INSLSRPTLine_LT);
+                                 INSLSRPTMgt_LC.SetIgnoreLine(INSLSRPTLine_LT,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Entferne ignoriere Zeile (Auswahl);
+                                 ENU=Reset ignore Line (Selection)];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 INSLSRPTLine_LT@71001 : Record 5079461;
+                                 INSLSRPTMgt_LC@5079200 : Codeunit 5079462;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INSLSRPTLine_LT);
+                                 INSLSRPTMgt_LC.SetIgnoreLine(INSLSRPTLine_LT,FALSE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=EAN ändern;
+                                 ENU=Change EAN];
+                      Image=Edit;
+                      OnAction=VAR
+                                 INSLSRPTMgt_LC@5079200 : Codeunit 5079462;
+                                 INSLSRPTLine_LT@71000 : Record 5079461;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INSLSRPTLine_LT);
+                                 INSLSRPTMgt_LC.UpdateEAN(INSLSRPTLine_LT);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Setze kein VK-Preis (Auswahl);
+                                 ENU=Set no Unit Price (Selection)];
+                      Image=Approve;
+                      OnAction=VAR
+                                 INSLSRPTLine_LT@71000 : Record 5079461;
+                                 INSLSRPTMgt_LC@5079200 : Codeunit 5079462;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INSLSRPTLine_LT);
+                                 INSLSRPTMgt_LC.SetNoUnitPrice(INSLSRPTLine_LT,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=Entferne kein VK-Preis (Auswahl);
+                                 ENU=Reset no Unit Price (Selection)];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 INSLSRPTLine_LT@71001 : Record 5079461;
+                                 INSLSRPTMgt_LC@5079200 : Codeunit 5079462;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INSLSRPTLine_LT);
+                                 INSLSRPTMgt_LC.SetNoUnitPrice(INSLSRPTLine_LT,FALSE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=EANs;
+                                 ENU=EANs];
+                      RunObject=Page 5079221;
+                      RunPageLink=Item No.=FIELD("Item No. (internal)"),
+                                  Variant Code=FIELD("Variant Code (internal)") }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="No Unit Price" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Sales Period Beginning (int.)" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Sales Period End (internal)" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Unit Price" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Sales Quantity (internal)" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Line Amount" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Real. Gross Sales Price (int.)" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Real. Gross Sales Price VAT %";
+                Visible=FALSE }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Realized Sales Price (int.)" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Original Sales Price (int.)" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="GLN Point of Sale" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Sales Period Beginning" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Sales Period End" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Position No." }
+
+    { 1117300024;2;Field  ;
+                SourceExpr=EAN }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Origin EAN" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Customer Item No." }
+
+    { 1117300030;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300032;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Sales Quantity" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Unit of Measure" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Realized Sales Price" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Original Sales Price" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Sales Slip No." }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Time (Sales Slip)" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Customer No." }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Reduction Type" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 01.02.2017 : Int. Felder eingeblendet
+    }
+    END.
+  }
+}
+

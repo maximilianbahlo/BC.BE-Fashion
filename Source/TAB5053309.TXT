@@ -1,0 +1,107 @@
+﻿OBJECT Table 5053309 Customer to Receipt Protocol
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kundennummer Protokoll;
+               ENU=Customer to Receipt Protocol;
+               ESP=Protocolo cliente a recibo;
+               FRA=Protocole client à bon;
+               ITA=Protocollo cliente-scontrino;
+               DES=Kundennummer Protokoll;
+               DEA=Kundennummer Protokoll];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code20        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code20        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Process No.         ;Integer       ;CaptionML=[DEU=Kassenvorgangnr.;
+                                                              ENU=Process No.;
+                                                              ESP=Nº proceso;
+                                                              FRA=Nº processus;
+                                                              ITA=Num. processo;
+                                                              DES=Kassenvorgangnr.;
+                                                              DEA=Kassenvorgangnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Scanfield           ;Code20        ;CaptionML=[DEU=Scanfeld;
+                                                              ENU=Scanfield;
+                                                              ESP=Escanear campo;
+                                                              FRA=Champ lecture;
+                                                              ITA=Campo scansione;
+                                                              DES=Scanfeld;
+                                                              DEA=Scanfeld] }
+    { 6   ;   ;Cust No.            ;Code20        ;CaptionML=[DEU=Kundennummer;
+                                                              ENU=Customer No.;
+                                                              ESP=Nº cliente;
+                                                              FRA=Nº client;
+                                                              ITA=Num. cliente;
+                                                              DES=Kundennummer;
+                                                              DEA=Kundennummer] }
+    { 7   ;   ;Cont No.            ;Code20        ;CaptionML=[DEU=Kontaktnr.;
+                                                              ENU=Contact No.;
+                                                              ESP=Nº contacto;
+                                                              FRA=Nº contact;
+                                                              ITA=Contatto num.;
+                                                              DES=Kontaktnr.;
+                                                              DEA=Kontaktnr.] }
+    { 8   ;   ;Serv Card No.       ;Code20        ;CaptionML=[DEU=Service Kartennummer;
+                                                              ENU=Service Card No.;
+                                                              ESP=Nº tarjeta servicio;
+                                                              FRA=Nº carte service;
+                                                              ITA=Num. carta servizi;
+                                                              DES=Service Kartennummer;
+                                                              DEA=Service Kartennummer] }
+    { 9   ;   ;User ID             ;Code20         }
+    { 10  ;   ;Date                ;Date          ;CaptionML=[DEU=" Datum";
+                                                              ENU=Date;
+                                                              ESP=Fecha;
+                                                              FRA=Date;
+                                                              ITA=Data;
+                                                              DES=" Datum";
+                                                              DEA=" Datum"] }
+    { 11  ;   ;Time                ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Zeit;
+                                                              DEA=Zeit] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Process No.,Receipt No.    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

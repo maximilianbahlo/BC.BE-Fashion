@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00;
   }
   PROPERTIES
   {
@@ -63,6 +63,9 @@
           CreateAndSendNotification(SalesHeader.RECORDID,AdditionalContextId,'');
           SalesHeader.OnCustomerCreditLimitExceeded;
         END;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OnCustomerCreditLimitCheckHead(SalesHeader);
+      // gbedv EXT ------------------------------------------------- END
     END;
 
     [External]
@@ -85,6 +88,9 @@
           CreateAndSendNotification(SalesHeader.RECORDID,AdditionalContextId,'');
           SalesHeader.OnCustomerCreditLimitExceeded;
         END;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OnCustomerCreditLimitCheckLine(SalesLine);
+      // gbedv EXT ------------------------------------------------- END
     END;
 
     [External]
@@ -238,7 +244,30 @@
     BEGIN
     END;
 
+    LOCAL PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnCustomerCreditLimitCheckLine@5157803(SalesLine@5157802 : Record 37);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnCustomerCreditLimitCheckHead@5157804(SalesHeader@5157802 : Record 36);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  24.11.17   Extended Application (Extension)
+      -----------------------------------------------------
+    }
     END.
   }
 }

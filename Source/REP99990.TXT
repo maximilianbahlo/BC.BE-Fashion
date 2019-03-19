@@ -1,0 +1,153 @@
+﻿OBJECT Report 99990 Create In-Season Item Tracking
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.06.16;
+    Time=11:12:36;
+    Version List=TRACK;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  Dialog_GC.OPEN('#1####################\' +
+                                 '#2####################');
+                END;
+
+    OnPostReport=BEGIN
+                   Dialog_GC.CLOSE;
+                 END;
+
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;ItemLedger_DE     ;
+               DataItemTable=Table32;
+               DataItemTableView=SORTING(Entry No.);
+               OnPreDataItem=BEGIN
+                               //CurrReport.BREAK; //jetzt nicht
+
+                               Counter_G := 0;
+                               Dialog_GC.UPDATE(1,TABLENAME);
+                               Dialog_GC.UPDATE(2,Counter_G);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  InSeasonItemTracking_LT@1117300000 : Record 5407605;
+                                  Location_LT@1117300004 : Record 14;
+                                  Item_LT@1117300005 : Record 27;
+                                  CurrentCalendarWeek_L@1117300001 : Integer;
+                                  CurrentYear_L@1117300002 : Integer;
+                                  IsBranch_L@1117300003 : Boolean;
+                                BEGIN
+                                  Counter_G += 1;
+                                  IF Quantity <> 0 THEN BEGIN
+                                    InSeasonItemTracking_LT.LOCKTABLE;
+                                    CLEAR(CurrentCalendarWeek_L);
+                                    CLEAR(CurrentYear_L);
+                                    CurrentCalendarWeek_L := DATE2DWY("Posting Date",2);
+                                    CurrentYear_L := DATE2DWY("Posting Date",3);
+                                    IF NOT InSeasonItemTracking_LT.GET("Item No.",Colour,
+                                                                       CurrentYear_L,CurrentCalendarWeek_L,"Location Code")
+                                    THEN BEGIN
+                                      CLEAR(IsBranch_L);
+                                      Location_LT.RESET;
+                                      IF ("Location Code" <> '') AND
+                                         Location_LT.GET("Location Code")
+                                      THEN BEGIN
+                                        IF (NOT Location_LT."Use As In-Transit") AND
+                                           (NOT Location_LT."Main Warehouse") AND
+                                           (NOT Location_LT."Advice Location") //AND
+                                        //   (NOT Location_LT."Quality Mgt. Location")
+                                        THEN
+                                          IsBranch_L := TRUE;
+                                      END;
+                                      Item_LT.GET(ItemLedger_DE."Item No.");
+                                      InSeasonItemTracking_LT.INIT;
+                                      InSeasonItemTracking_LT."Item No." := "Item No.";
+                                      InSeasonItemTracking_LT."Colour Code" := Colour;
+                                      InSeasonItemTracking_LT."Item Category Code" := Item_LT."Item Category Code";
+                                      InSeasonItemTracking_LT."Location Code" := "Location Code";
+                                      InSeasonItemTracking_LT."Is Branch" := IsBranch_L;
+                                      InSeasonItemTracking_LT.Year := CurrentYear_L;
+                                      InSeasonItemTracking_LT."Calendar Week" := CurrentCalendarWeek_L;
+                                      InSeasonItemTracking_LT."Swimming Goods" := Location_LT."Advice Location";
+                                      InSeasonItemTracking_LT."From Date" := DWY2DATE(1,CurrentCalendarWeek_L,CurrentYear_L);
+                                      InSeasonItemTracking_LT."To Date" := DWY2DATE(7,CurrentCalendarWeek_L,CurrentYear_L);
+                                      InSeasonItemTracking_LT."Inventory Modification" := Quantity;
+                                      CASE "Entry Type" OF
+                                        "Entry Type"::Sale:
+                                          InSeasonItemTracking_LT."Sales Quantity" := -Quantity;
+                                        "Entry Type"::Purchase:
+                                          InSeasonItemTracking_LT."Purchase Quantity" := Quantity;
+                                        "Entry Type"::"Positive Adjmt.":
+                                          InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := Quantity;
+                                        "Entry Type"::"Negative Adjmt.":
+                                          InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := -Quantity;
+                                        "Entry Type"::Transfer:
+                                          BEGIN
+                                            IF Quantity > 0 THEN
+                                              InSeasonItemTracking_LT."Transfer Receipt Qty." := Quantity;
+                                          END;
+                                      END;
+                                      InSeasonItemTracking_LT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+                                      InSeasonItemTracking_LT.INSERT;
+                                    END ELSE BEGIN
+                                      InSeasonItemTracking_LT."Inventory Modification" := InSeasonItemTracking_LT."Inventory Modification" +
+                                                                                          Quantity;
+                                      CASE "Entry Type" OF
+                                        "Entry Type"::Sale:
+                                          InSeasonItemTracking_LT."Sales Quantity" := InSeasonItemTracking_LT."Sales Quantity"+ (-Quantity);
+                                        "Entry Type"::Purchase:
+                                          InSeasonItemTracking_LT."Purchase Quantity" := InSeasonItemTracking_LT."Purchase Quantity" + Quantity;
+                                        "Entry Type"::"Positive Adjmt.":
+                                          InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := InSeasonItemTracking_LT."Pos. Adjmt. Quantity" +
+                                                                                            Quantity;
+                                        "Entry Type"::"Negative Adjmt.":
+                                          InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := InSeasonItemTracking_LT."Neg. Adjmt. Quantity" +
+                                                                                            (-Quantity);
+                                        "Entry Type"::Transfer:
+                                          BEGIN
+                                            IF Quantity > 0 THEN
+                                              InSeasonItemTracking_LT."Transfer Receipt Qty." := InSeasonItemTracking_LT."Transfer Receipt Qty." +
+                                                                                                 Quantity;
+                                          END;
+                                      END;
+                                      InSeasonItemTracking_LT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+                                      InSeasonItemTracking_LT.MODIFY;
+                                    END;
+                                  END;
+                                  IF Counter_G MOD 1000 = 0 THEN BEGIN
+                                    Dialog_GC.UPDATE(2,Counter_G);
+                                    COMMIT;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Dialog_GC@1117300000 : Dialog;
+      Counter_G@1117300001 : Integer;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+
