@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -242,13 +242,6 @@
       END ELSE
         BOMHeader.TESTFIELD(Status,BOMHeader.Status::Certified);
 
-      // Fashion...
-      ProdBOMLine[Level].SETRANGE("Model No.",ProdOrderLine."Item No.");
-      ProdBOMLine[Level].SETRANGE("Model Variant",ProdOrderLine."Variant Code");
-      ProdBOMLine[Level].SETRANGE("Model Size Run",ProdOrderLine."Size Run");
-      ProdBOMLine[Level].SETRANGE("Model Size",ProdOrderLine.Size);
-      ProdBOMLine[Level].SETRANGE("Model Colour",ProdOrderLine.Colour);
-      // ...Fashion
       ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
       ProdBOMLine[Level].SETRANGE("Version Code",VersionCode);
       ProdBOMLine[Level].SETFILTER("Starting Date",'%1|..%2',0D,ProdOrderLine."Starting Date");
@@ -308,8 +301,7 @@
                     ProdOrderComp."Prod. Order Line No." := ProdOrderLine."Line No.";
                     ProdOrderComp."Line No." := NextProdOrderCompLineNo;
                     ProdOrderComp.VALIDATE("Item No.",ProdBOMLine[Level]."No.");
-                    // Fashion: ProdOrderComp."Variant Code" := ProdBOMLine[Level]."Variant Code";
-                    ProdOrderComp.VALIDATE("Variant Code",ProdBOMLine[Level]."Variant Code");  // Fashion
+                    ProdOrderComp."Variant Code" := ProdBOMLine[Level]."Variant Code";
                     ProdOrderComp."Location Code" := SKU."Components at Location";
                     ProdOrderComp."Bin Code" := GetDefaultBin;
                     ProdOrderComp.Description := ProdBOMLine[Level].Description;
@@ -326,12 +318,6 @@
                     ProdOrderComp.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
                     ProdOrderComp.VALIDATE("Scrap %",ProdBOMLine[Level]."Scrap %");
                     ProdOrderComp.VALIDATE("Calculation Formula",ProdBOMLine[Level]."Calculation Formula");
-                    // Fashion...
-                    ProdOrderComp."Variant Code" := ProdBOMLine[Level]."Variant Code";
-                    ProdOrderComp."Size Run" := ProdBOMLine[Level]."Ingredient Size Run";
-                    ProdOrderComp.Size := ProdBOMLine[Level]."Ingredient Size";
-                    ProdOrderComp.Colour := ProdBOMLine[Level]."Ingredient Colour";
-                    // ...Fashion
 
                     GetPlanningParameters.AtSKU(
                       ComponentSKU,ProdOrderComp."Item No.",
@@ -821,15 +807,17 @@
     BEGIN
       IF ParentBinCode <> '' THEN
         ProdOrderLine.VALIDATE("Bin Code",ParentBinCode)
-      ELSE BEGIN
-        FromProdBinCode := '';
-        IF Location.GET(ParentLocationCode) THEN
-          FromProdBinCode := Location."From-Production Bin Code";
-        IF FromProdBinCode <> '' THEN
-          ProdOrderLine.VALIDATE("Bin Code",FromProdBinCode)
-        ELSE
-          ProdOrderLine.VALIDATE("Location Code");
-      END;
+      ELSE
+        IF ProdOrderLine."Bin Code" = '' THEN BEGIN
+          IF Location.GET(ParentLocationCode) THEN
+            FromProdBinCode := Location."From-Production Bin Code";
+          IF FromProdBinCode <> '' THEN
+            ProdOrderLine.VALIDATE("Bin Code",FromProdBinCode)
+          ELSE
+            IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
+              IF WMSManagement.GetDefaultBin(ProdOrderLine."Item No.",ProdOrderLine."Variant Code",Location.Code,FromProdBinCode) THEN
+                ProdOrderLine.VALIDATE("Bin Code",FromProdBinCode);
+        END;
     END;
 
     [External]

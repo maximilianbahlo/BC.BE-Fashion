@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       ServHeader@1032 : Record 5900;
       ServiceRegister@1060 : Record 5934;
       ServContractAccGr@1000 : Record 5973;
+      Salesperson@1924 : Record 13;
       NoSeriesMgt@1038 : Codeunit 396;
       DimMgt@1059 : Codeunit 408;
       NextLine@1041 : Integer;
@@ -411,7 +412,7 @@
           ServHeader2."Posting Date",ServHeader2."Currency Code");
       ServHeader2.VALIDATE("Payment Terms Code",ServContract2."Payment Terms Code");
       ServHeader2."Your Reference" := ServContract2."Your Reference";
-      ServHeader2."Salesperson Code" := ServContract2."Salesperson Code";
+      SetSalespersonCode(ServContract2."Salesperson Code",ServHeader2."Salesperson Code");
       ServHeader2."Shortcut Dimension 1 Code" := ServContract2."Shortcut Dimension 1 Code";
       ServHeader2."Shortcut Dimension 2 Code" := ServContract2."Shortcut Dimension 2 Code";
       ServHeader2."Dimension Set ID" := ServContract2."Dimension Set ID";
@@ -1782,18 +1783,18 @@
     PROCEDURE CheckMultipleCurrenciesForCustomers@40(VAR ServiceContractHeader@1000 : Record 5965);
     VAR
       ServiceContractHeader2@1001 : Record 5965;
-      BillToCustomerFilter@1002 : Text;
+      PrevCustNo@1002 : Code[20];
     BEGIN
       WITH ServiceContractHeader2 DO BEGIN
         COPY(ServiceContractHeader);
-        BillToCustomerFilter := GETFILTER("Bill-to Customer No.");
+        SETCURRENTKEY("Bill-to Customer No.","Contract Type","Combine Invoices","Next Invoice Date");
         SETRANGE("Combine Invoices",TRUE);
         IF FINDSET THEN
           REPEAT
-            SETRANGE("Bill-to Customer No.","Bill-to Customer No.");
-            CheckCustomerCurrencyCombination(ServiceContractHeader2);
-            SETFILTER("Bill-to Customer No.",BillToCustomerFilter);
-            GoToNextBillToCustomer(ServiceContractHeader2);
+            IF PrevCustNo <> "Bill-to Customer No." THEN BEGIN
+              CheckCustomerCurrencyCombination(ServiceContractHeader2);
+              PrevCustNo := "Bill-to Customer No.";
+            END;
           UNTIL NEXT = 0;
       END;
     END;
@@ -1804,6 +1805,7 @@
     BEGIN
       WITH ServiceContractHeader2 DO BEGIN
         COPY(ServiceContractHeader);
+        SETRANGE("Bill-to Customer No.",ServiceContractHeader."Bill-to Customer No.");
         SETFILTER("Currency Code",'<>%1',ServiceContractHeader."Currency Code");
         IF FINDFIRST THEN
           ERROR(ErrorSplitErr,
@@ -1813,16 +1815,6 @@
               ShownCurrencyText(ServiceContractHeader."Currency Code")),
             CombinedCurrenciesErr2);
       END;
-    END;
-
-    LOCAL PROCEDURE GoToNextBillToCustomer@44(VAR ServiceContractHeader@1001 : Record 5965);
-    VAR
-      CustomerFilterText@1000 : Text;
-    BEGIN
-      CustomerFilterText := ServiceContractHeader.GETFILTER("Bill-to Customer No.");
-      ServiceContractHeader.SETRANGE("Bill-to Customer No.",ServiceContractHeader."Bill-to Customer No.");
-      ServiceContractHeader.FINDLAST;
-      ServiceContractHeader.SETFILTER("Bill-to Customer No.",CustomerFilterText);
     END;
 
     LOCAL PROCEDURE ShownCurrencyText@41(CurrCode@1000 : Code[10]) : Text;
@@ -2117,6 +2109,16 @@
       IF FirstDate > SecondDate THEN
         EXIT(FirstDate);
       EXIT(SecondDate);
+    END;
+
+    LOCAL PROCEDURE SetSalespersonCode@218(SalesPersonCodeToCheck@1000 : Code[20];VAR SalesPersonCodeToAssign@1001 : Code[20]);
+    BEGIN
+      IF SalesPersonCodeToCheck <> '' THEN
+        IF Salesperson.GET(SalesPersonCodeToCheck) THEN
+          IF Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) THEN
+            SalesPersonCodeToAssign := ''
+          ELSE
+            SalesPersonCodeToAssign := SalesPersonCodeToCheck;
     END;
 
     BEGIN

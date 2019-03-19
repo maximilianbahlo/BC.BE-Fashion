@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -49,13 +49,12 @@
                                  TransHeader@1003 : Record 5740;
                                  ProdOrder@1004 : Record 5405;
                                  ServiceHeader@1005 : Record 5900;
-                                 AdviceHeader_LT@5079201 : Record 5079418;
                                BEGIN
                                  CASE "Source Document" OF
                                    "Source Document"::"Purchase Order":
                                      BEGIN
                                        PurchHeader.GET("Source Subtype","Source No.");
-                                       PAGE.RUN(PAGE::"Fashion Purchase Order",PurchHeader);  // Fashion
+                                       PAGE.RUN(PAGE::"Purchase Order",PurchHeader);
                                      END;
                                    "Source Document"::"Purchase Return Order":
                                      BEGIN
@@ -65,7 +64,7 @@
                                    "Source Document"::"Sales Order":
                                      BEGIN
                                        SalesHeader.GET("Source Subtype","Source No.");
-                                       PAGE.RUN(PAGE::"Fashion Sales Order",SalesHeader);  // Fashion
+                                       PAGE.RUN(PAGE::"Sales Order",SalesHeader);
                                      END;
                                    "Source Document"::"Sales Return Order":
                                      BEGIN
@@ -87,13 +86,6 @@
                                        ServiceHeader.GET("Source Subtype","Source No.");
                                        PAGE.RUN(PAGE::"Service Order",ServiceHeader);
                                      END;
-                                   // Fashion...
-                                   "Source Document"::Advice:
-                                     BEGIN
-                                       AdviceHeader_LT.GET("Source No.");
-                                       PAGE.RUN(PAGE::Advice,AdviceHeader_LT);
-                                     END;
-                                   // ...Fashion
                                  END;
                                END;
                                 }

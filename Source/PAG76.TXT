@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.00,EDI;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -438,6 +438,13 @@
                 ApplicationArea=#Jobs;
                 SourceExpr=Blocked }
 
+    { 120 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Privacy Blocked";
+                Importance=Additional }
+
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem zuletzt Änderungen im Fenster "Ressourcenkarte" vorgenommen wurden.;
                            ENU=Specifies the date of the most recent change of information in the Resource Card window.];
@@ -461,10 +468,6 @@
                            ENU=Specifies the ID of the approver of the time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Approver User ID" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EDI Charge Sign Code";
-                Importance=Additional }
 
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Fakturierung;
@@ -644,11 +647,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI
-
-      BEDAV BL 09.05.2016 EDI Zu-/Abschlagskennzeichen
-    }
     END.
   }
 }

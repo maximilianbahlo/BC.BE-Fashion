@@ -4,14 +4,12 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN11.00,WHS;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
     TableNo=5740;
     OnRun=VAR
-            "---FN WHS---"@5232650 : Integer;
-            WHSGoodDataMgt_LC@5232651 : Codeunit 5232650;
             TransLine@1000 : Record 5741;
           BEGIN
             IF Status = Status::Released THEN
@@ -20,10 +18,8 @@
             OnBeforeReleaseTransferDoc(Rec);
             TESTFIELD("Transfer-from Code");
             TESTFIELD("Transfer-to Code");
-            // Fashion WHS PSB...
-            // IF "Transfer-from Code" = "Transfer-to Code" THEN
-            //  ERROR(Text001,"No.",FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"));
-            // ...Fashion WHS PSB
+            IF "Transfer-from Code" = "Transfer-to Code" THEN
+              ERROR(Text001,"No.",FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"));
             IF NOT "Direct Transfer" THEN
               TESTFIELD("In-Transit Code")
             ELSE BEGIN
@@ -39,11 +35,6 @@
               ERROR(Text002,"No.");
 
             VALIDATE(Status,Status::Released);
-
-            // Fashion WHS PSB...
-            WHSGoodDataMgt_LC.TransferHeaderFindZonesForHeader(Rec);
-            // ...Fashion WHS PSB
-
             MODIFY;
 
             WhseTransferRelease.SetCallFromTransferOrder(TRUE);
@@ -68,12 +59,6 @@
           EXIT;
         WhseTransferRelease.Reopen(TransHeader);
         VALIDATE(Status,Status::Open);
-
-        // Fashion WHS PSB...
-        TransHeader."Transfer-from Zone Code" := '';
-        TransHeader."Transfer-to Zone Code" := '';
-        // ...Fashion WHS PSB
-
         MODIFY;
       END;
     END;
@@ -89,9 +74,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
-    }
     END.
   }
 }

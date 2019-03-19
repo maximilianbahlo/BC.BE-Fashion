@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -341,7 +341,9 @@
       IF CustomerCardState = CustomerCardState::Delete THEN
         EXIT(DeleteCustomerRelatedData);
 
-      IF GUIALLOWED AND (CustomerCardState = CustomerCardState::Prompt) AND (Blocked = Blocked::" ") THEN
+      IF GUIALLOWED AND (CustomerCardState = CustomerCardState::Prompt)
+         AND (Blocked = Blocked::" ") AND NOT "Privacy Blocked"
+      THEN
         CASE STRMENU(ProcessNewCustomerOptionQst,Response::KeepEditing,ProcessNewCustomerInstructionTxt) OF
           Response::Discard:
             EXIT(DeleteCustomerRelatedData);

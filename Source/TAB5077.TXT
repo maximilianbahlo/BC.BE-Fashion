@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -761,6 +761,8 @@
       "Send Word Doc. As Attmt." := InteractLogEntry."Send Word Docs. as Attmt.";
       "Contact Via" := InteractLogEntry."Contact Via";
       "Opportunity No." := InteractLogEntry."Opportunity No.";
+
+      OnAfterCopyFromInteractionLogEntry(Rec,InteractLogEntry);
     END;
 
     PROCEDURE CreateInteractionFromContact@38(VAR Contact@1000 : Record 5050);
@@ -843,10 +845,12 @@
     BEGIN
       INIT;
       IF Contact.GET(Opportunity."Contact Company No.") THEN BEGIN
+        Contact.CheckIfPrivacyBlockedGeneric;
         VALIDATE("Contact No.",Contact."Company No.");
         SETRANGE("Contact No.","Contact No.");
       END;
       IF Contact.GET(Opportunity."Contact No.") THEN BEGIN
+        Contact.CheckIfPrivacyBlockedGeneric;
         VALIDATE("Contact No.",Contact."No.");
         SETRANGE("Contact No.","Contact No.");
       END;
@@ -1338,6 +1342,11 @@
           STRSUBSTNO('%1 - %2',"Document Type","Document No."),
           1,
           MAXSTRLEN(Subject)));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromInteractionLogEntry@11(VAR SegmentLine@1000 : Record 5077;InteractionLogEntry@1001 : Record 5065);
+    BEGIN
     END;
 
     BEGIN

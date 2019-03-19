@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -14,6 +14,7 @@
             TempSalesLine@1002 : TEMPORARY Record 37;
             SalesCommentLine@1011 : Record 44;
             ATOLink@1000 : Record 904;
+            Resource@1007 : Record 156;
             PrepmtMgt@1004 : Codeunit 441;
             RecordLinkManagement@1009 : Codeunit 447;
             SalesCalcDiscountByType@1003 : Codeunit 56;
@@ -27,6 +28,8 @@
 
             Cust.GET("Sell-to Customer No.");
             Cust.CheckBlockedCustOnDocs(Cust,"Document Type"::Order,TRUE,FALSE);
+
+            ValidateSalesPersonOnSalesHeader(Rec,TRUE,FALSE);
 
             IF QtyToShipIsZero THEN
               ERROR(Text002);
@@ -43,6 +46,12 @@
             IF BlanketOrderSalesLine.FINDSET THEN BEGIN
               TempSalesLine.DELETEALL;
               REPEAT
+                IF BlanketOrderSalesLine.Type = BlanketOrderSalesLine.Type::Resource THEN
+                  IF BlanketOrderSalesLine."No." <> '' THEN
+                    IF Resource.GET(BlanketOrderSalesLine."No.") THEN BEGIN
+                      Resource.CheckResourcePrivacyBlocked(FALSE);
+                      Resource.TESTFIELD(Blocked,FALSE);
+                    END;
                 IF (BlanketOrderSalesLine.Type = BlanketOrderSalesLine.Type::" ") OR (BlanketOrderSalesLine."Qty. to Ship" <> 0) THEN BEGIN
                   SalesLine.SETCURRENTKEY("Document Type","Blanket Order No.","Blanket Order Line No.");
                   SalesLine.SETRANGE("Blanket Order No.",BlanketOrderSalesLine."Document No.");

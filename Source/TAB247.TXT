@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -30,14 +30,14 @@
                                                                   VALIDATE("Intrastat Contact No.",'');
                                                               END;
 
-                                                   CaptionML=[DEU=Intrastat Contact Type;
+                                                   CaptionML=[DEU=Intrastat-Kontaktart;
                                                               ENU=Intrastat Contact Type];
-                                                   OptionCaptionML=[DEU=" ,Contact,Vendor";
+                                                   OptionCaptionML=[DEU=" ,Kontakt,Kreditor";
                                                                     ENU=" ,Contact,Vendor"];
                                                    OptionString=[ ,Contact,Vendor] }
     { 7   ;   ;Intrastat Contact No.;Code20       ;TableRelation=IF (Intrastat Contact Type=CONST(Contact)) Contact.No.
                                                                  ELSE IF (Intrastat Contact Type=CONST(Vendor)) Vendor.No.;
-                                                   CaptionML=[DEU=Intrastat Contact No.;
+                                                   CaptionML=[DEU=Intrastat-Kontaktnr.;
                                                               ENU=Intrastat Contact No.] }
   }
   KEYS
@@ -50,8 +50,8 @@
   CODE
   {
     VAR
-      OnDelIntrastatContactErr@1008 : TextConst '@@@=1 - Contact No;DEU=You cannot delete contact number %1 because it is set up as an Intrastat contact in the Intrastat Setup window.;ENU=You cannot delete contact number %1 because it is set up as an Intrastat contact in the Intrastat Setup window.';
-      OnDelVendorIntrastatContactErr@1009 : TextConst '@@@=1 - Vendor No;DEU=You cannot delete vendor number %1 because it is set up as an Intrastat contact in the Intrastat Setup window.;ENU=You cannot delete vendor number %1 because it is set up as an Intrastat contact in the Intrastat Setup window.';
+      OnDelIntrastatContactErr@1008 : TextConst '@@@=1 - Contact No;DEU=Sie können die Kontaktnummer %1 nicht löschen, weil sie im Intrastat-Setupfenster als Intrastat-Kontakt eingerichtet ist.;ENU=You cannot delete contact number %1 because it is set up as an Intrastat contact in the Intrastat Setup window.';
+      OnDelVendorIntrastatContactErr@1009 : TextConst '@@@=1 - Vendor No;DEU=Sie können die Kreditorennummer %1 nicht löschen, weil sie im Intrastat-Setupfenster als Intrastat-Kontakt eingerichtet ist.;ENU=You cannot delete vendor number %1 because it is set up as an Intrastat contact in the Intrastat Setup window.';
 
     [External]
     PROCEDURE CheckDeleteIntrastatContact@21(ContactType@1000 : Option;ContactNo@1001 : Code[20]);

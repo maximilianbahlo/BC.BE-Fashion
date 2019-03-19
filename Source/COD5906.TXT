@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
       Text011@1011 : TextConst 'DEU=Angebot angenommen;ENU=Quote accepted';
       Text012@1012 : TextConst 'DEU=Angebot erstellt;ENU=Quote created';
       Text013@1013 : TextConst 'DEU=Reparaturstatus geändert;ENU=Repair status changed';
-      Text014@1014 : TextConst 'DEU=Unbekanntes Ereignis;ENU=Unknown event';
+      UnknownEventTxt@1014 : TextConst 'DEU=Unbekanntes Ereignis;ENU=Unknown event';
       Text015@1015 : TextConst 'DEU=Erstellt;ENU=Created';
       Text016@1016 : TextConst 'DEU=Automatisch erstellt;ENU=Automatically created';
       Text017@1017 : TextConst 'DEU=Zu Vertrag hinzugefügt;ENU=Added to contract';
@@ -59,6 +59,9 @@
 
     [External]
     PROCEDURE ServOrderEventDescription@19(EventNo@1000 : Integer) : Text[50];
+    VAR
+      Description@1002 : Text[50];
+      Handled@1001 : Boolean;
     BEGIN
       CASE EventNo OF
         1:
@@ -109,13 +112,20 @@
           EXIT(Text039);
         24:
           EXIT(Text040);
-        ELSE
-          EXIT(Text014);
+        ELSE BEGIN
+          OnServOrderEventDescription(EventNo,Description,Handled);
+          IF Handled THEN
+            EXIT(Description);
+          EXIT(UnknownEventTxt);
+        END;
       END;
     END;
 
     [External]
     PROCEDURE ServItemEventDescription@25(EventNo@1000 : Integer) : Text[50];
+    VAR
+      Description@1001 : Text[50];
+      Handled@1002 : Boolean;
     BEGIN
       OnBeforeServItemEventDescription(EventNo);
 
@@ -156,8 +166,12 @@
           EXIT(Text031);
         18:
           EXIT(Text032);
-        ELSE
-          EXIT(Text014);
+        ELSE BEGIN
+          OnServItemEventDescription(EventNo,Description,Handled);
+          IF Handled THEN
+            EXIT(Description);
+          EXIT(UnknownEventTxt);
+        END;
       END;
     END;
 
@@ -757,6 +771,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeServItemEventDescription@38(VAR EventNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnServItemEventDescription@34(EventNo@1000 : Integer;VAR Description@1001 : Text[50];VAR Handled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnServOrderEventDescription@41(EventNo@1000 : Integer;VAR Description@1001 : Text[50];VAR Handled@1002 : Boolean);
     BEGIN
     END;
 

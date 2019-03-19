@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -161,6 +161,7 @@
       FANo2 := NewFANo;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewFANo@1000 : Code[20];NewNumberofCopies@1001 : Integer;NewFirstFANo@1002 : Code[20];NewUseFANoSeries@1003 : Boolean);
     BEGIN
       NumberofCopies := NewNumberofCopies;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -259,6 +259,7 @@
           BEGIN
             Field.SETRANGE(TableNo,TempGenericChartSetup."Source ID");
             Field.SETRANGE(FieldName,FieldColumnName);
+            Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
             FilterFieldCategory(Field,Category,FilteringLookup);
             Field.FINDFIRST;
             FieldColumnNo := Field."No.";
@@ -289,6 +290,7 @@
         TempGenericChartSetup."Source Type"::Table:
           BEGIN
             Field.SETRANGE(TableNo,TempGenericChartSetup."Source ID");
+            Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
             FilterFieldCategory(Field,Category,FilteringLookup);
             IF PAGE.RUNMODAL(PAGE::"Field List",Field) = ACTION::LookupOK THEN BEGIN
               No := Field."No.";
@@ -321,6 +323,7 @@
           BEGIN
             Field.SETRANGE(TableNo,ObjID);
             Field.SETRANGE(FieldName,Name);
+            Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
             IF Field.FINDFIRST THEN
               No := Field."No.";
           END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=Der Wert des Schlüsselfelds %1 wurde für Fragebogen %2 nicht ausgefüllt.;ENU=The value of the key field %1 has not been filled in for questionnaire %2.';
       XMLDOMMgt@1002 : Codeunit 6224;
+      ConfigPackageMgt@1027 : Codeunit 8611;
       ConfigProgressBar@1023 : Codeunit 8615;
       ConfigValidateMgt@1003 : Codeunit 8617;
       FileMgt@1016 : Codeunit 419;
@@ -25,6 +26,7 @@
       Text005@1010 : TextConst 'DEU=Fehler beim Erstellen des XML-Schemas.;ENU=Could not create the XML schema.';
       Text007@1026 : TextConst 'DEU=Antworten werden angewendet...;ENU=Applying answers';
       Text008@1025 : TextConst 'DEU=Fragebogen wird aktualisiert...;ENU=Updating questionnaire';
+      TypeHelper@1031 : Codeunit 10;
       Text019@1017 : TextConst 'DEU=Fehler beim Erstellen einer Excel-Instanz.;ENU=Could not create an Excel instance.';
       Text020@1014 : TextConst 'DEU=Excel enthält kein XML-Schema.;ENU=Excel does not contain an XML schema.';
       Text022@1005 : TextConst 'DEU=Excel-Arbeitsblatt wird erstellt...;ENU=Creating Excel worksheet';
@@ -46,7 +48,6 @@
     VAR
       ConfigQuestion@1002 : Record 8612;
       Field@1001 : Record 2000000041;
-      ConfigPackageMgt@1003 : Codeunit 8611;
       NextQuestionNo@1007 : Integer;
     BEGIN
       IF ConfigQuestionArea."Table ID" = 0 THEN
@@ -135,10 +136,7 @@
       FieldRef@1000 : FieldRef;
       BooleanText@1002 : Text[30];
     BEGIN
-      Field.SETRANGE(TableNo,TableID);
-      Field.SETRANGE("No.",FieldID);
-
-      IF NOT Field.FINDFIRST THEN
+      IF NOT TypeHelper.GetField(TableID,FieldID,Field) THEN
         EXIT;
 
       CASE Field.Type OF
@@ -655,7 +653,7 @@
         IF NOT FieldException(RecRef.NUMBER,FieldRef.NUMBER) THEN BEGIN
           FieldNode := XmlDom.CreateElement(GetElementName(FieldRef.NAME));
 
-          IF Field.GET(RecRef.NUMBER,FieldRef.NUMBER) THEN BEGIN
+          IF TypeHelper.GetField(RecRef.NUMBER,FieldRef.NUMBER,Field) THEN BEGIN
             IF Field.Class = Field.Class::FlowField THEN
               FieldRef.CALCFIELD;
             FieldNode.InnerText := FORMAT(FieldRef.VALUE);
@@ -708,7 +706,7 @@
 
       RecRef.SETTABLE(ConfigQuestion);
 
-      IF Field.GET(ConfigQuestion."Table ID",ConfigQuestion."Field ID") THEN
+      IF TypeHelper.GetField(ConfigQuestion."Table ID",ConfigQuestion."Field ID",Field) THEN
         ModifyConfigQuestionAnswer(ConfigQuestion,Field);
     END;
 
@@ -791,7 +789,7 @@
       Field@1001 : Record 2000000041;
       FieldRef@1002 : FieldRef;
     BEGIN
-      Field.SETRANGE(TableNo,RecRef.NUMBER);
+      ConfigPackageMgt.SetFieldFilter(Field,RecRef.NUMBER,0);
       IF Field.FINDSET THEN
         REPEAT
           FieldRef := RecRef.FIELD(Field."No.");

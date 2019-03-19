@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,FA;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,12 +13,6 @@
     SourceTable=Table5606;
     PageType=Card;
     RefreshOnActivate=Yes;
-    OnOpenPage=BEGIN
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPVisible := OPplusLicInfo.IsFA;
-                 // gbedv FA -------------------------------------------------- END#
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -163,13 +157,6 @@
                       RunPageLink=Code=FIELD(Code),
                                   Allocation Type=CONST("Book Value (Loss)");
                       Image=Allocate }
-      { 5483220 ;1   ;Action    ;
-                      CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung;
-                                 ENU=FA Posting Setup];
-                      RunObject=Page 5483228;
-                      RunPageView=SORTING(FA Posting Group,Gen. Bus. Posting Group);
-                      RunPageLink=FA Posting Group=FIELD(Code);
-                      Image=Setup }
     }
   }
   CONTROLS
@@ -276,11 +263,6 @@
                            ENU=Specifies the general ledger account number to post any losses to when you dispose of fixed assets in this posting group.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
-
-    { 5483221;2;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr="Losses Acc. on Scrapping";
-                Visible=OPPVisible }
 
     { 1907531001;1;Group  ;
                 CaptionML=[DEU=Gegenkonto;
@@ -402,19 +384,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)" }
 
-    { 5483222;2;Group     ;
-                CaptionML=[DEU=Kto. Buchwert b. Verschr.;
-                           ENU=Book Value Acc. on Disposal];
-                Visible=OPPVisible;
-                GroupType=Group }
-
-    { 5483223;3;Field     ;
-                CaptionML=[DEU=Verlustkonto;
-                           ENU=Loss Account];
-                ApplicationArea=#FixedAssets;
-                SourceExpr="Book Val. Acc. on Scrap (Loss)";
-                Visible=OPPVisible }
-
     { 1905646001;1;Group  ;
                 CaptionML=[DEU=Verteilung;
                            ENU=Allocation] }
@@ -534,20 +503,8 @@
     VAR
       Text19064976@19028229 : TextConst 'DEU=Verteilt %;ENU=Allocated %';
       Text19080001@19069732 : TextConst 'DEU=Verteilt %;ENU=Allocated %';
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusLicInfo@5483221 : Codeunit 5158000;
-      OPPVisible@5483222 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

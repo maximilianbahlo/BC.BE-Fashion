@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -487,7 +487,8 @@
       IF PublishItemAvailabilityService AND PublishItemAvailabilityServiceEnabled THEN BEGIN
         CRMIntegrationManagement.SetCRMNAVConnectionUrl(GETURL(CLIENTTYPE::Web));
         CRMIntegrationManagement.SetCRMNAVODataUrlCredentials(
-          GETURL(CLIENTTYPE::OData,COMPANYNAME),"Dynamics NAV OData Username","Dynamics NAV OData Accesskey");
+          CRMIntegrationManagement.GetItemAvailabilityWebServiceURL,
+          "Dynamics NAV OData Username","Dynamics NAV OData Accesskey");
       END;
       EXIT(TRUE);
     END;

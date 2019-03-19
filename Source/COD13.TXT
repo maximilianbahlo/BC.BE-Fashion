@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,OPP11.00,FA,FN9.01;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -71,7 +71,7 @@
       NoSeriesMgt@1049 : Codeunit 396;
       NoSeriesMgt2@1050 : ARRAY [10] OF Codeunit 396;
       ICOutboxMgt@1078 : Codeunit 427;
-      InstructionMgt@1072 : Codeunit 1330;
+      PostingSetupMgt@1072 : Codeunit 48;
       Window@1052 : Dialog;
       GLRegNo@1053 : Integer;
       StartLineNo@1054 : Integer;
@@ -103,10 +103,7 @@
       PreviewMode@1051 : Boolean;
       PmtApplnErr@1140000 : TextConst '@@@=%1 - Template name, %2 - Batch Name, %3 - Line no.;DEU=Die Fibu Buch.-Blattzeile %1, %2, %3 kann nicht gebucht und der Ausgleich kann nicht vorgenommen werden, da das entsprechende Ausgleichskonto MwSt. enthält.;ENU=You cannot post and apply general journal line %1, %2, %3 because the corresponding balance contains VAT.';
       SkippedLineMsg@1092 : TextConst 'DEU=Mindestens eine Zeile wurde nicht gebucht, weil der Betrag null ist.;ENU=One or more lines has not been posted because the amount is zero.';
-      ConfirmPostingOutsidePeriodQst@1079 : TextConst 'DEU=Das Buchungsdatum von mindestens einer Buch.-Blattzeile liegt außerhalb des aktuellen Geschäftsjahres. Möchten Sie fortfahren?;ENU=The posting date of one or more journal lines is outside the current fiscal year. Do you want to continue?';
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicInfo@5157802 : Codeunit 5158000;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
+      ConfirmPostingAfterCurrentPeriodQst@1079 : TextConst 'DEU=The posting date of one or more journal lines is after the current fiscal year. Do you want to continue?;ENU=The posting date of one or more journal lines is after the current fiscal year. Do you want to continue?';
 
     LOCAL PROCEDURE Code@7(VAR GenJnlLine@1000 : Record 81);
     VAR
@@ -133,9 +130,10 @@
           GLSetup.GET;
         END;
 
-        IF GenJnlTemplate.Recurring THEN
-          ProcessLines(TempMarkedGenJnlLine)
-        ELSE
+        IF GenJnlTemplate.Recurring THEN BEGIN
+          ProcessLines(TempMarkedGenJnlLine);
+          COPY(TempMarkedGenJnlLine);
+        END ELSE
           ProcessLines(GenJnlLine);
       END;
     END;
@@ -153,7 +151,7 @@
       ICLastDate@1006 : Date;
       VATInfoSourceLineIsInserted@1003 : Boolean;
       SkippedLine@1002 : Boolean;
-      PostingOutsideFiscalYearConfirmed@1001 : Boolean;
+      PostingAfterCurrentFiscalYearConfirmed@1001 : Boolean;
     BEGIN
       WITH GenJnlLine DO BEGIN
         IF NOT FIND('=><') THEN BEGIN
@@ -175,7 +173,7 @@
         REPEAT
           LineCount := LineCount + 1;
           UpdateDialog(RefPostingState::"Checking lines",LineCount,NoOfRecords);
-          CheckLine(GenJnlLine,PostingOutsideFiscalYearConfirmed);
+          CheckLine(GenJnlLine,PostingAfterCurrentFiscalYearConfirmed);
           TempGenJnlLine := GenJnlLine5;
           TempGenJnlLine.INSERT;
           IF NEXT = 0 THEN
@@ -230,10 +228,6 @@
             NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
           UNTIL NoSeries.NEXT = 0;
 
-        // gbedv FA -------------------------------------------------- BEGIN
-        OPplusTriggerMgt.PostFADuplicateFromRegister(GLRegNo,TRUE);
-        // gbedv FA -------------------------------------------------- END
-
         COMMIT;
         CLEAR(GenJnlCheckLine);
         CLEAR(GenJnlPostLine);
@@ -272,10 +266,6 @@
         CurrentBalanceReverse := 0;
         CurrencyBalance := 0;
 
-        // gbedv EA -------------------------------------------------- BEGIN
-        IF GenJnlBatch."Do not force Doc. Balance" THEN
-          GenJnlTemplate."Force Doc. Balance" := FALSE;
-        // gbedv EA -------------------------------------------------- END
         FINDSET(TRUE,FALSE);
         LastCurrencyCode := "Currency Code";
 
@@ -315,10 +305,7 @@
           END;
           GetGenJnlLineParameters(PaymentApplication,PaymentBalanceVAT,GenJnlLine);
 
-          // gbedv EA -------------------------------------------------- BEGIN
-          // IF Amount <> 0 THEN BEGIN
-          IF (Amount <> 0) OR ("Amount (LCY)" <> 0) THEN BEGIN
-          // gbedv EA -------------------------------------------------- END
+          IF Amount <> 0 THEN BEGIN
             IF LastFAAddCurrExchRate <> "FA Add.-Currency Factor" THEN
               CheckAddExchRateBalance(GenJnlLine);
             IF (CurrentBalance = 0) AND (CurrentICPartner = '') THEN BEGIN
@@ -605,7 +592,6 @@
             GenJnlLine2."Posting Date" := "Posting Date";
             GenJnlLine2."Document Type" := "Document Type";
             GenJnlLine2."Document No." := "Document No.";
-            GenJnlLine2."External Document No." := "External Document No.";  // Fashion
             GenJnlLine2.Description := Description;
             GenJnlLine2."Source Code" := "Source Code";
             GenJnlLine2."Journal Batch Name" := "Journal Batch Name";
@@ -613,10 +599,6 @@
             GenJnlLine2."Reason Code" := "Reason Code";
             GenJnlLine2.Correction := Correction;
             GenJnlLine2."Recurring Method" := "Recurring Method";
-            // gbedv TAX ------------------------------------------------- BEGIN
-            IF OPPLicInfo.GetVATCorrectionEnabled THEN
-              GenJnlLine2."Invoice Entrance Date" := "Invoice Entrance Date";
-            // gbedv TAX ------------------------------------------------- END
             IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor] THEN BEGIN
               GenJnlLine2."Bill-to/Pay-to No." := "Bill-to/Pay-to No.";
               GenJnlLine2."Ship-to/Order Address Code" := "Ship-to/Order Address Code";
@@ -872,18 +854,12 @@
          (AccountType = AccountType::Vendor) AND
          (GenJnlLine6."Gen. Posting Type" = GenJnlLine6."Gen. Posting Type"::Sale)
       THEN
-        // gbedv TAX -------------------------------------------------- BEGIN
-        IF NOT OPplusTriggerMgt.IsShiftPostingTypeSalesPurch(GenJnlLine6,TRUE) THEN
-        // gbedv TAX -------------------------------------------------- END
         GenJnlLine6.FIELDERROR("Gen. Posting Type");
       IF (AccountType = AccountType::Customer) AND
          (GenJnlLine6."Bal. Gen. Posting Type" = GenJnlLine6."Bal. Gen. Posting Type"::Purchase) OR
          (AccountType = AccountType::Vendor) AND
          (GenJnlLine6."Bal. Gen. Posting Type" = GenJnlLine6."Bal. Gen. Posting Type"::Sale)
       THEN
-        // gbedv TAX -------------------------------------------------- BEGIN
-        IF NOT OPplusTriggerMgt.IsShiftPostingTypeSalesPurch(GenJnlLine6,FALSE) THEN
-        // gbedv TAX -------------------------------------------------- END
         GenJnlLine6.FIELDERROR("Bal. Gen. Posting Type");
     END;
 
@@ -1167,9 +1143,6 @@
             GenJnlBatch.DELETE;
             IF GenJnlTemplate.Type = GenJnlTemplate.Type::Assets THEN
               FAJnlSetup.IncGenJnlBatchName(GenJnlBatch);
-            // gbedv EA -------------------------------------------------- BEGIN
-            IF NOT GenJnlTemplate."No Batch Incrementing" THEN
-            // gbedv EA -------------------------------------------------- END
             GenJnlBatch.Name := INCSTR(GenJnlLine."Journal Batch Name");
             IF GenJnlBatch.INSERT THEN;
             GenJnlLine."Journal Batch Name" := GenJnlBatch.Name;
@@ -1293,16 +1266,16 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE CheckLine@38(VAR GenJnlLine@1000 : Record 81;VAR PostingOutsideFiscalYearConfirmed@1002 : Boolean);
+    LOCAL PROCEDURE CheckLine@38(VAR GenJnlLine@1000 : Record 81;VAR PostingAfterCurrentFiscalYearConfirmed@1002 : Boolean);
     BEGIN
       CheckRecurringLine(GenJnlLine);
       UpdateRecurringAmt(GenJnlLine);
       CheckAllocations(GenJnlLine);
       GenJnlLine5.COPY(GenJnlLine);
-      IF NOT PostingOutsideFiscalYearConfirmed THEN
-        PostingOutsideFiscalYearConfirmed :=
-          InstructionMgt.ConfirmPostingOutsideFiscalYear(
-            ConfirmPostingOutsidePeriodQst,GenJnlLine5."Posting Date",InstructionMgt.PostingOutsideFiscalYearNotAllowedCode);
+      IF NOT PostingAfterCurrentFiscalYearConfirmed THEN
+        PostingAfterCurrentFiscalYearConfirmed :=
+          PostingSetupMgt.ConfirmPostingAfterCurrentFiscalYear(
+            ConfirmPostingAfterCurrentPeriodQst,GenJnlLine5."Posting Date");
       PrepareGenJnlLineAddCurr(GenJnlLine5);
       GenJnlCheckLine.RunCheck(GenJnlLine5);
       CheckRestrictions(GenJnlLine5);
@@ -1344,18 +1317,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   16.07.10   Extended Application
-      PMT  01.11.08   OPplus Payment
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-      Fashion
-    }
     END.
   }
 }

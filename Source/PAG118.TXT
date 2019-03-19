@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -307,6 +307,42 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inv. Rounding Type (LCY)" }
 
+    { 66  ;2   ;Field     ;
+                Name=AmountRoundingPrecision;
+                CaptionML=[DEU=Betragsrundungspräzision (MW);
+                           ENU=Amount Rounding Precision (LCY)];
+                ToolTipML=[DEU=Gibt die Intervallgröße an, die beim Runden von Beträgen in MW verwendet wird. Beträge werden auf die nächstliegende Zahl gerundet.;
+                           ENU=Specifies the size of the interval to be used when rounding amounts in LCY. Amounts will be rounded to the nearest digit.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount Rounding Precision" }
+
+    { 68  ;2   ;Field     ;
+                Name=AmountDecimalPlaces;
+                CaptionML=[DEU=Betragsdezimalstellen (MW);
+                           ENU=Amount Decimal Places (LCY)];
+                ToolTipML=[DEU=Bestimmt die Anzahl von Dezimalstellen, die die Anwendung für Beträge in MW anzeigt (z. B. in Rechnungen oder Berichten). Der Vorgabewert ist 2:2, d. h., Beträge in MW werden mit 2 Dezimalstellen angezeigt.;
+                           ENU=Specifies the number of decimal places the program will display (for example, on invoices and in reports) for amounts in LCY. The default setting, 2:2, specifies that amounts in LCY will be shown with two decimal places.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount Decimal Places" }
+
+    { 69  ;2   ;Field     ;
+                Name=UnitAmountRoundingPrecision;
+                CaptionML=[DEU=Stückpreisrundungspräzision (MW);
+                           ENU=Unit-Amount Rounding Precision (LCY)];
+                ToolTipML=[DEU=Gibt die Intervallgröße beim Runden von Stückpreisen (d. h. Artikel- oder Ressourcenpreisen pro Einheit) in MW an.;
+                           ENU=Specifies the size of the interval to be used when rounding unit amounts (that is, item or resource prices per unit) in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit-Amount Rounding Precision" }
+
+    { 71  ;2   ;Field     ;
+                Name=UnitAmountDecimalPlaces;
+                CaptionML=[DEU=Stückpreisdezimalstellen (MW);
+                           ENU=Unit-Amount Decimal Places (LCY)];
+                ToolTipML=[DEU=Bestimmt die Anzahl der Dezimalstellen für Beträge in MW, die die Anwendung für Einkaufs- und Verkaufspreise für Artikel und Verkaufspreise für Ressourcen anzeigt (z. B. auf Rechnungen und Berichten). Die Standardeinstellung ist 2:5, d. h., dass Einkaufs- und Verkaufspreise mit mindestens 2 und höchstens 5 Dezimalstellen angezeigt werden.;
+                           ENU=Specifies the number of decimal places the program will display (for example, on invoices and in reports) for sales and purchase prices for items, and for sales prices for resources in LCY. The default setting, 2:5, specifies that sales and purchase prices in LCY will be shown with a minimum of two decimal places and a maximum of five decimal places.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit-Amount Decimal Places" }
+
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob und wann Sachkonten gelöscht werden können. Wenn Sie ein Datum eingeben, können Sachkonten mit Posten an oder nach diesem Datum nicht gelöscht werden.;
                            ENU=Specifies if and when general ledger accounts can be deleted. If you enter a date, G/L accounts with entries on or after this date cannot be deleted.];
@@ -412,12 +448,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Print VAT specification in LCY";
                 Importance=Additional }
-
-    { 1140006;2;Field     ;
-                ToolTipML=[DEU=Gibt einen Währungscode an, der nicht mehr verwendet wird.;
-                           ENU=Specifies a currency code that is not used anymore.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Currency Code For EURO" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Tabelle "Sachposten" während der Verkaufs-, Einkaufs- und Servicebuchungen gesperrt wird.;

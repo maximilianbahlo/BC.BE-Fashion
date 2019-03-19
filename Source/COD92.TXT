@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00,IC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -65,21 +65,11 @@
             END;
           "Document Type"::"Return Order":
             BEGIN
-              //Fashion IC...
-              IF "Buy-from IC Partner Code" <> '' THEN BEGIN
-                IF NOT CONFIRM(PostAndPrintQst,FALSE,"Document Type") THEN
-                  EXIT;
-
-                Ship := TRUE;
-                Invoice := FALSE;
-              END ELSE BEGIN
-              //...Fashion IC
-                Selection := STRMENU(ShipInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;  // Fashion
+              Selection := STRMENU(ShipInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
             END
           ELSE
             IF NOT CONFIRM(PostAndPrintQst,FALSE,"Document Type") THEN
@@ -120,7 +110,6 @@
     VAR
       PurchRcptHeader@1001 : Record 120;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       PurchRcptHeader."No." := PurchHeader."Last Receiving No.";
       PurchRcptHeader.SETRECFILTER;
       PurchRcptHeader.PrintRecords(FALSE);
@@ -130,7 +119,6 @@
     VAR
       PurchInvHeader@1001 : Record 122;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF PurchHeader."Last Posting No." = '' THEN
         PurchInvHeader."No." := PurchHeader."No."
       ELSE
@@ -143,7 +131,6 @@
     VAR
       ReturnShptHeader@1001 : Record 6650;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       ReturnShptHeader."No." := PurchHeader."Last Return Shipment No.";
       ReturnShptHeader.SETRECFILTER;
       ReturnShptHeader.PrintRecords(FALSE);
@@ -153,7 +140,6 @@
     VAR
       PurchCrMemoHdr@1001 : Record 124;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF PurchHeader."Last Posting No." = '' THEN
         PurchCrMemoHdr."No." := PurchHeader."No."
       ELSE
@@ -173,10 +159,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC
-      BEDAV TK 16.10.2016 Ticket 559
-    }
     END.
   }
 }

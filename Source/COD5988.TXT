@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -101,6 +101,7 @@
       CloseCondition := TRUE;
       CLEAR(ServPostingJnlsMgt);
       CLEAR(ServAmountsMgt);
+      PassedServiceHeader.ValidateSalesPersonOnServiceHeader(PassedServiceHeader,TRUE,TRUE);
       PrepareDocument(PassedServiceHeader,PassedServiceLine);
       CheckSysCreatedEntry;
       CheckShippingAdvice;
@@ -377,7 +378,7 @@
             IF ServAmountsMgt.RoundingLineInserted THEN
               LastLineRetrieved := TRUE
             ELSE BEGIN
-              BiggestLineNo := ServAmountsMgt.MAX(BiggestLineNo,"Line No.");
+              BiggestLineNo := ServAmountsMgt.MAX(ServAmountsMgt.GetLastLineNo(ServLine),"Line No.");
               LastLineRetrieved := NEXT = 0; // ServLine
               IF LastLineRetrieved AND SalesSetup."Invoice Rounding" THEN
                 ServAmountsMgt.InvoiceRounding(ServHeader,ServLine,TotalServiceLine,
@@ -738,10 +739,10 @@
         IF ("Document Type" = "Document Type"::Invoice) OR
            ("Document Type" = "Document Type"::Order) AND ServMgtSetup."Copy Comments Order to Invoice"
         THEN
-          ServOrderMgt.CopyCommentLines(
+          ServOrderMgt.CopyCommentLinesWithSubType(
             DummyServCommentLine."Table Name"::"Service Header",
             DummyServCommentLine."Table Name"::"Service Invoice Header",
-            "No.",ServInvHeader."No.");
+            "No.",ServInvHeader."No.","Document Type");
       END;
     END;
 
@@ -831,7 +832,7 @@
         FinalizeDeleteLines;
         FinalizeDeleteServOrdAllocat;
         FinalizeDeleteItemLines;
-        FinalizeDeleteComments;
+        FinalizeDeleteComments(PassedServHeader."Document Type");
         FinalizeDeleteHeader(PassedServHeader);
       END ELSE BEGIN
         // Service Lines, Service Item Lines, Service Header
@@ -856,7 +857,7 @@
       ServLine.SETFILTER(Quantity,'<>0');
       IF ServLine.FIND('-') THEN
         REPEAT
-          WITH ServLine DO BEGIN
+          WITH ServLine DO
             IF PServLine.GET("Document Type","Document No.","Line No.") THEN BEGIN
               PServLine.COPY(ServLine);
               PServLine.MODIFY;
@@ -867,7 +868,6 @@
                 PServLine.COPY(ServLine);
                 PServLine.INSERT;
               END;
-          END;
         UNTIL ServLine.NEXT = 0;
       ServLine.RESET;
       ServLine.DELETEALL; // just temp records
@@ -1354,7 +1354,7 @@
 
     LOCAL PROCEDURE CheckSysCreatedEntry@45();
     BEGIN
-      WITH ServLine DO BEGIN
+      WITH ServLine DO
         IF ServHeader."Document Type" = ServHeader."Document Type"::Invoice THEN BEGIN
           RESET;
           SETRANGE("System-Created Entry",FALSE);
@@ -1363,7 +1363,6 @@
             ERROR(Text001);
           RESET;
         END;
-      END;
     END;
 
     LOCAL PROCEDURE CheckShippingAdvice@40();
@@ -1804,9 +1803,12 @@
           UNTIL NEXT = 0;
     END;
 
-    LOCAL PROCEDURE FinalizeDeleteComments@48();
+    LOCAL PROCEDURE FinalizeDeleteComments@48(TableSubType@1000 : Option);
     BEGIN
       ServiceCommentLine.SETRANGE("No.",ServHeader."No.");
+      ServiceCommentLine.SETRANGE(Type,ServiceCommentLine.Type::General);
+      ServiceCommentLine.SETRANGE("Table Name",ServiceCommentLine."Table Name"::"Service Header");
+      ServiceCommentLine.SETRANGE("Table Subtype",TableSubType);
       ServiceCommentLine.DELETEALL;
     END;
 

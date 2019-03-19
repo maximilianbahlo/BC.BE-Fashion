@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -275,6 +275,7 @@
                SourceExpr=StartingInvoicedValue + IncreaseInvoicedValue - DecreaseInvoicedValue }
 
     { 24  ;1   ;Column  ;EndingInvoicedQty   ;
+               DecimalPlaces=0:5;
                SourceExpr=StartingInvoicedQty + IncreaseInvoicedQty - DecreaseInvoicedQty }
 
     { 21  ;1   ;Column  ;EndingExpectedValue ;
@@ -282,6 +283,7 @@
                AutoFormatType=1 }
 
     { 17  ;1   ;Column  ;EndingExpectedQty   ;
+               DecimalPlaces=0:5;
                SourceExpr=StartingExpectedQty + IncreaseExpectedQty - DecreaseExpectedQty }
 
     { 19  ;1   ;Column  ;CostPostedToGL      ;

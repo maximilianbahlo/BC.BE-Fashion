@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -46,10 +46,10 @@
     { 6   ;   ;PFX File Password   ;BLOB          ;CaptionML=[DEU=Kennwort der PFX-Datei;
                                                               ENU=PFX File Password] }
     { 7   ;   ;Client Certificate  ;BLOB          ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Client Certificate;
+                                                   CaptionML=[DEU=Clientzertifikat;
                                                               ENU=Client Certificate] }
     { 8   ;   ;Client Certificate Password;BLOB   ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Client Certificate Password;
+                                                   CaptionML=[DEU=Kennwort für Clientzertifikat;
                                                               ENU=Client Certificate Password] }
   }
   KEYS

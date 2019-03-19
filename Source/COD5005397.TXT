@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.10.04;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH4.00;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       AddrFormat@1140000 : Codeunit 365;
 
+    [External]
     PROCEDURE DelifRemindVend@1140000(VAR AddrArray@1140000 : ARRAY [8] OF Text[50];VAR DeliveryReminderHeader@1140001 : Record 5005270);
     BEGIN
       WITH DeliveryReminderHeader DO
@@ -25,6 +26,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE IssDelivRemindVend@1140001(VAR AddrArray@1140000 : ARRAY [8] OF Text[50];VAR IssuedDeliveryReminderHeader@1140001 : Record 5005272);
     BEGIN
       WITH IssuedDeliveryReminderHeader DO

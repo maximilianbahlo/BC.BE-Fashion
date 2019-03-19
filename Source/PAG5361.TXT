@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -94,6 +94,7 @@
   CODE
   {
     VAR
+      TypeHelper@1002 : Codeunit 10;
       NAVFieldName@1000 : Text;
       CRMFieldName@1001 : Text;
 
@@ -111,7 +112,7 @@
       Field@1002 : Record 2000000041;
     BEGIN
       IF (TableID <> 0) AND (FieldID <> 0) THEN
-        IF Field.GET(TableID,FieldID) THEN
+        IF TypeHelper.GetField(TableID,FieldID,Field) THEN
           EXIT(Field."Field Caption");
       EXIT('');
     END;

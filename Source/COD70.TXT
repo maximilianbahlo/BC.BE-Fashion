@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
             PurchLine.COPY(Rec);
 
             TempPurchHeader.GET("Document Type","Document No.");
-            UpdateHeader := FALSE;
+            UpdateHeader := TRUE;
             CalculateInvoiceDiscount(TempPurchHeader,TempPurchLine);
 
             Rec := PurchLine;
@@ -80,7 +80,7 @@
           TempVATAmountLine.GetTotalLineAmount(
             PurchHeader."Prices Including VAT",PurchHeader."Currency Code");
 
-        IF NOT UpdateHeader THEN
+        IF UpdateHeader THEN
           PurchHeader.MODIFY;
 
         IF PurchHeader."Posting Date" = 0D THEN
@@ -93,7 +93,7 @@
 
         IF VendInvDisc."Service Charge" <> 0 THEN BEGIN
           Currency.Initialize(PurchHeader."Currency Code");
-          IF UpdateHeader THEN
+          IF NOT UpdateHeader THEN
             PurchLine2.SetPurchHeader(PurchHeader);
           IF NOT TempServiceChargeLine.ISEMPTY THEN BEGIN
             TempServiceChargeLine.FINDLAST;
@@ -113,7 +113,7 @@
             PurchLine2.SETRANGE("Document No.","Document No.");
             PurchLine2.FIND('+');
             PurchLine2.INIT;
-            IF UpdateHeader THEN
+            IF NOT UpdateHeader THEN
               PurchLine2.SetPurchHeader(PurchHeader);
             PurchLine2."Line No." := PurchLine2."Line No." + 10000;
             PurchLine2.Type := PurchLine2.Type::"G/L Account";
@@ -154,7 +154,7 @@
 
           PurchHeader."Invoice Discount Calculation" := PurchHeader."Invoice Discount Calculation"::"%";
           PurchHeader."Invoice Discount Value" := VendInvDisc."Discount %";
-          IF NOT UpdateHeader THEN
+          IF UpdateHeader THEN
             PurchHeader.MODIFY;
 
           TempVATAmountLine.SetInvoiceDiscountPercent(
@@ -189,6 +189,7 @@
       WITH PurchHeader DO BEGIN
         PurchLine."Document Type" := "Document Type";
         PurchLine."Document No." := "No.";
+        UpdateHeader := TRUE;
         CalculateInvoiceDiscount(PurchHeader,PurchLine);
       END;
     END;
@@ -201,7 +202,7 @@
       PurchLine.COPY(PurchLineToUpdate);
 
       PurchHeaderTemp.GET(PurchLineToUpdate."Document Type",PurchLineToUpdate."Document No.");
-      UpdateHeader := TRUE;
+      UpdateHeader := FALSE;
       CalculateInvoiceDiscount(PurchHeaderTemp,PurchLineToUpdate);
 
       PurchLineToUpdate.COPY(PurchLine);

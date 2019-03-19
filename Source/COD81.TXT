@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN11.00,IC;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -55,41 +55,24 @@
     LOCAL PROCEDURE ConfirmPost@4(VAR SalesHeader@1000 : Record 36) : Boolean;
     VAR
       Selection@1001 : Integer;
-      Text001_L@5079200 : TextConst 'DEU=Möchten Sie die Umlagerung von %1 an %2 buchen?;ENU=Post Transfer from %1 to %2?';
     BEGIN
       WITH SalesHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
-              // Fashion...
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Location Code","Transfer Cust. Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-                // ...Fashion
-                Selection := STRMENU(ShipInvoiceQst,3);
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-              END;  // Fashion
+              Selection := STRMENU(ShipInvoiceQst,3);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+              IF Selection = 0 THEN
+                EXIT(FALSE);
             END;
           "Document Type"::"Return Order":
             BEGIN
-              // Fashion...
-              TESTFIELD("IC Source Company",'');  // IC
-
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Transfer Cust. Location Code","Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-                // ...Fashion
-                Selection := STRMENU(ReceiveInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Receive := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;  // Fashion
+              Selection := STRMENU(ReceiveInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Receive := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
             END
           ELSE
             IF NOT CONFIRM(PostConfirmQst,FALSE,FORMAT("Document Type")) THEN
@@ -137,9 +120,6 @@
     END;
 
     BEGIN
-    {
-      BE-Fashion
-    }
     END.
   }
 }

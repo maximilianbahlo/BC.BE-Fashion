@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -176,6 +176,9 @@
     { 70  ;1   ;Column  ;TotalLCYBeforePeriodCaption;
                SourceExpr=TotalLCYBeforePeriodCaptionLbl }
 
+    { 5   ;1   ;Column  ;ExternalDocNoCaption;
+               SourceExpr=ExternalDocNoCaptionLbl }
+
     { 4114;1   ;DataItem;                    ;
                DataItemTable=Table25;
                DataItemTableView=SORTING(Vendor No.,Posting Date);
@@ -220,6 +223,9 @@
     { 37  ;2   ;Column  ;DocNo_VendLedgerEntry;
                IncludeCaption=Yes;
                SourceExpr="Document No." }
+
+    { 2   ;2   ;Column  ;ExtDocNo_VendLedgerEntry;
+               SourceExpr="External Document No." }
 
     { 38  ;2   ;Column  ;Desc_VendLedgerEntry;
                IncludeCaption=Yes;
@@ -410,6 +416,7 @@
       TotalLCYCaptionLbl@5808 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
       TotalAdjofOpenBalCaptionLbl@6111 : TextConst 'DEU=Regulierung Anfangssaldo gesamt;ENU=Total Adj. of Opening Balance';
       TotalLCYBeforePeriodCaptionLbl@6275 : TextConst 'DEU=Gesamt (MW) vor Periode;ENU=Total (LCY) Before Period';
+      ExternalDocNoCaptionLbl@1021 : TextConst 'DEU=Externe Belegnr.;ENU=External Doc. No.';
 
     PROCEDURE InitializeRequest@1(NewPrintAmountsInLCY@1000 : Boolean;NewPrintOnlyOnePerPage@1001 : Boolean;NewExcludeBalanceOnly@1002 : Boolean);
     BEGIN
@@ -539,6 +546,9 @@
         <Field Name="TotalLCYBeforePeriodCaption">
           <DataField>TotalLCYBeforePeriodCaption</DataField>
         </Field>
+        <Field Name="ExternalDocNoCaption">
+          <DataField>ExternalDocNoCaption</DataField>
+        </Field>
         <Field Name="PostingDate_VendLedgEntry">
           <DataField>PostingDate_VendLedgEntry</DataField>
         </Field>
@@ -547,6 +557,9 @@
         </Field>
         <Field Name="DocNo_VendLedgerEntry">
           <DataField>DocNo_VendLedgerEntry</DataField>
+        </Field>
+        <Field Name="ExtDocNo_VendLedgerEntry">
+          <DataField>ExtDocNo_VendLedgerEntry</DataField>
         </Field>
         <Field Name="Desc_VendLedgerEntry">
           <DataField>Desc_VendLedgerEntry</DataField>
@@ -642,34 +655,34 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.74991in</Width>
+                  <Width>0.60991in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.72592in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.59229in</Width>
+                  <Width>0.87229in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.65435in</Width>
+                  <Width>0.76435in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.4185in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.94726in</Width>
+                  <Width>0.92726in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.94726in</Width>
+                  <Width>0.92726in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.959in</Width>
+                  <Width>0.929in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.6515in</Width>
+                  <Width>0.6215in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.51063in</Width>
+                  <Width>0.36063in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -746,10 +759,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!DocNo_VendLedgerEntryCaption.Value</Value>
+                                  <Value>=Parameters!DocNo_VendLedgerEntryCaption.Value + "/" + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExternalDocNoCaption.Value + "&lt;/i&gt;"</Value>
+                                  <MarkupType>HTML</MarkupType>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1666,7 +1680,8 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!DocNo_VendLedgerEntry.Value</Value>
+                                  <Value>=Fields!DocNo_VendLedgerEntry.Value + IIf(Fields!ExtDocNo_VendLedgerEntry.Value &lt;&gt; ""," /","") + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExtDocNo_VendLedgerEntry.Value + "&lt;/i&gt;"</Value>
+                                  <MarkupType>HTML</MarkupType>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1987,7 +2002,8 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!DocNo_VendLedgerEntry.Value</Value>
+                                  <Value>=Fields!DocNo_VendLedgerEntry.Value + IIf(Fields!ExtDocNo_VendLedgerEntry.Value &lt;&gt; ""," /","") + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExtDocNo_VendLedgerEntry.Value + "&lt;/i&gt;"</Value>
+                                  <MarkupType>HTML</MarkupType>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -2276,7 +2292,8 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!DocNo_VendLedgerEntry.Value</Value>
+                                  <Value>=Fields!DocNo_VendLedgerEntry.Value + IIf(Fields!ExtDocNo_VendLedgerEntry.Value &lt;&gt; ""," /","") + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExtDocNo_VendLedgerEntry.Value + "&lt;/i&gt;"</Value>
+                                  <MarkupType>HTML</MarkupType>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>

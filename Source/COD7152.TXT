@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -334,13 +334,13 @@
       i@1012 : Integer;
       j@1016 : Integer;
     BEGIN
-      // UTF16 here as ASCII or UTF8 are not read as expected by Excel later in the process.
-      TextFile.CREATETEMPFILE(TEXTENCODING::UTF16);
+      // Windows encoding here as ASCII or UTF8/UTF16 are not read as expected by Excel later in the process.
+      TextFile.CREATETEMPFILE(TEXTENCODING::Windows);
       FileName := TextFile.NAME + '.txt';
       TextFile.CLOSE;
 
       TextFile.TEXTMODE(TRUE);
-      TextFile.CREATE(FileName,TEXTENCODING::UTF16);
+      TextFile.CREATE(FileName,TEXTENCODING::Windows);
       ItemAnalysisViewEntry2.COPY(ItemAnalysisViewEntry);
       ItemAnalysisView.GET(ItemAnalysisViewEntry."Analysis Area",ItemAnalysisViewEntry."Analysis View Code");
       ItemAnalysisViewEntry2.SETRANGE("Analysis Area",ItemAnalysisView."Analysis Area");

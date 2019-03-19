@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP10.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -160,10 +160,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
-                                                              ENU=Pmt. Import Entry No.];
-                                                   Description=EA;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -281,16 +277,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

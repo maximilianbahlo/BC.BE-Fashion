@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -273,6 +273,53 @@
                                  ENU=View or edit your predefined views of items at a specified location per their combination of dimensions.];
                       ApplicationArea=#Advanced;
                       RunObject=Page 9372 }
+      { 68      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Datenschutz;
+                                 ENU=Data Privacy];
+                      ToolTipML=DEU=Verwaltet Datenschutzklassifizierungen und reagiert auf Anforderungen von Datensubjekten.;
+                      Image=HumanResources }
+      { 127     ;2   ;Action    ;
+                      Name=Page Data Classifications;
+                      CaptionML=[DEU=Datenklassifizierungen;
+                                 ENU=Data Classifications];
+                      ToolTipML=[DEU=Zeigt die aktuellen Datenklassifizierungen an;
+                                 ENU=View your current data classifications];
+                      ApplicationArea=#All;
+                      RunObject=Page 1751 }
+      { 126     ;2   ;Action    ;
+                      Name=Classified;
+                      CaptionML=[DEU=Klassifizierte Felder;
+                                 ENU=Classified Fields];
+                      ToolTipML=[DEU=Zeigt nur klassifizierte Felder an;
+                                 ENU=View only classified fields];
+                      ApplicationArea=#All;
+                      RunObject=Page 1751;
+                      RunPageView=WHERE(Data Sensitivity=FILTER(<>Unclassified)) }
+      { 66      ;2   ;Action    ;
+                      Name=Unclassified;
+                      CaptionML=[DEU=Nicht klassifizierte Felder;
+                                 ENU=Unclassified Fields];
+                      ToolTipML=[DEU=Zeigt nur nicht klassifizierte Felder an;
+                                 ENU=View only unclassified fields];
+                      ApplicationArea=#All;
+                      RunObject=Page 1751;
+                      RunPageView=WHERE(Data Sensitivity=CONST(Unclassified)) }
+      { 76      ;2   ;Action    ;
+                      Name=Page Data Subjects;
+                      CaptionML=[DEU=Datensubjekte;
+                                 ENU=Data Subjects];
+                      ToolTipML=[DEU=Zeigt die potenziellen Datensubjekte an;
+                                 ENU=View your potential data subjects];
+                      ApplicationArea=#All;
+                      RunObject=Page 1754 }
+      { 128     ;2   ;Action    ;
+                      Name=Page Change Log Entries;
+                      CaptionML=[DEU=Änderungsprotokolleinträge;
+                                 ENU=Change Log Entries];
+                      ToolTipML=[DEU=Zeigt das Protokoll mit allen in Ihrem System vorgenommenen Änderungen an;
+                                 ENU=View the log with all the changes in your system];
+                      ApplicationArea=#All;
+                      RunObject=Page 595 }
       { 4       ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 21      ;1   ;Action    ;

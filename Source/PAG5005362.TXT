@@ -4,30 +4,15 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN7.05,INV;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    Editable=No;
     CaptionML=[DEU=Geb. Inventurerfassung;
                ENU=Posted Phys. Invt. Recording];
     InsertAllowed=No;
-    DeleteAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table5005356;
     PageType=Document;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -161,9 +146,6 @@
       PrintDocumentComfort@1140000 : Codeunit 5005396;
 
     BEGIN
-    {
-      Fashion INV
-    }
     END.
   }
 }

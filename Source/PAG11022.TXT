@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
                 ExtendedDatatype=Masked;
                 CaptionML=[DEU=Kennwort;
                            ENU=Password];
-                ToolTipML=[DEU=Specifies the password.;
+                ToolTipML=[DEU=Gibt das Kennwort an.;
                            ENU=Specifies the password.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=EnteredPassword }
@@ -42,7 +42,7 @@
                 ExtendedDatatype=Masked;
                 CaptionML=[DEU=Kennwort bestätigen;
                            ENU=Confirm Password];
-                ToolTipML=[DEU=Specifies the confirmation of the password.;
+                ToolTipML=[DEU=Bestätigt das Kennwort.;
                            ENU=Specifies the confirmation of the password.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ConfirmPassword }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -90,18 +90,19 @@
                                         OSynchEntity.Code);
                                     END;
 
-                                    Field.GET("Table No.","Field No.");
-                                    Field.TESTFIELD(Enabled,TRUE);
-                                    RegisterChangeLogField("Table No.","Field No.");
+                                    IF TypeHelper.GetField("Table No.","Field No.",Field) THEN BEGIN
+                                      Field.TESTFIELD(Enabled,TRUE);
+                                      RegisterChangeLogField("Table No.","Field No.");
+                                    END;
 
                                     FieldID := OSynchFilter."Master Table Field No.";
                                   END ELSE
                                     FieldID := "Field No.";
 
-                                  Field.GET("Master Table No.",FieldID);
-                                  Field.TESTFIELD(Enabled,TRUE);
-
-                                  RegisterChangeLogField("Master Table No.",FieldID);
+                                  IF TypeHelper.GetField("Master Table No.",FieldID,Field) THEN BEGIN
+                                    Field.TESTFIELD(Enabled,TRUE);
+                                    RegisterChangeLogField("Master Table No.",FieldID);
+                                  END;
                                 END;
 
                DataItemLink=Synch. Entity Code=FIELD(Code) }
@@ -168,6 +169,7 @@
   {
     VAR
       Field@1004 : Record 2000000041;
+      TypeHelper@1007 : Codeunit 10;
       FieldID@1000 : Integer;
       Text001@1002 : TextConst 'DEU=Die Relation zwischen der %1-Tabelle und der %2-Tabelle in der %3-Einheit kann nicht bestimmt werden. Überprüfen Sie die Synchronisierungseinstellungen für diese Einheit.;ENU=The relation between the %1 table and %2 table in the %3 entity cannot be determined. Please verify your synchronization settings for this entity.';
       Text002@1001 : TextConst 'DEU=Die Änderungsprotokolleinstellungen wurden erfolgreich registriert. Sie müssen den Mandanten schließen und neu öffnen, damit die neuen Einstellungen des Änderungsprotokolls wirksam werden.;ENU=The change log settings have been registered successfully. You must close and reopen the company for the new change log settings to take effect.';
@@ -246,11 +248,11 @@
 
     LOCAL PROCEDURE RegisterChangeLogFilter@8(OSynchFilter1@1000 : Record 5303);
     BEGIN
-      IF Field.GET(OSynchFilter1."Table No.",OSynchFilter1."Field No.") THEN BEGIN
+      IF TypeHelper.GetField(OSynchFilter1."Table No.",OSynchFilter1."Field No.",Field) THEN BEGIN
         Field.TESTFIELD(Enabled,TRUE);
         RegisterChangeLogField(OSynchFilter1."Table No.",OSynchFilter1."Field No.");
       END;
-      IF Field.GET(OSynchFilter1."Master Table No.",OSynchFilter1."Master Table Field No.") THEN BEGIN
+      IF TypeHelper.GetField(OSynchFilter1."Master Table No.",OSynchFilter1."Master Table Field No.",Field) THEN BEGIN
         Field.TESTFIELD(Enabled,TRUE);
         RegisterChangeLogField(OSynchFilter1."Master Table No.",OSynchFilter1."Master Table Field No.");
       END;

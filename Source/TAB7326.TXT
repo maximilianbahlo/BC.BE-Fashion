@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN9.02;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -1004,10 +1004,8 @@
          ((USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode))
       THEN BEGIN
         IF USERID <> '' THEN BEGIN
-          IF WmsMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-            CurrentLocationCode := WmsMgt.GetDefaultLocation;
-            WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
-          END;  // Fashion  BEDAV CLI 07.04.16
+          CurrentLocationCode := WmsMgt.GetDefaultLocation;
+          WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
         END;
         IF NOT WhseWkshName.FINDFIRST THEN BEGIN
           IF USERID <> '' THEN BEGIN
@@ -1042,29 +1040,22 @@
     VAR
       WhseWkshName@1002 : Record 7327;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
       WhseWkshName.GET(
         WhseWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
     END;
 
     LOCAL PROCEDURE CheckWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text007,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text007,USERID);
+      END;
     END;
 
     [External]
@@ -1213,7 +1204,7 @@
     END;
 
     [External]
-    PROCEDURE InitLineWithItem@40(DocumentType@1007 : Option;DocumentNo@1001 : Code[20];DocumentLineNo@1002 : Integer;LocationCode@1003 : Code[10];ItemNo@1004 : Code[20];Qty@1005 : Decimal;QtyToHandle@1008 : Decimal;QtyPerUoM@1006 : Decimal);
+    PROCEDURE InitLineWithItem@40(DocumentType@1007 : Option;DocumentNo@1001 : Code[20];DocumentLineNo@1002 : Integer;LocationCode@1003 : Code[10];ItemNo@1004 : Code[20];VariantCode@1000 : Code[10];Qty@1005 : Decimal;QtyToHandle@1008 : Decimal;QtyPerUoM@1006 : Decimal);
     BEGIN
       INIT;
       "Whse. Document Type" := DocumentType;
@@ -1221,6 +1212,7 @@
       "Whse. Document Line No." := DocumentLineNo;
       "Location Code" := LocationCode;
       "Item No." := ItemNo;
+      "Variant Code" := VariantCode;
       "Qty. (Base)" := Qty;
       "Qty. to Handle (Base)" := QtyToHandle;
       "Qty. per Unit of Measure" := QtyPerUoM;
@@ -1403,10 +1395,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

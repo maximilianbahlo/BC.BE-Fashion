@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -297,8 +297,8 @@
       DocumentNo@1022 : Code[20];
       DocumentNo2@1023 : Code[20];
       DocumentNo3@1024 : Code[20];
-      NoSeries2@1025 : Code[10];
-      Noseries3@1026 : Code[10];
+      NoSeries2@1025 : Code[20];
+      Noseries3@1026 : Code[20];
       PostingDescription@1027 : Text[50];
       DeprBookCode@1028 : Code[10];
       BalAccount@1029 : Boolean;

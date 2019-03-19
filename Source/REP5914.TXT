@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -64,8 +64,9 @@
 
                                           ReserveServiceLine.DeleteInvoiceSpecFromHeader("Service Header");
 
-                                          ServiceCommentLine.SETRANGE(Type,"Document Type");
                                           ServiceCommentLine.SETRANGE("No.","No.");
+                                          ServiceCommentLine.SETRANGE("Table Name",ServiceCommentLine."Table Name"::"Service Header");
+                                          ServiceCommentLine.SETRANGE("Table Subtype","Document Type");
                                           ServiceCommentLine.DELETEALL;
 
                                           WhseRequest.SETRANGE("Source Type",DATABASE::"Service Line");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
       ReportFormatNotSupportedErr@1021 : TextConst '@@@=%1 is the extension for the report.;DEU=Die Erstellung eines Berichts mit Formattyp %1 wird nicht unterstützt.;ENU=Creation of report with format type %1 is not supported.';
       NoOutputErr@1025 : TextConst 'DEU=Es sind keine Daten für den angegebenen Berichtsfilter vorhanden.;ENU=No data exists for the specified report filters.';
       AnyOutputExists@1026 : Boolean;
+      LastUsedTxt@1027 : TextConst '@@@=Translation must match RequestPageLatestSavedSettingsName from Lang.resx;DEU=Zuletzt verwendete Optionen und Filter;ENU=Last used options and filters';
 
     [External]
     PROCEDURE GetLayoutIteratorKeyFilter@22(VAR FilterRecordRef@1080 : RecordRef;VAR FilterRecordKeyFieldRef@1081 : FieldRef;CustomReportLayoutCode@1003 : Code[20]);
@@ -671,7 +672,8 @@
             ERROR(''); // Exit early in an uninitialized state, prevents the full initialization flag from being set
           END;
           COMMIT;
-          TempReqParams := REPORT.RUNREQUESTPAGE(ReportSelections."Report ID");
+          TempReqParams :=
+            REPORT.RUNREQUESTPAGE(ReportSelections."Report ID",GetReportRequestPageParameters(ReportSelections."Report ID"));
           // If the user cancelled out of the request page - exclude this report ID from processing:
           IF TempReqParams = '' THEN BEGIN
             // Advance to the next open filtergroup outside of the system range
@@ -686,7 +688,7 @@
           END;
 
           StoreRequestParameters(TempReqParams);
-
+          SaveReportRequestPageParameters(ReportSelections."Report ID",TempReqParams);
           // Validate output type and get a file save path, if necessary, only prompt for windows clients that are not in test mode
           SetOutputType(ReportSelections."Report ID");
           IF FileManagement.IsWindowsClient AND (Path = '') AND (NOT IsTestMode) AND
@@ -1165,6 +1167,43 @@
             IteratorJoinFieldRef := IteratorRecordRef.FIELD(i);
             BREAK;
           END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetReportRequestPageParameters@51(ReportID@1002 : Integer) XMLTxt : Text;
+    VAR
+      ObjectOptions@1000 : Record 2000000196;
+      InStr@1001 : InStream;
+    BEGIN
+      IF NOT ObjectOptions.GET(LastUsedTxt,ReportID,ObjectOptions."Object Type"::Report,USERID,COMPANYNAME) THEN
+        EXIT('');
+      ObjectOptions.CALCFIELDS("Option Data");
+      ObjectOptions."Option Data".CREATEINSTREAM(InStr);
+      InStr.READTEXT(XMLTxt);
+      EXIT(XMLTxt);
+    END;
+
+    LOCAL PROCEDURE SaveReportRequestPageParameters@40(ReportID@1000 : Integer;XMLText@1001 : Text);
+    VAR
+      ObjectOptions@1002 : Record 2000000196;
+      OutStr@1003 : OutStream;
+    BEGIN
+      IF XMLText = '' THEN
+        EXIT;
+
+      WITH ObjectOptions DO BEGIN
+        IF GET(LastUsedTxt,ReportID,"Object Type"::Report,USERID,COMPANYNAME) THEN
+          DELETE;
+        INIT;
+        "Parameter Name" := 'Last used options and filters';
+        "Object Type" := "Object Type"::Report;
+        "Object ID" := ReportID;
+        "User Name" := USERID;
+        "Company Name" := COMPANYNAME;
+        "Created By" := USERID;
+        "Option Data".CREATEOUTSTREAM(OutStr);
+        OutStr.WRITETEXT(XMLText);
+        INSERT;
       END;
     END;
 

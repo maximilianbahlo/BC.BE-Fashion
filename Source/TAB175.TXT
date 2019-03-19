@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -127,7 +127,7 @@
           PurchLine."Shortcut Dimension 2 Code" := StdPurchLine."Shortcut Dimension 2 Code";
 
           CombineDimensions(PurchLine,StdPurchLine);
-
+          OnBeforeApplyStdCodesToPurchaseLines(PurchLine,StdPurchLine);
           IF StdPurchLine.InsertLine THEN BEGIN
             PurchLine."Line No." := GetNextLineNo(PurchLine);
             PurchLine.INSERT(TRUE);
@@ -165,6 +165,11 @@
         EXIT(PurchLine."Line No." + 10000);
 
       EXIT(10000);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApplyStdCodesToPurchaseLines@6(VAR PurchLine@1000 : Record 39;StdPurchLine@1001 : Record 174);
+    BEGIN
     END;
 
     BEGIN

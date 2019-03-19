@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -294,9 +294,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Max. Payment Tolerance Amount" }
 
-    { 5157802;2;Field     ;
-                SourceExpr="ECB Import" }
-
     { 1907140501;1;Group  ;
                 CaptionML=[DEU=Rundung;
                            ENU=Rounding] }
@@ -425,16 +422,6 @@
       CRMIsCoupledToRecord@1000 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  24.11.17   OPplus Modules
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

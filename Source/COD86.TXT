@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -25,13 +25,20 @@
 
             Cust.GET("Sell-to Customer No.");
             Cust.CheckBlockedCustOnDocs(Cust,"Document Type"::Order,TRUE,FALSE);
+            IF "Sell-to Customer No." <> "Bill-to Customer No." THEN BEGIN
+              Cust.GET("Bill-to Customer No.");
+              Cust.CheckBlockedCustOnDocs(Cust,"Document Type"::Order,TRUE,FALSE);
+            END;
             CALCFIELDS("Amount Including VAT","Work Description");
+
+            ValidateSalesPersonOnSalesHeader(Rec,TRUE,FALSE);
 
             CheckInProgressOpportunities(Rec);
 
             CreateSalesHeader(Rec,Cust."Prepayment %");
 
             TransferQuoteToSalesOrderLines(SalesQuoteLine,Rec,SalesOrderLine,SalesOrderHeader,Cust);
+            OnAfterInsertAllSalesOrderLines(SalesOrderLine,Rec);
 
             SalesSetup.GET;
             CASE SalesSetup."Archiving Sales Quote" OF
@@ -215,6 +222,7 @@
     LOCAL PROCEDURE TransferQuoteToSalesOrderLines@5(VAR QuoteSalesLine@1000 : Record 37;VAR QuoteSalesHeader@1001 : Record 36;VAR OrderSalesLine@1004 : Record 37;VAR OrderSalesHeader@1005 : Record 36;Customer@1002 : Record 18);
     VAR
       ATOLink@1003 : Record 904;
+      Resource@1008 : Record 156;
       PrepmtMgt@1007 : Codeunit 441;
       SalesLineReserve@1006 : Codeunit 99000832;
     BEGIN
@@ -223,6 +231,12 @@
       QuoteSalesLine.SETRANGE("Document No.",QuoteSalesHeader."No.");
       IF QuoteSalesLine.FINDSET THEN
         REPEAT
+          IF QuoteSalesLine.Type = QuoteSalesLine.Type::Resource THEN
+            IF QuoteSalesLine."No." <> '' THEN
+              IF Resource.GET(QuoteSalesLine."No.") THEN BEGIN
+                Resource.CheckResourcePrivacyBlocked(FALSE);
+                Resource.TESTFIELD(Blocked,FALSE);
+              END;
           OrderSalesLine := QuoteSalesLine;
           OrderSalesLine."Document Type" := OrderSalesHeader."Document Type";
           OrderSalesLine."Document No." := OrderSalesHeader."No.";
@@ -256,6 +270,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertSalesOrderLine@9(VAR SalesOrderLine@1002 : Record 37;SalesOrderHeader@1001 : Record 36;SalesQuoteLine@1003 : Record 37;SalesQuoteHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertAllSalesOrderLines@11(VAR SalesOrderLine@1001 : Record 37;SalesQuoteHeader@1000 : Record 36);
     BEGIN
     END;
 

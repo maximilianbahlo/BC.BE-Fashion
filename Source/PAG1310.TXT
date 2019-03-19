@@ -360,11 +360,11 @@
                            ENU=Specifies imported bank transactions for payments that are not yet reconciled in the Payment Reconciliation Journal window.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Non-Applied Payments";
-                Image=Cash;
                 OnDrillDown=BEGIN
                               CODEUNIT.RUN(CODEUNIT::"Pmt. Rec. Journals Launcher");
                             END;
-                             }
+
+                Image=Cash }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie lange Debitoren in den letzten drei Monaten benötigten, um Rechnungen zu zahlen. Dies ist die durchschnittliche Anzahl der Tage von der Ausstellung der Rechnungen bis zu deren Bezahlung.;
@@ -443,8 +443,8 @@
                            ENU=Specifies the number of pending tasks that are assigned to you.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pending Tasks";
-                Image=Checklist;
-                DrillDownPageID=User Task List }
+                DrillDownPageID=User Task List;
+                Image=Checklist }
 
     { 14  ;1   ;Group     ;
                 CaptionML=[DEU=Start;

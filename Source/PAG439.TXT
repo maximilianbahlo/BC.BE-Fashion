@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -116,30 +116,11 @@
                 SourceExpr="Applies-To Document No.";
                 Visible=FALSE }
 
-    { 5157805;2;Field     ;
-                SourceExpr="Entry Type" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Account No." }
-
-    { 5157803;2;Field     ;
-                SourceExpr="Our Account No." }
-
   }
   CODE
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  28.05.15   Extended Application (Extension)
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

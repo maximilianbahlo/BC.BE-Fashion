@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -93,6 +93,7 @@
       ProfileQuestnLine@1003 : Record 5088;
       ContProfileAnswers@1001 : Page 5114;
     BEGIN
+      Cont.CheckIfMinorForProfiles;
       ContProfileAnswers.SetParameters(Cont,ProfileQuestionnaireAllowed(Cont,''),ProfileQuestnLineCode,ProfileQuestnLineLineNo);
       IF ProfileQuestnHeaderTemp.GET(ProfileQuestnLineCode) THEN BEGIN
         ProfileQuestnLine.GET(ProfileQuestnLineCode,ProfileQuestnLineLineNo);

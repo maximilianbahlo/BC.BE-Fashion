@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -238,6 +238,7 @@
                     PlanningComponent."Planning Line Origin" := ReqLine."Planning Line Origin";
                     PlanningComponent.VALIDATE("Unit of Measure Code",ProdBOMLine[Level]."Unit of Measure Code");
                     PlanningComponent."Quantity per" := ProdBOMLine[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM;
+                    PlanningComponent.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
                     OnTransferBOMOnBeforeGetDefaultBin(PlanningComponent,ProdBOMLine[Level]);
                     PlanningComponent.GetDefaultBin;
                     PlanningComponent.Length := ProdBOMLine[Level].Length;
@@ -249,7 +250,6 @@
                     PlanningComponent."Position 2" := ProdBOMLine[Level]."Position 2";
                     PlanningComponent."Position 3" := ProdBOMLine[Level]."Position 3";
                     PlanningComponent."Lead-Time Offset" := ProdBOMLine[Level]."Lead-Time Offset";
-                    PlanningComponent.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
                     PlanningComponent.VALIDATE("Scrap %",ProdBOMLine[Level]."Scrap %");
                     PlanningComponent.VALIDATE("Calculation Formula",ProdBOMLine[Level]."Calculation Formula");
 
@@ -516,7 +516,6 @@
         ELSE
           ReqLine.CalcStartingDate('');
         ReqLine.UpdateDatetime;
-        ReqLine.MODIFY(TRUE);
         EXIT;
       END;
 
@@ -536,15 +535,17 @@
     PROCEDURE CalculatePlanningLineDates@12(VAR ReqLine2@1000 : Record 246);
     VAR
       PlanningRtngLine@1001 : Record 99000830;
+      IsLineModified@1002 : Boolean;
     BEGIN
-      PlanningRtngLine.SETRANGE("Worksheet Template Name",ReqLine."Worksheet Template Name");
-      PlanningRtngLine.SETRANGE("Worksheet Batch Name",ReqLine."Journal Batch Name");
-      PlanningRtngLine.SETRANGE("Worksheet Line No.",ReqLine."Line No.");
+      PlanningRtngLine.SETRANGE("Worksheet Template Name",ReqLine2."Worksheet Template Name");
+      PlanningRtngLine.SETRANGE("Worksheet Batch Name",ReqLine2."Journal Batch Name");
+      PlanningRtngLine.SETRANGE("Worksheet Line No.",ReqLine2."Line No.");
       PlanningRtngLine.SETFILTER("Next Operation No.",'%1','');
 
       IF PlanningRtngLine.FINDFIRST THEN BEGIN
         ReqLine2."Ending Date" := PlanningRtngLine."Ending Date";
         ReqLine2."Ending Time" := PlanningRtngLine."Ending Time";
+        IsLineModified := TRUE;
       END;
 
       PlanningRtngLine.SETRANGE("Next Operation No.");
@@ -553,9 +554,13 @@
         ReqLine2."Starting Date" := PlanningRtngLine."Starting Date";
         ReqLine2."Starting Time" := PlanningRtngLine."Starting Time";
         ReqLine2."Order Date" := PlanningRtngLine."Starting Date";
+        IsLineModified := TRUE;
       END;
 
-      ReqLine2.MODIFY;
+      IF IsLineModified THEN BEGIN
+        ReqLine2.UpdateDatetime;
+        ReqLine2.MODIFY;
+      END;
     END;
 
     PROCEDURE Calculate@8(VAR ReqLine2@1000 : Record 246;Direction@1001 : 'Forward,Backward';CalcRouting@1002 : Boolean;CalcComponents@1003 : Boolean;PlanningLevel@1004 : Integer);
@@ -633,9 +638,17 @@
     [External]
     PROCEDURE Recalculate@9(VAR ReqLine2@1000 : Record 246;Direction@1001 : 'Forward,Backward');
     BEGIN
+      RecalculateWithOptionalModify(ReqLine2,Direction,TRUE);
+    END;
+
+    [External]
+    PROCEDURE RecalculateWithOptionalModify@15(VAR ReqLine2@1000 : Record 246;Direction@1001 : 'Forward,Backward';ModifyRec@1002 : Boolean);
+    BEGIN
       ReqLine := ReqLine2;
 
       CalculateRouting(Direction);
+      IF ModifyRec THEN
+        ReqLine.MODIFY(TRUE);
       CalculateComponents;
       IF ReqLine."Planning Level" > 0 THEN BEGIN
         IF Direction = Direction::Forward THEN

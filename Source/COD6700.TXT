@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -173,7 +173,6 @@
     VAR
       User@1003 : Record 2000000120;
       ExchangeSync@1001 : Record 6700;
-      ExchangeWebServicesServer@1004 : Codeunit 5321;
       Password@1002 : Text;
       Token@1005 : Text;
     BEGIN
@@ -195,14 +194,13 @@
           BookingSync."Booking Mailbox Address");
 
       IF Token <> '' THEN
-        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.GetEndpoint);
+        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeSync.GetExchangeEndpoint);
     END;
 
     [Internal]
     PROCEDURE BuildExchangeConnectionString@1(VAR ExchangeSync@1000 : Record 6700) ConnectionString : Text;
     VAR
       User@1001 : Record 2000000120;
-      ExchangeWebServicesServer@1004 : Codeunit 5321;
       Token@1003 : Text;
       Password@1005 : Text;
     BEGIN
@@ -223,7 +221,7 @@
           ExchangeSync."Folder ID");
 
       IF Token <> '' THEN
-        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.GetEndpoint);
+        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeSync.GetExchangeEndpoint);
     END;
 
     [Internal]
@@ -315,10 +313,15 @@
     VAR
       ExchangeWebServicesServer@1003 : Codeunit 5321;
       Credentials@1002 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";
+      Endpoint@1004 : Text[250];
     BEGIN
       CreateExchangeAccountCredentials(ExchangeSync,Credentials);
-      Valid := ExchangeWebServicesServer.Initialize(AuthenticationEmail,ExchangeWebServicesServer.ProdEndpoint,Credentials,FALSE);
-      Valid := (Valid AND ExchangeWebServicesServer.ValidCredentials);
+      Endpoint := ExchangeSync."Exchange Service URI";
+      Valid := ExchangeWebServicesServer.InitializeAndValidate(AuthenticationEmail,Endpoint,Credentials);
+      IF Valid AND (Endpoint <> ExchangeSync."Exchange Service URI") THEN BEGIN
+        ExchangeSync.VALIDATE("Exchange Service URI",Endpoint);
+        ExchangeSync.MODIFY;
+      END;
     END;
 
     LOCAL PROCEDURE CreateExchangeAccountCredentials@11(VAR ExchangeSync@1001 : Record 6700;VAR Credentials@1000 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials");
@@ -408,7 +411,6 @@
     LOCAL PROCEDURE CheckUserAccess@5(BookingSync@1000 : Record 6702);
     VAR
       ExchangeSync@1004 : Record 6700;
-      ExchangeWebServicesServer@1003 : Codeunit 5321;
       Credentials@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";
       ExchangeServiceFactory@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
       ExchangeService@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper";
@@ -417,7 +419,7 @@
       ExchangeService := ExchangeServiceFactory.CreateServiceWrapper2013;
       CreateExchangeAccountCredentials(ExchangeSync,Credentials);
       ExchangeService.SetNetworkCredential(Credentials);
-      ExchangeService.ExchangeServiceUrl := ExchangeWebServicesServer.GetEndpoint;
+      ExchangeService.ExchangeServiceUrl := ExchangeSync.GetExchangeEndpoint;
 
       IF NOT ExchangeService.CanAccessBookingMailbox(BookingSync."Booking Mailbox Address") THEN
         ERROR(NoUserAccessErr,BookingSync."Booking Mailbox Name",BookingSync."User ID");

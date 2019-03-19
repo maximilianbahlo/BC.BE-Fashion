@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -52,6 +52,8 @@
     { 140 ;   ;Image               ;Media         ;ExtendedDatatype=Person;
                                                    CaptionML=[DEU=Bild;
                                                               ENU=Image] }
+    { 150 ;   ;Privacy Blocked     ;Boolean       ;CaptionML=[DEU=Datenschutzsperre;
+                                                              ENU=Privacy Blocked] }
     { 5050;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
                                                    OnValidate=BEGIN
                                                                 ValidateShortcutDimCode(1,"Global Dimension 1 Code");
@@ -303,22 +305,6 @@
                                                    ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail 2;
                                                               ENU=Email 2] }
-    { 5079200;;First Name          ;Text30        ;CaptionML=[DEU=Vorname;
-                                                              ENU=First Name];
-                                                   Description=FN }
-    { 5079201;;Purchaser Y/N       ;Boolean       ;CaptionML=[DEU=Einkäufer J/N;
-                                                              ENU=Purchaser Y/N];
-                                                   Description=FN }
-    { 5079202;;Regular Branch      ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=Stammfiliale;
-                                                              ENU=Regular Branch];
-                                                   Description=FN }
-    { 5079203;;Function            ;Option        ;CaptionML=[DEU=Funktion;
-                                                              ENU=Function];
-                                                   OptionCaptionML=[DEU=" ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung";
-                                                                    ENU=" ,Cashier,Salesperson,Purchaser,Store Manager,District Manager,Office Representative,Executive"];
-                                                   OptionString=[ ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -333,6 +319,12 @@
   {
     VAR
       DimMgt@1000 : Codeunit 408;
+      PostActionTxt@1001 : TextConst 'DEU=buchen;ENU=post';
+      CreateActionTxt@1002 : TextConst 'DEU=erstellen;ENU=create';
+      SalespersonTxt@1005 : TextConst 'DEU=Verkäufer;ENU=Salesperson';
+      PurchaserTxt@1006 : TextConst 'DEU=Einkäufer;ENU=Purchaser';
+      BlockedSalesPersonPurchErr@1003 : TextConst '@@@="%1 = post or create, %2 = Salesperson / Purchaser, %3 = salesperson / purchaser code.";DEU=Sie können diesen Beleg nicht %1, weil %2 %3 aus Datenschutzgründen gesperrt ist.;ENU=You cannot %1 this document because %2 %3 is blocked due to privacy.';
+      PrivacyBlockedGenericTxt@1004 : TextConst '@@@="%1 = Salesperson / Purchaser, %2 = salesperson / purchaser code.";DEU="""Datenschutzsperre"" darf für %1 %2 nicht ""true"" sein.";ENU=Privacy Blocked must not be true for %1 %2.';
 
     [External]
     PROCEDURE CreateInteraction@10();
@@ -347,6 +339,40 @@
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::"Salesperson/Purchaser",Code,FieldNumber,ShortcutDimCode);
       MODIFY;
+    END;
+
+    PROCEDURE GetPrivacyBlockedTransactionText@4(SalespersonPurchaser2@1001 : Record 13;IsPostAction@1000 : Boolean;IsSalesperson@1003 : Boolean) : Text[150];
+    VAR
+      Action@1002 : Text[30];
+      Type@1004 : Text[20];
+    BEGIN
+      IF IsPostAction THEN
+        Action := PostActionTxt
+      ELSE
+        Action := CreateActionTxt;
+      IF IsSalesperson THEN
+        Type := SalespersonTxt
+      ELSE
+        Type := PurchaserTxt;
+      EXIT(STRSUBSTNO(BlockedSalesPersonPurchErr,Action,Type,SalespersonPurchaser2.Code));
+    END;
+
+    PROCEDURE GetPrivacyBlockedGenericText@2(SalespersonPurchaser2@1000 : Record 13;IsSalesperson@1001 : Boolean) : Text[150];
+    VAR
+      Type@1002 : Text[20];
+    BEGIN
+      IF IsSalesperson THEN
+        Type := SalespersonTxt
+      ELSE
+        Type := PurchaserTxt;
+      EXIT(STRSUBSTNO(PrivacyBlockedGenericTxt,Type,SalespersonPurchaser2.Code));
+    END;
+
+    PROCEDURE VerifySalesPersonPurchaserPrivacyBlocked@1(SalespersonPurchaser2@1000 : Record 13) : Boolean;
+    BEGIN
+      IF SalespersonPurchaser2."Privacy Blocked" THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
     END;
 
     BEGIN

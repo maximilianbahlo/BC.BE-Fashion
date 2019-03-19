@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -13,12 +13,21 @@
     SourceTable=Table9059;
     PageType=CardPart;
     RefreshOnActivate=Yes;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 DataSensitivity@1000 : Record 2000000159;
+                 DataClassificationMgt@1001 : Codeunit 1750;
+               BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
                    INIT;
                    INSERT;
                  END;
+
+                 DataClassificationMgt.ShowNotifications;
+
+                 DataSensitivity.SETRANGE("Company Name",COMPANYNAME);
+                 DataSensitivity.SETRANGE("Data Sensitivity",DataSensitivity."Data Sensitivity"::Unclassified);
+                 UnclassifiedFields := DataSensitivity.COUNT;
 
                  SETFILTER("Date Filter2",'<=%1',CREATEDATETIME(TODAY,0T));
                  SETFILTER("Date Filter3",'>%1',CREATEDATETIME(TODAY,0T));
@@ -94,12 +103,36 @@
                            ENU=Specifies the number of pending tasks that are assigned to you.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pending Tasks";
-                Image=Checklist;
-                DrillDownPageID=User Task List }
+                DrillDownPageID=User Task List;
+                Image=Checklist }
+
+    { 4   ;1   ;Group     ;
+                CaptionML=[DEU=Datenschutz;
+                           ENU=Data Privacy];
+                GroupType=CueGroup }
+
+    { 5   ;2   ;Field     ;
+                Name=UnclassifiedFields;
+                CaptionML=[DEU=Felder ohne Datensensitivitätsangabe;
+                           ENU=Fields Missing Data Sensitivity];
+                ToolTipML=[DEU=Gibt die Anzahl der Felder mit der Datensensitivitätseinstellung "Nicht klassifiziert" an.;
+                           ENU=Specifies the number fields with Data Sensitivity set to unclassified.];
+                ApplicationArea=#All;
+                SourceExpr=UnclassifiedFields;
+                OnDrillDown=VAR
+                              DataSensitivity@1000 : Record 2000000159;
+                            BEGIN
+                              DataSensitivity.SETRANGE("Company Name",COMPANYNAME);
+                              DataSensitivity.SETRANGE("Data Sensitivity",DataSensitivity."Data Sensitivity"::Unclassified);
+                              PAGE.RUN(PAGE::"Data Classification Worksheet",DataSensitivity);
+                            END;
+                             }
 
   }
   CODE
   {
+    VAR
+      UnclassifiedFields@1000 : Integer;
 
     BEGIN
     END.

@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP10.00,INS;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -15,9 +15,6 @@
     CardPageID=Vendor Posting Group Card;
     OnOpenPage=BEGIN
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 INSEnabled := OPPLicenseInfo.IsINS;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
   }
@@ -115,10 +112,6 @@
                 SourceExpr="Payment Tolerance Credit Acc.";
                 Visible=PmtToleranceVisible }
 
-    { 5157802;2;Field     ;
-                SourceExpr="Installment Account";
-                Enabled=INSEnabled }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -140,20 +133,8 @@
       PmtToleranceVisible@1002 : Boolean;
       InvRoundingVisible@1001 : Boolean;
       ApplnRoundingVisible@1000 : Boolean;
-      "+++OPplus+++"@5157804 : Integer;
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-      INSEnabled@5157802 : Boolean INDATASET;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

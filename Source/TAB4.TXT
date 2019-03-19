@@ -2,21 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,FN11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
-
                "Last Modified Date Time" := CURRENTDATETIME;
              END;
 
     OnModify=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
-
                "Last Date Modified" := TODAY;
                "Last Modified Date Time" := CURRENTDATETIME;
              END;
@@ -373,35 +369,10 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                                Currency_LT@5079201 : Record 4;
-                                                              BEGIN
-                                                                // Fashion ...
-                                                                IF "ISO Code" <> '' THEN BEGIN
-                                                                  Currency_LT.RESET;
-                                                                  Currency_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  Currency_LT.SETRANGE("ISO Code","ISO Code");
-                                                                  IF Currency_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Currency_LT.Code);
-                                                                END;
-                                                                // ... Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=ISO Code;
-                                                              ENU=ISO Code];
-                                                   Description=FN }
-    { 5157802;;ECB Import          ;Option        ;CaptionML=[DEU=EZB Import;
-                                                              ENU=ECB Import];
-                                                   OptionCaptionML=[DEU=Deaktiviert,Einfügen,Aktualisieren,Einfügen+Aktualisieren;
-                                                                    ENU=Deactivated,Insert,Update,Insert+Update];
-                                                   OptionString=Deactivated,Insert,Update,Insert+Update;
-                                                   Description=OPP }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
-    {    ;ISO Code                                 }
   }
   FIELDGROUPS
   {
@@ -654,19 +625,6 @@
         InitRoundingPrecision;
     END;
 
-    LOCAL PROCEDURE CheckCurrency_FN@5079200(Currency_PT@5079200 : Record 4);
-    VAR
-      GeneralLedgerSetup_LT@5079201 : Record 98;
-      Text001_L@5079202 : TextConst 'DEU=%1 ist bereits Mandantenwährung und darf nicht als Währung eingetragen werden.;ENU=%1 is company currency.';
-    BEGIN
-      // Fashion BEDAV LT 20.04.15...
-      GeneralLedgerSetup_LT.GET;
-      GeneralLedgerSetup_LT.TESTFIELD("LCY Code");
-      IF GeneralLedgerSetup_LT."LCY Code" = Currency_PT.Code THEN
-        ERROR(Text001_L,Currency_PT.Code);
-      // ...Fashion BEDAV LT 20.04.15
-    END;
-
     [External]
     PROCEDURE SuggestSetupAccounts@26();
     VAR
@@ -730,19 +688,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   OPplus Basic
-                      - New Field
-      -----------------------------------------------------
-
-      Fashion Key: ISO Code
-      BEDAV LT 20.04.15 CheckCurrency_FN
-    }
     END.
   }
 }

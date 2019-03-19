@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN9.02;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -408,16 +408,12 @@
     VAR
       BinCreateWkshName@1002 : Record 7337;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@1117300000 : Codeunit 7302;
     BEGIN
       BinCreateWkshName.GET(
         BinCreateWkshLine.GETRANGEMAX(
           "Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text008,CurrentLocationCode,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text008,CurrentLocationCode,CurrentWkshName,USERID);
     END;
 
     [External]
@@ -568,11 +564,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

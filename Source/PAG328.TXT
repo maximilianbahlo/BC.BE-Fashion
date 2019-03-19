@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -43,15 +43,15 @@
                 SourceExpr="Report Shipments" }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the Intrastat contact type.;
+                ToolTipML=[DEU=Gibt den Intrastat-Kontakttyp an.;
                            ENU=Specifies the Intrastat contact type.];
-                OptionCaptionML=[DEU=" ,Contact,Vendor";
+                OptionCaptionML=[DEU=" ,Kontakt,Kreditor";
                                  ENU=" ,Contact,Vendor"];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Intrastat Contact Type" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the Intrastat contact.;
+                ToolTipML=[DEU=Gibt den Intrastat-Kontakt an.;
                            ENU=Specifies the Intrastat contact.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Intrastat Contact No." }

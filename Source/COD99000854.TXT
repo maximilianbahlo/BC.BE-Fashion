@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -254,8 +254,6 @@
     VAR
       ProdOrderComp@1004 : Record 5407;
     BEGIN
-      IF NOT PlanMRP THEN
-        EXIT;
       IF ProdOrderComp.FindLinesWithItemToPlan(Item,TRUE) THEN
         REPEAT
           IF ProdOrderComp."Due Date" <> 0D THEN BEGIN
@@ -2316,6 +2314,8 @@
           IF ReqLine."Action Message" = ReqLine."Action Message"::New THEN BEGIN
             ReqLine.BlockDynamicTracking(TRUE);
             ReqLine.DELETE(TRUE);
+
+            RecalculationRequired := FALSE;
           END ELSE
             DisableRelations
         ELSE BEGIN
@@ -2323,7 +2323,9 @@
           RecalculationRequired := TRUE;
         END;
 
-        IF ReqLine."Ref. Order Type" = ReqLine."Ref. Order Type"::Transfer THEN BEGIN
+        IF (ReqLine."Ref. Order Type" = ReqLine."Ref. Order Type"::Transfer) AND
+           NOT ((ReqLine.Quantity = 0) AND (ReqLine."Action Message" = ReqLine."Action Message"::New))
+        THEN BEGIN
           AdjustTransferDates(ReqLine);
           IF ReqLine."Action Message" = ReqLine."Action Message"::New THEN BEGIN
             CrntSupply.COPY(Supply);

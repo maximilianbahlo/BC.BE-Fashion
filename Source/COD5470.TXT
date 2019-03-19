@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       ItemCategoryDescriptionTxt@1006 : TextConst '@@@={Locked};DEU=Graph CDM - Item Category complex type on Item Enity page;ENU=Graph CDM - Item Category complex type on Item Enity page';
       ValueMustBeEqualErr@1003 : TextConst '@@@={Locked};DEU=Conversions must be specified with %1 with value %2.;ENU=Conversions must be specified with %1 with value %2.';
       BaseUnitOfMeasureCannotHaveConversionsErr@1008 : TextConst '@@@={Locked};DEU=Base Unit Of Measure must be specified on the item first.;ENU=Base Unit Of Measure must be specified on the item first.';
+      TypeHelper@1001 : Codeunit 10;
 
     PROCEDURE InsertItemFromSalesDocument@16(VAR Item@1000 : Record 27;VAR TempFieldSet@1004 : TEMPORARY Record 2000000041;UnitOfMeasureJSON@1001 : Text);
     VAR
@@ -470,7 +471,7 @@
 
     LOCAL PROCEDURE RegisterFieldSet@12(VAR TempFieldSet@1001 : TEMPORARY Record 2000000041;FieldNo@1000 : Integer);
     BEGIN
-      IF TempFieldSet.GET(DATABASE::Item,FieldNo) THEN
+      IF TypeHelper.GetField(DATABASE::Item,FieldNo,TempFieldSet) THEN
         EXIT;
 
       TempFieldSet.INIT;

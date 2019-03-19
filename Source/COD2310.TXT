@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -241,7 +241,7 @@
           // Lookup by contact name
           IF Contact.GET(Contact.GetContNo(SalesHeader."Sell-to Customer Name")) THEN BEGIN
             IF FindCustomerByContactNo(Contact."No.",Customer) THEN BEGIN
-              IF Customer.Blocked <> Customer.Blocked::" " THEN
+              IF (Customer.Blocked <> Customer.Blocked::" ") OR Customer."Privacy Blocked" THEN
                 ERROR(CustomerBlockedErr);
             END ELSE
               Customer.GET(CreateCustomerFromContact(Contact));
@@ -249,7 +249,7 @@
 
       // A customer is found, but it is blocked: silently undo the lookup.
       // (e.g. a new customer is created from lookup and immediately deleted from customer card)
-      IF (Customer."No." <> '') AND (Customer.Blocked <> Customer.Blocked::" ") THEN
+      IF (Customer."No." <> '') AND ((Customer.Blocked <> Customer.Blocked::" ") OR Customer."Privacy Blocked") THEN
         ERROR('');
 
       // When no customer or contact is found, create a new and notify the user

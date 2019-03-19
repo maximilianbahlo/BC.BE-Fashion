@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -91,11 +91,10 @@
 
                                   Country.GET("Country/Region Code");
                                   Country.TESTFIELD("Intrastat Code");
-                                  IF Type = Type::Receipt THEN BEGIN
-                                    OriginCountry.GET("Country/Region of Origin Code");
-                                    OriginCountry.TESTFIELD("Intrastat Code");
-                                  END ELSE
-                                    CLEAR(OriginCountry);
+                                  IF Type = Type::Receipt THEN
+                                    OriginCountryIntrastatCode := IntrastatExportMgtDACH.GetOriginCountryCode("Country/Region of Origin Code")
+                                  ELSE
+                                    OriginCountryIntrastatCode := '';
 
                                   IF ("Intrastat Jnl. Line"."Journal Template Name" <> IntrastatJnlLine1."Journal Template Name") OR
                                      ("Intrastat Jnl. Line"."Journal Batch Name" <> IntrastatJnlLine1."Journal Batch Name") OR
@@ -187,7 +186,7 @@
                SourceExpr=Area }
 
     { 1140035;2;Column  ;OriginCountry__Intrastat_Code_;
-               SourceExpr=OriginCountry."Intrastat Code" }
+               SourceExpr=OriginCountryIntrastatCode }
 
     { 1140037;2;Column  ;SumTotalWeight      ;
                DecimalPlaces=0:0;
@@ -284,12 +283,13 @@
       CompanyInfo@1140004 : Record 79;
       Country@1140005 : Record 9;
       GLSetup@1140006 : Record 98;
-      OriginCountry@1140007 : Record 9;
       IntrastatJnlLine1@1140014 : Record 263;
+      IntrastatExportMgtDACH@1140007 : Codeunit 11002;
       IntraJnlLineFilter@1140008 : Text;
       HeaderText@1140009 : Text[30];
       NoOfRecords@1140010 : Integer;
       VATIDNo@1140011 : Code[11];
+      OriginCountryIntrastatCode@1140001 : Code[10];
       SumTotalWeight@1140012 : Decimal;
       Transctotal@1140018 : Decimal;
       Intrastat___FormCaptionLbl@1140920 : TextConst 'DEU=Intrastat - Formular;ENU=Intrastat - Form';

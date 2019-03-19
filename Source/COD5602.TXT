@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,FA;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,9 +20,6 @@
 
     [External]
     PROCEDURE GetAccNo@1(VAR FALedgEntry@1000 : Record 5601) : Code[20];
-    VAR
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       WITH FALedgEntry DO BEGIN
         FAPostingGr.GET("FA Posting Group");
@@ -48,11 +45,6 @@
                 IF "Result on Disposal" = "Result on Disposal"::Gain THEN
                   GLAccNo := FAPostingGr.GetGainsAccountOnDisposal;
                 IF "Result on Disposal" = "Result on Disposal"::Loss THEN
-                  // gbedv FA -------------------------------------------------- BEGIN
-                  //0           1    2         3    4       5       6        7           8    9    10              11
-                  //Acquisition,Depr,WriteDown,Appr,Custom1,Custom2,Disposal,Maintenance,Gain,Loss,Book Value Gain,Book Value Loss
-                  IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(FALedgEntry,FAPostingGr,9,GLAccNo) THEN
-                  // gbedv FA -------------------------------------------------- END
                   GLAccNo := FAPostingGr.GetLossesAccountOnDisposal;
               END;
           END;
@@ -76,11 +68,6 @@
                 IF "Result on Disposal" = "Result on Disposal"::Gain THEN
                   GLAccNo := FAPostingGr.GetBookValueAccountOnDisposalGain;
                 IF "Result on Disposal" = "Result on Disposal"::Loss THEN
-                  // gbedv FA -------------------------------------------------- BEGIN
-                  //0           1    2         3    4       5       6        7           8    9    10              11
-                  //Acquisition,Depr,WriteDown,Appr,Custom1,Custom2,Disposal,Maintenance,Gain,Loss,Book Value Gain,Book Value Loss
-                  IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(FALedgEntry,FAPostingGr,11,GLAccNo) THEN
-                  // gbedv FA -------------------------------------------------- END
                   GLAccNo := FAPostingGr.GetBookValueAccountOnDisposalLoss;
                 "Result on Disposal" := "Result on Disposal"::" ";
               END;
@@ -109,15 +96,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

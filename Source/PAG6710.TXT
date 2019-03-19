@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
   {
     VAR
       LoadingXMLErr@1000 : TextConst 'DEU=Fehler beim Laden des Objekts.;ENU=There was an error loading the object.';
+      TypeHelper@1010 : Codeunit 10;
       RecRef@1004 : RecordRef;
       ColumnList@1005 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1";
       SourceObjectType@1007 : ',,,,,,,,Page,Query';
@@ -227,7 +228,7 @@
         IF ValidTag THEN BEGIN
           EVALUATE(FieldsTable.TableNo,SourceTableText);
           EVALUATE(FieldsTable."No.",FieldIDText);
-          IF FieldsTable.GET(FieldsTable.TableNo,FieldsTable."No.") THEN BEGIN
+          IF TypeHelper.GetField(FieldsTable.TableNo,FieldsTable."No.",FieldsTable) THEN BEGIN
             IF FieldNameText = '' THEN
               FieldNameText := FieldsTable.FieldName;
 

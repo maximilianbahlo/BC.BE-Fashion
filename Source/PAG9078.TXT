@@ -37,7 +37,6 @@
                            ENU=Specifies the number of pending tasks that are assigned to you.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=VarPendingTasksCount;
-                Image=Checklist;
                 DrillDownPageID=User Task List;
                 OnDrillDown=VAR
                               UserTaskList@1000 : Page 1170;
@@ -45,7 +44,8 @@
                               UserTaskList.SetFiltersForUserTasksCue;
                               UserTaskList.RUN;
                             END;
-                             }
+
+                Image=Checklist }
 
   }
   CODE

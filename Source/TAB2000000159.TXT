@@ -1,0 +1,74 @@
+﻿OBJECT Table 2000000159 Data Sensitivity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.04.18;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Datensensitivität;
+               ENU=Data Sensitivity];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Mandantenname;
+                                                              ENU=Company Name] }
+    { 2   ;   ;Table No            ;Integer       ;CaptionML=[DEU=Tabellennr;
+                                                              ENU=Table No] }
+    { 3   ;   ;Field No            ;Integer       ;CaptionML=[DEU=Feldnr;
+                                                              ENU=Field No] }
+    { 4   ;   ;Table Caption       ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table No)));
+                                                   CaptionML=[DEU=Tabellenbezeichnung;
+                                                              ENU=Table Caption] }
+    { 5   ;   ;Field Caption       ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No),
+                                                                                                   No.=FIELD(Field No)));
+                                                   CaptionML=[DEU=Feldbezeichnung;
+                                                              ENU=Field Caption] }
+    { 6   ;   ;Field Type          ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.Type WHERE (TableNo=FIELD(Table No),
+                                                                                        No.=FIELD(Field No)));
+                                                   CaptionML=[DEU=Feldtyp;
+                                                              ENU=Field Type];
+                                                   OptionCaptionML=[DEU=TableFilter,RecordID,OemText,Datum,Uhrzeit,DateFormula,Dezimal,Medien,MediaSet,Text,Code,Binär,BLOB,Boolean,Integer,OemCode,Option,BigInteger,Dauer,GUID,Datum/Uhrzeit;
+                                                                    ENU=TableFilter,RecordID,OemText,Date,Time,DateFormula,Decimal,Media,MediaSet,Text,Code,Binary,BLOB,Boolean,Integer,OemCode,Option,BigInteger,Duration,GUID,DateTime];
+                                                   OptionString=TableFilter,RecordID,OemText,Date,Time,DateFormula,Decimal,Media,MediaSet,Text,Code,Binary,BLOB,Boolean,Integer,OemCode,Option,BigInteger,Duration,GUID,DateTime }
+    { 7   ;   ;Data Sensitivity    ;Option        ;CaptionML=[DEU=Datensensitivität;
+                                                              ENU=Data Sensitivity];
+                                                   OptionCaptionML=[DEU=Nicht klassifiziert,Vertraulich,Persönlich,Firma (vertraulich),Normal;
+                                                                    ENU=Unclassified,Sensitive,Personal,Company Confidential,Normal];
+                                                   OptionString=Unclassified,Sensitive,Personal,Company Confidential,Normal }
+    { 8   ;   ;Last Modified By    ;GUID          ;CaptionML=[DEU=Zuletzt geändert von;
+                                                              ENU=Last Modified By] }
+    { 9   ;   ;Last Modified       ;DateTime      ;CaptionML=[DEU=Zuletzt geändert;
+                                                              ENU=Last Modified] }
+    { 10  ;   ;Data Classification ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.DataClassification WHERE (TableNo=FIELD(Table No),
+                                                                                                      No.=FIELD(Field No)));
+                                                   CaptionML=[DEU=Datenklassifizierung;
+                                                              ENU=Data Classification];
+                                                   OptionCaptionML=[DEU=CustomerContent,ToBeClassified,EndUserIdentifiableInformation,AccountData,EndUserPseudonymousIdentifiers,OrganizationIdentifiableInformation,SystemMetadata;
+                                                                    ENU=CustomerContent,ToBeClassified,EndUserIdentifiableInformation,AccountData,EndUserPseudonymousIdentifiers,OrganizationIdentifiableInformation,SystemMetadata];
+                                                   OptionString=CustomerContent,ToBeClassified,EndUserIdentifiableInformation,AccountData,EndUserPseudonymousIdentifiers,OrganizationIdentifiableInformation,SystemMetadata }
+  }
+  KEYS
+  {
+    {    ;Company Name,Table No,Field No          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

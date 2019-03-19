@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,FN10;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -100,9 +100,6 @@
       ItemTrackingComment@1000 : Record 6506;
 
     BEGIN
-    {
-      BEDAV DAN 07.10.16 Schlüssel "Lot No." eingeschaltet
-    }
     END.
   }
 }

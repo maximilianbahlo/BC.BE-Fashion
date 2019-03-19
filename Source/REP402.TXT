@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -58,7 +58,6 @@
                OnAfterGetRecord=VAR
                                   TableID@1000 : ARRAY [10] OF Integer;
                                   No@1001 : ARRAY [10] OF Code[20];
-                                  InvtPeriodEndDate@1002 : Date;
                                 BEGIN
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
 
@@ -80,70 +79,12 @@
                                   Receive := ReceiveShipOnNextPostReq;
                                   Ship := ReceiveShipOnNextPostReq;
 
-                                  IF "Buy-from Vendor No." = '' THEN
-                                    AddError(STRSUBSTNO(Text006,FIELDCAPTION("Buy-from Vendor No.")))
-                                  ELSE BEGIN
-                                    IF Vend.GET("Buy-from Vendor No.") THEN BEGIN
-                                      IF Vend.Blocked = Vend.Blocked::All THEN
-                                        AddError(
-                                          STRSUBSTNO(
-                                            Text041,
-                                            Vend.FIELDCAPTION(Blocked),Vend.Blocked,Vend.TABLECAPTION,"Buy-from Vendor No."));
-                                    END ELSE
-                                      AddError(
-                                        STRSUBSTNO(
-                                          Text008,
-                                          Vend.TABLECAPTION,"Buy-from Vendor No."));
-                                  END;
-
-                                  IF "Pay-to Vendor No." = '' THEN
-                                    AddError(STRSUBSTNO(Text006,FIELDCAPTION("Pay-to Vendor No.")))
-                                  ELSE
-                                    IF "Pay-to Vendor No." <> "Buy-from Vendor No." THEN BEGIN
-                                      IF Vend.GET("Pay-to Vendor No.") THEN BEGIN
-                                        IF Vend.Blocked = Vend.Blocked::All THEN
-                                          AddError(
-                                            STRSUBSTNO(
-                                              Text041,
-                                              Vend.FIELDCAPTION(Blocked),Vend.Blocked::All,Vend.TABLECAPTION,"Pay-to Vendor No."));
-                                      END ELSE
-                                        AddError(
-                                          STRSUBSTNO(
-                                            Text008,
-                                            Vend.TABLECAPTION,"Pay-to Vendor No."));
-                                    END;
+                                  VerifyBuyFromVend("Purchase Header");
+                                  VerifyPayToVend("Purchase Header");
 
                                   PurchSetup.GET;
 
-                                  IF "Posting Date" = 0D THEN
-                                    AddError(STRSUBSTNO(Text006,FIELDCAPTION("Posting Date")))
-                                  ELSE
-                                    IF "Posting Date" <> NORMALDATE("Posting Date") THEN
-                                      AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
-                                    ELSE BEGIN
-                                      IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                        IF USERID <> '' THEN
-                                          IF UserSetup.GET(USERID) THEN BEGIN
-                                            AllowPostingFrom := UserSetup."Allow Posting From";
-                                            AllowPostingTo := UserSetup."Allow Posting To";
-                                          END;
-                                        IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                          AllowPostingFrom := GLSetup."Allow Posting From";
-                                          AllowPostingTo := GLSetup."Allow Posting To";
-                                        END;
-                                        IF AllowPostingTo = 0D THEN
-                                          AllowPostingTo := DMY2DATE(31,12,9999);
-                                      END;
-                                      IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-                                        AddError(STRSUBSTNO(Text010,FIELDCAPTION("Posting Date")))
-                                      ELSE
-                                        IF IsInvtPosting THEN BEGIN
-                                          InvtPeriodEndDate := "Posting Date";
-                                          IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
-                                            AddError(
-                                              STRSUBSTNO(Text010,FORMAT("Posting Date")))
-                                        END;
-                                    END;
+                                  VerifyPostingDate("Purchase Header");
 
                                   IF "Document Date" <> 0D THEN
                                     IF "Document Date" <> NORMALDATE("Document Date") THEN
@@ -2246,6 +2187,88 @@
       InvOnNextPostReq := NewInvOnNextPostReq;
       ShowDim := NewShowDim;
       ShowItemChargeAssgnt := NewShowItemChargeAssgnt;
+    END;
+
+    LOCAL PROCEDURE VerifyBuyFromVend@50(PurchaseHeader@1000 : Record 38);
+    BEGIN
+      WITH PurchaseHeader DO
+        IF "Buy-from Vendor No." = '' THEN
+          AddError(STRSUBSTNO(Text006,FIELDCAPTION("Buy-from Vendor No.")))
+        ELSE BEGIN
+          IF Vend.GET("Buy-from Vendor No.") THEN BEGIN
+            IF Vend."Privacy Blocked" THEN
+              AddError(Vend.GetPrivacyBlockedGenericErrorText(Vend));
+
+            IF Vend.Blocked = Vend.Blocked::All THEN
+              AddError(
+                STRSUBSTNO(
+                  Text041,
+                  Vend.FIELDCAPTION(Blocked),Vend.Blocked,Vend.TABLECAPTION,"Buy-from Vendor No."));
+          END ELSE
+            AddError(
+              STRSUBSTNO(
+                Text008,
+                Vend.TABLECAPTION,"Buy-from Vendor No."));
+        END;
+    END;
+
+    LOCAL PROCEDURE VerifyPayToVend@51(PurchaseHeader@1000 : Record 38);
+    BEGIN
+      WITH PurchaseHeader DO
+        IF "Pay-to Vendor No." = '' THEN
+          AddError(STRSUBSTNO(Text006,FIELDCAPTION("Pay-to Vendor No.")))
+        ELSE
+          IF "Pay-to Vendor No." <> "Buy-from Vendor No." THEN BEGIN
+            IF Vend.GET("Pay-to Vendor No.") THEN BEGIN
+              IF Vend."Privacy Blocked" THEN
+                AddError(Vend.GetPrivacyBlockedGenericErrorText(Vend));
+              IF Vend.Blocked = Vend.Blocked::All THEN
+                AddError(
+                  STRSUBSTNO(
+                    Text041,
+                    Vend.FIELDCAPTION(Blocked),Vend.Blocked::All,Vend.TABLECAPTION,"Pay-to Vendor No."));
+            END ELSE
+              AddError(
+                STRSUBSTNO(
+                  Text008,
+                  Vend.TABLECAPTION,"Pay-to Vendor No."));
+          END;
+    END;
+
+    LOCAL PROCEDURE VerifyPostingDate@52(PurchaseHeader@1000 : Record 38);
+    VAR
+      InvtPeriodEndDate@1001 : Date;
+    BEGIN
+      WITH PurchaseHeader DO
+        IF "Posting Date" = 0D THEN
+          AddError(STRSUBSTNO(Text006,FIELDCAPTION("Posting Date")))
+        ELSE
+          IF "Posting Date" <> NORMALDATE("Posting Date") THEN
+            AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
+          ELSE BEGIN
+            IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
+              IF USERID <> '' THEN
+                IF UserSetup.GET(USERID) THEN BEGIN
+                  AllowPostingFrom := UserSetup."Allow Posting From";
+                  AllowPostingTo := UserSetup."Allow Posting To";
+                END;
+              IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
+                AllowPostingFrom := GLSetup."Allow Posting From";
+                AllowPostingTo := GLSetup."Allow Posting To";
+              END;
+              IF AllowPostingTo = 0D THEN
+                AllowPostingTo := DMY2DATE(31,12,9999);
+            END;
+            IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
+              AddError(STRSUBSTNO(Text010,FIELDCAPTION("Posting Date")))
+            ELSE
+              IF IsInvtPosting THEN BEGIN
+                InvtPeriodEndDate := "Posting Date";
+                IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
+                  AddError(
+                    STRSUBSTNO(Text010,FORMAT("Posting Date")))
+              END;
+          END;
     END;
 
     BEGIN

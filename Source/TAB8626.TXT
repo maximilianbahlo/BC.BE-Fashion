@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -22,8 +22,10 @@
                                                               ENU=Processing Rule No.] }
     { 5   ;   ;Field ID            ;Integer       ;OnValidate=VAR
                                                                 Field@1000 : Record 2000000041;
+                                                                TypeHelper@1001 : Codeunit 10;
                                                               BEGIN
                                                                 Field.GET("Table ID","Field ID");
+                                                                TypeHelper.TestFieldIsNotObsolete(Field);
                                                                 CALCFIELDS("Field Name","Field Caption");
                                                               END;
 

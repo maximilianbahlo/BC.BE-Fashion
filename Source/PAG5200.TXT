@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -241,6 +241,13 @@
                            ENU=Specifies when this record was last modified.];
                 ApplicationArea=#BasicHR;
                 SourceExpr="Last Date Modified";
+                Importance=Additional }
+
+    { 1901147547;2;Field  ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Privacy Blocked";
                 Importance=Additional }
 
     { 1902768601;1;Group  ;

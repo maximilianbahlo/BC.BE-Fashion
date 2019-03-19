@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,FN9.02;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -116,22 +116,6 @@
                                  ShowDocumentLineTracking;
                                END;
                                 }
-      { 5079320 ;2   ;Action    ;
-                      CaptionML=[DEU=Ungeb. Artikelrechnungszeilen;
-                                 ENU=Uunposted Invoice Lines];
-                      OnAction=VAR
-                                 PurchLine_LT@5079200 : Record 39;
-                               BEGIN
-                                 // Fashion...
-                                 PurchLine_LT.RESET;
-                                 PurchLine_LT.SETCURRENTKEY("Document Type","Receipt No.","Receipt Line No.");
-                                 PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Invoice);
-                                 PurchLine_LT.SETRANGE("Receipt No.","Document No.");
-                                 PurchLine_LT.SETRANGE("Receipt Line No.","Line No.");
-                                 PAGE.RUNMODAL(0,Rec);
-                                 // ...Fashion
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -164,10 +148,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
 
-    { 5079201;2;Field     ;
-                SourceExpr="No. 2";
-                Visible=FALSE }
-
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
                            ENU=Specifies the cross-referenced item number. If you enter a cross reference between yours and your vendor's or customer's item number, then this number will override the standard item number when you enter the cross-reference number on a sales or purchase document.];
@@ -194,18 +174,6 @@
                 ApplicationArea=#Advanced;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
@@ -343,12 +311,6 @@
                 SourceExpr=Correction;
                 Visible=FALSE }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Amount }
-
   }
   CODE
   {
@@ -397,9 +359,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

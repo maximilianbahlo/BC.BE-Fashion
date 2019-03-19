@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -201,9 +201,6 @@
                 SourceExpr="Credit Amount";
                 Visible=DebitCreditVisible }
 
-    { 5157802;2;Field     ;
-                SourceExpr="Remaining Amount" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, mit dem der Posten endgültig ausgeglichen (d. h. geschlossen) wurde.;
                            ENU=Specifies the amount that the entry was finally applied to (closed) with.];
@@ -335,16 +332,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.09.15   Extended Application
-                      - New Field Remaining Amount
-      -----------------------------------------------------
-    }
     END.
   }
 }

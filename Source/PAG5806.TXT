@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN8.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -252,12 +252,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Posting Date" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

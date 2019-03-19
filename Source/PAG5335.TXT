@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -255,6 +255,7 @@
   {
     VAR
       ObjectTranslation@1002 : Record 377;
+      TypeHelper@1011 : Codeunit 10;
       TableCaptionValue@1000 : Text[250];
       IntegrationFieldCaptionValue@1009 : Text;
       IntegrationFieldTypeValue@1010 : Text;
@@ -270,7 +271,7 @@
     VAR
       Field@1000 : Record 2000000041;
     BEGIN
-      IF Field.GET("Integration Table ID","Integration Table UID Fld. No.") THEN
+      IF TypeHelper.GetField("Integration Table ID","Integration Table UID Fld. No.",Field) THEN
         EXIT(Field."Field Caption");
     END;
 

@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Analyseansichtsposten;
                ENU=Analysis View Entry];
+    LookupPageID=Page558;
+    DrillDownPageID=Page558;
   }
   FIELDS
   {

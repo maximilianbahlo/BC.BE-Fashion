@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,FN11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -87,12 +87,6 @@
       LineCount@1000000004 : Integer;
       PostedDocTabNo@1025 : Integer;
       LineNo@1026 : Integer;
-      WindowsLanguage_L@5079202 : Integer;
-      Text001_1031_L@5079204 : TextConst 'DEU=Auftragsnr.: %1 (%2);ENU=Order No. %1 (%2):';
-      Text001_1033_L@5079203 : TextConst 'DEU=Order No.: %1 (%2)';
-      SalesInvLine_LT@5079200 : Record 113;
-      SalesCrMemoLine_LT@5079205 : Record 115;
-      Language_LT@5079201 : Record 8;
     BEGIN
       OnBeforePostPrepayments(SalesHeader2,DocumentType);
 
@@ -288,7 +282,7 @@
                 TESTFIELD("Prepayment No. Series");
                 "Prepayment No." := NoSeriesMgt.GetNextNo("Prepayment No. Series","Posting Date",TRUE);
                 MODIFY;
-                // COMMIT;  => Fashion BEDAV LT 17.03.16
+                COMMIT;
               END;
               DocNo := "Prepayment No.";
               NoSeriesCode := "Prepayment No. Series";
@@ -300,7 +294,7 @@
                 TESTFIELD("Prepmt. Cr. Memo No. Series");
                 "Prepmt. Cr. Memo No." := NoSeriesMgt.GetNextNo("Prepmt. Cr. Memo No. Series","Posting Date",TRUE);
                 MODIFY;
-                // COMMIT;  => Fashion BEDAV LT 17.03.16
+                COMMIT;
               END;
               DocNo := "Prepmt. Cr. Memo No.";
               NoSeriesCode := "Prepmt. Cr. Memo No. Series";
@@ -572,10 +566,6 @@
         IF NOT SalesHeader."Compress Prepayment" THEN BEGIN
           "Line No." := SalesLine."Line No.";
           Description := SalesLine.Description;
-          // Fashion BEDAV SF 15.03.16...
-          "Source Document No." := SalesLine."Document No.";
-          "Source Document Line No." := SalesLine."Line No.";
-          // ...Fashion BEDAV SF 15.03.16
         END;
 
         CopyFromSalesLine(SalesLine);
@@ -1056,8 +1046,6 @@
     LOCAL PROCEDURE PostCustomerEntry@33(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1008 : Record 461;TotalPrepmtInvLineBufferLCY@1009 : Record 461;DocumentType@1010 : 'Invoice,Credit Memo';PostingDescription@1002 : Text[50];DocType@1003 : Option;DocNo@1004 : Code[20];ExtDocNo@1005 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1007 : Code[20];CalcPmtDisc@1011 : Boolean);
     VAR
       GenJnlLine@1001 : Record 81;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPTriggerMgt@5157802 : Codeunit 5158001;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -1076,9 +1064,6 @@
         "Profit (LCY)" := -TotalPrepmtInvLineBufferLCY.Amount;
 
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
-        // gbedv OPP -------------------------------------------------- BEGIN
-        OPPTriggerMgt.SalesPostPrePmt(SalesHeader,GenJnlLine);
-        // gbedv OPP -------------------------------------------------- END
 
         OnBeforePostCustomerEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
@@ -1342,7 +1327,6 @@
     LOCAL PROCEDURE InsertSalesInvLine@18(SalesInvHeader@1001 : Record 112;LineNo@1004 : Integer;PrepmtInvLineBuffer@1000 : Record 461);
     VAR
       SalesInvLine@1002 : Record 113;
-      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesInvLine.INIT;
@@ -1412,7 +1396,6 @@
     LOCAL PROCEDURE InsertSalesCrMemoLine@32(SalesCrMemoHeader@1001 : Record 114;LineNo@1002 : Integer;PrepmtInvLineBuffer@1003 : Record 461);
     VAR
       SalesCrMemoLine@1000 : Record 115;
-      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesCrMemoLine.INIT;
@@ -1527,20 +1510,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  14.04.11   OPplus Payment
-      -----------------------------------------------------
-
-      Fashion
-
-      BEDAV SF 15.03.16 + 16.03.16 Vorauszahlung
-      BEDAV LT 17.03.16 Commit auskommentiert
-    }
     END.
   }
 }

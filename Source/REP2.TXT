@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -372,9 +372,6 @@
                                           TestFixedAsset("Gen. Journal Line");
                                       END;
 
-                                    // gbedv OPP ------------------------------------------------- BEGIN
-                                    OPPTriggerMgt.ErrorCheckGenJnlLine("Gen. Journal Line",ErrorCounter,ErrorText);
-                                    // gbedv OPP ------------------------------------------------- END
                                     IF ("Account No." <> '') AND
                                        NOT "System-Created Entry" AND
                                        (Amount = 0) AND
@@ -460,9 +457,6 @@
                                     IF ("Account Type" = "Account Type"::"G/L Account") AND
                                        ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")
                                     THEN
-                                      // gbedv GLOE -------------------------------------------------- BEGIN
-                                      IF "Applied Account No." = '' THEN
-                                      // gbedv GLOE -------------------------------------------------- END
                                       IF "Applies-to Doc. No." <> '' THEN
                                         AddError(STRSUBSTNO(Text009,FIELDCAPTION("Applies-to Doc. No.")));
 
@@ -490,9 +484,6 @@
                                         ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")) OR
                                        ("Applies-to Doc. No." <> '')
                                     THEN
-                                      // gbedv GLOE -------------------------------------------------- BEGIN
-                                      IF "Applied Account No." = '' THEN
-                                      // gbedv GLOE -------------------------------------------------- END
                                       IF "Applies-to ID" <> '' THEN
                                         AddError(STRSUBSTNO(Text009,FIELDCAPTION("Applies-to ID")));
 
@@ -507,36 +498,10 @@
                                       SalesPostingType := FALSE;
                                     END;
                                     IF "Account No." <> '' THEN
-                                      CASE "Account Type" OF
-                                        "Account Type"::"G/L Account":
-                                          CheckGLAcc("Gen. Journal Line",AccName);
-                                        "Account Type"::Customer:
-                                          CheckCust("Gen. Journal Line",AccName);
-                                        "Account Type"::Vendor:
-                                          CheckVend("Gen. Journal Line",AccName);
-                                        "Account Type"::"Bank Account":
-                                          CheckBankAcc("Gen. Journal Line",AccName);
-                                        "Account Type"::"Fixed Asset":
-                                          CheckFixedAsset("Gen. Journal Line",AccName);
-                                        "Account Type"::"IC Partner":
-                                          CheckICPartner("Gen. Journal Line",AccName);
-                                      END;
+                                      CheckAccountTypes("Account Type",AccName);
                                     IF "Bal. Account No." <> '' THEN BEGIN
                                       CODEUNIT.RUN(CODEUNIT::"Exchange Acc. G/L Journal Line","Gen. Journal Line");
-                                      CASE "Account Type" OF
-                                        "Account Type"::"G/L Account":
-                                          CheckGLAcc("Gen. Journal Line",BalAccName);
-                                        "Account Type"::Customer:
-                                          CheckCust("Gen. Journal Line",BalAccName);
-                                        "Account Type"::Vendor:
-                                          CheckVend("Gen. Journal Line",BalAccName);
-                                        "Account Type"::"Bank Account":
-                                          CheckBankAcc("Gen. Journal Line",BalAccName);
-                                        "Account Type"::"Fixed Asset":
-                                          CheckFixedAsset("Gen. Journal Line",BalAccName);
-                                        "Account Type"::"IC Partner":
-                                          CheckICPartner("Gen. Journal Line",AccName);
-                                      END;
+                                      CheckAccountTypes("Account Type",BalAccName);
                                       CODEUNIT.RUN(CODEUNIT::"Exchange Acc. G/L Journal Line","Gen. Journal Line");
                                     END;
 
@@ -928,6 +893,7 @@
       FASetup@1081 : Record 5603;
       GLAccNetChange@1082 : TEMPORARY Record 269;
       DimSetEntry@1083 : Record 480;
+      Employee@1945 : Record 5200;
       GenJnlLineFilter@1085 : Text;
       AllowPostingFrom@1086 : Date;
       AllowPostingTo@1087 : Date;
@@ -997,8 +963,6 @@
       NetChangeinJnlCap@9374 : TextConst 'DEU=Bewegung im Buch.-Blatt;ENU=Net Change in Jnl.';
       BalafterPostingCap@5926 : TextConst 'DEU=Saldo nach Buchung;ENU=Balance after Posting';
       DimensionAllocationsCap@4488 : TextConst 'DEU=Zuordnung von Dimensionen;ENU=Allocation Dimensions';
-      "+++OPplus+++"@5157808 : Integer;
-      OPPTriggerMgt@5157802 : Codeunit 5158001;
 
     LOCAL PROCEDURE CheckRecurringLine@5(GenJnlLine2@1000 : Record 81);
     BEGIN
@@ -1112,10 +1076,6 @@
       NextGenJnlLine := "Gen. Journal Line";
       IF NextGenJnlLine.NEXT = 0 THEN;
       MakeRecurringTexts(NextGenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF "Gen. Journal Batch"."Do not force Doc. Balance" THEN
-        GenJnlTemplate."Force Doc. Balance" := FALSE;
-      // gbedv EA -------------------------------------------------- END
       WITH GenJnlLine DO
         IF NOT EmptyLine THEN BEGIN
           DocBalance := DocBalance + "Balance (LCY)";
@@ -1311,9 +1271,6 @@
 
           IF GLAcc."Reconciliation Account" THEN
             ReconcileGLAccNo("Account No.",ROUND("Amount (LCY)" / (1 + "VAT %" / 100)));
-          // gbedv OPP ------------------------------------------------- BEGIN
-          OPPTriggerMgt.ErrorCheckGLAcc("Gen. Journal Line",GLAcc,ErrorCounter,ErrorText);
-          // gbedv OPP ------------------------------------------------- END
         END;
     END;
 
@@ -1327,6 +1284,8 @@
               Cust.TABLECAPTION,"Account No."))
         ELSE BEGIN
           AccName := Cust.Name;
+          IF Cust."Privacy Blocked" THEN
+            AddError(Cust.GetPrivacyBlockedGenericErrorText(Cust));
           IF ((Cust.Blocked = Cust.Blocked::All) OR
               ((Cust.Blocked = Cust.Blocked::Invoice) AND
                ("Document Type" IN ["Document Type"::Invoice,"Document Type"::" "]))
@@ -1415,7 +1374,8 @@
               Vend.TABLECAPTION,"Account No."))
         ELSE BEGIN
           AccName := Vend.Name;
-
+          IF Vend."Privacy Blocked" THEN
+            AddError(Vend.GetPrivacyBlockedGenericErrorText(Vend));
           IF ((Vend.Blocked = Vend.Blocked::All) OR
               ((Vend.Blocked = Vend.Blocked::Payment) AND ("Document Type" = "Document Type"::Payment))
               )
@@ -1492,6 +1452,18 @@
                 CheckAgainstPrevLines("Gen. Journal Line");
               END;
             END;
+        END;
+    END;
+
+    LOCAL PROCEDURE CheckEmployee@297(VAR GenJnlLine@1001 : Record 81;VAR AccName@1000 : Text[50]);
+    BEGIN
+      WITH GenJnlLine DO
+        IF NOT Employee.GET("Account No.") THEN
+          AddError(STRSUBSTNO(Text031,Employee.TABLECAPTION,"Account No."))
+        ELSE BEGIN
+          AccName := Employee."No.";
+          IF Employee."Privacy Blocked" THEN
+            AddError(STRSUBSTNO(Text032,Employee.FIELDCAPTION("Privacy Blocked"),FALSE,Employee.TABLECAPTION,AccName))
         END;
     END;
 
@@ -1852,13 +1824,6 @@
 
     LOCAL PROCEDURE WarningIfNegativeAmt@3(GenJnlLine@1000 : Record 81);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
       IF (GenJnlLine.Amount < 0) AND NOT AmountError THEN BEGIN
         AmountError := TRUE;
         AddError(STRSUBSTNO(Text007,GenJnlLine.FIELDCAPTION(Amount)));
@@ -1867,13 +1832,6 @@
 
     LOCAL PROCEDURE WarningIfPositiveAmt@16(GenJnlLine@1000 : Record 81);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
       IF (GenJnlLine.Amount > 0) AND NOT AmountError THEN BEGIN
         AmountError := TRUE;
         AddError(STRSUBSTNO(Text006,GenJnlLine.FIELDCAPTION(Amount)));
@@ -2120,18 +2078,27 @@
       EXIT(DimensionText);
     END;
 
+    LOCAL PROCEDURE CheckAccountTypes@299(AccountType@1000 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';VAR Name@1001 : Text[50]);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      CASE AccountType OF
+        AccountType::"G/L Account":
+          CheckGLAcc("Gen. Journal Line",Name);
+        AccountType::Customer:
+          CheckCust("Gen. Journal Line",Name);
+        AccountType::Vendor:
+          CheckVend("Gen. Journal Line",Name);
+        AccountType::"Bank Account":
+          CheckBankAcc("Gen. Journal Line",Name);
+        AccountType::"Fixed Asset":
+          CheckFixedAsset("Gen. Journal Line",Name);
+        AccountType::"IC Partner":
+          CheckICPartner("Gen. Journal Line",Name);
+        AccountType::Employee:
+          CheckEmployee("Gen. Journal Line",Name);
+      END;
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      GLOE 01.11.08   Gen.Ledger Open Entries
-      TAX  01.11.08   Tax and Balance
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
   RDLDATA

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -792,7 +792,7 @@
     VAR
       Job@1002 : Record 167;
       ItemJnlLine2@1003 : Record 83;
-      Item@1001 : Record 27;
+      PostJobConsumptionBeforePurch@1004 : Boolean;
     BEGIN
       CLEAR(ItemJnlLine2);
       ItemJnlLine2 := ItemJnlLine;
@@ -802,12 +802,27 @@
         ItemJnlLine2."Source No." := Job."Bill-to Customer No.";
         ItemJnlLine2."Source Type" := ItemJnlLine2."Source Type"::Customer;
         ItemJnlLine2."Discount Amount" := 0;
-        ItemJnlPostLine.RUN(ItemJnlLine2);
-        Item.GET(ItemJnlLine2."Item No.");
-        IF Item.Type = Item.Type::Inventory THEN
-          ItemJnlLine."Applies-to Entry" := ItemJnlLine2."Item Shpt. Entry No.";
+        PostJobConsumptionBeforePurch := ItemJnlLine2.IsPurchaseReturn;
+        IF PostJobConsumptionBeforePurch THEN BEGIN
+          ItemJnlPostLine.RUN(ItemJnlLine2);
+          SetItemJnlLineAppliesToEntry(ItemJnlLine,ItemJnlLine2."Item Shpt. Entry No.");
+        END;
       END;
       ItemJnlPostLine.RUN(ItemJnlLine);
+      IF ItemJnlLine2."Job No." <> '' THEN
+        IF NOT PostJobConsumptionBeforePurch THEN BEGIN
+          SetItemJnlLineAppliesToEntry(ItemJnlLine2,ItemJnlLine."Item Shpt. Entry No.");
+          ItemJnlPostLine.RUN(ItemJnlLine2);
+        END;
+    END;
+
+    LOCAL PROCEDURE SetItemJnlLineAppliesToEntry@38(VAR ItemJnlLine@1000 : Record 83;AppliesToEntry@1002 : Integer);
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      Item.GET(ItemJnlLine."Item No.");
+      IF Item.Type = Item.Type::Inventory THEN
+        ItemJnlLine."Applies-to Entry" := AppliesToEntry;
     END;
 
     LOCAL PROCEDURE TrackingIsATO@32(TrackingSpecification@1003 : Record 336) : Boolean;

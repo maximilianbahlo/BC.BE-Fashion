@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN10.00,INV;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -139,9 +139,7 @@
                       CaptionML=[DEU=Inventurerfassung;
                                  ENU=Physical Inventory Recording];
                       RunObject=Report 5005353;
-                      Promoted=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
+                      Image=Report }
     }
   }
   CONTROLS
@@ -157,29 +155,11 @@
                            ENU=Specifies the number of the item, which should be counted when taking the physical inventory.];
                 SourceExpr="Item No." }
 
-    { 5079209;2;Field     ;
-                SourceExpr="No. 2" }
-
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Ident Numbers Type" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079202;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
@@ -229,10 +209,6 @@
                 ToolTipML=[DEU=Gibt an, ob der Inhalt des Felds "Erwartete Menge (Basis)" in der Inventurauftragszeile berechnet wird.;
                            ENU=Specifies if the content of the Qty. Expected (Base) field from the inventory order line is calculated.];
                 SourceExpr="Qty. Exp. Calculated" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Gross Sales Price (LCY)";
-                Editable=false }
 
     { 1140023;2;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Menge eines Artikels im Lagerbestand basierend auf den erwarteten Inventurverfolgungszeilen an.;

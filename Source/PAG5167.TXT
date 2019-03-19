@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.04;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -135,9 +135,6 @@
                            ENU=Specifies the name of the contact person at the vendor who delivered the items.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Buy-from Contact" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Deleted manually" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
@@ -278,9 +275,6 @@
                 ApplicationArea=#Advanced;
                 SourceExpr="Payment Terms Code" }
 
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die zugehörige Einkaufsrechnung bezahlt werden muss.;
                            ENU=Specifies when the related purchase invoice must be paid.];
@@ -298,9 +292,6 @@
                            ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Payment Method Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der zugehörige Posten eine unbezahlte Rechnung darstellt, für die entweder ein Zahlungsvorschlag, eine Mahnung oder eine Zinsrechnung vorhanden ist.;
@@ -371,9 +362,6 @@
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Advanced;
                 SourceExpr="Shipment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
@@ -503,14 +491,8 @@
   {
     VAR
       DocPrint@1000 : Codeunit 229;
-      PurchHeaderArchiveExtended_GT@5079200 : Record 5232549;
 
     BEGIN
-    {
-      Fashion
-
-      beterna USC 05.05.2017 PurchHeaderArchiveExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

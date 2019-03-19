@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -55,55 +55,26 @@
       InvtAdjmtEntryOrder@1031 : Record 5896;
       ServLedgEntry@1023 : Record 5907;
       WarrantyLedgEntry@1024 : Record 5908;
-      Text010@1027 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da zugehörige Posten, die nach dem %3 liegen, vorhanden sind.;ENU=You cannot delete %1 %2 because it has ledger entries after %3.';
-      Text011@1026 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch Budgetposten vorhanden sind\;ENU=You cannot delete %1 %2 because it has budget ledger entries\';
-      Text012@1025 : TextConst 'DEU=" die im %4n = %5 nach dem %3 liegen.";ENU=" after %3 in %4 = %5."';
+      CannotDeleteGLBugetEntriesErr@1026 : TextConst '@@@="%1 - G/L Account No., %2 - Date, %3 - G/L Budget Name. You cannot delete G/L Account 1000 because it has budget ledger entries\ after 25/01/2018 in G/L Budget Name = Budget_2018.";DEU=You cannot delete G/L account %1 because it contains budget ledger entries after %2 for G/L budget name %3.;ENU=You cannot delete G/L account %1 because it contains budget ledger entries after %2 for G/L budget name %3.';
       Text013@1028 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da vorausbezahlte Vertragsposten in den %3 vorhanden sind.;ENU=You cannot delete %1 %2 because prepaid contract entries exist in %3.';
       Text014@1029 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da offene vorausbezahlte Vertragsposten in den %3 vorhanden sind.;ENU=You cannot delete %1 %2, because open prepaid contract entries exist in %3.';
       Text015@1030 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch Einkaufsreklamationszeilen vorhanden sind.;ENU=You cannot delete %1 %2 because there are outstanding purchase return order lines.';
       TimeSheetLinesErr@1033 : TextConst '@@@=You cannot delete job JOB001 because it has open or submitted time sheet lines.;DEU=Projekt %1 kann nicht gelöscht werden, da es offene oder übermittelte Arbeitszeitnachweiszeilen aufweist.;ENU=You cannot delete job %1 because it has open or submitted time sheet lines.';
       CannotDeleteBecauseInInvErr@1032 : TextConst '@@@="%1 = the object to be deleted (example: Item, Customer).";DEU=Sie können %1 nicht löschen, weil diese Angabe in einigen Rechnungen verwendet wird.;ENU=You cannot delete %1 because it is used in some invoices.';
+      GLAccDeleteClosedPeriodsQst@1034 : TextConst 'DEU=Beachten Sie, dass Sie aufgrund von Buchhaltungsvorschriften möglicherweise verpflichtet sind, Buchhaltungsdaten eine bestimmte Anzahl von Jahren aufzubewahren. Möchten Sie das Sachkonto wirklich löschen?;ENU=Note that accounting regulations may require that you save accounting data for a certain number of years. Are you sure you want to delete the G/L account?';
+      CannotDeleteGLAccountWithEntriesInOpenFiscalYearErr@1035 : TextConst '@@@=%1 - G/L Account No. You cannot delete G/L Account 1000 because it has ledger entries in a fiscal year that has not been closed yet.;DEU=Sie können das Sachkonto %1 nicht löschen, weil in einem noch nicht abgeschlossenen Geschäftsjahr Posten vorliegen.;ENU=You cannot delete G/L account %1 because it has ledger entries in a fiscal year that has not been closed yet.';
+      CannotDeleteGLAccountWithEntriesAfterDateErr@1036 : TextConst '@@@=%1 - G/L Account No., %2 - Date. You cannot delete G/L Account 1000 because it has ledger entries posted after 01-01-2010.;DEU=Sie können das Sachkonto %1 nicht löschen, weil Posten vorliegen, die nach %2 gebucht wurden.;ENU=You cannot delete G/L account %1 because it has ledger entries posted after %2.';
 
     [External]
     PROCEDURE MoveGLEntries@1(GLAcc@1000 : Record 15);
     VAR
       GLSetup@1004 : Record 98;
-      BudgetName@1003 : Record 95;
-      GLBudgetEntry@1002 : Record 96;
       CalcGLAccWhereUsed@1001 : Codeunit 100;
     BEGIN
-      IF GLAcc."Account Type" = GLAcc."Account Type"::Posting THEN BEGIN
-        GLAcc.CALCFIELDS(Balance);
-        GLAcc.TESTFIELD(Balance,0);
-      END;
-
-      GLEntry.SETCURRENTKEY("G/L Account No.");
-      GLEntry.SETRANGE("G/L Account No.",GLAcc."No.");
-      AccountingPeriod.SETRANGE(Closed,FALSE);
-      IF AccountingPeriod.FINDFIRST THEN
-        GLEntry.SETFILTER("Posting Date",'>=%1',AccountingPeriod."Starting Date");
-      IF NOT GLEntry.ISEMPTY THEN
-        ERROR(
-          Text000,
-          GLAcc.TABLECAPTION,GLAcc."No.");
-
       GLSetup.GET;
-      IF GLSetup."Allow G/L Acc. Deletion Before" <> 0D THEN BEGIN
-        GLEntry.SETFILTER("Posting Date",'>=%1',GLSetup."Allow G/L Acc. Deletion Before");
-        IF NOT GLEntry.ISEMPTY THEN
-          ERROR(
-            Text010,
-            GLAcc.TABLECAPTION,GLAcc."No.",GLSetup."Allow G/L Acc. Deletion Before");
-        GLBudgetEntry.LOCKTABLE;
-        GLBudgetEntry.SETCURRENTKEY("Budget Name","G/L Account No.",Date);
-        GLBudgetEntry.SETRANGE("G/L Account No.",GLAcc."No.");
-        GLBudgetEntry.SETFILTER(Date,'>=%1',GLSetup."Allow G/L Acc. Deletion Before");
-        IF GLBudgetEntry.FINDFIRST THEN
-          ERROR(
-            Text011 + Text012,
-            GLAcc.TABLECAPTION,GLAcc."No.",GLSetup."Allow G/L Acc. Deletion Before",
-            BudgetName.TABLECAPTION,GLBudgetEntry."Budget Name");
-      END;
+
+      CheckGLAccountEntries(GLAcc,GLSetup);
+
       IF GLSetup."Check G/L Account Usage" THEN
         CalcGLAccWhereUsed.DeleteGLNo(GLAcc."No.");
 
@@ -713,6 +684,55 @@
 
       ServiceLedgerEntry.SETRANGE(Open);
       EXIT('');
+    END;
+
+    LOCAL PROCEDURE CheckGLAccountEntries@12(GLAccount@1000 : Record 15;GeneralLedgerSetup@1002 : Record 98);
+    VAR
+      GLBudgetEntry@1003 : Record 96;
+      HasGLEntries@1004 : Boolean;
+      HasGLBudgetEntries@1005 : Boolean;
+    BEGIN
+      IF GLAccount."Account Type" = GLAccount."Account Type"::Posting THEN BEGIN
+        GLAccount.CALCFIELDS(Balance);
+        GLAccount.TESTFIELD(Balance,0);
+      END;
+
+      GLEntry.SETRANGE("G/L Account No.",GLAccount."No.");
+      AccountingPeriod.SETRANGE(Closed,FALSE);
+      IF AccountingPeriod.FINDFIRST THEN
+        GLEntry.SETFILTER("Posting Date",'>=%1',AccountingPeriod."Starting Date");
+      IF NOT GLEntry.ISEMPTY THEN
+        ERROR(CannotDeleteGLAccountWithEntriesInOpenFiscalYearErr,GLAccount."No.");
+
+      AccountingPeriod.SETRANGE(Closed,TRUE);
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT;
+
+      GeneralLedgerSetup.TESTFIELD("Allow G/L Acc. Deletion Before");
+
+      GLEntry.SETFILTER("Posting Date",'>=%1',GeneralLedgerSetup."Allow G/L Acc. Deletion Before");
+
+      GLBudgetEntry.LOCKTABLE;
+      GLBudgetEntry.SETCURRENTKEY("Budget Name","G/L Account No.",Date);
+      GLBudgetEntry.SETRANGE("G/L Account No.",GLAccount."No.");
+      GLBudgetEntry.SETFILTER(Date,'>=%1',GeneralLedgerSetup."Allow G/L Acc. Deletion Before");
+
+      HasGLEntries := NOT GLEntry.ISEMPTY;
+      HasGLBudgetEntries := GLBudgetEntry.FINDFIRST;
+
+      IF HasGLEntries OR HasGLBudgetEntries THEN BEGIN
+        IF CONFIRM(GLAccDeleteClosedPeriodsQst) THEN
+          EXIT;
+
+        IF HasGLEntries THEN
+          ERROR(
+            CannotDeleteGLAccountWithEntriesAfterDateErr,
+            GLAccount."No.",GeneralLedgerSetup."Allow G/L Acc. Deletion Before");
+        IF HasGLBudgetEntries THEN
+          ERROR(
+            CannotDeleteGLBugetEntriesErr,
+            GLAccount."No.",GeneralLedgerSetup."Allow G/L Acc. Deletion Before",GLBudgetEntry."Budget Name");
+      END;
     END;
 
     BEGIN

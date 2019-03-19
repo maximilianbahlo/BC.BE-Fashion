@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
       IntrastatSetup@1140012 : Record 247;
       XMLDOMMgt@1140000 : Codeunit 6224;
       RegNoExcludeCharsTxt@1140002 : TextConst '@@@=Locked. Do not translate.;DEU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+;ENU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+';
-      FieldLengthErr@1140003 : TextConst '@@@=%1 -  text. %2 - length;DEU=It is not possible to display %1 in a field with a maximum length of %2.;ENU=It is not possible to display %1 in a field with a maximum length of %2.';
+      FieldLengthErr@1140003 : TextConst '@@@=%1 -  text. %2 - length;DEU=Es ist nicht möglich, %1 in einem Feld mit der maximalen Länge %2 anzuzeigen.;ENU=It is not possible to display %1 in a field with a maximum length of %2.';
       ExportTypeGlb@1140005 : 'Receipt,Shipment';
       VATIDNo@1140006 : Text;
       StartDate@1140011 : Date;
@@ -122,7 +122,7 @@
           QuantityText := FORMAT(Quantity,11,2);
 
         IF Type = Type::Receipt THEN
-          OriginCountryText := TextFormatRight(GetCountryCode("Country/Region of Origin Code"),3)
+          OriginCountryText := TextFormatRight(GetOriginCountryCode("Country/Region of Origin Code"),3)
         ELSE
           OriginCountryText := '     ';
 
@@ -219,7 +219,7 @@
         XMLDOMMgt.AddElement(XMLNode2,'goodsDescription',"Item Description",'',XMLNode3);
         XMLDOMMgt.AddElement(XMLNode2,'MSConsDestCode',GetCountryCode("Country/Region Code"),'',XMLNode3);
         IF Type = Type::Receipt THEN
-          XMLDOMMgt.AddElement(XMLNode2,'countryOfOriginCode',GetCountryCode("Country/Region of Origin Code"),'',XMLNode3);
+          XMLDOMMgt.AddElement(XMLNode2,'countryOfOriginCode',GetOriginCountryCode("Country/Region of Origin Code"),'',XMLNode3);
         XMLDOMMgt.AddElement(XMLNode2,'netMass',FormatDecimal("Total Weight"),'',XMLNode3);
         IF "Supplementary Units" THEN
           XMLDOMMgt.AddElement(XMLNode2,'quantityInSU',FormatDecimal(Quantity),'',XMLNode3);
@@ -346,6 +346,18 @@
         GET(CountryRegionCode);
         TESTFIELD("Intrastat Code");
         EXIT("Intrastat Code");
+      END;
+    END;
+
+    PROCEDURE GetOriginCountryCode@1140006(CountryRegionCode@1140000 : Code[10]) : Code[10];
+    VAR
+      CountryRegion@1140001 : Record 9;
+    BEGIN
+      WITH CountryRegion DO BEGIN
+        GET(CountryRegionCode);
+        IF "Intrastat Code" <> '' THEN
+          EXIT("Intrastat Code");
+        EXIT(CountryRegionCode);
       END;
     END;
 

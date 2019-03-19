@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.05;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -62,10 +62,6 @@
                            ENU=Specifies the number of the item that is transferred];
                 ApplicationArea=#Location;
                 SourceExpr="Item No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Item No. 2";
-                Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;

@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -18,9 +18,6 @@
                  SetSecurityFilterOnRespCenter;
                  IF ("No." <> '') AND ("Customer No." = '') THEN
                    DocumentIsPosted := (NOT GET("Document Type","No."));
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 PmtEnabled := OPPLicenseInfo.IsPmt;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnFindRecord=BEGIN
@@ -502,16 +499,6 @@
                 ApplicationArea=#Service;
                 SourceExpr="Payment Method Code" }
 
-    { 5157804;2;Field     ;
-                SourceExpr="Payment Bank Code";
-                Visible=PmtEnabled;
-                Enabled=PmtEnabled }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Mandate ID";
-                Visible=PmtEnabled;
-                Enabled=PmtEnabled }
-
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
                            ENU=Specifies if the Unit Price and Line Amount fields on document lines should be shown with or without VAT.];
@@ -695,9 +682,6 @@
       ChangeExchangeRate@1001 : Page 511;
       DocumentIsPosted@1000 : Boolean;
       OpenPostedServiceInvQst@1002 : TextConst 'DEU=Die Rechnung wurde gebucht und in die Liste "Gebuchte Servicerechnungen" verschoben.\\Möchten Sie die gebuchte Rechnung öffnen?;ENU=The invoice has been posted and moved to the Posted Service Invoices window.\\Do you want to open the posted invoice?';
-      "+++OPplus+++"@5157805 : Integer;
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-      PmtEnabled@5157802 : Boolean INDATASET;
 
     LOCAL PROCEDURE ApproveCalcInvDisc@1();
     BEGIN
@@ -760,17 +744,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   OPplus Modules
-                      - New Fields on Register OPplus added
-                      - OnOpenForm
-      -----------------------------------------------------
-    }
     END.
   }
 }

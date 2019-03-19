@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN9.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -141,91 +141,6 @@
                 SourceExpr="Assignment Date";
                 Visible=FALSE }
 
-    { 5079209;2;Field     ;
-                SourceExpr="Destination Type" }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Destination No." }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Destination Name" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Vendor Invoice No." }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Currency Code" }
-
-    { 5079205;2;Field     ;
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr="Total Quantity" }
-
-    { 5079204;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount" }
-
-    { 5079203;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount (LCY)" }
-
-    { 5079202;2;Field     ;
-                DecimalPlaces=0:2;
-                SourceExpr="Total Quantity To Receive" }
-
-    { 5079201;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount  To Receive" }
-
-    { 5079200;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount (LCY)  To Receive" }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Transport Method" }
-
-    { 5079213;2;Field     ;
-                SourceExpr="Transport Reference" }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Est. Time of Departure ETD" }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Port of Departure" }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Port of Arrival" }
-
-    { 5079217;2;Field     ;
-                SourceExpr="Estimated Time of Arrival ETA" }
-
-    { 5079218;2;Field     ;
-                SourceExpr="Bill of Lading No." }
-
-    { 5079219;2;Field     ;
-                SourceExpr="Container Type" }
-
-    { 5079220;2;Field     ;
-                SourceExpr="Container No." }
-
-    { 5079226;2;Field     ;
-                SourceExpr="Customs Registration No." }
-
-    { 5079221;2;Field     ;
-                SourceExpr="No. of Boxes" }
-
-    { 5079222;2;Field     ;
-                SourceExpr="Type of shipment" }
-
-    { 5079223;2;Field     ;
-                SourceExpr="Unit Volume" }
-
-    { 5079224;2;Field     ;
-                SourceExpr=Weight }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -244,11 +159,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV FD 15.03.16 Avisinformationen, Destination No.
-    }
     END.
   }
 }

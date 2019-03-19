@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -144,18 +144,24 @@
     VAR
       PurchLine@1001 : Record 39;
     BEGIN
-      IF NOT SalesOrderLine."Special Order" THEN
-        EXIT;
       WITH PurchLine DO BEGIN
-        RESET;
-        SETRANGE("Special Order Sales No.",SalesOrderLine."Document No.");
-        SETRANGE("Special Order Sales Line No.",SalesOrderLine."Line No.");
-        SETRANGE("Purchasing Code",SalesOrderLine."Purchasing Code");
-        IF FINDFIRST THEN BEGIN
-          "Special Order Sales No." := '';
-          "Special Order Sales Line No." := 0;
-          MODIFY;
-        END;
+        IF SalesOrderLine."Special Order" THEN
+          IF GET(
+               "Document Type"::Order,SalesOrderLine."Special Order Purchase No.",SalesOrderLine."Special Order Purch. Line No.")
+          THEN BEGIN
+            "Special Order Sales No." := '';
+            "Special Order Sales Line No." := 0;
+            MODIFY;
+          END;
+
+        IF SalesOrderLine."Drop Shipment" THEN
+          IF GET(
+               "Document Type"::Order,SalesOrderLine."Purchase Order No.",SalesOrderLine."Purch. Order Line No.")
+          THEN BEGIN
+            "Sales Order No." := '';
+            "Sales Order Line No." := 0;
+            MODIFY;
+          END;
       END;
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN11.00,IC;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -68,21 +68,11 @@
             END;
           "Document Type"::"Return Order":
             BEGIN
-              // Fashion IC...
-              IF "Buy-from IC Partner Code" <> '' THEN BEGIN
-                IF NOT CONFIRM(PostConfirmQst,FALSE,"Document Type") THEN
-                  EXIT;
-
-                Ship := TRUE;
-                Invoice := FALSE;
-              END ELSE BEGIN
-              // ...Fashion IC
-                Selection := STRMENU(ShipInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;  // Fashion
+              Selection := STRMENU(ShipInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
             END
           ELSE
             IF NOT CONFIRM(PostConfirmQst,FALSE,FORMAT("Document Type")) THEN
@@ -130,9 +120,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

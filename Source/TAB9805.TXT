@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -22,11 +22,13 @@
     { 5   ;   ;Field Number        ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table Number));
                                                    OnValidate=VAR
                                                                 Field@1000 : Record 2000000041;
+                                                                TypeHelper@1001 : Codeunit 10;
                                                               BEGIN
                                                                 IF xRec."Field Number" = "Field Number" THEN
                                                                   EXIT;
 
                                                                 Field.GET("Table Number","Field Number");
+                                                                TypeHelper.TestFieldIsNotObsolete(Field);
                                                                 CheckDuplicateField(Field);
 
                                                                 "Field Caption" := Field."Field Caption";

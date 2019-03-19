@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -13,8 +13,6 @@
     SourceTable=Table13;
     PageType=List;
     CardPageID=Salesperson/Purchaser Card;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,PDM;
-                                ENU=New,Process,Report,PDM];
     OnInit=VAR
              SegmentLine@1000 : Record 5077;
            BEGIN
@@ -171,34 +169,6 @@
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
                       Image=OpportunitiesList }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=PDM;
-                                 ENU=PDM];
-                      Description=FN }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Kalender;
-                                 ENU=Calendar];
-                      Description=FN;
-                      RunObject=Page 5079447;
-                      Promoted=Yes;
-                      Image=Calendar;
-                      PromotedCategory=Category4 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Mitarbeiter Aufgaben;
-                                 ENU=Employees To-Do List];
-                      Description=FN;
-                      RunObject=Page 5079439;
-                      Promoted=Yes;
-                      Image=Task;
-                      PromotedCategory=Category4 }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorgangsüberwachung Modelle;
-                                 ENU=Model Status Matrix];
-                      Description=FN;
-                      RunObject=Page 5138690;
-                      Promoted=Yes;
-                      Image=Status;
-                      PromotedCategory=Category4 }
       { 5       ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;
@@ -348,6 +318,14 @@
                            ENU=Specifies the salesperson's or purchaser's telephone number.];
                 ApplicationArea=#Suite,#RelationshipMgmt;
                 SourceExpr="Phone No." }
+
+    { 98  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#Suite,#RelationshipMgmt;
+                SourceExpr="Privacy Blocked";
+                Importance=Additional;
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

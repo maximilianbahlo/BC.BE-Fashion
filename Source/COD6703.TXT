@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -117,11 +117,14 @@
             ContactNo := Contact."No.";
           END;
 
-          O365ContactSyncHelper.TransferExchangeContactToNavContact(LocalContact,Contact,ExchangeSync);
           IF found THEN BEGIN
-            Contact."No." := COPYSTR(ContactNo,1,20);
-            Contact.MODIFY(TRUE);
+            IF NOT Contact."Privacy Blocked" THEN BEGIN
+              O365ContactSyncHelper.TransferExchangeContactToNavContact(LocalContact,Contact,ExchangeSync);
+              Contact."No." := COPYSTR(ContactNo,1,20);
+              Contact.MODIFY(TRUE);
+            END
           END ELSE BEGIN
+            O365ContactSyncHelper.TransferExchangeContactToNavContact(LocalContact,Contact,ExchangeSync);
             Contact."No." := '';
             Contact.INSERT(TRUE);
           END;
@@ -144,6 +147,7 @@
       Contact.SETVIEW(ExchangeSync.GetSavedFilter);
       Contact.SETRANGE(Type,Contact.Type::Person);
       Contact.SETFILTER("E-Mail",'<>%1','');
+      Contact.SETRANGE("Privacy Blocked",FALSE);
     END;
 
     BEGIN
