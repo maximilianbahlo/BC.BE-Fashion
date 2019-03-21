@@ -1,0 +1,37 @@
+﻿OBJECT Table 1445 Headline RC Administrator
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Headline RC Administrator;
+               ENU=Headline RC Administrator];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Schlüssel;
+                                                              ENU=Key] }
+    { 2   ;   ;Workdate for computations;Date     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Arbeitsdatum für Berechnungen;
+                                                              ENU=Workdate for computations] }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

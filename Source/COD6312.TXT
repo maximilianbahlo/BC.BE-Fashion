@@ -1,0 +1,29 @@
+﻿OBJECT Codeunit 6312 PBI Retry Uploads Task
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            PowerBIServiceMgt.RetryAllPartialReportUploads;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PowerBIServiceMgt@1000 : Codeunit 6301;
+
+    BEGIN
+    {
+      // For background sessions for asynchronously retrying errored-out Power BI uploads.
+      // Called by RetryUnfinishedReportsInBackground method of codeunit 6301.
+    }
+    END.
+  }
+}
+

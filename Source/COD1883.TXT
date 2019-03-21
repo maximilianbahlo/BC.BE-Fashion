@@ -1,0 +1,36 @@
+﻿OBJECT Codeunit 1883 Sandbox Cleanup local
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVDACH13.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,1882,OnClearConfiguration)]
+    LOCAL PROCEDURE OnClearConfiguration@1100001(CompanyToBlock@1100000 : Text);
+    VAR
+      ElectronicVATDeclSetup@1100001 : Record 11013;
+    BEGIN
+      IF CompanyToBlock <> '' THEN BEGIN
+        ElectronicVATDeclSetup.CHANGECOMPANY(CompanyToBlock);
+        ElectronicVATDeclSetup.MODIFYALL("HTTP Server URL 1",'');
+        ElectronicVATDeclSetup.MODIFYALL("HTTP Server URL 2",'');
+        ElectronicVATDeclSetup.MODIFYALL("HTTP Server URL 3",'');
+        ElectronicVATDeclSetup.MODIFYALL("HTTP Server URL 4",'');
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

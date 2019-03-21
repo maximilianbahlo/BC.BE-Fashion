@@ -1,0 +1,46 @@
+﻿OBJECT Table 572 Finance Charge Interest Rate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Fin. Charge Terms Code,Start Date;
+    CaptionML=[DEU=Zinssatz für Zinsrechnung;
+               ENU=Fin. Charge Interest Rate];
+    LookupPageID=Page572;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Fin. Charge Terms Code;Code10      ;TableRelation="Finance Charge Terms".Code;
+                                                   CaptionML=[DEU=Zinskonditionencode;
+                                                              ENU=Fin. Charge Terms Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Interest Rate       ;Decimal       ;CaptionML=[DEU=Zinssatz;
+                                                              ENU=Interest Rate];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 4   ;   ;Interest Period (Days);Integer     ;CaptionML=[DEU=Zinsperiode (Tage);
+                                                              ENU=Interest Period (Days)] }
+  }
+  KEYS
+  {
+    {    ;Fin. Charge Terms Code,Start Date       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

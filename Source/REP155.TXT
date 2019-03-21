@@ -1,0 +1,47 @@
+﻿OBJECT Report 155 Statement of Cashflows
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    AccessByPermission=TableData 15=R;
+    CaptionML=[DEU=Cashflow-Auszüge;
+               ENU=Statement of Cashflows];
+    ApplicationArea=#Basic,#Suite;
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   CODEUNIT.RUN(CODEUNIT::"Run Acc. Sched. CashFlow Stmt.");
+                 END;
+
+    UsageCategory=ReportsAndAnalysis;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

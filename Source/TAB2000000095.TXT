@@ -1,0 +1,65 @@
+﻿OBJECT Table 2000000095 API Webhook Subscription
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.18;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=[DEU=API Webhook-Abonnement;
+               ENU=API Webhook Subscription];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Subscription Id     ;Text150       ;CaptionML=[DEU=Abonnement-ID;
+                                                              ENU=Subscription Id] }
+    { 2   ;   ;Entity Publisher    ;Text40        ;CaptionML=[DEU=Entitätsherausgeber;
+                                                              ENU=Entity Publisher] }
+    { 3   ;   ;Entity Group        ;Text40        ;CaptionML=[DEU=Entitätsgruppe;
+                                                              ENU=Entity Group] }
+    { 4   ;   ;Entity Version      ;Text10        ;CaptionML=[DEU=Entitätsversion;
+                                                              ENU=Entity Version] }
+    { 5   ;   ;Entity Set Name     ;Text250       ;CaptionML=[DEU=Entitätssatz-Name;
+                                                              ENU=Entity Set Name] }
+    { 6   ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Firmenname;
+                                                              ENU=Company Name] }
+    { 7   ;   ;Notification Url Blob;BLOB         ;CaptionML=[DEU=Benachrichtigungs-URL-BLOB;
+                                                              ENU=Notification Url Blob] }
+    { 8   ;   ;User Id             ;GUID          ;TableRelation=User."User Security ID";
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User Id] }
+    { 9   ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit letzte Änderung;
+                                                              ENU=Last Modified Date Time] }
+    { 10  ;   ;Client State        ;Text250       ;CaptionML=[DEU=Client-Zustand;
+                                                              ENU=Client State] }
+    { 11  ;   ;Expiration Date Time;DateTime      ;CaptionML=[DEU=Ablaufdatum/-uhrzeit;
+                                                              ENU=Expiration Date Time] }
+    { 12  ;   ;Resource Url Blob   ;BLOB          ;CaptionML=[DEU=Ressourcen-URL-BLOB;
+                                                              ENU=Resource Url Blob] }
+    { 13  ;   ;Notification Url Prefix;Text250    ;CaptionML=[DEU=Benachrichtigungs-URL-Präfix;
+                                                              ENU=Notification Url Prefix] }
+    { 14  ;   ;Source Table Id     ;Integer       ;CaptionML=[DEU=Herkunftstabellen-ID;
+                                                              ENU=Source Table Id] }
+  }
+  KEYS
+  {
+    {    ;Subscription Id                         ;Clustered=Yes }
+    {    ;Notification Url Prefix                  }
+    {    ;Source Table Id                          }
+    {    ;Expiration Date Time,Company Name        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

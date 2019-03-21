@@ -1,0 +1,39 @@
+﻿OBJECT Table 6060 Hybrid Deployment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    ReplicateData=No;
+    CaptionML=[DEU=Einrichtung der Hybridbereitstellung;
+               ENU=Hybrid Deployment Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Handler Codeunit ID ;Integer       ;InitValue=6061;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Handler-Codeunit-ID;
+                                                              ENU=Handler Codeunit ID] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

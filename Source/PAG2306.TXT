@@ -1,0 +1,92 @@
+﻿OBJECT Page 2306 BC O365 Cust. Stats FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitorenstatistik;
+               ENU=Customer statistics];
+    SourceTable=Table18;
+    PageType=CardPart;
+    OnAfterGetCurrRecord=BEGIN
+                           OverdueBalance := CalcOverdueBalance;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 44  ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 19  ;1   ;Field     ;
+                CaptionML=[DEU=Debitorenname;
+                           ENU=Customer name];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, auf den die Infobox verweist.;
+                           ENU=Specifies the name of the customer that the FactBox refers to.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Name;
+                OnDrillDown=BEGIN
+                              PAGE.RUN(PAGE::"BC O365 Sales Customer Card",Rec);
+                            END;
+                             }
+
+    { 5   ;1   ;Group     ;
+                Name=Sales;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
+                GroupType=Group }
+
+    { 7   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Ausstehend;
+                           ENU=Outstanding];
+                ToolTipML=[DEU=Gibt den Saldo in den Zahlungen des Debitors an.;
+                           ENU=Specifies the balance in the customer's payments.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Balance (LCY)";
+                AutoFormatType=10;
+                AutoFormatExpr='1' }
+
+    { 8   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Überfällig;
+                           ENU=Overdue];
+                ToolTipML=[DEU=Gibt Zahlungen des Debitors an, die nach dem heutigen Datum überfällig sind.;
+                           ENU=Specifies payments from the customer that are overdue per today's date.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=OverdueBalance;
+                AutoFormatType=10;
+                AutoFormatExpr='1';
+                Editable=FALSE;
+                Style=Unfavorable;
+                StyleExpr=OverdueBalance > 0 }
+
+    { 9   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Gesamtverkäufe (ohne MwSt.);
+                           ENU=Total Sales (Excl. VAT)];
+                ToolTipML=[DEU=Gibt den gesamten Nettobetrag der Verkäufe an den Debitor an.;
+                           ENU=Specifies the total net amount of sales to the customer.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Sales (LCY)";
+                AutoFormatType=10;
+                AutoFormatExpr='1' }
+
+  }
+  CODE
+  {
+    VAR
+      OverdueBalance@1020 : Decimal;
+
+    BEGIN
+    END.
+  }
+}
+

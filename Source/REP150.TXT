@@ -1,0 +1,46 @@
+﻿OBJECT Report 150 Transfer GL Entries to CA
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sachposten in Kostenrechnung übertragen;
+               ENU=Transfer GL Entries to CA];
+    ApplicationArea=#CostAccounting;
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   CODEUNIT.RUN(CODEUNIT::"Transfer GL Entries to CA");
+                 END;
+
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

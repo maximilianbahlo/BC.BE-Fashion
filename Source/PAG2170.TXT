@@ -1,0 +1,58 @@
+﻿OBJECT Page 2170 O365 Default Invoice Email Msg
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    Permissions=;
+    CaptionML=[DEU=Standardrechnungsnachricht;
+               ENU=Default message for invoice];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2170;
+    SourceTableView=SORTING(Document Type)
+                    WHERE(Document Type=FILTER(Invoice));
+    PageType=StandardDialog;
+    OnOpenPage=BEGIN
+                 EmailMessage := GetMessage("Document Type"::Invoice);
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction <> ACTION::OK THEN
+                         EXIT;
+
+                       "Document Type" := "Document Type"::Invoice;
+                       SetMessage(EmailMessage);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                Name=DefaultEmailMessage;
+                CaptionML=[DEU=E-Mail-Nachricht;
+                           ENU=Email message];
+                ToolTipML=[DEU=Gibt die Standard-E-Mail-Nachricht für das Senden einer Rechnung an.;
+                           ENU=Specifies your default email message when sending an invoice.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=EmailMessage;
+                MultiLine=Yes }
+
+  }
+  CODE
+  {
+    VAR
+      EmailMessage@1000 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

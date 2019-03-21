@@ -1,0 +1,50 @@
+﻿OBJECT Table 2000000107 Isolated Storage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.18;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Isolierter Speicher;
+               ENU=Isolated Storage];
+  }
+  FIELDS
+  {
+    { 1   ;   ;App Id              ;GUID          ;CaptionML=[DEU=App-ID;
+                                                              ENU=App Id] }
+    { 2   ;   ;Scope               ;Option        ;CaptionML=[DEU=Bereich;
+                                                              ENU=Scope];
+                                                   OptionCaptionML=[DEU=Module,User,Company,UserAndCompany;
+                                                                    ENU=Module,User,Company,UserAndCompany];
+                                                   OptionString=Module,User,Company,UserAndCompany }
+    { 3   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Firmenname;
+                                                              ENU=Company Name] }
+    { 4   ;   ;User Id             ;GUID          ;TableRelation=User."User Security ID";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User Id] }
+    { 5   ;   ;Key                 ;Text200       ;CaptionML=[DEU=Schlüssel;
+                                                              ENU=Key] }
+    { 6   ;   ;Value               ;BLOB          ;CaptionML=[DEU=Wert;
+                                                              ENU=Value] }
+  }
+  KEYS
+  {
+    {    ;App Id,Scope,Company Name,User Id,Key   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

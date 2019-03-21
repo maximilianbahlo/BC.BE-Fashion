@@ -1,0 +1,49 @@
+﻿OBJECT Page 9846 Changed Permission Set List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 9802=r;
+    CaptionML=[DEU=Liste geänderter Berechtigungssatz;
+               ENU=Changed Permission Set List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table9802;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Berechtigungssatz;
+                           ENU=Permission Set];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Permission Set ID" }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Berechtigungssatz kopiert;
+                           ENU=Copied Permission Set];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Linked Permission Set ID" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
