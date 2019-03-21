@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Ebene für die ausgewählte Dimension zur Analyse an.;
                            ENU=Specifies the level for the selected dimension for analysis.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Level;
                 OnValidate=VAR
                              xAnalysisDimSelBuf@1001 : Record 7158;
@@ -49,14 +49,14 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Auswahl an.;
                            ENU=Specifies a code for the selection.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Auswahl an.;
                            ENU=Specifies a description of the selection.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description;
                 Editable=FALSE }
 

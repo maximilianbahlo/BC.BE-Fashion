@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,8 @@
       ServiceChargeLineNo@1004 : Integer;
       ApplyServiceCharge@1101 : Boolean;
     BEGIN
+      OnBeforeCalcServDiscount(ServHeader);
+
       SalesSetup.GET;
       WITH ServiceLine DO BEGIN
         LOCKTABLE;
@@ -174,7 +176,6 @@
         CalculateInvoiceDiscount(TempServHeader,ServiceLine,TempServiceLine);
     END;
 
-    [Internal]
     PROCEDURE CalculateIncDiscForHeader@3(VAR TempServiceHeader@1000 : Record 5900);
     VAR
       SalesSetup@1003 : Record 311;
@@ -218,6 +219,11 @@
         ServiceLine1.SETRANGE("No.",CustPostingGr."Service Charge Acc.");
         EXIT(ServiceLine1.FINDLAST);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcServDiscount@4(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
     END;
 
     BEGIN

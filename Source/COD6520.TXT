@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -217,6 +217,8 @@
           ItemLedgEntry.SETRANGE("Order No.","Order No.");
           IF "Order Type" = "Order Type"::Production THEN
             ItemLedgEntry.SETRANGE("Order Line No.","Order Line No.");
+          IF "Order Type" = "Order Type"::Assembly THEN
+            ItemLedgEntry.SETRANGE("Document No.","Document No.");
           ItemLedgEntry.SETFILTER("Entry No.",'<>%1',ParentID);
           IF ("Entry Type" = "Entry Type"::Consumption) OR ("Entry Type" = "Entry Type"::"Assembly Consumption") THEN BEGIN
             IF ShowComponents <> ShowComponents::No THEN BEGIN
@@ -780,7 +782,7 @@
     END;
 
     [External]
-    PROCEDURE SpecificTracking@10(ItemNo@1003 : Code[20];SerialNo@1001 : Code[20];LotNo@1002 : Code[20]) : Boolean;
+    PROCEDURE SpecificTracking@10(ItemNo@1003 : Code[20];SerialNo@1001 : Code[50];LotNo@1002 : Code[50]) : Boolean;
     VAR
       ItemTrackingCode@1000 : Record 6502;
     BEGIN

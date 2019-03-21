@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -1805,7 +1805,7 @@
                              ENU=Show Amounts in LCY];
                   ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in MW angezeigt werden. Wird das Kontrollkästchen nicht aktiviert, werden die Beträge in Fremdwährungen angezeigt.;
                              ENU=Specifies if amounts in the report are displayed in LCY. If you leave the check box blank, amounts are shown in foreign currencies.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintAmountsInLCY }
 
     }

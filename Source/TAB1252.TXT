@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
+               VALIDATE(Priority);
                UpdateScore(Rec);
              END;
 
@@ -50,6 +51,12 @@
                                                    OptionCaptionML=[DEU=Nicht berücksichtigt,Eine Übereinstimmung,Mehrere Übereinstimmungen,Keine Übereinstimmung;
                                                                     ENU=Not Considered,One Match,Multiple Matches,No Matches];
                                                    OptionString=Not Considered,One Match,Multiple Matches,No Matches }
+    { 6   ;   ;Direct Debit Collect. Matched;Option;
+                                                   CaptionML=[DEU=Direct Debit Collect. Matched;
+                                                              ENU=Direct Debit Collect. Matched];
+                                                   OptionCaptionML=[DEU=Not Considered,Yes,No;
+                                                                    ENU=Not Considered,Yes,No];
+                                                   OptionString=Not Considered,Yes,No }
     { 30  ;   ;Score               ;Integer       ;CaptionML=[DEU=Punktzahl;
                                                               ENU=Score];
                                                    Editable=No }
@@ -102,6 +109,10 @@
       SETFILTER("Amount Incl. Tolerance Matched",'%1|%2',
         ParameterBankPmtApplRule."Amount Incl. Tolerance Matched",
         ParameterBankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered");
+
+      SETFILTER("Direct Debit Collect. Matched",'%1|%2',
+        ParameterBankPmtApplRule."Direct Debit Collect. Matched",
+        ParameterBankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       IF FINDFIRST THEN
         EXIT(Score);
@@ -197,63 +208,80 @@
       RulePriority := 1;
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
-        BankPmtApplRule."Related Party Matched"::Fully,
-        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Related Party Matched"::"Not Considered",
+        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Not Considered",
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::Yes);
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
+
+      InsertBankPaymentApplicationRule(
+        BankPmtApplRule."Match Confidence"::High,RulePriority,
+        BankPmtApplRule."Related Party Matched"::Fully,
+        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::No,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::High,RulePriority,
         BankPmtApplRule."Related Party Matched"::No,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       // Insert Medium Confidence rules
       RulePriority := 1;
@@ -261,55 +289,64 @@
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::No,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::No,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Yes - Multiple",
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Medium,RulePriority,
         BankPmtApplRule."Related Party Matched"::No,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       // Insert Low Confidence rules
       RulePriority := 1;
@@ -317,34 +354,39 @@
         BankPmtApplRule."Match Confidence"::Low,RulePriority,
         BankPmtApplRule."Related Party Matched"::Fully,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"No Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"No Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Low,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Low,RulePriority,
         BankPmtApplRule."Related Party Matched"::Partially,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"No Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"No Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Low,RulePriority,
         BankPmtApplRule."Related Party Matched"::No,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
 
       InsertBankPaymentApplicationRule(
         BankPmtApplRule."Match Confidence"::Low,RulePriority,
         BankPmtApplRule."Related Party Matched"::No,
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::No,
-        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches");
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Multiple Matches",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
     END;
 
-    LOCAL PROCEDURE InsertBankPaymentApplicationRule@22(MatchConfidence@1001 : Option;VAR RulePriority@1002 : Integer;RelatedPartyIdentification@1003 : Option;DocumentMatch@1004 : Option;AmountMatch@1005 : Option);
+    LOCAL PROCEDURE InsertBankPaymentApplicationRule@22(MatchConfidence@1001 : Option;VAR RulePriority@1002 : Integer;RelatedPartyIdentification@1003 : Option;DocumentMatch@1004 : Option;AmountMatch@1005 : Option;DirectDebitCollectionMatch@1006 : Option);
     VAR
       BankPmtApplRule@1000 : Record 1252;
     BEGIN
@@ -354,6 +396,7 @@
       BankPmtApplRule."Related Party Matched" := RelatedPartyIdentification;
       BankPmtApplRule."Doc. No./Ext. Doc. No. Matched" := DocumentMatch;
       BankPmtApplRule."Amount Incl. Tolerance Matched" := AmountMatch;
+      BankPmtApplRule."Direct Debit Collect. Matched" := DirectDebitCollectionMatch;
       BankPmtApplRule.INSERT(TRUE);
       RulePriority += 1;
     END;

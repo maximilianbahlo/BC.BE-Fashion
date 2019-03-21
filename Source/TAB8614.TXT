@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                ConfigPackageManagement.CleanRecordError(Rec);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Paketdatensatz konfigurieren;
                ENU=Config. Package Record];
   }
@@ -52,7 +53,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE FitsProcessingFilter@2(RuleNo@1000 : Integer) : Boolean;
     VAR
       ConfigPackageData@1001 : Record 8615;

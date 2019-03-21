@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -71,7 +71,7 @@
                                  ENU=Set Up &Lines];
                       ToolTipML=[DEU=Öffnet die Liste der Analysezeilen, die für diese Art von Analysebericht vorhanden sind, z. B. zum Einrichten neuer Zeilen, aus denen Sie auswählen können.;
                                  ENU=Open the list of analysis lines that exist for this type of analysis report, for example to set up new lines that you can select from.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=SetupLines;
                       OnAction=BEGIN
                                  AnalysisReportMgt.OpenAnalysisLinesForm(Rec,CurrentLineTemplate);
@@ -84,7 +84,7 @@
                                  ENU=Set Up &Columns];
                       ToolTipML=[DEU=Öffnet die Liste der Analysespalten, die für diese Art von Analysebericht vorhanden sind, z. B. zum Einrichten neuer Spalten, aus denen Sie auswählen können.;
                                  ENU=Open the list of analysis columns that exist for this type of analysis report, for example to set up new columns that you can select from.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=SetupColumns;
                       OnAction=BEGIN
                                  AnalysisReportMgt.OpenAnalysisColumnsForm(Rec,CurrentColumnTemplate);
@@ -101,7 +101,7 @@
                                  ENU=Create New Document];
                       ToolTipML=[DEU=Öffnet den Analysebericht in einer neuen Excel-Arbeitsmappe. Dadurch wird eine Excel-Arbeitsmappe auf Ihrem Gerät erstellt.;
                                  ENU=Open the analysis report in a new Excel workbook. This creates an Excel workbook on your device.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ExportAnalysisRepToExcel@1000 : Report 7113;
@@ -115,7 +115,7 @@
                                  ENU=Update Existing Document];
                       ToolTipML=[DEU=Aktualisiert den Analysebericht in einer vorhandenen Excel-Arbeitsmappe. Geben Sie die Arbeitsmappe an, die Sie aktualisieren möchten.;
                                  ENU=Refresh the analysis report in an existing Excel workbook. You must specify the workbook that you want to update.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ExportAnalysisRepToExcel@1000 : Report 7113;
@@ -134,7 +134,7 @@
                                  ENU=Print];
                       ToolTipML=[DEU=Druckt die Informationen im Fenster. Ein Druckanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Print the information in the window. A print request window opens where you can specify what to include on the print-out.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=Print;
                       OnAction=VAR
                                  AnalysisReport@1006 : Report 7112;
@@ -166,11 +166,12 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt den tatsächlichen Analysebericht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the actual analysis report according to the selected filters and options.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  SetFilters;
 
@@ -189,11 +190,12 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  Direction := Direction::Backward;
                                  SetPointsAnalysisColumn;
@@ -204,11 +206,12 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  Direction := Direction::Forward;
                                  SetPointsAnalysisColumn;
@@ -230,7 +233,7 @@
                            ENU=Analysis Report Name];
                 ToolTipML=[DEU=Gibt den Namen des Analyseberichts an.;
                            ENU=Specifies the name of the analysis report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=CurrentReportName;
                 OnValidate=BEGIN
                              AnalysisReportMgt.CheckReportName(CurrentReportName,Rec);
@@ -251,7 +254,7 @@
                            ENU=Analysis Line Template];
                 ToolTipML=[DEU=Gibt die Zeilenvorlage für die Analyseansicht an.;
                            ENU=Specifies the line template that is used for the analysis view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=CurrentLineTemplate;
                 OnValidate=BEGIN
                              AnalysisReportMgt.CheckAnalysisLineTemplName(CurrentLineTemplate,Rec);
@@ -271,7 +274,7 @@
                            ENU=Analysis Column Template];
                 ToolTipML=[DEU=Gibt die Spaltenvorlage für die Analyseansicht an.;
                            ENU=Specifies the column template that is used for the analysis view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=CurrentColumnTemplate;
                 OnValidate=BEGIN
                              AnalysisReportMgt.GetColumnTemplate(GETRANGEMAX("Analysis Area"),CurrentColumnTemplate);
@@ -298,7 +301,7 @@
                            ENU=Specifies filters for what is shown in the analysis view.];
                 OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel";
                                  ENU=" ,Customer,Vendor,Item"];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=CurrentSourceTypeFilter;
                 OnValidate=BEGIN
                              SETRANGE("Source Type Filter",CurrentSourceTypeFilter);
@@ -313,7 +316,7 @@
                            ENU=Source No. Filter];
                 ToolTipML=[DEU=Gibt Filter für die anzuzeigenden Elemente in der Analyseansicht an.;
                            ENU=Specifies filters for what is shown in the analysis view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=CurrentSourceTypeNoFilter;
                 OnValidate=BEGIN
                              CurrentSourceTypeNoFilterOnAfterValidate;
@@ -336,7 +339,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -348,7 +351,7 @@
                            ENU=Column Set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=ColumnsSet }
 
   }
@@ -482,27 +485,27 @@
       THEN BEGIN
         IF LastColumn = '' THEN BEGIN
           AnalysisColumn2.FIND('-');
-          tmpFirstColumn := AnalysisColumn2."Column No.";
+          tmpFirstColumn := AnalysisColumn2."Column Header";
           tmpFirstLineNo := AnalysisColumn2."Line No.";
           AnalysisColumn2.NEXT(NoOfColumns - 1);
-          tmpLastColumn := AnalysisColumn2."Column No.";
+          tmpLastColumn := AnalysisColumn2."Column Header";
           tmpLastLineNo := AnalysisColumn2."Line No.";
         END ELSE BEGIN
           IF AnalysisColumn2.GET(AnalysisColumn2."Analysis Area"::Inventory,CurrentColumnTemplate,LastLineNo) THEN;
           AnalysisColumn2.NEXT(1);
-          tmpFirstColumn := AnalysisColumn2."Column No.";
+          tmpFirstColumn := AnalysisColumn2."Column Header";
           tmpFirstLineNo := AnalysisColumn2."Line No.";
           AnalysisColumn2.NEXT(NoOfColumns - 1);
-          tmpLastColumn := AnalysisColumn2."Column No.";
+          tmpLastColumn := AnalysisColumn2."Column Header";
           tmpLastLineNo := AnalysisColumn2."Line No.";
         END;
       END ELSE BEGIN
         IF AnalysisColumn2.GET(AnalysisColumn2."Analysis Area"::Inventory,CurrentColumnTemplate,FirstLineNo) THEN;
         AnalysisColumn2.NEXT(-1);
-        tmpLastColumn := AnalysisColumn2."Column No.";
+        tmpLastColumn := AnalysisColumn2."Column Header";
         tmpLastLineNo := AnalysisColumn2."Line No.";
         AnalysisColumn2.NEXT(-NoOfColumns + 1);
-        tmpFirstColumn := AnalysisColumn2."Column No.";
+        tmpFirstColumn := AnalysisColumn2."Column Header";
         tmpFirstLineNo := AnalysisColumn2."Line No.";
       END;
 
@@ -525,6 +528,7 @@
       AnalysisColumn2.SETRANGE("Analysis Area",AnalysisColumn2."Analysis Area"::Inventory);
       AnalysisColumn2.SETRANGE("Analysis Column Template",CurrentColumnTemplate);
       AnalysisColumn2.SETRANGE("Line No.",FirstLineNo,LastLineNo);
+      AnalysisColumn2.SETFILTER(Show,'<>%1',AnalysisColumn2.Show::Never);
       i := 1;
 
       IF AnalysisColumn2.FIND('-') THEN

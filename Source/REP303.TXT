@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kreditorenjournal;
                ENU=Vendor Register];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLRegFilter := "G/L Register".GETFILTERS;
                   DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type");
                   DtldVendLedgEntry.SETRANGE("Entry Type",DtldVendLedgEntry."Entry Type"::"Initial Entry");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

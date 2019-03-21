@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=EU-USt-IdNr.-Überprüfungsdienst einrichten;
-               ENU=EU VAT Reg. No. Validation Service Setup];
+    CaptionML=[DEU=USt.-ID Validierungsdienst Einrichtung;
+               ENU=EU VAT Registration No. Validation Service Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
@@ -17,6 +18,7 @@
     DataCaptionExpr='';
     PopulateAllFields=No;
     PageType=Card;
+    UsageCategory=Administration;
     ShowFilter=No;
     OnOpenPage=BEGIN
                  IF NOT GET THEN
@@ -61,7 +63,7 @@
   CONTROLS
   {
     { 1   ;    ;Container ;
-                CaptionML=[DEU=EU-USt-IdNr.-Überprüfungsdienst einrichten;
+                CaptionML=[DEU=USt.-ID Validierungsdienst Einrichtung;
                            ENU=EU VAT Reg. No. Validation Service Setup];
                 ContainerType=ContentArea }
 
@@ -70,12 +72,12 @@
                 CaptionML=[DEU=Allgemein;
                            ENU=General];
                 GroupType=Group;
-                InstructionalTextML=[DEU=Exchange-System für MwSt.-Informationen ist ein elektronisches Mittel zum Überprüfen von Umsatzsteuer-Identifikationsnummern von in der Europäischen Union registrierten Wirtschaftsakteuren für grenzübergreifende Transaktionen mit Waren und Dienstleistungen.;
+                InstructionalTextML=[DEU=Exchange-System für MwSt.-Informationen ist ein elektronisches Mittel zum Validieren von Umsatzsteuer-Identifikationsnummern von in der Europäischen Union registrierten Wirtschaftsakteuren für grenzübergreifende Transaktionen mit Waren und Dienstleistungen.;
                                      ENU=VAT Information Exchange System is an electronic means of validating VAT identification numbers of economic operators registered in the European Union for cross-border transactions on goods and services.] }
 
     { 5   ;2   ;Field     ;
                 Name=ServiceEndpoint;
-                ToolTipML=[DEU=Gibt den Endpunkt des USt-ID-Überprüfungsdienstes an.;
+                ToolTipML=[DEU=Gibt den Endpunkt des USt-ID-Validierungsdienstes an.;
                            ENU=Specifies the endpoint of the VAT registration number validation service.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Service Endpoint";

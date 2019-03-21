@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Mitarbeiterstatistikgruppen;
                ENU=Employee Statistics Groups];
+    ApplicationArea=#Basic,#Suite;
     LinksAllowed=No;
     SourceTable=Table5212;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -25,13 +27,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Mitarbeiterstatistikgruppe an.;
                            ENU=Specifies a code for the employee statistics group.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Mitarbeiterstatistikgruppe an.;
                            ENU=Specifies a description for the employee statistics group.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=Description }
 
   }

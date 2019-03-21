@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -85,8 +85,6 @@
                              ENU=With Data Only];
                   ToolTipML=[DEU=Legt fest, ob nur Daten aus den Tabellen einbezogen werden sollen.;
                              ENU=Specifies if only data from the tables is included.];
-                  OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang;
-                                   ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=WithDataOnly }
 

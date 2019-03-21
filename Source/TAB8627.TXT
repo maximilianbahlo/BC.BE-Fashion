@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Einrichtung konfigurieren;
                ENU=Config. Setup];
   }
@@ -76,11 +77,13 @@
     { 30  ;   ;Post Code           ;Code20        ;CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 31  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 32  ;   ;Ship-to Post Code   ;Code20        ;CaptionML=[DEU=Lief. an PLZ-Code;
                                                               ENU=Ship-to Post Code] }
     { 33  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
-                                                              ENU=Ship-to County] }
+                                                              ENU=Ship-to County];
+                                                   CaptionClass='5,1,' + "Ship-to Country/Region Code" }
     { 34  ;   ;E-Mail              ;Text80        ;CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 35  ;   ;Home Page           ;Text80        ;CaptionML=[DEU=Homepage;
@@ -122,8 +125,10 @@
                                                    InitValue=1Y;
                                                    CaptionML=[DEU=Kalender Übereinst.-Zeitraum;
                                                               ENU=Cal. Convergence Time Frame] }
-    { 8600;   ;Package File Name   ;Text250       ;OnValidate=BEGIN
-                                                                ReadPackageHeader(DecompressPackage(TRUE));
+    { 8600;   ;Package File Name   ;Text250       ;OnValidate=VAR
+                                                                FileManagement@1000 : Codeunit 419;
+                                                              BEGIN
+                                                                ReadPackageHeader(DecompressPackage(FileManagement.CanRunDotNetOnClient));
                                                               END;
 
                                                    CaptionML=[DEU=Paketdateiname;
@@ -150,6 +155,8 @@
                                                    OptionCaptionML=[DEU=System,Tenant;
                                                                     ENU=System,Tenant];
                                                    OptionString=System,Tenant }
+    { 8608;   ;Package File        ;BLOB          ;CaptionML=[DEU=Paketdatei;
+                                                              ENU=Package File] }
   }
   KEYS
   {
@@ -165,9 +172,9 @@
       HideDialog@1000 : Boolean;
       PackageDataNotDefinedErr@1001 : TextConst '@@@="%1 = ""Package Code""";DEU=%1 muss im importierten Paket definiert sein.;ENU=%1 should be defined in the imported package.';
 
-    [Internal]
     PROCEDURE CompleteWizard@1() : Boolean;
     VAR
+      FileMgt@1003 : Codeunit 419;
       Scope@1000 : 'System,Tenant';
       AppID@1001 : GUID;
     BEGIN
@@ -175,7 +182,7 @@
       TESTFIELD("Package Code");
       TESTFIELD("Package Name");
 
-      ImportPackage(DecompressPackage(TRUE));
+      ImportPackage(DecompressPackage(NOT FileMgt.IsWebClient));
       ApplyPackages;
       ApplyAnswers;
       CopyCompInfo;
@@ -196,43 +203,14 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ReadPackageHeader@7(DecompressedFileName@1005 : Text);
     VAR
-      ConfigPackage@1003 : Record 8623;
-      ConfigXMLExchange@1002 : Codeunit 8614;
-      XMLDOMManagement@1004 : Codeunit 6224;
-      PackageXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
-      DocumentElement@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
-      LanguageID@1006 : Text;
+      XMLDOMManagement@1002 : Codeunit 6224;
+      PackageXML@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
     BEGIN
       IF "Package File Name" <> '' THEN BEGIN
         XMLDOMManagement.LoadXMLDocumentFromFile(DecompressedFileName,PackageXML);
-        DocumentElement := PackageXML.DocumentElement;
-        "Package Code" :=
-          COPYSTR(
-            ConfigXMLExchange.GetAttribute(
-              ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME(Code)),DocumentElement),
-            1,MAXSTRLEN("Package Code"));
-        IF "Package Code" = '' THEN
-          ERROR(PackageDataNotDefinedErr,FIELDCAPTION("Package Code"));
-        "Package Name" :=
-          COPYSTR(
-            ConfigXMLExchange.GetAttribute(
-              ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME("Package Name")),DocumentElement),
-            1,MAXSTRLEN("Package Name"));
-        IF "Package Name" = '' THEN
-          ERROR(PackageDataNotDefinedErr,FIELDCAPTION("Package Name"));
-        "Product Version" :=
-          COPYSTR(
-            ConfigXMLExchange.GetAttribute(
-              ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME("Product Version")),DocumentElement),
-            1,MAXSTRLEN("Product Version"));
-        LanguageID := ConfigXMLExchange.GetAttribute(
-            ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME("Language ID")),DocumentElement);
-        IF LanguageID <> '' THEN
-          EVALUATE("Language ID",LanguageID);
-        MODIFY;
+        ReadPackageHeaderCommon(PackageXML);
       END ELSE BEGIN
         "Package Code" := '';
         "Package Name" := '';
@@ -241,7 +219,57 @@
       END;
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE ReadPackageHeaderFromStream@11(InStream@1005 : InStream);
+    VAR
+      XMLDOMManagement@1004 : Codeunit 6224;
+      PackageXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+    BEGIN
+      IF "Package File Name" <> '' THEN BEGIN
+        XMLDOMManagement.LoadXMLDocumentFromInStream(InStream,PackageXML);
+        ReadPackageHeaderCommon(PackageXML);
+      END ELSE BEGIN
+        "Package Code" := '';
+        "Package Name" := '';
+        "Product Version" := '';
+        "Language ID" := 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE ReadPackageHeaderCommon@10(PackageXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
+    VAR
+      ConfigPackage@1006 : Record 8623;
+      ConfigXMLExchange@1005 : Codeunit 8614;
+      DocumentElement@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
+      LanguageID@1001 : Text;
+    BEGIN
+      DocumentElement := PackageXML.DocumentElement;
+      "Package Code" :=
+        COPYSTR(
+          ConfigXMLExchange.GetAttribute(
+            ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME(Code)),DocumentElement),
+          1,MAXSTRLEN("Package Code"));
+      IF "Package Code" = '' THEN
+        ERROR(PackageDataNotDefinedErr,FIELDCAPTION("Package Code"));
+      "Package Name" :=
+        COPYSTR(
+          ConfigXMLExchange.GetAttribute(
+            ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME("Package Name")),DocumentElement),
+          1,MAXSTRLEN("Package Name"));
+      IF "Package Name" = '' THEN
+        ERROR(PackageDataNotDefinedErr,FIELDCAPTION("Package Name"));
+      "Product Version" :=
+        COPYSTR(
+          ConfigXMLExchange.GetAttribute(
+            ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME("Product Version")),DocumentElement),
+          1,MAXSTRLEN("Product Version"));
+      LanguageID := ConfigXMLExchange.GetAttribute(
+          ConfigXMLExchange.GetElementName(ConfigPackage.FIELDNAME("Language ID")),DocumentElement);
+      IF LanguageID <> '' THEN
+        EVALUATE("Language ID",LanguageID);
+      MODIFY;
+    END;
+
     PROCEDURE ImportPackage@4(DecompressedFileName@1005 : Text);
     VAR
       ConfigPackage@1000 : Record 8623;
@@ -261,6 +289,25 @@
     END;
 
     [External]
+    PROCEDURE ImportPackageFromStream@12(InStream@1005 : InStream);
+    VAR
+      ConfigPackage@1000 : Record 8623;
+      ConfigXMLExchange@1001 : Codeunit 8614;
+    BEGIN
+      IF ConfigPackage.GET("Package Code") THEN
+        IF NOT HideDialog THEN
+          IF CONFIRM(PackageAlreadyExistsQst,TRUE) THEN BEGIN
+            ConfigPackage.DELETE(TRUE);
+            COMMIT;
+          END ELSE
+            ERROR('');
+
+      ConfigXMLExchange.SetHideDialog(HideDialog);
+      ConfigXMLExchange.ImportPackageXMLFromStream(InStream);
+      COMMIT;
+    END;
+
+    [External]
     PROCEDURE ApplyPackages@6() ErrorCount : Integer;
     VAR
       ConfigPackage@1003 : Record 8623;
@@ -273,7 +320,6 @@
       ErrorCount := ConfigPackageMgt.ApplyPackage(ConfigPackage,ConfigPackageTable,TRUE);
     END;
 
-    [Internal]
     PROCEDURE ApplyAnswers@9();
     VAR
       ConfigQuestionnaire@1000 : Record 8610;
@@ -314,16 +360,23 @@
       HideDialog := NewHideDialog;
     END;
 
-    [Internal]
     PROCEDURE DecompressPackage@2(UploadToServer@1003 : Boolean) DecompressedFileName : Text;
     VAR
       ConfigXMLExchange@1002 : Codeunit 8614;
       FileMgt@1001 : Codeunit 419;
     BEGIN
       IF UploadToServer THEN
-        DecompressedFileName := ConfigXMLExchange.DecompressPackage(FileMgt.UploadFileSilent("Package File Name"))
+        DecompressedFileName := ConfigXMLExchange.DecompressPackage(FileMgt.UploadFileToServer("Package File Name"))
       ELSE
         DecompressedFileName := ConfigXMLExchange.DecompressPackage("Package File Name");
+    END;
+
+    [External]
+    PROCEDURE DecompressPackageToBlob@13(VAR TempBlob@1000 : Record 99008535;VAR TempBlobUncompressed@1001 : Record 99008535);
+    VAR
+      ConfigXMLExchange@1002 : Codeunit 8614;
+    BEGIN
+      ConfigXMLExchange.DecompressPackageToBlob(TempBlob,TempBlobUncompressed);
     END;
 
     BEGIN

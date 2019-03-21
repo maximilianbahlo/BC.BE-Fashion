@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -68,7 +68,7 @@
                                  ENU=Dimensions-&Single];
                       ToolTipML=[DEU=Zeigt den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeitet ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 1005;
                       RunPageLink=Job No.=FIELD(Job No.),
                                   Job Task No.=FIELD(Job Task No.);
@@ -79,7 +79,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt Standarddimensionen für eine Gruppe von Datensätzen an oder ermöglicht deren Bearbeitung. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  JobTask@1000 : Record 1001;
@@ -486,14 +486,14 @@
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zu Analysezwecken den Code für die globale Dimension an, die mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Dokumenten, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
 
@@ -507,7 +507,7 @@
                 OnDrillDown=VAR
                               PurchLine@1000 : Record 39;
                             BEGIN
-                              JobTaskLines.SetPurchLineFilters(PurchLine);
+                              ApplyPurchaseLineFilters(PurchLine);
                               PurchLine.SETFILTER("Outstanding Amount (LCY)",'<> 0');
                               PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
                             END;
@@ -523,7 +523,7 @@
                 OnDrillDown=VAR
                               PurchLine@1000 : Record 39;
                             BEGIN
-                              JobTaskLines.SetPurchLineFilters(PurchLine);
+                              ApplyPurchaseLineFilters(PurchLine);
                               PurchLine.SETFILTER("Amt. Rcd. Not Invoiced (LCY)",'<> 0');
                               PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
                             END;
@@ -533,7 +533,6 @@
   CODE
   {
     VAR
-      JobTaskLines@1002 : Page 1002;
       DescriptionIndent@1001 : Integer INDATASET;
       StyleIsStrong@1000 : Boolean INDATASET;
 

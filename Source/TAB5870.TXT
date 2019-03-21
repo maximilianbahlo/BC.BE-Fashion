@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=;
     DataCaptionFields=No.,Description;
+    ReplicateData=No;
     CaptionML=[DEU=Stücklistenpuffer;
                ENU=BOM Buffer];
   }
@@ -294,6 +295,7 @@
       "Needed by Date" := DemandDate;
       Indentation := 0;
 
+      OnTransferFromItemCopyFields(Rec,Item);
       INSERT(TRUE);
     END;
 
@@ -318,6 +320,7 @@
       "Needed by Date" := AsmHeader."Due Date";
       Indentation := 0;
 
+      OnTransferFromAsmHeaderCopyFields(Rec,AsmHeader);
       INSERT(TRUE);
     END;
 
@@ -343,6 +346,7 @@
       "Lead-Time Offset" := AsmLine."Lead-Time Offset";
       Indentation := 1;
 
+      OnTransferFromAsmLineCopyFields(Rec,AsmLine);
       INSERT(TRUE);
     END;
 
@@ -384,6 +388,7 @@
       "Needed by Date" := NeedByDate;
       Indentation := NewIndentation;
 
+      OnTransferFromBOMCompCopyFields(Rec,BOMComp);
       INSERT(TRUE);
     END;
 
@@ -455,6 +460,7 @@
       "Needed by Date" := ProdOrderLine."Due Date";
       Indentation := 0;
 
+      OnTransferFromProdOrderLineCopyFields(Rec,ProdOrderLine);
       INSERT(TRUE);
     END;
 
@@ -480,6 +486,7 @@
       "Lead-Time Offset" := ProdOrderComp."Lead-Time Offset";
       Indentation := 1;
 
+      OnTransferFromProdOrderCompCopyFields(Rec,ProdOrderComp);
       INSERT(TRUE);
     END;
 
@@ -513,6 +520,7 @@
       "Needed by Date" := NeedByDate;
       Indentation := NewIndentation;
 
+      OnTransferFromProdRoutingCopyFields(Rec,RoutingLine);
       INSERT(TRUE);
     END;
 
@@ -529,7 +537,7 @@
 
       "Production BOM No." := Item."Production BOM No.";
       "Routing No." := Item."Routing No.";
-      IF SKU.GET(GETFILTER("Location Code"),"No.",GETFILTER("Variant Code")) THEN
+      IF GetSKUFromFilter(SKU,"No.") THEN
         "Replenishment System" := SKU."Replenishment System"
       ELSE
         "Replenishment System" := Item."Replenishment System";
@@ -715,6 +723,22 @@
         RoundCosts(UOMMgt.GetResQtyPerUnitOfMeasure(Res,"Unit of Measure Code") * "Qty. per Parent")
       ELSE
         RoundCosts(UOMMgt.GetResQtyPerUnitOfMeasure(Res,"Unit of Measure Code") * "Qty. per Top Item");
+    END;
+
+    LOCAL PROCEDURE GetSKUFromFilter@42(VAR SKU@1000 : Record 5700;ItemNo@1003 : Code[20]) : Boolean;
+    VAR
+      LocationFilter@1001 : Text;
+      VariantFilter@1002 : Text;
+    BEGIN
+      LocationFilter := GETFILTER("Location Code");
+      IF STRLEN(LocationFilter) > MAXSTRLEN("Location Code") THEN
+        EXIT(FALSE);
+
+      VariantFilter := GETFILTER("Variant Code");
+      IF STRLEN(VariantFilter) > MAXSTRLEN("Variant Code") THEN
+        EXIT(FALSE);
+
+      EXIT(SKU.GET(LocationFilter,ItemNo,VariantFilter));
     END;
 
     [External]
@@ -1047,6 +1071,41 @@
     BEGIN
       SETFILTER("Location Code",ItemFilter.GETFILTER("Location Filter"));
       SETFILTER("Variant Code",ItemFilter.GETFILTER("Variant Filter"));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromItemCopyFields@22(VAR BOMBuffer@1000 : Record 5870;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromAsmHeaderCopyFields@40(VAR BOMBuffer@1000 : Record 5870;AssemblyHeader@1001 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromAsmLineCopyFields@43(VAR BOMBuffer@1000 : Record 5870;AssemblyLine@1001 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromBOMCompCopyFields@44(VAR BOMBuffer@1000 : Record 5870;BOMComponent@1001 : Record 90);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromProdOrderLineCopyFields@45(VAR BOMBuffer@1000 : Record 5870;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromProdOrderCompCopyFields@46(VAR BOMBuffer@1000 : Record 5870;ProdOrderComponent@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromProdRoutingCopyFields@47(VAR BOMBuffer@1000 : Record 5870;RoutingLine@1001 : Record 99000764);
+    BEGIN
     END;
 
     BEGIN

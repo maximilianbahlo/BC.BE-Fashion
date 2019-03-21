@@ -2,12 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ObsoleteState=Pending;
+    ObsoleteReason=replacing burntIn Extension tables with V2 Extension;
+    ReplicateData=No;
     CaptionML=[DEU=MS-QBO-Synchronisierungspuffer;
                ENU=MS-QBO Sync Buffer];
   }
@@ -24,28 +27,13 @@
   KEYS
   {
     {    ;Id                                      ;Clustered=Yes }
+    {    ;Record Id                                }
   }
   FIELDGROUPS
   {
   }
   CODE
   {
-
-    PROCEDURE InsertNew@1(RecordId@1000 : RecordID);
-    BEGIN
-      RESET;
-      IF Exists(RecordId) THEN
-        EXIT;
-      INIT;
-      "Record Id" := RecordId;
-      INSERT;
-    END;
-
-    PROCEDURE Exists@2(RecordIdToFind@1000 : RecordID) : Boolean;
-    BEGIN
-      SETRANGE("Record Id",RecordIdToFind);
-      EXIT(FINDFIRST);
-    END;
 
     BEGIN
     END.

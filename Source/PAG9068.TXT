@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -34,7 +34,9 @@
              END;
            END;
 
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 RoleCenterNotificationMgt@1000 : Codeunit 1430;
+               BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
                    INIT;
@@ -45,26 +47,10 @@
                  SETFILTER("Date Filter2",'<%1&<>%2',WORKDATE,0D);
                  SETRANGE("User ID Filter",USERID);
 
-                 IF SetupIsComplete THEN BEGIN
-                   ShowJobInvoicingActivities := SetupIsComplete;
-                   ShowJobWIPActivities := SetupIsComplete;
-                   ShowJobStartActivities := SetupIsComplete;
-                   ShowJobBudgetActivities := SetupIsComplete;
-                   ShowJobSetupActivities := NOT SetupIsComplete;
-                   ShowUserTaskActivities := SetupIsComplete;
-                 END ELSE BEGIN
-                   ShowJobInvoicingActivities := NOT SetupIsComplete;
-                   ShowJobWIPActivities := NOT SetupIsComplete;
-                   ShowJobStartActivities := NOT SetupIsComplete;
-                   ShowJobBudgetActivities := NOT SetupIsComplete;
-                   ShowJobSetupActivities := SetupIsComplete;
-                   ShowUserTaskActivities := NOT SetupIsComplete;
-                 END;
-               END;
+                 RoleCenterNotificationMgt.ShowChangeToPremiumExpNotification;
 
-    OnAfterGetRecord=BEGIN
-                       SetActivityGroupVisibility;
-                     END;
+                 ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
+               END;
 
     OnAfterGetCurrRecord=BEGIN
                            O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
@@ -89,64 +75,6 @@
                                  CueSetup.OpenCustomizePageForCurrentUser(CueRecordRef.NUMBER);
                                END;
                                 }
-      { 13      ;1   ;ActionGroup;
-                      Name=Show/Hide Activities;
-                      CaptionML=[DEU=Aktivitäten anzeigen/ausblenden;
-                                 ENU=Show/Hide Activities];
-                      Image=Answers }
-      { 10      ;2   ;Action    ;
-                      Name=Invoicing;
-                      CaptionML=[DEU=Fakturierung;
-                                 ENU=Invoicing];
-                      ToolTipML=[DEU=Blendet die Projektfakturierungsstapel ein oder aus.;
-                                 ENU=Show or hide the Job Invoicing cues.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1335;
-                      Image=Invoice }
-      { 9       ;2   ;Action    ;
-                      Name=Work in Progress;
-                      CaptionML=[DEU=Unfertige Arbeit;
-                                 ENU=Work in Progress];
-                      ToolTipML=[DEU=Blendet die Stapel "Projektarbeit in Bearbeitung" ein oder aus.;
-                                 ENU=Show or hide the Job Work in Progress cues.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1336;
-                      Image=WIP }
-      { 24      ;2   ;Action    ;
-                      Name=Jobs to Budget;
-                      CaptionML=[DEU=Vergleich Projekte und Budget;
-                                 ENU=Jobs to Budget];
-                      ToolTipML=[DEU=Blendet den Stapel "Vergleich Projekte und Budget" ein oder aus.;
-                                 ENU=Show or hide the Jobs to Budget cue.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1338;
-                      Image=Job }
-      { 31      ;2   ;Action    ;
-                      Name=User Tasks;
-                      CaptionML=[DEU=Benutzeraufgaben;
-                                 ENU=User Tasks];
-                      ToolTipML=[DEU=Den Stapel "Benutzeraufgabe" ein- oder ausblenden.;
-                                 ENU=Show or hide the User Task cue.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1347;
-                      Image=Task }
-      { 21      ;2   ;Action    ;
-                      Name=Start;
-                      CaptionML=[DEU=Start;
-                                 ENU=Start];
-                      ToolTipML=;
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1337;
-                      Image=NewDocument }
-      { 27      ;2   ;Action    ;
-                      Name=Setup;
-                      CaptionML=[DEU=Erste Schritte mit Projekten;
-                                 ENU=Get Started with Jobs];
-                      ToolTipML=[DEU=Beginnen Sie mit einem unterstützten Setup für eine Projektkarte.;
-                                 ENU=Start an assisted setup for a job card.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1340;
-                      Image=NewDocument }
     }
   }
   CONTROLS
@@ -154,10 +82,44 @@
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
 
+    { 13  ;1   ;Group     ;
+                CaptionML=[DEU=Intelligente Cloud;
+                           ENU=Intelligent Cloud];
+                Visible=ShowIntelligentCloud;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 9       ;    ;Action    ;
+                                  CaptionML=[DEU=Weitere Informationen;
+                                             ENU=Learn More];
+                                  ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
+                                             ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 4010;
+                                  Image=TileInfo;
+                                  RunPageMode=View }
+                  { 10      ;    ;Action    ;
+                                  Name=<Intelligent Cloud Insights>;
+                                  CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
+                                             ENU=Intelligent Cloud Insights];
+                                  ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
+                                             ENU=View your Intelligent Cloud insights.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileCloud;
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloud@1000 : Page 4010;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                           END;
+                                            }
+                }
+                 }
+
     { 7   ;1   ;Group     ;
                 CaptionML=[DEU=Fakturierung;
                            ENU=Invoicing];
-                Visible=ShowJobInvoicingActivities;
+                Visible=SetupIsComplete;
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
@@ -189,7 +151,7 @@
     { 8   ;1   ;Group     ;
                 CaptionML=[DEU=Umlaufbestand;
                            ENU=Work in Process];
-                Visible=ShowJobWIPActivities;
+                Visible=SetupIsComplete;
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
@@ -229,7 +191,7 @@
     { 22  ;1   ;Group     ;
                 CaptionML=[DEU=Vergleich Projekte und Budget;
                            ENU=Jobs to Budget];
-                Visible=ShowJobBudgetActivities;
+                Visible=SetupIsComplete;
                 GroupType=CueGroup }
 
     { 25  ;2   ;Field     ;
@@ -245,7 +207,7 @@
     { 29  ;1   ;Group     ;
                 CaptionML=[DEU=Meine Benutzeraufgaben;
                            ENU=My User Tasks];
-                Visible=ShowUserTaskActivities;
+                Visible=SetupIsComplete;
                 GroupType=CueGroup }
 
     { 28  ;2   ;Field     ;
@@ -261,12 +223,13 @@
     { 19  ;1   ;Group     ;
                 CaptionML=[DEU=Start;
                            ENU=Start];
-                Visible=ShowJobStartActivities;
+                Visible=SetupIsComplete;
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
                   { 6       ;    ;Action    ;
                                   Name=<Page Job>;
+                                  AccessByPermission=TableData 167=IMD;
                                   CaptionML=[DEU=Neues Projekt;
                                              ENU=New Job];
                                   ToolTipML=[DEU=Erstellt ein neues Projekt.;
@@ -277,6 +240,7 @@
                                   RunPageMode=Create }
                   { 2       ;    ;Action    ;
                                   Name=<Page Job Journal>;
+                                  AccessByPermission=TableData 209=IMD;
                                   CaptionML=[DEU=Projekt Buch.-Blatt;
                                              ENU=Job Journal];
                                   ToolTipML=[DEU=Vorbereitung für die Buchung des Verbrauchs für ein Projekt.;
@@ -286,6 +250,7 @@
                                   Image=TileNew;
                                   RunPageMode=Edit }
                   { 23      ;0   ;Action    ;
+                                  AccessByPermission=TableData 1001=IMD;
                                   CaptionML=[DEU=Projektverkauf&srechnung erstellen;
                                              ENU=Create Job &Sales Invoice];
                                   ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um Projektverkaufsrechnungen für die beteiligten Projektplanzeilen zu erstellen.;
@@ -347,7 +312,7 @@
     { 26  ;1   ;Group     ;
                 CaptionML=[DEU=Projekte;
                            ENU=Jobs];
-                Visible=ShowJobSetupActivities;
+                Visible=NOT SetupIsComplete;
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
@@ -371,35 +336,14 @@
       CueSetup@1002 : Codeunit 9701;
       O365GettingStartedMgt@1006 : Codeunit 1309;
       ClientTypeManagement@1077 : Codeunit 4;
-      UserTours@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      PermissionManager@1003 : Codeunit 9002;
+      UserTours@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
       ReplayGettingStartedVisible@1004 : Boolean;
-      ShowJobBudgetActivities@1009 : Boolean;
-      ShowJobInvoicingActivities@1001 : Boolean;
-      ShowJobWIPActivities@1000 : Boolean;
-      ShowJobStartActivities@1003 : Boolean;
-      ShowJobSetupActivities@1010 : Boolean;
       TileGettingStartedVisible@1005 : Boolean;
       JobSimplificationAvailable@1007 : Boolean;
       SetupIsComplete@1012 : Boolean;
       MyCompanyTxt@1011 : TextConst 'DEU=Mein Unternehmen;ENU=My Company';
-      ShowUserTaskActivities@1013 : Boolean;
-
-    LOCAL PROCEDURE SetActivityGroupVisibility@12();
-    VAR
-      JobInvoicingActivitiesMgt@1000 : Codeunit 1335;
-      JobWIPActivitiesMgt@1006 : Codeunit 1336;
-      StartJobActivitiesMgt@1001 : Codeunit 1337;
-      JobBudgetActivitiesMgt@1002 : Codeunit 1338;
-      SetupJobActivitiesMgt@1003 : Codeunit 1343;
-      UserTaskActivitiesMgt@1004 : Codeunit 1347;
-    BEGIN
-      ShowJobStartActivities := SetupIsComplete AND StartJobActivitiesMgt.IsActivitiesVisible;
-      ShowJobInvoicingActivities := SetupIsComplete AND JobInvoicingActivitiesMgt.IsActivitiesVisible;
-      ShowJobBudgetActivities := SetupIsComplete AND JobBudgetActivitiesMgt.IsActivitiesVisible;
-      ShowJobWIPActivities := SetupIsComplete AND JobWIPActivitiesMgt.IsActivitiesVisible;
-      ShowJobSetupActivities := NOT SetupIsComplete AND SetupJobActivitiesMgt.IsActivitiesVisible;
-      ShowUserTaskActivities := SetupIsComplete AND UserTaskActivitiesMgt.IsActivitiesVisible;
-    END;
+      ShowIntelligentCloud@1000 : Boolean;
 
     [External]
     PROCEDURE RefreshRoleCenter@1();

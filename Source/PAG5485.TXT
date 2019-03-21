@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,8 @@
                            DEU=Id;
                            ENU=Id];
                 ApplicationArea=#All;
-                SourceExpr=Id }
+                SourceExpr=Id;
+                Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 Name=code;
@@ -104,8 +105,8 @@
     { 7   ;2   ;Field     ;
                 Name=amountDecimalPlaces;
                 CaptionML=[@@@={Locked};
-                           DEU=Amount Decimal Places;
-                           ENU=Amount Decimal Places];
+                           DEU=AmountDecimalPlaces;
+                           ENU=AmountDecimalPlaces];
                 ApplicationArea=#All;
                 SourceExpr="Amount Decimal Places";
                 OnValidate=BEGIN
@@ -116,8 +117,8 @@
     { 8   ;2   ;Field     ;
                 Name=amountRoundingPrecision;
                 CaptionML=[@@@={Locked};
-                           DEU=Amount Rounding Precision;
-                           ENU=Amount Rounding Precision];
+                           DEU=AmountRoundingPrecision;
+                           ENU=AmountRoundingPrecision];
                 ApplicationArea=#All;
                 SourceExpr="Invoice Rounding Precision";
                 OnValidate=BEGIN

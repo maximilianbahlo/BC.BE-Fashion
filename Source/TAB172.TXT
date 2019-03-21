@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,32 @@
                                                               ENU=Direct Debit Mandate ID] }
     { 9   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }
+    { 15  ;   ;Insert Rec. Lines On Quotes;Option ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wiederkehrende Verkaufszeilen in Angebote einfügen;
+                                                              ENU=Insert Rec. Lines On Quotes];
+                                                   OptionCaptionML=[DEU=Manuell,Automatisch,Immer bestätigen;
+                                                                    ENU=Manual,Automatic,Always Ask];
+                                                   OptionString=Manual,Automatic,Always Ask }
+    { 16  ;   ;Insert Rec. Lines On Orders;Option ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wiederkehrende Verkaufszeilen in Aufträge einfügen;
+                                                              ENU=Insert Rec. Lines On Orders];
+                                                   OptionCaptionML=[DEU=Manuell,Automatisch,Immer bestätigen;
+                                                                    ENU=Manual,Automatic,Always Ask];
+                                                   OptionString=Manual,Automatic,Always Ask }
+    { 17  ;   ;Insert Rec. Lines On Invoices;Option;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wiederkehrende Verkaufszeilen in Rechnungen einfügen;
+                                                              ENU=Insert Rec. Lines On Invoices];
+                                                   OptionCaptionML=[DEU=Manuell,Automatisch,Immer bestätigen;
+                                                                    ENU=Manual,Automatic,Always Ask];
+                                                   OptionString=Manual,Automatic,Always Ask }
+    { 18  ;   ;Insert Rec. Lines On Cr. Memos;Option;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wiederkehrende Verkaufszeilen in Gutschriften einfügen;
+                                                              ENU=Insert Rec. Lines On Cr. Memos];
+                                                   OptionCaptionML=[DEU=Manuell,Automatisch,Immer bestätigen;
+                                                                    ENU=Manual,Automatic,Always Ask];
+                                                   OptionString=Manual,Automatic,Always Ask }
   }
   KEYS
   {
@@ -82,6 +108,8 @@
         SalesHeader.VALIDATE("Direct Debit Mandate ID","Direct Debit Mandate ID");
       SalesHeader.MODIFY;
       ApplyStdCodesToSalesLines(SalesHeader,Rec);
+
+      OnAfterCreateSalesInvoice(SalesHeader,Rec);
     END;
 
     [External]
@@ -117,10 +145,7 @@
       SalesLine@1005 : Record 37;
       Factor@1001 : Integer;
     BEGIN
-      IF SalesHeader."Currency Code" = '' THEN
-        Currency.InitRoundingPrecision
-      ELSE
-        Currency.GET(SalesHeader."Currency Code");
+      Currency.Initialize(SalesHeader."Currency Code");
 
       StdCustSalesCode.TESTFIELD(Code);
       StdCustSalesCode.TESTFIELD("Customer No.",SalesHeader."Sell-to Customer No.");
@@ -135,6 +160,9 @@
         Factor := 1
       ELSE
         Factor := 0;
+
+      OnBeforeApplyStdCodesToSalesLinesLoop(StdSalesLine,SalesLine,SalesHeader,StdSalesCode);
+
       SalesLine.LOCKTABLE;
       StdSalesLine.LOCKTABLE;
       IF StdSalesLine.FIND('-') THEN
@@ -168,7 +196,7 @@
           SalesLine."Shortcut Dimension 2 Code" := StdSalesLine."Shortcut Dimension 2 Code";
 
           CombineDimensions(SalesLine,StdSalesLine);
-
+          OnBeforeApplyStdCodesToSalesLines(SalesLine,StdSalesLine);
           IF StdSalesLine.InsertLine THEN BEGIN
             SalesLine."Line No." := GetNextLineNo(SalesLine);
             SalesLine.INSERT(TRUE);
@@ -207,6 +235,67 @@
         EXIT(SalesLine."Line No." + 10000);
 
       EXIT(10000);
+    END;
+
+    PROCEDURE SetFilterByAutomaticAndAlwaysAskCodes@8(SalesHeader@1000 : Record 36);
+    BEGIN
+      CASE SalesHeader."Document Type" OF
+        SalesHeader."Document Type"::Quote:
+          SETFILTER("Insert Rec. Lines On Quotes",'<>%1',"Insert Rec. Lines On Quotes"::Manual);
+        SalesHeader."Document Type"::Order:
+          SETFILTER("Insert Rec. Lines On Orders",'<>%1',"Insert Rec. Lines On Orders"::Manual);
+        SalesHeader."Document Type"::Invoice:
+          SETFILTER("Insert Rec. Lines On Invoices",'<>%1',"Insert Rec. Lines On Invoices"::Manual);
+        SalesHeader."Document Type"::"Credit Memo":
+          SETFILTER("Insert Rec. Lines On Cr. Memos",'<>%1',"Insert Rec. Lines On Cr. Memos"::Manual);
+      END;
+    END;
+
+    PROCEDURE IsInsertRecurringLinesOnDocumentAutomatic@9(SalesHeader@1000 : Record 36) : Boolean;
+    BEGIN
+      CASE SalesHeader."Document Type" OF
+        SalesHeader."Document Type"::Quote:
+          EXIT("Insert Rec. Lines On Quotes" = "Insert Rec. Lines On Quotes"::Automatic);
+        SalesHeader."Document Type"::Order:
+          EXIT("Insert Rec. Lines On Orders" = "Insert Rec. Lines On Orders"::Automatic);
+        SalesHeader."Document Type"::Invoice:
+          EXIT("Insert Rec. Lines On Invoices" = "Insert Rec. Lines On Invoices"::Automatic);
+        SalesHeader."Document Type"::"Credit Memo":
+          EXIT("Insert Rec. Lines On Cr. Memos" = "Insert Rec. Lines On Cr. Memos"::Automatic);
+        ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE ShouldAutoInsertRecurringLinesOnDocument@12(SalesHeader@1000 : Record 36) : Boolean;
+    BEGIN
+      CASE SalesHeader."Document Type" OF
+        SalesHeader."Document Type"::Quote:
+          EXIT("Insert Rec. Lines On Quotes" <> "Insert Rec. Lines On Quotes"::Manual);
+        SalesHeader."Document Type"::Order:
+          EXIT("Insert Rec. Lines On Orders" <> "Insert Rec. Lines On Orders"::Manual);
+        SalesHeader."Document Type"::Invoice:
+          EXIT("Insert Rec. Lines On Invoices" <> "Insert Rec. Lines On Invoices"::Manual);
+        SalesHeader."Document Type"::"Credit Memo":
+          EXIT("Insert Rec. Lines On Cr. Memos" <> "Insert Rec. Lines On Cr. Memos"::Manual);
+        ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateSalesInvoice@10(VAR SalesHeader@1001 : Record 36;StandardCustomerSalesCode@1000 : Record 172);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApplyStdCodesToSalesLines@7(VAR SalesLine@1000 : Record 37;StdSalesLine@1001 : Record 171);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApplyStdCodesToSalesLinesLoop@11(VAR StdSalesLine@1000 : Record 171;VAR SalesLine@1001 : Record 37;SalesHeader@1002 : Record 36;StdSalesCode@1003 : Record 170);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -40,6 +40,15 @@
                 Name=Group;
                 GroupType=Repeater }
 
+    { 6   ;2   ;Field     ;
+                Name=id;
+                CaptionML=[@@@={Locked};
+                           DEU=Id;
+                           ENU=Id];
+                ApplicationArea=#All;
+                SourceExpr=Id;
+                Editable=FALSE }
+
     { 3   ;2   ;Field     ;
                 Name=code;
                 CaptionML=[@@@={Locked};
@@ -55,8 +64,8 @@
     { 4   ;2   ;Field     ;
                 Name=displayName;
                 CaptionML=[@@@={Locked};
-                           DEU=Display Name;
-                           ENU=Display Name];
+                           DEU=DisplayName;
+                           ENU=DisplayName];
                 ApplicationArea=#All;
                 SourceExpr=Description;
                 OnValidate=BEGIN
@@ -67,8 +76,8 @@
     { 5   ;2   ;Field     ;
                 Name=internationalStandardCode;
                 CaptionML=[@@@={Locked};
-                           DEU=International Standard Code;
-                           ENU=International Standard Code];
+                           DEU=InternationalStandardCode;
+                           ENU=InternationalStandardCode];
                 ApplicationArea=#All;
                 SourceExpr="International Standard Code";
                 OnValidate=BEGIN
@@ -76,19 +85,11 @@
                            END;
                             }
 
-    { 6   ;2   ;Field     ;
-                Name=id;
-                CaptionML=[@@@={Locked};
-                           DEU=Id;
-                           ENU=Id];
-                ApplicationArea=#All;
-                SourceExpr=Id }
-
     { 7   ;2   ;Field     ;
                 Name=lastModifiedDateTime;
                 CaptionML=[@@@={Locked};
-                           DEU=Last Modified Date Time;
-                           ENU=Last Modified Date Time];
+                           DEU=LastModifiedDateTime;
+                           ENU=LastModifiedDateTime];
                 ApplicationArea=#All;
                 SourceExpr="Last Modified Date Time" }
 

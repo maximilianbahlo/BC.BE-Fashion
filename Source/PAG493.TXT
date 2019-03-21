@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Ressourcen-VK-Preisvorschläge;
                ENU=Resource Price Changes];
+    ApplicationArea=#Jobs;
     SourceTable=Table335;
     PageType=List;
+    UsageCategory=Tasks;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;

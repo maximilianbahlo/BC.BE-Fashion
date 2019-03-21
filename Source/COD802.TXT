@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,10 +27,10 @@
       Text008@1010 : TextConst 'DEU=Der angegebene Datensatz wurde nicht gefunden.;ENU=The specified record could not be found.';
       Text015@1001 : TextConst 'DEU=Bing Maps;ENU=Bing Maps';
 
-    [Internal]
+    [External]
     PROCEDURE MakeSelection@1(TableID@1008 : Integer;Position@1009 : Text[1000]);
     VAR
-      LocationProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" RUNONCLIENT;
+      LocationProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" RUNONCLIENT;
       MainMenu@1002 : Text;
       Selection@1001 : Integer;
     BEGIN
@@ -114,7 +114,7 @@
       ProcessWebMap(TableNo,ToRecPosition);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ProcessDirections@5(FromNo@1002 : Integer;FromRecPosition@1003 : Text[1000];ToNo@1004 : Integer;ToRecPosition@1005 : Text[1000];Distance@1000 : Option;Route@1001 : Option);
     BEGIN
       TestSetupExists;
@@ -133,7 +133,7 @@
       IF ValidAddresses(TableNo) THEN
         GetAddress(TableNo,RecPosition,Parameters)
       ELSE
-        ERROR(STRSUBSTNO(Text007,FORMAT(TableNo)));
+        ERROR(Text007,FORMAT(TableNo));
       IF TableNo = DATABASE::Geolocation THEN
         EXIT;
       OnlineMapSetup.GET;
@@ -162,8 +162,12 @@
       Geolocation@1003 : Record 806;
       Location@1004 : Record 14;
       RecordRef@1005 : RecordRef;
-      FieldRef@1006 : FieldRef;
+      IsHandled@1007 : Boolean;
     BEGIN
+      OnBeforeGetAddress(TableID,RecPosition,Parameters,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       RecordRef.OPEN(TableID);
       RecordRef.SETPOSITION(RecPosition);
       IF NOT RecordRef.FIND('=') THEN
@@ -180,135 +184,25 @@
             Parameters[5] := FORMAT(Location."Country/Region Code");
           END;
         DATABASE::Customer:
-          BEGIN
-            FieldRef := RecordRef.FIELD(5);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(7);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(92);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(91);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(35);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,5,7,92,91,35);
         DATABASE::Vendor:
-          BEGIN
-            FieldRef := RecordRef.FIELD(5);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(7);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(92);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(91);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(35);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,5,7,92,91,35);
         DATABASE::"Company Information":
-          BEGIN
-            FieldRef := RecordRef.FIELD(4);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(6);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(31);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(30);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(36);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,4,6,31,30,36);
         DATABASE::Resource:
-          BEGIN
-            FieldRef := RecordRef.FIELD(6);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(8);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(54);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(53);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(59);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,6,8,54,53,59);
         DATABASE::Job:
-          BEGIN
-            FieldRef := RecordRef.FIELD(59);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(61);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(63);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(64);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(67);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,59,61,63,64,67);
         DATABASE::"Ship-to Address":
-          BEGIN
-            FieldRef := RecordRef.FIELD(5);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(7);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(92);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(91);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(35);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,5,7,92,91,35);
         DATABASE::"Order Address":
-          BEGIN
-            FieldRef := RecordRef.FIELD(5);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(7);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(92);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(91);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(35);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,5,7,92,91,35);
         DATABASE::"Bank Account":
-          BEGIN
-            FieldRef := RecordRef.FIELD(5);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(7);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(92);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(91);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(35);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,5,7,92,91,35);
         DATABASE::Contact:
-          BEGIN
-            FieldRef := RecordRef.FIELD(5);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(7);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(92);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(91);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(35);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,5,7,92,91,35);
         DATABASE::Employee:
-          BEGIN
-            FieldRef := RecordRef.FIELD(8);
-            Parameters[1] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(10);
-            Parameters[2] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(12);
-            Parameters[3] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(11);
-            Parameters[4] := FORMAT(FieldRef);
-            FieldRef := RecordRef.FIELD(25);
-            Parameters[5] := FORMAT(FieldRef);
-          END;
+          SetParameters(RecordRef,Parameters,8,10,12,11,25);
         DATABASE::Geolocation:
           BEGIN
             RecordRef.SETTABLE(Geolocation);
@@ -316,24 +210,34 @@
             Parameters[11] := FORMAT(Geolocation.Longitude,0,2);
           END;
       END;
+
+      OnAfterGetAddress(TableID,RecPosition,Parameters,RecordRef);
     END;
 
     LOCAL PROCEDURE ValidAddresses@53(TableID@1000 : Integer) : Boolean;
+    VAR
+      IsValid@1001 : Boolean;
     BEGIN
-      EXIT(
-        (TableID IN
-         [DATABASE::"Bank Account",
-          DATABASE::"Company Information",
-          DATABASE::Contact,
-          DATABASE::Customer,
-          DATABASE::Employee,
-          DATABASE::Job,
-          DATABASE::Location,
-          DATABASE::Resource,
-          DATABASE::"Ship-to Address",
-          DATABASE::"Order Address",
-          DATABASE::Vendor,
-          DATABASE::Geolocation]));
+      OnBeforeValidAddress(TableID,IsValid);
+      IF IsValid THEN
+        EXIT(TRUE);
+
+      IsValid :=
+        TableID IN [DATABASE::"Bank Account",
+                    DATABASE::"Company Information",
+                    DATABASE::Contact,
+                    DATABASE::Customer,
+                    DATABASE::Employee,
+                    DATABASE::Job,
+                    DATABASE::Location,
+                    DATABASE::Resource,
+                    DATABASE::"Ship-to Address",
+                    DATABASE::"Order Address",
+                    DATABASE::Vendor,
+                    DATABASE::Geolocation];
+
+      OnAfterValidAddress(TableID,IsValid);
+      EXIT(IsValid);
     END;
 
     LOCAL PROCEDURE URLEncode@10(InText@1000 : Text[250]) : Text[250];
@@ -520,6 +424,42 @@
       OnlineMapSetup.GET;
       OnlineMapSetup.TESTFIELD("Map Parameter Setup Code");
       OnlineMapParameterSetup.GET(OnlineMapSetup."Map Parameter Setup Code");
+    END;
+
+    LOCAL PROCEDURE SetParameters@20(VAR RecordRef@1001 : RecordRef;VAR Parameters@1000 : ARRAY [12] OF Text[50];AddressFieldNo@1003 : Integer;CityFieldNo@1004 : Integer;CountyFieldNo@1005 : Integer;PostCodeFieldNo@1006 : Integer;CountryCodeFieldNo@1007 : Integer);
+    VAR
+      FieldRef@1002 : FieldRef;
+    BEGIN
+      FieldRef := RecordRef.FIELD(AddressFieldNo);
+      Parameters[1] := FORMAT(FieldRef);
+      FieldRef := RecordRef.FIELD(CityFieldNo);
+      Parameters[2] := FORMAT(FieldRef);
+      FieldRef := RecordRef.FIELD(CountyFieldNo);
+      Parameters[3] := FORMAT(FieldRef);
+      FieldRef := RecordRef.FIELD(PostCodeFieldNo);
+      Parameters[4] := FORMAT(FieldRef);
+      FieldRef := RecordRef.FIELD(CountryCodeFieldNo);
+      Parameters[5] := FORMAT(FieldRef);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetAddress@15(TableID@1002 : Integer;RecPosition@1001 : Text;VAR Parameters@1000 : ARRAY [12] OF Text[50];VAR RecordRef@1003 : RecordRef);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidAddress@19(TableID@1001 : Integer;VAR IsValid@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetAddress@14(TableID@1000 : Integer;RecPosition@1001 : Text;VAR Parameters@1002 : ARRAY [12] OF Text[50];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidAddress@17(TableID@1000 : Integer;VAR IsValid@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

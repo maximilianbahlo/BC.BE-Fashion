@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -105,6 +105,24 @@
     END;
 
     [External]
+    PROCEDURE InsertDefaultWithTableNumAndFilter@6(NotificationId@1000 : GUID;NotificationName@1003 : Text[128];DescriptionText@1002 : Text;TableNum@1001 : Integer;Filters@1005 : Text);
+    VAR
+      FiltersOutStream@1004 : OutStream;
+      NewRecord@1007 : Boolean;
+    BEGIN
+      NewRecord := InitRecord(NotificationId,NotificationName,DescriptionText);
+      IF "Apply to Table Id" = 0 THEN BEGIN
+        "Apply to Table Id" := TableNum;
+        "Apply to Table Filter".CREATEOUTSTREAM(FiltersOutStream);
+        FiltersOutStream.WRITE(GetXmlFromTableView(TableNum,Filters));
+        IF NewRecord THEN
+          INSERT
+        ELSE
+          MODIFY;
+      END;
+    END;
+
+    [External]
     PROCEDURE GetDescription@2() Ret : Text;
     VAR
       InStream@1000 : InStream;
@@ -130,7 +148,6 @@
       RequestPageParametersHelper.ConvertParametersToFilters(RecordRef,TempBlob);
     END;
 
-    [Internal]
     PROCEDURE GetFiltersAsDisplayText@1() : Text;
     VAR
       RecordRef@1002 : RecordRef;
@@ -160,7 +177,27 @@
       FiltersInStream.READ(Filters);
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE GetXmlFromTableView@15(TableID@1001 : Integer;View@1002 : Text) : Text;
+    VAR
+      XMLDOMMgt@1008 : Codeunit 6224;
+      DataItemXmlNode@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      DataItemsXmlNode@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      XmlDoc@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      ReportParametersXmlNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      XmlDoc := XmlDoc.XmlDocument;
+
+      XMLDOMMgt.AddRootElement(XmlDoc,'ReportParameters',ReportParametersXmlNode);
+      XMLDOMMgt.AddDeclaration(XmlDoc,'1.0','utf-8','yes');
+
+      XMLDOMMgt.AddElement(ReportParametersXmlNode,'DataItems','','',DataItemsXmlNode);
+      XMLDOMMgt.AddElement(DataItemsXmlNode,'DataItem',View,'',DataItemXmlNode);
+      XMLDOMMgt.AddAttribute(DataItemXmlNode,'name',STRSUBSTNO('Table%1',TableID));
+
+      EXIT(XmlDoc.InnerXml);
+    END;
+
     PROCEDURE OpenFilterSettings@17() Changed : Boolean;
     VAR
       DummyMyNotifications@1003 : Record 1518;
@@ -211,6 +248,16 @@
       FiltersSet := TRUE;
     END;
 
+    PROCEDURE InsertNotificationWithDefaultFilter@25(NotificationId@1000 : GUID);
+    VAR
+      InstructionMgt@1002 : Codeunit 1330;
+    BEGIN
+      IF NotificationId = InstructionMgt.GetClosingUnpostedDocumentNotificationId THEN BEGIN
+        InstructionMgt.InsertDefaultUnpostedDoucumentNotification;
+        GET(USERID,NotificationId);
+      END;
+    END;
+
     [External]
     PROCEDURE IsEnabledForRecord@11(NotificationId@1008 : GUID;Record@1000 : Variant) : Boolean;
     VAR
@@ -229,6 +276,9 @@
       RecordRefPassed.SETRECFILTER;
       RecordRefPassed.FILTERGROUP(0);
 
+      IF NOT GET(USERID,NotificationId) THEN
+        InsertNotificationWithDefaultFilter(NotificationId);
+
       Filters := GetFiltersAsText;
       IF Filters = '' THEN
         EXIT(TRUE);
@@ -240,16 +290,27 @@
 
     [External]
     PROCEDURE IsEnabled@14(NotificationId@1000 : GUID) : Boolean;
+    VAR
+      IsNotificationEnabled@1002 : Boolean;
     BEGIN
-      IF NOT GET(USERID,NotificationId) THEN
-        EXIT(TRUE);
+      IsNotificationEnabled := TRUE;
 
-      EXIT(Enabled);
+      IF GET(USERID,NotificationId) THEN
+        IsNotificationEnabled := Enabled;
+
+      OnAfterIsNotificationEnabled(NotificationId,IsNotificationEnabled);
+
+      EXIT(IsNotificationEnabled);
     END;
 
     [Integration]
     [External]
     PROCEDURE OnStateChanged@3(NotificationId@1001 : GUID;NewEnabledState@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterIsNotificationEnabled@64(NotificationId@1001 : GUID;VAR IsNotificationEnabled@1000 : Boolean);
     BEGIN
     END;
 

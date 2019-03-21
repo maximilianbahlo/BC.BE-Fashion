@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,10 @@
     { [{8D8F3F1C-9EF4-4AB2-9E5C-0422586079DB}];2 ;Name                ;Element ;Field   ;
                                                   DataType=Text;
                                                   SourceField=User Group::Name }
+
+    { [{E52059C6-3FC9-4563-958C-C6EB3C84442F}];2 ;DefaultProfile      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=User Group::Default Profile ID }
 
     { [{4B050AFE-533F-4E01-90C7-D945105C421B}];2 ;UserGroupPermissionSet;Element;Table  ;
                                                   SourceTable=Table9003;

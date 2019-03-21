@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     OnOpenPage=VAR
                  PermissionManager@1000 : Codeunit 9002;
                  InviteExternalAccountant@1001 : Codeunit 9033;
-                 NavUserAccountHelper@1004 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+                 NavUserAccountHelper@1004 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
                  ProgressWindow@1002 : Dialog;
                  ErrorMessage@1003 : Text;
                BEGIN
@@ -36,7 +36,7 @@
                    ERROR(NoExternalAccountantLicenseAvailableErr);
                  END;
 
-                 IF NOT InviteExternalAccountant.InvokeIsUserAdministrator(ErrorMessage) THEN BEGIN
+                 IF NOT InviteExternalAccountant.InvokeIsUserAdministrator THEN BEGIN
                    OnInvitationNoAADPermissionsFail;
                    ERROR(NoAADPermissionsErr);
                  END;
@@ -252,6 +252,7 @@
   {
     VAR
       InviteExternalAccountant@1018 : Codeunit 9033;
+      AzureADMgt@1001 : Codeunit 6300;
       Step@1002 : 'Start,DefineInformation,Finish';
       FirstStepVisible@1004 : Boolean;
       DefineInformationStepVisible@1005 : Boolean;
@@ -266,7 +267,7 @@
       NewUserWelcomeEmail@1012 : Text;
       UserInvited@1015 : Boolean;
       EmailGreetingTxt@1024 : TextConst 'DEU="Hallo ";ENU="Hello "';
-      EmailBodylTxt@1025 : TextConst 'DEU=Nehmen Sie diese Einladung für den Zugriff auf Dynamics 365 for Finance and Operations, Business edition, an.;ENU=Please accept this invitation to get access to my Dynamics 365 for Finance and Operations, Business edition.';
+      EmailBodyTxt@1025 : TextConst '@@@=%1 - product name;DEU=Bitte nehmen Sie diese Einladung zum Zugriff auf mein %1 an.;ENU=Please accept this invitation to get access to my %1.';
       EmailClosingTxt@1026 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Best Regards,';
       SaaSOnlyErrorErr@1014 : TextConst 'DEU=Diese Funktion ist nicht für die lokale Nutzung vorgesehen.;ENU=This functionality is not intended for on premises.';
       InviteProgress@1022 : Text;
@@ -280,10 +281,9 @@
       NoAADPermissionsErr@1034 : TextConst 'DEU=Sie haben keine Berechtigung, den Benutzer einzuladen. Sie müssen entweder ein globaler Administrator oder ein Benutzer-Administrator in Azure AD sein. Wenden Sie sich an den Administrator.;ENU=You do not have permission to invite the user. You must either be a global administrator or a user administrator in Azure AD. Please contact your administrator.';
       WizardOpenValidationMsg@1035 : TextConst 'DEU=Überprüfen der Berechtigungen und Lizenzverfügbarkeit;ENU=Verifying permissions and license availability.';
       InviteProgressWindowMsg@1036 : TextConst 'DEU=Einladen des externen Buchhalters. Dieser Vorgang kann eine Weile dauern.;ENU=Inviting external accountant.  This process could take a little while.';
-      EmailSubjectTxt@1037 : TextConst 'DEU=Sie wurden zu Dynamics 365 for Finance and Operations, Business edition, eingeladen;ENU=You have been invited to Dynamics 365 for Finance and Operations, Business edition';
-      EmailUseThisLinkToAcceptInvitationTxt@1038 : TextConst 'DEU=Nehmen Sie die Einladung über diesen Link an.;ENU=Use this link to accept the invitation.';
-      EmailUseThisLinkWhenAddingClientTxt@1039 : TextConst 'DEU="Verwenden Sie diesen Link, wenn Sie dieses Profil in Ihrem Accountant Hub hinzufügen:  ";ENU="Use this link when adding this client in your Accountant Hub:  "';
-      EmailNotUsingAccountantPortalTxt@1040 : TextConst '@@@={Do not translate html portion.};DEU="Sie verwenden den Accountant Hub noch nicht? Klicken Sie <a href=""https://www.microsoft.com/en-us/dynamics365/financial-insights-for-accountants"">hier</a>, um weitere Informationen zu erhalten.";ENU="Not using the Accountant Hub?  Click <a href=""https://www.microsoft.com/en-us/dynamics365/financial-insights-for-accountants"">here</a> to learn more."';
+      EmailSubjectTxt@1037 : TextConst '@@@=%1 - product name;DEU=Sie wurden zu %1 eingeladen.;ENU=You have been invited to %1';
+      EmailUseThisLinkWhenAddingClientTxt@1039 : TextConst 'DEU=Navigieren Sie zu dem Link unten, um sicherzustellen, dass Sie sich anmelden können. Sie können dann den gleichen Link verwenden, wenn Sie diesen Client Ihrem Accountant Hub hinzufügen.;ENU=Navigate to the link below to verify you can log in. Then you can use the same link when adding this client in your Accountant Hub.';
+      EmailNotUsingAccountantPortalTxt@1040 : TextConst '@@@={Do not translate html portion.};DEU="Verwenden Sie den Accountant Hub nicht? Klicken Sie <a href=""https://dynamics.microsoft.com/en-us/business-central/accountants"">hier</a>, um weitere Informationen zu erhalten.";ENU="Not using the Accountant Hub?  Click <a href=""https://dynamics.microsoft.com/en-us/business-central/accountants"">here</a> to learn more."';
       InvitationResult@1023 : Text;
       FailureTxt@1041 : TextConst 'DEU=Fehler;ENU=Failure';
       SuccessTxt@1042 : TextConst 'DEU=Erfolg;ENU=Success';
@@ -339,8 +339,8 @@
     VAR
       SMTPMail@1011 : Codeunit 400;
       MailManagement@1012 : Codeunit 9520;
-      GuestGraphUser@1013 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.IUser";
-      Graph@1014 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
+      GuestGraphUser@1013 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
+      Graph@1014 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
       ProgressWindow@1015 : Dialog;
       InvitedUserId@1016 : GUID;
       InviteRedeemUrl@1017 : Text;
@@ -358,7 +358,13 @@
         EXIT;
       END;
       Graph := Graph.GraphQuery;
-      GuestGraphUser := Graph.GetUserByObjectId(InvitedUserId);
+
+      IF NOT InviteExternalAccountant.TryGetGuestGraphUser(InvitedUserId,GuestGraphUser) THEN BEGIN
+        InvitationResult := FailureTxt;
+        InviteProgress := STRSUBSTNO(InvitationErrorTxt,InviteTxt,ErrorMessage);
+        ProgressWindow.CLOSE;
+        EXIT;
+      END;
 
       IF NOT InviteExternalAccountant.InvokeUserProfileUpdateRequest(GuestGraphUser,
            Graph.GetTenantDetail().CountryLetterCode,ErrorMessage)
@@ -377,7 +383,7 @@
       END;
 
       SMTPMail.CreateMessage('',MailManagement.GetSenderEmailAddress,NewUserEmailAddress,
-        EmailSubjectTxt,DefineFullEmailBody(NewUserWelcomeEmail,InviteRedeemUrl),TRUE);
+        STRSUBSTNO(EmailSubjectTxt,PRODUCTNAME.MARKETING),DefineFullEmailBody(NewUserWelcomeEmail),TRUE);
       IF NOT SMTPMail.TrySend THEN BEGIN
         InvitationResult := FailureTxt;
         InviteProgress := STRSUBSTNO(InvitationErrorTxt,EmailTxt,EmailErrorTxt);
@@ -418,21 +424,20 @@
     BEGIN
       User.GET(USERSECURITYID);
       EmailGreeting := EmailGreetingTxt + NewFirstName + ',' + NewLineForTextControl;
-      EmailBody := EmailBodylTxt + NewLineForTextControl + NewLineForTextControl;
+      EmailBody := STRSUBSTNO(EmailBodyTxt,PRODUCTNAME.MARKETING) + NewLineForTextControl + NewLineForTextControl;
       EmailClosing := EmailClosingTxt + NewLineForTextControl + User."User Name" + NewLineForTextControl + COMPANYNAME;
       NewUserWelcomeEmail := EmailGreeting + EmailBody + EmailClosing;
       CurrPage.UPDATE;
     END;
 
-    LOCAL PROCEDURE DefineFullEmailBody@1047(InitialEmailMessage@1010 : Text;InviteRedeemUrl@1011 : Text) : Text;
+    LOCAL PROCEDURE DefineFullEmailBody@1047(InitialEmailMessage@1010 : Text) : Text;
     VAR
       EmailBody@1012 : Text;
     BEGIN
       EmailBody := ReplaceNewLinesWithHtmlLineBreak(InitialEmailMessage);
-      EmailBody := EmailBody + LineBreakForEmail + LineBreakForEmail + EmailUseThisLinkToAcceptInvitationTxt + LineBreakForEmail;
-      EmailBody := EmailBody + InviteRedeemUrl + LineBreakForEmail;
-      EmailBody := EmailBody + LineBreakForEmail + EmailUseThisLinkWhenAddingClientTxt + GetWebClientUrl + LineBreakForEmail;
-      EmailBody := EmailBody + EmailNotUsingAccountantPortalTxt + LineBreakForEmail;
+      EmailBody := EmailBody + LineBreakForEmail + LineBreakForEmail + EmailUseThisLinkWhenAddingClientTxt;
+      EmailBody := EmailBody + LineBreakForEmail + GetWebClientUrl + LineBreakForEmail;
+      EmailBody := EmailBody + LineBreakForEmail + EmailNotUsingAccountantPortalTxt + LineBreakForEmail;
       EXIT(EmailBody)
     END;
 
@@ -459,10 +464,28 @@
 
     LOCAL PROCEDURE GetWebClientUrl@1052() : Text;
     VAR
-      BaseUrlEndingPosition@1010 : Integer;
+      Graph@1004 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
+      ClientUrl@1010 : Text;
+      TenantDomainName@1000 : Text;
+      TenantObjectId@1001 : Text;
     BEGIN
-      BaseUrlEndingPosition := STRPOS(GETURL(CLIENTTYPE::Web),'.com/') + 3;
-      EXIT(COPYSTR(GETURL(CLIENTTYPE::Web),1,BaseUrlEndingPosition));
+      IF InviteExternalAccountant.IsPPE THEN
+        ClientUrl := 'https://businesscentral.dynamics-tie.com/'
+      ELSE
+        ClientUrl := 'https://businesscentral.dynamics.com/';
+
+      TenantDomainName := AzureADMgt.GetInitialTenantDomainName;
+      Graph := Graph.GraphQuery;
+      TenantObjectId := Graph.GetTenantDetail.ObjectId;
+
+      IF STRLEN(TenantDomainName) > 0 THEN
+        ClientUrl := ClientUrl + TenantDomainName
+      ELSE
+        ClientUrl := ClientUrl + TenantObjectId;
+
+      ClientUrl := ClientUrl + '?redirectedfromsignup=1';
+
+      EXIT(ClientUrl);
     END;
 
     [Integration]

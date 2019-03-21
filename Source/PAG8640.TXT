@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -78,7 +78,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Codeunit für die benutzerdefinierte Verarbeitung an.;
                            ENU=Specifies the custom processing codeunit.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Custom Processing Codeunit ID";
                 Editable=CustomCodeunitIdEditable }

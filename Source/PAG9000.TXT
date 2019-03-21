@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -65,10 +65,10 @@
                       RunObject=Report 7320;
                       Image=Report }
       { 15      ;1   ;Action    ;
-                      CaptionML=[DEU=Logistik Inventurl&iste;
-                                 ENU=Whse. Phys. Inventory &List];
-                      ToolTipML=[DEU=Eine Liste der Zeilen, die Sie im Fenster "Inventur Buch.-Blatt" berechnet haben, anzeigen oder drucken. Diesen Bericht können Sie bei einer Inventurzählung verwenden, um die tatsächlich am Lager vorhanden Mengen zu notieren und diese Werte mit den Werten zu vergleichen, die in der Anwendung erfasst sind.;
-                                 ENU=View or print the list of the lines that you have calculated in the Whse. Phys. Invt. Journal window. You can use this report during the physical inventory count to mark down actual quantities on hand in the warehouse and compare them to what is recorded in the program.];
+                      CaptionML=[DEU=Inventurliste &Logistik;
+                                 ENU=Warehouse Physical Inventory &List];
+                      ToolTipML=[DEU=Eine Liste der Zeilen, die Sie im Fenster "Logistik Inventur Buch.-Blatt" berechnet haben, anzeigen oder drucken. Diesen Bericht können Sie bei einer Inventurzählung verwenden, um die tatsächlich am Lager vorhandenen Mengen zu notieren und diese Werte mit den Werten zu vergleichen, die in der Anwendung erfasst sind.;
+                                 ENU=View or print the list of the lines that you have calculated in the Warehouse Physical Inventory Journal window. You can use this report during the physical inventory count to mark down actual quantities on hand in the warehouse and compare them to what is recorded in the program.];
                       ApplicationArea=#Warehouse;
                       RunObject=Report 7307;
                       Image=Report }
@@ -202,12 +202,14 @@
                                  ENU=Physical Inventory Orders];
                       ToolTipML=[DEU=Durch Berechnen der vorhandenen Mengen und Generieren der Erfassungsbelege die Zählung des Lagerbestands planen.;
                                  ENU=Plan to count inventory by calculating existing quantities and generating the recording documents.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005351 }
       { 1140003 ;1   ;Action    ;
                       CaptionML=[DEU=Inventurerfassungen;
                                  ENU=Physical Inventory Recordings];
                       ToolTipML=[DEU=Durch Erstellen eines Erfassungsbelegs zum Erfassen der Mengen die Zählung des Lagerbestands vorbereiten.;
                                  ENU=Prepare to count inventory by creating a recording document to capture the quantities.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005355 }
       { 31      ;1   ;Action    ;
                       Name=ReleasedProductionOrders;
@@ -219,7 +221,7 @@
                       RunObject=Page 9326 }
       { 55      ;1   ;Action    ;
                       Name=PurchaseOrders;
-                      CaptionML=[DEU=Bestellungen;
+                      CaptionML=[DEU=Einkaufsbestellungen;
                                  ENU=Purchase Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
@@ -333,7 +335,7 @@
       { 61      ;1   ;Action    ;
                       Name=WhseJournalBatches;
                       CaptionML=[DEU=Logistik Artikel Buch.-Blätter;
-                                 ENU=Whse. Item Journals];
+                                 ENU=Warehouse Item Journals];
                       ToolTipML=[DEU=Die Menge eines Artikels in einem oder mehreren bestimmten Lagerplätzen anpassen. Beispielsweise können sich einige Artikel in einem Lagerplatz befinden und nicht im System registriert sein, oder es ist u. U. nicht möglich, die erforderliche Menge zu entnehmen, da sich weniger Artikel an einem Lagerplatz befinden, als von der Anwendung berechnet wurde. Der Lagerplatz wird dann entsprechend der tatsächlichen Menge am Lagerplatz aktualisiert. Außerdem wird eine Ausgleichsmenge im Ausgleichslagerplatz zur Synchronisierung mit den Posten erstellt, die Sie dann mit einem Buchungs-Artikelbuchhaltungsblatt buchen können.;
                                  ENU=Adjust the quantity of an item in a particular bin or bins. For instance, you might find some items in a bin that are not registered in the system, or you might not be able to pick the quantity needed because there are fewer items in a bin than was calculated by the program. The bin is then updated to correspond to the actual quantity in the bin. In addition, it creates a balancing quantity in the adjustment bin, for synchronization with item ledger entries, which you can then post with an item journal.];
                       ApplicationArea=#Warehouse;
@@ -376,7 +378,9 @@
                                  ENU=View the list of warehouse locations.];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 15;
-                      Image=Warehouse }
+                      Promoted=Yes;
+                      Image=Warehouse;
+                      PromotedCategory=Process }
       { 121     ;2   ;Action    ;
                       CaptionML=[DEU=Zusteller;
                                  ENU=Shipping Agent];
@@ -391,30 +395,36 @@
       { 12      ;2   ;Action    ;
                       Name=WhseItemJournals;
                       CaptionML=[DEU=Logistik Artikel Buch.-Blätter;
-                                 ENU=Whse. Item Journals];
+                                 ENU=Warehouse Item Journals];
                       ToolTipML=[DEU=Die Menge eines Artikels in einem oder mehreren bestimmten Lagerplätzen anpassen. Beispielsweise können sich einige Artikel in einem Lagerplatz befinden und nicht im System registriert sein, oder es ist u. U. nicht möglich, die erforderliche Menge zu entnehmen, da sich weniger Artikel an einem Lagerplatz befinden, als von der Anwendung berechnet wurde. Der Lagerplatz wird dann entsprechend der tatsächlichen Menge am Lagerplatz aktualisiert. Außerdem wird eine Ausgleichsmenge im Ausgleichslagerplatz zur Synchronisierung mit den Posten erstellt, die Sie dann mit einem Buchungs-Artikelbuchhaltungsblatt buchen können.;
                                  ENU=Adjust the quantity of an item in a particular bin or bins. For instance, you might find some items in a bin that are not registered in the system, or you might not be able to pick the quantity needed because there are fewer items in a bin than was calculated by the program. The bin is then updated to correspond to the actual quantity in the bin. In addition, it creates a balancing quantity in the adjustment bin, for synchronization with item ledger entries, which you can then post with an item journal.];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7329;
-                      RunPageView=WHERE(Template Type=CONST(Item)) }
+                      RunPageView=WHERE(Template Type=CONST(Item));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 17      ;2   ;Action    ;
                       Name=WhseReclassJournals;
                       CaptionML=[DEU=Logistik Umlagerungs Buch.-Blätter;
-                                 ENU=Whse. Reclass. Journals];
+                                 ENU=Warehouse Reclassification Journals];
                       ToolTipML=[DEU=Ändern Sie Informationen über Lagerposten, wie Gebiets- und Lagerplatzcodes.;
                                  ENU=Change information on warehouse entries, such as zone codes and bin codes.];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7329;
-                      RunPageView=WHERE(Template Type=CONST(Reclassification)) }
+                      RunPageView=WHERE(Template Type=CONST(Reclassification));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 18      ;2   ;Action    ;
                       Name=WhsePhysInvtJournals;
                       CaptionML=[DEU=Logistik Inventur Buch.-Blätter;
-                                 ENU=Whse. Phys. Invt. Journals];
+                                 ENU=Warehouse Physical Inventory Journals];
                       ToolTipML=[DEU=Für die Zählung der Lagerbestände Belege vorbereiten, die Lagermitarbeiter bei der Durchführung einer Inventur ausgewählter Artikel oder des gesamten Lagerbestands verwenden. Wenn die physische Zählung abgeschlossen wurde, geben Sie die Anzahl der Artikel, die sich an den Lagerplätzen befinden, in diesem Fenster ein und registrieren anschließend die Inventur.;
                                  ENU=Prepare to count inventories by preparing the documents that warehouse employees use when they perform a physical inventory of selected items or of all the inventory. When the physical count has been made, you enter the number of items that are in the bins in this window, and then you register the physical inventory.];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7329;
-                      RunPageView=WHERE(Template Type=CONST(Physical Inventory)) }
+                      RunPageView=WHERE(Template Type=CONST(Physical Inventory));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 19      ;2   ;Action    ;
                       Name=ItemJournals;
                       CaptionML=[DEU=Artikel Buch.-Blätter;
@@ -424,7 +434,9 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 262;
                       RunPageView=WHERE(Template Type=CONST(Item),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 123     ;2   ;Action    ;
                       Name=ItemReclassJournals;
                       CaptionML=[DEU=Umlagerungs Buch.-Blätter;
@@ -434,7 +446,9 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 262;
                       RunPageView=WHERE(Template Type=CONST(Transfer),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 126     ;2   ;Action    ;
                       Name=PhysInventoryJournals;
                       CaptionML=[DEU=Inventur Buch.-Blätter;
@@ -444,7 +458,9 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 262;
                       RunPageView=WHERE(Template Type=CONST(Phys. Inventory),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 129     ;1   ;ActionGroup;
                       CaptionML=[DEU=Vorschlag;
                                  ENU=Worksheet];
@@ -457,7 +473,9 @@
                                  ENU=Plan and initialize item put-aways.];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7346;
-                      RunPageView=WHERE(Template Type=CONST(Put-away)) }
+                      RunPageView=WHERE(Template Type=CONST(Put-away));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 131     ;2   ;Action    ;
                       Name=PickWorksheets;
                       CaptionML=[DEU=Kommissioniervorschläge;
@@ -466,7 +484,9 @@
                                  ENU="Plan and initialize picks of items. "];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7346;
-                      RunPageView=WHERE(Template Type=CONST(Pick)) }
+                      RunPageView=WHERE(Template Type=CONST(Pick));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 132     ;2   ;Action    ;
                       Name=MovementWorksheets;
                       CaptionML=[DEU=Lagerplatzumlag.-Vorschläge;
@@ -475,21 +495,27 @@
                                  ENU=Plan and initiate movements of items between bins according to an advanced warehouse configuration.];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7346;
-                      RunPageView=WHERE(Template Type=CONST(Movement)) }
+                      RunPageView=WHERE(Template Type=CONST(Movement));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 134     ;2   ;Action    ;
                       CaptionML=[DEU=Interne Einlag.-Anforderungen;
                                  ENU=Internal Put-aways];
                       ToolTipML=[DEU=Die Liste der laufenden Einlagerungen für interne Aktivitäten, z. B. Produktion, anzeigen.;
                                  ENU=View the list of ongoing put-aways for internal activities, such as production.];
                       ApplicationArea=#Warehouse;
-                      RunObject=Page 7356 }
+                      RunObject=Page 7356;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 135     ;2   ;Action    ;
                       CaptionML=[DEU=Interne Kommiss.-Anforderungen;
                                  ENU=Internal Picks];
                       ToolTipML=[DEU=Die Liste der laufenden Kommissionierungen für interne Aktivitäten, z. B. Produktion, anzeigen.;
                                  ENU=View the list of ongoing picks for internal activities, such as production.];
                       ApplicationArea=#Warehouse;
-                      RunObject=Page 7359 }
+                      RunObject=Page 7359;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 39      ;1   ;ActionGroup;
                       CaptionML=[DEU=Gebuchte Belege;
                                  ENU=Posted Documents];
@@ -556,12 +582,14 @@
                                  ENU=Posted Phys. Invt. Orders];
                       ToolTipML=[DEU=Die Liste der gebuchten Inventuren anzeigen.;
                                  ENU=View the list of posted inventory counts.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005359 }
       { 1140005 ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Inventurerfassungen;
                                  ENU=Posted Phys. Invt. Recordings];
                       ToolTipML=[DEU=Die Liste der fertiggestellten Inventuren, die gebucht werden können, anzeigen.;
                                  ENU=View the list of finished inventory counts, ready for posting.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005363 }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Gebuchte Montageaufträge;
@@ -649,12 +677,14 @@
                                  ENU=Phys. Inv. Order];
                       ToolTipML=[DEU=Durch Berechnen der vorhandenen Mengen und Generieren der Erfassungsbelege die Zählung des Lagerbestands planen.;
                                  ENU=Plan to count inventory by calculating existing quantities and generating the recording documents.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005350 }
       { 1140001 ;1   ;Action    ;
                       CaptionML=[DEU=Gebuchte Inventurerfassung;
                                  ENU=Phys. Inv. Recording];
                       ToolTipML=[DEU=Durch Erstellen eines Erfassungsbelegs zum Erfassen der Mengen die Zählung des Lagerbestands vorbereiten.;
                                  ENU=Prepare to count inventory by creating a recording document to capture the quantities.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005354 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -728,13 +758,13 @@
     { 1900724708;1;Group   }
 
     { 4   ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 PagePartID=Page760;
                 Visible=FALSE;
                 PartType=Page }
 
     { 37  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
@@ -744,14 +774,8 @@
                 PagePartID=Page681;
                 PartType=Page }
 
-    { 1903012608;2;Part   ;
-                ApplicationArea=#Advanced;
-                PagePartID=Page9175;
-                Visible=FALSE;
-                PartType=Page }
-
     { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 PartType=System;
                 SystemPartID=MyNotes }
 

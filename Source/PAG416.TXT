@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -149,7 +149,13 @@
     LOCAL PROCEDURE BalanceDrillDown@3();
     VAR
       GLEntry@1000 : Record 17;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeBalanceDrillDown(GLAcc,GLPeriodLength,AmountType,ClosingEntryFilter,DebitCreditTotals,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SetDateFilter;
       GLEntry.RESET;
       GLEntry.SETCURRENTKEY("G/L Account No.","Posting Date");
@@ -190,6 +196,11 @@
           "Date Filter",
           GLAcc.GETRANGEMIN("Date Filter"),
           CLOSINGDATE(GLAcc.GETRANGEMAX("Date Filter")));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBalanceDrillDown@4(VAR GLAccount@1000 : Record 15;GLPeriodLength@1004 : 'Day,Week,Month,Quarter,Year,Accounting Period';AmountType@1003 : 'Net Change,Balance at Date';ClosingEntryFilter@1002 : 'Include,Exclude';DebitCreditTotals@1001 : Boolean;VAR IsHandled@1005 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Buchhaltungsperioden;
                ENU=Accounting Periods];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table50;
     PageType=List;
+    UsageCategory=Lists;
     RefreshOnActivate=Yes;
     ActionList=ACTIONS
     {
@@ -132,14 +134,14 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Periodentyp ab, der in der Buchhaltungsperiode zur Berechnung des durchschnittlichen Einstandspreises verwendet wurde.;
                            ENU=Specifies the period type that was used in the accounting period to calculate the average cost.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Average Cost Period";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie der durchschnittliche Einstandspreis für Artikel in der Buchhaltungsperiode berechnet wurde.;
                            ENU=Specifies how the average cost for items in the accounting period was calculated.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Average Cost Calc. Type";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
       SalesLine.SETFILTER("Outstanding Quantity",'>0');
       IF SalesLine.FINDSET THEN
         REPEAT
-          IF NOT SalesLine.IsServiceItem THEN BEGIN
+          IF SalesLine.IsInventoriableItem THEN BEGIN
             OrderPromisingLine.INIT;
             OrderPromisingLine."Entry No." := OrderPromisingLine.GetLastEntryNo + 10000;
             OrderPromisingLine.TransferFromSalesLine(SalesLine);
@@ -122,6 +122,7 @@
           ROUND("Unavailable Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
         "Required Quantity" :=
           ROUND("Required Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
+        OnBeforeOrderPromisingLineInsert(OrderPromisingLine);
         INSERT;
       END;
     END;
@@ -153,7 +154,6 @@
           CompanyInfo."Check-Avail. Time Bucket",CompanyInfo."Check-Avail. Period Calc."));
     END;
 
-    [Internal]
     PROCEDURE CalcCapableToPromise@3(VAR OrderPromisingLine@1003 : Record 99000880;VAR OrderPromisingID@1000 : Code[20]);
     VAR
       SalesLine@1005 : Record 37;
@@ -243,10 +243,9 @@
                     VALIDATE("Earliest Shipment Date","Original Shipment Date");
                 END;
             END;
+            OnAfterCaseCalcCapableToPromise(OrderPromisingLine,CompanyInfo,OrderPromisingID,LastValidLine);
             MODIFY;
             CreateReservations(OrderPromisingLine);
-
-            OnAfterCaseCalcCapableToPromise(OrderPromisingLine,CompanyInfo,OrderPromisingID,LastValidLine);
           UNTIL NEXT = 0;
 
         CapableToPromise.ReassignRefOrderNos(OrderPromisingID);
@@ -499,6 +498,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateSourceLine@16(VAR OrderPromisingLine2@1000 : Record 99000880);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOrderPromisingLineInsert@13(VAR OrderPromisingLine@1000 : Record 99000880);
     BEGIN
     END;
 

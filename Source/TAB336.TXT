@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -68,7 +68,7 @@
     { 17  ;   ;Transfer Item Entry No.;Integer    ;TableRelation="Item Ledger Entry";
                                                    CaptionML=[DEU=Umlag. Artikelposten Lfd. Nr.;
                                                               ENU=Transfer Item Entry No.] }
-    { 24  ;   ;Serial No.          ;Code20        ;OnValidate=BEGIN
+    { 24  ;   ;Serial No.          ;Code50        ;OnValidate=BEGIN
                                                                 IF "Serial No." <> xRec."Serial No." THEN BEGIN
                                                                   TESTFIELD("Quantity Handled (Base)",0);
                                                                   TESTFIELD("Appl.-from Item Entry",0);
@@ -229,13 +229,13 @@
     { 76  ;   ;Buffer Value5       ;Decimal       ;CaptionML=[DEU=Pufferwert5;
                                                               ENU=Buffer Value5];
                                                    Editable=No }
-    { 80  ;   ;New Serial No.      ;Code20        ;OnValidate=BEGIN
+    { 80  ;   ;New Serial No.      ;Code50        ;OnValidate=BEGIN
                                                                 WMSManagement.CheckItemTrackingChange(Rec,xRec);
                                                               END;
 
                                                    CaptionML=[DEU=Neue Seriennr.;
                                                               ENU=New Serial No.] }
-    { 81  ;   ;New Lot No.         ;Code20        ;OnValidate=BEGIN
+    { 81  ;   ;New Lot No.         ;Code50        ;OnValidate=BEGIN
                                                                 WMSManagement.CheckItemTrackingChange(Rec,xRec);
                                                               END;
 
@@ -243,7 +243,7 @@
                                                               ENU=New Lot No.] }
     { 900 ;   ;Prohibit Cancellation;Boolean      ;CaptionML=[DEU=Keine Stornierung zulassen;
                                                               ENU=Prohibit Cancellation] }
-    { 5400;   ;Lot No.             ;Code20        ;OnValidate=BEGIN
+    { 5400;   ;Lot No.             ;Code50        ;OnValidate=BEGIN
                                                                 IF "Lot No." <> xRec."Lot No." THEN BEGIN
                                                                   TESTFIELD("Quantity Handled (Base)",0);
                                                                   TESTFIELD("Appl.-from Item Entry",0);
@@ -388,6 +388,8 @@
         AsmHeader."Quantity (Base)",AsmHeader."Quantity to Assemble",AsmHeader."Quantity to Assemble (Base)",
         AsmHeader."Quantity to Assemble",AsmHeader."Quantity to Assemble (Base)",
         AsmHeader."Assembled Quantity (Base)",AsmHeader."Assembled Quantity (Base)");
+
+      OnAfterInitFromAsmHeader(Rec,AsmHeader);
     END;
 
     [External]
@@ -403,6 +405,8 @@
         AsmLine."Quantity (Base)",AsmLine."Quantity to Consume",AsmLine."Quantity to Consume (Base)",
         AsmLine."Quantity to Consume",AsmLine."Quantity to Consume (Base)",
         AsmLine."Consumed Quantity (Base)",AsmLine."Consumed Quantity (Base)");
+
+      OnAfterInitFromAsmLine(Rec,AsmLine);
     END;
 
     [External]
@@ -418,6 +422,8 @@
       SetQuantities(
         ItemJnlLine."Quantity (Base)",ItemJnlLine.Quantity,ItemJnlLine."Quantity (Base)",ItemJnlLine.Quantity,
         ItemJnlLine."Quantity (Base)",0,0);
+
+      OnAfterInitFromItemJnlLine(Rec,ItemJnlLine);
     END;
 
     [External]
@@ -433,6 +439,8 @@
       SetQuantities(
         JobJnlLine."Quantity (Base)",JobJnlLine.Quantity,JobJnlLine."Quantity (Base)",JobJnlLine.Quantity,
         JobJnlLine."Quantity (Base)",0,0);
+
+      OnAfterInitFromJobJnlLine(Rec,JobJnlLine);
     END;
 
     [External]
@@ -454,6 +462,8 @@
           PurchLine."Quantity (Base)",PurchLine."Qty. to Receive",PurchLine."Qty. to Receive (Base)",
           PurchLine."Qty. to Invoice",PurchLine."Qty. to Invoice (Base)",PurchLine."Qty. Received (Base)",
           PurchLine."Qty. Invoiced (Base)");
+
+      OnAfterInitFromPurchLine(Rec,PurchLine);
     END;
 
     [External]
@@ -469,6 +479,8 @@
         ProdOrderLine."Quantity (Base)",ProdOrderLine."Remaining Quantity",ProdOrderLine."Remaining Qty. (Base)",
         ProdOrderLine."Remaining Quantity",ProdOrderLine."Remaining Qty. (Base)",ProdOrderLine."Finished Qty. (Base)",
         ProdOrderLine."Finished Qty. (Base)");
+
+      OnAfterInitFromProdOrderLine(Rec,ProdOrderLine);
     END;
 
     [External]
@@ -486,6 +498,8 @@
         ProdOrderComp."Remaining Quantity",ProdOrderComp."Remaining Qty. (Base)",
         ProdOrderComp."Expected Qty. (Base)" - ProdOrderComp."Remaining Qty. (Base)",
         ProdOrderComp."Expected Qty. (Base)" - ProdOrderComp."Remaining Qty. (Base)");
+
+      OnAfterInitFromProdOrderComp(Rec,ProdOrderComp);
     END;
 
     [External]
@@ -503,6 +517,8 @@
       SetQuantities(
         PlanningComponent."Net Quantity (Base)",NetQuantity,PlanningComponent."Net Quantity (Base)",NetQuantity,
         PlanningComponent."Net Quantity (Base)",0,0);
+
+      OnAfterInitFromProdPlanningComp(Rec,PlanningComponent);
     END;
 
     [External]
@@ -515,6 +531,8 @@
         DATABASE::"Requisition Line",0,ReqLine."Worksheet Template Name",ReqLine."Line No.",ReqLine."Journal Batch Name",0);
       SetQuantities(
         ReqLine."Quantity (Base)",ReqLine.Quantity,ReqLine."Quantity (Base)",ReqLine.Quantity,ReqLine."Quantity (Base)",0,0);
+
+      OnAfterInitFromReqLine(Rec,ReqLine);
     END;
 
     [External]
@@ -535,6 +553,8 @@
         SetQuantities(
           SalesLine."Quantity (Base)",SalesLine."Qty. to Ship",SalesLine."Qty. to Ship (Base)",SalesLine."Qty. to Invoice",
           SalesLine."Qty. to Invoice (Base)",SalesLine."Qty. Shipped (Base)",SalesLine."Qty. Invoiced (Base)");
+
+      OnAfterInitFromSalesLine(Rec,SalesLine);
     END;
 
     [External]
@@ -567,6 +587,8 @@
         "Qty. to Handle (Base)" := ServiceLine."Qty. to Ship (Base)";
         "Quantity Handled (Base)" := ServiceLine."Qty. Shipped (Base)";
       END;
+
+      OnAfterInitFromServLine(Rec,ServiceLine);
     END;
 
     [External]
@@ -602,6 +624,8 @@
             AvalabilityDate := TransLine."Receipt Date";
           END;
       END;
+
+      OnAfterInitFromTransLine(Rec,TransLine);
     END;
 
     LOCAL PROCEDURE CheckSerialNoQty@1();
@@ -660,7 +684,7 @@
     END;
 
     [External]
-    PROCEDURE InitTrackingSpecification@117(FromType@1010 : Integer;FromSubtype@1009 : Integer;FromID@1008 : Code[20];FromBatchName@1007 : Code[10];FromProdOrderLine@1006 : Integer;FromRefNo@1005 : Integer;FromVariantCode@1004 : Code[10];FromLocationCode@1003 : Code[10];FromSerialNo@1002 : Code[20];FromLotNo@1001 : Code[20];FromQtyPerUOM@1000 : Decimal);
+    PROCEDURE InitTrackingSpecification@117(FromType@1010 : Integer;FromSubtype@1009 : Integer;FromID@1008 : Code[20];FromBatchName@1007 : Code[10];FromProdOrderLine@1006 : Integer;FromRefNo@1005 : Integer;FromVariantCode@1004 : Code[10];FromLocationCode@1003 : Code[10];FromSerialNo@1002 : Code[50];FromLotNo@1001 : Code[50];FromQtyPerUOM@1000 : Decimal);
     BEGIN
       SetSource(FromType,FromSubtype,FromID,FromRefNo,FromBatchName,FromProdOrderLine);
       "Variant Code" := FromVariantCode;
@@ -732,7 +756,8 @@
       "Qty. per Unit of Measure" := QtyPerUoM;
     END;
 
-    LOCAL PROCEDURE SetQuantities@32(QtyBase@1000 : Decimal;QtyToHandle@1001 : Decimal;QtyToHandleBase@1002 : Decimal;QtyToInvoice@1003 : Decimal;QtyToInvoiceBase@1004 : Decimal;QtyHandledBase@1005 : Decimal;QtyInvoicedBase@1006 : Decimal);
+    [External]
+    PROCEDURE SetQuantities@32(QtyBase@1000 : Decimal;QtyToHandle@1001 : Decimal;QtyToHandleBase@1002 : Decimal;QtyToInvoice@1003 : Decimal;QtyToInvoiceBase@1004 : Decimal;QtyHandledBase@1005 : Decimal;QtyInvoicedBase@1006 : Decimal);
     BEGIN
       "Quantity (Base)" := QtyBase;
       "Qty. to Handle" := QtyToHandle;
@@ -816,6 +841,8 @@
       "Lot No." := '';
       "Warranty Date" := 0D;
       "Expiration Date" := 0D;
+
+      OnAfterClearTracking(Rec);
     END;
 
     [External]
@@ -826,7 +853,7 @@
     END;
 
     [External]
-    PROCEDURE SetTracking@37(SerialNo@1001 : Code[20];LotNo@1000 : Code[20];WarrantyDate@1002 : Date;ExpirationDate@1003 : Date);
+    PROCEDURE SetTracking@37(SerialNo@1001 : Code[50];LotNo@1000 : Code[50];WarrantyDate@1002 : Date;ExpirationDate@1003 : Date);
     BEGIN
       "Serial No." := SerialNo;
       "Lot No." := LotNo;
@@ -839,10 +866,12 @@
     BEGIN
       "Serial No." := ItemLedgerEntry."Serial No.";
       "Lot No." := ItemLedgerEntry."Lot No.";
+
+      OnAfterCopyTrackingFromItemLedgEntry(Rec,ItemLedgerEntry);
     END;
 
     [External]
-    PROCEDURE SetTrackingFilter@34(SerialNo@1000 : Code[20];LotNo@1001 : Code[20]);
+    PROCEDURE SetTrackingFilter@34(SerialNo@1000 : Code[50];LotNo@1001 : Code[50]);
     BEGIN
       SETRANGE("Serial No.",SerialNo);
       SETRANGE("Lot No.",LotNo);
@@ -860,6 +889,8 @@
     BEGIN
       SETRANGE("Serial No.",EntrySummary."Serial No.");
       SETRANGE("Lot No.",EntrySummary."Lot No.");
+
+      OnAfterSetTrackingFilterFromEntrySummary(Rec,EntrySummary);
     END;
 
     [External]
@@ -867,6 +898,8 @@
     BEGIN
       SETRANGE("Serial No.",ReservEntry."Serial No.");
       SETRANGE("Lot No.",ReservEntry."Lot No.");
+
+      OnAfterSetTrackingFilterFromReservEntry(Rec,ReservEntry);
     END;
 
     [External]
@@ -874,6 +907,8 @@
     BEGIN
       SETRANGE("Serial No.",TrackingSpecification."Serial No.");
       SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+
+      OnAfterSetTrackingFilterFromTrackingSpec(Rec,TrackingSpecification);
     END;
 
     [External]
@@ -960,7 +995,7 @@
       UNTIL StopLoop OR (ReservationEntry.NEXT = 0);
     END;
 
-    LOCAL PROCEDURE CheckLot@16(ReservQty@1000 : Decimal;ReservLot@1003 : Code[20];VAR Lot@1001 : Code[20];VAR Undefined@1002 : Boolean);
+    LOCAL PROCEDURE CheckLot@16(ReservQty@1000 : Decimal;ReservLot@1003 : Code[50];VAR Lot@1001 : Code[50];VAR Undefined@1002 : Boolean);
     BEGIN
       Undefined := FALSE;
       IF ReservQty = 0 THEN
@@ -989,6 +1024,91 @@
     PROCEDURE TrackingExists@11() : Boolean;
     BEGIN
       EXIT(("Serial No." <> '') OR ("Lot No." <> ''));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterClearTracking@60(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromAsmHeader@46(VAR TrackingSpecification@1000 : Record 336;AssemblyHeader@1001 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromAsmLine@47(VAR TrackingSpecification@1000 : Record 336;AssemblyLine@1001 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromItemJnlLine@48(VAR TrackingSpecification@1000 : Record 336;ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromJobJnlLine@50(VAR TrackingSpecification@1000 : Record 336;JobJournalLine@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromPurchLine@51(VAR TrackingSpecification@1000 : Record 336;PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromProdOrderLine@53(VAR TrackingSpecification@1000 : Record 336;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromProdOrderComp@54(VAR TrackingSpecification@1000 : Record 336;ProdOrderComponent@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromProdPlanningComp@55(VAR TrackingSpecification@1000 : Record 336;PlanningComponent@1001 : Record 99000829);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromReqLine@56(VAR TrackingSpecification@1000 : Record 336;RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromSalesLine@45(VAR TrackingSpecification@1000 : Record 336;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromServLine@52(VAR TrackingSpecification@1000 : Record 336;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromTransLine@57(VAR TrackingSpecification@1000 : Record 336;TransferLine@1001 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingFromItemLedgEntry@61(VAR TrackingSpecification@1000 : Record 336;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTrackingFilterFromEntrySummary@49(VAR TrackingSpecification@1000 : Record 336;EntrySummary@1001 : Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTrackingFilterFromReservEntry@58(VAR TrackingSpecification@1000 : Record 336;ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTrackingFilterFromTrackingSpec@59(VAR TrackingSpecification@1000 : Record 336;FromTrackingSpecification@1001 : Record 336);
+    BEGIN
     END;
 
     BEGIN

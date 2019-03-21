@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,6 @@
       HasErrorsErr@1008 : TextConst 'DEU=Der Dateiexport weist mindestens einen Fehler auf.\\Beheben Sie für jede zu exportierende Zeile die Fehler, die rechts angezeigt werden, und versuchen Sie erneut, einen Export durchzuführen.;ENU=The file export has one or more errors.\\For each line to be exported, resolve the errors displayed to the right and then try to export again.';
       PaymentExportMgt@1003 : Codeunit 1210;
 
-    [Internal]
     PROCEDURE ExportJournalPaymentFileYN@2(VAR GenJnlLine@1001 : Record 81);
     BEGIN
       GenJnlLine.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
@@ -36,7 +35,6 @@
       ExportJournalPaymentFile(GenJnlLine);
     END;
 
-    [Internal]
     PROCEDURE ExportJournalPaymentFile@118(VAR GenJnlLine@1001 : Record 81);
     VAR
       BankAccount@1000 : Record 270;
@@ -68,7 +66,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ExportGenJnlLine@15(VAR GenJnlLine@1000 : Record 81;VAR CreditTransferRegister@1007 : Record 1205);
     VAR
       GenJnlLine2@1004 : Record 81;

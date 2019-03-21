@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -118,6 +118,7 @@
       GenJnlLine."Dimension Set ID" := StdGenJnlLine."Dimension Set ID";
       IF GenJnlBatch."Allow VAT Difference" THEN
         GenJnlLine.VALIDATE("Bal. VAT Amount",StdGenJnlLine."Bal. VAT Amount");
+      OnAfterCopyGenJnlFromStdJnl(GenJnlLine,StdGenJnlLine);
       GenJnlLine.INSERT(TRUE);
 
       LastGenJnlLine := GenJnlLine;
@@ -138,6 +139,11 @@
         WindowUpdateDateTime := CURRENTDATETIME;
         Window.UPDATE(1,ROUND(NoOfJournalsCreated / NoOfJournalsToBeCreated * 10000,1));
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlFromStdJnl@2(VAR GenJournalLine@1000 : Record 81;StdGenJournalLine@1001 : Record 751);
+    BEGIN
     END;
 
     BEGIN

@@ -2,18 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 570=R;
     CaptionML=[DEU=Sachkontokategorien;
                ENU=G/L Account Categories];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     SourceTable=Table570;
     SourceTableView=SORTING(Presentation Order,Sibling Sequence No.);
     PageType=List;
+    UsageCategory=Lists;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Allgemein;
                                 ENU=New,Process,Report,General];
@@ -52,6 +55,7 @@
                       Enabled=PageEditable;
                       PromotedIsBig=Yes;
                       Image=NewChartOfAccounts;
+                      PromotedCategory=New;
                       PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=BEGIN

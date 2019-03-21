@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -116,6 +116,7 @@
     VAR
       BOMComp@1003 : Record 90;
       ProdBOMLine@1002 : Record 99000772;
+      IsHandled@1006 : Boolean;
     BEGIN
       WITH ParentItem DO BEGIN
         InitVars;
@@ -127,10 +128,14 @@
         ProdBOMLine.SETRANGE("No.","No.");
 
         IF HasBOM OR ("Routing No." <> '') THEN BEGIN
-          BOMBuffer.SetLocationVariantFiltersFrom(ItemFilter);
-          BOMBuffer.TransferFromItem(EntryNo,ParentItem,DemandDate);
-          GenerateItemSubTree("No.",BOMBuffer);
-          CalculateTreeType(BOMBuffer,ShowTotalAvailability,TreeType);
+          IsHandled := FALSE;
+          OnBeforeFilterBOMBuffer(ParentItem,BOMBuffer,DemandDate,TreeType,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            BOMBuffer.SetLocationVariantFiltersFrom(ItemFilter);
+            BOMBuffer.TransferFromItem(EntryNo,ParentItem,DemandDate);
+            GenerateItemSubTree("No.",BOMBuffer);
+            CalculateTreeType(BOMBuffer,ShowTotalAvailability,TreeType);
+          END;
         END;
       END;
     END;
@@ -295,25 +300,30 @@
                     IF ParentItem."Production BOM No." <> ParentBOMBuffer."Production BOM No." THEN BEGIN
                       BOMBuffer."Qty. per Parent" := BOMBuffer."Qty. per Parent" * ParentBOMBuffer."Qty. per Parent";
                       BOMBuffer."Scrap Qty. per Parent" := BOMBuffer."Scrap Qty. per Parent" * ParentBOMBuffer."Qty. per Parent";
-
                       BOMBuffer."Qty. per BOM Line" := BOMBuffer."Qty. per BOM Line" * ParentBOMBuffer."Qty. per Parent";
                     END;
+                    OnAfterTransferFromProdItem(BOMBuffer,ProdBOMLine);
                     GenerateItemSubTree("No.",BOMBuffer);
                   END;
                 Type::"Production BOM":
                   BEGIN
+                    BOMBuffer := ParentBOMBuffer;
+                    BOMBuffer."Qty. per Top Item" := ROUND(BOMBuffer."Qty. per Top Item" * "Quantity per",0.00001);
+                    IF ParentItem."Production BOM No." <> ParentBOMBuffer."Production BOM No." THEN
+                      BOMBuffer."Qty. per Parent" := ParentBOMBuffer."Qty. per Parent" * "Quantity per"
+                    ELSE
+                      BOMBuffer."Qty. per Parent" := "Quantity per";
+
+                    BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %","Scrap %");
+                    IF CostCalculationMgt.FindRountingLine(RoutingLine,ProdBOMLine,WORKDATE,ParentItem."Routing No.") THEN
+                      BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %",RoutingLine."Scrap Factor % (Accumulated)" * 100);
+                    BOMBuffer."Scrap %" := ROUND(BOMBuffer."Scrap %",0.00001);
+
+                    OnAfterTransferFromProdBOM(BOMBuffer,ProdBOMLine);
+
                     CopyOfParentItem := ParentItem;
                     ParentItem."Routing No." := '';
                     ParentItem."Production BOM No." := "No.";
-                    BOMBuffer := ParentBOMBuffer;
-                    BOMBuffer."Qty. per Top Item" := ROUND(BOMBuffer."Qty. per Top Item" * "Quantity per",0.00001);
-                    BOMBuffer."Qty. per Parent" := BOMBuffer."Qty. per Parent" * "Quantity per";
-                    BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %","Scrap %");
-                    IF CostCalculationMgt.FindRountingLine(RoutingLine,ProdBOMLine,WORKDATE,CopyOfParentItem."Routing No.") THEN
-                      BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %",RoutingLine."Scrap Factor % (Accumulated)" * 100);
-
-                    BOMBuffer."Scrap %" := ROUND(BOMBuffer."Scrap %",0.00001);
-
                     GenerateProdCompSubTree(ParentItem,BOMBuffer);
                     ParentItem := CopyOfParentItem;
                   END;
@@ -337,6 +347,7 @@
                   UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),
                   ParentBOMBuffer."Needed by Date",
                   ParentBOMBuffer."Location Code");
+                OnAfterTransferFromProdRouting(BOMBuffer,RoutingLine);
                 IF TreeType = TreeType::Cost THEN BEGIN
                   LotSize := ParentBOMBuffer."Lot Size";
                   IF LotSize = 0 THEN
@@ -938,6 +949,26 @@
     LOCAL PROCEDURE CombineScrapFactors@38(LowLevelScrapPct@1000 : Decimal;HighLevelScrapPct@1001 : Decimal) : Decimal;
     BEGIN
       EXIT(LowLevelScrapPct + HighLevelScrapPct + LowLevelScrapPct * HighLevelScrapPct / 100);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromProdItem@39(VAR BOMBuffer@1000 : Record 5870;ProdBOMLine@1001 : Record 99000772);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromProdBOM@41(VAR BOMBuffer@1000 : Record 5870;ProdBOMLine@1001 : Record 99000772);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromProdRouting@42(VAR BOMBuffer@1001 : Record 5870;RoutingLine@1000 : Record 99000764);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFilterBOMBuffer@43(VAR ParentItem@1003 : Record 27;VAR BOMBuffer@1002 : Record 5870;DemandDate@1001 : Date;TreeType@1000 : Option;VAR IsHandled@1004 : Boolean);
+    BEGIN
     END;
 
     BEGIN

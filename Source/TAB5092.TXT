@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -481,6 +481,7 @@
     {    ;Campaign No.,Closed                      }
     {    ;Segment No.,Closed                       }
     {    ;Sales Document Type,Sales Document No.   }
+    {    ;Description                              }
   }
   FIELDGROUPS
   {
@@ -665,7 +666,7 @@
     END;
 
     [External]
-    PROCEDURE AssignQuote@6();
+    PROCEDURE CreateQuote@6();
     VAR
       Cont@1001 : Record 5050;
       ContactBusinessRelation@1002 : Record 5054;
@@ -824,7 +825,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE FinishWizard@18();
     VAR
       ActivateFirstStage@1000 : Boolean;
@@ -926,7 +926,6 @@
           EXIT(GETRANGEMAX("Contact Company No."));
     END;
 
-    [Internal]
     PROCEDURE StartActivateFirstStage@20();
     VAR
       SalesCycleStage@1000 : Record 5091;

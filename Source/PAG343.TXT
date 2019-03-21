@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
                                  ENU=Statistics];
                       ToolTipML=[DEU=Zeigen Sie Statistiken für Kreditlimitposten an.;
                                  ENU=View statistics for credit limit entries.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 151;
                       RunPageLink=No.=FIELD(No.),
                                   Date Filter=FIELD(Date Filter),
@@ -86,7 +86,7 @@
                            ENU=Do not show this message again.];
                 ToolTipML=[DEU=Gibt an, dass diese Nachricht nicht mehr angezeigt wird, wenn Sie mit diesem Beleg arbeiten, während der Debitor das Kreditlimit überschritten hat;
                            ENU=Specifies to no longer show this message when working with this document while the customer is over credit limit];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=HideMessage;
                 Visible=HideMessageVisible }
 
@@ -103,8 +103,6 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=%1, möchten Sie trotzdem übernehmen?;ENU=%1 Do you still want to record the amount?';
-      Text002@1002 : TextConst 'DEU=Maximales Kreditlimit des Debitors wurde überschritten;ENU=The customer''s credit limit has been exceeded.';
-      Text003@1003 : TextConst 'DEU=Dieser Debitor hat einen überfälligen Saldo;ENU=This customer has an overdue balance.';
       CurrExchRate@1004 : Record 330;
       SalesHeader@1005 : Record 36;
       SalesLine@1006 : Record 37;
@@ -128,7 +126,6 @@
       HideMessage@1023 : Boolean;
       HideMessageVisible@1026 : Boolean;
 
-    [Internal]
     PROCEDURE GenJnlLineShowWarning@2(GenJnlLine@1000 : Record 81) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -141,7 +138,6 @@
       EXIT(ShowWarning(GenJnlLine."Bal. Account No.",-GenJnlLine.Amount,0,TRUE));
     END;
 
-    [Internal]
     PROCEDURE GenJnlLineShowWarningAndGetCause@26(GenJnlLine@1003 : Record 81;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -151,7 +147,6 @@
       EXIT(Result);
     END;
 
-    [Internal]
     PROCEDURE SalesHeaderShowWarning@3(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       OldSalesHeader@1001 : Record 36;
@@ -191,7 +186,6 @@
       EXIT(ShowWarning(SalesHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 
-    [Internal]
     PROCEDURE SalesHeaderShowWarningAndGetCause@16(SalesHeader@1000 : Record 36;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -201,7 +195,6 @@
       EXIT(Result);
     END;
 
-    [Internal]
     PROCEDURE SalesLineShowWarning@4(SalesLine@1000 : Record 37) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -227,7 +220,6 @@
       EXIT(ShowWarning(SalesHeader."Bill-to Customer No.",NewOrderAmountLCY,OldOrderAmountLCY,FALSE))
     END;
 
-    [Internal]
     PROCEDURE SalesLineShowWarningAndGetCause@18(SalesLine@1003 : Record 37;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -237,7 +229,6 @@
       EXIT(Result);
     END;
 
-    [Internal]
     PROCEDURE ServiceHeaderShowWarning@8(ServHeader@1000 : Record 5900) : Boolean;
     VAR
       ServSetup@1002 : Record 5911;
@@ -279,7 +270,6 @@
       EXIT(ShowWarning(ServHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 
-    [Internal]
     PROCEDURE ServiceHeaderShowWarningAndGetCause@19(ServHeader@1003 : Record 5900;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -289,7 +279,6 @@
       EXIT(Result);
     END;
 
-    [Internal]
     PROCEDURE ServiceLineShowWarning@10(ServLine@1000 : Record 5902) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -315,7 +304,6 @@
       EXIT(ShowWarning(ServHeader."Bill-to Customer No.",NewOrderAmountLCY,OldOrderAmountLCY,FALSE))
     END;
 
-    [Internal]
     PROCEDURE ServiceLineShowWarningAndGetCause@21(ServLine@1003 : Record 5902;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -325,7 +313,6 @@
       EXIT(Result);
     END;
 
-    [Internal]
     PROCEDURE ServiceContractHeaderShowWarning@11(ServiceContractHeader@1000 : Record 5965) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -336,7 +323,6 @@
       EXIT(ShowWarning(ServiceContractHeader."Bill-to Customer No.",0,0,TRUE));
     END;
 
-    [Internal]
     PROCEDURE ServiceContractHeaderShowWarningAndGetCause@22(ServiceContractHeader@1003 : Record 5965;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -402,18 +388,18 @@
         CASE ExitValue OF
           1:
             BEGIN
-              Heading := Text002;
+              Heading := COPYSTR(CustCheckCrLimit.GetCreditLimitNotificationMsg,1,250);
               NotificationId := CustCheckCrLimit.GetCreditLimitNotificationId;
             END;
           2:
             BEGIN
-              Heading := Text003;
+              Heading := COPYSTR(CustCheckCrLimit.GetOverdueBalanceNotificationMsg,1,250);
               NotificationId := CustCheckCrLimit.GetOverdueBalanceNotificationId;
             END;
           3:
             BEGIN
-              Heading := Text002;
-              SecondHeading := Text003;
+              Heading := COPYSTR(CustCheckCrLimit.GetCreditLimitNotificationMsg,1,250);
+              SecondHeading := COPYSTR(CustCheckCrLimit.GetOverdueBalanceNotificationMsg,1,250);
               NotificationId := CustCheckCrLimit.GetBothNotificationsId;
             END;
         END;
@@ -510,7 +496,6 @@
       EXIT(NotificationId);
     END;
 
-    [Internal]
     PROCEDURE PopulateDataOnNotification@25(CreditLimitNotification@1000 : Notification);
     BEGIN
       CurrPage.CreditLimitDetails.PAGE.SetCustomerNumber("No.");

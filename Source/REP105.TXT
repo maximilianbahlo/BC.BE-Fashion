@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Debitor - Saldo nach Perioden;
                ENU=Customer - Summary Aging];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
                 BEGIN
@@ -19,6 +20,7 @@
                   PeriodStartDate[6] := DMY2DATE(31,12,9999);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -314,7 +316,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt das Datum für den Anfang der Periode an, die der Bericht abdecken soll.;
                              ENU=Specifies the date for the beginning of the period covered by the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   NotBlank=Yes;
                   SourceExpr=PeriodStartDate[2] }
 
@@ -324,7 +326,7 @@
                              ENU=Period Length];
                   ToolTipML=[DEU=Gibt an, wie lang die einzelnen drei Perioden sind. Für einen Monat geben Sie beispielsweise "1M" ein.;
                              ENU=Specifies the length of each of the three periods. For example, enter "1M" for one month.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PeriodLength }
 
       { 1   ;2   ;Field     ;
@@ -333,7 +335,7 @@
                              ENU=Show Amounts in LCY];
                   ToolTipML=[DEU=Gibt an, dass Beträge im Bericht in der MW angezeigt werden sollen. Sollen Beträge in Fremdwährungen angezeigt werden, lassen Sie dieses Feld leer.;
                              ENU=Specifies that you want amounts in the report to be displayed in LCY. Leave this field blank if you want to see amounts in foreign currencies.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintAmountsInLCY }
 
     }

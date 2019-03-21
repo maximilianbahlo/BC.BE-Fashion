@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP10.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Det. Deb.-/Kred.-Postenpuffer;
                ENU=Detailed CV Ledg. Entry Buffer];
     LookupPageID=Page573;
@@ -185,20 +186,6 @@
                                                    CaptionML=[DEU=Steuerzuständigkeitscode;
                                                               ENU=Tax Jurisdiction Code];
                                                    Editable=No }
-    { 5157802;;VAT Entry Global Dim. 1;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 1;
-                                                              ENU=VAT Entry Global Dim. 1];
-                                                   Description=DC }
-    { 5157803;;VAT Entry Global Dim. 2;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 2;
-                                                              ENU=VAT Entry Global Dim. 2];
-                                                   Description=DC }
-    { 5157804;;VAT Entry No.       ;Integer       ;CaptionML=[DEU=MwSt. Posten Lfd. Nr.;
-                                                              ENU=VAT Entry No.];
-                                                   Description=DC }
-    { 5157805;;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
-                                                   CaptionML=[DEU=Dimensionssatz-ID;
-                                                              ENU=Dimension Set ID];
-                                                   Description=DC;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -227,9 +214,6 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5157802 : Integer;
-      FinanceTools@5157803 : Codeunit 5158000;
 
     [External]
     PROCEDURE InsertDtldCVLedgEntry@53(VAR DtldCVLedgEntryBuf@1000 : Record 383;VAR CVLedgEntryBuf@1001 : Record 382;InsertZeroAmout@1004 : Boolean);
@@ -281,15 +265,6 @@
       DtldCVLedgEntryBuf.SETRANGE(
         "Tax Jurisdiction Code",NewDtldCVLedgEntryBuf."Tax Jurisdiction Code");
 
-      // gbedv DC -------------------------------------------------- BEGIN
-      IF FinanceTools.GetPostAtOnce THEN BEGIN
-        NewDtldCVLedgEntryBuf."Entry No." := NextDtldBufferEntryNo;
-        NextDtldBufferEntryNo := NextDtldBufferEntryNo + 1;
-        DtldCVLedgEntryBuf := NewDtldCVLedgEntryBuf;
-        DtldCVLedgEntryBuf.INSERT;
-        FinanceTools.SetPostAtOnce(FALSE);
-      END ELSE
-      // gbedv DC -------------------------------------------------- END
       IF DtldCVLedgEntryBuf.FINDFIRST THEN BEGIN
         DtldCVLedgEntryBuf.Amount := DtldCVLedgEntryBuf.Amount + NewDtldCVLedgEntryBuf.Amount;
         DtldCVLedgEntryBuf."Amount (LCY)" :=
@@ -299,11 +274,13 @@
         DtldCVLedgEntryBuf."Additional-Currency Amount" :=
           DtldCVLedgEntryBuf."Additional-Currency Amount" +
           NewDtldCVLedgEntryBuf."Additional-Currency Amount";
+        OnInsertDtldCVLedgEntryOnBeforeModify(DtldCVLedgEntryBuf);
         DtldCVLedgEntryBuf.MODIFY;
       END ELSE BEGIN
         NewDtldCVLedgEntryBuf."Entry No." := NextDtldBufferEntryNo;
         NextDtldBufferEntryNo := NextDtldBufferEntryNo + 1;
         DtldCVLedgEntryBuf := NewDtldCVLedgEntryBuf;
+        OnInsertDtldCVLedgEntryOnBeforeInsert(DtldCVLedgEntryBuf);
         DtldCVLedgEntryBuf.INSERT;
       END;
 
@@ -373,6 +350,7 @@
       "Initial Entry Global Dim. 1" := CVLedgEntryBuf."Global Dimension 1 Code";
       "Initial Entry Global Dim. 2" := CVLedgEntryBuf."Global Dimension 2 Code";
       "Initial Document Type" := CVLedgEntryBuf."Document Type";
+      OnAfterCopyFromCVLedgEntryBuf(Rec,CVLedgEntryBuf);
     END;
 
     [External]
@@ -388,6 +366,7 @@
         "Applied CV Ledger Entry No." := AppliedEntryNo;
         "Remaining Pmt. Disc. Possible" := RemainingPmtDiscPossible;
         "Max. Payment Tolerance" := MaxPaymentTolerance;
+        OnBeforeInsertDtldCVLedgEntry(DtldCVLedgEntryBuf,GenJnlLine);
         InsertDtldCVLedgEntry(DtldCVLedgEntryBuf,CVLedgEntryBuf,FALSE);
       END;
     END;
@@ -408,16 +387,27 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromCVLedgEntryBuf@5(VAR DetailedCVLedgEntryBuffer@1000 : Record 383;CVLedgerEntryBuffer@1001 : Record 382);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      DC   15.10.13   Dimension Correction
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertDtldCVLedgEntry@4(VAR DetailedCVLedgEntryBuffer@1000 : Record 383;GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertDtldCVLedgEntryOnBeforeInsert@8(VAR DetailedCVLedgEntryBuffer@1000 : Record 383);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertDtldCVLedgEntryOnBeforeModify@6(VAR DetailedCVLedgEntryBuffer@1000 : Record 383);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

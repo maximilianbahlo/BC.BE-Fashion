@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,8 @@
     { 6   ;   ;Country / Region    ;Text10        ;CaptionML=[DEU=Land / Region;
                                                               ENU=Country / Region] }
     { 7   ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country / Region" }
     { 8   ;   ;Id                  ;Integer       ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
   }

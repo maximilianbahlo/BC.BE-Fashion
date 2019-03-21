@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -129,7 +129,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE InsertFromDataExchDefinition@14(VAR TempDataExchFieldMappingBuf@1001 : TEMPORARY Record 1265;DataExchDef@1000 : Record 1222;VAR TempSuggestedField@1003 : TEMPORARY Record 2000000041);
     VAR
       DataExchLineDef@1002 : Record 1227;
@@ -143,7 +142,6 @@
         UNTIL DataExchLineDef.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE InsertFromDataExchDefinitionLine@31(VAR TempDataExchFieldMappingBuf@1001 : TEMPORARY Record 1265;DataExchLineDef@1000 : Record 1227;VAR TempSuggestedField@1003 : TEMPORARY Record 2000000041;NewDepth@1004 : Integer);
     VAR
       DataExchMapping@1002 : Record 1224;
@@ -168,7 +166,6 @@
         UNTIL ChildDataExchLineDef.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE InsertFieldMappingDefinition@30(VAR TempDataExchFieldMappingBuf@1001 : TEMPORARY Record 1265;DataExchMapping@1000 : Record 1224;Indentation@1004 : Integer);
     VAR
       DataExchFieldMapping@1003 : Record 1225;
@@ -185,7 +182,6 @@
       UNTIL DataExchFieldMapping.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE InsertSuggestedFields@32(VAR TempDataExchFieldMappingBuf@1001 : TEMPORARY Record 1265;DataExchMapping@1000 : Record 1224;VAR TempSuggestedField@1005 : TEMPORARY Record 2000000041;Indentation@1004 : Integer);
     VAR
       DataExchFieldMapping@1003 : Record 1225;
@@ -208,7 +204,6 @@
       UNTIL TempSuggestedField.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE InsertFieldMappingLineDefinition@52(VAR TempDataExchFieldMappingBuf@1001 : TEMPORARY Record 1265;DataExchMapping@1000 : Record 1224;DataExchFieldMapping@1003 : Record 1225;Indentation@1004 : Integer);
     VAR
       DataExchColumnDef@1002 : Record 1223;

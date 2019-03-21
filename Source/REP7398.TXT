@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                                    CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
-                                 ERROR(STRSUBSTNO(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date")));
+                                 ERROR(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date"));
 
                                Window.OPEN(
                                  Text004 +
@@ -463,6 +463,7 @@
       WhseEntry.Cubage := Cubage;
       WhseEntry.Weight := Weight;
       WhseEntry."Entry Type" := EntryType;
+      OnBeforeInsertNewEntry(WhseEntry);
       WhseEntry.INSERT;
     END;
 
@@ -482,6 +483,11 @@
     PROCEDURE SetHideDialog@10(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertNewEntry@5(VAR WarehouseEntry@1000 : Record 7312);
+    BEGIN
     END;
 
     BEGIN

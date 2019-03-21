@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -228,7 +228,7 @@
                 NewWhseActivLine."Source Document"::"Purchase Return Order";
               RemQtyToPickBase := "Return Qty. to Ship (Base)";
             END;
-
+            OnBeforeNewWhseActivLineInsertFromPurchase(NewWhseActivLine,PurchLine);
             CALCFIELDS("Reserved Quantity");
             CreatePickOrMoveLine(
               NewWhseActivLine,RemQtyToPickBase,"Outstanding Qty. (Base)","Reserved Quantity" <> 0);
@@ -251,6 +251,7 @@
           SETFILTER("Qty. to Receive",'<%1',0)
         ELSE
           SETFILTER("Return Qty. to Ship",'>%1',0);
+        OnBeforeFindPurchLine(PurchLine);
         EXIT(FIND('-'));
       END;
     END;
@@ -302,7 +303,7 @@
               NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Return Order";
               RemQtyToPickBase := -"Return Qty. to Receive (Base)";
             END;
-
+            OnBeforeNewWhseActivLineInsertFromSales(NewWhseActivLine,SalesLine);
             CALCFIELDS("Reserved Quantity");
             CreatePickOrMoveLine(
               NewWhseActivLine,RemQtyToPickBase,"Outstanding Qty. (Base)","Reserved Quantity" <> 0);
@@ -343,6 +344,7 @@
           SETFILTER("Qty. to Ship",'>%1',0)
         ELSE
           SETFILTER("Return Qty. to Receive",'<%1',0);
+        OnBeforeFindSalesLine(SalesLine,SalesHeader);
         EXIT(FIND('-'));
       END;
     END;
@@ -388,7 +390,7 @@
             NewWhseActivLine."Destination Type" := NewWhseActivLine."Destination Type"::Location;
             NewWhseActivLine."Destination No." := TransferHeader."Transfer-to Code";
             RemQtyToPickBase := "Qty. to Ship (Base)";
-
+            OnBeforeNewWhseActivLineInsertFromTransfer(NewWhseActivLine,TransferLine);
             CALCFIELDS("Reserved Quantity Outbnd.");
             CreatePickOrMoveLine(
               NewWhseActivLine,RemQtyToPickBase,
@@ -424,6 +426,7 @@
         IF NOT CheckLineExist THEN
           SETRANGE("Transfer-from Code",WhseActivHeader."Location Code");
         SETFILTER("Qty. to Ship",'>%1',0);
+        OnBeforeFindTransLine(TransferLine);
         EXIT(FIND('-'));
       END;
     END;
@@ -467,7 +470,7 @@
               RemQtyToPickBase := "Remaining Qty. (Base)"
             ELSE
               RemQtyToPickBase := "Expected Qty. (Base)" - "Qty. Picked (Base)";
-
+            OnBeforeNewWhseActivLineInsertFromComp(NewWhseActivLine,ProdOrderComp);
             CALCFIELDS("Reserved Quantity");
             CreatePickOrMoveLine(
               NewWhseActivLine,RemQtyToPickBase,RemQtyToPickBase,"Reserved Quantity" <> 0);
@@ -517,7 +520,7 @@
             NewWhseActivLine."Destination No." := AssemblyHeader."Item No.";
             RemQtyToPickBase := "Quantity (Base)" - "Remaining Quantity (Base)" +
               "Quantity to Consume (Base)" - "Qty. Picked (Base)";
-
+            OnBeforeNewWhseActivLineInsertFromAssembly(NewWhseActivLine,AssemblyLine);
             CALCFIELDS("Reserved Quantity");
             CreatePickOrMoveLine(
               NewWhseActivLine,RemQtyToPickBase,RemQtyToPickBase,"Reserved Quantity" <> 0);
@@ -543,6 +546,7 @@
         END ELSE
           SETRANGE("Flushing Method","Flushing Method"::Manual);
         SETFILTER("Remaining Quantity",'>0');
+        OnBeforeFindProdOrderComp(ProdOrderComp);
         EXIT(FIND('-'));
       END;
     END;
@@ -558,6 +562,7 @@
         IF IsInvtMovement THEN
           SETFILTER("Bin Code",'<>%1','');
         SETFILTER("Remaining Quantity",'>0');
+        OnBeforeFindAssemblyLine(AssemblyLine);
         EXIT(FIND('-'));
       END;
     END;
@@ -698,6 +703,8 @@
           IF (RemQtyToPickBase > 0) AND (NOT HasExpiredItems) THEN
             InsertShelfWhseActivLine(NewWhseActivLine,RemQtyToPickBase);
       END;
+
+      OnAfterInsertWhseActivLine(NewWhseActivLine,SNRequired,LNRequired);
     END;
 
     LOCAL PROCEDURE CalcRemQtyToPickOrMoveBase@26(NewWhseActivLine@1001 : Record 5767;OutstandingQtyBase@1002 : Decimal;VAR RemQtyToPickBase@1000 : Decimal);
@@ -757,6 +764,8 @@
           SETRANGE("Serial No. Filter",NewWhseActivLine."Serial No.");
         IF NewWhseActivLine."Lot No." <> '' THEN
           SETRANGE("Lot No. Filter",NewWhseActivLine."Lot No.");
+
+        OnBeforeFindFromBinContent(FromBinContent,NewWhseActivLine);
         IF FIND('-') THEN
           REPEAT
             QtyAvailToPickBase := CalcQtyAvailToPick(0);
@@ -801,7 +810,7 @@
       UNTIL RemQtyToPickBase = 0;
     END;
 
-    LOCAL PROCEDURE CalcInvtAvailability@28(WhseActivLine@1000 : Record 5767;LotNo@1010 : Code[20];SerialNo@1009 : Code[20]) : Decimal;
+    LOCAL PROCEDURE CalcInvtAvailability@28(WhseActivLine@1000 : Record 5767;LotNo@1010 : Code[50];SerialNo@1009 : Code[50]) : Decimal;
     VAR
       Item2@1002 : Record 27;
       TempWhseActivLine2@1004 : TEMPORARY Record 5767;
@@ -979,7 +988,7 @@
       EXIT(QtyToTrackBase > 0);
     END;
 
-    LOCAL PROCEDURE ItemTrackedQuantity@63(LotNo@1003 : Code[20];SerialNo@1002 : Code[20]) : Decimal;
+    LOCAL PROCEDURE ItemTrackedQuantity@63(LotNo@1003 : Code[50];SerialNo@1002 : Code[50]) : Decimal;
     BEGIN
       WITH TempHandlingSpecification DO BEGIN
         RESET;
@@ -1046,6 +1055,11 @@
 
               TotalAvailQtyToPickBase := TotalAvailQtyToPickBase - QtyTracked;
               QtyToPickBase := 0;
+
+              OnAfterCalcTotalAvailQtyToPickBase(
+                WhseActivLine."Item No.",WhseActivLine."Variant Code",EntrySummary."Lot No.",EntrySummary."Serial No.",
+                Location.Code,'',WhseActivLine."Source Type",WhseActivLine."Source Subtype",WhseActivLine."Source No.",
+                WhseActivLine."Source Line No.",WhseActivLine."Source Subline No.",RemQtyToPickBase,TotalAvailQtyToPickBase);
 
               IF TotalAvailQtyToPickBase > 0 THEN
                 IF TotalAvailQtyToPickBase >= RemQtyToPickBase THEN BEGIN
@@ -1248,7 +1262,15 @@
     END;
 
     LOCAL PROCEDURE PickStrictExpirationPosting@36(ItemNo@1000 : Code[20]) : Boolean;
+    VAR
+      StrictExpirationPosting@1001 : Boolean;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePickStrictExpirationPosting(ItemNo,SNRequired,LNRequired,StrictExpirationPosting,IsHandled);
+      IF IsHandled THEN
+        EXIT(StrictExpirationPosting);
+
       EXIT(ItemTrackingMgt.StrictExpirationPosting(ItemNo) AND (SNRequired OR LNRequired));
     END;
 
@@ -1361,7 +1383,7 @@
       EXIT(b);
     END;
 
-    LOCAL PROCEDURE CalcQtyAvailToPickOnBins@45(WhseActivLine@1000 : Record 5767;LotNo@1002 : Code[20];SerialNo@1003 : Code[20];RemQtyToPickBase@1004 : Decimal) : Decimal;
+    LOCAL PROCEDURE CalcQtyAvailToPickOnBins@45(WhseActivLine@1000 : Record 5767;LotNo@1002 : Code[50];SerialNo@1003 : Code[50];RemQtyToPickBase@1004 : Decimal) : Decimal;
     VAR
       BinContent@1005 : Record 7302;
       TotalAvailQtyToPickBase@1006 : Decimal;
@@ -1393,6 +1415,76 @@
         SETRANGE("Variant Code",WhseActivLine."Variant Code");
         EXIT(NOT ISEMPTY);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertWhseActivLine@57(VAR WarehouseActivityLine@1000 : Record 5767;SNRequired@1001 : Boolean;LNRequired@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcTotalAvailQtyToPickBase@60(ItemNo@1000 : Code[20];VariantNo@1001 : Code[10];SerialNo@1002 : Code[50];LotNo@1003 : Code[50];LocationCode@1004 : Code[10];BinCode@1005 : Code[20];SourceType@1006 : Integer;SourceSubtype@1007 : Integer;SourceNo@1008 : Code[20];SourceLineNo@1009 : Integer;SourceSublineNo@1010 : Integer;RemQtyToPickBase@1011 : Decimal;VAR TotalAvailQtyToPickBase@1012 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromPurchase@56(VAR WarehouseActivityLine@1000 : Record 5767;PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromSales@55(VAR WarehouseActivityLine@1000 : Record 5767;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromTransfer@54(VAR WarehouseActivityLine@1000 : Record 5767;TransferLine@1001 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromAssembly@53(VAR WarehouseActivityLine@1000 : Record 5767;AssemblyLine@1001 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromComp@52(VAR WarehouseActivityLine@1000 : Record 5767;ProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindPurchLine@49(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindSalesLine@48(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindTransLine@47(VAR TransferLine@1000 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindAssemblyLine@46(VAR AssemblyLine@1000 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindProdOrderComp@20(VAR ProdOrderComp@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePickStrictExpirationPosting@62(ItemNo@1000 : Code[20];SNRequired@1001 : Boolean;LNRequired@1002 : Boolean;VAR StrictExpirationPosting@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindFromBinContent@61(VAR FromBinContent@1000 : Record 7302;VAR WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
     END;
 
     BEGIN

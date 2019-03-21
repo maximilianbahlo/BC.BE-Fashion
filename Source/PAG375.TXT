@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -124,7 +124,7 @@
                            ENU=This Year] }
 
     { 26  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -152,7 +152,7 @@
                            ENU=Last Year] }
 
     { 27  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -180,7 +180,7 @@
                            ENU=To Date] }
 
     { 28  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text000;
                 Visible=FALSE }
 

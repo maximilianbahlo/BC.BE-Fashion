@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Wartung - Analyse;
-               ENU=Maintenance - Analysis];
+    CaptionML=[DEU=Anlagenverwaltungsanalyse;
+               ENU=Fixed Asset Maintenance Analysis];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   DeprBook.GET(DeprBookCode);
                   IF GroupTotals = GroupTotals::"FA Posting Group" THEN
@@ -42,6 +43,7 @@
                   END;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -98,7 +98,7 @@
                       RunObject=Page 9326 }
       { 55      ;1   ;Action    ;
                       Name=PurchaseOrders;
-                      CaptionML=[DEU=Bestellungen;
+                      CaptionML=[DEU=Einkaufsbestellungen;
                                  ENU=Purchase Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
@@ -177,12 +177,14 @@
                                  ENU=Physical Inventory Orders];
                       ToolTipML=[DEU=Durch Berechnen der vorhandenen Mengen und Generieren der Erfassungsbelege die Zählung des Lagerbestands planen.;
                                  ENU=Plan to count inventory by calculating existing quantities and generating the recording documents.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005351 }
       { 1140003 ;1   ;Action    ;
                       CaptionML=[DEU=Inventurerfassungen;
                                  ENU=Physical Inventory Recordings];
                       ToolTipML=[DEU=Durch Erstellen eines Erfassungsbelegs zum Erfassen der Mengen die Zählung des Lagerbestands vorbereiten.;
                                  ENU=Prepare to count inventory by creating a recording document to capture the quantities.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005355 }
       { 94      ;1   ;Action    ;
                       Name=BinContents;
@@ -260,7 +262,9 @@
                       ToolTipML=[DEU="Die Liste der abgeschlossenen Lagerkommissionierungen anzeigen. ";
                                  ENU="View the list of completed inventory picks. "];
                       ApplicationArea=#Warehouse;
-                      RunObject=Page 7395 }
+                      RunObject=Page 7395;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 136     ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Verkaufslieferung;
                                  ENU=Posted Sales Shipment];
@@ -280,7 +284,7 @@
                                  ENU=Posted Return Shipments];
                       ToolTipML=[DEU=Öffnet die Liste der gebuchten Rücklieferungen.;
                                  ENU=Open the list of posted return shipments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 6652 }
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=Gebuchte Lagereinlagerungen;
@@ -288,14 +292,18 @@
                       ToolTipML=[DEU="Die Liste der abgeschlossenen Lagereinlagerungen anzeigen. ";
                                  ENU="View the list of completed inventory put-aways. "];
                       ApplicationArea=#Warehouse;
-                      RunObject=Page 7394 }
+                      RunObject=Page 7394;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 6       ;2   ;Action    ;
                       CaptionML=[DEU=Registrierte Lagerbestandsumlagerungen;
                                  ENU=Registered Invt. Movements];
                       ToolTipML=[DEU=Die Liste der abgeschlossenen Lagerbestandsumlagerungen anzeigen.;
                                  ENU=View the list of completed inventory movements.];
                       ApplicationArea=#Warehouse;
-                      RunObject=Page 7386 }
+                      RunObject=Page 7386;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 3       ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Umlag.-Eingänge;
                                  ENU=Posted Transfer Receipts];
@@ -315,7 +323,7 @@
                                  ENU=Posted Return Receipts];
                       ToolTipML=[DEU=Öffnet die Liste der gebuchten Rücksendungen.;
                                  ENU=Open the list of posted return receipts.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 6662;
                       Image=PostedReturnReceipt }
       { 1140004 ;2   ;Action    ;
@@ -323,12 +331,14 @@
                                  ENU=Posted Phys. Invt. Orders];
                       ToolTipML=[DEU=Die Liste der gebuchten Inventuren anzeigen.;
                                  ENU=View the list of posted inventory counts.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005359 }
       { 1140005 ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Inventurerfassungen;
                                  ENU=Posted Phys. Invt. Recordings];
                       ToolTipML=[DEU=Die Liste der fertiggestellten Inventuren, die gebucht werden können, anzeigen.;
                                  ENU=View the list of finished inventory counts, ready for posting.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005363 }
       { 17      ;2   ;Action    ;
                       CaptionML=[DEU=Gebuchte Montageaufträge;
@@ -366,12 +376,14 @@
                                  ENU=Phys. Inv. Order];
                       ToolTipML=[DEU=Durch Berechnen der vorhandenen Mengen und Generieren der Erfassungsbelege die Zählung des Lagerbestands planen.;
                                  ENU=Plan to count inventory by calculating existing quantities and generating the recording documents.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005350 }
       { 1140001 ;1   ;Action    ;
                       CaptionML=[DEU=Gebuchte Inventurerfassung;
                                  ENU=Phys. Inv. Recording];
                       ToolTipML=[DEU=Durch Erstellen eines Erfassungsbelegs zum Erfassen der Mengen die Zählung des Lagerbestands vorbereiten.;
                                  ENU=Prepare to count inventory by creating a recording document to capture the quantities.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005362 }
       { 8       ;1   ;Action    ;
                       CaptionML=[DEU=Lagerk&ommissionierung;
@@ -402,7 +414,7 @@
                                  ENU=Edit Item Reclassification &Journal];
                       ToolTipML=[DEU=Daten für einen Artikel ändern, wie Lagerort, Dimension oder Chargennummer.;
                                  ENU=Change data for an item, such as its location, dimension, or lot number.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 393;
                       Image=OpenWorksheet }
       { 84      ;1   ;Action    ;
@@ -410,7 +422,7 @@
                                  ENU=Item &Tracing];
                       ToolTipML=[DEU=Verfolgt nach, wo eine Chargen- oder Seriennummer, die dem Artikel zugewiesen wurde, verwendet wurde. So können Sie beispielsweise herausfinden, von welcher Charge eine fehlerhafte Komponente herrührte, oder Sie können herausfinden, welche Debitoren Artikel mit der fehlerhaften Komponente erhalten haben.;
                                  ENU=Trace where a lot or serial number assigned to the item was used, for example, to find which lot a defective component came from or to find all the customers that have received items containing the defective component.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 6520;
                       Image=ItemTracing }
     }
@@ -435,13 +447,13 @@
     { 1900724708;1;Group   }
 
     { 4   ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 PagePartID=Page760;
                 Visible=FALSE;
                 PartType=Page }
 
     { 18  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
@@ -451,14 +463,8 @@
                 PagePartID=Page681;
                 PartType=Page }
 
-    { 1903012608;2;Part   ;
-                ApplicationArea=#Advanced;
-                PagePartID=Page9175;
-                Visible=FALSE;
-                PartType=Page }
-
     { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 PartType=System;
                 SystemPartID=MyNotes }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,14 +57,14 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den globalen Dimensionscode 1 des ursprünglichen Mitarbeiterpostens fest.;
                            ENU=Specifies the Global Dimension 1 code of the initial employee ledger entry.];
-                ApplicationArea=#BasicHR;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Initial Entry Global Dim. 1";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den globalen Dimensionscode 2 des ursprünglichen Mitarbeiterpostens fest.;
                            ENU=Specifies the Global Dimension 2 code of the initial employee ledger entry.];
-                ApplicationArea=#BasicHR;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Initial Entry Global Dim. 2";
                 Visible=FALSE }
 

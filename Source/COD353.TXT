@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -135,6 +135,9 @@
           CalcProjAvailableBalance2(Item.Inventory,GrossRequirement,PlannedOrderRcpt,ScheduledRcpt)
       ELSE
         ProjAvailableBalance := CalcProjAvailableBalance(Item);
+
+      OnAfterCalculateProjAvailableBalance(Item,ProjAvailableBalance);
+
       ExpectedInventory := AvailableMgt.ExpectedQtyOnHand(Item,TRUE,0,QtyAvailable,DMY2DATE(31,12,9999));
     END;
 
@@ -256,6 +259,7 @@
       WITH Item DO BEGIN
         TESTFIELD("No.");
 
+        OnBeforeShowItemAvailFromItem(Item);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             ShowItemAvailByDate(Item,'',NewDate,NewDate);
@@ -287,6 +291,7 @@
         Item.GET("No.");
         FilterItem(Item,"Location Code","Variant Code","Shipment Date");
 
+        OnBeforeShowItemAvailFromSalesLine(Item,SalesLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Shipment Date"),"Shipment Date",NewDate) THEN
@@ -325,6 +330,7 @@
         Item.GET("No.");
         FilterItem(Item,"Location Code","Variant Code","Expected Receipt Date");
 
+        OnBeforeShowItemAvailFromPurchLine(Item,PurchLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Expected Receipt Date"),"Expected Receipt Date",NewDate) THEN
@@ -360,6 +366,7 @@
         Item.GET("No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromReqLine(Item,ReqLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate) THEN
@@ -401,6 +408,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromProdOrderLine(Item,ProdOrderLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate) THEN
@@ -435,6 +443,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromProdOrderComp(Item,ProdOrderComp);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate) THEN
@@ -469,6 +478,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Transfer-from Code","Variant Code","Shipment Date");
 
+        OnBeforeShowItemAvailFromTransLine(Item,TransLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Shipment Date"),"Shipment Date",NewDate) THEN
@@ -503,6 +513,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromWhseActivLine(Item,WhseActivLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate);
@@ -535,6 +546,7 @@
         Item.GET("No.");
         FilterItem(Item,"Location Code","Variant Code",ServHeader."Response Date");
 
+        OnBeforeShowItemAvailFromServLine(Item,ServLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             ShowItemAvailByDate(Item,ServHeader.FIELDCAPTION("Response Date"),ServHeader."Response Date",NewDate);
@@ -566,6 +578,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromWhseRcptLine(Item,WhseRcptLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate);
@@ -595,6 +608,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Location Code","Variant Code","Posting Date");
 
+        OnBeforeShowItemAvailFromItemJnlLine(Item,ItemJnlLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Posting Date"),"Posting Date",NewDate) THEN
@@ -629,6 +643,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromAsmHeader(Item,AsmHeader);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate) THEN
@@ -664,6 +679,7 @@
         Item.GET("No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromAsmLine(Item,AsmLine);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate) THEN
@@ -698,6 +714,7 @@
         Item.GET("Item No.");
         FilterItem(Item,"Location Code","Variant Code","Due Date");
 
+        OnBeforeShowItemAvailFromPlanningComp(Item,PlanningComp);
         CASE AvailabilityType OF
           AvailabilityType::Date:
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Due Date"),"Due Date",NewDate) THEN
@@ -876,6 +893,81 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalculateNeed@45(VAR Item@1000 : Record 27;VAR GrossRequirement@1001 : Decimal;VAR PlannedOrderReceipt@1002 : Decimal;VAR ScheduledReceipt@1003 : Decimal;VAR PlannedOrderReleases@1004 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateProjAvailableBalance@61(VAR Item@1000 : Record 27;VAR ProjAvailableBalance@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromItem@32(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromItemJnlLine@57(VAR Item@1000 : Record 27;VAR ItemJnlLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromSalesLine@47(VAR Item@1000 : Record 27;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromPurchLine@48(VAR Item@1000 : Record 27;VAR PurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromServLine@55(VAR Item@1000 : Record 27;VAR ServLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromReqLine@50(VAR Item@1000 : Record 27;VAR ReqLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromProdOrderLine@51(VAR Item@1000 : Record 27;VAR ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromProdOrderComp@52(VAR Item@1000 : Record 27;VAR ProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromTransLine@53(VAR Item@1000 : Record 27;VAR TransLine@1001 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromWhseActivLine@54(VAR Item@1000 : Record 27;VAR WhseActivLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromWhseRcptLine@56(VAR Item@1001 : Record 27;VAR WhseRcptLine@1000 : Record 7317);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromAsmHeader@58(VAR Item@1000 : Record 27;VAR AssemblyHeader@1001 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromAsmLine@59(VAR Item@1000 : Record 27;VAR AssemblyLine@1001 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailFromPlanningComp@60(VAR Item@1000 : Record 27;VAR PlanningComp@1001 : Record 99000829);
     BEGIN
     END;
 

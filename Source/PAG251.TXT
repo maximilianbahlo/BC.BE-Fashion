@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,15 @@
     OnOpenPage=BEGIN
                  GenJnlManagement.OpenJnlBatch(Rec);
                  ShowAllowPaymentExportForPaymentTemplate;
+                 // Doing this because if user is using web client then filters on REC are being removed
+                 // Since filter is removed we need to persist value for template
+                 // name and use it 'OnNewRecord'
+                 GenJnlTemplateName := "Journal Template Name";
                END;
 
     OnNewRecord=BEGIN
+                  IF GenJnlTemplateName <> '' THEN
+                    "Journal Template Name" := GenJnlTemplateName;
                   SetupNewBatch;
                 END;
 
@@ -240,7 +246,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Format der Bankauszugsdatei an, die in diesen Fibu Buch.-Blattnamen importiert werden kann.;
                            ENU=Specifies the format of the bank statement file that can be imported into this general journal batch.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bank Statement Import Format";
                 Visible=FALSE }
 
@@ -264,6 +270,7 @@
       ReportPrint@1000 : Codeunit 228;
       GenJnlManagement@1003 : Codeunit 230;
       IsPaymentTemplate@1001 : Boolean;
+      GenJnlTemplateName@1002 : Code[10];
 
     LOCAL PROCEDURE DataCaption@1() : Text[250];
     VAR

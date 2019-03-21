@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.21836;
+    Version List=NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -115,9 +115,6 @@
       CRLF@1140002 : Text[2];
     BEGIN
       WITH IntrastatJnlLine DO BEGIN
-        IF Type = Type::Shipment THEN
-          CheckIntrastatJournalLine(IntrastatJnlLine);
-
         IF "Supplementary Units" AND (Quantity <> 0) THEN
           QuantityText := FORMAT(Quantity,11,2);
 
@@ -210,9 +207,6 @@
       XMLNode3@1140003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
     BEGIN
       WITH IntrastatJnlLine DO BEGIN
-        IF Type = Type::Shipment THEN
-          CheckIntrastatJournalLine(IntrastatJnlLine);
-
         XMLDOMMgt.AddElement(XMLNode,'Item','','',XMLNode2);
         XMLDOMMgt.AddElement(XMLNode2,'itemNumber',"Internal Ref. No.",'',XMLNode3);
         WriteXMLCN8(XMLNode2,FORMAT(DELCHR("Tariff No."),8));
@@ -450,15 +444,6 @@
             Vendor.TESTFIELD("Country/Region Code");
           END;
       END;
-    END;
-
-    LOCAL PROCEDURE CheckIntrastatJournalLine@1140001(IntrastatJnlLineSource@1140000 : Record 263);
-    VAR
-      IntrastatJnlLine@1140001 : Record 263;
-    BEGIN
-      IntrastatJnlLine := IntrastatJnlLineSource;
-      IntrastatJnlLine."Total Weight" := ROUND(IntrastatJnlLine."Total Weight",1);
-      IntrastatJnlLine.TESTFIELD("Total Weight");
     END;
 
     BEGIN

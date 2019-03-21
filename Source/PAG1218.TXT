@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -94,8 +94,8 @@
                 SourceExpr=Optional }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Regel an, die importierten Text in einen unterstützten Wert umwandelt, bevor er einem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann. Wenn Sie in diesem Feld einen Wert auswählen, wird derselbe Wert im Feld "Transformationsregel" in der Tabelle "Datenaustausch-Feldzuordnungspuffer" eingegeben und umgekehrt.;
-                           ENU=Specifies the rule that transforms imported text to a supported value before it can be mapped to a specified field in Microsoft Dynamics NAV. When you choose a value in this field, the same value is entered in the Transformation Rule field in the Data Exch. Field Mapping Buf. table and vice versa.];
+                ToolTipML=[DEU=Gibt die Regel an, die importierten Text in einen unterstützten Wert umwandelt, bevor er einem angegebenen Feld in Microsoft Dynamics 365 zugeordnet werden kann. Wenn Sie in diesem Feld einen Wert auswählen, wird derselbe Wert im Feld "Transformationsregel" in der Tabelle "Datenaustausch-Feldzuordnungspuffer" eingegeben und umgekehrt.;
+                           ENU=Specifies the rule that transforms imported text to a supported value before it can be mapped to a specified field in Microsoft Dynamics 365. When you choose a value in this field, the same value is entered in the Transformation Rule field in the Data Exch. Field Mapping Buf. table and vice versa.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transformation Rule" }
 

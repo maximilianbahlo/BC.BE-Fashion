@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kostenträgerplan;
                ENU=Chart of Cost Objects];
+    ApplicationArea=#CostAccounting;
     SourceTable=Table1113;
     DelayedInsert=Yes;
     SourceTableView=SORTING(Sorting Order);
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Cost Object Card;
     OnAfterGetRecord=BEGIN
                        NameIndent := 0;
@@ -90,7 +92,7 @@
                                  ENU=Get Cost Objects From Dimension];
                       ToolTipML=[DEU=Übertragen Sie Dimensionswerte in den Kostenstellenplan.;
                                  ENU=Transfer dimension values to the chart of cost centers.];
-                      ApplicationArea=#CostAccounting;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=ChangeTo;
                       PromotedCategory=Process;
@@ -99,7 +101,7 @@
                                END;
                                 }
       { 11      ;1   ;Action    ;
-                      AccessByPermission=TableData 348=R;
+                      Name=PageDimensionValues;
                       CaptionML=[DEU=Dimensionswerte;
                                  ENU=Dimension Values];
                       ToolTipML=[DEU=Zeigen Sie die Dimensionswerte für die aktuelle Dimension an, oder bearbeiten Sie sie.;
@@ -108,12 +110,8 @@
                       Promoted=Yes;
                       Image=Dimensions;
                       PromotedCategory=Process;
-                      OnAction=VAR
-                                 DimValue@1000 : Record 349;
-                               BEGIN
-                                 CostAccSetup.GET;
-                                 DimValue.SETRANGE("Dimension Code",CostAccSetup."Cost Object Dimension");
-                                 PAGE.RUN(0,DimValue);
+                      OnAction=BEGIN
+                                 CostAccountMgt.OpenDimValueListFiltered(CostAccSetup.FIELDNO("Cost Object Dimension"));
                                END;
                                 }
       { 12      ;0   ;ActionContainer;
@@ -245,7 +243,7 @@
       Emphasize := "Line Type" <> "Line Type"::"Cost Object";
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@6() : Text;
     VAR
       CostObject@1001 : Record 1113;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -66,6 +66,7 @@
               TempWhseJnlLine."To Zone Code" := TempWhseJnlLine."Zone Code";
               TempWhseJnlLine."To Bin Code" := TempWhseJnlLine."Bin Code";
             END;
+            OnBeforeTempWhseJnlLineInsert(TempWhseJnlLine,WhseEntry,ItemJnlLine);
             TempWhseJnlLine.INSERT;
             NextLineNo := TempWhseJnlLine."Line No." + 10000;
           UNTIL WhseEntry.NEXT(-1) = 0;
@@ -423,6 +424,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostTempWhseJnlLine@19(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempWhseJnlLineInsert@22(VAR WarehouseJournalLine@1000 : Record 7311;WarehouseEntry@1001 : Record 7312;ItemJournalLine@1002 : Record 83);
     BEGIN
     END;
 

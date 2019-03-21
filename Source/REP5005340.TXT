@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferbenachrichtigung erstellen;
+    CaptionML=[DEU=Lieferanmahnung erstellen;
                ENU=Create Delivery Reminder];
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
@@ -99,7 +99,7 @@
     VAR
       Text1140000@1140000 : TextConst 'DEU=Bearbeite Bestellung   #1#########\;ENU=Changing Purch. Order   #1#########\';
       Text1140001@1140001 : TextConst 'DEU=Bearbeite Zeile        #2######;ENU=Changing Line          #2######';
-      Text1140002@1140002 : TextConst 'DEU=Es wurden %1 Lieferbenachrichtigungen erzeugt.;ENU=%1 Delivery Reminders had been created.';
+      Text1140002@1140002 : TextConst 'DEU=Es wurden %1 Lieferanmahnungen erzeugt.;ENU=%1 Delivery Reminders had been created.';
       DeliveryReminderHeader@1140003 : Record 5005270;
       DeliveryReminderTerms@1140004 : Record 5005276;
       DeliveryReminderLevel@1140005 : Record 5005277;

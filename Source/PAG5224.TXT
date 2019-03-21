@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Mitarbeiterbuchungsgruppen;
                ENU=Employee Posting Groups];
+    ApplicationArea=#BasicHR;
     SourceTable=Table5221;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {

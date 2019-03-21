@@ -2,13 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     Permissions=TableData 99000765=rm,
+                TableData 99000763=r,
+                TableData 99000771=r,
                 TableData 99000772=r,
                 TableData 5410=rd,
                 TableData 99000829=rimd,
@@ -149,6 +151,8 @@
           OnAfterTransferRtngLine(ReqLine,RtngLine,PlanningRtngLine);
           PlanningRtngLine.INSERT;
         UNTIL RtngLine.NEXT = 0;
+
+      OnAfterTransferRouting(ReqLine);
     END;
 
     LOCAL PROCEDURE TransferBOM@4(ProdBOMNo@1000 : Code[20];Level@1001 : Integer;LineQtyPerUOM@1002 : Decimal;ItemQtyPerUOM@1010 : Decimal);
@@ -191,9 +195,9 @@
         ProdBOMLine[Level].SETRANGE("Version Code",VersionMgt.GetBOMVersion(BOMHeader."No.",ReqLine."Starting Date",TRUE))
       ELSE
         ProdBOMLine[Level].SETRANGE("Version Code",ReqLine."Production BOM Version Code");
-
       ProdBOMLine[Level].SETFILTER("Starting Date",'%1|..%2',0D,ReqLine."Starting Date");
       ProdBOMLine[Level].SETFILTER("Ending Date",'%1|%2..',0D,ReqLine."Starting Date");
+      OnTransferBOMOnAfterProdBOMLineSetFilters(ProdBOMLine[Level],ReqLine);
       IF ProdBOMLine[Level].FIND('-') THEN
         REPEAT
           IF ProdBOMLine[Level]."Routing Link Code" <> '' THEN BEGIN
@@ -417,6 +421,7 @@
       IF PlanningComponent.FIND('-') THEN
         REPEAT
           PlanningComponent.BlockDynamicTracking(Blocked);
+          PlanningComponent.SetRequisitionLine(ReqLine);
           PlanningComponent.VALIDATE("Routing Link Code");
           PlanningComponent.MODIFY;
           WITH PlanningComponent DO
@@ -920,7 +925,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTransferRouting@16(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTransferRtngLine@49(VAR ReqLine@1000 : Record 246;VAR RoutingLine@1001 : Record 99000764;VAR PlanningRoutingLine@1002 : Record 99000830);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferBOMOnAfterProdBOMLineSetFilters@18(VAR ProdBOMLine@1000 : Record 99000772;RequisitionLine@1001 : Record 246);
     BEGIN
     END;
 

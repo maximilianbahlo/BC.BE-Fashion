@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
              O365SalesInitialSetup@6115 : Record 2110;
            BEGIN
              IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
-             IsPhoneApp := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
+             IsPhoneApp := ClientTypeManagement.IsPhoneClientType;
            END;
 
     OnOpenPage=BEGIN
@@ -118,15 +118,11 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=UnitOfMeasureDescription;
                 Editable=IsPageEditable;
-                OnValidate=BEGIN
-                             CurrPage.UPDATE(TRUE);
-                           END;
-
                 OnLookup=VAR
                            TempUnitOfMeasure@1000 : TEMPORARY Record 204;
                          BEGIN
-                           TempUnitOfMeasure.CreateListInCurrentLangauage(TempUnitOfMeasure);
-                           IF PAGE.RUNMODAL(PAGE::"O365 Units of Measure",TempUnitOfMeasure) = ACTION::LookupOK THEN BEGIN
+                           TempUnitOfMeasure.CreateListInCurrentLanguage(TempUnitOfMeasure);
+                           IF PAGE.RUNMODAL(PAGE::"O365 Units of Measure List",TempUnitOfMeasure) = ACTION::LookupOK THEN BEGIN
                              VALIDATE("Base Unit of Measure",TempUnitOfMeasure.Code);
                              UnitOfMeasureDescription := TempUnitOfMeasure.Description;
                            END;

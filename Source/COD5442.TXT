@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterTransferRecordFields)]
-    [Internal]
     PROCEDURE OnAfterTransferRecordFields@35(SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR AdditionalFieldsWereModified@1000 : Boolean);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -43,14 +42,12 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterInsertRecord)]
-    [Internal]
     PROCEDURE OnAfterInsertRecord@45(SourceRecordRef@1001 : RecordRef;DestinationRecordRef@1000 : RecordRef);
     BEGIN
       OnAfterModifyRecord(SourceRecordRef,DestinationRecordRef);
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterModifyRecord)]
-    [Internal]
     PROCEDURE OnAfterModifyRecord@51(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     VAR
       GraphBusinessProfile@1000 : Record 5456;
@@ -90,6 +87,7 @@
       PhoneNumbersString@1005 : Text;
       SocialLinksString@1009 : Text;
       WebsiteString@1004 : Text;
+      DummyCountryCode@1010 : Code[10];
     BEGIN
       SourceRecordRef.SETTABLE(GraphBusinessProfile);
       DestinationRecordRef.SETTABLE(CompanyInformation);
@@ -103,7 +101,7 @@
       IF GraphMgtCompanyInfo.HasPostalAddress(AddressesString,BusinessTypeTxt) THEN
         WITH CompanyInformation DO
           GraphMgtCompanyInfo.GetPostalAddress(AddressesString,BusinessTypeTxt,Address,"Address 2",
-            City,County,"Country/Region Code","Post Code");
+            City,County,DummyCountryCode,"Post Code");
 
       IF GraphMgtCompanyInfo.HasPostalAddress(AddressesString,ShippingTypeTxt) THEN
         WITH CompanyInformation DO
@@ -195,10 +193,9 @@
             SetFromGraph := TRUE;
           END;
       END;
-      IF NOT SetFromGraph THEN
-        IF NOT GraphBusinessProfile.Logo.HASVALUE OR
-           (CompanyInformation."Last Modified Date Time" = CompanyInformation."Picture - Last Mod. Date Time")
-        THEN
+
+      IF NOT SetFromGraph THEN BEGIN
+        IF CompanyInformation."Last Modified Date Time" = CompanyInformation."Picture - Last Mod. Date Time" THEN
           IF CompanyInformation.Picture.HASVALUE THEN BEGIN
             CompanyInformation.CALCFIELDS(Picture);
             CLEAR(GraphBusinessProfile.Logo);
@@ -206,16 +203,19 @@
             GraphBusinessProfile.MODIFY;
           END;
 
+        IF (NOT GraphBusinessProfile.Logo.HASVALUE) AND (NOT GraphBusinessProfile.LogoContent.HASVALUE) THEN BEGIN
+          CLEAR(CompanyInformation.Picture);
+          CompanyInformation.VALIDATE(Picture);
+          CompanyInformation.MODIFY(TRUE);
+        END;
+      END;
+
       LocalRecRef.GETTABLE(CompanyInformation);
       GraphRecRef.SETTABLE(GraphBusinessProfile);
     END;
 
     PROCEDURE SyncFromGraphSynchronously@1();
-    VAR
-      GraphSyncRunner@1000 : Codeunit 5452;
     BEGIN
-      GraphSyncRunner.SyncFromGraphSynchronously(
-        CODEUNIT::"Graph Sync. - Business Profile",GraphSyncRunner.GetDefaultSyncSynchronouslyTimeoutInSeconds);
     END;
 
     BEGIN

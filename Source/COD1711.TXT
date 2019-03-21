@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,6 @@
       DataExchLineDefNotFoundErr@1015 : TextConst '@@@="%1=Data Exch. Def. Name;%2=Data Exch. Line Def. Code";DEU=Das %1-Exportformat unterstützt den Zahlungsformcode %2 nicht.;ENU=The %1 export format does not support the Payment Method Code %2.';
       IncorrectLengthOfValuesErr@1016 : TextConst '@@@="%1=Data Exch.Def Type;%2=Data Exch. Def Code;%3=Field;%4=Expected length;%5=Actual length;%6=Actual Value";DEU=Die Zahlung, die Sie zu exportieren versuchen, unterscheidet sich von der angegebenen %1, %2.\\Der Wert im Feld %3 besitzt nicht die Länge, die vom Exportformat angegeben ist. \Erwartet: %4 \Tatsächlich: %5 \Feldwert: %6.;ENU=The payment that you are trying to export is different from the specified %1, %2.\\The value in the %3 field does not have the length that is required by the export format. \Expected: %4 \Actual: %5 \Field Value: %6.';
 
-    [Internal]
     PROCEDURE ExportDataExchToFlatFile@2(DataExchNo@1000 : Integer;Filename@1002 : Text;LineFileType@1011 : Integer;HeaderCount@1012 : Integer);
     VAR
       DataExchField@1006 : Record 1221;
@@ -88,7 +87,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE InsertDataExchLineForFlatFile@9(VAR DataExch@1000 : Record 1220;LineNo@1005 : Integer;RecRef@1006 : RecordRef);
     VAR
       DataExchMapping@1001 : Record 1224;

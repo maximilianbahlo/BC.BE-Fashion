@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -82,7 +82,6 @@
       Text001@1000 : TextConst 'DEU=%1 darf nicht %2 sein.;ENU=%1 must not be %2.';
       Text002@1002 : TextConst 'DEU=Es kann lediglich ein Loginformular geben.;ENU=There can only be one login form.';
 
-    [External]
     PROCEDURE SaveXMLin@1(DOMxmlin@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       InStrm@1000 : InStream;
@@ -91,7 +90,6 @@
       DOMxmlin.Save(InStrm);
     END;
 
-    [External]
     PROCEDURE LoadXMLin@2(VAR DOMxmlin@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       XMLDOMManagement@1002 : Codeunit 6224;

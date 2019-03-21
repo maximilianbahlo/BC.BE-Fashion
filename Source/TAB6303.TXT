@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -22,6 +22,10 @@
                                                    TableRelation="CodeUnit Metadata".ID;
                                                    CaptionML=[DEU=Azure AD-Benutzerverwaltungs-Codeunit-ID;
                                                               ENU=Azure AD User Mgt. Codeunit ID] }
+    { 4   ;   ;PBI Service Mgt. Codeunit ID;Integer;
+                                                   TableRelation="CodeUnit Metadata".ID;
+                                                   CaptionML=[DEU=Codeunit-ID für Service Einrichtung;
+                                                              ENU=PBI Service Mgt. Codeunit ID] }
   }
   KEYS
   {
@@ -38,6 +42,7 @@
     BEGIN
       VALIDATE("Auth Flow Codeunit ID",CODEUNIT::"Azure AD Auth Flow");
       VALIDATE("Azure AD User Mgt. Codeunit ID",CODEUNIT::"Azure AD User Management");
+      VALIDATE("PBI Service Mgt. Codeunit ID",CODEUNIT::"Power BI Service Mgt.");
     END;
 
     BEGIN

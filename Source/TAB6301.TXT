@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Power BI-Berichtkonfiguration;
                ENU=Power BI Report Configuration];
   }
@@ -21,6 +22,10 @@
     { 3   ;   ;Context             ;Text30        ;CaptionML=[DEU=Kontext;
                                                               ENU=Context];
                                                    Description=Identifies the page, role center, or other host container the report is selected for. }
+    { 4   ;   ;EmbedUrl            ;Text250       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=EmbedUrl;
+                                                              ENU=EmbedUrl];
+                                                   Description=Cached display URL. }
   }
   KEYS
   {

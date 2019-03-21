@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -189,7 +189,6 @@
                 DecimalPlaces=1:1;
                 BlankZero=Yes;
                 SourceExpr=BudgetPct;
-                Visible=FALSE;
                 Editable=FALSE }
 
   }
@@ -287,15 +286,20 @@
 
     LOCAL PROCEDURE CalcFormFields@5();
     BEGIN
-      GLAcc.CALCFIELDS("Net Change","Budgeted Amount");
-      GLAcc."Debit Amount" := GLAcc."Net Change";
-      GLAcc."Credit Amount" := -GLAcc."Net Change";
+      GLAcc.CALCFIELDS("Net Change","Debit Amount","Credit Amount","Budgeted Amount");
       GLAcc."Budgeted Debit Amount" := GLAcc."Budgeted Amount";
       GLAcc."Budgeted Credit Amount" := -GLAcc."Budgeted Amount";
       IF GLAcc."Budgeted Amount" = 0 THEN
         BudgetPct := 0
       ELSE
-        BudgetPct := GLAcc."Net Change" / GLAcc."Budgeted Amount" * 100;
+        BudgetPct := ROUND(GLAcc."Net Change" / GLAcc."Budgeted Amount" * 100);
+
+      OnAfterCalcFormFields(GLAcc,BudgetPct);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcFormFields@7(VAR GLAccount@1000 : Record 15;VAR BudgetPct@1001 : Decimal);
+    BEGIN
     END;
 
     BEGIN

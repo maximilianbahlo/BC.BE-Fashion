@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Datenaustauscharten;
                ENU=Data Exchange Types];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table1213;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {

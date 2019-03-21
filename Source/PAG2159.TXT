@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,11 @@
       Pos := STRPOS(LOWERCASE(BodyText),'<html');
       BodyText := COPYSTR(BodyText,Pos);
       HTMLFile.CLOSE;
+    END;
+
+    PROCEDURE GetBodyText@1() : Text;
+    BEGIN
+      EXIT(BodyText);
     END;
 
     EVENT BodyHTMLMessage@-2::ControlAddInReady@9(callbackUrl@1000 : Text);

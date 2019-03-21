@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -247,7 +247,8 @@
       GLSetupRead := TRUE;
     END;
 
-    LOCAL PROCEDURE CreateJobLedgEntry@2(JobJnlLine2@1003 : Record 210) : Integer;
+    [External]
+    PROCEDURE CreateJobLedgEntry@2(JobJnlLine2@1003 : Record 210) : Integer;
     VAR
       ResLedgEntry@1002 : Record 203;
       JobPlanningLine@1000 : Record 1003;
@@ -255,7 +256,13 @@
       JobTransferLine@1005 : Codeunit 1004;
       JobLinkUsage@1001 : Codeunit 1026;
       JobLedgEntryNo@1006 : Integer;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateJobLedgEntry(JobJnlLine2,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SetCurrency(JobJnlLine2);
 
       JobLedgEntry.INIT;
@@ -264,31 +271,23 @@
       IF JobLedgEntry."Entry Type" = JobLedgEntry."Entry Type"::Sale THEN BEGIN
         JobLedgEntry.Quantity := -JobJnlLine2.Quantity;
         JobLedgEntry."Quantity (Base)" := -JobJnlLine2."Quantity (Base)";
-
         JobLedgEntry."Total Cost (LCY)" := -JobJnlLine2."Total Cost (LCY)";
         JobLedgEntry."Total Cost" := -JobJnlLine2."Total Cost";
-
         JobLedgEntry."Total Price (LCY)" := -JobJnlLine2."Total Price (LCY)";
         JobLedgEntry."Total Price" := -JobJnlLine2."Total Price";
-
         JobLedgEntry."Line Amount (LCY)" := -JobJnlLine2."Line Amount (LCY)";
         JobLedgEntry."Line Amount" := -JobJnlLine2."Line Amount";
-
         JobLedgEntry."Line Discount Amount (LCY)" := -JobJnlLine2."Line Discount Amount (LCY)";
         JobLedgEntry."Line Discount Amount" := -JobJnlLine2."Line Discount Amount";
       END ELSE BEGIN
         JobLedgEntry.Quantity := JobJnlLine2.Quantity;
         JobLedgEntry."Quantity (Base)" := JobJnlLine2."Quantity (Base)";
-
         JobLedgEntry."Total Cost (LCY)" := JobJnlLine2."Total Cost (LCY)";
         JobLedgEntry."Total Cost" := JobJnlLine2."Total Cost";
-
         JobLedgEntry."Total Price (LCY)" := JobJnlLine2."Total Price (LCY)";
         JobLedgEntry."Total Price" := JobJnlLine2."Total Price";
-
         JobLedgEntry."Line Amount (LCY)" := JobJnlLine2."Line Amount (LCY)";
         JobLedgEntry."Line Amount" := JobJnlLine2."Line Amount";
-
         JobLedgEntry."Line Discount Amount (LCY)" := JobJnlLine2."Line Discount Amount (LCY)";
         JobLedgEntry."Line Discount Amount" := JobJnlLine2."Line Discount Amount";
       END;
@@ -345,6 +344,8 @@
       JobReg.MODIFY;
 
       JobLedgEntryNo := JobLedgEntry."Entry No.";
+      OnBeforeApplyUsageLink(JobLedgEntry);
+
       IF JobLedgEntry."Entry Type" = JobLedgEntry."Entry Type"::Usage THEN BEGIN
         // Usage Link should be applied if it is enabled for the job,
         // if a Job Planning Line number is defined or if it is enabled for a Job Planning Line.
@@ -360,6 +361,7 @@
       END;
 
       NextEntryNo := NextEntryNo + 1;
+      OnAfterApplyUsageLink(JobLedgEntry);
 
       EXIT(JobLedgEntryNo);
     END;
@@ -430,7 +432,6 @@
         Item.GET(JobJnlLine2."No.");
         "Inventory Posting Group" := Item."Inventory Posting Group";
         "Item Category Code" := Item."Item Category Code";
-        "Product Group Code" := Item."Product Group Code";
       END;
     END;
 
@@ -479,6 +480,7 @@
         ValueEntry.SETRANGE("Document No.","Document No.");
         ValueEntry.SETRANGE("Item Ledger Entry Type",ValueEntry."Item Ledger Entry Type"::"Negative Adjmt.");
         ValueEntry.SETRANGE("Job Ledger Entry No.",0);
+        OnGetJobConsumptionValueEntryFilter(ValueEntry,JobJnlLine);
       END;
       EXIT(ValueEntry.FINDSET);
     END;
@@ -508,7 +510,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterApplyUsageLink@11(VAR JobLedgerEntry@1000 : Record 169);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterRunCode@3(VAR JobJournalLine@1000 : Record 210;JobLedgEntryNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApplyUsageLink@16(VAR JobLedgerEntry@1000 : Record 169);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateJobLedgEntry@9(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetJobConsumptionValueEntryFilter@5(VAR ValueEntry@1001 : Record 5802;JobJournalLine@1000 : Record 210);
     BEGIN
     END;
 

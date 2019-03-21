@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.04.18;
+    Date=13.11.18;
     Time=12:00:00;
     Version List=;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=NAV-App-Objektmetadaten;
                ENU=NAV App Object Metadata];
   }
@@ -18,9 +19,9 @@
                                                               ENU=App Package ID] }
     { 2   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
-                                                   OptionCaptionML=[DEU=,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,,,,,PageExtension;
-                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension];
-                                                   OptionString=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension }
+                                                   OptionCaptionML=[DEU=,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,,,,,PageExtension,TableExtension;
+                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension];
+                                                   OptionString=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension }
     { 3   ;   ;Object ID           ;Integer       ;CaptionML=[DEU=Objekt-ID;
                                                               ENU=Object ID] }
     { 4   ;   ;Metadata Format     ;Option        ;CaptionML=[DEU=Metadatenformat;

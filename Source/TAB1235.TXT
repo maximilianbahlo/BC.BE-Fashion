@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=XML-Puffer;
                ENU=XML Buffer];
   }
@@ -20,9 +21,9 @@
     { 2   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Art;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU=" ,Element,Attribut";
-                                                                    ENU=" ,Element,Attribute"];
-                                                   OptionString=[ ,Element,Attribute] }
+                                                   OptionCaptionML=[DEU=" ,Element,Attribut,Anweisung verarbeiten";
+                                                                    ENU=" ,Element,Attribute,Processing Instruction"];
+                                                   OptionString=[ ,Element,Attribute,Processing Instruction] }
     { 3   ;   ;Name                ;Text250       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name] }
@@ -38,12 +39,33 @@
     { 7   ;   ;Parent Entry No.    ;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Übergeordnete lfd. Nr.;
                                                               ENU=Parent Entry No.] }
+    { 8   ;   ;Is Parent           ;Boolean       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Is not used anomore;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ist übergeordnetes Element;
+                                                              ENU=Is Parent] }
     { 9   ;   ;Data Type           ;Option        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Datentyp;
                                                               ENU=Data Type];
                                                    OptionCaptionML=[DEU=Text,Datum,Dezimal,Datum/Uhrzeit;
                                                                     ENU=Text,Date,Decimal,DateTime];
                                                    OptionString=Text,Date,Decimal,DateTime }
+    { 10  ;   ;Code                ;Code20        ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Is not used anymore;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 11  ;   ;Node Name           ;Text250       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Is not used anymore;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Knotenname;
+                                                              ENU=Node Name] }
+    { 12  ;   ;Has Attributes      ;Boolean       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Is not used anymore;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Hat Attribute;
+                                                              ENU=Has Attributes];
+                                                   Editable=No }
     { 13  ;   ;Node Number         ;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Knotennummer;
                                                               ENU=Node Number] }
@@ -53,6 +75,9 @@
     { 15  ;   ;Import ID           ;GUID          ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Import-ID;
                                                               ENU=Import ID] }
+    { 16  ;   ;Value BLOB          ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert-BLOB;
+                                                              ENU=Value BLOB] }
   }
   KEYS
   {
@@ -65,7 +90,7 @@
   CODE
   {
 
-    [Internal]
+    [External]
     PROCEDURE Load@1(StreamOrServerFile@1002 : Variant);
     VAR
       XMLBufferWriter@1000 : Codeunit 1235;
@@ -73,7 +98,13 @@
       XMLBufferWriter.InitializeXMLBufferFrom(Rec,StreamOrServerFile);
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE ReadFromBlob@20(TempBlob@1000 : Record 99008535);
+    BEGIN
+      LoadFromText(TempBlob.ReadAsTextWithCRLFLineSeparator);
+    END;
+
+    [External]
     PROCEDURE LoadFromText@10(XmlText@1001 : Text);
     VAR
       XMLBufferWriter@1000 : Codeunit 1235;
@@ -81,7 +112,6 @@
       XMLBufferWriter.InitializeXMLBufferFromText(Rec,XmlText);
     END;
 
-    [Internal]
     PROCEDURE Upload@12() : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -95,7 +125,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE Save@38(ServerFilePath@1000 : Text) : Boolean;
     VAR
       XMLBufferReader@1002 : Codeunit 1239;
@@ -103,7 +132,6 @@
       EXIT(XMLBufferReader.SaveToFile(ServerFilePath,Rec));
     END;
 
-    [Internal]
     PROCEDURE Download@13() Success : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -130,6 +158,15 @@
         AddAttribute('xmlns',NamespacePath)
       ELSE
         AddAttribute('xmlns:' + NamespacePrefix,NamespacePath);
+    END;
+
+    [External]
+    PROCEDURE AddProcessingInstruction@33(InstructionName@1000 : Text[250];InstructionValue@1001 : Text);
+    VAR
+      XMLBufferWriter@1002 : Codeunit 1235;
+    BEGIN
+      XMLBufferWriter.InsertProcessingInstruction(Rec,Rec,CountProcessingInstructions + 1,Depth + 1,InstructionName,InstructionValue);
+      GetParent;
     END;
 
     [External]
@@ -175,23 +212,23 @@
     END;
 
     [External]
-    PROCEDURE AddElement@5(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text[250]) ElementEntryNo : Integer;
+    PROCEDURE AddElement@5(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text) ElementEntryNo : Integer;
     BEGIN
       ElementEntryNo := AddGroupElement(ElementNameWithNamespace);
-      Value := ElementValue;
+      SetValueWithoutModifying(ElementValue);
       MODIFY(TRUE);
       GetParent;
     END;
 
     [External]
-    PROCEDURE AddLastElement@6(ElementNameWithNamespace@1001 : Text[250];ElementValue@1000 : Text[250]) ElementEntryNo : Integer;
+    PROCEDURE AddLastElement@6(ElementNameWithNamespace@1001 : Text[250];ElementValue@1000 : Text) ElementEntryNo : Integer;
     BEGIN
       ElementEntryNo := AddElement(ElementNameWithNamespace,ElementValue);
       GetParent;
     END;
 
     [External]
-    PROCEDURE AddNonEmptyElement@15(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text[250]) ElementEntryNo : Integer;
+    PROCEDURE AddNonEmptyElement@15(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text) ElementEntryNo : Integer;
     BEGIN
       IF ElementValue = '' THEN
         EXIT;
@@ -199,7 +236,7 @@
     END;
 
     [External]
-    PROCEDURE AddNonEmptyLastElement@17(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text[250]) ElementEntryNo : Integer;
+    PROCEDURE AddNonEmptyLastElement@17(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text) ElementEntryNo : Integer;
     BEGIN
       ElementEntryNo := AddNonEmptyElement(ElementNameWithNamespace,ElementValue);
       GetParent;
@@ -247,6 +284,25 @@
       SETRANGE(Type,Type::Attribute);
       NumAttributes := COUNT;
       SETVIEW(CurrentView);
+    END;
+
+    [External]
+    PROCEDURE CountProcessingInstructions@34() NumElements : Integer;
+    VAR
+      CurrentView@1000 : Text;
+    BEGIN
+      CurrentView := GETVIEW;
+      RESET;
+      SETRANGE("Parent Entry No.","Entry No.");
+      SETRANGE(Type,Type::"Processing Instruction");
+      NumElements := COUNT;
+      SETVIEW(CurrentView);
+    END;
+
+    [External]
+    PROCEDURE FindProcessingInstructions@1901(VAR TempXMLBuffer@1000 : TEMPORARY Record 1235) : Boolean;
+    BEGIN
+      EXIT(FindChildNodes(TempXMLBuffer,Type::"Processing Instruction",''));
     END;
 
     [External]
@@ -317,6 +373,42 @@
       IF NodeName <> '' THEN
         TempResultXMLBuffer.SETRANGE(Name,NodeName);
       EXIT(TempResultXMLBuffer.FINDSET);
+    END;
+
+    [External]
+    PROCEDURE GetValue@22() : Text;
+    VAR
+      TempBlob@1001 : Record 99008535;
+      CR@1002 : Text[1];
+    BEGIN
+      CALCFIELDS("Value BLOB");
+      IF NOT "Value BLOB".HASVALUE THEN
+        EXIT(Value);
+      CR[1] := 10;
+      TempBlob.Blob := "Value BLOB";
+      EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
+    END;
+
+    [External]
+    PROCEDURE SetValue@24(NewValue@1000 : Text);
+    BEGIN
+      SetValueWithoutModifying(NewValue);
+      MODIFY;
+    END;
+
+    [External]
+    PROCEDURE SetValueWithoutModifying@25(NewValue@1000 : Text);
+    VAR
+      TempBlob@1001 : Record 99008535;
+    BEGIN
+      CLEAR("Value BLOB");
+      Value := COPYSTR(NewValue,1,MAXSTRLEN(Value));
+      IF STRLEN(NewValue) <= MAXSTRLEN(Value) THEN
+        EXIT; // No need to store anything in the blob
+      IF NewValue = '' THEN
+        EXIT;
+      TempBlob.WriteAsText(NewValue,TEXTENCODING::Windows);
+      "Value BLOB" := TempBlob.Blob;
     END;
 
     BEGIN

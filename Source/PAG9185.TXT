@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,20 +27,20 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies a code. This field is intended only for internal use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code;
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
                            ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Language Code" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sprache der Kennzahlenbeschriftung an, die neben der y-Achse des generischen Diagramms angezeigt wird.;
                            ENU=Specifies the language of the measure caption that is shown next to the y-axis of the generic chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Language Name";
                 Editable=FALSE }
 
@@ -48,7 +48,7 @@
                 Name=Text;
                 ToolTipML=[DEU=Gibt die Caption an, die neben der y-Achse angezeigt wird, um die ausgewählte Einheit zu beschreiben.;
                            ENU=Specifies the caption that is shown next to the y-axis to describe the selected measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Caption }
 
   }

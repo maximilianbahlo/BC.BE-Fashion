@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -123,7 +123,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des im Feld "ID des auszuführenden Objekts" ausgewählten Objekts an.;
                            ENU=Specifies the name of the object that is selected in the Object ID to Run field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object Caption to Run";
                 Visible=false;
                 Style=Attention;
@@ -132,7 +132,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Textzeichenfolge an, die bei der Ausführung von der Aufgabenwarteschlange als Parameter verwendet wird.;
                            ENU=Specifies a text string that is used as a parameter by the job queue when it is run.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Parameter String";
                 Visible=FALSE }
 
@@ -161,14 +161,14 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann (Datum und Uhrzeit) der Aufgabenwarteschlangenposten abläuft. Nach diesem Zeitpunkt wird der Aufgabenwarteschlangenposten nicht mehr ausgeführt.;
                            ENU=Specifies the date and time when the job queue entry is to expire, after which the job queue entry will not be run.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Expiration Date/Time";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Aufgabenwarteschlangenkategorie an, zu der der Aufgabenwarteschlangenposten gehört. Wählen Sie das Feld aus, um einen Code in der Liste auszuwählen.;
                            ENU=Specifies the code of the job queue category to which the job queue entry belongs. Choose the field to select a code from the list.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Queue Category Code";
                 Visible=false }
 

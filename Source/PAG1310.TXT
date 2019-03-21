@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
                  BookingSync@1002 : Record 6702;
                  OCRServiceMgt@1000 : Codeunit 1294;
                  RoleCenterNotificationMgt@1001 : Codeunit 1430;
+                 ConfPersonalizationMgt@1003 : Codeunit 9170;
                BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -42,17 +43,13 @@
                  PrepareOnLoadDialog;
 
                  ShowBookings := BookingSync.IsSetup;
-                 ShowCamera := TRUE;
-                 ShowStartActivities := TRUE;
-                 ShowSalesActivities := TRUE;
-                 ShowPurchasesActivities := TRUE;
-                 ShowPaymentsActivities := TRUE;
-                 ShowIncomingDocuments := TRUE;
-                 ShowProductVideosActivities := TRUE;
                  ShowAwaitingIncomingDoc := OCRServiceMgt.OcrServiceIsEnable;
                  ShowIntercompanyActivities := TRUE;
+                 ShowProductVideosActivities := ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone;
+                 ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
 
                  RoleCenterNotificationMgt.ShowNotifications;
+                 ConfPersonalizationMgt.OnRoleCenterOpen;
                END;
 
     OnAfterGetRecord=VAR
@@ -92,78 +89,81 @@
                                  CueSetup.OpenCustomizePageForCurrentUser(CueRecordRef.NUMBER);
                                END;
                                 }
-      { 36      ;1   ;ActionGroup;
-                      Name=Show/Hide Activities;
-                      CaptionML=[DEU=Aktivitäten anzeigen/ausblenden;
-                                 ENU=Show/Hide Activities];
-                      Image=Answers }
-      { 37      ;2   ;Action    ;
-                      Name=[Sales ];
-                      CaptionML=[DEU=Verkauf;
-                                 ENU=Sales];
-                      ToolTipML=[DEU=Zeigen Sie die Liste laufender Verkaufsaufträge an.;
-                                 ENU=View the list of ongoing sales orders.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1329;
-                      Image=Sales }
-      { 38      ;2   ;Action    ;
-                      Name=Purchases;
-                      CaptionML=[DEU=Einkauf;
-                                 ENU=Purchases];
-                      ToolTipML=[DEU=Zeigen Sie die Liste laufender Bestellungen an.;
-                                 ENU=View the list of ongoing purchase orders.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1331;
-                      Image=Purchase }
-      { 39      ;2   ;Action    ;
-                      Name=Payments;
-                      CaptionML=[DEU=Zahlungen;
-                                 ENU=Payments];
-                      ToolTipML=[DEU=Legt den Betrag fest, der sich auf Zahlungen bezieht.;
-                                 ENU=Specifies the amount that relates to payments.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1332;
-                      Image=Payment }
-      { 41      ;2   ;Action    ;
-                      Name=Incoming Documents;
-                      CaptionML=[DEU=Eingehende Belege;
-                                 ENU=Incoming Documents];
-                      ToolTipML=[DEU=Die Liste der eingehenden Belege anzeigen, z. B. Kreditorenrechnungen in PDF oder als Bilddateien, damit Sie manuell oder automatisch Datensätze erstellen können, wie z. B. Einkaufsrechnungen. Die externen Dateien, die eingehende Belege darstellen, können in jeder Prozessphase angehängt werden, z. B. an gebuchte Belege und an die resultierenden Kreditoren-, Debitoren- und Sachposten.;
-                                 ENU=View the list of incoming documents, such as vendor invoices in PDF or as image files, that you can manually or automatically create document records, such as purchase invoices. The external files that represent incoming documents can be attached at any process stage, including to posted documents and to the resulting vendor, customer, and general ledger entries.];
-                      ApplicationArea=#Suite;
-                      RunObject=Codeunit 1333;
-                      Image=Documents }
-      { 53      ;2   ;Action    ;
-                      Name=User Tasks;
-                      CaptionML=[DEU=Benutzeraufgaben;
-                                 ENU=User Tasks];
-                      ToolTipML=[DEU=Den Stapel "Benutzeraufgabe" ein- oder ausblenden.;
-                                 ENU=Show or hide the User Task cue.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1347;
-                      Image=Task }
-      { 40      ;2   ;Action    ;
-                      Name=Start;
-                      CaptionML=[DEU=Start;
-                                 ENU=Start];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1328;
-                      Image=NewDocument }
-      { 45      ;2   ;Action    ;
-                      Name=Product Videos;
-                      CaptionML=[DEU=Produktvideos;
-                                 ENU=Product Videos];
-                      ToolTipML=[DEU=Liste der Produktvideos anzeigen.;
-                                 ENU=View the list of product videos.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 1345;
-                      Image=Filed }
     }
   }
   CONTROLS
   {
     { 1   ;0   ;Container ;
                 ContainerType=ContentArea }
+
+    { 36  ;1   ;Group     ;
+                CaptionML=[DEU=Intelligente Cloud;
+                           ENU=Intelligent Cloud];
+                Visible=ShowIntelligentCloud;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 37      ;    ;Action    ;
+                                  CaptionML=[DEU=Weitere Informationen;
+                                             ENU=Learn More];
+                                  ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
+                                             ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 4010;
+                                  Image=TileInfo;
+                                  RunPageMode=View }
+                  { 38      ;    ;Action    ;
+                                  Name=<Intelligent Cloud Insights>;
+                                  CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
+                                             ENU=Intelligent Cloud Insights];
+                                  ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
+                                             ENU=View your Intelligent Cloud insights.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileCloud;
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloud@1000 : Page 4010;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                           END;
+                                            }
+                }
+                 }
+
+    { 54  ;1   ;Group     ;
+                GroupType=CueGroup;
+                Layout=Wide }
+
+    { 88  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Umsätze im aktuellen Monat an.;
+                           ENU=Specifies the sum of sales in the current month.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales This Month";
+                DrillDownPageID=Sales Invoice List;
+                OnDrillDown=BEGIN
+                              ActivitiesMgt.DrillDownSalesThisMonth;
+                            END;
+                             }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe überfälliger Zahlungen von Debitoren an.;
+                           ENU=Specifies the sum of overdue payments from customers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Overdue Sales Invoice Amount";
+                OnDrillDown=BEGIN
+                              ActivitiesMgt.DrillDownCalcOverdueSalesInvoiceAmount;
+                            END;
+                             }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe überfälliger Zahlungen an Kreditoren an.;
+                           ENU=Specifies the sum of your overdue payments to vendors.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Overdue Purch. Invoice Amount";
+                OnDrillDown=BEGIN
+                              ActivitiesMgt.DrillDownOverduePurchaseInvoiceAmount;
+                            END;
+                             }
 
     { 35  ;1   ;Group     ;
                 Name=Welcome;
@@ -177,8 +177,8 @@
                                   Name=GettingStartedTile;
                                   CaptionML=[DEU=Zurück zu den ersten Schritten;
                                              ENU=Return to Getting Started];
-                                  ToolTipML=[DEU=Erhalten Sie Informationen zu den ersten Schritten mit Dynamics NAV.;
-                                             ENU=Learn how to get started with Dynamics NAV.];
+                                  ToolTipML=[DEU=Erhalten Sie Informationen zu den ersten Schritten mit Dynamics 365.;
+                                             ENU=Learn how to get started with Dynamics 365.];
                                   ApplicationArea=#Basic,#Suite;
                                   Image=TileVideo;
                                   OnAction=BEGIN
@@ -191,12 +191,11 @@
     { 10  ;1   ;Group     ;
                 CaptionML=[DEU=Laufender Verkauf;
                            ENU=Ongoing Sales];
-                Visible=ShowSalesActivities;
                 GroupType=CueGroup }
 
     { 13  ;2   ;Field     ;
-                CaptionML=[DEU=Angebote;
-                           ENU=Quotes];
+                CaptionML=[DEU=Verkaufsangebote;
+                           ENU=Sales Quotes];
                 ToolTipML=[DEU=Gibt Verkaufsangebote an, die noch nicht in Rechnungen oder Bestellungen konvertiert wurden.;
                            ENU=Specifies sales quotes that have not yet been converted to invoices or orders.];
                 ApplicationArea=#Basic,#Suite;
@@ -204,8 +203,8 @@
                 DrillDownPageID=Sales Quotes }
 
     { 20  ;2   ;Field     ;
-                CaptionML=[DEU=Aufträge;
-                           ENU=Orders];
+                CaptionML=[DEU=Verkaufsaufträge;
+                           ENU=Sales Orders];
                 ToolTipML=[DEU=Gibt Verkaufsaufträge an, die noch nicht oder nur zum Teil gebucht wurden.;
                            ENU=Specifies sales orders that are not yet posted or only partially posted.];
                 ApplicationArea=#Basic,#Suite;
@@ -213,24 +212,13 @@
                 DrillDownPageID=Sales Order List }
 
     { 2   ;2   ;Field     ;
-                CaptionML=[DEU=Rechnungen;
-                           ENU=Invoices];
+                CaptionML=[DEU=Verkaufsrechnungen;
+                           ENU=Sales Invoices];
                 ToolTipML=[DEU=Gibt Verkaufsrechnungen an, die noch nicht oder nur zum Teil gebucht wurden.;
                            ENU=Specifies sales invoices that are not yet posted or only partially posted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ongoing Sales Invoices";
                 DrillDownPageID=Sales Invoice List }
-
-    { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Umsätze im aktuellen Monat an.;
-                           ENU=Specifies the sum of sales in the current month.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales This Month";
-                DrillDownPageID=Sales Invoice List;
-                OnDrillDown=BEGIN
-                              ActivitiesMgt.DrillDownSalesThisMonth;
-                            END;
-                             }
 
     { 46  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
@@ -267,9 +255,8 @@
                 DrillDownPageID=Posted Sales Credit Memos }
 
     { 9   ;1   ;Group     ;
-                CaptionML=[DEU=Einkauf;
-                           ENU=Purchases];
-                Visible=ShowPurchasesActivities;
+                CaptionML=[DEU=Laufende Einkäufe;
+                           ENU=Ongoing Purchases];
                 GroupType=CueGroup }
 
     { 42  ;2   ;Field     ;
@@ -285,16 +272,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ongoing Purchase Invoices";
                 DrillDownPageID=Purchase Invoices }
-
-    { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe überfälliger Zahlungen an Kreditoren an.;
-                           ENU=Specifies the sum of your overdue payments to vendors.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Overdue Purch. Invoice Amount";
-                OnDrillDown=BEGIN
-                              ActivitiesMgt.DrillDownOverduePurchaseInvoiceAmount;
-                            END;
-                             }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Zahlungen an Kreditoren an, die nächste Woche fällig sind.;
@@ -340,18 +317,7 @@
     { 12  ;1   ;Group     ;
                 CaptionML=[DEU=Zahlungen;
                            ENU=Payments];
-                Visible=ShowPaymentsActivities;
                 GroupType=CueGroup }
-
-    { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe überfälliger Zahlungen von Debitoren an.;
-                           ENU=Specifies the sum of overdue payments from customers.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Overdue Sales Invoice Amount";
-                OnDrillDown=BEGIN
-                              ActivitiesMgt.DrillDownCalcOverdueSalesInvoiceAmount;
-                            END;
-                             }
 
     { 29  ;2   ;Field     ;
                 CaptionML=[DEU=Nicht verarbeitete Zahlungen;
@@ -372,10 +338,16 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Average Collection Days" }
 
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Rechnungen von Ihren Kreditoren an, die noch nicht bezahlt wurden.;
+                           ENU=Specifies the number of invoices from your vendors that have not been paid yet.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Outstanding Vendor Invoices" }
+
     { 33  ;1   ;Group     ;
                 CaptionML=[DEU=Kamera;
                            ENU=Camera];
-                Visible=ShowCamera;
+                Visible=HasCamera;
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
@@ -388,7 +360,7 @@
                                   ApplicationArea=#Suite;
                                   Image=TileCamera;
                                   OnAction=VAR
-                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                            BEGIN
                                              IF NOT HasCamera THEN
                                                EXIT;
@@ -404,7 +376,6 @@
     { 34  ;1   ;Group     ;
                 CaptionML=[DEU=Eingehende Dokumente;
                            ENU=Incoming Documents];
-                Visible=ShowIncomingDocuments;
                 GroupType=CueGroup }
 
     { 30  ;2   ;Field     ;
@@ -433,7 +404,6 @@
     { 50  ;1   ;Group     ;
                 CaptionML=[DEU=Meine Benutzeraufgaben;
                            ENU=My User Tasks];
-                Visible=ShowUserTaskActivities;
                 GroupType=CueGroup }
 
     { 51  ;2   ;Field     ;
@@ -449,11 +419,11 @@
     { 14  ;1   ;Group     ;
                 CaptionML=[DEU=Start;
                            ENU=Start];
-                Visible=ShowStartActivities;
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
                   { 15      ;    ;Action    ;
+                                  AccessByPermission=TableData 36=IMD;
                                   CaptionML=[DEU=Verkaufsangebot;
                                              ENU=Sales Quote];
                                   ToolTipML=[DEU=Bietet einem Debitor Artikel oder Dienste an.;
@@ -463,7 +433,8 @@
                                   Image=TileNew;
                                   RunPageMode=Create }
                   { 31      ;    ;Action    ;
-                                  CaptionML=[DEU=Auftrag;
+                                  AccessByPermission=TableData 36=IMD;
+                                  CaptionML=[DEU=Verkaufsauftrag;
                                              ENU=Sales Order];
                                   ToolTipML=[DEU=Erstellt einen neuen Auftrag für Artikel oder Dienste, die eine Teilbuchung oder Auftragsbestätigung erfordern.;
                                              ENU=Create a new sales order for items or services that require partial posting or order confirmation.];
@@ -472,6 +443,7 @@
                                   Image=TileNew;
                                   RunPageMode=Create }
                   { 16      ;    ;Action    ;
+                                  AccessByPermission=TableData 36=IMD;
                                   CaptionML=[DEU=Verkaufsrechnung;
                                              ENU=Sales Invoice];
                                   ToolTipML=[DEU=Erstellt eine neue Rechnung für Verkäufe von Artikeln oder Diensten. Rechnungsmengen können nicht teilweise gebucht werden.;
@@ -481,6 +453,7 @@
                                   Image=TileNew;
                                   RunPageMode=Create }
                   { 22      ;    ;Action    ;
+                                  AccessByPermission=TableData 38=IMD;
                                   CaptionML=[DEU=Einkaufsrechnung;
                                              ENU=Purchase Invoice];
                                   ToolTipML=[DEU=Erstellt eine neue Einkaufsrechnung für Artikel oder Dienste.;
@@ -490,6 +463,7 @@
                                   Image=TileNew;
                                   RunPageMode=Create }
                   { 100     ;    ;Action    ;
+                                  AccessByPermission=TableData 36=IMD;
                                   CaptionML=[DEU=Verkaufsreklamation;
                                              ENU=Sales Return Order];
                                   ToolTipML=[DEU=Erstellt eine neue Verkaufsreklamation für Artikel oder Dienstleistungen.;
@@ -572,26 +546,21 @@
       CueSetup@1005 : Codeunit 9701;
       O365GettingStartedMgt@1004 : Codeunit 1309;
       ClientTypeManagement@1023 : Codeunit 4;
-      CameraProvider@1007 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
-      UserTours@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
-      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      PermissionManager@1099 : Codeunit 9002;
+      CameraProvider@1007 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      UserTours@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       HasCamera@1008 : Boolean;
       ShowBookings@1020 : Boolean;
-      ShowCamera@1003 : Boolean;
       ShowDocumentsPendingDocExchService@1006 : Boolean;
-      ShowStartActivities@1010 : Boolean;
-      ShowIncomingDocuments@1011 : Boolean;
-      ShowPaymentsActivities@1012 : Boolean;
-      ShowPurchasesActivities@1013 : Boolean;
-      ShowSalesActivities@1014 : Boolean;
       ShowAwaitingIncomingDoc@1015 : Boolean;
-      ShowProductVideosActivities@1019 : Boolean;
       ShowIntercompanyActivities@1021 : Boolean;
+      ShowProductVideosActivities@1019 : Boolean;
+      ShowIntelligentCloud@1003 : Boolean;
       TileGettingStartedVisible@1000 : Boolean;
       ReplayGettingStartedVisible@1016 : Boolean;
       HideNpsDialog@1017 : Boolean;
       WhatIsNewTourVisible@1018 : Boolean;
-      ShowUserTaskActivities@1022 : Boolean;
 
     LOCAL PROCEDURE CalculateCueFieldValues@6();
     BEGIN
@@ -610,24 +579,8 @@
     END;
 
     LOCAL PROCEDURE SetActivityGroupVisibility@12();
-    VAR
-      StartActivitiesMgt@1001 : Codeunit 1328;
-      SalesActivitiesMgt@1002 : Codeunit 1329;
-      PurchasesActivitiesMgt@1003 : Codeunit 1331;
-      PaymentsActivitiesMgt@1004 : Codeunit 1332;
-      IncDocActivitiesMgt@1005 : Codeunit 1333;
-      ProductVideosActivitiesMgt@1000 : Codeunit 1345;
-      UserTaskActivitiesMgt@1006 : Codeunit 1347;
     BEGIN
-      ShowStartActivities := StartActivitiesMgt.IsActivitiesVisible;
-      ShowSalesActivities := SalesActivitiesMgt.IsActivitiesVisible;
-      ShowPurchasesActivities := PurchasesActivitiesMgt.IsActivitiesVisible;
-      ShowPaymentsActivities := PaymentsActivitiesMgt.IsActivitiesVisible;
-      ShowIncomingDocuments := IncDocActivitiesMgt.IsActivitiesVisible;
-      ShowProductVideosActivities := ProductVideosActivitiesMgt.IsActivitiesVisible;
-      ShowCamera := HasCamera AND ShowIncomingDocuments;
       ShowIntercompanyActivities := ("IC Inbox Transactions" <> 0) OR ("IC Outbox Transactions" <> 0);
-      ShowUserTaskActivities := UserTaskActivitiesMgt.IsActivitiesVisible;
     END;
 
     LOCAL PROCEDURE StartWhatIsNewTour@45(hasTourCompleted@1000 : Boolean);
@@ -640,7 +593,7 @@
       IF O365UserTours.AlreadyCompleted(TourID) THEN
         EXIT;
 
-      IF NOT hasTourCompleted THEN BEGIN
+      IF (NOT hasTourCompleted) AND (NOT PermissionManager.IsPreview) THEN BEGIN
         UserTours.StartUserTour(TourID);
         WhatIsNewTourVisible := TRUE;
         EXIT;

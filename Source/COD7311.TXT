@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,8 @@
         WhseWkshLine."Whse. Document No." := "No.";
         WhseWkshLine."Whse. Document Line No." := "Line No.";
       END;
+
+      OnAfterTransferFromWhseShptLine(WhseWkshLine,WhseWkshTemplateName,WhseWkshName,WhseShptLine);
     END;
 
     [External]
@@ -170,6 +172,7 @@
           WhseWkshLine."To Zone Code" := Bin."Zone Code";
         END;
       END;
+      OnAfterFromProdOrderCompLineCreateWhseWkshLine(WhseWkshLine,ProdOrderCompLine);
       IF CreateWhseWkshLine(WhseWkshLine) THEN
         EXIT(TRUE);
     END;
@@ -311,6 +314,8 @@
         WhseWkshLine."Whse. Document Type" := WhseWkshLine."Whse. Document Type"::Receipt;
         WhseWkshLine."Whse. Document No." := "No.";
         WhseWkshLine."Whse. Document Line No." := "Line No.";
+
+        OnAfterFromWhseRcptLineCreateWhseWkshLine(WhseWkshLine,PostedWhseRcptLine);
       END;
       IF CreateWhseWkshLine(WhseWkshLine) THEN
         EXIT(TRUE);
@@ -399,7 +404,22 @@
     LOCAL PROCEDURE AdjustQtyToHandle@14(VAR WhseWkshLine@1000 : Record 7326);
     BEGIN
       WITH WhseWkshLine DO
-        CalcReservedNotFromILEQty(CalcAvailableQtyBase(TRUE),"Qty. to Handle","Qty. to Handle (Base)");
+        CalcReservedNotFromILEQty(CalcAvailableQtyBase,"Qty. to Handle","Qty. to Handle (Base)");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromWhseShptLine@11(VAR WhseWorksheetLine@1000 : Record 7326;WhseWkshTemplateName@1002 : Code[10];WhseWkshName@1003 : Code[10];WhseShipmentLine@1001 : Record 7321);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromProdOrderCompLineCreateWhseWkshLine@13(VAR WhseWorksheetLine@1000 : Record 7326;ProdOrderComponent@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromWhseRcptLineCreateWhseWkshLine@16(VAR WhseWorksheetLine@1000 : Record 7326;PostedWhseReceiptLine@1001 : Record 7319);
+    BEGIN
     END;
 
     BEGIN

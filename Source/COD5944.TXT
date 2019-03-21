@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,10 @@
         ToServContractHeader."Last Invoice Date" := ToServContractHeader."Starting Date";
         ToServContractHeader.VALIDATE("Last Invoice Period End",InvoiceTo);
       END;
+      OnBeforeToServContractHeaderInsert(ToServContractHeader,FromServContractHeader);
       ToServContractHeader.INSERT;
+      OnAfterToServContractHeaderInsert(ToServContractHeader,FromServContractHeader);
+
       IF ServMgtSetup."Register Contract Changes" THEN
         ContractChangeLog.LogContractChange(
           ToServContractHeader."Contract No.",0,ToServContractHeader.FIELDCAPTION(Status),0,
@@ -132,7 +135,9 @@
           ToServContractLine."Contract No." := FromServContractLine."Contract No.";
           ToServContractLine."Contract Status" := FromServContractLine."Contract Status"::Signed;
           ToServContractLine.SuspendStatusCheck(TRUE);
+          OnBeforeToServContractLineInsert(ToServContractLine,FromServContractLine);
           ToServContractLine.INSERT(TRUE);
+          OnAfterToServContractLineInsert(ToServContractLine,FromServContractLine);
           CLEAR(ServLogMgt);
           WPostLine := WPostLine + 1;
           Window.UPDATE(2,WPostLine);
@@ -285,7 +290,6 @@
           MESSAGE(Text016,ServHeaderNo);
     END;
 
-    [Internal]
     PROCEDURE AddendumToContract@4(ServContractHeader@1000 : Record 5965);
     VAR
       Currency@1001 : Record 4;
@@ -932,6 +936,26 @@
           IF ToContractServDisc.INSERT THEN;
           FromContractServDisc.DELETE;
         UNTIL FromContractServDisc.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterToServContractHeaderInsert@11(VAR ToServiceContractHeader@1000 : Record 5965;FromServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterToServContractLineInsert@17(VAR ToServiceContractLine@1000 : Record 5964;FromServiceContractLine@1001 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToServContractHeaderInsert@12(VAR ToServiceContractHeader@1000 : Record 5965;FromServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToServContractLineInsert@16(VAR ToServiceContractLine@1000 : Record 5964;FromServiceContractLine@1001 : Record 5964);
+    BEGIN
     END;
 
     [Integration]

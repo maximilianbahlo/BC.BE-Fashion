@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
 
     OnOpenPage=BEGIN
                  RESET;
+                 SetConrolVisibility;
 
                  IF "Entry No." <> 0 THEN BEGIN
                    CreateVendLedgEntry := Rec;
@@ -50,8 +51,6 @@
                  END;
 
                  MARKEDONLY(TRUE);
-
-                 ShowAmounts;
                END;
 
     ActionList=ACTIONS
@@ -69,7 +68,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -147,21 +146,21 @@
     { 83  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 81  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
 
     { 79  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Einkäufer dem Kreditor zugewiesen ist.;
                            ENU=Specifies which purchaser is assigned to the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Purchaser Code";
                 Visible=FALSE }
 
@@ -198,9 +197,6 @@
                 SourceExpr="Credit Amount";
                 Visible=DebitCreditVisible }
 
-    { 5157803;2;Field     ;
-                SourceExpr="Remaining Amount" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, mit dem der Posten endgültig ausgeglichen (d. h. geschlossen) wurde.;
                            ENU=Specifies the amount that the entry was finally applied to (closed) with.];
@@ -224,21 +220,21 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
@@ -311,7 +307,7 @@
         UNTIL DtldVendLedgEntry1.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE ShowAmounts@8();
+    LOCAL PROCEDURE SetConrolVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN
@@ -321,16 +317,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.09.15   Extended Application
-                      - New Field Remaining Amount
-      -----------------------------------------------------
-    }
     END.
   }
 }

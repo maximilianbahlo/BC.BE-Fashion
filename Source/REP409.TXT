@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Eink.-Reserv.-Verfügbarkeit;
                ENU=Purchase Reservation Avail.];
+    ApplicationArea=#Reservation;
     OnPreReport=BEGIN
                   ShowReservationEntries2 := ShowReservationEntries;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -277,7 +279,7 @@
                              ENU=Show Purchase Lines];
                   ToolTipML=[DEU=Gibt an, ob der Bericht eine Zeile für jede Einkaufszeile enthalten soll. Wenn Sie das Kontrollkästchen nicht aktivieren, umfasst der Bericht eine Zeile für jeden Beleg.;
                              ENU=Specifies if you want the report to include a line for each purchase line. If you do not place a check mark in the check box, the report will include one line for each document.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Reservation;
                   SourceExpr=ShowPurchLines;
                   OnValidate=BEGIN
                                IF NOT ShowPurchLines THEN
@@ -291,7 +293,7 @@
                              ENU=Show Reservation Entries];
                   ToolTipML=[DEU=Gibt an, ob der Bericht Reservierungsposten enthalten soll. Der Reservierungsposten wird unter der Zeile ausgedruckt, für die die Artikel reserviert wurden. Sie können diese Option nur aktivieren, wenn Sie auch das Kontrollkästchen "Einkaufszeilen anzeigen" aktiviert haben.;
                              ENU=Specifies if you want the report to include reservation entries. The reservation entry will be printed below the line for which the items have been reserved. You can only check this option if you have also placed a check mark in the Show Purchase Lines check box.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Reservation;
                   SourceExpr=ShowReservationEntries;
                   OnValidate=BEGIN
                                IF ShowReservationEntries AND NOT ShowPurchLines THEN
@@ -305,7 +307,7 @@
                              ENU=Modify Qty. to Receive in Order Lines];
                   ToolTipML=[DEU=Gibt an, ob das Programm die zur Lieferung verfügbare Menge in das Feld "Menge akt. Lieferung" in den Einkaufszeilen eingeben soll. (Das Feld "Menge akt. Lieferung" enthält die zu liefernde Menge in Einkaufsgutschriften oder negativen Bestellzeilen.);
                              ENU=Specifies if you want the program to enter the quantity that is available for shipment in the Qty. to Receive field on the purchase lines. (The Qty. to Receive field contains the quantity to ship on purchase credit memos or negative purchase order lines.)];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Reservation;
                   SourceExpr=ModifyQtyToShip;
                   MultiLine=Yes }
 

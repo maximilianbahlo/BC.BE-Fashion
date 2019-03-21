@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -82,7 +82,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel in der Zeile geliefert wurden.;
                            ENU=Specifies the code of the location from which the items on the line were shipped.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
@@ -116,20 +116,8 @@
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Size }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels in der Zeile an.;

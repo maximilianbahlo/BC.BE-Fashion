@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -142,7 +142,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort an, an dem die Besprechung stattfindet.;
                            ENU=Specifies the location where the meeting will take place.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Location;
                 Editable=FALSE }
 
@@ -176,7 +176,7 @@
 
     { 29  ;1   ;Part      ;
                 Name=AttendeeSubform;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageView=SORTING(To-do No.,Line No.);
                 SubPageLink=To-do No.=FIELD(Organizer To-do No.);
                 PagePartID=Page5197;

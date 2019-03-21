@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
                ERROR(Text003);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Fragenbereich konfigurieren;
                ENU=Config. Question Area];
     LookupPageID=Page8613;
@@ -53,11 +54,11 @@
                                                                   ConfigQuestion.SETRANGE("Questionnaire Code","Questionnaire Code");
                                                                   ConfigQuestion.SETRANGE("Question Area Code",Code);
                                                                   IF NOT ConfigQuestion.ISEMPTY THEN
-                                                                    ERROR(STRSUBSTNO(Text000,Code));
+                                                                    ERROR(Text000,Code);
                                                                   ConfigQuestionArea.SETRANGE("Questionnaire Code","Questionnaire Code");
                                                                   ConfigQuestionArea.SETRANGE("Table ID","Table ID");
                                                                   IF NOT ConfigQuestionArea.ISEMPTY THEN
-                                                                    ERROR(STRSUBSTNO(Text001,"Table ID"));
+                                                                    ERROR(Text001,"Table ID");
                                                                 END;
                                                                 CALCFIELDS("Table Name","Table Caption");
                                                               END;

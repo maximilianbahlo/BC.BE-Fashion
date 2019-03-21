@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN11.00,IC;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -35,19 +35,27 @@
       PurchSetup@1000 : Record 312;
       PurchPostViaJobQueue@1001 : Codeunit 98;
       HideDialog@1003 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
       HideDialog := FALSE;
+      IsHandled := FALSE;
+      OnBeforeConfirmPost(PurchaseHeader,HideDialog,IsHandled);
+      IF  IsHandled THEN
+        EXIT;
 
-      OnBeforeConfirmPost(PurchaseHeader,HideDialog);
       IF NOT HideDialog THEN
         IF NOT ConfirmPost(PurchaseHeader) THEN
           EXIT;
 
+      OnAfterConfirmPost(PurchaseHeader);
+
       PurchSetup.GET;
       IF PurchSetup."Post with Job Queue" THEN
         PurchPostViaJobQueue.EnqueuePurchDoc(PurchaseHeader)
-      ELSE
+      ELSE BEGIN
+        OnBeforeRunPurchPost(PurchaseHeader);
         CODEUNIT.RUN(CODEUNIT::"Purch.-Post",PurchaseHeader);
+      END;
 
       OnAfterPost(PurchaseHeader);
     END;
@@ -68,21 +76,11 @@
             END;
           "Document Type"::"Return Order":
             BEGIN
-              // Fashion IC...
-              IF "Buy-from IC Partner Code" <> '' THEN BEGIN
-                IF NOT CONFIRM(PostConfirmQst,FALSE,"Document Type") THEN
-                  EXIT;
-
-                Ship := TRUE;
-                Invoice := FALSE;
-              END ELSE BEGIN
-              // ...Fashion IC
-                Selection := STRMENU(ShipInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;  // Fashion
+              Selection := STRMENU(ShipInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
             END
           ELSE
             IF NOT CONFIRM(PostConfirmQst,FALSE,FORMAT("Document Type")) THEN
@@ -108,6 +106,11 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterConfirmPost@7(PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
     [EventSubscriber(Codeunit,19,OnRunPreview)]
     LOCAL PROCEDURE OnRunPreview@3(VAR Result@1000 : Boolean;Subscriber@1001 : Variant;RecVar@1002 : Variant);
     VAR
@@ -125,14 +128,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmPost@6(VAR PurchaseHeader@1000 : Record 38;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmPost@6(VAR PurchaseHeader@1000 : Record 38;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRunPurchPost@8(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

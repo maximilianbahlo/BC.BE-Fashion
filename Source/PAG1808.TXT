@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Datenmigration;
                ENU=Data Migration];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table1800;
     PageType=NavigatePage;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
     ShowFilter=No;
     OnInit=BEGIN
@@ -284,8 +286,8 @@
 
     { 19  ;2   ;Part      ;
                 Name=DataMigrationEntities;
-                CaptionML=[DEU=Wählen Sie die zu migrierenden Daten aus;
-                           ENU=Choose the data to migrate];
+                CaptionML=[DEU=Daten bereit zur Migration;
+                           ENU=Data is ready for migration];
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page1810;
                 PartType=Page }

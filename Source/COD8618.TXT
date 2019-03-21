@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,17 +20,18 @@
       FileMgt@1003 : Codeunit 419;
       ConfigProgressBar@1004 : Codeunit 8615;
       ConfigValidateMgt@1021 : Codeunit 8617;
-      TypeHelper@1027 : Codeunit 10;
       CannotCreateXmlSchemaErr@1016 : TextConst 'DEU=Fehler beim Erstellen des XML-Schemas.;ENU=Could not create XML Schema.';
       CreatingExcelMsg@1011 : TextConst 'DEU=Excel-Arbeitsblatt wird erstellt...;ENU=Creating Excel worksheet';
-      WrkbkReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
-      WrkbkWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
-      WrkShtWriter@1007 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      OpenXMLManagement@1023 : Codeunit 6223;
+      TypeHelper@1027 : Codeunit 10;
+      WrkbkReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
+      WrkbkWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
+      WrkShtWriter@1007 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
       Worksheet@1025 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Worksheet";
       Workbook@1026 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Workbook";
       WorkBookPart@1030 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.WorkbookPart";
       CreateWrkBkFailedErr@1033 : TextConst 'DEU=Die Excel-Tabelle konnte nicht erstellt werden.;ENU=Could not create the Excel workbook.';
-      WrkShtHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetHelper";
+      WrkShtHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetHelper";
       DataSet@1038 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataSet";
       DataTable@1037 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataTable";
       DataColumn@1040 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataColumn";
@@ -51,7 +52,7 @@
       ImportFromExcelTxt@1022 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
       FileOnServer@1024 : Boolean;
 
-    [Internal]
+    [External]
     PROCEDURE ExportExcelFromConfig@19(VAR ConfigLine@1006 : Record 8622) : Text;
     VAR
       ConfigPackageTable@1005 : Record 8613;
@@ -76,7 +77,7 @@
       EXIT(FileName);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ExportExcelFromPackage@20(ConfigPackage@1000 : Record 8623) : Boolean;
     VAR
       ConfigPackageTable@1006 : Record 8613;
@@ -86,7 +87,7 @@
       EXIT(ExportExcel(FileName,ConfigPackageTable,FALSE,FALSE));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ExportExcelFromTables@3(VAR ConfigPackageTable@1000 : Record 8613) : Boolean;
     VAR
       FileName@1001 : Text;
@@ -94,7 +95,7 @@
       EXIT(ExportExcel(FileName,ConfigPackageTable,FALSE,FALSE));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ExportExcelTemplateFromTables@21(VAR ConfigPackageTable@1000 : Record 8613) : Boolean;
     VAR
       FileName@1001 : Text;
@@ -102,7 +103,7 @@
       EXIT(ExportExcel(FileName,ConfigPackageTable,FALSE,TRUE));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ExportExcel@13(VAR FileName@1025 : Text;VAR ConfigPackageTable@1001 : Record 8613;ExportFromWksht@1010 : Boolean;SkipData@1002 : Boolean) : Boolean;
     VAR
       TempBlob@1007 : Record 99008535;
@@ -114,19 +115,21 @@
       XmlTextWriter@1015 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlTextWriter";
       FileMode@1014 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileMode";
       Encoding@1011 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+      Caption@1006 : Text;
+      RootElementName@1003 : Text;
       TempSetupDataFileName@1000 : Text;
       TempSchemaFileName@1004 : Text;
       DataTableCounter@1012 : Integer;
     BEGIN
       OnBeforeExportExcel(ConfigPackageTable);
 
-      TempSchemaFileName := CreateSchemaFile(ConfigPackageTable);
+      TempSchemaFileName := CreateSchemaFile(ConfigPackageTable,RootElementName);
       TempSetupDataFileName := BuildDataSetForPackageTable(ExportFromWksht,ConfigPackageTable);
 
       CreateBook(TempBlob);
       WrkShtHelper := WrkShtHelper.WorksheetHelper(WrkbkWriter.FirstWorksheet.Worksheet);
-      ImportSchema(WrkbkWriter,TempSchemaFileName,1);
-      CreateSchemaConnection(WrkbkWriter,TempSetupDataFileName);
+      OpenXMLManagement.ImportSchema(WrkbkWriter,TempSchemaFileName,1,RootElementName);
+      OpenXMLManagement.CreateSchemaConnection(WrkbkWriter,TempSetupDataFileName);
 
       DataTableCounter := 1;
 
@@ -147,11 +150,12 @@
             ConfigProgressBar.Update(ConfigPackageTable."Table Caption");
 
           // Initialize WorkSheetWriter
+          Caption := DELCHR(ConfigPackageTable."Table Caption",'=','/');
           IF id < 1 THEN BEGIN
             WrkShtWriter := WrkbkWriter.FirstWorksheet;
-            WrkShtWriter.Name := DELCHR(ConfigPackageTable."Table Caption",'=','/');
+            WrkShtWriter.Name := Caption;
           END ELSE
-            WrkShtWriter := WrkbkWriter.AddWorksheet(ConfigPackageTable."Table Caption");
+            WrkShtWriter := WrkbkWriter.AddWorksheet(GetExcelWorksheetName(Caption,FORMAT(ConfigPackageTable."Table ID")));
           Worksheet := WrkShtWriter.Worksheet;
 
           // Add and initialize SingleCellTable part
@@ -160,11 +164,11 @@
           Worksheet.WorksheetPart.SingleCellTablePart.SingleXmlCells := SingleXMLCells;
           id += 3;
 
-          AddAndInitializeCommentsPart(VmlDrawingPart);
+          OpenXMLManagement.AddAndInitializeCommentsPart(WrkShtWriter,VmlDrawingPart);
           AddPackageAndTableInformation(ConfigPackageTable,SingleXMLCells);
           AddAndInitializeTableDefinitionPart(ConfigPackageTable,ExportFromWksht,DataTableCounter,TableDefinitionPart,SkipData);
           IF NOT SkipData THEN
-            CopyDataToExcelTable;
+            OpenXMLManagement.CopyDataToExcelTable(WrkShtWriter,DataTable);
 
           DataTableCounter += 2;
           TableParts := WrkShtWriter.CreateTableParts(1);
@@ -186,7 +190,7 @@
       FILE.ERASE(TempSchemaFileName);
       FILE.ERASE(TempSetupDataFileName);
 
-      CleanMapInfo(WrkbkWriter.Workbook.WorkbookPart.CustomXmlMappingsPart.MapInfo);
+      OpenXMLManagement.CleanMapInfo(WrkbkWriter.Workbook.WorkbookPart.CustomXmlMappingsPart.MapInfo);
       WrkbkWriter.Workbook.Save;
       WrkbkWriter.Close;
       ClearOpenXmlVariables;
@@ -206,7 +210,7 @@
       EXIT(FileName <> '');
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ImportExcelFromConfig@16(ConfigLine@1000 : Record 8622);
     VAR
       TempBlob@1001 : Record 99008535;
@@ -219,7 +223,7 @@
         ImportExcel(TempBlob);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ImportExcelFromPackage@18() : Boolean;
     VAR
       TempBlob@1002 : Record 99008535;
@@ -229,15 +233,15 @@
       EXIT(FALSE)
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ImportExcel@24(VAR TempBlob@1000 : Record 99008535) Imported : Boolean;
     VAR
       TempXMLBuffer@1012 : TEMPORARY Record 1235;
-      WrkShtReader@1010 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
+      WrkShtReader@1010 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
       DataRow@1006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
       DataRow2@1025 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
       Enumerator@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      CellData@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
+      CellData@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
       WorkBookPart@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.WorkbookPart";
       Type@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type";
       InStream@1009 : InStream;
@@ -257,7 +261,7 @@
       TempBlob.Blob.CREATEINSTREAM(InStream);
       WrkbkReader := WrkbkReader.Open(InStream);
       WorkBookPart := WrkbkReader.Workbook.WorkbookPart;
-      XMLSchemaDataFile := ExtractXMLSchema(WorkBookPart);
+      XMLSchemaDataFile := OpenXMLManagement.ExtractXMLSchema(WorkBookPart);
 
       WrkSheetId := WrkbkReader.FirstSheetId;
       SheetCount := WorkBookPart.Workbook.Sheets.ChildElements.Count + WrkSheetId;
@@ -369,7 +373,8 @@
       CLEAR(WrkShtHelper);
     END;
 
-    LOCAL PROCEDURE CreateBook@27(VAR TempBlob@1000 : Record 99008535);
+    [External]
+    PROCEDURE CreateBook@27(VAR TempBlob@1000 : Record 99008535);
     VAR
       InStream@1001 : InStream;
     BEGIN
@@ -383,230 +388,12 @@
     END;
 
     [External]
-    PROCEDURE GetXLColumnID@14(ColumnNo@1003 : Integer) : Text[10];
-    VAR
-      ExcelBuf@1000 : Record 370;
-    BEGIN
-      ExcelBuf.INIT;
-      ExcelBuf.VALIDATE("Column No.",ColumnNo);
-      EXIT(ExcelBuf.xlColID);
-    END;
-
-    [External]
     PROCEDURE SetHideDialog@1(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
     END;
 
-    LOCAL PROCEDURE AddWorkSheetAuthor@11(Comments@1003 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Comments";AuthorText@1002 : Text);
-    VAR
-      Author@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Author";
-      Authors@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Authors";
-    BEGIN
-      Authors := Authors.Authors;
-      WrkShtHelper.AppendElementToOpenXmlElement(Comments,Authors);
-      Author := Author.Author;
-      Author.Text := AuthorText;
-      WrkShtHelper.AppendElementToOpenXmlElement(Authors,Author);
-    END;
-
-    LOCAL PROCEDURE ImportSchema@5(VAR WrkbkWriter@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";SchemaFileName@1001 : Text;MapId@1009 : BigInteger);
-    VAR
-      CustomXMLMappingsPart@1003 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.CustomXmlMappingsPart";
-      MapInfo@1004 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.MapInfo";
-      Schema@1005 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Schema";
-      StreamReader@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
-      OpenXmlUnknownElement@1008 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.OpenXmlUnknownElement";
-      Map@1002 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Map";
-      DataBinding@1013 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.DataBinding";
-      UInt32Value@1010 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.UInt32Value";
-      StringValue@1011 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.StringValue";
-      BooleanValue@1012 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.BooleanValue";
-      StreamText@1007 : Text;
-    BEGIN
-      StreamReader := StreamReader.StreamReader(SchemaFileName);
-      StreamReader.ReadLine;
-      StreamText := StreamReader.ReadToEnd;
-      StreamReader.Close;
-      OpenXmlUnknownElement := OpenXmlUnknownElement.CreateOpenXmlUnknownElement(StreamText);
-
-      Schema := WrkbkWriter.CreateSchemaFromOpenXmlUnknown(OpenXmlUnknownElement);
-      Schema.Id := StringValue.StringValue('Schema1');
-
-      MapInfo := MapInfo.MapInfo;
-      MapInfo.SelectionNamespaces := StringValue.StringValue('');
-      WrkShtHelper.AppendElementToOpenXmlElement(MapInfo,Schema);
-      Map := Map.Map;
-      UInt32Value := UInt32Value.UInt32Value;
-      UInt32Value.Value := MapId;
-      Map.ID := UInt32Value;
-      Map.Name := StringValue.StringValue('DataList_Map');
-      Map.RootElement := StringValue.StringValue('DataList');
-      Map.SchemaId := Schema.Id;
-      Map.ShowImportExportErrors := BooleanValue.BooleanValue(FALSE);
-      Map.AutoFit := BooleanValue.BooleanValue(TRUE);
-      Map.AppendData := BooleanValue.BooleanValue(FALSE);
-      Map.PreserveAutoFilterState := BooleanValue.BooleanValue(TRUE);
-      Map.PreserveFormat := BooleanValue.BooleanValue(TRUE);
-
-      DataBinding := DataBinding.DataBinding;
-      DataBinding.FileBinding := BooleanValue.BooleanValue(TRUE);
-      DataBinding.ConnectionId := Map.ID;
-      UInt32Value.Value := 1;
-      DataBinding.DataBindingLoadMode := UInt32Value;
-      WrkShtHelper.AppendElementToOpenXmlElement(MapInfo,Map);
-      WrkShtHelper.AppendElementToOpenXmlElement(Map,DataBinding);
-
-      CustomXMLMappingsPart := WrkbkWriter.AddCustomXmlMappingsPart;
-      CustomXMLMappingsPart.MapInfo := MapInfo;
-    END;
-
-    LOCAL PROCEDURE CreateSchemaConnection@10(VAR WrkbkWriter@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";SetupDataFileName@1001 : Text);
-    VAR
-      ConnectionsPart@1002 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.ConnectionsPart";
-      Connections@1008 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Connections";
-      Connection@1003 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Connection";
-      UInt32Value@1004 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.UInt32Value";
-      StringValue@1005 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.StringValue";
-      BooleanTrueValue@1006 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.BooleanValue";
-      WebQueryProperties@1007 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.WebQueryProperties";
-      ByteValue@1009 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.ByteValue";
-    BEGIN
-      ConnectionsPart := WrkbkWriter.AddConnectionsPart;
-      Connections := Connections.Connections;
-      Connection := WrkbkWriter.CreateConnection(1);
-      UInt32Value := UInt32Value.UInt32Value;
-      Connection.Name := StringValue.StringValue(FileMgt.GetFileName(SetupDataFileName));
-      UInt32Value.Value := 4;
-      Connection.Type := UInt32Value;
-      BooleanTrueValue := BooleanTrueValue.BooleanValue(TRUE);
-      Connection.Background := BooleanTrueValue;
-      ByteValue := ByteValue.ByteValue;
-      ByteValue.Value := 0;
-      Connection.RefreshedVersion := ByteValue;
-      WebQueryProperties := WebQueryProperties.WebQueryProperties;
-      WebQueryProperties.XmlSource := BooleanTrueValue;
-      WebQueryProperties.SourceData := BooleanTrueValue;
-      WebQueryProperties.Url := StringValue.StringValue(SetupDataFileName);
-      WebQueryProperties.HtmlTables := BooleanTrueValue;
-      WrkShtHelper.AppendElementToOpenXmlElement(Connection,WebQueryProperties);
-      WrkShtHelper.AppendElementToOpenXmlElement(Connections,Connection);
-      ConnectionsPart.Connections := Connections;
-    END;
-
-    LOCAL PROCEDURE AddSingleXMLCellProperties@9(VAR SingleXMLCell@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCell";CellReference@1001 : Text;XPath@1002 : Text;Mapid@1004 : Integer;ConnectionId@1007 : Integer);
-    VAR
-      XMLCellProperties@1008 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.XmlCellProperties";
-      XMLProperties@1009 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.XmlProperties";
-      UInt32Value@1005 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.UInt32Value";
-      StringValue@1006 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.StringValue";
-      XmlDataValues@1010 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.XmlDataValues";
-      WrkShtWriter2@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
-    BEGIN
-      StringValue := StringValue.StringValue(CellReference);
-      SingleXMLCell.CellReference := StringValue;
-      UInt32Value := UInt32Value.UInt32Value;
-      UInt32Value.Value := ConnectionId;
-      SingleXMLCell.ConnectionId := UInt32Value;
-
-      XMLCellProperties := XMLCellProperties.XmlCellProperties;
-      WrkShtHelper.AppendElementToOpenXmlElement(SingleXMLCell,XMLCellProperties);
-      UInt32Value.Value := 1;
-      XMLCellProperties.Id := UInt32Value;
-      StringValue := StringValue.StringValue(FORMAT(SingleXMLCell.Id));
-      XMLCellProperties.UniqueName := StringValue;
-
-      XMLProperties := XMLProperties.XmlProperties;
-      WrkShtHelper.AppendElementToOpenXmlElement(XMLCellProperties,XMLProperties);
-      UInt32Value.Value := Mapid;
-      XMLProperties.MapId := UInt32Value;
-      StringValue := StringValue.StringValue(XPath);
-      XMLProperties.XPath := StringValue;
-      XmlDataValues := XmlDataValues.String;
-
-      XMLProperties.XmlDataType := WrkShtWriter2.GetEnumXmlDataValues(XmlDataValues);
-    END;
-
-    LOCAL PROCEDURE SetCellComment@2(WrkShtWriter@1010 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";CellReference@1000 : Text;CommentValue@1001 : Text);
-    VAR
-      Comment@1004 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Comment";
-      CommentText@1003 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.CommentText";
-      Run@1006 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Run";
-      UInt32Value@1014 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.UInt32Value";
-      StringValue@1015 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.StringValue";
-      Int32Value@1020 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Int32Value";
-      CommentList@1008 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.CommentList";
-      Comments@1005 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Comments";
-      SpreadsheetText@1009 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Text";
-      RunProperties@1007 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.RunProperties";
-      CommentsPart@1002 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.WorksheetCommentsPart";
-      Worksheet@1011 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Worksheet";
-      Bold@1012 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Bold";
-      FontSize@1013 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.FontSize";
-      DoubleValue@1016 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.DoubleValue";
-      Color@1018 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Color";
-      RunFont@1017 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.RunFont";
-      RunPropCharSet@1019 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.RunPropertyCharSet";
-    BEGIN
-      CommentsPart := WrkShtWriter.Worksheet.WorksheetPart.WorksheetCommentsPart;
-      Comments := CommentsPart.Comments;
-
-      IF ISNULL(Comments) THEN BEGIN
-        Comments := Comments.Comments;
-        CommentsPart.Comments := Comments;
-      END;
-
-      CommentList := Comments.CommentList;
-
-      IF ISNULL(CommentList) THEN
-        CommentList := WrkShtWriter.CreateCommentList(Comments);
-
-      Comment := Comment.Comment;
-      Comment.AuthorId := UInt32Value.FromUInt32(0);
-      Comment.Reference := StringValue.StringValue(CellReference);
-
-      CommentText := CommentText.CommentText;
-
-      Run := Run.Run;
-
-      RunProperties := RunProperties.RunProperties;
-      Bold := Bold.Bold;
-
-      FontSize := FontSize.FontSize;
-      FontSize.Val := DoubleValue.FromDouble(9);
-
-      Color := Color.Color;
-      Color.Indexed := UInt32Value.FromUInt32(81);
-
-      RunFont := RunFont.RunFont;
-      RunFont.Val := StringValue.FromString('Tahoma');
-
-      RunPropCharSet := RunPropCharSet.RunPropertyCharSet;
-      RunPropCharSet.Val := Int32Value.FromInt32(1);
-
-      WrkShtHelper.AppendElementToOpenXmlElement(RunProperties,Bold);
-      WrkShtHelper.AppendElementToOpenXmlElement(RunProperties,FontSize);
-      WrkShtHelper.AppendElementToOpenXmlElement(RunProperties,Color);
-      WrkShtHelper.AppendElementToOpenXmlElement(RunProperties,RunFont);
-      WrkShtHelper.AppendElementToOpenXmlElement(RunProperties,RunPropCharSet);
-
-      SpreadsheetText := WrkShtWriter.AddText(CommentValue);
-      SpreadsheetText.Text := CommentValue;
-
-      WrkShtHelper.AppendElementToOpenXmlElement(Run,RunProperties);
-      WrkShtHelper.AppendElementToOpenXmlElement(Run,SpreadsheetText);
-
-      WrkShtHelper.AppendElementToOpenXmlElement(CommentText,Run);
-      Comment.CommentText := CommentText;
-
-      WrkShtWriter.AppendComment(CommentList,Comment);
-
-      CommentsPart.Comments.Save;
-      WrkShtWriter.Worksheet.Save;
-      Worksheet := WrkShtWriter.Worksheet;
-    END;
-
-    LOCAL PROCEDURE CreateSchemaFile@15(VAR ConfigPackageTable@1000 : Record 8613) : Text;
+    LOCAL PROCEDURE CreateSchemaFile@15(VAR ConfigPackageTable@1000 : Record 8613;VAR RootElementName@1005 : Text) : Text;
     VAR
       ConfigDataSchema@1004 : XMLport 8610;
       OStream@1002 : OutStream;
@@ -618,6 +405,7 @@
       TempSchemaFile.CLOSE;
       TempSchemaFile.CREATE(TempSchemaFileName);
       TempSchemaFile.CREATEOUTSTREAM(OStream);
+      RootElementName := ConfigDataSchema.GetRootElementName;
       ConfigDataSchema.SETDESTINATION(OStream);
       ConfigDataSchema.SETTABLEVIEW(ConfigPackageTable);
       IF NOT ConfigDataSchema.EXPORT THEN
@@ -644,7 +432,7 @@
       Dimension@1004 : Record 348;
       XmlColumnProperties@1005 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.XmlColumnProperties";
       TableColumn@1007 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableColumn";
-      WrkShtWriter2@1011 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      WrkShtWriter2@1011 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
       RecRef@1012 : RecordRef;
       FieldRef@1010 : FieldRef;
       TableColumnName@1003 : Text;
@@ -675,10 +463,12 @@
                 ConfigXMLExchange.GetElementName(ConfigPackageField."Field Caption"));
             WrkShtHelper.AppendElementToOpenXmlElement(TableColumn,XmlColumnProperties);
             WrkShtHelper.AppendElementToOpenXmlElement(TableColumns,TableColumn);
-            WrkShtWriter.SetCellValueText(3,GetXLColumnID(ColumnID),TableColumnName,WrkShtWriter.DefaultCellDecorator);
+            WrkShtWriter.SetCellValueText(
+              3,OpenXMLManagement.GetXLColumnID(ColumnID),TableColumnName,WrkShtWriter.DefaultCellDecorator);
             IF NOT ConfigPackageField.Dimension THEN BEGIN
               FieldRef := RecRef.FIELD(ConfigPackageField."Field ID");
-              SetCellComment(WrkShtWriter,GetXLColumnID(ColumnID) + '3',ConfigValidateMgt.AddComment(FieldRef));
+              OpenXMLManagement.SetCellComment(
+                WrkShtWriter,OpenXMLManagement.GetXLColumnID(ColumnID) + '3',ConfigValidateMgt.AddComment(FieldRef));
               CreateCommentVmlShapeXml(ColumnID,3);
             END;
           END;
@@ -686,76 +476,6 @@
         UNTIL ConfigPackageField.NEXT = 0;
       END;
       RecRef.CLOSE;
-    END;
-
-    LOCAL PROCEDURE CleanMapInfo@38(MapInfo@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.MapInfo");
-    VAR
-      MapInfoString@1001 : Text;
-    BEGIN
-      MapInfoString :=
-        ReplaceSubString(
-          FORMAT(MapInfo.OuterXml),
-          '<x:MapInfo SelectionNamespaces="" xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">',
-          '');
-      MapInfoString := ReplaceSubString(MapInfoString,'</x:MapInfo>','');
-      MapInfoString := ReplaceSubString(MapInfoString,'x:','');
-      MapInfo.InnerXml(MapInfoString);
-    END;
-
-    LOCAL PROCEDURE ReplaceSubString@17(String@1001 : Text;Old@1002 : Text;New@1003 : Text) : Text;
-    VAR
-      Pos@1000 : Integer;
-    BEGIN
-      Pos := STRPOS(String,Old);
-      WHILE Pos <> 0 DO BEGIN
-        String := DELSTR(String,Pos,STRLEN(Old));
-        String := INSSTR(String,New,Pos);
-        Pos := STRPOS(String,Old);
-      END;
-      EXIT(String);
-    END;
-
-    LOCAL PROCEDURE WriteCellValue@22(VAR WrkShtWriter@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";DataColumnDataType@1000 : Text;VAR DataRow@1004 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";RowsCount@1003 : Integer;ColumnsCount@1002 : Integer);
-    BEGIN
-      CASE DataColumnDataType OF
-        'System.DateTime':
-          WrkShtWriter.SetCellValueDate(RowsCount + 4,GetXLColumnID(ColumnsCount + 1),DataRow.Item(ColumnsCount),'',
-            WrkShtWriter.DefaultCellDecorator);
-        'System.Time':
-          WrkShtWriter.SetCellValueTime(RowsCount + 4,GetXLColumnID(ColumnsCount + 1),DataRow.Item(ColumnsCount),'',
-            WrkShtWriter.DefaultCellDecorator);
-        'System.Boolean':
-          WrkShtWriter.SetCellValueBoolean(RowsCount + 4,GetXLColumnID(ColumnsCount + 1),DataRow.Item(ColumnsCount),
-            WrkShtWriter.DefaultCellDecorator);
-        'System.Integer','System.Int32':
-          WrkShtWriter.SetCellValueNumber(RowsCount + 4,GetXLColumnID(ColumnsCount + 1),FORMAT(DataRow.Item(ColumnsCount)),'',
-            WrkShtWriter.DefaultCellDecorator);
-        ELSE
-          WrkShtWriter.SetCellValueText(RowsCount + 4,GetXLColumnID(ColumnsCount + 1),DataRow.Item(ColumnsCount),
-            WrkShtWriter.DefaultCellDecorator);
-      END;
-    END;
-
-    LOCAL PROCEDURE ExtractXMLSchema@109(WorkBookPart@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.WorkbookPart") XMLSchemaDataFile : Text;
-    VAR
-      XMLWriter@1002 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlWriter";
-    BEGIN
-      XMLSchemaDataFile := FileMgt.ServerTempFileName('');
-      XMLWriter := XMLWriter.Create(XMLSchemaDataFile);
-      WorkBookPart.CustomXmlMappingsPart.MapInfo.FirstChild.FirstChild.WriteTo(XMLWriter);
-      XMLWriter.Close;
-    END;
-
-    LOCAL PROCEDURE CreateTableStyleInfo@25(VAR TableStyleInfo@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableStyleInfo");
-    VAR
-      BooleanValue@1005 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.BooleanValue";
-      StringValue@1006 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.StringValue";
-    BEGIN
-      TableStyleInfo.Name := StringValue.StringValue('TableStyleMedium2');
-      TableStyleInfo.ShowFirstColumn := BooleanValue.BooleanValue(FALSE);
-      TableStyleInfo.ShowLastColumn := BooleanValue.BooleanValue(FALSE);
-      TableStyleInfo.ShowRowStripes := BooleanValue.BooleanValue(TRUE);
-      TableStyleInfo.ShowColumnStripes := BooleanValue.BooleanValue(FALSE);
     END;
 
     LOCAL PROCEDURE CreateCommentVmlShapeXml@23(ColId@1000 : Integer;RowId@1001 : Integer);
@@ -778,19 +498,6 @@
       EXIT(STRSUBSTNO(VmlShapeAnchorTxt,ColId,RowId - 2,ColId + 2));
     END;
 
-    LOCAL PROCEDURE AddVmlDrawingPart@59(VAR VmlDrawingPart@1002 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.VmlDrawingPart");
-    VAR
-      StringValue@1003 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.StringValue";
-      LegacyDrawing@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.LegacyDrawing";
-      VmlPartId@1001 : Text;
-    BEGIN
-      VmlDrawingPart := WrkShtWriter.CreateVmlDrawingPart;
-      VmlPartId := Worksheet.WorksheetPart.GetIdOfPart(VmlDrawingPart);
-      LegacyDrawing := LegacyDrawing.LegacyDrawing;
-      LegacyDrawing.Id := StringValue.FromString(VmlPartId);
-      WrkShtHelper.AppendElementToOpenXmlElement(Worksheet.WorksheetPart.Worksheet,LegacyDrawing);
-    END;
-
     LOCAL PROCEDURE AddPackageAndTableInformation@28(VAR ConfigPackageTable@1002 : Record 8613;VAR SingleXMLCells@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCells");
     VAR
       SingleXMLCell@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCell";
@@ -800,7 +507,7 @@
       // Add package name
       SingleXMLCell := WrkShtWriter.AddSingleXmlCell(id);
       WrkShtHelper.AppendElementToOpenXmlElement(SingleXMLCells,SingleXMLCell);
-      AddSingleXMLCellProperties(SingleXMLCell,'A1','/DataList/' +
+      OpenXMLManagement.AddSingleXMLCellProperties(SingleXMLCell,'A1','/DataList/' +
         (ConfigXMLExchange.GetElementName(ConfigPackageTable."Table Caption") + 'List') + '/' +
         ConfigXMLExchange.GetElementName(ConfigPackageTable.FIELDNAME("Package Code")),1,1);
       WrkShtWriter.SetCellValueText(1,'A',ConfigPackageTable."Package Code",WrkShtWriter.DefaultCellDecorator);
@@ -816,33 +523,10 @@
       SingleXMLCell := WrkShtWriter.AddSingleXmlCell(id);
       WrkShtHelper.AppendElementToOpenXmlElement(SingleXMLCells,SingleXMLCell);
 
-      AddSingleXMLCellProperties(SingleXMLCell,'C1','/DataList/' +
+      OpenXMLManagement.AddSingleXMLCellProperties(SingleXMLCell,'C1','/DataList/' +
         (ConfigXMLExchange.GetElementName(ConfigPackageTable."Table Caption") + 'List') + '/' +
         ConfigXMLExchange.GetElementName(ConfigPackageTable.FIELDNAME("Table ID")),1,1);
       WrkShtWriter.SetCellValueText(1,'C',FORMAT(ConfigPackageTable."Table ID"),WrkShtWriter.DefaultCellDecorator);
-    END;
-
-    LOCAL PROCEDURE CopyDataToExcelTable@33();
-    VAR
-      DataRow@1004 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
-      DataTableRowsCount@1003 : Integer;
-      RowsCount@1002 : Integer;
-      ColumnsCount@1001 : Integer;
-      DataTableColumnsCount@1000 : Integer;
-    BEGIN
-      DataTableRowsCount := DataTable.Rows.Count;
-      RowsCount := 0;
-      DataTableColumnsCount := DataTable.Columns.Count;
-      REPEAT
-        DataRow := DataTable.Rows.Item(RowsCount);
-        ColumnsCount := 0;
-        REPEAT
-          DataColumn := DataTable.Columns.Item(ColumnsCount);
-          WriteCellValue(WrkShtWriter,FORMAT(DataColumn.DataType),DataRow,RowsCount,ColumnsCount);
-          ColumnsCount += 1;
-        UNTIL ColumnsCount = DataTableColumnsCount - 1;
-        RowsCount += 1;
-      UNTIL RowsCount = DataTableRowsCount;
     END;
 
     LOCAL PROCEDURE BuildDataSetForPackageTable@12(ExportFromWksht@1001 : Boolean;VAR ConfigPackageTable@1002 : Record 8613) : Text;
@@ -855,30 +539,12 @@
       EXIT(TempSetupDataFileName);
     END;
 
-    LOCAL PROCEDURE AddAndInitializeCommentsPart@45(VAR VmlDrawingPart@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.VmlDrawingPart");
-    VAR
-      WorkSheetCommentsPart@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.WorksheetCommentsPart";
-      Comments@1002 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Comments";
-    BEGIN
-      WorkSheetCommentsPart := WrkShtWriter.CreateWorksheetCommentsPart;
-      AddVmlDrawingPart(VmlDrawingPart);
-
-      IF ISNULL(WorkSheetCommentsPart.Comments) THEN
-        WorkSheetCommentsPart.Comments := Comments.Comments;
-
-      AddWorkSheetAuthor(WorkSheetCommentsPart.Comments,USERID);
-
-      WrkShtWriter.CreateCommentList(WorkSheetCommentsPart.Comments);
-    END;
-
     LOCAL PROCEDURE AddAndInitializeTableDefinitionPart@26(VAR ConfigPackageTable@1003 : Record 8613;ExportFromWksht@1004 : Boolean;DataTableCounter@1005 : Integer;VAR TableDefinitionPart@1011 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.TableDefinitionPart";SkipData@1000 : Boolean);
     VAR
       ConfigPackageField@1002 : Record 8616;
       TableColumns@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableColumns";
       Table@1007 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table";
-      TableStyleInfo@1010 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableStyleInfo";
       BooleanValue@1006 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.BooleanValue";
-      AutoFilter@1009 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.AutoFilter";
       StringValue@1008 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.StringValue";
       RowsCount@1012 : Integer;
     BEGIN
@@ -899,21 +565,17 @@
         RowsCount := DataTable.Rows.Count;
       Table := WrkShtWriter.CreateTable(id);
       Table.TotalsRowShown := BooleanValue.BooleanValue(FALSE);
-      Table.Reference := StringValue.StringValue('A3:' +
-          GetXLColumnID(ConfigPackageField.COUNT) + FORMAT(RowsCount + 3));
+      Table.Reference :=
+        StringValue.StringValue(
+          'A3:' + OpenXMLManagement.GetXLColumnID(ConfigPackageField.COUNT) + FORMAT(RowsCount + 3));
       Table.Name := StringValue.StringValue('Table' + FORMAT(id));
       Table.DisplayName := StringValue.StringValue('Table' + FORMAT(id));
-      AutoFilter := AutoFilter.AutoFilter;
-      AutoFilter.Reference :=
-        StringValue.StringValue('A3:' + GetXLColumnID(ConfigPackageField.COUNT) + FORMAT(RowsCount + 3));
-      WrkShtHelper.AppendElementToOpenXmlElement(Table,AutoFilter);
+      OpenXMLManagement.AppendAutoFilter(Table);
       TableColumns := WrkShtWriter.CreateTableColumns(ConfigPackageField.COUNT);
 
       CreateTableColumnNames(ConfigPackageField,ConfigPackageTable,TableColumns);
       WrkShtHelper.AppendElementToOpenXmlElement(Table,TableColumns);
-      TableStyleInfo := TableStyleInfo.TableStyleInfo;
-      CreateTableStyleInfo(TableStyleInfo);
-      WrkShtHelper.AppendElementToOpenXmlElement(Table,TableStyleInfo);
+      OpenXMLManagement.AppendTableStyleInfo(Table);
       TableDefinitionPart.Table := Table;
     END;
 
@@ -923,7 +585,7 @@
       DataTable := DataSet.Tables.Item(TableId);
     END;
 
-    LOCAL PROCEDURE InitColumnMapping@8(WrkShtReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";VAR TempXMLBuffer@1003 : TEMPORARY Record 1235) : Boolean;
+    LOCAL PROCEDURE InitColumnMapping@8(WrkShtReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";VAR TempXMLBuffer@1003 : TEMPORARY Record 1235) : Boolean;
     VAR
       Table@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table";
       TableColumn@1004 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableColumn";
@@ -935,7 +597,7 @@
       Index@1016 : Integer;
     BEGIN
       TempXMLBuffer.DELETEALL;
-      IF NOT FindTableDefinition(WrkShtReader,Table) THEN
+      IF NOT OpenXMLManagement.FindTableDefinition(WrkShtReader,Table) THEN
         EXIT(FALSE);
 
       TableStartColumnIndex := GetTableStartColumnIndex(Table);
@@ -955,24 +617,6 @@
 
       // RowCount > 2 means sheet has datarow(s)
       EXIT(WrkShtReader.RowCount > 2);
-    END;
-
-    LOCAL PROCEDURE FindTableDefinition@79(WrkShtReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";VAR Table@1003 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table") : Boolean;
-    VAR
-      TableDefinitionPart@1006 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.TableDefinitionPart";
-      Enumerable@1009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerable";
-      Enumerator@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-    BEGIN
-      Enumerable := WrkShtReader.Worksheet.WorksheetPart.TableDefinitionParts;
-      Enumerator := Enumerable.GetEnumerator;
-      Enumerator.MoveNext;
-      TableDefinitionPart := Enumerator.Current;
-
-      IF ISNULL(TableDefinitionPart) THEN
-        EXIT(FALSE);
-
-      Table := TableDefinitionPart.Table;
-      EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE GetTableStartColumnIndex@31(Table@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table") : Integer;
@@ -1010,6 +654,17 @@
     [Integration]
     LOCAL PROCEDURE OnBeforeExportExcel@72(VAR ConfigPackageTable@1000 : Record 8613);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE GetExcelWorksheetName@42(Caption@1000 : Text;TableID@1001 : Text) : Text;
+    VAR
+      WorksheetNameMaxLen@1002 : Integer;
+    BEGIN
+      // maximum Worksheet Name length in Excel
+      WorksheetNameMaxLen := 31;
+      IF STRLEN(Caption) > WorksheetNameMaxLen THEN
+        Caption := COPYSTR(TableID + ' ' + Caption,1,WorksheetNameMaxLen);
+      EXIT(Caption);
     END;
 
     BEGIN

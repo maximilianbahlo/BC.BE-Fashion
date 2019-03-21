@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
     OnOpenPage=VAR
                  MATRIX_Step@1000 : 'Initial,Previous,Same,Next';
                BEGIN
+                 OnBeforeGLAccFilter(GLAcc,GLAccFilter,LineDimOption,ColumnDimOption);
                  GlobalDim1Filter := GLAcc.GETFILTER("Global Dimension 1 Filter");
                  GlobalDim2Filter := GLAcc.GETFILTER("Global Dimension 2 Filter");
 
@@ -69,7 +70,7 @@
                                  ENU=Reverse Lines and Columns];
                       ToolTipML=[DEU=Ändert die Anzeige der Matrix durch Umkehren der Werte in den Feldern "Zeilenansicht" und "Spaltenansicht".;
                                  ENU=Change the display of the matrix by inverting the values in the Show as Lines and Show as Columns fields.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Undo;
                       OnAction=VAR
                                  TempDimCode@1001 : Text[30];
@@ -91,7 +92,7 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the data overview according to the selected filters and options.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -115,7 +116,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -132,7 +133,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -160,7 +161,7 @@
                            ENU=Show as Lines];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Zeilen anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as lines in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=LineDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -191,7 +192,7 @@
                            ENU=Show as Columns];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Spalten anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as columns in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ColumnDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -226,13 +227,13 @@
                            ENU=Date Filter];
                 ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
                            ENU=Specifies the dates that will be used to filter the amounts in the window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
-                             ApplicationManagement@1001 : Codeunit 1;
+                             TextManagement@1001 : Codeunit 41;
                              Date1@1002 : Date;
                            BEGIN
-                             IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                             TextManagement.MakeDateFilter(DateFilter);
                              IF DateFilter <> '' THEN
                                IF EVALUATE(Date1,DateFilter) THEN
                                  IF Date1 <> NORMALDATE(Date1) THEN
@@ -249,7 +250,7 @@
                            ENU=G/L Account Filter];
                 ToolTipML=[DEU=Gibt die Sachkonten an, für die im Fenster Informationen angezeigt werden.;
                            ENU=Specifies the G/L accounts for which you will see information in the window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=GLAccFilter;
                 OnValidate=BEGIN
                              GLAccFilterOnAfterValidate;
@@ -272,7 +273,7 @@
                            ENU=Budget Filter];
                 ToolTipML=[DEU=Gibt das Budget an, für das Informationen in der Matrix angezeigt werden.;
                            ENU=Specifies the budget that information in the matrix is shown for.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=BudgetFilter;
                 TableRelation="G/L Budget Name".Name;
                 LookupPageID=G/L Budget Names;
@@ -282,7 +283,7 @@
                             }
 
     { 16  ;2   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=BusUnitFilter;
                 CaptionClass='3,' + BusUnitFilterCaption;
                 OnValidate=BEGIN
@@ -302,7 +303,7 @@
 
     { 34  ;2   ;Field     ;
                 Name=Dim1Filter;
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=GlobalDim1Filter;
                 CaptionClass='1,3,1';
                 Enabled=Dim1FilterEnable;
@@ -319,7 +320,7 @@
 
     { 30  ;2   ;Field     ;
                 Name=Dim2Filter;
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=GlobalDim2Filter;
                 CaptionClass='1,3,2';
                 Enabled=Dim2FilterEnable;
@@ -345,7 +346,7 @@
                            ENU=Specifies if the selected value is shown in the window.];
                 OptionCaptionML=[DEU=Tatsächliche Beträge,Budgetierte Beträge,Abweichung,Abweichung %,Index %;
                                  ENU=Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowActualBudg }
 
     { 47  ;2   ;Field     ;
@@ -355,7 +356,7 @@
                            ENU=Specifies the type of entries that will be included in the matrix window. The Amount options means that amounts that are the sum of debit and credit amounts are shown.];
                 OptionCaptionML=[DEU=Betrag,Sollbetrag,Habenbetrag;
                                  ENU=Amount,Debit Amount,Credit Amount];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=AmountField }
 
     { 20  ;2   ;Field     ;
@@ -365,7 +366,7 @@
                            ENU=Specifies whether the balance shown will include closing entries. If you want to see the amounts on income statement accounts in closed years, you must exclude closing entries.];
                 OptionCaptionML=[DEU=Einschließlich,Ausschließlich;
                                  ENU=Include,Exclude];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ClosingEntryFilter;
                 OnValidate=BEGIN
                              FindPeriod('=');
@@ -379,7 +380,7 @@
                            ENU=Specifies the factor that is used to round the amounts.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=RoundingFactor }
 
     { 49  ;2   ;Field     ;
@@ -387,7 +388,7 @@
                            ENU=Show Amounts in Add. Reporting Currency];
                 ToolTipML=[DEU=Legt fest, ob die gemeldeten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
                            ENU=Specifies whether to show the reported amounts in the additional reporting currency.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowInAddCurr;
                 MultiLine=Yes }
 
@@ -396,7 +397,7 @@
                            ENU=Show Column Name];
                 ToolTipML=[DEU=Gibt an, dass die Spaltennamen im Matrixfenster angezeigt werden.;
                            ENU=Specifies that the names of columns are shown in the matrix window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowColumnName;
                 OnValidate=BEGIN
                              ShowColumnNameOnAfterValidate;
@@ -414,7 +415,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -429,7 +430,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=AmountType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -442,7 +443,7 @@
                            ENU=Column Set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=MATRIX_ColumnSet;
                 Editable=FALSE }
 
@@ -935,6 +936,11 @@
     BEGIN
       IF ColumnDimOption = ColumnDimOption::Period THEN
         MATRIX_GenerateColumnCaptions(MATRIX_Step::First);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGLAccFilter@4(VAR GLAccount@1000 : Record 15;VAR GLAccFilter@1001 : Text;LineDimOption@1003 : 'G/L Account,Period,Business Unit,Dimension 1,Dimension 2,Dimension 3,Dimension 4';ColumnDimOption@1002 : 'G/L Account,Period,Business Unit,Dimension 1,Dimension 2,Dimension 3,Dimension 4');
+    BEGIN
     END;
 
     BEGIN

@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Arbeitsverträge;
                ENU=Employment Contracts];
+    ApplicationArea=#Advanced;
     SourceTable=Table5211;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -24,19 +26,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Arbeitsvertrag an.;
                            ENU=Specifies a code for the employment contract.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für den Arbeitsvertrag an.;
                            ENU=Specifies a description for the employment contract.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Verträge an, die mit dem Posten verknüpft sind.;
                            ENU=Specifies the number of contracts associated with the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="No. of Contracts" }
 
     { 1900000007;0;Container;

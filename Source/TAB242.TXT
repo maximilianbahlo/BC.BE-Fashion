@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -244,7 +244,7 @@
                                                    CaptionML=[DEU=Lagerplatzposten kompr.;
                                                               ENU=Compress Whse. Entries] }
     { 5005270;;Delivery Reminder   ;Code10        ;TableRelation="Source Code";
-                                                   CaptionML=[DEU=Lieferbenachrichtigung;
+                                                   CaptionML=[DEU=Lieferanmahnung;
                                                               ENU=Delivery Reminder] }
     { 5005350;;Phys. Invt. Order   ;Code10        ;TableRelation="Source Code";
                                                    CaptionML=[DEU=Inventurauftrag;

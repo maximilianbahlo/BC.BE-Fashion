@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Finanzbudgetposten;
                ENU=G/L Budget Entries];
+    ApplicationArea=#Suite;
     SourceTable=Table96;
     DelayedInsert=Yes;
     DataCaptionFields=G/L Account No.,Budget Name;
     PageType=List;
+    UsageCategory=History;
     OnInit=BEGIN
              BudgetDimension4CodeEnable := TRUE;
              BudgetDimension3CodeEnable := TRUE;
@@ -127,7 +129,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -141,7 +143,7 @@
                                  ENU=Set Dimension Filter];
                       ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
                                  ENU=Limit the entries according to dimension filters that you specify.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Filter;
                       OnAction=BEGIN
                                  SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
@@ -185,7 +187,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=GlobalDimension1CodeVisible;
                 Enabled=GlobalDimension1CodeEnable }
@@ -193,7 +195,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=GlobalDimension2CodeVisible;
                 Enabled=GlobalDimension2CodeEnable }
@@ -201,7 +203,7 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für den Budgetdimensionscode 1 an, mit dem der Budgetposten verknüpft ist.;
                            ENU=Specifies the dimension value code for the Budget Dimension 1 Code the budget entry is linked to.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 1 Code";
                 Visible=BudgetDimension1CodeVisible;
                 Enabled=BudgetDimension1CodeEnable }
@@ -209,7 +211,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für den Budgetdimensionscode 2 an, mit dem der Budgetposten verknüpft ist.;
                            ENU=Specifies the dimension value code for the Budget Dimension 2 Code the budget entry is linked to.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 2 Code";
                 Visible=BudgetDimension2CodeVisible;
                 Enabled=BudgetDimension2CodeEnable }
@@ -217,7 +219,7 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für den Budgetdimensionscode 3 an, mit dem der Budgetposten verknüpft ist.;
                            ENU=Specifies the dimension value code for the Budget Dimension 3 Code the budget entry is linked to.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 3 Code";
                 Visible=BudgetDimension3CodeVisible;
                 Enabled=BudgetDimension3CodeEnable }
@@ -225,7 +227,7 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für den Budgetdimensionscode 4 an, mit dem der Budgetposten verknüpft ist.;
                            ENU=Specifies the dimension value code for the Budget Dimension 4 Code the budget entry is linked to.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 4 Code";
                 Visible=BudgetDimension4CodeVisible;
                 Enabled=BudgetDimension4CodeEnable }
@@ -233,7 +235,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Konzernmandanten an, mit dem der Budgetposten verknüpft ist.;
                            ENU=Specifies the code for the business unit that the budget entry is linked to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Business Unit Code";
                 Visible=FALSE }
 
@@ -253,7 +255,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
                            ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Set ID";
                 Visible=FALSE }
 

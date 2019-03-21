@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
                IF "Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
                  UpdateGlobalDimCode(2,"Table ID","No.","Dimension Value Code");
                DimMgt.DefaultDimOnInsert(Rec);
+               UpdateParentId;
              END;
 
     OnModify=BEGIN
@@ -97,8 +98,8 @@
                                                               ENU=No.] }
     { 3   ;   ;Dimension Code      ;Code20        ;TableRelation=Dimension;
                                                    OnValidate=BEGIN
-                                                                IF NOT DimMgt.CheckDim("Dimension Code") THEN
-                                                                  ERROR(DimMgt.GetDimErr);
+                                                                CheckDimension("Dimension Code");
+                                                                UpdateDimensionId;
                                                               END;
 
                                                    CaptionML=[DEU=Dimensionscode;
@@ -106,10 +107,8 @@
                                                    NotBlank=Yes }
     { 4   ;   ;Dimension Value Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Dimension Code=FIELD(Dimension Code));
                                                    OnValidate=BEGIN
-                                                                IF NOT DimMgt.CheckDimValue("Dimension Code","Dimension Value Code") THEN
-                                                                  ERROR(DimMgt.GetDimErr);
-                                                                IF "Value Posting" = "Value Posting"::"No Code" THEN
-                                                                  TESTFIELD("Dimension Value Code",'');
+                                                                CheckDimensionValue("Dimension Code","Dimension Value Code");
+                                                                UpdateDimensionValueId;
                                                               END;
 
                                                    CaptionML=[DEU=Dimensionswertcode;
@@ -135,6 +134,51 @@
                                                    OptionCaptionML=[DEU=" ,Ändern,Löschen";
                                                                     ENU=" ,Change,Delete"];
                                                    OptionString=[ ,Change,Delete] }
+    { 8000;   ;ParentId            ;GUID          ;OnValidate=BEGIN
+                                                                UpdateTableIdAndNo(ParentId);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ParentId;
+                                                              ENU=ParentId] }
+    { 8001;   ;DimensionId         ;GUID          ;OnValidate=VAR
+                                                                Dimension@1000 : Record 348;
+                                                              BEGIN
+                                                                Dimension.SETRANGE(Id,DimensionId);
+                                                                IF NOT Dimension.FINDFIRST THEN
+                                                                  ERROR(DimensionIdDoesNotMatchADimensionErr);
+
+                                                                CheckDimension(Dimension.Code);
+                                                                "Dimension Code" := Dimension.Code;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DimensionId;
+                                                              ENU=DimensionId] }
+    { 8002;   ;DimensionValueId    ;GUID          ;OnValidate=VAR
+                                                                DimensionValue@1000 : Record 349;
+                                                              BEGIN
+                                                                IF ISNULLGUID(DimensionValueId) THEN BEGIN
+                                                                  "Dimension Value Code" := '';
+                                                                  EXIT;
+                                                                END;
+
+                                                                DimensionValue.SETRANGE(Id,DimensionValueId);
+                                                                IF NOT DimensionValue.FINDFIRST THEN
+                                                                  ERROR(DimensionValueIdDoesNotMatchADimensionValueErr);
+
+                                                                IF "Dimension Code" = '' THEN
+                                                                  "Dimension Code" := DimensionValue."Dimension Code"
+                                                                ELSE
+                                                                  IF "Dimension Code" <> DimensionValue."Dimension Code" THEN
+                                                                    ERROR(DimensionIdMismatchErr);
+                                                                CheckDimensionValue("Dimension Code",DimensionValue.Code);
+                                                                "Dimension Value Code" := DimensionValue.Code;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DimensionValueId;
+                                                              ENU=DimensionValueId] }
   }
   KEYS
   {
@@ -150,6 +194,11 @@
       Text000@1000 : TextConst 'DEU=Sie können eine %1 nicht umbenennen.;ENU=You can''t rename a %1.';
       GLSetup@1001 : Record 98;
       DimMgt@1002 : Codeunit 408;
+      DimensionIdDoesNotMatchADimensionErr@1003 : TextConst '@@@={Locked};DEU=The "dimensionId" does not match to a Dimension.;ENU=The "dimensionId" does not match to a Dimension.';
+      DimensionValueIdDoesNotMatchADimensionValueErr@1005 : TextConst '@@@={Locked};DEU=The "dimensionValueId" does not match to a Dimension Value.;ENU=The "dimensionValueId" does not match to a Dimension Value.';
+      DimensionIdMismatchErr@1006 : TextConst '@@@={Locked};DEU=The "dimensionId" and "dimensionValueId" match to different Dimension records.;ENU=The "dimensionId" and "dimensionValueId" match to different Dimension records.';
+      ParentIdDoesNotMatchAnIntegrationRecordErr@1007 : TextConst '@@@={Locked};DEU=The "parenteId" does not match to any entity.;ENU=The "parenteId" does not match to any entity.';
+      RequestedRecordIsNotSupportedErr@1008 : TextConst '@@@={Locked};DEU=Images are not supported for requested entity - %1.;ENU=Images are not supported for requested entity - %1.';
 
     [External]
     PROCEDURE GetCaption@3() : Text[250];
@@ -502,6 +551,124 @@
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateGlobalDimCode@1(GlobalDimCodeNo@1003 : Integer;TableID@1002 : Integer;AccNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckDimension@6(DimensionCode@1000 : Code[20]);
+    BEGIN
+      IF NOT DimMgt.CheckDim(DimensionCode) THEN
+        ERROR(DimMgt.GetDimErr);
+    END;
+
+    LOCAL PROCEDURE CheckDimensionValue@8(DimensionCode@1000 : Code[20];DimensionValueCode@1001 : Code[20]);
+    BEGIN
+      IF NOT DimMgt.CheckDimValue(DimensionCode,DimensionValueCode) THEN
+        ERROR(DimMgt.GetDimErr);
+      IF "Value Posting" = "Value Posting"::"No Code" THEN
+        TESTFIELD("Dimension Value Code",'');
+    END;
+
+    LOCAL PROCEDURE UpdateTableIdAndNo@11(Id@1002 : GUID);
+    VAR
+      IntegrationRecord@1001 : Record 5151;
+      Customer@1006 : Record 18;
+      Item@1005 : Record 27;
+      Vendor@1004 : Record 23;
+      Employee@1003 : Record 5200;
+    BEGIN
+      IF NOT IntegrationRecord.GET(Id) THEN
+        ERROR(ParentIdDoesNotMatchAnIntegrationRecordErr);
+
+      CASE IntegrationRecord."Table ID" OF
+        DATABASE::Item:
+          BEGIN
+            Item.GET(IntegrationRecord."Record ID");
+            "No." := Item."No.";
+          END;
+        DATABASE::Customer:
+          BEGIN
+            Customer.GET(IntegrationRecord."Record ID");
+            "No." := Customer."No.";
+          END;
+        DATABASE::Vendor:
+          BEGIN
+            Vendor.GET(IntegrationRecord."Record ID");
+            "No." := Vendor."No.";
+          END;
+        DATABASE::Employee:
+          BEGIN
+            Employee.GET(IntegrationRecord."Record ID");
+            "No." := Employee."No.";
+          END;
+        ELSE
+          ThrowEntityNotSupportedError(IntegrationRecord);
+      END;
+
+      "Table ID" := IntegrationRecord."Table ID";
+    END;
+
+    LOCAL PROCEDURE UpdateParentId@4();
+    VAR
+      Customer@1006 : Record 18;
+      Item@1005 : Record 27;
+      Vendor@1004 : Record 23;
+      Employee@1003 : Record 5200;
+    BEGIN
+      CASE "Table ID" OF
+        DATABASE::Item:
+          BEGIN
+            IF Item.GET("No.") THEN
+              ParentId := Item.Id;
+          END;
+        DATABASE::Customer:
+          BEGIN
+            IF Customer.GET("No.") THEN
+              ParentId := Customer.Id;
+          END;
+        DATABASE::Vendor:
+          BEGIN
+            IF Vendor.GET("No.") THEN
+              ParentId := Vendor.Id;
+          END;
+        DATABASE::Employee:
+          BEGIN
+            IF Employee.GET("No.") THEN
+              ParentId := Employee.Id;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateDimensionId@5();
+    VAR
+      Dimension@1000 : Record 348;
+    BEGIN
+      IF Dimension.GET("Dimension Code") THEN
+        DimensionId := Dimension.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateDimensionValueId@9();
+    VAR
+      DimensionValue@1000 : Record 349;
+    BEGIN
+      IF DimensionValue.GET("Dimension Code","Dimension Value Code") THEN
+        DimensionValueId := DimensionValue.Id;
+    END;
+
+    PROCEDURE UpdateReferencedIds@13();
+    BEGIN
+      UpdateParentId;
+      UpdateDimensionId;
+      UpdateDimensionValueId;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE ThrowEntityNotSupportedError@2(VAR IntegrationRecord@1007 : Record 5151);
+    VAR
+      AllObjWithCaption@1006 : Record 2000000058;
+    BEGIN
+      AllObjWithCaption.SETRANGE("Object Type",AllObjWithCaption."Object Type"::Table);
+      AllObjWithCaption.SETRANGE("Object ID",IntegrationRecord."Table ID");
+      IF AllObjWithCaption.FINDFIRST THEN ;
+      ERROR(STRSUBSTNO(RequestedRecordIsNotSupportedErr,AllObjWithCaption."Object Caption"));
     END;
 
     BEGIN

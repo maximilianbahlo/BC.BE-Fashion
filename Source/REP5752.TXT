@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 14=R;
     CaptionML=[DEU=Kommissionierliste;
                ENU=Picking List];
     OnPreReport=BEGIN
@@ -25,7 +26,7 @@
                                   GetLocation("Location Code");
                                   InvtPick := Type = Type::"Invt. Pick";
 
-                                  IF NOT CurrReport.PREVIEW THEN
+                                  IF NOT IsReportInPreviewMode THEN
                                     CODEUNIT.RUN(CODEUNIT::"Whse.-Printed","Warehouse Activity Header");
                                 END;
 
@@ -423,6 +424,13 @@
           Location.GET(LocationCode);
     END;
 
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
+
     PROCEDURE SetBreakbulkFilter@1(BreakbulkFilter2@1000 : Boolean);
     BEGIN
       BreakbulkFilter := BreakbulkFilter2;
@@ -678,52 +686,52 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.37501cm</Width>
+                  <Width>1.20055cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.65001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.45001cm</Width>
+                  <Width>1.37555cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>2.06278cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.85001cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.43723cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.8cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>2cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>2cm</Width>
-                </TablixColumn>
-                <TablixColumn>
                   <Width>1.65001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.6cm</Width>
+                  <Width>1.33723cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.7cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.55001cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.4cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.9cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.575cm</Width>
+                  <Width>1.26223cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.575cm</Width>
+                  <Width>1.26223cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.65001cm</Width>
+                  <Width>1.43724cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.575cm</Width>
+                  <Width>1.37223cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -3797,7 +3805,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.9cm</Height>
+                  <Height>1.24396cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -4734,7 +4742,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.9cm</Height>
+                  <Height>1.27041cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -5687,7 +5695,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.9cm</Height>
+                  <Height>1.27042cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -6623,7 +6631,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.9cm</Height>
+                  <Height>1.24396cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -15408,15 +15416,15 @@ and Fields!No_WhseActivHeader.Value=previous(Fields!No_WhseActivHeader.Value),tr
             <PageBreak>
               <BreakLocation>End</BreakLocation>
             </PageBreak>
-            <Height>16.2903cm</Height>
-            <Width>25.15007cm</Width>
+            <Height>17.71905cm</Height>
+            <Width>25.16007cm</Width>
             <Style />
           </Tablix>
         </ReportItems>
-        <Height>16.29034cm</Height>
+        <Height>17.71905cm</Height>
         <Style />
       </Body>
-      <Width>25.15007cm</Width>
+      <Width>25.16007cm</Width>
       <Page>
         <PageHeader>
           <Height>1.692cm</Height>

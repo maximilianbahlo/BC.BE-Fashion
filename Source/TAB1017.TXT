@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Projektpuffer;
                ENU=Job Buffer];
   }
@@ -53,7 +54,7 @@
     VAR
       TempJobBuffer@1000 : ARRAY [2] OF TEMPORARY Record 1017;
 
-    [Internal]
+    [External]
     PROCEDURE InsertWorkInProgress@14(VAR Job@1000 : Record 167);
     VAR
       JobWIPGLEntry@1001 : Record 1005;
@@ -102,14 +103,14 @@
         UNTIL JobWIPGLEntry.NEXT = 0;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InitJobBuffer@15();
     BEGIN
       CLEAR(TempJobBuffer);
       TempJobBuffer[1].DELETEALL;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetJobBuffer@1(VAR Job@1000 : Record 167;VAR JobBuffer2@1001 : Record 1017);
     VAR
       GLEntry@1002 : Record 17;
@@ -137,7 +138,7 @@
       TempJobBuffer[1].DELETEALL;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ReportJobItem@2(VAR Job@1000 : Record 167;VAR item2@1001 : Record 27;VAR JobBuffer2@1002 : Record 1017);
     VAR
       Item@1004 : Record 27;
@@ -204,7 +205,7 @@
       TempJobBuffer[1].DELETEALL;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ReportItemJob@3(VAR Item@1001 : Record 27;VAR Job2@1000 : Record 167;VAR JobBuffer2@1002 : Record 1017);
     VAR
       JobLedgEntry@1003 : Record 169;

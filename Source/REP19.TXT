@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -171,7 +171,7 @@
                              ENU=Show Amounts in Add. Reporting Currency];
                   ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
                              ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
 
@@ -181,7 +181,7 @@
                              ENU=Start date];
                   ToolTipML=[DEU=Gibt das Startdatum des Berichts an.;
                              ENU=Specifies the start date for the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=StartDate }
 
       { 3   ;2   ;Field     ;
@@ -190,7 +190,7 @@
                              ENU=End date];
                   ToolTipML=[DEU=Gibt das Enddatum für den Bericht an.;
                              ENU=Specifies the end date for the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EndDate }
 
       { 4   ;2   ;Field     ;
@@ -199,7 +199,7 @@
                              ENU=VAT. Registration No. Filter];
                   ToolTipML=[DEU=Gibt eine Umsatzsteuer-Identifikationsnummer an, um den Bericht auf einen oder mehrere Debitoren oder Kreditoren zu begrenzen.;
                              ENU=Specifies a VAT registration number, in order to limit the report to one or more customers or vendors.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=VATRegistrationNoFilter }
 
     }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,6 @@
       ReserveItemLedgEntry@1032 : Codeunit 99000841;
       ServLineReserve@1033 : Codeunit 99000842;
       JobPlanningLineReserve@1050 : Codeunit 1032;
-      Window@1021 : Dialog;
       CaptionText@1034 : Text[80];
       Type@1036 : ' ,Sales,Req. Line,Purchase,Item Jnl,BOM Jnl,Item Ledg. Entry,Prod. Order Line,Prod. Order Comp.,Planning Line,Planning Comp.,Transfer,Service Order';
       ID@1037 : Code[20];
@@ -396,14 +395,28 @@
     END;
 
     [External]
-    PROCEDURE FindRecords@2() TrackingExists@1000 : Boolean;
+    PROCEDURE FindRecords@2() : Boolean;
+    BEGIN
+      EXIT(FindRecordsInner(FALSE));
+    END;
+
+    [External]
+    PROCEDURE FindRecordsWithoutMessage@30() : Boolean;
+    BEGIN
+      EXIT(FindRecordsInner(TRUE));
+    END;
+
+    LOCAL PROCEDURE FindRecordsInner@32(SuppressMessages@1001 : Boolean) TrackingExists@1000 : Boolean;
+    VAR
+      Window@1021 : Dialog;
     BEGIN
       TempReservEntryList.DELETEALL;
       TrackingEntry.DELETEALL;
       EntryNo := 1;
 
       WITH TrackingEntry DO BEGIN
-        Window.OPEN(Text000);
+        IF NOT SuppressMessages THEN
+          Window.OPEN(Text000);
         INIT;
         "Entry No." := 0;
         DrillOrdersUp(ReservEntry,1);
@@ -414,11 +427,12 @@
             InsertItemLedgTrackEntry(1,ItemLedgEntry2,ItemLedgEntry2."Remaining Quantity",ItemLedgEntry2);
           UNTIL ItemLedgEntry2.NEXT = 0;
         TrackingExists := FIND('-');
-        IF NOT TrackingExists THEN
+        IF NOT TrackingExists AND NOT SuppressMessages THEN
           MESSAGE(Text008);
-        IF DateWarning THEN
+        IF DateWarning AND NOT SuppressMessages THEN
           MESSAGE(Text009);
-        Window.CLOSE;
+        IF NOT SuppressMessages THEN
+          Window.CLOSE;
       END;
       EXIT(TrackingExists);
     END;

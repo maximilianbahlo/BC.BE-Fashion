@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,14 +50,14 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert an, ab dem die automatische Klassifizierung Ihrer Kontakte beginnt.;
                            ENU=Specifies the value from which the automatic classification of your contacts starts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="From Value";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert an, an dem die automatische Klassifizierung Ihrer Kontakte endet.;
                            ENU=Specifies the value that the automatic classification of your contacts stops at.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="To Value";
                 Visible=FALSE }
 

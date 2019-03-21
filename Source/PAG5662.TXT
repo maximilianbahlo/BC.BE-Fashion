@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -158,7 +158,6 @@
       NoOfColumns@1006 : Integer;
       SetWanted@1011 : 'Initial,Previous,Same,Next';
 
-    [Internal]
     PROCEDURE SetStartFilter@1(SearchString@1001 : Code[10]);
     VAR
       PeriodFormMgt@1000 : Codeunit 359;

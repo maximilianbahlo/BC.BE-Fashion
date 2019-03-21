@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
                END;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Mini-Kreditorenvorlage;
                ENU=Mini Vendor Template];
   }
@@ -142,13 +143,14 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 92  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 110 ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
     { 116 ;   ;Block Payment Tolerance;Boolean    ;CaptionML=[DEU=Zahlungstoleranz sperren;
                                                               ENU=Block Payment Tolerance] }
-    { 7602;   ;Validate EU Vat Reg. No.;Boolean   ;CaptionML=[DEU=EU-USt-IdNr. überprüfen;
+    { 7602;   ;Validate EU Vat Reg. No.;Boolean   ;CaptionML=[DEU=USt-IdNr. validieren;
                                                               ENU=Validate EU Vat Reg. No.] }
   }
   KEYS
@@ -187,6 +189,7 @@
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("VAT Bus. Posting Group")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Block Payment Tolerance")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Validate EU Vat Reg. No.")));
+      OnAfterCreateFieldRefArray(FieldRefArray,RecRef);
     END;
 
     LOCAL PROCEDURE AddToArray@4(VAR FieldRefArray@1000 : ARRAY [18] OF FieldRef;VAR I@1001 : Integer;CurrFieldRef@1002 : FieldRef);
@@ -356,6 +359,11 @@
       IF ConfigTemplateHeader."Instance No. Series" = '' THEN
         EXIT;
       NoSeriesMgt.InitSeries(ConfigTemplateHeader."Instance No. Series",'',0D,Vendor."No.",Vendor."No. Series");
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterCreateFieldRefArray@10(VAR FieldRefArray@1000 : ARRAY [23] OF FieldRef;RecRef@1001 : RecordRef);
+    BEGIN
     END;
 
     BEGIN

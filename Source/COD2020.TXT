@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,9 @@
     PROCEDURE Initialize@1();
     VAR
       ImageAnalysisSetup@1000 : Record 2020;
+      CortanaIntelligenceUsage@1001 : Record 2003;
       AzureKeyVaultManagement@1002 : Codeunit 2200;
+      PermissionManager@1003 : Codeunit 9002;
     BEGIN
       IF IsInitialized THEN
         EXIT;
@@ -49,17 +51,20 @@
       IF (Key = '') OR (Uri = '') THEN BEGIN
         Key := ImageAnalysisSetup.GetApiKey;
         Uri := ImageAnalysisSetup."Api Uri";
-      END;
+        CortanaIntelligenceUsage.SetImageAnalysisIsSetup(FALSE);
+      END ELSE
+        CortanaIntelligenceUsage.SetImageAnalysisIsSetup(TRUE);
 
       IF LimitValue = 0 THEN BEGIN
-        LimitType := ImageAnalysisSetup."Limit type";
-        LimitValue := ImageAnalysisSetup."Limit value";
+        CortanaIntelligenceUsage.GetSingleInstance(CortanaIntelligenceUsage.Service::"Computer Vision");
+        LimitType := CortanaIntelligenceUsage."Limit Period";
+        LimitValue := CortanaIntelligenceUsage."Original Resource Limit";
       END;
 
       IF LimitValue = 0 THEN
         SetLimitInYears(999);
 
-      IF (Key = '') OR (Uri = '') THEN
+      IF ((Key = '') OR (Uri = '')) AND PermissionManager.SoftwareAsAService THEN
         AzureKeyVaultManagement.GetImageAnalysisCredentials(Key,Uri,LimitType,LimitValue);
 
       IsInitialized := TRUE;
@@ -81,7 +86,10 @@
 
     [External]
     PROCEDURE SetImagePath@8(Path@1000 : Text);
+    VAR
+      FileManagement@1001 : Codeunit 419;
     BEGIN
+      FileManagement.IsAllowedPath(Path,FALSE);
       ImagePath := Path;
     END;
 
@@ -189,7 +197,7 @@
             SetLastError(UsageLimitError,TRUE)
           ELSE
             IF InvokeAnalysis(JSONManagement,AnalysisType) THEN
-              ImageAnalysisSetup.Increment(LimitType)
+              ImageAnalysisSetup.Increment
             ELSE
               IF LastError = '' THEN
                 SetLastError(GenericErrorErr,FALSE);
@@ -203,6 +211,7 @@
     [TryFunction]
     LOCAL PROCEDURE InvokeAnalysis@18(VAR JSONManagement@1000 : Codeunit 5459;AnalysisType@1015 : 'Tags,Faces,Color');
     VAR
+      FileManagement@1017 : Codeunit 419;
       HttpClient@1013 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpClient";
       StreamContent@1012 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.StreamContent";
       HttpResponseMessage@1011 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpResponseMessage";
@@ -237,6 +246,8 @@
       MediaTypeWithQualityHeaderValue :=
         MediaTypeWithQualityHeaderValue.MediaTypeWithQualityHeaderValue('application/json');
       HttpHeaderValueCollection.Add(MediaTypeWithQualityHeaderValue);
+
+      FileManagement.IsAllowedPath(ImagePath,FALSE);
 
       FileStream := File.OpenRead(ImagePath);
       StreamContent := StreamContent.StreamContent(FileStream);

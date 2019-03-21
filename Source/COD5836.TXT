@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     Permissions=TableData 32=r,
+                TableData 5410=r,
                 TableData 5802=r;
     OnRun=BEGIN
           END;
@@ -106,6 +107,7 @@
       Item@1001 : Record 27;
       InvtAdjmtEntryOrder@1010 : Record 5896;
       QtyBase@1009 : Decimal;
+      IsHandled@1011 : Boolean;
     BEGIN
       WITH ProdOrderLine DO BEGIN
         IF InvtAdjmtEntryOrder.GET(InvtAdjmtEntryOrder."Order Type"::Production,"Prod. Order No.","Line No.") AND
@@ -121,6 +123,13 @@
           Item.GET("Item No.");
           QtyBase := "Quantity (Base)";
         END;
+
+        IsHandled := FALSE;
+        OnBeforeCalcProdOrderLineStdCost(
+          ProdOrderLine,QtyBase,CurrencyFactor,RndgPrec,
+          StdMatCost,StdCapDirCost,StdSubDirCost,StdCapOvhdCost,StdMfgOvhdCost,IsHandled);
+        IF IsHandled THEN
+          EXIT;
 
         StdMatCost := StdMatCost +
           ROUND(QtyBase * Item."Single-Level Material Cost" * CurrencyFactor,RndgPrec);
@@ -166,7 +175,7 @@
             ExpOperCost :=
               ProdOrderRtngLine."Expected Operation Cost Amt." -
               ProdOrderRtngLine."Expected Capacity Ovhd. Cost";
-
+            OnCalcProdOrderLineExpCostOnExpOperCostCalculated(ExpOperCost,ProdOrderRtngLine);
             IF ProdOrderRtngLine.Type = ProdOrderRtngLine.Type::"Work Center" THEN BEGIN
               IF NOT WorkCenter.GET(ProdOrderRtngLine."No.") THEN
                 CLEAR(WorkCenter);
@@ -1191,6 +1200,16 @@
               ActMatCostCostACY += ValueEntry."Cost Amount (Actual) (ACY)";
             UNTIL ValueEntry.NEXT = 0;
         UNTIL ItemLedgEntry.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcProdOrderLineStdCost@45(VAR ProdOrderLine@1007 : Record 5406;QtyBase@1008 : Decimal;CurrencyFactor@1006 : Decimal;RndgPrec@1005 : Decimal;VAR StdMatCost@1004 : Decimal;VAR StdCapDirCost@1003 : Decimal;VAR StdSubDirCost@1002 : Decimal;VAR StdCapOvhdCost@1001 : Decimal;VAR StdMfgOvhdCost@1000 : Decimal;VAR IsHandled@1009 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcProdOrderLineExpCostOnExpOperCostCalculated@47(VAR ExpOperCost@1000 : Decimal;ProdOrderRtngLine@1001 : Record 5409);
+    BEGIN
     END;
 
     BEGIN

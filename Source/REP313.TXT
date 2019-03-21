@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kreditor/Artikel Einkäufe;
                ENU=Vendor/Item Purchases];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
                 BEGIN
@@ -18,6 +19,7 @@
                   PeriodText := "Value Entry".GETFILTER("Posting Date");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

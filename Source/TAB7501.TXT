@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -54,8 +54,7 @@
 
                                                                 ItemAttribute.GET("Attribute ID");
                                                                 IF IsNumeric(ItemAttribute) THEN
-                                                                  IF NOT EVALUATE("Numeric Value",Value,9) THEN
-                                                                    EVALUATE("Numeric Value",Value);
+                                                                  EVALUATE("Numeric Value",Value);
                                                               END;
 
                                                    CaptionML=[DEU=Wert;
@@ -128,10 +127,28 @@
     END;
 
     [External]
-    PROCEDURE GetValueInCurrentLanguage@4() : Text;
+    PROCEDURE GetValueInCurrentLanguage@4() : Text[250];
     VAR
       ItemAttribute@1000 : Record 7500;
-      ValueDecimal@1001 : Decimal;
+      ValueTxt@1002 : Text;
+    BEGIN
+      ValueTxt := GetValueInCurrentLanguageWithoutUnitOfMeasure;
+
+      IF ItemAttribute.GET("Attribute ID") THEN
+        CASE ItemAttribute.Type OF
+          ItemAttribute.Type::Integer,
+          ItemAttribute.Type::Decimal:
+            IF ValueTxt <> '' THEN
+              EXIT(AppendUnitOfMeasure(ValueTxt,ItemAttribute));
+        END;
+
+      EXIT(ValueTxt);
+    END;
+
+    [External]
+    PROCEDURE GetValueInCurrentLanguageWithoutUnitOfMeasure@12() : Text[250];
+    VAR
+      ItemAttribute@1000 : Record 7500;
     BEGIN
       IF ItemAttribute.GET("Attribute ID") THEN
         CASE ItemAttribute.Type OF
@@ -141,13 +158,14 @@
             EXIT(Value);
           ItemAttribute.Type::Integer:
             IF Value <> '' THEN
-              EXIT(AppendUnitOfMeasure(FORMAT(Value),ItemAttribute));
+              EXIT(FORMAT(Value));
           ItemAttribute.Type::Decimal:
-            IF Value <> '' THEN BEGIN
-              IF NOT EVALUATE(ValueDecimal,Value,9) THEN
-                EVALUATE(ValueDecimal,Value);
-              EXIT(AppendUnitOfMeasure(FORMAT(ValueDecimal),ItemAttribute));
-            END;
+            IF Value <> '' THEN
+              EXIT(FORMAT("Numeric Value"));
+          ELSE BEGIN
+            OnGetValueInCurrentLanguage(ItemAttribute,Rec);
+            EXIT(Value);
+          END;
         END;
       EXIT('');
     END;
@@ -211,7 +229,6 @@
       EXIT(NOT ItemAttributeValueMapping.ISEMPTY);
     END;
 
-    [Internal]
     PROCEDURE SetValueFilter@14(VAR ItemAttribute@1000 : Record 7500;FilterText@1001 : Text);
     VAR
       IndexOfOrCondition@1003 : Integer;
@@ -298,6 +315,11 @@
       SETRANGE("Attribute ID",AttributeID);
       AttribExist := NOT ISEMPTY;
       RESET;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetValueInCurrentLanguage@11(ItemAttribute@1000 : Record 7500;VAR ItemAttributeValue@1001 : Record 7501);
+    BEGIN
     END;
 
     BEGIN

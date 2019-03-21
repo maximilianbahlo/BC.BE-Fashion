@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
                                                               ENU=Customer/Vendor No.] }
     { 12  ;   ;Vehicle Registration No.;Text20    ;OnValidate=BEGIN
                                                                 IF (Status = Status::Received) AND ("Vehicle Registration No." <> xRec."Vehicle Registration No.") THEN
-                                                                  ERROR(STRSUBSTNO(VehicleRegNoCannotBeChangedErr,FIELDCAPTION("Vehicle Registration No."),Status::Received))
+                                                                  ERROR(VehicleRegNoCannotBeChangedErr,FIELDCAPTION("Vehicle Registration No."),Status::Received)
                                                               END;
 
                                                    CaptionML=[DEU=Steuernummer des Fahrzeugs;
@@ -151,6 +151,7 @@
         "Shipment/Posting Date" := SalesShipmentHeader."Shipment Date";
         "Ship-to Country/Region Code" := SalesShipmentHeader."Ship-to Country/Region Code";
         "Customer/Vendor No." := SalesShipmentHeader."Bill-to Customer No.";
+        OnAfterInitFromSales(Rec,SalesShipmentHeader);
         INSERT(TRUE);
       END
     END;
@@ -167,6 +168,7 @@
         "Shipment/Posting Date" := ReturnShipmentHeader."Posting Date";
         "Ship-to Country/Region Code" := ReturnShipmentHeader."Ship-to Country/Region Code";
         "Customer/Vendor No." := ReturnShipmentHeader."Pay-to Vendor No.";
+        OnAfterInitFromPurchase(Rec,ReturnShipmentHeader);
         INSERT(TRUE);
       END
     END;
@@ -183,6 +185,7 @@
         "Shipment/Posting Date" := ServiceShipmentHeader."Posting Date";
         "Ship-to Country/Region Code" := ServiceShipmentHeader."Ship-to Country/Region Code";
         "Customer/Vendor No." := ServiceShipmentHeader."Bill-to Customer No.";
+        OnAfterInitFromService(Rec,ServiceShipmentHeader);
         INSERT(TRUE);
       END
     END;
@@ -211,6 +214,21 @@
             InitFromPurchase(ReturnShipmentHeader);
           END;
       END
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromSales@6(VAR CertificateOfSupply@1000 : Record 780;SalesShipmentHeader@1001 : Record 110);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromPurchase@7(VAR CertificateOfSupply@1000 : Record 780;ReturnShipmentHeader@1001 : Record 6650);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromService@8(VAR CertificateOfSupply@1000 : Record 780;ServiceShipmentHeader@1001 : Record 5990);
+    BEGIN
     END;
 
     BEGIN

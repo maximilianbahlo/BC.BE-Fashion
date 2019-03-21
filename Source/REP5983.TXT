@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Vertrag Gewinn-/Verlustposten;
                ENU=Contract Gain/Loss Entries];
+    ApplicationArea=#Service;
     OnPreReport=BEGIN
                   ContractGainLossFilter := "Contract Gain/Loss Entry".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

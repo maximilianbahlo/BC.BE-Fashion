@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Anlagen indexieren;
                ENU=Index Fixed Assets];
+    ApplicationArea=#FixedAssets;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   IF FAPostingDate = 0D THEN
@@ -50,6 +51,7 @@
                   Window.OPEN(Text003);
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

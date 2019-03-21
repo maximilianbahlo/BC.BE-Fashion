@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
                                  ENU=Show Warnings];
                       ToolTipML=[DEU=Zeigt Details über Engpässe an.;
                                  ENU=View details about bottlenecks.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ErrorLog;
@@ -152,7 +152,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Variantencode an, den Sie im Feld "Variantenfilter" im Fenster "Artikelverfügbarkeit nach Stücklistenebene" eingegeben haben.;
                            ENU=Specifies the variant code that you entered in the Variant Filter field in the Item Availability by BOM Level window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -233,7 +233,7 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
                            ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE;
@@ -251,7 +251,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargengröße des Artikels an. Der Wert wird aus dem Feld "Chargengröße" auf der Artikelkarte kopiert.;
                            ENU=Specifies the item's lot size. The value is copied from the Lot Size field on the item card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Lot Size";
                 Visible=FALSE }
 

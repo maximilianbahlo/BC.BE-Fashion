@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lager - Auftragsbestand;
                ENU=Inventory Order Details];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ItemFilter := Item.GETFILTERS;
                   SalesLineFilter := "Sales Line".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -194,7 +196,7 @@
       BackOrderQtyCaptionLbl@6263 : TextConst 'DEU=Bestellrückstandsmenge;ENU=Quantity on Back Order';
       SalesLineLineDiscCaptionLbl@1662 : TextConst 'DEU=Zeilenrabatt %;ENU=Line Discount %';
       SalesLineInvDiscAmtCaptLbl@2284 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
-      SalesLineOutstngAmtCaptLbl@3858 : TextConst 'DEU=Bestellbetrag inklusive MwSt.;ENU=Amount on Order Inclusive VAT';
+      SalesLineOutstngAmtCaptLbl@3858 : TextConst 'DEU=Auftragsbetrag inklusive MwSt.;ENU=Amount on Order Inclusive VAT';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
 
     BEGIN

@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Kampagnenübersicht;
-               ENU=Campaign List];
+    CaptionML=[DEU=Kampagnen;
+               ENU=Campaigns];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table5071;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Campaign Card;
     ActionList=ACTIONS
     {
@@ -66,7 +68,7 @@
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
-                      ApplicationArea=#RelationshipMgmt;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5071),
                                   No.=FIELD(No.);
@@ -77,7 +79,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
-                      ApplicationArea=#RelationshipMgmt;
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  Campaign@1001 : Record 5071;

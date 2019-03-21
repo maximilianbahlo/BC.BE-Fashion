@@ -2,38 +2,85 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Zahlungsbedingungen;
                ENU=Payment Terms];
-    InsertAllowed=No;
-    DeleteAllowed=No;
-    ModifyAllowed=No;
     LinksAllowed=No;
     SourceTable=Table2153;
-    DelayedInsert=No;
     PageType=List;
     SourceTableTemporary=Yes;
-    OnOpenPage=VAR
-                 PaymentTerms@1000 : Record 3;
-               BEGIN
-                 DELETEALL;
-                 IF PaymentTerms.FINDSET THEN
-                   REPEAT
-                     IF PaymentTerms.Code <> ExcludedPaymentTermCode THEN BEGIN // Removes the "1M(8D)" option from the page, as it is not useful to the user
-                       Code := PaymentTerms.Code;
-                       Description := PaymentTerms.GetDescriptionInCurrentLanguage;
-                       "Due Date Calculation" := PaymentTerms."Due Date Calculation";
-                       IF INSERT THEN;
-                     END;
-                   UNTIL PaymentTerms.NEXT = 0;
-               END;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
+    ShowFilter=No;
+    OnFindRecord=BEGIN
+                   RefreshRecords;
 
+                   EXIT(FIND(Which));
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       Days := CALCDATE("Due Date Calculation",TODAY) - TODAY;
+                       PaymentTermsCode := Code;
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(PaymentTermsCode);
+                  CLEAR(Days);
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 7       ;1   ;Action    ;
+                      Name=NewPaymentTerms;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ToolTipML=[DEU=Neue Zahlungsbedingung erstellen;
+                                 ENU=Create new payment term];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=New;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      RunPageMode=Create;
+                      OnAction=BEGIN
+                                 IF PAGE.RUNMODAL(PAGE::"BC O365 Payment Terms Card") = ACTION::LookupOK THEN;
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=EditPaymentTerms;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Edit];
+                      ToolTipML=[DEU=Zahlungsbedingung bearbeiten;
+                                 ENU=Edit this payment term];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 PaymentTerms@1001 : Record 3;
+                                 BCO365PaymentTermsCard@1000 : Page 2320;
+                               BEGIN
+                                 IF PaymentTerms.GET(Code) THEN BEGIN
+                                   BCO365PaymentTermsCard.SetPaymentTerms(PaymentTerms);
+                                   BCO365PaymentTermsCard.LOOKUPMODE(TRUE);
+                                   IF BCO365PaymentTermsCard.RUNMODAL = ACTION::LookupOK THEN;
+                                 END;
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -44,28 +91,47 @@
                 Name=Group;
                 GroupType=Repeater }
 
-    { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung für die Zahlungsbedingungsliste an.;
-                           ENU=Specifies a description of the payment terms list.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Description }
-
-    { 6   ;2   ;Field     ;
+    { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Kurzname;
                            ENU=Short name];
+                ToolTipML=[DEU=Gibt den Kurznamen der Zahlungsbedingung an;
+                           ENU=Specifies the short name of the payment term];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Code }
+                SourceExpr=PaymentTermsCode }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Tage;
+                           ENU=Days];
+                ToolTipML=[DEU=Gibt die Anzahl der Tage bis zur Fälligkeit der Zahlungen an, wenn diese Zahlungsbedingungen verwendet werden.;
+                           ENU=Specifies the number of days until payments are due when this payment term is used.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Days }
+
+    { 11  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=DummyText;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Zahlungsbedingung an.;
+                           ENU=Specifies a description of the payment term.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description;
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Due Date Calculation";
+                Visible=FALSE }
 
   }
   CODE
   {
     VAR
-      OneMonthTxt@1000 : TextConst '@@@={Locked};DEU=1M(8D);ENU=1M(8D)';
-
-    PROCEDURE ExcludedPaymentTermCode@1() : Text[10];
-    BEGIN
-      EXIT(OneMonthTxt);
-    END;
+      Days@1000 : Integer;
+      PaymentTermsCode@1001 : Code[10];
+      DummyText@1003 : Code[10];
 
     BEGIN
     END.

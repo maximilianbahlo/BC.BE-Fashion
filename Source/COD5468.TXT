@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,14 +17,8 @@
     VAR
       CodePropertyTxt@1001 : TextConst '@@@={Locked};DEU=code;ENU=code';
       DescriptionPropertyTxt@1000 : TextConst '@@@={Locked};DEU=description;ENU=description';
-      PaymentTermsTxt@1005 : TextConst '@@@={Locked};DEU=PaymentTermsType;ENU=PaymentTermsType';
-      PaymentTermsDescriptionTxt@1004 : TextConst 'DEU=Graph CDM - "Zahlungsbedingungen", komplexer Typ.;ENU=Graph CDM - Payment Terms complex type.';
       PostalAddressTxt@1008 : TextConst '@@@={Locked};DEU=PostalAddress;ENU=PostalAddress';
       PostalAddressDescriptionTxt@1010 : TextConst 'DEU=Graph CDM - "Postanschrift", komplexer Typ;ENU=Graph CDM - Postal Address complex type';
-      ShipmentMethodTxt@1007 : TextConst '@@@={Locked};DEU=ShipmentMethod;ENU=ShipmentMethod';
-      ShipmentMethodDescriptionTxt@1003 : TextConst 'DEU=Graph CDM - "Lieferbedingung", komplexer Typ.;ENU=Graph CDM - Shipment Method complex type.';
-      PaymentMethodTxt@1006 : TextConst '@@@={Locked};DEU=PaymentMethod;ENU=PaymentMethod';
-      PaymentMethodDescriptionTxt@1002 : TextConst 'DEU=Graph CDM - "Zahlungsform", komplexer Typ.;ENU=Graph CDM - Payment Method complex type.';
       DimensionTxt@1019 : TextConst '@@@={Locked};DEU=Dimension;ENU=Dimension';
       DimensionDescriptionTxt@1018 : TextConst 'DEU=Graph CDM - Dimension komplexer Typ.;ENU=Graph CDM - Dimension complex type.';
       NullJSONTxt@1009 : TextConst '@@@={Locked};DEU=null;ENU=null';
@@ -41,7 +35,7 @@
       SalesInvoiceLineAggregate@1000 : Record 5476;
     BEGIN
       EXIT(
-        STRSUBSTNO('<ComplexType Name="%1">',DocumentLineObjectDetailsTxt) +
+        STRSUBSTNO('<ComplexType Name="%1">','documentLineObjectDetailsType') +
         STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2"/>',
           DocumentLineObjectDetailsNoTxt,MAXSTRLEN(SalesInvoiceLineAggregate."No.")) +
         STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2"/>',
@@ -93,7 +87,7 @@
     PROCEDURE GetBookingsDateEDM@21() : Text;
     BEGIN
       EXIT(
-        '<ComplexType Name="dateTimeTimeZone">' +
+        '<ComplexType Name="dateTimeTimeZoneType">' +
         '  <Property Name="dateTime" Type="Edm.String" Nullable="false" />' +
         '  <Property Name="timeZone" Type="Edm.String" />' +
         '</ComplexType>');
@@ -117,6 +111,9 @@
 
     PROCEDURE GetCodeAndDescriptionEDM@1(TypeName@1000 : Text[32];CodeField@1001 : Code[50];DescriptionField@1002 : Text[250]) : Text;
     BEGIN
+      IF STRPOS(TypeName,'Type') = 0 THEN
+        TypeName := TypeName + 'Type';
+
       EXIT(
         STRSUBSTNO('<ComplexType Name="%1">',TypeName) +
         STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2"/>',
@@ -165,7 +162,7 @@
     BEGIN
       // Additional 2 characters representing \r\n are added between address and address 2
       EXIT(
-        '<ComplexType Name="PostalAddress">' +
+        '<ComplexType Name="postalAddressType">' +
         STRSUBSTNO('<Property Name="street" Type="Edm.String" Nullable="true" MaxLength="%1" />',
           MAXSTRLEN(DummyCustomer.Address) + MAXSTRLEN(DummyCustomer."Address 2") + 2) +
         STRSUBSTNO('<Property Name="city" Type="Edm.String" Nullable="true" MaxLength="%1" />',
@@ -265,7 +262,7 @@
     PROCEDURE GetDimensionEDM@19() : Text;
     BEGIN
       EXIT(
-        '<ComplexType Name="Dimension">' +
+        '<ComplexType Name="dimensionType">' +
         '<Property Name="code" Type="Edm.String" Nullable="false" />' +
         '<Property Name="displayName" Type="Edm.String" Nullable="true" />' +
         '<Property Name="valueCode" Type="Edm.String" Nullable="false" />' +
@@ -365,26 +362,6 @@
         UPPERCASE(DocumentLineObjectDetailsTxt),DocumentLineObjectDetailsEDMDescriptionTxt,EDM);
     END;
 
-    LOCAL PROCEDURE InsertOrUpdatePaymentTerms@4();
-    VAR
-      PaymentTerms@1000 : Record 3;
-      GraphMgtGeneralTools@1002 : Codeunit 5465;
-      EDM@1001 : Text;
-    BEGIN
-      EDM := GetCodeAndDescriptionEDM(PaymentTermsTxt,PaymentTerms.Code,PaymentTerms.Description);
-      GraphMgtGeneralTools.InsertOrUpdateODataType(UPPERCASE(PaymentTermsTxt),PaymentTermsDescriptionTxt,EDM);
-    END;
-
-    LOCAL PROCEDURE InsertOrUpdatePaymentMethod@7();
-    VAR
-      PaymentMethod@1000 : Record 289;
-      GraphMgtGeneralTools@1001 : Codeunit 5465;
-      EDM@1002 : Text;
-    BEGIN
-      EDM := GetCodeAndDescriptionEDM(PaymentMethodTxt,PaymentMethod.Code,PaymentMethod.Description);
-      GraphMgtGeneralTools.InsertOrUpdateODataType(UPPERCASE(PaymentMethodTxt),PaymentMethodDescriptionTxt,EDM);
-    END;
-
     PROCEDURE InsertOrUpdatePostalAddress@11();
     VAR
       GraphMgtGeneralTools@1001 : Codeunit 5465;
@@ -392,16 +369,6 @@
     BEGIN
       EDM := GetPostalAddressEDM;
       GraphMgtGeneralTools.InsertOrUpdateODataType(UPPERCASE(PostalAddressTxt),PostalAddressDescriptionTxt,EDM);
-    END;
-
-    LOCAL PROCEDURE InsertOrUpdateShipmentMethod@5();
-    VAR
-      ShipmentMethod@1002 : Record 10;
-      GraphMgtGeneralTools@1001 : Codeunit 5465;
-      EDM@1000 : Text;
-    BEGIN
-      EDM := GetCodeAndDescriptionEDM(ShipmentMethodTxt,ShipmentMethod.Code,ShipmentMethod.Description);
-      GraphMgtGeneralTools.InsertOrUpdateODataType(UPPERCASE(ShipmentMethodTxt),ShipmentMethodDescriptionTxt,EDM);
     END;
 
     LOCAL PROCEDURE InsertOrUpdateDimension@17();
@@ -424,10 +391,7 @@
     [EventSubscriber(Codeunit,5465,ApiSetup)]
     LOCAL PROCEDURE HandleApiSetup@2();
     BEGIN
-      InsertOrUpdatePaymentMethod;
-      InsertOrUpdatePaymentTerms;
       InsertOrUpdatePostalAddress;
-      InsertOrUpdateShipmentMethod;
       InsertOrUpdateBookingsDate;
       InsertOrUpdateDocumentLineObjectDescription;
       InsertOrUpdateDimension;

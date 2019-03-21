@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Infobox 'Konfigurierte Fragen';
-               ENU=Config. Questions FactBox];
+    CaptionML=[DEU=Konfigurationsfragen;
+               ENU=Configuration Questions];
     SourceTable=Table8612;
     PageType=ListPart;
   }
@@ -26,14 +26,14 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Fragebogen an.;
                            ENU=Specifies the code for the questionnaire.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Questionnaire Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Fragenbereich an.;
                            ENU=Specifies the code for the question area.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Question Area Code";
                 Visible=FALSE }
 

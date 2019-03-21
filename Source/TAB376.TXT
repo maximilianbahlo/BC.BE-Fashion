@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -414,7 +414,8 @@
       Text003@1003 : TextConst 'DEU=1,6,,Dimensionsfilter 4;ENU=1,6,,Dimension 4 Filter';
       AnalysisView@1007 : Record 363;
 
-    LOCAL PROCEDURE GetCaptionClass@7(AnalysisViewDimType@1000 : Integer) : Text[250];
+    [External]
+    PROCEDURE GetCaptionClass@7(AnalysisViewDimType@1000 : Integer) : Text[250];
     BEGIN
       IF AnalysisView.Code <> GETFILTER("Analysis View Filter") THEN
         AnalysisView.GET(GETFILTER("Analysis View Filter"));

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -75,7 +75,6 @@
       IF LastItemJnlLine.FINDLAST THEN;
     END;
 
-    [Internal]
     PROCEDURE CreateItemJnlFromStdJnl@1(StdItemJnl@1005 : Record 752;JnlBatchName@1003 : Code[10]);
     VAR
       StdItemJnlLine@1002 : Record 753;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -45,9 +45,7 @@
                                           PurchLine.SETRANGE("Qty. Rcd. Not Invoiced");
                                           PurchLine2.SETRANGE("Blanket Order No.","No.");
                                           IF NOT PurchLine2.FINDFIRST THEN BEGIN
-                                            PurchSetup.GET;
-                                            IF PurchSetup."Archiving Blanket Purch. Order" THEN
-                                              ArchiveManagement.ArchPurchDocumentNoConfirm("Purchase Header");
+                                            ArchiveManagement.AutoArchivePurchDocument("Purchase Header");
 
                                             PurchLine.DELETEALL;
 
@@ -89,9 +87,8 @@
       PurchLine@1001 : Record 39;
       PurchLine2@1002 : Record 39;
       PurchCommentLine@1003 : Record 43;
+      ArchiveManagement@1007 : Codeunit 5063;
       Window@1005 : Dialog;
-      PurchSetup@1140000 : Record 312;
-      ArchiveManagement@1140001 : Codeunit 5063;
 
     BEGIN
     END.

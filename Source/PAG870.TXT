@@ -2,20 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Social Engagement Einrichtung;
                ENU=Social Engagement Setup];
+    ApplicationArea=#Advanced;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table870;
     PageType=Card;
-    OnOpenPage=BEGIN
-                 CODEUNIT.RUN(CODEUNIT::"Check App. Area Only Basic");
+    UsageCategory=Administration;
+    OnOpenPage=VAR
+                 ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
+               BEGIN
+                 ApplicationAreaMgmtFacade.CheckAppAreaOnlyBasic;
 
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -33,7 +37,7 @@
                                  ENU=Users];
                       ToolTipML=[DEU=Öffnen Sie die Liste der Benutzer, die im System registriert sind.;
                                  ENU=Open the list of users that are registered in the system.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled="Social Listening URL" <> '';
                       PromotedIsBig=Yes;
@@ -66,7 +70,7 @@
                 DrillDown=Yes;
                 ToolTipML=[DEU=Gibt einen Link zur Anmeldeseite für Microsoft Social Engagement an.;
                            ENU=Specifies a link to the sign-up page for Microsoft Social Engagement.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=SignupLbl;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -80,13 +84,13 @@
                            ENU=Social Engagement URL];
                 ToolTipML=[DEU=Gibt die URL für das Microsoft Social Engagement-Abonnement an.;
                            ENU=Specifies the URL for the Microsoft Social Engagement subscription.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Social Listening URL" }
 
     { 15  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die zugewiesene Lösungs-ID für Microsoft Social Engagement an. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the Solution ID assigned for Microsoft Social Engagement. This field cannot be edited.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Solution ID";
                 Editable=FALSE }
 
@@ -98,7 +102,7 @@
     { 13  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Link zu den Nutzungsbedingungen für Microsoft Social Engagement an.;
                            ENU=Specifies a link to the Terms of Use for Microsoft Social Engagement.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=TermsOfUseLbl;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -110,7 +114,7 @@
     { 11  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zustimmung zum Lizenzvertrag für die Verwendung von Microsoft Social Engagement an. Dieses Feld muss zum Aktivieren von Microsoft Social Engagement ausgefüllt werden.;
                            ENU=Specifies acceptance of the license agreement for using Microsoft Social Engagement. This field is mandatory for activating Microsoft Social Engagement.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Accept License Agreement" }
 
     { 8   ;1   ;Group     ;
@@ -123,7 +127,7 @@
                            ENU=Items];
                 ToolTipML=[DEU=Gibt die Liste der Artikel an, mit denen Sie handeln.;
                            ENU=Specifies the list of items that you trade in.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Show on Items" }
 
     { 4   ;2   ;Field     ;
@@ -131,7 +135,7 @@
                            ENU=Customers];
                 ToolTipML=[DEU=Gibt an, ob Microsoft Social Engagement für Debitoren aktiviert wird. Durch Auswählen von "Für Debitoren anzeigen" wird eine Infobox auf der Listenseite "Debitoren" und auf der Debitorenkarte aktiviert.;
                            ENU=Specifies whether to enable Microsoft Social Engagement for customers. Selecting Show on Customers will enable a fact box on the Customers list page and on the Customer card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Show on Customers" }
 
     { 3   ;2   ;Field     ;
@@ -139,7 +143,7 @@
                            ENU=Vendors];
                 ToolTipML=[DEU=Gibt an, ob Microsoft Social Engagement für Kreditoren aktiviert wird. Durch Auswählen von "Für Kreditoren anzeigen" wird eine Infobox auf der Listenseite "Kreditoren" und auf der Kreditorenkarte aktiviert.;
                            ENU=Specifies whether to enable Microsoft Social Engagement for vendors. Selecting Show on Vendors will enable a fact box on the Vendors list page and on the Vendor card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Show on Vendors" }
 
   }

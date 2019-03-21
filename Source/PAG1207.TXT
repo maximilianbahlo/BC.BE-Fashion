@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Lastschriften;
                ENU=Direct Debit Collections];
+    ApplicationArea=#Suite;
     SourceTable=Table1207;
     DataCaptionFields=No.,Identifier,Created Date-Time;
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 14      ;    ;ActionContainer;
@@ -29,7 +31,8 @@
                       ApplicationArea=#Suite;
                       RunObject=Report 1200;
                       Promoted=Yes;
-                      Image=NewInvoice }
+                      Image=NewInvoice;
+                      PromotedCategory=New }
       { 20      ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 21      ;1   ;Action    ;

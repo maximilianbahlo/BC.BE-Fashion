@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Protokollierte Segmente;
                ENU=Logged Segments];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table5075;
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -75,6 +77,15 @@
                                  REPORT.RUN(REPORT::"Resend Attachments",TRUE,FALSE,InteractLogEntry);
                                END;
                                 }
+      { 3       ;2   ;Action    ;
+                      Name=Delete Canceled Segments;
+                      CaptionML=[DEU=Stornierte Segmente löschen;
+                                 ENU=Delete Canceled Segments];
+                      ToolTipML=[DEU=Stornierte Protokollsegmente suchen und löschen.;
+                                 ENU=Find and delete canceled log segments.];
+                      ApplicationArea=#All;
+                      RunObject=Report 5191;
+                      Image=Delete }
     }
   }
   CONTROLS

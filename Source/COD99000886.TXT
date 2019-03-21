@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -58,7 +58,6 @@
       EXIT(Ok);
     END;
 
-    [Internal]
     PROCEDURE CalcCapableToPromise@14(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];NeededDate@1003 : Date;NeededQty@1004 : Decimal;UnitOfMeasure@1005 : Code[10];VAR LocOrderPromisingID@1006 : Code[20];LocSourceLineNo@1007 : Integer;VAR LastValidLine@1008 : Integer;PeriodType@1009 : 'Day,Week,Month,Quarter,Year';PeriodLengthFormula@1010 : DateFormula) : Date;
     VAR
       CalculationDialog@1015 : Dialog;

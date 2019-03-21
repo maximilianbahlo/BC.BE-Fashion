@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,19 @@
                    CompanyInfo.GET;
                    ServiceSetup.GET;
                    FormatDocument.SetLogoPosition(ServiceSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
+                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Service Header".FINDSET THEN
+                       REPEAT
+                         IF "Service Header"."Contact No." <> '' THEN
+                           SegManagement.LogDocument(25,"Service Header"."No.",0,0,DATABASE::Contact,"Service Header"."Contact No.",
+                             "Service Header"."Salesperson Code",'','','')
+                         ELSE
+                           SegManagement.LogDocument(25,"Service Header"."No.",0,0,DATABASE::Customer,"Service Header"."Customer No.",
+                             "Service Header"."Salesperson Code",'','','');
+                       UNTIL "Service Header".NEXT = 0;
                  END;
 
   }
@@ -29,15 +42,6 @@
                                   FormatAddressFields("Service Header");
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      IF "Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          25,"No.",0,0,DATABASE::Contact,"Contact No.","Salesperson Code",'','','')
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          25,"No.",0,0,DATABASE::Customer,"Customer No.","Salesperson Code",'','','');
                                 END;
 
                ReqFilterFields=No.,Customer No. }
@@ -77,7 +81,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Service-Printed","Service Header");
                               END;
                                }
@@ -676,6 +680,13 @@
       ShipToAddressCaptionLbl@4786 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       HomePageCaptionLbl@1436 : TextConst 'DEU=Homepage;ENU=Home Page';
       EmailCaptionLbl@7682 : TextConst 'DEU=E-Mail;ENU=Email';
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
 
     LOCAL PROCEDURE FormatAddressFields@1(VAR ServiceHeader@1000 : Record 5900);
     BEGIN

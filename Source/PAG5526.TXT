@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -122,7 +122,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Vorlage für den Fertigungsbestellvorschlag an, die diesem Posten zugeordnet ist.;
                            ENU=Specifies the production requisition worksheet template associated with this entry.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Req. Wksh. Template";
                 Enabled=ProdReqWkshTemplateEnable;
                 OnValidate=BEGIN
@@ -133,7 +133,7 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Fertigungsvorschlagsnamen an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the production worksheet name associated with this entry.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Wksh. Name";
                 Enabled=ProdWkshNameEnable;
                 OnValidate=BEGIN

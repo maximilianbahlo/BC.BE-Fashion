@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -67,7 +67,7 @@
       TempJobLedgEntry@1064 : TEMPORARY Record 169;
       LastEntryNo@1003 : Integer;
 
-    [Internal]
+    [External]
     PROCEDURE FindTrackingRecords@1(SerialNoFilter@1016 : Text;LotNoFilter@1015 : Text;ItemNoFilter@1023 : Text;VariantFilter@1024 : Text);
     VAR
       AssemblyLine@1021 : Record 901;
@@ -902,7 +902,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertBufferRec@3(RecRef@1000 : RecordRef;SerialNo@1007 : Code[20];LotNo@1006 : Code[20];ItemNo@1005 : Code[20];Variant@1004 : Code[10]);
+    LOCAL PROCEDURE InsertBufferRec@3(RecRef@1000 : RecordRef;SerialNo@1007 : Code[50];LotNo@1006 : Code[50];ItemNo@1005 : Code[20];Variant@1004 : Code[10]);
     VAR
       KeyFldRef@1003 : FieldRef;
       KeyRef1@1002 : KeyRef;

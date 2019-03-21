@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,6 @@
       SalesLCYYCaptionTxt@1001 : TextConst 'DEU=Verkauf (MW);ENU=Sales (LCY)';
       AllOtherCustomersTxt@1000 : TextConst 'DEU=Alle anderen Debitoren;ENU=All Other Customers';
 
-    [Internal]
     PROCEDURE UpdateChart@3(VAR BusChartBuf@1000 : Record 485);
     VAR
       ColumnIndex@1003 : Integer;
@@ -32,13 +31,14 @@
         SetXAxis(CustomerXCaptionTxt,"Data Type"::String);
         CalcTopTenSalesCustomers(CustomerName,SalesLCY);
         FOR ColumnIndex := 1 TO 11 DO BEGIN
+          IF SalesLCY[ColumnIndex] = 0 THEN
+            EXIT;
           AddColumn(CustomerName[ColumnIndex]);
           SetValueByIndex(0,ColumnIndex - 1,SalesLCY[ColumnIndex]);
         END;
       END;
     END;
 
-    [Internal]
     PROCEDURE DrillDown@5(VAR BusChartBuf@1000 : Record 485);
     VAR
       CustomerName@1001 : Variant;

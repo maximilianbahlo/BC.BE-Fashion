@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Felds in der Migrationstabelle an, auf das sich der Fehler bezieht.;
                            ENU=Specifies the name of the field in the migration table to which the error applies.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Name";
                 Visible=FALSE }
 

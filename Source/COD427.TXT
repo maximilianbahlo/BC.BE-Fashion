@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN11.00,IC;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -26,9 +26,7 @@
       Text002@1005 : TextConst 'DEU=Sie können keine IC-Belege senden, weil %1 %2 über %3 %4 verfügt.;ENU=You cannot send IC document because %1 %2 has %3 %4.';
       Text004@1006 : TextConst 'DEU=Transaktion %1 für %2 %3 ist bereits in Tabelle %4 vorhanden.;ENU=Transaction %1 for %2 %3 already exists in the %4 table.';
       Text005@1007 : TextConst 'DEU=%1 muss %2 oder %3 sein, damit eine Neuerstellung möglich ist.;ENU=%1 must be %2 or %3 in order to be re-created.';
-      NoItemForCommonItemErr@1010 : TextConst '@@@="%1 = Common Item No value";DEU=Mit der gemeinsamen Artikelnummer %1 ist kein Artikel verknüpft.;ENU=There is no Item related to Common Item No. %1';
-      ICOutboxTransaction_GT@5079201 : Record 414;
-      CalledFromDelete_G@5079200 : Boolean;
+      NoItemForCommonItemErr@1010 : TextConst '@@@="%1 = Common Item No value";DEU=Mit der gemeinsamen Artikelnummer %1 ist kein Artikel verknüpft.;ENU=There is no Item related to Common Item No. %1.';
 
     [External]
     PROCEDURE CreateOutboxJnlTransaction@1(TempGenJnlLine@1000 : TEMPORARY Record 81;Rejection@1002 : Boolean) : Integer;
@@ -64,14 +62,9 @@
           OutboxJnlTransaction."Transaction Source" := OutboxJnlTransaction."Transaction Source"::"Rejected by Current Company"
         ELSE
           OutboxJnlTransaction."Transaction Source" := OutboxJnlTransaction."Transaction Source"::"Created by Current Company";
-
-        OutboxJnlTransaction."Line Action" := OutboxJnlTransaction."Line Action"::"Send to IC Partner";  // Fashion IC
-
         OutboxJnlTransaction.INSERT;
       END;
-
-      ICOutboxTransaction_GT := OutboxJnlTransaction;  // Fashion IC
-
+      OnInsertICOutboxTransaction(OutboxJnlTransaction);
       EXIT(ICTransactionNo);
     END;
 
@@ -91,11 +84,7 @@
         ELSE
           ERROR(Text002,ICPartner.TABLECAPTION,ICPartner.Code,ICPartner.FIELDCAPTION("Inbox Type"),ICPartner."Inbox Type");
       ICPartner.TESTFIELD(Blocked,FALSE);
-
-      // Fashion IC...
-      // statt: IF NOT Post then
-      IF NOT Post AND NOT CalledFromDelete_G THEN
-        // ...Fashion IC
+      IF NOT Post THEN
         CODEUNIT.RUN(CODEUNIT::"Release Sales Document",SalesHeader);
       IF SalesHeader."Sell-to IC Partner Code" <> '' THEN
         CreateOutboxSalesDocTrans(SalesHeader,FALSE,Post);
@@ -114,11 +103,7 @@
         ELSE
           ERROR(Text002,ICPartner.TABLECAPTION,ICPartner.Code,ICPartner.FIELDCAPTION("Inbox Type"),ICPartner."Inbox Type");
       ICPartner.TESTFIELD(Blocked,FALSE);
-
-      // Fashion IC...
-      //satt: IF NOT Post THEN
-      IF NOT Post AND NOT CalledFromDelete_G THEN
-        // ...Fashion IC
+      IF NOT Post THEN
         CODEUNIT.RUN(CODEUNIT::"Release Purchase Document",PurchHeader);
       CreateOutboxPurchDocTrans(PurchHeader,FALSE,Post);
     END;
@@ -133,7 +118,6 @@
       ICOutBoxSalesLine@1000 : Record 427;
       TransactionNo@1004 : Integer;
       LinesCreated@1011 : Boolean;
-      ICSetup_LT@5079200 : Record 5232605;
     BEGIN
       GLSetup.LOCKTABLE;
       GetGLSetup;
@@ -165,20 +149,6 @@
           OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Created by Current Company";
         OutboxTransaction.INSERT;
       END;
-
-      // Fashion IC...
-      IF ICSetup_LT.GET THEN BEGIN
-        ICOutboxTransaction_GT := OutboxTransaction;
-
-        IF NOT Post AND NOT CalledFromDelete_G THEN BEGIN
-          SalesHeader."IC Status" := SalesHeader."IC Status"::Pending;
-          SalesHeader.MODIFY;
-        END;
-
-        EXIT;
-      END;
-      // ...Fashion IC
-
       ICOutBoxSalesHeader.TRANSFERFIELDS(SalesHeader);
       IF OutboxTransaction."Document Type" = OutboxTransaction."Document Type"::Order THEN
         ICOutBoxSalesHeader."Order No." := SalesHeader."No.";
@@ -228,9 +198,8 @@
           SalesHeader.MODIFY;
         END;
       END;
-
-      CreateICInboxOutboxItemChargeAss(1,SalesHeader."Document Type",SalesHeader."No.",OutboxTransaction."Transaction No."); // BEDAV THK 17.02.17
-      ICOutboxTransactionCreated(OutboxTransaction);
+      OnBeforeICOutboxTransactionCreatedSalesDocTrans(SalesHeader,SalesLine,ICOutBoxSalesHeader,OutboxTransaction,LinesCreated);
+      OnInsertICOutboxSalesDocTransaction(OutboxTransaction);
     END;
 
     [External]
@@ -336,7 +305,8 @@
           UNTIL SalesInvLine.NEXT = 0;
       END;
 
-      ICOutboxTransactionCreated(OutboxTransaction);
+      OnBeforeICOutboxTransactionCreatedSalesInvTrans(SalesInvHdr,SalesInvLine,ICOutBoxSalesHeader,OutboxTransaction);
+      OnInsertICOutboxSalesInvTransaction(OutboxTransaction);
     END;
 
     [External]
@@ -414,7 +384,8 @@
             END;
           UNTIL SalesCrMemoLine.NEXT = 0;
       END;
-      ICOutboxTransactionCreated(OutboxTransaction);
+      OnBeforeICOutboxTransactionCreatedSalesCrMemoTrans(SalesCrMemoHdr,SalesCrMemoLine,ICOutBoxSalesHeader,OutboxTransaction);
+      OnInsertICOutboxSalesCrMemoTransaction(OutboxTransaction);
     END;
 
     [External]
@@ -427,7 +398,6 @@
       ICOutBoxPurchLine@1003 : Record 429;
       TransactionNo@1000 : Integer;
       LinesCreated@1011 : Boolean;
-      ICSetup_LT@5079200 : Record 5232605;
     BEGIN
       GLSetup.LOCKTABLE;
       GetGLSetup;
@@ -460,20 +430,6 @@
           OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Created by Current Company";
         OutboxTransaction.INSERT;
       END;
-
-      // Fashion IC...
-      IF ICSetup_LT.GET THEN BEGIN
-        ICOutboxTransaction_GT := OutboxTransaction;
-
-        IF NOT Post AND NOT CalledFromDelete_G THEN BEGIN
-          PurchHeader."IC Status" := PurchHeader."IC Status"::Pending;
-          PurchHeader.MODIFY;
-        END;
-
-        EXIT;
-      END;
-      // ...Fashion IC
-
       ICOutBoxPurchHeader.TRANSFERFIELDS(PurchHeader);
       ICOutBoxPurchHeader."IC Transaction No." := OutboxTransaction."Transaction No.";
       ICOutBoxPurchHeader."IC Partner Code" := OutboxTransaction."IC Partner Code";
@@ -522,15 +478,12 @@
           PurchHeader.MODIFY;
         END;
       END;
-      ICOutboxTransactionCreated(OutboxTransaction);
+      OnBeforeICOutboxTransactionCreatedPurchDocTrans(PurchHeader,PurchLine,ICOutBoxPurchHeader,OutboxTransaction,LinesCreated);
+      OnInsertICOutboxPurchDocTransaction(OutboxTransaction);
     END;
 
     [External]
     PROCEDURE CreateOutboxJnlLine@2(TransactionNo@1000 : Integer;TransactionSource@1006 : 'Rejected by Current Company, Created by Current Company';TempGenJnlLine@1001 : TEMPORARY Record 81);
-    VAR
-      OutboxJnlLine@1003 : Record 415;
-      ICOutboxTransaction@1002 : Record 414;
-      DimMgt@1004 : Codeunit 408;
     BEGIN
       GetGLSetup;
       WITH TempGenJnlLine DO BEGIN
@@ -543,57 +496,57 @@
           CODEUNIT.RUN(CODEUNIT::"Exchange Acc. G/L Journal Line",TempGenJnlLine);
         IF ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"IC Partner"]) AND
            ("Account No." <> '')
-        THEN BEGIN
-          OutboxJnlLine.INIT;
-          OutboxJnlLine."Transaction No." := TransactionNo;
-          OutboxJnlLine."IC Partner Code" := "IC Partner Code";
-          OutboxJnlLine."Line No." := 0;
-          OutboxJnlLine."Transaction Source" := TransactionSource;
+        THEN
+          InsertOutboxJnlLine(TempGenJnlLine,TransactionNo,TransactionSource,FALSE);
+        IF "IC Partner G/L Acc. No." <> '' THEN
+          InsertOutboxJnlLine(TempGenJnlLine,TransactionNo,TransactionSource,TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertOutboxJnlLine@77(TempGenJnlLine@1001 : TEMPORARY Record 81;TransactionNo@1006 : Integer;TransactionSource@1005 : 'Rejected by Current Company, Created by Current Company';BalancingLine@1000 : Boolean);
+    VAR
+      ICOutboxJnlLine@1003 : Record 415;
+      DimMgt@1004 : Codeunit 408;
+    BEGIN
+      GetGLSetup;
+      WITH TempGenJnlLine DO BEGIN
+        ICOutboxJnlLine.INIT;
+        ICOutboxJnlLine."Transaction No." := TransactionNo;
+        ICOutboxJnlLine."IC Partner Code" := "IC Partner Code";
+        ICOutboxJnlLine."Transaction Source" := TransactionSource;
+        ICOutboxJnlLine.Description := Description;
+        ICOutboxJnlLine."Currency Code" := "Currency Code";
+        ICOutboxJnlLine.Quantity := Quantity;
+        ICOutboxJnlLine."Document No." := "Document No.";
+        IF BalancingLine THEN BEGIN
+          ICOutboxJnlLine."Line No." := "Line No.";
+          ICOutboxJnlLine."Account Type" := ICOutboxJnlLine."Account Type"::"G/L Account";
+          ICOutboxJnlLine."Account No." := "IC Partner G/L Acc. No.";
+          ICOutboxJnlLine.Amount := -Amount;
+          ICOutboxJnlLine."VAT Amount" := "Bal. VAT Amount";
+        END ELSE BEGIN
+          ICOutboxJnlLine."Line No." := 0;
           CASE "Account Type" OF
             "Account Type"::Customer:
-              OutboxJnlLine."Account Type" := OutboxJnlLine."Account Type"::Customer;
+              ICOutboxJnlLine."Account Type" := ICOutboxJnlLine."Account Type"::Customer;
             "Account Type"::Vendor:
-              OutboxJnlLine."Account Type" := OutboxJnlLine."Account Type"::Vendor;
+              ICOutboxJnlLine."Account Type" := ICOutboxJnlLine."Account Type"::Vendor;
             "Account Type"::"IC Partner":
-              OutboxJnlLine."Account Type" := OutboxJnlLine."Account Type"::"IC Partner";
+              ICOutboxJnlLine."Account Type" := ICOutboxJnlLine."Account Type"::"IC Partner";
           END;
-          OutboxJnlLine."Account No." := "Account No.";
-          OutboxJnlLine.Amount := Amount;
-          OutboxJnlLine."VAT Amount" := "VAT Amount";
-          OutboxJnlLine.Description := Description;
-          OutboxJnlLine."Currency Code" := "Currency Code";
-          OutboxJnlLine."Due Date" := "Due Date";
-          OutboxJnlLine."Payment Discount %" := "Payment Discount %";
-          OutboxJnlLine."Payment Discount Date" := "Pmt. Discount Date";
-          OutboxJnlLine.Quantity := Quantity;
-          OutboxJnlLine."Document No." := "Document No.";
-          DimMgt.CopyJnlLineDimToICJnlDim(
-            DATABASE::"IC Outbox Jnl. Line",TransactionNo,"IC Partner Code",
-            OutboxJnlLine."Transaction Source",OutboxJnlLine."Line No.","Dimension Set ID");
-          OutboxJnlLine.INSERT;
+          ICOutboxJnlLine."Account No." := "Account No.";
+          ICOutboxJnlLine.Amount := Amount;
+          ICOutboxJnlLine."VAT Amount" := "VAT Amount";
+          ICOutboxJnlLine."Due Date" := "Due Date";
+          ICOutboxJnlLine."Payment Discount %" := "Payment Discount %";
+          ICOutboxJnlLine."Payment Discount Date" := "Pmt. Discount Date";
         END;
-        IF "IC Partner G/L Acc. No." <> '' THEN BEGIN
-          OutboxJnlLine.INIT;
-          OutboxJnlLine."Transaction No." := TransactionNo;
-          OutboxJnlLine."IC Partner Code" := "IC Partner Code";
-          OutboxJnlLine."Line No." := "Line No.";
-          OutboxJnlLine."Transaction Source" := TransactionSource;
-          OutboxJnlLine."Account Type" := OutboxJnlLine."Account Type"::"G/L Account";
-          OutboxJnlLine."Account No." := "IC Partner G/L Acc. No.";
-          OutboxJnlLine.Amount := -Amount;
-          OutboxJnlLine."VAT Amount" := "Bal. VAT Amount";
-          OutboxJnlLine.Description := Description;
-          OutboxJnlLine."Currency Code" := "Currency Code";
-          OutboxJnlLine.Quantity := Quantity;
-          OutboxJnlLine."Document No." := "Document No.";
-          DimMgt.CopyJnlLineDimToICJnlDim(
-            DATABASE::"IC Outbox Jnl. Line",TransactionNo,"IC Partner Code",
-            OutboxJnlLine."Transaction Source","Line No.","Dimension Set ID");
-          OutboxJnlLine.INSERT;
-        END;
-        ICOutboxTransaction.GET(TransactionNo,"IC Partner Code",TransactionSource,"Document Type");
-        ICOutboxTransactionCreated(ICOutboxTransaction);
-      END
+        DimMgt.CopyJnlLineDimToICJnlDim(
+          DATABASE::"IC Outbox Jnl. Line",TransactionNo,"IC Partner Code",
+          ICOutboxJnlLine."Transaction Source",ICOutboxJnlLine."Line No.","Dimension Set ID");
+        ICOutboxJnlLine.INSERT;
+        OnInsertICOutboxJnlLine(ICOutboxJnlLine);
+      END;
     END;
 
     [External]
@@ -685,6 +638,7 @@
           "IC Direction" := TempGenJnlLine."IC Direction"::Incoming;
           "IC Partner Transaction No." := InboxJnlLine."Transaction No.";
           "External Document No." := InboxJnlLine."Document No.";
+          OnBeforeInsertGenJnlLine(GenJnlLine2,InboxJnlLine);
           INSERT;
           InOutBoxJnlLineDim.SETRANGE("Table ID",DATABASE::"IC Inbox Jnl. Line");
           InOutBoxJnlLineDim.SETRANGE("Transaction No.",InboxTransaction."Transaction No.");
@@ -799,7 +753,6 @@
         SalesLine."Document Type" := SalesHeader."Document Type";
         SalesLine."Document No." := SalesHeader."No.";
         SalesLine."Line No." := "Line No.";
-        SalesLine.INSERT(TRUE);
         CASE "IC Partner Ref. Type" OF
           "IC Partner Ref. Type"::"Common Item No.":
             BEGIN
@@ -875,6 +828,8 @@
         END;
         SalesLine."Shortcut Dimension 1 Code" := '';
         SalesLine."Shortcut Dimension 2 Code" := '';
+        SalesLine.INSERT(TRUE);
+        SalesLine.VALIDATE(Quantity);
 
         DimMgt.SetICDocDimFilters(
           ICDocDim,DATABASE::"IC Inbox Sales Line","IC Transaction No.","IC Partner Code","Transaction Source","Line No.");
@@ -886,6 +841,7 @@
             SalesLine."Shortcut Dimension 1 Code",SalesLine."Shortcut Dimension 2 Code");
         DimMgt.UpdateGlobalDimFromDimSetID(SalesLine."Dimension Set ID",SalesLine."Shortcut Dimension 1 Code",
           SalesLine."Shortcut Dimension 2 Code");
+        OnAfterCreateSalesLines(ICInboxSalesLine,SalesLine);
         SalesLine.MODIFY;
       END;
     END;
@@ -978,6 +934,7 @@
               DimMgt.MoveICDocDimtoICDocDim(ICDocDim,ICDocDim2,DATABASE::"Handled IC Inbox Purch. Line","Transaction Source");
           UNTIL NEXT = 0;
       END;
+      OnAfterCreatePurchDocument(PurchHeader,ICInboxPurchHeader,HandledICInboxPurchHeader);
     END;
 
     [External]
@@ -997,6 +954,7 @@
         PurchLine."Document Type" := PurchHeader."Document Type";
         PurchLine."Document No." := PurchHeader."No.";
         PurchLine."Line No." := "Line No.";
+        PurchLine.INSERT(TRUE);
         PurchLine."Receipt No." := '';
         PurchLine."Return Shipment No." := '';
         CASE "IC Partner Ref. Type" OF
@@ -1078,7 +1036,6 @@
         END;
         PurchLine."Shortcut Dimension 1 Code" := '';
         PurchLine."Shortcut Dimension 2 Code" := '';
-        PurchLine.INSERT(TRUE);
 
         DimMgt.SetICDocDimFilters(
           ICDocDim,DATABASE::"IC Inbox Purchase Line","IC Transaction No.","IC Partner Code","Transaction Source","Line No.");
@@ -1089,6 +1046,8 @@
             PurchLine."Shortcut Dimension 1 Code",PurchLine."Shortcut Dimension 2 Code");
         DimMgt.UpdateGlobalDimFromDimSetID(PurchLine."Dimension Set ID",PurchLine."Shortcut Dimension 1 Code",
           PurchLine."Shortcut Dimension 2 Code");
+
+        OnAfterCreatePurchLines(ICInboxPurchLine,PurchLine);
         PurchLine.MODIFY;
       END;
     END;
@@ -1218,6 +1177,7 @@
               HandleICComments(ICCommentLine."Table Name"::"Handled IC Inbox Transaction",
                 ICCommentLine."Table Name"::"IC Inbox Transaction",HandledInboxTransaction2."Transaction No.",
                 HandledInboxTransaction2."IC Partner Code",HandledInboxTransaction2."Transaction Source");
+              OnRecreateInboxTransactionOnBeforeDeleteSalesHeader(HandledInboxSalesHdr,HandledInboxTransaction2);
               HandledInboxSalesHdr.DELETE(TRUE);
               HandledInboxTransaction.DELETE(TRUE);
               COMMIT;
@@ -1257,6 +1217,7 @@
               HandleICComments(ICCommentLine."Table Name"::"Handled IC Inbox Transaction",
                 ICCommentLine."Table Name"::"IC Inbox Transaction",HandledInboxTransaction2."Transaction No.",
                 HandledInboxTransaction2."IC Partner Code",HandledInboxTransaction2."Transaction Source");
+              OnRecreateInboxTransactionOnBeforeDeletePurchHeader(HandledInboxPurchHdr,HandledInboxTransaction2);
               HandledInboxPurchHdr.DELETE(TRUE);
               HandledInboxTransaction.DELETE(TRUE);
             END;
@@ -1362,6 +1323,7 @@
               HandleICComments(ICCommentLine."Table Name"::"Handled IC Outbox Transaction",
                 ICCommentLine."Table Name"::"IC Outbox Transaction",HandledOutboxTransaction2."Transaction No.",
                 HandledOutboxTransaction2."IC Partner Code",HandledOutboxTransaction2."Transaction Source");
+              OnRecreateOutboxTransactionOnBeforeDeleteSalesHeader(HandledOutboxSalesHdr,HandledOutboxTransaction2);
               HandledOutboxSalesHdr.DELETE(TRUE);
               HandledOutboxTransaction.DELETE(TRUE);
             END;
@@ -1400,6 +1362,7 @@
               HandleICComments(ICCommentLine."Table Name"::"Handled IC Outbox Transaction",
                 ICCommentLine."Table Name"::"IC Outbox Transaction",HandledOutboxTransaction2."Transaction No.",
                 HandledOutboxTransaction2."IC Partner Code",HandledOutboxTransaction2."Transaction Source");
+              OnRecreateOutboxTransactionOnBeforeDeletePurchHeader(HandledOutboxPurchHdr,HandledOutboxTransaction2);
               HandledOutboxPurchHdr.DELETE(TRUE);
               HandledOutboxTransaction.DELETE(TRUE);
             END;
@@ -1511,6 +1474,7 @@
                         ICDocDim,ICDocDim2,DATABASE::"Handled IC Inbox Sales Line",InboxSalesLine."Transaction Source");
                   UNTIL InboxSalesLine.NEXT = 0;
               END;
+              OnAfterForwardToOutBoxSalesDoc(InboxTransaction,OutboxTransaction);
             END;
           "Source Type"::"Purchase Document":
             BEGIN
@@ -1551,6 +1515,7 @@
                         ICDocDim,ICDocDim2,DATABASE::"Handled IC Inbox Purch. Line",InboxPurchLine."Transaction Source");
                   UNTIL InboxPurchLine.NEXT = 0;
               END;
+              OnAfterForwardToOutBoxPurchDoc(InboxTransaction,OutboxTransaction);
             END;
         END;
         ICCommentLine.SETRANGE("Table Name",ICCommentLine."Table Name"::"Handled IC Inbox Transaction");
@@ -1598,7 +1563,7 @@
       Item.SETCURRENTKEY("Common Item No.");
       Item.SETRANGE("Common Item No.",CommonItemNo);
       IF NOT Item.FINDFIRST THEN
-        ERROR(STRSUBSTNO(NoItemForCommonItemErr,CommonItemNo));
+        ERROR(NoItemForCommonItemErr,CommonItemNo);
       EXIT(Item."No.");
     END;
 
@@ -1716,16 +1681,7 @@
           Text004,ICInboxTrans."Transaction No.",ICInboxTrans.FIELDCAPTION("IC Partner Code"),
           ICInboxTrans."IC Partner Code",PartnerHandledICInboxTrans.TABLECAPTION);
 
-      // Fashion IC...
-      ICInboxTrans."Delete Sales Order No." := ICOutboxTrans."Delete Sales Order No.";
-      ICInboxTrans."Undo Return Shipment No." := ICOutboxTrans."Undo Return Shipment No.";
-      ICInboxTrans.Park := ICOutboxTrans.Park;
-      ICInboxTrans."Delete Purch. Order No." := ICOutboxTrans."Delete Purch. Order No.";
-      // ...Fashion IC
-
       ICInboxTrans.INSERT;
-
-      MoveItemChargeOutboxToInbox(ICOutboxTrans); // BEDAV THK 17.02.17
     END;
 
     [External]
@@ -2055,8 +2011,10 @@
       ICOutboxSalesHdr.SETRANGE("IC Transaction No.",ICOutboxTrans."Transaction No.");
       IF ICOutboxSalesHdr.FIND('-') THEN
         REPEAT
+          HandledICOutboxSalesHdr.INIT;
           HandledICOutboxSalesHdr.TRANSFERFIELDS(ICOutboxSalesHdr,TRUE);
           HandledICOutboxSalesHdr.INSERT;
+          OnAfterHandledICOutboxSalesHdrInsert(HandledICOutboxSalesHdr,ICOutboxSalesHdr);
           MoveICDocDimToHandled(
             DATABASE::"IC Outbox Sales Header",DATABASE::"Handled IC Outbox Sales Header",ICOutboxSalesHdr."IC Transaction No.",
             ICOutboxSalesHdr."IC Partner Code",ICOutboxSalesHdr."Transaction Source",0);
@@ -2079,8 +2037,10 @@
       ICOutboxPurchHdr.SETRANGE("IC Transaction No.",ICOutboxTrans."Transaction No.");
       IF ICOutboxPurchHdr.FIND('-') THEN
         REPEAT
+          HandledICOutboxPurchHdr.INIT;
           HandledICOutboxPurchHdr.TRANSFERFIELDS(ICOutboxPurchHdr,TRUE);
           HandledICOutboxPurchHdr.INSERT;
+          OnAfterHandledICOutboxPurchHdrInsert(HandledICOutboxPurchHdr,ICOutboxPurchHdr);
           MoveICDocDimToHandled(
             DATABASE::"IC Outbox Purchase Header",DATABASE::"Handled IC Outbox Purch. Hdr",ICOutboxPurchHdr."IC Transaction No.",
             ICOutboxPurchHdr."IC Partner Code",ICOutboxPurchHdr."Transaction Source",0);
@@ -2153,27 +2113,26 @@
         EXIT(FALSE);
 
       WITH PurchRcptLine DO BEGIN
-        SETCURRENTKEY("Order No.");
+        SETCURRENTKEY("Qty. Rcd. Not Invoiced");
         SETRANGE("Order No.",PurchaseHeader."No.");
         SETRANGE("Order Line No.",PurchaseLineSource."Receipt Line No.");
         SETRANGE(Type,PurchaseLineSource.Type);
         SETRANGE("No.",PurchaseLineSource."No.");
         SETFILTER("Qty. Rcd. Not Invoiced",'<>%1',0);
-        IF NOT FINDFIRST THEN
-          EXIT(FALSE);
+        IF FINDSET THEN
+          REPEAT
+            PurchaseLine.SETCURRENTKEY("Document Type","Receipt No.");
+            PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::Invoice);
+            PurchaseLine.SETRANGE("Receipt No.","Document No.");
+            PurchaseLine.SETRANGE("Receipt Line No.","Line No.");
+            PurchaseLine.SETRANGE(Type,PurchaseLineSource.Type);
+            PurchaseLine.SETRANGE("No.",PurchaseLineSource."No.");
+            PurchaseLine.CALCSUMS(Quantity);
+            IF ABS("Qty. Rcd. Not Invoiced" - PurchaseLine.Quantity) >= ABS(PurchaseLineSource.Quantity) THEN
+              EXIT(TRUE);
+          UNTIL NEXT = 0;
+        EXIT(FALSE);
       END;
-
-      WITH PurchaseLine DO
-        IF ABS(PurchRcptLine."Qty. Rcd. Not Invoiced") >= ABS(PurchaseLineSource.Quantity) THEN BEGIN
-          SETCURRENTKEY("Document Type","Receipt No.");
-          SETRANGE("Document Type","Document Type"::Invoice);
-          SETRANGE("Receipt No.",PurchRcptLine."Document No.");
-          SETRANGE("Receipt Line No.",PurchRcptLine."Line No.");
-          SETRANGE(Type,PurchaseLineSource.Type);
-          SETRANGE("No.",PurchaseLineSource."No.");
-          SETFILTER(Quantity,'<>%1',0);
-          EXIT(ISEMPTY);
-        END;
     END;
 
     LOCAL PROCEDURE FindShipmentLine@34(VAR ReturnShptLine@1004 : Record 6651;PurchaseLineSource@1003 : Record 39) : Boolean;
@@ -2185,26 +2144,25 @@
         EXIT(FALSE);
 
       WITH ReturnShptLine DO BEGIN
-        SETCURRENTKEY("Return Order No.");
+        SETCURRENTKEY("Return Qty. Shipped Not Invd.");
         SETRANGE("Return Order No.",PurchaseHeader."No.");
         SETRANGE("Return Order Line No.",PurchaseLineSource."Return Shipment Line No.");
         SETRANGE(Type,PurchaseLineSource.Type);
         SETRANGE("No.",PurchaseLineSource."No.");
         SETFILTER("Return Qty. Shipped Not Invd.",'<>%1',0);
-        IF NOT FINDFIRST THEN
-          EXIT(FALSE);
+        IF FINDSET THEN
+          REPEAT
+            PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::"Credit Memo");
+            PurchaseLine.SETRANGE("Return Shipment No.","Document No.");
+            PurchaseLine.SETRANGE("Return Shipment Line No.","Line No.");
+            PurchaseLine.SETRANGE(Type,PurchaseLineSource.Type);
+            PurchaseLine.SETRANGE("No.",PurchaseLineSource."No.");
+            PurchaseLine.CALCSUMS(Quantity);
+            IF ABS("Return Qty. Shipped Not Invd." - PurchaseLine.Quantity) >= ABS(PurchaseLineSource.Quantity) THEN
+              EXIT(TRUE);
+          UNTIL NEXT = 0;
+        EXIT(FALSE);
       END;
-
-      WITH PurchaseLine DO
-        IF ABS(ReturnShptLine."Return Qty. Shipped Not Invd.") >= ABS(PurchaseLineSource.Quantity) THEN BEGIN
-          SETRANGE("Document Type","Document Type"::"Credit Memo");
-          SETRANGE("Return Shipment No.",ReturnShptLine."Document No.");
-          SETRANGE("Return Shipment Line No.",ReturnShptLine."Line No.");
-          SETRANGE(Type,PurchaseLineSource.Type);
-          SETRANGE("No.",PurchaseLineSource."No.");
-          SETFILTER(Quantity,'<>%1',0);
-          EXIT(ISEMPTY);
-        END;
     END;
 
     LOCAL PROCEDURE FindRoundingSalesInvLine@42(DocumentNo@1000 : Code[20]) : Integer;
@@ -2385,193 +2343,6 @@
         END;
     END;
 
-    PROCEDURE GetOutboxTransaction_FN@5079200(VAR ICOutboxTransaction_PT@5079200 : Record 414) : Integer;
-    BEGIN
-      //Fashion IC
-      ICOutboxTransaction_PT.GET(ICOutboxTransaction_GT."Transaction No.",ICOutboxTransaction_GT."IC Partner Code",
-        ICOutboxTransaction_GT."Transaction Source",ICOutboxTransaction_GT."Document Type");
-    END;
-
-    PROCEDURE SetCalledFromDelete_FN@5079201(CalledFromDelete_P@5079200 : Boolean);
-    BEGIN
-      //Fashion IC
-      CalledFromDelete_G := CalledFromDelete_P;
-    END;
-
-    PROCEDURE CreateICInboxOutboxItemChargeAss@5079205(Type_P@5079202 : Integer;DocType_P@5079203 : Integer;DocNo_P@5079204 : Code[20];ICTransactionNo_P@5079206 : Integer);
-    VAR
-      ItemChargeAssignmentSales_LT@5079200 : Record 5809;
-      ICOutboxItemChargeAs_LT@5079201 : Record 5079302;
-      SalesLine_LT@5079205 : Record 37;
-      SalesShipmentLine_LT@5079207 : Record 111;
-    BEGIN
-      // BEDAV THK 17.02.17
-      CASE Type_P OF
-        0: ;
-        1:
-          BEGIN
-            ItemChargeAssignmentSales_LT.RESET;
-            ItemChargeAssignmentSales_LT.SETRANGE("Document Type",DocType_P);
-            ItemChargeAssignmentSales_LT.SETRANGE("Document No.",DocNo_P);
-            ItemChargeAssignmentSales_LT.SETFILTER("Qty. to Assign",'<>%1',0);
-            ItemChargeAssignmentSales_LT.SETFILTER("Amount to Assign",'<>%1',0);
-            IF ItemChargeAssignmentSales_LT.FINDSET THEN BEGIN
-              REPEAT
-                ICOutboxItemChargeAs_LT.INIT;
-                ICOutboxItemChargeAs_LT.TRANSFERFIELDS(ItemChargeAssignmentSales_LT);
-
-                CASE ItemChargeAssignmentSales_LT."Applies-to Doc. Type" OF
-                  ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::Invoice,
-                  ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::"Credit Memo":
-                    BEGIN
-                      IF SalesLine_LT.GET(ItemChargeAssignmentSales_LT."Applies-to Doc. Type",ItemChargeAssignmentSales_LT."Applies-to Doc. No.",ItemChargeAssignmentSales_LT."Applies-to Doc. Line No.") THEN BEGIN
-                        ICOutboxItemChargeAs_LT."Variant Code" := SalesLine_LT."Variant Code";
-                      END;
-                    END;
-                  ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::Shipment:
-                    BEGIN
-                      IF SalesShipmentLine_LT.GET(ItemChargeAssignmentSales_LT."Applies-to Doc. No.",ItemChargeAssignmentSales_LT."Applies-to Doc. Line No.") THEN BEGIN
-                        ICOutboxItemChargeAs_LT."Variant Code" := SalesShipmentLine_LT."Variant Code";
-                      END;
-                    END;
-                END;
-
-                CreateICItemChargeAssignment(ICOutboxItemChargeAs_LT,ICTransactionNo_P,Type_P);
-              UNTIL ItemChargeAssignmentSales_LT.NEXT = 0;
-            END;
-          END;
-      END;
-    END;
-
-    PROCEDURE CreateICItemChargeAssignment@5079207(ICOutboxItemChargeAs_PT@5079200 : Record 5079302;ICTransactionNo_P@5079202 : Integer;Type_P@5079203 : Integer);
-    VAR
-      ICOutboxItemChargeAs_LT@5079201 : Record 5079302;
-    BEGIN
-      // BEDAV THK 17.02.17
-      IF ItemChargeAssBelongsToICLine(Type_P,
-                                      ICOutboxItemChargeAs_PT."Applies-to Doc. Type",
-                                      ICOutboxItemChargeAs_PT."Applies-to Doc. No.",
-                                      ICOutboxItemChargeAs_PT."Applies-to Doc. Line No.")
-      THEN BEGIN
-        IF NOT ICOutboxItemChargeAs_LT.GET(ICOutboxItemChargeAs_PT.Type,ICOutboxItemChargeAs_PT."Document Type",ICOutboxItemChargeAs_PT."Document No.",
-                                           ICOutboxItemChargeAs_PT."Document Line No.",ICOutboxItemChargeAs_PT."Line No.")
-        THEN BEGIN
-          ICOutboxItemChargeAs_LT.INIT;
-          ICOutboxItemChargeAs_LT := ICOutboxItemChargeAs_PT;
-          ICOutboxItemChargeAs_LT.Type := Type_P;
-          CASE Type_P OF
-            0:
-              BEGIN
-                ICOutboxItemChargeAs_LT."Applies-to Purch. Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
-                CLEAR(ICOutboxItemChargeAs_LT."Applies-to Sales Doc. Type");
-              END;
-            1:
-              BEGIN
-                ICOutboxItemChargeAs_LT."Applies-to Sales Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
-                CLEAR(ICOutboxItemChargeAs_LT."Applies-to Purch. Doc. Type");
-              END;
-          END;
-          ICOutboxItemChargeAs_LT.INSERT;
-        END;
-
-        ICOutboxItemChargeAs_LT.TESTFIELD(Handled,FALSE);
-        ICOutboxItemChargeAs_LT."IC Transaction No." := ICTransactionNo_P;
-        ICOutboxItemChargeAs_LT.MODIFY;
-      END;
-    END;
-
-    PROCEDURE DeleteICItemChargeAssignment@5079218(Type_P@5079200 : Integer;DocType_P@5079203 : Integer;DocNo_P@5079204 : Code[20];ICTransactionNo_P@5079202 : Integer);
-    VAR
-      ICOutboxItemChargeAs_LT@5079201 : Record 5079302;
-    BEGIN
-      // BEDAV THK 17.02.17
-      ICOutboxItemChargeAs_LT.RESET;
-      ICOutboxItemChargeAs_LT.SETRANGE(Type,Type_P);
-      ICOutboxItemChargeAs_LT.SETRANGE("Document Type",DocType_P);
-      ICOutboxItemChargeAs_LT.SETRANGE("Document No.",DocNo_P);
-      ICOutboxItemChargeAs_LT.SETRANGE(Handled,FALSE);
-      IF NOT ICOutboxItemChargeAs_LT.ISEMPTY THEN
-        ICOutboxItemChargeAs_LT.DELETEALL;
-    END;
-
-    PROCEDURE MoveItemChargeOutboxToInbox@5079204(ICOutboxTransaction_PT@5079202 : Record 414);
-    VAR
-      ICOutboxItemChargeAs_LT@5079200 : Record 5079302;
-      ICInboxItemChargeAs_LT@5079201 : Record 5079303;
-      ICPartner_LT@5079203 : Record 413;
-    BEGIN
-      // BEDAV THK 17.02.17
-      IF NOT ICPartner_LT.GET(ICOutboxTransaction_PT."IC Partner Code") THEN
-        EXIT;
-
-      IF (ICPartner_LT."Inbox Type" <> ICPartner_LT."Inbox Type"::Database) OR (ICPartner_LT."Inbox Details" = '') THEN
-        EXIT;
-
-      ICInboxItemChargeAs_LT.LOCKTABLE;
-      ICInboxItemChargeAs_LT.RESET;
-      ICInboxItemChargeAs_LT.CHANGECOMPANY(ICPartner_LT."Inbox Details");
-      ICOutboxItemChargeAs_LT.RESET;
-      ICOutboxItemChargeAs_LT.SETRANGE("IC Transaction No.",ICOutboxTransaction_PT."Transaction No.");
-      IF ICOutboxItemChargeAs_LT.FINDSET(TRUE,FALSE) THEN BEGIN
-        REPEAT
-          ICInboxItemChargeAs_LT.INIT;
-          ICInboxItemChargeAs_LT.TRANSFERFIELDS(ICOutboxItemChargeAs_LT);
-          CASE ICOutboxItemChargeAs_LT.Type OF
-            ICOutboxItemChargeAs_LT.Type::Purchase: ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Sale;
-            ICOutboxItemChargeAs_LT.Type::Sale: ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Purchase;
-          END;
-          ICInboxItemChargeAs_LT.INSERT;
-
-          ICOutboxItemChargeAs_LT.Handled := TRUE;
-          ICOutboxItemChargeAs_LT.MODIFY;
-        UNTIL ICOutboxItemChargeAs_LT.NEXT = 0;
-      END;
-    END;
-
-    PROCEDURE SetICTransactionNoInItemCharge@5079211(Type_P@5079203 : Integer;DocType_P@5079202 : Integer;DocNo_P@5079201 : Code[20];ICTransactionNo_P@5079200 : Integer);
-    VAR
-      ICOutboxItemChargeAs_LT@5079204 : Record 5079302;
-    BEGIN
-      // BEDAV THK 17.02.17
-      ICOutboxItemChargeAs_LT.RESET;
-      ICOutboxItemChargeAs_LT.SETRANGE(Type,Type_P);
-      ICOutboxItemChargeAs_LT.SETRANGE("Document Type",DocType_P);
-      ICOutboxItemChargeAs_LT.SETRANGE("Document No.",DocNo_P);
-      IF NOT ICOutboxItemChargeAs_LT.ISEMPTY THEN
-        ICOutboxItemChargeAs_LT.MODIFYALL("IC Transaction No.",ICTransactionNo_P);
-    END;
-
-    PROCEDURE ItemChargeAssBelongsToICLine@5079206(Type_P@5079200 : Integer;AppliesToDocType_P@5079201 : Integer;AppliesToDocNo_P@5079202 : Code[20];AppliesToDocLineNo_P@5079205 : Integer) : Boolean;
-    VAR
-      SalesLine_LT@5079203 : Record 37;
-      SalesShipmentHeader_LT@5079204 : Record 110;
-      Customer_LT@5079206 : Record 18;
-    BEGIN
-      // BEDAV THK 17.02.17
-      CASE Type_P OF
-        0:;
-        1:
-          BEGIN
-            CASE AppliesToDocType_P OF
-              2,3:
-                BEGIN
-                  IF SalesLine_LT.GET(AppliesToDocType_P,AppliesToDocNo_P,AppliesToDocLineNo_P) THEN BEGIN
-                    Customer_LT.GET(SalesLine_LT."Sell-to Customer No.");
-                    EXIT(Customer_LT."IC Partner Code" <> '');
-                  END;
-                END;
-              6:
-                BEGIN
-                  IF SalesShipmentHeader_LT.GET(AppliesToDocNo_P) THEN
-                    EXIT(SalesShipmentHeader_LT."IC Source No." <> '');
-                END;
-            ELSE
-              EXIT(FALSE);
-            END;
-          END;
-      END;
-    END;
-
     LOCAL PROCEDURE AssignCurrencyCodeInOutBoxDoc@47(VAR CurrencyCode@1000 : Code[10];ICPartnerCode@1002 : Code[20]);
     VAR
       AnotherCompGLSetup@1001 : Record 98;
@@ -2589,17 +2360,117 @@
       END;
     END;
 
-    [Integration(TRUE)]
-    [External]
-    PROCEDURE ICOutboxTransactionCreated@90(VAR ICOutboxTransaction@1000 : Record 414);
+    [Integration]
+    LOCAL PROCEDURE OnInsertICOutboxTransaction@69(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertICOutboxSalesDocTransaction@70(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertICOutboxSalesInvTransaction@71(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertICOutboxSalesCrMemoTransaction@72(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertICOutboxPurchDocTransaction@73(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertICOutboxJnlLine@74(VAR ICOutboxJnlLine@1000 : Record 415);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateSalesLines@48(ICInboxSalesLine@1000 : Record 435;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatePurchDocument@60(PurchaseHeader@1000 : Record 38;ICInboxPurchaseHeader@1001 : Record 436;HandledICInboxPurchHeader@1002 : Record 440);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatePurchLines@50(ICInboxPurchLine@1000 : Record 437;VAR PurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterForwardToOutBoxSalesDoc@53(VAR ICInboxTransaction@1000 : Record 418;VAR ICOutboxTransaction@1001 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterForwardToOutBoxPurchDoc@58(VAR ICInboxTransaction@1000 : Record 418;VAR ICOutboxTransaction@1001 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterHandledICOutboxSalesHdrInsert@63(VAR HandledICOutboxSalesHeader@1001 : Record 430;VAR ICOutboxSalesHeader@1000 : Record 426);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterHandledICOutboxPurchHdrInsert@66(VAR HandledICOutboxPurchHdr@1000 : Record 432;VAR ICOutboxPurchaseHeader@1001 : Record 428);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertGenJnlLine@51(VAR GenJnlLine@1000 : Record 81;ICInboxJnlLine@1001 : Record 419);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeICOutboxTransactionCreatedSalesDocTrans@52(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1004 : Record 37;VAR ICOutboxSalesHeader@1001 : Record 426;VAR ICOutboxTransaction@1002 : Record 414;LinesCreated@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeICOutboxTransactionCreatedSalesInvTrans@54(VAR SalesInvoiceHeader@1003 : Record 112;VAR SalesInvoiceLine@1002 : Record 113;VAR ICOutboxSalesHeader@1001 : Record 426;VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeICOutboxTransactionCreatedSalesCrMemoTrans@55(VAR SalesCrMemoHeader@1003 : Record 114;VAR SalesCrMemoLine@1002 : Record 115;VAR ICOutboxSalesHeader@1001 : Record 426;VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeICOutboxTransactionCreatedPurchDocTrans@57(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VAR ICOutboxPurchaseHeader@1002 : Record 428;VAR ICOutboxTransaction@1003 : Record 414;LinesCreated@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRecreateInboxTransactionOnBeforeDeleteSalesHeader@61(HandledICInboxSalesHeader@1001 : Record 438;VAR HandledICInboxTrans@1000 : Record 420);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRecreateInboxTransactionOnBeforeDeletePurchHeader@62(HandledICInboxPurchHeader@1001 : Record 440;VAR HandledICInboxTrans@1000 : Record 420);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRecreateOutboxTransactionOnBeforeDeleteSalesHeader@64(HandledICOutboxSalesHeader@1001 : Record 430;VAR HandledICOutboxTrans@1000 : Record 416);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRecreateOutboxTransactionOnBeforeDeletePurchHeader@65(HandledICOutboxPurchHdr@1001 : Record 432;VAR HandledICOutboxTrans@1000 : Record 416);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion IC
-      BEDAV THK 17.02.17 #866: Zu-/Abschläge via IC
-    }
     END.
   }
 }

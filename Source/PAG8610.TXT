@@ -2,22 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Fragebogen konfigurieren;
-               ENU=Config. Questionnaire];
+    CaptionML=[DEU=Konfigurationsfragebogen;
+               ENU=Configuration Questionnaire];
+    ApplicationArea=#Suite;
     SourceTable=Table8610;
     PageType=List;
+    UsageCategory=Lists;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Excel;
                                 ENU=New,Process,Report,Excel];
-    OnOpenPage=BEGIN
-                 CanRunDotNet := FileMgt.CanRunDotNetOnClient;
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;  ;ActionContainer;
@@ -35,65 +33,44 @@
                                  ENU=Export data in the questionnaire to Excel.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Visible=CanRunDotNet;
                       Image=ExportToExcel;
                       PromotedCategory=Category4;
                       OnAction=BEGIN
                                  TESTFIELD(Code);
-
-                                 FileName := FileMgt.SaveFileDialog(Text002,FileName,'');
-                                 IF FileName = '' THEN
-                                   EXIT;
-
-                                 IF QuestionnaireMgt.ExportQuestionnaireToExcel(FileName,Rec) THEN
+                                 IF QuestionnaireMgt.ExportQuestionnaireToExcel('',Rec) THEN
                                    MESSAGE(Text000);
-                               END;
-                                }
-      { 10      ;2   ;Action    ;
-                      Name=ImportFromExcel;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Aus Excel &importieren;
-                                 ENU=&Import from Excel];
-                      ToolTipML=[DEU=Importiert Informationen aus Excel in den Fragebogen.;
-                                 ENU=Import information from Excel into the questionnaire.];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CanRunDotNet;
-                      Image=ImportExcel;
-                      PromotedCategory=Category4;
-                      OnAction=BEGIN
-                                 FileName := FileMgt.OpenFileDialog(Text002,FileName,'');
-                                 IF FileName = '' THEN
-                                   EXIT;
-
-                                 IF QuestionnaireMgt.ImportQuestionnaireFromExcel(FileName) THEN
-                                   MESSAGE(Text001);
                                END;
                                 }
       { 9       ;2   ;Separator  }
       { 8       ;2   ;Action    ;
+                      Name=ExportToXML;
                       Ellipsis=Yes;
                       CaptionML=[DEU=In XML &exportieren;
                                  ENU=&Export to XML];
                       ToolTipML=[DEU=Exportiert Informationen im Fragebogen in Excel.;
                                  ENU=Export information in the questionnaire to Excel.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Export;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
-                                 IF QuestionnaireMgt.ExportQuestionnaireAsXML(FileName,Rec) THEN
+                                 IF QuestionnaireMgt.ExportQuestionnaireAsXML('',Rec) THEN
                                    MESSAGE(Text000)
                                  ELSE
                                    MESSAGE(Text003);
                                END;
                                 }
       { 7       ;2   ;Action    ;
+                      Name=ImportFromXML;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Aus XML &importieren;
                                  ENU=&Import from XML];
-                      ToolTipML=[DEU=Importiert Informationen aus XML in den Fragebogen.;
-                                 ENU=Import information from XML into the questionnaire.];
+                      ToolTipML=[DEU=Importiert Informationen aus einer XML-Datei in den Fragebogen. Speichern Sie die ausgefüllte Excel-Datei als "XML-Daten", um die zu importierende XML-Datei zu erstellen.;
+                                 ENU=Import information from XML into the questionnaire. Save the filled Excel file as "XML Data" to produce the XML file to import.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Import;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  IF QuestionnaireMgt.ImportQuestionnaireAsXMLFromClient THEN
                                    MESSAGE(Text001);
@@ -184,14 +161,10 @@
     VAR
       Text000@1001 : TextConst 'DEU=Der Fragebogen wurde erfolgreich exportiert.;ENU=The questionnaire has been successfully exported.';
       Text001@1000 : TextConst 'DEU=Der Fragebogen wurde erfolgreich importiert.;ENU=The questionnaire has been successfully imported.';
-      Text002@1002 : TextConst 'DEU=Als Excel-Arbeitsmappe speichern;ENU=Save as Excel workbook';
       Text003@1003 : TextConst 'DEU=Der Fragebogenexport wurde abgebrochen.;ENU=The export of the questionnaire has been canceled.';
       QuestionnaireMgt@1004 : Codeunit 8610;
-      FileMgt@1009 : Codeunit 419;
-      FileName@1005 : Text;
       Text004@1006 : TextConst 'DEU=Der Fragebogen wurde aktualisiert.;ENU=The questionnaire has been updated.';
       Text005@1010 : TextConst 'DEU=Die Antworten wurden übernommen.;ENU=Answers have been applied.';
-      CanRunDotNet@1007 : Boolean;
 
     BEGIN
     END.

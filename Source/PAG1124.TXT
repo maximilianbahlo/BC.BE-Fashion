@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -317,7 +317,7 @@
       CurrPage.SETSELECTIONFILTER(CostType);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@6() : Text;
     VAR
       CostType@1001 : Record 1103;

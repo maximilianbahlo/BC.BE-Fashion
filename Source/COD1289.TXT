@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -22,17 +22,21 @@
       BankDataConvServMgt@1001 : Codeunit 1265;
       ResponseNodeTxt@1002 : TextConst '@@@={Locked};DEU=bankListResponse;ENU=bankListResponse';
       BankDataConvServSysErr@1003 : TextConst 'DEU=Der Bankdaten-Konvertierungsdienst hat folgende Fehlermeldung zurückgegeben:;ENU=The bank data conversion service has returned the following error message:';
+      ApiVersionTxt@1004 : TextConst '@@@={Locked};DEU=nav02;ENU=nav02';
 
-    [Internal]
     PROCEDURE GetBankListFromConversionService@7(ShowErrors@1000 : Boolean;CountryFilter@1001 : Text;Timeout@1003 : Integer);
     VAR
       RequestBodyTempBlob@1002 : Record 99008535;
+      BankDataConvServMgt@1004 : Codeunit 1265;
     BEGIN
       RequestBodyTempBlob.INIT;
 
       SendRequestToConversionService(RequestBodyTempBlob,ShowErrors,Timeout,CountryFilter);
 
-      InsertBankData(RequestBodyTempBlob,CountryFilter);
+      IF BankDataConvServMgt.BankDataConvApiVersion = ApiVersionTxt THEN
+        InsertBankData(RequestBodyTempBlob,CountryFilter)
+      ELSE
+        InsertBankData_APIXX(RequestBodyTempBlob,CountryFilter);
     END;
 
     LOCAL PROCEDURE SendRequestToConversionService@1(VAR BodyTempBlob@1004 : Record 99008535;EnableUI@1003 : Boolean;Timeout@1005 : Integer;CountryFilter@1007 : Text);
@@ -123,6 +127,55 @@
                 1,10);
             BankDataConvBank."Last Update Date" := TODAY;
             BankDataConvBank.INSERT;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertBankData_APIXX@6(ResponseBodyTempBlob@1000 : Record 99008535;CountryFilter@1001 : Text);
+    VAR
+      BankDataConvBank@1008 : Record 1259;
+      XMLDOMMgt@1006 : Codeunit 6224;
+      XMLDocOut@1012 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XmlNodeList@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      ChildNode@1014 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      InStream@1009 : InStream;
+      index@1005 : Integer;
+      XPath@1010 : Text;
+      Found@1002 : Boolean;
+      ChildCounter@1013 : Integer;
+    BEGIN
+      ResponseBodyTempBlob.Blob.CREATEINSTREAM(InStream);
+      XMLDOMMgt.LoadXMLDocumentFromInStream(InStream,XMLDocOut);
+
+      XPath := '/amc:bankListResponse/return/pack/bank';
+
+      Found := XMLDOMMgt.FindNodesWithNamespace(XMLDocOut.DocumentElement,XPath,'amc',BankDataConvServMgt.GetNamespace,XmlNodeList);
+
+      IF NOT Found THEN
+        EXIT;
+
+      IF XmlNodeList.Count > 0 THEN BEGIN
+        IF CountryFilter <> '' THEN
+          BankDataConvBank.SETRANGE("Country/Region Code",CountryFilter);
+        BankDataConvBank.DELETEALL;
+        FOR index := 0 TO XmlNodeList.Count DO
+          IF NOT ISNULL(XmlNodeList.Item(index)) THEN BEGIN
+            CLEAR(BankDataConvBank);
+            IF XmlNodeList.Item(index).HasChildNodes THEN BEGIN
+              FOR ChildCounter := 0 TO XmlNodeList.Item(index).ChildNodes.Count - 1 DO BEGIN
+                ChildNode := XmlNodeList.Item(index).ChildNodes.Item(ChildCounter);
+                IF ChildNode.Name = 'bank' THEN
+                  BankDataConvBank.Bank := ChildNode.InnerText
+                ELSE
+                  IF ChildNode.Name = 'bankname' THEN
+                    BankDataConvBank."Bank Name" := ChildNode.InnerText
+                  ELSE
+                    IF ChildNode.Name = 'countryoforigin' THEN
+                      BankDataConvBank."Country/Region Code" := ChildNode.InnerText;
+                BankDataConvBank."Last Update Date" := TODAY;
+              END;
+              BankDataConvBank.INSERT;
+            END;
           END;
       END;
     END;

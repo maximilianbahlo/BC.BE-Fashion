@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -184,8 +184,14 @@
       Depth@1009 : Integer;
       AssemblyContainsProdBOM@1005 : Boolean;
       CalcMfgItems@1006 : Boolean;
+      IsHandled@1007 : Boolean;
     BEGIN
       Item.GET(ItemNo);
+      IsHandled := FALSE;
+      OnBeforeCalcItem(Item,NewUseAssemblyList,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NewUseAssemblyList THEN
         Instruction := PrepareAssemblyCalculation(Item,Depth,1,AssemblyContainsProdBOM) // 1=StandardCost
       ELSE
@@ -227,6 +233,7 @@
       NewTempItem.DELETEALL;
 
       Item2.COPY(Item);
+      OnBeforeCalcItems(Item2);
 
       NoOfRecords := Item.COUNT;
       IF ShowDialog THEN
@@ -916,6 +923,16 @@
           ELSE
             RtngHeader.TESTFIELD(Status,RtngHeader.Status::Certified);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcItems@36(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcItem@37(VAR Item@1000 : Record 27;UseAssemblyList@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

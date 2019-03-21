@@ -2,30 +2,41 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Schätzung;
                ENU=Estimate];
-    DeleteAllowed=No;
     SourceTable=Table36;
     DataCaptionExpr='';
     SourceTableView=WHERE(Document Type=CONST(Quote));
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     OnOpenPage=VAR
                  O365SalesInitialSetup@1001 : Record 2110;
-                 CalendarEventMangement@1002 : Codeunit 2160;
                BEGIN
                  IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
-
-                 CalendarEventMangement.CreateCalendarEventForCodeunit(TODAY,SyncBusinessInfoTxt,CODEUNIT::"Graph Sync. - Business Profile");
                END;
 
+    OnNextRecord=BEGIN
+                   IF NOT IsNew THEN
+                     ForceExit := TRUE;
+
+                   O365SalesInvoiceMgmt.OnQueryCloseForSalesHeader(Rec,ForceExit,CustomerName);
+                   IsNew := FALSE;
+
+                   EXIT(NEXT(Steps));
+                 END;
+
     OnNewRecord=BEGIN
+                  CLEAR(Rec);
+                  IsNew := TRUE;
+
                   CustomerName := '';
                   CustomerEmail := '';
                   WorkDescription := '';
@@ -34,56 +45,50 @@
 
     OnInsertRecord=BEGIN
                      "Document Type" := "Document Type"::Quote;
+                     O365SendResendInvoice.CheckNextNoSeriesIsAvailable("Document Type"::Quote);
                    END;
 
     OnDeleteRecord=VAR
                      CustInvoiceDisc@1000 : Record 19;
                    BEGIN
                      ForceExit := TRUE;
+                     IF NOT FIND THEN BEGIN
+                       CurrPage.CLOSE;
+                       EXIT(FALSE);
+                     END;
 
                      IF CustInvoiceDisc.GET("Invoice Disc. Code","Currency Code",0) THEN
                        CustInvoiceDisc.DELETE;
                    END;
 
     OnQueryClosePage=BEGIN
+                       IF NOT IsNew THEN
+                         ForceExit := TRUE;
+
                        EXIT(O365SalesInvoiceMgmt.OnQueryCloseForSalesHeader(Rec,ForceExit,CustomerName));
                      END;
 
     OnAfterGetCurrRecord=VAR
-                           TaxArea@1003 : Record 318;
-                           Currency@1000 : Record 4;
-                           GLSetup@1001 : Record 98;
                            O365DocumentSendMgt@1004 : Codeunit 2158;
-                           CurrencySymbol@1002 : Text[10];
                          BEGIN
-                           O365SalesInvoiceMgmt.UpdateCustomerFields(Rec,CustomerName,CustomerEmail);
-                           IsCompanyContact := O365SalesInvoiceMgmt.IsCustomerCompanyContact("Sell-to Customer No.");
-                           WorkDescription := GetWorkDescription;
+                           // Tasks shared with invoices (PAG2310)
+                           O365SalesInvoiceMgmt.OnAfterGetSalesHeaderRecord(Rec,CurrencyFormat,TaxAreaDescription,NoOfAttachmentsValueTxt,WorkDescription);
                            CurrPageEditable := CurrPage.EDITABLE;
-                           O365SalesInvoiceMgmt.UpdateNoOfAttachmentsLabel(O365SalesAttachmentMgt.GetNoOfAttachments(Rec),NoOfAttachmentsValueTxt);
-                           SetDefaultPaymentServices;
-                           IF "Currency Code" = '' THEN BEGIN
-                             GLSetup.GET;
-                             CurrencySymbol := GLSetup.GetCurrencySymbol;
-                           END ELSE BEGIN
-                             IF Currency.GET("Currency Code") THEN;
-                             CurrencySymbol := Currency.GetCurrencySymbol;
-                           END;
-                           CurrencyFormat := STRSUBSTNO('%1<precision, 2:2><standard format, 0>',CurrencySymbol);
 
-                           IF ("Sell-to Customer No." = '') AND ("Quote Valid Until Date" < WORKDATE) THEN
-                             "Quote Valid Until Date" := WORKDATE + 30;
+                           O365SalesInvoiceMgmt.UpdateCustomerFields(Rec,CustomerName,CustomerEmail,IsCompanyContact);
+                           O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
 
                            O365SalesInvoiceMgmt.CalcInvoiceDiscountAmount(Rec,SubTotalAmount,DiscountTxt,InvoiceDiscountAmount,InvDiscAmountVisible);
 
-                           TaxAreaDescription := '';
-                           IF "Tax Area Code" <> '' THEN
-                             IF TaxArea.GET("Tax Area Code") THEN
-                               TaxAreaDescription := TaxArea.GetDescriptionInCurrentLanguage;
+                           IsCustomerBlocked := O365SalesInvoiceMgmt.IsCustomerBlocked("Sell-to Customer No.");
+                           IF IsCustomerBlocked THEN
+                             O365SalesInvoiceMgmt.SendCustomerHasBeenBlockedNotification("Sell-to Customer Name");
 
-                           O365SalesInvoiceMgmt.NotifyOrWarnAboutCoupons(Rec);
-                           O365SalesInvoiceMgmt.GetCouponCodesAndCouponsExists(Rec,CouponCodes,CouponsExistsForCustomer);
-                           O365DocumentSendMgt.ShowEstimateFailedNotificationOnOpenPage(Rec);
+                           // Estimate specific tasks
+                           IF ("Sell-to Customer No." = '') AND ("Quote Valid Until Date" < WORKDATE) THEN
+                             "Quote Valid Until Date" := WORKDATE + 30;
+
+                           O365DocumentSendMgt.ShowSalesHeaderFailedNotification(Rec);
                          END;
 
     ActionList=ACTIONS
@@ -92,16 +97,44 @@
                       CaptionML=[DEU=Fakturieren;
                                  ENU=Invoice];
                       ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=ViewPdf;
+                      CaptionML=[DEU=Vorschau;
+                                 ENU=Preview];
+                      ToolTipML=[DEU=Vor dem Senden eine Vorschau der Schätzung anzeigen.;
+                                 ENU=Show a preview of the estimate before you send it.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Visible=NOT IsCustomerBlocked;
+                      Enabled="Sell-to Customer Name" <> '';
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ReportSelections@1001 : Record 77;
+                                 DocumentPath@1000 : Text[250];
+                               BEGIN
+                                 SETRECFILTER;
+                                 LOCKTABLE;
+                                 FIND;
+                                 ReportSelections.GetPdfReport(DocumentPath,ReportSelections.Usage::"S.Quote",Rec,"Sell-to Customer No.");
+                                 DOWNLOAD(DocumentPath,'','','',DocumentPath);
+                                 FIND;
+                               END;
+                                }
       { 11      ;1   ;Action    ;
                       Name=EmailQuote;
                       CaptionML=[DEU=Senden;
                                  ENU=Send];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
+                      Visible=NOT IsCustomerBlocked;
                       Enabled="Sell-to Customer Name" <> '';
                       PromotedIsBig=Yes;
-                      Image=Invoicing-MDL-Send;
-                      PromotedCategory=Process;
+                      Image=SendTo;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  SETRECFILTER;
 
@@ -115,109 +148,29 @@
                                END;
 
                       Gesture=LeftSwipe }
-      { 23      ;1   ;Action    ;
-                      Name=Post;
-                      CaptionML=[DEU=Endgültige Rechnung senden;
-                                 ENU=Send final invoice];
-                      ToolTipML=[DEU=Schließt die Rechnung ab und sendet sie.;
-                                 ENU=Finalize and send the invoice.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Visible=false;
-                      Enabled="Sell-to Customer Name" <> '';
-                      PromotedIsBig=Yes;
-                      Image=PostSendTo;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
-                      OnAction=BEGIN
-                                 ForceExit := TRUE;
-                                 COMMIT;
-                                 IF NOT O365SendResendInvoice.SendInvoiceFromQuote(Rec,FALSE) THEN
-                                   ForceExit := FALSE;
-                               END;
-                                }
       { 28      ;1   ;Action    ;
                       Name=MakeToInvoice;
                       CaptionML=[DEU=Rechnung erstellen;
                                  ENU=Make invoice];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
+                      Visible=NOT IsCustomerBlocked;
                       Enabled="Sell-to Customer Name" <> '';
-                      Image=Invoicing-MDL-Invoice;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 IF NOT O365SendResendInvoice.MakeInvoiceFromQuote(Rec,TRUE) THEN
+                      PromotedIsBig=Yes;
+                      Image=MakeOrder;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 SalesHeader@1000 : Record 36;
+                               BEGIN
+                                 IF NOT O365SendResendInvoice.MakeInvoiceFromQuote(SalesHeader,Rec,TRUE) THEN
                                    EXIT;
 
                                  ForceExit := TRUE;
 
-                                 SETRECFILTER;
-                                 PAGE.RUNMODAL(PAGE::"BC O365 Sales Invoice",Rec);
+                                 SalesHeader.SETRECFILTER;
+                                 PAGE.RUN(PAGE::"BC O365 Sales Invoice",SalesHeader);
                                  CurrPage.CLOSE;
-                               END;
-                                }
-      { 3       ;1   ;Action    ;
-                      Name=ViewPdf;
-                      CaptionML=[DEU=Vorschau;
-                                 ENU=Preview];
-                      ToolTipML=[DEU=Zeigt vor dem Senden eine Vorschau der Schätzung an.;
-                                 ENU=View the preview of the estimate before sending.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Enabled="Sell-to Customer Name" <> '';
-                      Image=Invoicing-MDL-PreviewDoc;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ReportSelections@1001 : Record 77;
-                                 DocumentPath@1000 : Text[250];
-                               BEGIN
-                                 SETRECFILTER;
-                                 LOCKTABLE;
-                                 FIND;
-                                 ReportSelections.GetPdfReport(DocumentPath,ReportSelections.Usage::"S.Quote",Rec,"Sell-to Customer No.");
-                                 DOWNLOAD(DocumentPath,'','','',DocumentPath);
-                                 FIND;
-                               END;
-                                }
-      { 24      ;1   ;Action    ;
-                      Name=SaveForLater;
-                      CaptionML=[DEU=Für später speichern;
-                                 ENU=Save for later];
-                      ToolTipML=[DEU=Schätzung schließen und für später speichern.;
-                                 ENU=Close the estimate and save it for later.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Visible=false;
-                      Enabled="Sell-to Customer Name" <> '';
-                      Image=Invoicing-Save;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 ForceExit := TRUE;
-                                 CurrPage.CLOSE;
-                               END;
-                                }
-      { 30      ;1   ;Action    ;
-                      Name=DeleteAction;
-                      CaptionML=[DEU=Verwerfen;
-                                 ENU=Discard];
-                      ToolTipML=[DEU=Verwirft die Schätzung;
-                                 ENU=Discards the estimate];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Enabled=CustomerName <> '';
-                      Image=Invoicing-MDL-Delete;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 CustInvoiceDisc@1000 : Record 19;
-                               BEGIN
-                                 IF NOT CONFIRM(DeleteQst) THEN
-                                   EXIT;
-
-                                 ForceExit := TRUE;
-
-                                 IF CustInvoiceDisc.GET("Invoice Disc. Code","Currency Code",0) THEN
-                                   CustInvoiceDisc.DELETE;
-                                 DELETE(TRUE);
                                END;
                                 }
     }
@@ -244,11 +197,9 @@
                 LookupPageID=BC O365 Contact Lookup;
                 OnValidate=BEGIN
                              O365SalesInvoiceMgmt.ValidateCustomerName(Rec,CustomerName,CustomerEmail);
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+
                              CurrPage.UPDATE(TRUE);
-                             O365SalesInvoiceMgmt.CustomerChanged;
-                             O365SalesInvoiceMgmt.NotifyOrWarnAboutCoupons(Rec);
-                             O365SalesInvoiceMgmt.GetCouponCodesAndCouponsExists(Rec,CouponCodes,CouponsExistsForCustomer);
                            END;
 
                 ShowMandatory=TRUE;
@@ -278,19 +229,16 @@
                 Editable=CurrPageEditable AND (CustomerName <> '') }
 
     { 10  ;2   ;Group     ;
-                Visible=CustomerName <> '';
                 GroupType=Group }
 
     { 7   ;3   ;Field     ;
                 Name=ViewContactCard;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=ViewContactDetailsLbl;
+                Enabled=CustomerName <> '';
                 Editable=FALSE;
-                OnDrillDown=VAR
-                              Customer@1000 : Record 18;
-                            BEGIN
-                              IF Customer.GET("Sell-to Customer No.") THEN
-                                PAGE.RUNMODAL(PAGE::"BC O365 Sales Customer Card",Customer);
+                OnDrillDown=BEGIN
+                              O365SalesInvoiceMgmt.EditCustomerCardFromSalesHeader(Rec,FullAddress,CountryRegionCode);
                             END;
 
                 ShowCaption=No }
@@ -308,7 +256,7 @@
                 Editable=CustomerName <> '';
                 OnValidate=BEGIN
                              O365SalesInvoiceMgmt.ValidateCustomerAddress("Sell-to Address","Sell-to Customer No.");
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
                            END;
                             }
 
@@ -322,22 +270,7 @@
                 Editable=CustomerName <> '';
                 OnValidate=BEGIN
                              O365SalesInvoiceMgmt.ValidateCustomerAddress2("Sell-to Address 2","Sell-to Customer No.");
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
-                           END;
-                            }
-
-    { 55  ;3   ;Field     ;
-                Lookup=No;
-                CaptionML=[DEU=PLZ;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl an.;
-                           ENU=Specifies the postal code.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Sell-to Post Code";
-                Editable=CustomerName <> '';
-                OnValidate=BEGIN
-                             O365SalesInvoiceMgmt.ValidateCustomerPostCode("Sell-to Post Code","Sell-to Customer No.");
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
                            END;
                             }
 
@@ -352,7 +285,22 @@
                 Editable=CustomerName <> '';
                 OnValidate=BEGIN
                              O365SalesInvoiceMgmt.ValidateCustomerCity("Sell-to City","Sell-to Customer No.");
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+                           END;
+                            }
+
+    { 55  ;3   ;Field     ;
+                Lookup=No;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Sell-to Post Code";
+                Editable=CustomerName <> '';
+                OnValidate=BEGIN
+                             O365SalesInvoiceMgmt.ValidateCustomerPostCode("Sell-to Post Code","Sell-to Customer No.");
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
                            END;
                             }
 
@@ -367,29 +315,43 @@
                 Editable=CustomerName <> '';
                 OnValidate=BEGIN
                              O365SalesInvoiceMgmt.ValidateCustomerCounty("Sell-to County","Sell-to Customer No.");
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
                            END;
                             }
 
     { 52  ;3   ;Field     ;
+                Lookup=Yes;
                 CaptionML=[DEU=Länder-/Regionscode;
                            ENU=Country/Region Code];
                 ToolTipML=[DEU=Gibt das Land/die Region für die Adresse an.;
                            ENU=Specifies the address country/region.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Sell-to Country/Region Code";
-                Editable=CustomerName <> '';
+                SourceExpr=CountryRegionCode;
+                TableRelation=Country/Region;
+                Editable=CurrPageEditable AND (CustomerName <> '');
                 LookupPageID=BC O365 Country/Region List;
                 OnValidate=BEGIN
+                             CountryRegionCode := O365SalesInvoiceMgmt.FindCountryCodeFromInput(CountryRegionCode);
+                             "Sell-to Country/Region Code" := CountryRegionCode;
                              O365SalesInvoiceMgmt.ValidateCustomerCountryRegion("Sell-to Country/Region Code","Sell-to Customer No.");
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
                            END;
                             }
 
     { 2   ;1   ;Group     ;
-                CaptionML=[DEU=Angebotsdetails;
-                           ENU=Quote Details];
+                CaptionML=[DEU=Erwartete Details;
+                           ENU=Estimate Details];
                 GroupType=Group }
+
+    { 41  ;2   ;Field     ;
+                Name=EstimateNoControl;
+                CaptionML=[DEU=Schätzungsnr.;
+                           ENU=Estimate No.];
+                ToolTipML=[DEU=Gibt die Nummer der Schätzung an.;
+                           ENU=Specifies the number of the estimate.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="No.";
+                Editable=FALSE }
 
     { 26  ;2   ;Field     ;
                 CaptionML=[DEU=Gültig bis;
@@ -510,31 +472,12 @@
                 Style=Strong;
                 StyleExpr=TRUE }
 
-    { 39  ;3   ;Group     ;
-                Visible=CouponsExistsForCustomer;
-                GroupType=Group }
-
-    { 38  ;4   ;Field     ;
-                Name=CouponCodes;
-                CaptionML=[DEU=Coupons;
-                           ENU=Coupons];
-                ToolTipML=[DEU=Gibt die Coupon an, die in diesem Angebot verwendet werden.;
-                           ENU=Specifies the coupons that are used on this quote.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=CouponCodes;
-                Editable=FALSE;
-                OnDrillDown=VAR
-                              DisplayCoupons@1000 : Codeunit 2115;
-                            BEGIN
-                              DisplayCoupons.ShowCouponsForDocument("Document Type","No.");
-                            END;
-                             }
-
     { 21  ;3   ;Field     ;
                 Name=DiscountLink;
                 DrillDown=Yes;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=DiscountTxt;
+                Importance=Promoted;
                 Enabled=CustomerName <> '';
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -611,32 +554,15 @@
                 Style=Strong;
                 StyleExpr=TRUE }
 
-    { 37  ;3   ;Group     ;
-                Visible=CouponsExistsForCustomer;
-                GroupType=Group }
-
-    { 36  ;4   ;Field     ;
-                Name=CouponCodes2;
-                CaptionML=[DEU=Coupons;
-                           ENU=Coupons];
-                ToolTipML=[DEU=Gibt die Coupon an, die in diesem Angebot verwendet werden.;
-                           ENU=Specifies the coupons that are used on this quote.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=CouponCodes;
-                Editable=FALSE;
-                OnDrillDown=VAR
-                              DisplayCoupons@1000 : Codeunit 2115;
-                            BEGIN
-                              DisplayCoupons.ShowCouponsForDocument("Document Type","No.");
-                            END;
-                             }
-
     { 12  ;1   ;Group     ;
-                CaptionML=[DEU=Hinweis für Debitor;
-                           ENU=Note for customer];
+                CaptionML=[DEU=Hinweis und Anhänge;
+                           ENU=Note and attachments];
                 GroupType=Group }
 
-    { 8   ;2   ;Field     ;
+    { 36  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 8   ;3   ;Field     ;
                 CaptionML=[DEU=Hinweis für Debitor;
                            ENU=Note for customer];
                 ToolTipML=[DEU=Legt die angebotenen Produkte oder den Dienst fest.;
@@ -648,13 +574,13 @@
                 OnValidate=BEGIN
                              SetWorkDescription(WorkDescription);
                            END;
+                            }
 
-                ShowCaption=No }
-
-    { 13  ;1   ;Field     ;
+    { 13  ;3   ;Field     ;
                 DrillDown=Yes;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=NoOfAttachmentsValueTxt;
+                Importance=Promoted;
                 Enabled=CustomerName <> '';
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -663,6 +589,18 @@
                             END;
 
                 ShowCaption=No }
+
+    { 990 ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 999 ;1   ;Part      ;
+                Name=CustomerStatisticsFactBox;
+                CaptionML=[DEU=Debitorenstatistik;
+                           ENU=Customer statistics];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SubPageLink=No.=FIELD(Sell-to Customer No.);
+                PagePartID=Page2306;
+                PartType=Page }
 
   }
   CODE
@@ -680,17 +618,16 @@
       ForceExit@1012 : Boolean;
       InvDiscAmountVisible@1022 : Boolean;
       IsCompanyContact@1015 : Boolean;
-      CouponsExistsForCustomer@1018 : Boolean;
       InvoiceDiscountAmount@1037 : Decimal;
       SubTotalAmount@1020 : Decimal;
       DiscountTxt@1019 : Text;
       NoOfAttachmentsValueTxt@1011 : Text;
       CurrencyFormat@1013 : Text;
-      DeleteQst@1009 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
       ViewContactDetailsLbl@1007 : TextConst 'DEU=Kontaktdetails öffnen;ENU=Open contact details';
       TaxAreaDescription@1014 : Text[50];
-      CouponCodes@1017 : Text;
-      SyncBusinessInfoTxt@1016 : TextConst 'DEU=Abweichende Unternehmensinfos synchronisieren;ENU=Delta sync Business Information';
+      CountryRegionCode@1021 : Code[10];
+      IsCustomerBlocked@1023 : Boolean;
+      IsNew@1093 : Boolean;
 
     PROCEDURE SuppressExitPrompt@5();
     BEGIN

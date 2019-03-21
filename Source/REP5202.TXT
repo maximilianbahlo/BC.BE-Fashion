@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Mitarb. - Pers. Ausst. Zuordn.;
-               ENU=Employee - Misc. Article Info.];
+    CaptionML=[DEU=Informationen zu diversen Artikeln für Mitarbeiter;
+               ENU=Employee Miscellaneous Article Information];
+    ApplicationArea=#Advanced;
     OnPreReport=BEGIN
                   MiscArticleFilter := "Misc. Article Information".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

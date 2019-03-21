@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -118,15 +118,15 @@
       { 9       ;1   ;Action    ;
                       CaptionML=[DEU=Aktive Segmente;
                                  ENU=Active Segments];
-                      ToolTipML=[DEU=Zeigt Segmente an, die derzeit in aktiven Kampagnen verwendet werden.;
-                                 ENU=View segments that are currently used in active campaigns.];
+                      ToolTipML=[DEU=Zeigt die Liste der aktiven Segmente an. Segmente stellen eine Gruppe von Kontakten dar, damit Sie mit mehreren Kontakten gleichzeitig interagieren können, z. B. für Direktwerbung.;
+                                 ENU=View the list of active segments. Segments represent a grouping of contacts, so that you can interact with several contacts at once, for example by direct mail.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5093 }
       { 12      ;1   ;Action    ;
                       CaptionML=[DEU=Protokollierte Segmente;
                                  ENU=Logged Segments];
-                      ToolTipML=[DEU=Zeigt eine Liste der Segmente an, die Sie protokolliert haben.;
-                                 ENU=View a list of the segments that you have logged.];
+                      ToolTipML=[DEU=Zeigt die Liste der Segmente mit Kontakten an, für die Interaktionen protokolliert wurden. Segmente stellen eine Gruppe von Kontakten dar, damit Sie mit mehreren Kontakten gleichzeitig interagieren können, z. B. für Direktwerbung.;
+                                 ENU=View the list of segments containing contacts for which you have logged interactions. Segments represent a grouping of contacts, so that you can interact with several contacts at once, for example by direct mail.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5139 }
       { 53      ;1   ;Action    ;
@@ -137,15 +137,122 @@
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5087;
                       Image=Campaign }
+      { 57      ;1   ;Action    ;
+                      CaptionML=[DEU=Anfragen - Dynamics 365 for Customer Service;
+                                 ENU=Cases - Dynamics 365 for Customer Service];
+                      ToolTipML=[DEU=Zeigt die Liste der Fälle an, die Sie mit Microsoft Dynamics 365 for Customer Service verwalten.;
+                                 ENU=View the list of cases that you manage with Microsoft Dynamics 365 for Customer Service.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5349 }
       { 28      ;1   ;Action    ;
                       CaptionML=[DEU=Verkäufer;
                                  ENU=Salespersons];
-                      ToolTipML=[DEU=Zeigt eine Liste Ihrer Verkäufer an.;
-                                 ENU=View a list of your sales people.];
+                      ToolTipML=[DEU=Informationen über die Verkäufer, der für Sie arbeiten, und die Debitoren, denen sie zugewiesen sind, anzeigen oder bearbeiten.;
+                                 ENU=View or edit information about the sales people that work for you and which customers they are assigned to.];
                       ApplicationArea=#Suite,#RelationshipMgmt;
                       RunObject=Page 14 }
       { 1900000012;0 ;ActionContainer;
                       ActionContainerType=ActivityButtons }
+      { 257     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verkauf;
+                                 ENU=Sales] }
+      { 67      ;2   ;Action    ;
+                      CaptionML=[DEU=Kontakte;
+                                 ENU=Contacts];
+                      ToolTipML=[DEU=Detaillierte Informationen über die Kontaktpersonen Ihrer Geschäftspartner, mit denen Sie geschäftliche Aktivitäten besprechen oder an die Sie Marketingaktivitäten richten, anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the contact persons at your business partners that you use to communicate business activities with or that you target marketing activities towards.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5052;
+                      Promoted=Yes;
+                      Image=CustomerContact;
+                      PromotedCategory=Process }
+      { 66      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufschancen;
+                                 ENU=Opportunities];
+                      ToolTipML=[DEU=Zeigt die Verkaufschancen für den Kontakt an, die von Verkäufern bearbeitet werden. Verkaufschancen benötigen einen Kontakt und können mit Kampagnen verbunden werden.;
+                                 ENU=View the sales opportunities that are handled by salespeople for the contact. Opportunities must involve a contact and can be linked to campaigns.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5123;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 65      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebote;
+                                 ENU=Sales Quotes];
+                      ToolTipML=[DEU=Debitoren Angebote machen, bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Während der Verhandlung mit einem Debitor können Sie das Verkaufsangebot je nach Bedarf ändern und neu senden. Wenn der Debitor das Angebot akzeptiert, wandeln Sie das Verkaufsangebot in eine Verkaufsrechnung oder einen Verkaufsauftrag um, in der/dem Sie den Verkauf abwickeln.;
+                                 ENU=Make offers to customers to sell certain products on certain delivery and payment terms. While you negotiate with a customer, you can change and resend the sales quote as much as needed. When the customer accepts the offer, you convert the sales quote to a sales invoice or a sales order in which you process the sale.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 9300;
+                      Promoted=Yes;
+                      Image=Quote;
+                      PromotedCategory=Process }
+      { 64      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsaufträge;
+                                 ENU=Sales Orders];
+                      ToolTipML=[DEU=Dokumentieren Sie Ihre Vereinbarungen mit Debitoren, um bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Verkaufsaufträge ermöglichen Ihnen im Gegensatz zu Verkaufsrechnungen Teillieferungen, Direktlieferungen von Ihrem Kreditor an Ihren Debitor, das Starten des Lagerdurchlaufs und das Drucken verschiedener kundenrelevanter Belege. Die Fakturierung ist in den Verkaufsauftragsprozess integriert.;
+                                 ENU=Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 9305;
+                      Promoted=Yes;
+                      Image=Order;
+                      PromotedCategory=Process }
+      { 68      ;2   ;Action    ;
+                      CaptionML=[DEU=Rahmenaufträge;
+                                 ENU=Blanket Sales Orders];
+                      ToolTipML=[DEU=Nutzen Sie Rahmenaufträge als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Debitoren, um größere Mengen zu verkaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenaufträge decken häufig nur einen bestimmten Artikel ab, für den bestimmte Liefertermine vorgegeben sind. Der Hauptgrund für die Verwendung eines Rahmenauftrags anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
+                                 ENU=Use blanket sales orders as a framework for a long-term agreement between you and your customers to sell large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a sales order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes..];
+                      ApplicationArea=#Suite,#RelationshipMgmt;
+                      RunObject=Page 9303;
+                      Promoted=Yes;
+                      Image=Reminder;
+                      PromotedCategory=Process }
+      { 63      ;2   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 22;
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Process }
+      { 62      ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
+                                 ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 31;
+                      Promoted=Yes;
+                      Image=Item;
+                      PromotedCategory=Process }
+      { 61      ;2   ;Action    ;
+                      CaptionML=[DEU=Segmente;
+                                 ENU=Segments];
+                      ToolTipML=[DEU=Zeigt die Liste der aktiven Segmente an, die Sie derzeit in aktiven Kampagnen verwenden. Segmente stellen eine Gruppe von Kontakten dar, damit Sie mit mehreren Kontakten gleichzeitig interagieren können, z. B. für Direktwerbung.;
+                                 ENU=View the list of segments that are currently used in active campaigns. Segments represent a grouping of contacts, so that you can interact with several contacts at once, for example by direct mail.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5093;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 59      ;2   ;Action    ;
+                      CaptionML=[DEU=Kampagnen;
+                                 ENU=Campaigns];
+                      ToolTipML=[DEU=Zeigt die Liste Ihrer Marketingkampagnen an. In einer Kampagne werden alle Verkaufs- und Marketingaktivitäten mit Ihren Kontakten, z. B. Promotionkampagne, zusammengefasst.;
+                                 ENU=View the list of your marketing campaigns. A campaign organizes all the sales and marketing activities involving your contacts, such as a sales promotion campaign.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5087;
+                      Promoted=Yes;
+                      Image=Campaign;
+                      PromotedCategory=Process }
+      { 58      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkäufer;
+                                 ENU=Salespersons];
+                      ToolTipML=[DEU=Informationen über die Verkäufer, der für Sie arbeiten, und die Debitoren, denen sie zugewiesen sind, anzeigen oder bearbeiten.;
+                                 ENU=View or edit information about the sales people that work for you and which customers they are assigned to.];
+                      ApplicationArea=#Suite,#RelationshipMgmt;
+                      RunObject=Page 14;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 39      ;1   ;ActionGroup;
                       CaptionML=[DEU=Verwaltung Verkauf/Einkauf;
                                  ENU=Administration Sales/Purchase];
@@ -153,45 +260,57 @@
       { 40      ;2   ;Action    ;
                       CaptionML=[DEU=Verkäufer/Einkäufer;
                                  ENU=Salespeople/Purchasers];
-                      ToolTipML=[DEU=Zeigt eine Liste Ihrer Verkäufer und Einkäufer an.;
-                                 ENU=View a list of your sales people and your purchasers.];
+                      ToolTipML=[DEU=Informationen über die Verkäufer und Einkäufer, der für Sie arbeiten, und die Debitoren und Kreditoren, denen sie zugewiesen sind, anzeigen oder bearbeiten.;
+                                 ENU=View or edit information about the sales people and purchasers that work for you and which customers and vendors they are assigned to.];
                       ApplicationArea=#Suite,#RelationshipMgmt;
-                      RunObject=Page 14 }
+                      RunObject=Page 14;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 30      ;2   ;Action    ;
                       CaptionML=[DEU=Debitorenpreisgruppen;
                                  ENU=Customer Price Groups];
                       ToolTipML=[DEU=Zeigen Sie eine Liste Ihrer Debitorenpreisgruppen an.;
                                  ENU=View a list of your customer price groups.];
                       ApplicationArea=#Suite,#RelationshipMgmt;
-                      RunObject=Page 7 }
+                      RunObject=Page 7;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Debitorenrechnungsrabatte;
                                  ENU=Cust. Invoice Discounts];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Rechnungsrabatte, die Sie bestimmten Debitoren gewähren.;
                                  ENU=View or edit invoice discounts that you grant to certain customers.];
                       ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 23 }
+                      RunObject=Page 23;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 33      ;2   ;Action    ;
                       CaptionML=[DEU=Kreditorenrechnungsrabatte;
                                  ENU=Vend. Invoice Discounts];
                       ToolTipML=[DEU=Zeigt die Rechnungsrabatte an, die Ihre Kreditoren Ihnen gewähren.;
                                  ENU=View the invoice discounts that your vendors grant you.];
                       ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 28 }
+                      RunObject=Page 28;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=Artikelrabattgruppen;
                                  ENU=Item Disc. Groups];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Rabattgruppencodes, anhand derer Sie spezielle Rabatte für Debitoren gewähren können.;
                                  ENU=View or edit discount group codes that you can use as criteria when you grant special discounts to customers.];
                       ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 513 }
+                      RunObject=Page 513;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 55      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsprozesse;
                                  ENU=Sales Cycles];
                       ToolTipML=[DEU=Zeigt die verschiedenen Verkaufsprozesse, die Sie verwenden, um Verkaufschancen zu verwalten.;
                                  ENU=View the different sales cycles that you use to manage sales opportunities.];
                       ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 5119 }
+                      RunObject=Page 5119;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 7       ;1   ;ActionGroup;
                       CaptionML=[DEU=Analyse;
                                  ENU=Analysis] }
@@ -200,22 +319,28 @@
                                  ENU=Sales Analysis Reports];
                       ToolTipML=[DEU=Analysiert die Entwicklung der Verkäufe anhand der ausgewählten Schlüsselindikatoren für die Verkaufsperformance, beispielsweise den Verkaufsumsatz in Beträgen und Mengen, die Beitragsspanne oder den Status der aktuellen Verkäufe gegenüber dem Budget. Sie können den Bericht auch verwenden, um durchschnittliche VK-Preise zu analysieren und die Verkaufsperformance der Verkaufsabteilung zu bewerten.;
                                  ENU=Analyze the dynamics of your sales according to key sales performance indicators that you select, for example, sales turnover in both amounts and quantities, contribution margin, or progress of actual sales against the budget. You can also use the report to analyze your average sales prices and evaluate the sales performance of your sales force.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 9376 }
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9376;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 43      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsanalyse nach Dimensionen;
                                  ENU=Sales Analysis by Dimensions];
                       ToolTipML=[DEU=Zeigt die Verkaufsbeträge in Sachkonten nach deren Dimensionswerten und anderen Filtern an, die in einer Analyseansicht definiert und in einem Matrixfenster angezeigt wurden.;
                                  ENU=View sales amounts in G/L accounts by their dimension values and other filters that you define in an analysis view and then show in a matrix window.];
                       ApplicationArea=#Dimensions;
-                      RunObject=Page 9371 }
+                      RunObject=Page 9371;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsbudgets;
                                  ENU=Sales Budgets];
                       ToolTipML=[DEU=Geben Sie Artikelverkaufswerte vom Typ Betrag, Menge oder Kosten für die erwarteten Artikelverkäufe in verschiedenen Zeitperioden ein. Sie können Verkaufsbudgets nach Artikeln, Debitoren, Debitorengruppen oder anderen Dimensionen in Ihrem Unternehmen erstellen. Die resultierenden Verkaufsbudgets können hier geprüft werden oder in Vergleichen mit tatsächlichen Verkaufszahlen in Verkaufsanalyseberichten verwendet werden.;
                                  ENU=Enter item sales values of type amount, quantity, or cost for expected item sales in different time periods. You can create sales budgets by items, customers, customer groups, or other dimensions in your business. The resulting sales budgets can be reviewed here or they can be used in comparisons with actual sales data in sales analysis reports.];
                       ApplicationArea=#SalesBudget;
-                      RunObject=Page 9374 }
+                      RunObject=Page 9374;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=Kontakte;
                                  ENU=Contacts];
@@ -223,7 +348,9 @@
                                  ENU=View a list of all your contacts.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5052;
-                      Image=CustomerContact }
+                      Promoted=Yes;
+                      Image=CustomerContact;
+                      PromotedCategory=Process }
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Debitoren;
                                  ENU=Customers];
@@ -231,7 +358,9 @@
                                  ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 22;
-                      Image=Customer }
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Process }
       { 49      ;1   ;ActionGroup;
                       CaptionML=[DEU=Self-Service;
                                  ENU=Self-Service];
@@ -259,8 +388,8 @@
                       Name=Page Time Sheet List Submitted;
                       CaptionML=[DEU=Übermittelt;
                                  ENU=Submitted];
-                      ToolTipML=[DEU=Zeigt übermittelte Arbeitszeitnachweise an.;
-                                 ENU=View submitted time sheets.];
+                      ToolTipML=[DEU=Zeigt die Liste der übermittelten Arbeitszeitnachweise an.;
+                                 ENU=View the list of submitted time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
@@ -268,8 +397,8 @@
                       Name=Page Time Sheet List Rejected;
                       CaptionML=[DEU=Abgelehnt;
                                  ENU=Rejected];
-                      ToolTipML=[DEU=Zeigt abgelehnte Arbeitszeitnachweise an.;
-                                 ENU=View rejected time sheets.];
+                      ToolTipML=[DEU=Zeigt die Liste der abgelehnten Arbeitszeitnachweise an.;
+                                 ENU=View the list of rejected time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
@@ -277,8 +406,8 @@
                       Name=Page Time Sheet List Approved;
                       CaptionML=[DEU=Genehmigt;
                                  ENU=Approved];
-                      ToolTipML=[DEU=Zeigt genehmigte Arbeitszeitnachweise an.;
-                                 ENU=View approved time sheets.];
+                      ToolTipML=[DEU=Zeigt die Liste der genehmigten Arbeitszeitnachweise an.;
+                                 ENU=View the list of approved time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       RunPageView=WHERE(Approved Exists=CONST(Yes)) }
@@ -289,16 +418,18 @@
                                  ENU=New] }
       { 52      ;2   ;Action    ;
                       Name=NewContact;
+                      AccessByPermission=TableData 5050=IMD;
                       CaptionML=[DEU=Kontakt;
                                  ENU=Contact];
-                      ToolTipML=[DEU=Erstellt einen neuen Kontakt.;
-                                 ENU=Create a new contact.];
+                      ToolTipML=[DEU=Erstellt einen neuen Kontakt. Kontakte sind Personen bei Ihren Geschäftspartnern, mit denen Sie geschäftliche Aktivitäten besprechen oder an die Sie Marketingaktivitäten richten.;
+                                 ENU=Create a new contact. Contacts are persons at your business partners that you use to communicate business activities with or that you target marketing activities towards.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5050;
                       Image=AddContacts;
                       RunPageMode=Create }
       { 51      ;2   ;Action    ;
                       Name=NewOpportunity;
+                      AccessByPermission=TableData 5092=IMD;
                       CaptionML=[DEU=Verkaufschance;
                                  ENU=Opportunity];
                       ToolTipML=[DEU=Zeigt die Verkaufschancen für den Kontakt an, die von Verkäufern bearbeitet werden. Verkaufschancen benötigen einen Kontakt und können mit Kampagnen verbunden werden.;
@@ -309,6 +440,7 @@
                       RunPageMode=Create }
       { 50      ;2   ;Action    ;
                       Name=NewSegment;
+                      AccessByPermission=TableData 5076=IMD;
                       CaptionML=[DEU=Segment;
                                  ENU=Segment];
                       ToolTipML=[DEU=Erstellt ein neues Segment, in dem Sie Interaktionen mit einem Kontakt verwalten.;
@@ -319,6 +451,7 @@
                       RunPageMode=Create }
       { 54      ;2   ;Action    ;
                       Name=NewCampaign;
+                      AccessByPermission=TableData 5071=IMD;
                       CaptionML=[DEU=Kampagne;
                                  ENU=Campaign];
                       ToolTipML=[DEU=Neue Kampagne erstellen;
@@ -331,6 +464,7 @@
                       CaptionML=[DEU=Verkaufspreise;
                                  ENU=Sales Prices] }
       { 26      ;2   ;Action    ;
+                      AccessByPermission=TableData 7023=IMD;
                       CaptionML=[DEU=VK-Preis&vorschlag;
                                  ENU=Sales Price &Worksheet];
                       ToolTipML=[DEU=Verwaltung von Verkaufspreisen für individuelle Debitoren, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne.;
@@ -339,6 +473,7 @@
                       RunObject=Page 7023;
                       Image=PriceWorksheet }
       { 3       ;2   ;Action    ;
+                      AccessByPermission=TableData 1304=IMD;
                       CaptionML=[DEU=VK-&Preise;
                                  ENU=Sales &Prices];
                       ToolTipML=[DEU=Legt fest, wie Verkaufspreisvereinbarungen eingerichtet werden. Diese Verkaufspreise können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
@@ -347,6 +482,7 @@
                       RunObject=Page 7002;
                       Image=SalesPrices }
       { 10      ;2   ;Action    ;
+                      AccessByPermission=TableData 1304=IMD;
                       CaptionML=[DEU=VK-Zei&lenrabatte;
                                  ENU=Sales Line &Discounts];
                       ToolTipML=[DEU=Verkaufszeilenrabatte anzeigen oder bearbeiten, die Sie gewähren, wenn bestimmte Bedingungen erfüllt sind, wie etwa Debitor, Menge oder Enddatum. Die Rabattvereinbarungen können für individuelle Debitoren, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
@@ -361,9 +497,8 @@
                       Name=Manage Flows;
                       CaptionML=[DEU=Workflows verwalten;
                                  ENU=Manage Flows];
-                      ToolTipML=[DEU=Mit Flow erstellte automatische Workflows anzeigen oder bearbeiten.;
-                                 ENU=View or edit automated workflows created with Flow.;
-                                 ENG=View and manage your flows.];
+                      ToolTipML=[DEU=Mit Microsoft Flow erstellte automatische Workflows anzeigen oder bearbeiten.;
+                                 ENU=View or edit automated workflows created with Microsoft Flow.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 6401;
                       Image=Flow }
@@ -374,6 +509,21 @@
     { 1900000008;0;Container;
                 ContainerType=RoleCenterArea }
 
+    { 60  ;1   ;Part      ;
+                ApplicationArea=#RelationshipMgmt;
+                PagePartID=Page1444;
+                PartType=Page }
+
+    { 6   ;1   ;Part      ;
+                ApplicationArea=#RelationshipMgmt;
+                PagePartID=Page781;
+                PartType=Page }
+
+    { 4   ;1   ;Part      ;
+                ApplicationArea=#RelationshipMgmt;
+                PagePartID=Page782;
+                PartType=Page }
+
     { 1   ;1   ;Part      ;
                 ApplicationArea=#RelationshipMgmt;
                 PagePartID=Page9076;
@@ -382,16 +532,6 @@
     { 16  ;1   ;Part      ;
                 ApplicationArea=#RelationshipMgmt;
                 PagePartID=Page9042;
-                PartType=Page }
-
-    { 4   ;1   ;Part      ;
-                ApplicationArea=#RelationshipMgmt;
-                PagePartID=Page781;
-                PartType=Page }
-
-    { 6   ;1   ;Part      ;
-                ApplicationArea=#RelationshipMgmt;
-                PagePartID=Page782;
                 PartType=Page }
 
     { 11  ;1   ;Part      ;

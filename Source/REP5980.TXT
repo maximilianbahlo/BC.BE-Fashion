@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Wartungstermin - Planung;
                ENU=Maintenance Visit - Planning];
+    ApplicationArea=#Service;
     OnPreReport=BEGIN
                   ServContractFilter := "Service Contract Header".GETFILTERS;
                   ServContractLineFilter := "Service Contract Line".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

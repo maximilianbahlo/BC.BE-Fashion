@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,6 @@
       Status1MonthOverdueTxt@1015 : TextConst 'DEU=1 Monat überfällig;ENU=1 month overdue';
       Status1QuarterOverdueTxt@1016 : TextConst 'DEU=1 Quartal überfällig;ENU=1 quarter overdue';
 
-    [Internal]
     PROCEDURE UpdateDataPerCustomer@7(VAR BusChartBuf@1000 : Record 485;CustomerNo@1007 : Code[20];VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       PeriodIndex@1006 : Integer;
@@ -59,7 +58,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE UpdateDataPerGroup@15(VAR BusChartBuf@1000 : Record 485;VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       CustPostingGroup@1005 : Record 92;

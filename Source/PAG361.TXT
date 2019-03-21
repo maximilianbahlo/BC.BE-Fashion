@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -86,7 +86,7 @@
                            ENU=Availability After Orders];
                 ToolTipML=[DEU=Gibt die Kapazität abzüglich der Menge in der Bestellung an.;
                            ENU=Specifies capacity minus the quantity on order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=CapacityAfterOrders }
 
@@ -104,7 +104,7 @@
                            ENU=Availability After Quotes];
                 ToolTipML=[DEU="Gibt die Kapazität abzüglich der Menge im Auftrag (Projekt) minus der Menge im Serviceauftrag minus der Projektangebotszuordnung an. ";
                            ENU="Specifies capacity, minus quantity on order (Job), minus quantity on service order, minus job quotes allocation. "];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=CapacityAfterQuotes }
 

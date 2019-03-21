@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Umlagerungs Buch.-Blatt;
-               ENU=Item Reclass. Journal];
+    CaptionML=[DEU=Artikel Umlag. Buch.-Blätter;
+               ENU=Item Reclassification Journals];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table83;
     DelayedInsert=Yes;
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
@@ -28,13 +30,6 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
-                 // Fashion...
-                 IF SelectedBatchName_G <> '' THEN BEGIN
-                   CurrentJnlBatchName := SelectedBatchName_G;
-                   ItemJnlMgt.SetName(CurrentJnlBatchName,Rec);
-                   CurrPage.UPDATE(FALSE);
-                 END;
-                 // ...Fashion
                END;
 
     OnAfterGetRecord=BEGIN
@@ -77,7 +72,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowReclasDimensions;
@@ -166,7 +161,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItemJnlLine(Rec,ItemAvailFormsMgt.ByVariant)
@@ -208,7 +203,7 @@
                                  ENU=E&xplode BOM];
                       ToolTipML=[DEU=Fügt neue Zeilen für die Komponenten der Stückliste ein, beispielsweise beim Verkauf des übergeordneten Artikels als Kitartikel. VORSICHT: Die Zeile für den übergeordneten Artikel wird gelöscht und nur durch eine Beschreibung dargestellt. Um die Änderungen rückgängig zu machen, müssen Sie die Komponentenzeilen löschen und erneut eine Zeile für den übergeordneten Artikel hinzufügen.;
                                  ENU=Insert new lines for the components on the bill of materials, for example to sell the parent item as a kit. CAUTION: The line for the parent item will be deleted and represented by a description only. To undo, you must delete the component lines and add a line the parent item again.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 246;
                       Image=ExplodeBOM }
       { 52      ;2   ;Separator  }
@@ -363,13 +358,10 @@
                            END;
                             }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -379,43 +371,31 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 5079206;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
-
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den neuen Dimensionswertcode an, der mit den Artikeln in der Buch.-Blattzeile verknüpft werden soll.;
                            ENU=Specifies the new dimension value code that will link to the items on the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="New Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den neuen Dimensionswertcode an, der mit den Artikeln in der Buch.-Blattzeile verknüpft werden soll.;
                            ENU=Specifies the new dimension value code that will link to the items on the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="New Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
@@ -625,22 +605,6 @@
                 SourceExpr="New Bin Code";
                 Visible=FALSE }
 
-    { 5079208;2;Field     ;
-                SourceExpr="Gross Sales Price (LCY)";
-                Editable=false }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Valuation Price";
-                Enabled=false }
-
-    { 5079201;2;Field     ;
-                SourceExpr="New Gross Sales Price (LCY)";
-                Editable=false }
-
-    { 5079203;2;Field     ;
-                SourceExpr="New Valuation Price";
-                Enabled=false }
-
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Einkäufer oder Verkäufer an, der mit dem Verkauf oder Einkauf in der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the code for the salesperson or purchaser who is linked to the sale or purchase on the journal line.];
@@ -651,14 +615,14 @@
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
@@ -691,7 +655,7 @@
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
                            ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE }
 
@@ -760,26 +724,12 @@
       ItemDescription@1009 : Text[50];
       ShortcutDimCode@1010 : ARRAY [8] OF Code[20];
       NewShortcutDimCode@1011 : ARRAY [8] OF Code[20];
-      SelectedBatchName_G@5079201 : Code[10];
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
       CurrPage.SAVERECORD;
       ItemJnlMgt.SetName(CurrentJnlBatchName,Rec);
       CurrPage.UPDATE(FALSE);
-    END;
-
-    PROCEDURE "###Fashion###"@5079203();
-    BEGIN
-    END;
-
-    PROCEDURE SetJnlBatch_FN@5079205(ItemJournalLine_PT@5079200 : Record 83);
-    BEGIN
-      // Fashion...
-      IF ItemJournalLine_PT."Journal Batch Name" <> '' THEN BEGIN
-        SelectedBatchName_G := ItemJournalLine_PT."Journal Batch Name";
-      END;
-      // ...Fashion
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
 
     PROCEDURE SetCustomerPaymentsValues@10(VAR GenJournalLine@1000 : Record 81;TempGenJournalLine@1001 : TEMPORARY Record 81);
     VAR
+      GenJournalBatch@1003 : Record 232;
       DummyDate@1002 : Date;
     BEGIN
       GenJournalLine.VALIDATE("Account Type",GenJournalLine."Account Type"::Customer);
@@ -58,6 +59,10 @@
         GenJournalLine.VALIDATE(Description,TempGenJournalLine.Description);
       GenJournalLine.VALIDATE(Comment,TempGenJournalLine.Comment);
       GenJournalLine.VALIDATE("Bal. Account No.",'');
+      IF GenJournalBatch.GET(GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name") THEN BEGIN
+        GenJournalLine.VALIDATE("Bal. Account Type",GenJournalBatch."Bal. Account Type");
+        GenJournalLine.VALIDATE("Bal. Account No.",GenJournalBatch."Bal. Account No.");
+      END
     END;
 
     PROCEDURE UpdateIntegrationRecords@2(OnlyItemsWithoutId@1000 : Boolean);

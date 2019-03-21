@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,8 +20,12 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Gleichmäßig,Nach Betrag,Nach Gewicht,Nach Volumen;ENU=Equally,By Amount,By Weight,By Volume';
       SuggestItemChargeMsg@1001 : TextConst 'DEU=Wählen Sie aus, wie der zugewiesene Artikel Zu-/Abschlag verteilt wird, wenn der Beleg mehr als eine Zeile vom Typ "Artikel" hat.;ENU=Select how to distribute the assigned item charge when the document has more than one line of type Item.';
+      EquallyTok@1002 : TextConst 'DEU=Zu gleichen Teilen;ENU=Equally';
+      ByAmountTok@1003 : TextConst 'DEU=Nach Betrag;ENU=By Amount';
+      ByWeightTok@1004 : TextConst 'DEU=Nach Gewichtung;ENU=By Weight';
+      ByVolumeTok@1005 : TextConst 'DEU=Nach Volumen;ENU=By Volume';
+      ItemChargesNotAssignedErr@1006 : TextConst 'DEU=Es wurden keine Artikelzu-/-abschläge zugewiesen.;ENU=No item charges were assigned.';
 
     [External]
     PROCEDURE InsertItemChargeAssgnt@1(ItemChargeAssgntPurch@1000 : Record 5805;ApplToDocType@1001 : Option;ApplToDocNo2@1002 : Code[20];ApplToDocLineNo2@1003 : Integer;ItemNo2@1004 : Code[20];Description2@1005 : Text[50];VAR NextLineNo@1006 : Integer);
@@ -30,13 +34,13 @@
         ItemChargeAssgntPurch,ApplToDocType,ApplToDocNo2,ApplToDocLineNo2,ItemNo2,Description2,0,0,NextLineNo);
     END;
 
+    [External]
     PROCEDURE InsertItemChargeAssgntWithAssignValues@19(FromItemChargeAssgntPurch@1000 : Record 5805;ApplToDocType@1001 : Option;FromApplToDocNo@1002 : Code[20];FromApplToDocLineNo@1003 : Integer;FromItemNo@1004 : Code[20];FromDescription@1005 : Text[50];QtyToAssign@1008 : Decimal;AmountToAssign@1009 : Decimal;VAR NextLineNo@1006 : Integer);
     VAR
       ItemChargeAssgntPurch@1007 : Record 5805;
     BEGIN
       NextLineNo := NextLineNo + 10000;
 
-      // TODO: try to use InsertPurchChargeAssignLine from COD103492 if possibile
       ItemChargeAssgntPurch."Document No." := FromItemChargeAssgntPurch."Document No.";
       ItemChargeAssgntPurch."Document Type" := FromItemChargeAssgntPurch."Document Type";
       ItemChargeAssgntPurch."Document Line No." := FromItemChargeAssgntPurch."Document Line No.";
@@ -52,6 +56,7 @@
         ItemChargeAssgntPurch."Amount to Assign" := AmountToAssign;
         ItemChargeAssgntPurch.VALIDATE("Qty. to Assign",QtyToAssign);
       END;
+      OnBeforeInsertItemChargeAssgntWithAssignValues(ItemChargeAssgntPurch);
       ItemChargeAssgntPurch.INSERT;
     END;
 
@@ -62,6 +67,8 @@
       ItemChargeAssgntPurch@1003 : Record 5805;
       NextLineNo@1004 : Integer;
     BEGIN
+      OnBeforeCreateDocChargeAssgn(LastItemChargeAssgntPurch,FromPurchLine);
+
       WITH LastItemChargeAssgntPurch DO BEGIN
         FromPurchLine.SETRANGE("Document Type","Document Type");
         FromPurchLine.SETRANGE("Document No.","Document No.");
@@ -144,8 +151,12 @@
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
       NextLine@1003 : Integer;
+      IsHandled@1004 : Boolean;
     BEGIN
-      FromReturnShptLine.TESTFIELD("Job No.",'');
+      IsHandled := FALSE;
+      OnBeforeCreateShptChargeAssgnt(FromReturnShptLine,ItemChargeAssgntPurch,IsHandled);
+      IF NOT IsHandled THEN
+        FromReturnShptLine.TESTFIELD("Job No.",'');
       NextLine := ItemChargeAssgntPurch."Line No.";
       ItemChargeAssgntPurch2.SETRANGE("Document Type",ItemChargeAssgntPurch."Document Type");
       ItemChargeAssgntPurch2.SETRANGE("Document No.",ItemChargeAssgntPurch."Document No.");
@@ -167,8 +178,12 @@
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
       NextLine@1003 : Integer;
+      IsHandled@1004 : Boolean;
     BEGIN
-      FromSalesShptLine.TESTFIELD("Job No.",'');
+      IsHandled := FALSE;
+      OnBeforeCreateSalesShptChargeAssgnt(FromSalesShptLine,ItemChargeAssgntPurch,IsHandled);
+      IF NOT IsHandled THEN
+        FromSalesShptLine.TESTFIELD("Job No.",'');
       NextLine := ItemChargeAssgntPurch."Line No.";
       ItemChargeAssgntPurch2.SETRANGE("Document Type",ItemChargeAssgntPurch."Document Type");
       ItemChargeAssgntPurch2.SETRANGE("Document No.",ItemChargeAssgntPurch."Document No.");
@@ -190,8 +205,12 @@
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
       NextLine@1003 : Integer;
+      IsHandled@1004 : Boolean;
     BEGIN
-      FromReturnRcptLine.TESTFIELD("Job No.",'');
+      IsHandled := FALSE;
+      OnBeforeCreateReturnRcptChargeAssgnt(FromReturnRcptLine,ItemChargeAssgntPurch,IsHandled);
+      IF NOT IsHandled THEN
+        FromReturnRcptLine.TESTFIELD("Job No.",'');
       NextLine := ItemChargeAssgntPurch."Line No.";
       ItemChargeAssgntPurch2.SETRANGE("Document Type",ItemChargeAssgntPurch."Document Type");
       ItemChargeAssgntPurch2.SETRANGE("Document No.",ItemChargeAssgntPurch."Document No.");
@@ -213,8 +232,12 @@
     VAR
       ItemChargeAssgntPurch@1004 : Record 5805;
       Selection@1002 : Integer;
+      SelectionTxt@1005 : Text;
+      SuggestItemChargeMenuTxt@1006 : Text;
+      SuggestItemChargeMessageTxt@1007 : Text;
     BEGIN
       WITH PurchLine DO BEGIN
+        TESTFIELD("Qty. to Invoice");
         ItemChargeAssgntPurch.SETRANGE("Document Type","Document Type");
         ItemChargeAssgntPurch.SETRANGE("Document No.","Document No.");
         ItemChargeAssgntPurch.SETRANGE("Document Line No.","Line No.");
@@ -225,22 +248,42 @@
       ItemChargeAssgntPurch.SETFILTER("Applies-to Doc. Type",'<>%1',ItemChargeAssgntPurch."Applies-to Doc. Type"::"Transfer Receipt");
 
       Selection := 1;
-      IF ItemChargeAssgntPurch.COUNT > 1 THEN
-        Selection := STRMENU(Text000,2,SuggestItemChargeMsg);
-
+      SuggestItemChargeMenuTxt :=
+        STRSUBSTNO('%1,%2,%3,%4',AssignEquallyMenuText,AssignByAmountMenuText,AssignByWeightMenuText,AssignByVolumeMenuText);
+      IF ItemChargeAssgntPurch.COUNT > 1 THEN BEGIN
+        Selection := 2;
+        SuggestItemChargeMessageTxt := SuggestItemChargeMsg;
+        OnBeforeShowSuggestItemChargeAssignStrMenu(PurchLine,SuggestItemChargeMenuTxt,SuggestItemChargeMessageTxt,Selection);
+        IF SuggestItemChargeMenuTxt = '' THEN
+          EXIT;
+        IF STRLEN(DELCHR(SuggestItemChargeMenuTxt,'=',DELCHR(SuggestItemChargeMenuTxt,'=',','))) > 1 THEN
+          Selection := STRMENU(SuggestItemChargeMenuTxt,Selection,SuggestItemChargeMessageTxt)
+        ELSE
+          Selection := 1;
+      END;
       IF Selection = 0 THEN
         EXIT;
 
-      SuggestAssgnt2(PurchLine,TotalQtyToAssign,TotalAmtToAssign,Selection);
+      SelectionTxt := SELECTSTR(Selection,SuggestItemChargeMenuTxt);
+      AssignItemCharges(PurchLine,TotalQtyToAssign,TotalAmtToAssign,SelectionTxt);
     END;
 
     [External]
-    PROCEDURE SuggestAssgnt2@9(PurchLine@1000 : Record 39;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1021 : Decimal;Selection@1018 : Integer);
+    PROCEDURE SuggestAssgnt2@9(PurchLine@1000 : Record 39;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1021 : Decimal;Selection@1018 : 'Equally,By Amount,By Weight,By Volume');
+    BEGIN
+      // this function will be deprecated. Please use AssignItemCharges instead.
+      AssignItemCharges(PurchLine,TotalQtyToAssign,TotalAmtToAssign,FORMAT(Selection));
+    END;
+
+    [External]
+    PROCEDURE AssignItemCharges@22(PurchLine@1000 : Record 39;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1021 : Decimal;SelectionTxt@1018 : Text);
     VAR
       Currency@1014 : Record 4;
       PurchHeader@1003 : Record 38;
       ItemChargeAssgntPurch@1007 : Record 5805;
+      ItemChargesAssigned@1002 : Boolean;
     BEGIN
+      PurchLine.TESTFIELD("Qty. to Invoice");
       PurchHeader.GET(PurchLine."Document Type",PurchLine."Document No.");
 
       IF NOT Currency.GET(PurchHeader."Currency Code") THEN
@@ -250,16 +293,42 @@
       ItemChargeAssgntPurch.SETRANGE("Document No.",PurchLine."Document No.");
       ItemChargeAssgntPurch.SETRANGE("Document Line No.",PurchLine."Line No.");
       IF ItemChargeAssgntPurch.FINDFIRST THEN
-        CASE Selection OF
-          1:
+        CASE SelectionTxt OF
+          AssignEquallyMenuText:
             AssignEqually(ItemChargeAssgntPurch,Currency,TotalQtyToAssign,TotalAmtToAssign);
-          2:
+          AssignByAmountMenuText:
             AssignByAmount(ItemChargeAssgntPurch,Currency,PurchHeader,TotalQtyToAssign,TotalAmtToAssign);
-          3:
+          AssignByWeightMenuText:
             AssignByWeight(ItemChargeAssgntPurch,Currency,TotalQtyToAssign);
-          4:
+          AssignByVolumeMenuText:
             AssignByVolume(ItemChargeAssgntPurch,Currency,TotalQtyToAssign);
+          ELSE BEGIN
+            OnAssignItemCharges(
+              SelectionTxt,ItemChargeAssgntPurch,Currency,PurchHeader,TotalQtyToAssign,TotalAmtToAssign,ItemChargesAssigned);
+            IF NOT ItemChargesAssigned THEN
+              ERROR(ItemChargesNotAssignedErr);
+          END;
         END;
+    END;
+
+    PROCEDURE AssignEquallyMenuText@13() : Text;
+    BEGIN
+      EXIT(EquallyTok)
+    END;
+
+    PROCEDURE AssignByAmountMenuText@16() : Text;
+    BEGIN
+      EXIT(ByAmountTok)
+    END;
+
+    PROCEDURE AssignByWeightMenuText@17() : Text;
+    BEGIN
+      EXIT(ByWeightTok)
+    END;
+
+    PROCEDURE AssignByVolumeMenuText@18() : Text;
+    BEGIN
+      EXIT(ByVolumeTok)
     END;
 
     LOCAL PROCEDURE AssignEqually@26(VAR ItemChargeAssgntPurch@1000 : Record 5805;Currency@1003 : Record 4;TotalQtyToAssign@1005 : Decimal;TotalAmtToAssign@1004 : Decimal);
@@ -290,6 +359,7 @@
           TotalQtyToAssign -= ItemChargeAssgntPurch."Qty. to Assign";
           TotalAmtToAssign -= ItemChargeAssgntPurch."Amount to Assign";
           RemainingNumOfLines := RemainingNumOfLines - 1;
+          OnAssignEquallyOnBeforeItemChargeAssignmentPurchModify(ItemChargeAssgntPurch);
           ItemChargeAssgntPurch.MODIFY;
         UNTIL TempItemChargeAssgntPurch.NEXT = 0;
       END;
@@ -416,6 +486,7 @@
             TotalQtyToAssign -= ItemChargeAssgntPurch."Qty. to Assign";
             TotalAmtToAssign -= ItemChargeAssgntPurch."Amount to Assign";
             TotalAppliesToDocLineAmount -= TempItemChargeAssgntPurch."Applies-to Doc. Line Amount";
+            OnAssignByAmountOnBeforeItemChargeAssignmentPurchModify(ItemChargeAssgntPurch);
             ItemChargeAssgntPurch.MODIFY;
           END;
         UNTIL TempItemChargeAssgntPurch.NEXT = 0;
@@ -675,6 +746,51 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCreateDocChargeAssgnt@15(VAR LastItemChargeAssgntPurch@1000 : Record 5805;VAR ReceiptNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateDocChargeAssgn@23(VAR LastItemChargeAssgntPurch@1000 : Record 5805;VAR FromPurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateShptChargeAssgnt@24(VAR FromReturnShptLine@1001 : Record 6651;ItemChargeAssgntPurch@1000 : Record 5805;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateSalesShptChargeAssgnt@30(VAR FromSalesShptLine@1001 : Record 111;ItemChargeAssgntPurch@1000 : Record 5805;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateReturnRcptChargeAssgnt@32(VAR FromReturnRcptLine@1001 : Record 6661;ItemChargeAssgntPurch@1000 : Record 5805;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertItemChargeAssgntWithAssignValues@10(VAR ItemChargeAssgntPurch@1000 : Record 5805);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowSuggestItemChargeAssignStrMenu@20(PurchLine@1000 : Record 39;VAR SuggestItemChargeMenuTxt@1002 : Text;VAR SuggestItemChargeMessageTxt@1001 : Text;VAR Selection@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignItemCharges@21(SelectionTxt@1006 : Text;VAR ItemChargeAssignmentPurch@1004 : Record 5805;Currency@1003 : Record 4;PurchaseHeader@1002 : Record 38;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1000 : Decimal;VAR ItemChargesAssigned@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignEquallyOnBeforeItemChargeAssignmentPurchModify@31(VAR ItemChargeAssignmentPurch@1000 : Record 5805);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignByAmountOnBeforeItemChargeAssignmentPurchModify@25(VAR ItemChargeAssignmentPurch@1000 : Record 5805);
     BEGIN
     END;
 

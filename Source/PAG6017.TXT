@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Arbeitszeitvorlagen;
                ENU=Work-Hour Templates];
+    ApplicationArea=#Jobs,#Service;
     SourceTable=Table5954;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -24,61 +26,61 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Arbeitszeitvorlage an.;
                            ENU=Specifies a code for the work-hour template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeitvorlage an.;
                            ENU=Specifies a description of the work-hour template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Description }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Montag an.;
                            ENU=Specifies the number of work-hours on Monday.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Monday }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Dienstag an.;
                            ENU=Specifies the number of work-hours on Tuesday.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Tuesday }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Mittwoch an.;
                            ENU=Specifies the number of work-hours on Wednesday.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Wednesday }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Donnerstag an.;
                            ENU=Specifies the number of work-hours on Thursday.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Thursday }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Freitag an.;
                            ENU=Specifies the number of work-hours on Friday.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Friday }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Samstag an.;
                            ENU=Specifies the number of work-hours on Saturday.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Saturday }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Sonntag an.;
                            ENU=Specifies the number of work-hours on Sunday.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr=Sunday }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Stunden pro Woche für diese Arbeitszeitvorlage an.;
                            ENU=Specifies the total number of work-hours per week for the work-hour template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs,#Service;
                 SourceExpr="Total per Week" }
 
     { 1900000007;0;Container;

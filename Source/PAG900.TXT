@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -75,7 +75,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Assembly;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromAsmHeader(Rec,ItemAvailFormsMgt.ByVariant);
@@ -116,6 +116,7 @@
                       ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=AssemblyBOM;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowAssemblyList;
                                END;
@@ -127,7 +128,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -151,7 +152,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 907;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   Document No.=FIELD(No.),
@@ -171,6 +172,7 @@
                       RunPageOnRec=Yes;
                       Promoted=Yes;
                       Image=Statistics;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowStatistics;
                                END;
@@ -286,7 +288,7 @@
                                  ENU=Value Entries];
                       ToolTipML=[DEU=Zeigt die Wertposten des Artikels im Beleg oder der Buchungsblattzeile an.;
                                  ENU=View the value entries of the item on the document or journal line.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 5802;
                       RunPageView=SORTING(Order Type,Order No.);
                       RunPageLink=Order Type=CONST(Assembly),
@@ -310,7 +312,7 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
@@ -377,6 +379,7 @@
                       ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=ItemAvailbyLoc;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowAvailability;
                                END;
@@ -390,6 +393,7 @@
                       Promoted=Yes;
                       Enabled=IsUnitCostEditable;
                       Image=UpdateUnitCost;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  UpdateUnitCost;
                                END;
@@ -412,7 +416,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ShowReservation;
@@ -456,7 +460,7 @@
       { 50      ;2   ;Action    ;
                       AccessByPermission=TableData 7302=R;
                       CaptionML=[DEU=Kommissionierung erstellen;
-                                 ENU=Create Whse. Pick];
+                                 ENU=Create Warehouse Pick];
                       ToolTipML=[DEU=Bereitet das Erstellen von Kommissionierungen für die Auftragszeilen vor. Wenn Sie Optionen ausgewählt haben und die Funktion ausführen, wird ein Kommissionierbeleg für die Montageauftragskomponenten erstellt.;
                                  ENU=Prepare to create warehouse picks for the lines on the order. When you have selected options and you run the function, a warehouse pick document are created for the assembly order components.];
                       ApplicationArea=#Warehouse;
@@ -566,9 +570,6 @@
                            END;
                             }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Montageartikels an.;
                            ENU=Specifies the description of the assembly item.];
@@ -611,41 +612,6 @@
                              CurrPage.SAVERECORD;
                            END;
                             }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Colour;
-                Enabled=IsAsmToOrderEditable;
-                OnValidate=BEGIN
-                             CurrPage.UPDATE;
-                           END;
-                            }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Colour Description";
-                Editable=FALSE }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Size Run";
-                Enabled=IsAsmToOrderEditable }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size;
-                Enabled=IsAsmToOrderEditable }
-
-    { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
-                           ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Variant Code";
-                Importance=Promoted;
-                Editable=IsAsmToOrderEditable;
-                OnValidate=BEGIN
-                             CurrPage.SAVERECORD;
-                           END;
-                            }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag gebucht wird.;
@@ -693,7 +659,7 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels für diesen Montageauftragskopf reserviert sind.;
                            ENU=Specifies how many units of the assembly item are reserved for this assembly order header.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -728,6 +694,18 @@
                 CaptionML=[DEU=Buchung;
                            ENU=Posting];
                 GroupType=Group }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Planning;
+                SourceExpr="Variant Code";
+                Importance=Promoted;
+                Editable=IsAsmToOrderEditable;
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                           END;
+                            }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, auf den die Ausgabe des Montageartikels gebucht werden soll.;
@@ -828,9 +806,6 @@
       IsAsmToOrderEditable@1001 : Boolean INDATASET;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,8 +25,8 @@
 
     { 2   ;1   ;Field     ;
                 Name=Line1;
-                CaptionML=[DEU=Die Daten werden nach Dynamics NAV migriert. Abhängig von der getroffenen Auswahl, kann es sich dabei um Debitoren, Kreditoren, Artikel, Sachkonten oder alle diese Entitäten plus eine Historie der jeweiligen Transaktionen handeln.;
-                           ENU=We're migrating data to Dynamics NAV. Depending on what was chosen, this can be customers, vendors, items, G/L accounts, or all of these entities, plus a history of transactions for them.];
+                CaptionML=[DEU=Die Daten werden nach Dynamics 365 migriert. Abhängig von der getroffenen Auswahl, kann es sich dabei um Debitoren, Kreditoren, Artikel, Sachkonten oder alle diese Entitäten plus eine Historie der jeweiligen Transaktionen handeln.;
+                           ENU=We're migrating data to Dynamics 365. Depending on what was chosen, this can be customers, vendors, items, G/L accounts, or all of these entities, plus a history of transactions for them.];
                 ApplicationArea=#All;
                 MultiLine=Yes }
 
@@ -39,8 +39,8 @@
 
     { 3   ;1   ;Field     ;
                 Name=Line3;
-                CaptionML=[DEU=In der Zwischenzeit können Sie Dynamics NAV erkunden. Fügen Sie aber keine neuen Debitoren, Kreditoren, Artikel oder Sachkonten hinzu.;
-                           ENU=In the meantime you can explore Dynamics NAV, but do not add new customers, vendors, items, or G/L accounts.];
+                CaptionML=[DEU=In der Zwischenzeit können Sie Dynamics 365 erkunden. Fügen Sie aber keine neuen Debitoren, Kreditoren, Artikel oder Sachkonten hinzu.;
+                           ENU=In the meantime you can explore Dynamics 365, but do not add new customers, vendors, items, or G/L accounts.];
                 ApplicationArea=#All;
                 MultiLine=Yes }
 

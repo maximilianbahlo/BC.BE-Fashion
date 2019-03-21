@@ -2,20 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    Permissions=TableData 5406=r,
+    Permissions=TableData 5405=r,
+                TableData 5406=r,
+                TableData 5409=im,
+                TableData 5410=rimd,
                 TableData 99000754=r,
                 TableData 99000757=r,
                 TableData 99000758=r,
                 TableData 99000765=r,
-                TableData 5405=r,
-                TableData 5409=im,
-                TableData 5410=imd,
                 TableData 99000866=r;
     OnRun=BEGIN
           END;
@@ -1072,6 +1072,8 @@
       END;
       CalcExpectedCost(ProdOrderRoutingLine,TotalQtyPerOperation,TotalCapacityPerOperation);
 
+      OnBeforeScheduleRoutingLine(ProdOrderRoutingLine);
+
       IF ProdOrderRoutingLine."Schedule Manually" THEN
         CalculateRoutingLineFixed
       ELSE BEGIN
@@ -1766,6 +1768,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalculateRoutingLine@32(VAR ProdOrderRoutingLine@1000 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeScheduleRoutingLine@33(VAR ProdOrderRoutingLine@1000 : Record 5409);
     BEGIN
     END;
 

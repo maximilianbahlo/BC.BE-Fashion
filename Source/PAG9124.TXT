@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt die Nummer eines Artikels, ein Sachkonto, einen Ressourcencode oder Standardtext an.;
                            ENU=Specifies the number of an item, general ledger account, resource code, cost, or standard text.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr="No.";
                 OnDrillDown=BEGIN
                               ShowDetails;
@@ -51,8 +51,8 @@
                 CaptionML=[DEU=Ersatzartikel;
                            ENU=Substitutions];
                 ToolTipML=[DEU=Gibt die verfügbaren Artikel oder Katalogartikel, die als Ersatzartikel für den ausgewählten Artikel in der Servicezeile verwendet werden können.;
-                           ENU=Specifies the available items or nonstock items that may be used as substitutes for the selected item on the service line.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the available items or catalog items that may be used as substitutes for the selected item on the service line.];
+                ApplicationArea=#Service;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfSubstitutions(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN
@@ -67,7 +67,7 @@
                            ENU=Sales Prices];
                 ToolTipML=[DEU=Gibt an, wie viele Sonderpreise Sie für die Servicezeile gewähren. Wählen Sie den Wert, um die speziellen Verkaufspreise anzuzeigen.;
                            ENU=Specifies how many special prices you grant for the service line. Choose the value to see the special sales prices.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfSalesPrices(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN
@@ -82,7 +82,7 @@
                            ENU=Sales Line Discounts];
                 ToolTipML=[DEU=Gibt an, wie viele Sonderrabatte Sie für die Servicezeile gewähren. Wählen Sie den Wert, um die Verkaufszeilenrabatte anzuzeigen.;
                            ENU=Specifies how many special discounts you grant for the service line. Choose the value to see the sales line discounts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfSalesLineDisc(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN

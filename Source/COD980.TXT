@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -67,7 +67,6 @@
         ERROR('');
     END;
 
-    [Internal]
     PROCEDURE Post@1(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981;LumpPayment@1005 : Boolean);
     VAR
       BankAcc@1007 : Record 270;
@@ -93,7 +92,7 @@
       TempPaymentRegistrationBuffer.FINDSET;
       REPEAT
         IF TempPaymentRegistrationBuffer."Date Received" = 0D THEN
-          ERROR(STRSUBSTNO(EmptyDateReceivedErr,TempPaymentRegistrationBuffer."Document No."));
+          ERROR(EmptyDateReceivedErr,TempPaymentRegistrationBuffer."Document No.");
         IF NOT LumpPayment THEN
           UpdatePmtDiscountDateOnCustLedgerEntry(TempPaymentRegistrationBuffer);
         WITH GenJournalLine DO BEGIN
@@ -126,6 +125,7 @@
             VALIDATE("Applies-to Doc. Type",TempPaymentRegistrationBuffer."Document Type");
             VALIDATE("Applies-to Doc. No.",TempPaymentRegistrationBuffer."Document No.");
           END;
+          VALIDATE("External Document No.",TempPaymentRegistrationBuffer."External Document No.");
           INSERT(TRUE);
         END;
       UNTIL TempPaymentRegistrationBuffer.NEXT = 0;
@@ -150,7 +150,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ConfirmPost@3(VAR PaymentRegistrationBuffer@1000 : Record 981);
     VAR
       PaymentRegistrationBuffer2@1001 : Record 981;
@@ -335,7 +335,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ConfirmPostLumpPayment@10(VAR SourcePaymentRegistrationBuffer@1000 : Record 981);
     VAR
       CopyPaymentRegistrationBuffer@1001 : Record 981;
@@ -597,7 +597,6 @@
       PAGE.RUN(PAGE::"General Journal",GenJnlLine);
     END;
 
-    [Internal]
     PROCEDURE Preview@16(VAR PaymentRegistrationBuffer@1001 : Record 981;AsLump@1000 : Boolean);
     VAR
       GenJnlPostPreview@1002 : Codeunit 19;

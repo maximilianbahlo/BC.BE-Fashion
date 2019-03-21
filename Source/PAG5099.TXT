@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Aufgaben;
                ENU=Tasks];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -18,6 +19,7 @@
     SourceTable=Table5102;
     DataCaptionExpr=FORMAT(SELECTSTR(OutputOption + 1,Text001));
     PageType=Card;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  CurrSetLength := 32;
                  CreateCaptionSet(SetWanted::Initial);

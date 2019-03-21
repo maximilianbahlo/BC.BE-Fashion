@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     { 1   ;    ;DataItem;                    ;
                DataItemTable=Table2000000038;
                DataItemTableView=WHERE(Object Type=CONST(Table),
-                                       Object ID=FILTER(..1999999999|2000000004|2000000005));
+                                       Object ID=FILTER(..99000999|2000000004|2000000005));
                OnPreDataItem=BEGIN
                                ConfigMgt.GetConfigTables(
                                  AllObj,IncludeWithDataOnly,IncludeRelatedTables,IncludeDimensionTables,IncludeLicensedTablesOnly,TRUE);
@@ -46,7 +46,7 @@
                              ENU=Include With Data Only];
                   ToolTipML=[DEU=Gibt an, ob nur Tabellen mit Daten einbezogen werden sollen.;
                              ENU=Specifies if you want to include only those tables that have data.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=IncludeWithDataOnly }
 
       { 1   ;2   ;Field     ;
@@ -54,9 +54,7 @@
                              ENU=Include Related Tables];
                   ToolTipML=[DEU=Gibt an, ob zugehörige Tabellen in Ihrem Konfigurationspaket enthalten sein sollen.;
                              ENU=Specifies if you want to include related tables in your configuration package.];
-                  OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang;
-                                   ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=IncludeRelatedTables }
 
       { 2   ;2   ;Field     ;
@@ -72,7 +70,7 @@
                              ENU=Include Licensed Tables Only];
                   ToolTipML=[DEU=Gibt an, ob nur die Tabellen einbezogen werden sollen, für die die Lizenz, unter der Sie das Arbeitsblatt erstellen, den Zugriff ermöglicht.;
                              ENU=Specifies if you want to include only those tables for which the license under which you are creating the worksheet allows you access.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=IncludeLicensedTablesOnly }
 
     }

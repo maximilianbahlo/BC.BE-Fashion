@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -82,10 +82,12 @@
     VAR
       ApprovalEntry@1001 : Record 454;
     BEGIN
+      FILTERGROUP(2);
       SETRANGE("Record ID to Approve",SourceRecordID);
       ApprovalEntry.COPY(Rec);
       IF ApprovalEntry.FINDFIRST THEN
         SETFILTER("Approver ID",'<>%1',ApprovalEntry."Sender ID");
+      FILTERGROUP(0);
       IF FINDLAST THEN;
       CurrPage.UPDATE(FALSE);
     END;

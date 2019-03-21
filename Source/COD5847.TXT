@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,6 @@
       CalendarPeriod@1003 : Record 2000000007;
       AttachedToEntryNo@1004 : Integer;
 
-    [Internal]
     PROCEDURE Calculate@2(VAR AvgCostCalcOverview@1000 : Record 5847);
     VAR
       AvgCostCalcOverview2@1003 : Record 5847;
@@ -156,7 +155,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE EntriesExist@1(VAR AvgCostCalcOverview@1000 : Record 5847) : Boolean;
     BEGIN
       WITH ValueEntry DO BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,13 +34,13 @@
       PostedInvoicesMsg@1007 : Text;
     BEGIN
       GLEntriesMsg := STRSUBSTNO(GLEntryTelemetryMsg,GLEntry.COUNT);
-      SENDTRACETAG('000018W',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,GLEntriesMsg);
+      SENDTRACETAG('000018W',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,GLEntriesMsg,DATACLASSIFICATION::SystemMetadata);
 
       OpenInvoicesMsg := STRSUBSTNO(OpenDocsTelemetryMsg,SalesHeader.COUNT + PurchaseHeader.COUNT);
-      SENDTRACETAG('000018X',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,OpenInvoicesMsg);
+      SENDTRACETAG('000018X',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,OpenInvoicesMsg,DATACLASSIFICATION::SystemMetadata);
 
       PostedInvoicesMsg := STRSUBSTNO(PostedDocsTelemetryMsg,SalesInvoiceHeader.COUNT + PurchInvHeader.COUNT);
-      SENDTRACETAG('000018Y',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,PostedInvoicesMsg);
+      SENDTRACETAG('000018Y',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,PostedInvoicesMsg,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [Integration]

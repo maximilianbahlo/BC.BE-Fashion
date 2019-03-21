@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
       BudgetTotalPriceTxt@1014 : TextConst 'DEU=Verkaufsbetrag Budget;ENU=Budget Total Price';
       PriceVarianceTxt@1013 : TextConst 'DEU=Preisabweichung;ENU=Price Variance';
 
-    [Internal]
     PROCEDURE CreateJobChart@1(VAR BusChartBuf@1000 : Record 485;VAR TempJob@1001 : TEMPORARY Record 167;ChartType@1002 : 'Point,,Bubble,Line,,StepLine,,,,,Column,StackedColumn,StackedColumn100,Area,,StackedArea,StackedArea100,Pie,Doughnut,,,Range,,,,Radar,,,,,,,,Funnel';JobChartType@1003 : 'Profitability,Actual to Budget Cost,Actual to Budget Price');
     BEGIN
       InitializeBusinessChart(BusChartBuf);

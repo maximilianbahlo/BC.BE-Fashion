@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -86,7 +86,7 @@
                            ENU=Period Start];
                 ToolTipML=[DEU=Gibt das Startdatum des Zeitraums an, den Sie anzeigen möchten.;
                            ENU=Specifies the starting date of the period that you want to view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Period Start" }
 
     { 4   ;2   ;Field     ;
@@ -95,12 +95,12 @@
                            ENU=Period Name];
                 ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
                            ENU=Specifies the name of the period shown in the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Period Name" }
 
     { 1015;2   ;Field     ;
                 Name=Field1;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
@@ -113,7 +113,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field2;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
@@ -126,7 +126,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field3;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
@@ -139,7 +139,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field4;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
@@ -152,7 +152,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field5;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
@@ -165,7 +165,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field6;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
@@ -178,7 +178,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field7;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
@@ -191,7 +191,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field8;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
@@ -204,7 +204,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field9;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
@@ -217,7 +217,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field10;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
@@ -230,7 +230,7 @@
 
     { 19  ;2   ;Field     ;
                 Name=Field11;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + MATRIX_ColumnCaption[11];
@@ -242,7 +242,7 @@
 
     { 17  ;2   ;Field     ;
                 Name=Field12;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + MATRIX_ColumnCaption[12];
@@ -254,7 +254,7 @@
 
     { 15  ;2   ;Field     ;
                 Name=Field13;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + MATRIX_ColumnCaption[13];
@@ -266,7 +266,7 @@
 
     { 13  ;2   ;Field     ;
                 Name=Field14;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + MATRIX_ColumnCaption[14];
@@ -278,7 +278,7 @@
 
     { 11  ;2   ;Field     ;
                 Name=Field15;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + MATRIX_ColumnCaption[15];
@@ -290,7 +290,7 @@
 
     { 9   ;2   ;Field     ;
                 Name=Field16;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + MATRIX_ColumnCaption[16];
@@ -302,7 +302,7 @@
 
     { 7   ;2   ;Field     ;
                 Name=Field17;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + MATRIX_ColumnCaption[17];
@@ -314,7 +314,7 @@
 
     { 5   ;2   ;Field     ;
                 Name=Field18;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + MATRIX_ColumnCaption[18];
@@ -326,7 +326,7 @@
 
     { 33  ;2   ;Field     ;
                 Name=Field19;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + MATRIX_ColumnCaption[19];
@@ -338,7 +338,7 @@
 
     { 31  ;2   ;Field     ;
                 Name=Field20;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + MATRIX_ColumnCaption[20];
@@ -350,7 +350,7 @@
 
     { 29  ;2   ;Field     ;
                 Name=Field21;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + MATRIX_ColumnCaption[21];
@@ -362,7 +362,7 @@
 
     { 27  ;2   ;Field     ;
                 Name=Field22;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + MATRIX_ColumnCaption[22];
@@ -374,7 +374,7 @@
 
     { 25  ;2   ;Field     ;
                 Name=Field23;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + MATRIX_ColumnCaption[23];
@@ -386,7 +386,7 @@
 
     { 23  ;2   ;Field     ;
                 Name=Field24;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + MATRIX_ColumnCaption[24];
@@ -398,7 +398,7 @@
 
     { 21  ;2   ;Field     ;
                 Name=Field25;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + MATRIX_ColumnCaption[25];
@@ -410,7 +410,7 @@
 
     { 47  ;2   ;Field     ;
                 Name=Field26;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + MATRIX_ColumnCaption[26];
@@ -422,7 +422,7 @@
 
     { 45  ;2   ;Field     ;
                 Name=Field27;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + MATRIX_ColumnCaption[27];
@@ -434,7 +434,7 @@
 
     { 43  ;2   ;Field     ;
                 Name=Field28;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + MATRIX_ColumnCaption[28];
@@ -446,7 +446,7 @@
 
     { 41  ;2   ;Field     ;
                 Name=Field29;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + MATRIX_ColumnCaption[29];
@@ -458,7 +458,7 @@
 
     { 39  ;2   ;Field     ;
                 Name=Field30;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + MATRIX_ColumnCaption[30];
@@ -470,7 +470,7 @@
 
     { 37  ;2   ;Field     ;
                 Name=Field31;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + MATRIX_ColumnCaption[31];
@@ -482,7 +482,7 @@
 
     { 35  ;2   ;Field     ;
                 Name=Field32;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + MATRIX_ColumnCaption[32];
@@ -538,7 +538,6 @@
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
 
-    [Internal]
     PROCEDURE Load@1050(MatrixColumns1@1007 : ARRAY [32] OF Text[80];VAR MatrixRecords1@1008 : ARRAY [32] OF Record 5206;PeriodType1@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period';AbsenceAmountType1@1001 : 'Balance at Date,Net Change';EmployeeNoFilter1@1000 : Text);
     VAR
       i@1003 : Integer;

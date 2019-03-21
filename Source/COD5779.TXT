@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.02.04;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW13.70.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
             "No. Printed" := "No. Printed" + 1;
             "Date of Last Printing" := TODAY;
             "Time of Last Printing" := TIME;
+            OnBeforeModify(Rec);
             MODIFY;
             COMMIT;
           END;
@@ -22,6 +23,11 @@
   }
   CODE
   {
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModify@1(VAR WarehouseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
 
     BEGIN
     END.

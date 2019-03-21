@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
                ClearSupportedCombinations;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Workflowereignis;
                ENU=Workflow Event];
     LookupPageID=Page1520;
@@ -52,7 +53,6 @@
     VAR
       EventConditionsCaptionTxt@1000 : TextConst '@@@="%1 = Event description";DEU=Ereignisbedingungen - %1;ENU=Event Conditions - %1';
 
-    [Internal]
     PROCEDURE RunRequestPage@3(VAR ReturnFilters@1002 : Text;Filters@1001 : Text) : Boolean;
     BEGIN
       IF "Request Page ID" > 0 THEN
@@ -99,7 +99,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE CreateDefaultRequestPageFilters@6() : Text;
     VAR
       TableMetadata@1005 : Record 2000000136;

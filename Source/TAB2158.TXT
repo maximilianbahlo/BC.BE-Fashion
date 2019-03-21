@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -78,24 +78,16 @@
   }
   CODE
   {
+    VAR
+      DocSentHistoryCategoryTxt@1000 : TextConst '@@@={LOCKED};DEU=AL Doc Sent History;ENU=AL Doc Sent History';
+      FailedToSetStatusTelemetryErr@1001 : TextConst '@@@={LOCKED};DEU=Failed to set Document Sent History status to %1 because of error %2.;ENU=Failed to set Document Sent History status to %1 because of error %2.';
+      UnrecognizedParentRecordErr@1010 : TextConst '@@@={LOCKED};DEU=Unsupported parent record: Table %1;ENU=Unsupported parent record: Table %1';
+      StatusSetTelemetryMsg@1002 : TextConst '@@@={LOCKED};DEU=Document Sent History status set to %1.;ENU=Document Sent History status set to %1.';
 
     PROCEDURE NewInProgressFromJobQueue@2(VAR JobQueueEntry@1000 : Record 472) : Boolean;
     VAR
-      ReportSelections@1005 : Record 77;
-      ReportUsage@1001 : Integer;
-      DocNo@1002 : Code[20];
-      DocName@1003 : Text[150];
-      CustNo@1004 : Code[20];
-      ParamString@1007 : Text[250];
+      RecRef@1040 : RecordRef;
     BEGIN
-      ParamString := JobQueueEntry."Parameter String";
-
-      IF NOT ReportSelections.GetJobQueueParameters(ParamString,ReportUsage,DocNo,DocName,CustNo) THEN
-        EXIT(FALSE);
-
-      IF NOT (DocName IN ['Invoice','Estimate','Quote']) THEN
-        EXIT(FALSE);
-
       SETRANGE("Job Queue Entry ID",JobQueueEntry.ID);
       IF FINDFIRST THEN BEGIN
         VALIDATE("Job Last Status","Job Last Status"::"In Process");
@@ -103,32 +95,16 @@
       END;
       SETRANGE("Job Queue Entry ID");
 
-      INIT;
-      "Created Date-Time" := CURRENTDATETIME;
-      Posted := (DocName = 'Invoice');
-      "Document No." := DocNo;
-      CASE DocName OF
-        'Invoice':
-          "Document Type" := "Document Type"::Invoice;
-        'Quote','Estimate':
-          "Document Type" := "Document Type"::Quote;
-      END;
-      "Source No." := CustNo;
+      IF NOT RecRef.GET(JobQueueEntry."Record ID to Process") THEN
+        EXIT(FALSE);
 
-      // Logic about residual ParamString is present in table 77
-      CASE ParamString OF
-        'Vendor':
-          "Source Type" := "Source Type"::Vendor;
-        ELSE
-          "Source Type" := "Source Type"::Customer;
-      END;
+      IF NOT NewInProgressFromRecRef(RecRef) THEN
+        EXIT(FALSE);
 
-      "Job Queue Entry ID" := JobQueueEntry.ID;
-      "Job Last Status" := "Job Last Status"::"In Process";
+      VALIDATE("Job Queue Entry ID",JobQueueEntry.ID);
+      VALIDATE("Job Last Status","Job Last Status"::"In Process");
 
-      SetHistoryForDocumentAsNotified("Document Type","Document No.",Posted);
-
-      EXIT(INSERT(TRUE));
+      EXIT(MODIFY(TRUE));
     END;
 
     PROCEDURE DeleteSentHistoryForDocument@1(DocType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNo@1001 : Code[20];DocPosted@1002 : Boolean);
@@ -164,11 +140,11 @@
       EXIT(JobQueueLogEntry.GetErrorMessage);
     END;
 
-    PROCEDURE NewInProgressFromQuote@5(SalesHeader@1000 : Record 36) : Boolean;
+    PROCEDURE NewInProgressFromSalesHeader@5(SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
       SetHistoryForDocumentAsNotified(SalesHeader."Document Type",SalesHeader."No.",FALSE);
 
-      "Document Type" := "Document Type"::Quote;
+      "Document Type" := SalesHeader."Document Type";
       "Document No." := SalesHeader."No.";
       Posted := FALSE;
       "Created Date-Time" := CURRENTDATETIME;
@@ -179,7 +155,7 @@
       EXIT(INSERT(TRUE));
     END;
 
-    PROCEDURE NewInProgressFromPostedInvoice@6(SalesInvoiceHeader@1000 : Record 112) : Boolean;
+    PROCEDURE NewInProgressFromSalesInvoiceHeader@6(SalesInvoiceHeader@1000 : Record 112) : Boolean;
     BEGIN
       SetHistoryForDocumentAsNotified("Document Type"::Invoice,SalesInvoiceHeader."No.",TRUE);
 
@@ -192,6 +168,30 @@
       VALIDATE("Job Last Status","Job Last Status"::"In Process");
 
       EXIT(INSERT(TRUE));
+    END;
+
+    PROCEDURE NewInProgressFromRecRef@9(RecRef@1000 : RecordRef) : Boolean;
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesInvoiceHeader@1002 : Record 112;
+    BEGIN
+      CASE RecRef.NUMBER OF
+        DATABASE::"Sales Header":
+          BEGIN
+            RecRef.SETTABLE(SalesHeader);
+            EXIT(NewInProgressFromSalesHeader(SalesHeader));
+          END;
+        DATABASE::"Sales Invoice Header":
+          BEGIN
+            RecRef.SETTABLE(SalesInvoiceHeader);
+            EXIT(NewInProgressFromSalesInvoiceHeader(SalesInvoiceHeader));
+          END;
+        ELSE BEGIN
+          SENDTRACETAG('000028D',DocSentHistoryCategoryTxt,VERBOSITY::Error,STRSUBSTNO(UnrecognizedParentRecordErr,RecRef.NUMBER),
+            DATACLASSIFICATION::SystemMetadata);
+          EXIT(FALSE);
+        END;
+      END;
     END;
 
     LOCAL PROCEDURE SetHistoryForDocumentAsNotified@7(DocumentType@1000 : Integer;DocumentNo@1001 : Code[20];IsPosted@1002 : Boolean);
@@ -209,13 +209,35 @@
     PROCEDURE SetStatusAsFailed@8() : Boolean;
     BEGIN
       VALIDATE("Job Last Status","Job Last Status"::Error);
-      EXIT(MODIFY(TRUE));
+
+      IF MODIFY(TRUE) THEN BEGIN
+        SENDTRACETAG('00001ZM',DocSentHistoryCategoryTxt,VERBOSITY::Normal,
+          STRSUBSTNO(StatusSetTelemetryMsg,"Job Last Status"::Error),
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(TRUE);
+      END;
+
+      SENDTRACETAG('00001ZN',DocSentHistoryCategoryTxt,VERBOSITY::Error,
+        STRSUBSTNO(FailedToSetStatusTelemetryErr,"Job Last Status"::Error,GETLASTERRORTEXT),
+        DATACLASSIFICATION::CustomerContent);
+      EXIT(FALSE);
     END;
 
     PROCEDURE SetStatusAsSuccessfullyFinished@10() : Boolean;
     BEGIN
       VALIDATE("Job Last Status","Job Last Status"::Finished);
-      EXIT(MODIFY(TRUE));
+
+      IF MODIFY(TRUE) THEN BEGIN
+        SENDTRACETAG('00001ZO',DocSentHistoryCategoryTxt,VERBOSITY::Normal,
+          STRSUBSTNO(StatusSetTelemetryMsg,"Job Last Status"::Finished),
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(TRUE);
+      END;
+
+      SENDTRACETAG('00001ZP',DocSentHistoryCategoryTxt,VERBOSITY::Error,
+        STRSUBSTNO(FailedToSetStatusTelemetryErr,"Job Last Status"::Finished,GETLASTERRORTEXT),
+        DATACLASSIFICATION::CustomerContent);
+      EXIT(FALSE);
     END;
 
     BEGIN

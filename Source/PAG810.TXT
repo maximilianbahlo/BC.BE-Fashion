@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Webdienste;
                ENU=Web Services];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table9900;
     DelayedInsert=Yes;
     PageType=List;
+    UsageCategory=Lists;
     SourceTableTemporary=Yes;
     OnOpenPage=BEGIN
                  UpdatePage;
@@ -35,7 +37,7 @@
                                  ENU=Reload];
                       ToolTipML=[DEU=Das Fenster mit den neuesten Informationen aktualisieren.;
                                  ENU=Update the window with the latest information.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Refresh;
@@ -104,8 +106,8 @@
                 Editable=IsWebServiceWriteable }
 
     { 1102601007;2;Field  ;
-                ToolTipML=[DEU=Gibt an, dass der Webdienst veröffentlicht wird. Ein veröffentlichter Webdienst ist auf dem Dynamics NAV Server-Computer verfügbar, mit dem Sie bei der Veröffentlichung verbunden waren. Der Webdienst ist auf allen Dynamics NAV Server-Instanzen verfügbar, die auf dem Servercomputer ausgeführt werden.;
-                           ENU=Specifies that the web service is published. A published web service is available on the Dynamics NAV Server computer that you were connected to when you published. The web service is available across all Dynamics NAV Server instances running on the server computer.];
+                ToolTipML=[DEU=Gibt an, dass der Webdienst veröffentlicht wird. Ein veröffentlichter Webdienst ist auf dem Business Central Server-Computer verfügbar, mit dem Sie bei der Veröffentlichung verbunden waren. Der Webdienst ist auf allen Business Central Server-Instanzen verfügbar, die auf dem Servercomputer ausgeführt werden.;
+                           ENU=Specifies that the web service is published. A published web service is available on the Business Central Server computer that you were connected to when you published. The web service is available across all Business Central Server instances running on the server computer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Published }
 

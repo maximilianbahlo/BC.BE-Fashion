@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,10 @@
     DelayedInsert=Yes;
     PageType=List;
     OnOpenPage=BEGIN
-                 OnOpenActivitiesPage(CurrencyFormatTxt);
+                 IF NOT EVALUATE(RequestedDateTime,GETFILTER("Requested DateTime")) THEN
+                   ERROR(OnlySupportForEqualFilterErr);
+
+                 OnOpenActivitiesPageForRequestedDate(CurrencyFormatTxt,RequestedDateTime);
                END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -28,6 +31,7 @@
                            invoicedYTD := "Invoiced YTD";
                            salesInvoicesOutstanding := "Sales Invoices Outstanding";
                            salesInvoicesOverdue := "Sales Invoices Overdue";
+                           "Requested DateTime" := RequestedDateTime;
                          END;
 
   }
@@ -125,6 +129,13 @@
                 ApplicationArea=#All;
                 SourceExpr="No. of Draft Invoices" }
 
+    { 11  ;2   ;Field     ;
+                Name=requestedDateTime;
+                CaptionML=[DEU=requestedDateTime;
+                           ENU=requestedDateTime];
+                ApplicationArea=#All;
+                SourceExpr="Requested DateTime" }
+
   }
   CODE
   {
@@ -134,29 +145,8 @@
       invoicedCM@1002 : Decimal;
       salesInvoicesOutstanding@1003 : Decimal;
       salesInvoicesOverdue@1004 : Decimal;
-
-    LOCAL PROCEDURE OnOpenActivitiesPage@1(VAR CurrencyFormatTxt@1004 : Text);
-    VAR
-      AccountingPeriod@1003 : Record 50;
-      GLSetup@1002 : Record 98;
-      O365SalesStatistics@1001 : Codeunit 2100;
-    BEGIN
-      RESET;
-      IF NOT GET THEN BEGIN
-        INIT;
-        INSERT;
-      END;
-
-      O365SalesStatistics.GetCurrentAccountingPeriod(AccountingPeriod);
-
-      SETFILTER("Due Date Filter",'..%1',WORKDATE);
-      SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
-      SETFILTER("YTD Date Filter",'%1..%2',AccountingPeriod."Starting Date",WORKDATE);
-      SETFILTER("CM Date Filter",'%1..%2',CALCDATE('<CM+1D-1M>',WORKDATE),WORKDATE);
-
-      GLSetup.GET;
-      CurrencyFormatTxt := STRSUBSTNO('%1<precision, 0:0><standard format, 0>',GLSetup.GetCurrencySymbol);
-    END;
+      OnlySupportForEqualFilterErr@1005 : TextConst 'DEU=Beim Feld "requestedDateTime" wird nur der Filter "ist gleich" unterstützt.;ENU=We only support the equals filter on the requestedDateTime field.';
+      RequestedDateTime@1006 : DateTime;
 
     BEGIN
     END.

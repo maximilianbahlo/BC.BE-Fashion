@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -58,7 +58,7 @@
 
                  UpdateUndefinedQtyArray;
 
-                 CurrentFormIsOpen := TRUE;
+                 CurrentPageIsOpen := TRUE;
                END;
 
     OnClosePage=BEGIN
@@ -71,7 +71,8 @@
                       DATABASE::"Purchase Line":
                         SynchronizeLinkedSources(STRSUBSTNO(Text015,Text017));
                     END;
-                  IF FormRunMode = FormRunMode::Transfer THEN
+
+                  IF (FormRunMode = FormRunMode::Transfer) OR IsOrderToOrderBindingToTransfer THEN
                     SynchronizeLinkedSources('');
                   SynchronizeWarehouseItemTracking;
                 END;
@@ -763,7 +764,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=VariantCodeEditable }
@@ -894,7 +895,7 @@
       Text015@1038 : TextConst 'DEU=Möchten Sie die Artikelverfolgung dieser Zeile mit der Artikelverfolgung der verknüpften Direktlieferung %1 synchronisieren?;ENU=Do you want to synchronize item tracking on the line with item tracking on the related drop shipment %1?';
       BlockCommit@1041 : Boolean;
       IsCorrection@1046 : Boolean;
-      CurrentFormIsOpen@1029 : Boolean;
+      CurrentPageIsOpen@1029 : Boolean;
       CalledFromSynchWhseItemTrkg@1000 : Boolean;
       Inbound@1059 : Boolean;
       CurrentSourceCaption@1047 : Text[255];
@@ -957,6 +958,8 @@
       CreateReservEntry@1004 : Codeunit 99000830;
       Controls@1003 : 'Handle,Invoice,Quantity,Reclass,Tracking';
     BEGIN
+      OnBeforeSetSourceSpec(TrackingSpecification,ReservEntry);
+
       GetItem(TrackingSpecification."Item No.");
       ForBinCode := TrackingSpecification."Bin Code";
       SetFilters(TrackingSpecification);
@@ -1018,16 +1021,11 @@
       SourceQuantityArray[5] := TrackingSpecification."Quantity Invoiced (Base)";
       QtyPerUOM := TrackingSpecification."Qty. per Unit of Measure";
 
-      ReservEntry.SETCURRENTKEY(
-        "Source ID","Source Ref. No.","Source Type","Source Subtype",
-        "Source Batch Name","Source Prod. Order Line","Reservation Status");
-
-      ReservEntry.SETRANGE("Source ID",TrackingSpecification."Source ID");
-      ReservEntry.SETRANGE("Source Ref. No.",TrackingSpecification."Source Ref. No.");
-      ReservEntry.SETRANGE("Source Type",TrackingSpecification."Source Type");
-      ReservEntry.SETRANGE("Source Subtype",TrackingSpecification."Source Subtype");
-      ReservEntry.SETRANGE("Source Batch Name",TrackingSpecification."Source Batch Name");
-      ReservEntry.SETRANGE("Source Prod. Order Line",TrackingSpecification."Source Prod. Order Line");
+      ReservEntry.SetSourceFilter(
+        TrackingSpecification."Source Type",TrackingSpecification."Source Subtype",
+        TrackingSpecification."Source ID",TrackingSpecification."Source Ref. No.",TRUE);
+      ReservEntry.SetSourceFilter2(
+        TrackingSpecification."Source Batch Name",TrackingSpecification."Source Prod. Order Line");
 
       // Transfer Receipt gets special treatment:
       IF (TrackingSpecification."Source Type" = DATABASE::"Transfer Line") AND
@@ -1047,16 +1045,11 @@
 
       TempReservEntry.COPYFILTERS(ReservEntry);
 
-      TrackingSpecification.SETCURRENTKEY(
-        "Source ID","Source Type","Source Subtype",
-        "Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-
-      TrackingSpecification.SETRANGE("Source ID",TrackingSpecification."Source ID");
-      TrackingSpecification.SETRANGE("Source Type",TrackingSpecification."Source Type");
-      TrackingSpecification.SETRANGE("Source Subtype",TrackingSpecification."Source Subtype");
-      TrackingSpecification.SETRANGE("Source Batch Name",TrackingSpecification."Source Batch Name");
-      TrackingSpecification.SETRANGE("Source Prod. Order Line",TrackingSpecification."Source Prod. Order Line");
-      TrackingSpecification.SETRANGE("Source Ref. No.",TrackingSpecification."Source Ref. No.");
+      TrackingSpecification.SetSourceFilter(
+        TrackingSpecification."Source Type",TrackingSpecification."Source Subtype",
+        TrackingSpecification."Source ID",TrackingSpecification."Source Ref. No.",TRUE);
+      TrackingSpecification.SetSourceFilter2(
+        TrackingSpecification."Source Batch Name",TrackingSpecification."Source Prod. Order Line");
 
       IF TrackingSpecification.FINDSET THEN
         REPEAT
@@ -1112,6 +1105,8 @@
 
       FunctionsDemandVisible := CurrentSignFactor * SourceQuantityArray[1] < 0;
       FunctionsSupplyVisible := NOT FunctionsDemandVisible;
+
+      OnAfterSetSourceSpec(TrackingSpecification,Rec,AvailabilityDate,BlockCommit);
     END;
 
     [External]
@@ -1172,6 +1167,7 @@
                 TempTrackingSpecification."Qty. to Invoice (Base)" := 0;
               END;
               TempTrackingSpecification."Buffer Status" := Color;
+              OnAddReservEntriesToTempRecSetOnBeforeInsert(TempTrackingSpecification,ReservEntry);
               TempTrackingSpecification.INSERT;
             END;
           END;
@@ -1436,7 +1432,8 @@
       ModifyLoop@1005 : Integer;
       Decrease@1006 : Boolean;
     BEGIN
-      IF CurrentFormIsOpen THEN BEGIN
+      OnBeforeWriteToDatabase(Rec,CurrentPageIsOpen);
+      IF CurrentPageIsOpen THEN BEGIN
         TempReservEntry.LOCKTABLE;
         TempRecValid;
 
@@ -1634,6 +1631,9 @@
               OldTrackingSpecification."Quantity (Base)",
               OldTrackingSpecification."Serial No.",
               OldTrackingSpecification."Lot No.");
+
+            OnAfterCreateReservEntryFor(OldTrackingSpecification,NewTrackingSpecification);
+
             CreateReservEntry.CreateEntry(OldTrackingSpecification."Item No.",
               OldTrackingSpecification."Variant Code",
               OldTrackingSpecification."Location Code",
@@ -1641,6 +1641,8 @@
               ExpectedReceiptDate,
               ShipmentDate,0,CurrentEntryStatus);
             CreateReservEntry.GetLastEntry(ReservEntry1);
+            OnRegisterChangeOnAfterCreateReservEntry(ReservEntry1,NewTrackingSpecification);
+
             IF Item."Order Tracking Policy" = Item."Order Tracking Policy"::"Tracking & Action Msg." THEN
               ReservEngineMgt.UpdateActionMessages(ReservEntry1);
 
@@ -2164,7 +2166,7 @@
       SETRANGE("Buffer Status",0);
       Exists := NOT ISEMPTY;
       COPY(TrackingSpecification);
-      IF Exists AND CurrentFormIsOpen THEN
+      IF Exists AND CurrentPageIsOpen THEN
         IF "Serial No." = '' THEN
           MESSAGE(Text011,"Serial No.","Lot No.")
         ELSE
@@ -2189,7 +2191,7 @@
         Mismatch := NOT ISEMPTY;
       END;
       COPY(TrackingSpecification);
-      IF Mismatch AND CurrentFormIsOpen THEN
+      IF Mismatch AND CurrentPageIsOpen THEN
         MESSAGE(DifferentExpDateMsg,"Lot No.","Expiration Date");
     END;
 
@@ -2251,6 +2253,8 @@
           INSERT;
         END;
       UNTIL TempTrackingSpecification.NEXT = 0;
+      OnAfterRegisterItemTrackingLines(SourceSpecification,TempTrackingSpecification,Rec,AvailabilityDate);
+
       RESET;
       IF FIND('-') THEN
         REPEAT
@@ -2267,11 +2271,12 @@
           LOWERCASE(TempReservEntry.TextCaption),SourceQuantityArray[1]);
 
       // Copy to inbound part of transfer
-      IF FormRunMode = FormRunMode::Transfer THEN
+      IF (FormRunMode = FormRunMode::Transfer) OR IsOrderToOrderBindingToTransfer THEN
         SynchronizeLinkedSources('');
     END;
 
-    LOCAL PROCEDURE SynchronizeLinkedSources@31(DialogText@1000 : Text[250]) : Boolean;
+    [External]
+    PROCEDURE SynchronizeLinkedSources@31(DialogText@1000 : Text[250]) : Boolean;
     BEGIN
       IF CurrentSourceRowID = '' THEN
         EXIT(FALSE);
@@ -2339,15 +2344,18 @@
                   TempItemTrackLineModify.DELETE;
                 IF TempItemTrackLineInsert.GET("Entry No.") THEN BEGIN
                   TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
+                  OnSelectEntriesOnAfterTransferFields(TempItemTrackLineInsert,Rec);
                   TempItemTrackLineInsert.MODIFY;
                 END ELSE BEGIN
                   TempItemTrackLineModify.TRANSFERFIELDS(Rec);
+                  OnSelectEntriesOnAfterTransferFields(TempItemTrackLineModify,Rec);
                   TempItemTrackLineModify.INSERT;
                 END;
               END;
             "Buffer Status"::INSERT:
               BEGIN
                 TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
+                OnSelectEntriesOnAfterTransferFields(TempItemTrackLineInsert,Rec);
                 TempItemTrackLineInsert.INSERT;
               END;
           END;
@@ -2464,6 +2472,7 @@
           (("Source Type" IN [DATABASE::"Sales Line",DATABASE::"Purchase Line",DATABASE::"Service Line"]) AND
            ("Source Subtype" IN [0,2,3,4]))
       END;
+      OnAfterGetHandleSource(TrackingSpecification,QtyToInvoiceColumnIsHidden);
       EXIT(NOT QtyToInvoiceColumnIsHidden);
     END;
 
@@ -2506,6 +2515,36 @@
       WhseItemTrackingLine.DELETEALL(TRUE);
     END;
 
+    LOCAL PROCEDURE IsOrderToOrderBindingToTransfer@59() : Boolean;
+    VAR
+      ReservEntry@1000 : Record 337;
+    BEGIN
+      IF CurrentSourceType = DATABASE::"Transfer Line" THEN
+        EXIT(FALSE);
+
+      ReservEntry.SetSourceFilter("Source Type","Source Subtype","Source ID","Source Ref. No.",FALSE);
+      ReservEntry.SetSourceFilter2("Source Batch Name","Source Prod. Order Line");
+      ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
+      ReservEntry.SETRANGE(Binding,ReservEntry.Binding::"Order-to-Order");
+      IF ReservEntry.ISEMPTY THEN
+        EXIT(FALSE);
+
+      ReservEntry.FINDFIRST;
+      ReservEntry.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive);
+      IF NOT ((ReservEntry."Source Type" = DATABASE::"Transfer Line") AND (ReservEntry."Source Subtype" = 0)) THEN
+        EXIT(FALSE);
+
+      CurrentSourceRowID :=
+        ItemTrackingMgt.ComposeRowID(ReservEntry."Source Type",
+          0,ReservEntry."Source ID",ReservEntry."Source Batch Name",
+          ReservEntry."Source Prod. Order Line",ReservEntry."Source Ref. No.");
+      SecondSourceRowID :=
+        ItemTrackingMgt.ComposeRowID(ReservEntry."Source Type",
+          1,ReservEntry."Source ID",ReservEntry."Source Batch Name",
+          ReservEntry."Source Prod. Order Line",ReservEntry."Source Ref. No.");
+      EXIT(TRUE);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterCopyTrackingSpec@63(VAR SourceTrackingSpec@1000 : Record 336;VAR DestTrkgSpec@1001 : Record 336);
     BEGIN
@@ -2517,12 +2556,57 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateReservEntryFor@35(VAR OldTrackingSpecification@1000 : Record 336;VAR NewTrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterMoveFields@65(VAR TrkgSpec@1000 : Record 336;VAR ReservEntry@1001 : Record 337);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterAssignNewTrackingNo@66(VAR TrkgSpec@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetHandleSource@40(TrackingSpecification@1000 : Record 336;VAR QtyToHandleColumnIsHidden@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRegisterItemTrackingLines@56(VAR TrackingSpecification@1000 : Record 336;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336;VAR CurrTrackingSpecification@1003 : Record 336;VAR AvailabilityDate@1001 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetSourceSpec@58(VAR TrackingSpecification@1000 : Record 336;VAR CurrTrackingSpecification@1003 : Record 336;VAR AvailabilityDate@1001 : Date;BlockCommit@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetSourceSpec@54(VAR TrackingSpecification@1000 : Record 336;VAR ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWriteToDatabase@62(VAR TrackingSpecification@1000 : Record 336;VAR CurrentPageIsOpen@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAddReservEntriesToTempRecSetOnBeforeInsert@55(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRegisterChangeOnAfterCreateReservEntry@44(VAR ReservEntry@1000 : Record 337;TrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSelectEntriesOnAfterTransferFields@46(VAR TempTrackingSpec@1000 : TEMPORARY Record 336;VAR TrackingSpecification@1001 : Record 336);
     BEGIN
     END;
 

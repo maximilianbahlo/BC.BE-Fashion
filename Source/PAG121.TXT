@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Finanzbudgetnamen;
-               ENU=G/L Budget Names];
+    CaptionML=[DEU=Sachkontenbudgets;
+               ENU=G/L Budgets];
+    ApplicationArea=#Suite;
     SourceTable=Table95;
     PageType=List;
+    UsageCategory=Lists;
     OnOpenPage=BEGIN
                  GLSetup.GET;
                END;
@@ -89,7 +91,7 @@
                            ENU=Global Dimension 1 Code];
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die zu Analysezwecken mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=GLSetup."Global Dimension 1 Code";
                 Editable=FALSE }
 
@@ -99,32 +101,32 @@
                            ENU=Global Dimension 2 Code];
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die zu Analysezwecken mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=GLSetup."Global Dimension 2 Code";
                 Editable=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für eine Budgetdimension an. Sie können vier zusätzliche Dimensionen für jedes erstellte Budget festlegen.;
                            ENU=Specifies a code for a budget dimension. You can specify four additional dimensions on each budget that you create.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 1 Code" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für eine Budgetdimension an. Sie können vier zusätzliche Dimensionen für jedes erstellte Budget festlegen.;
                            ENU=Specifies a code for a budget dimension. You can specify four additional dimensions on each budget that you create.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 2 Code" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für eine Budgetdimension an. Sie können vier zusätzliche Dimensionen für jedes erstellte Budget festlegen.;
                            ENU=Specifies a code for a budget dimension. You can specify four additional dimensions on each budget that you create.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 3 Code" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für eine Budgetdimension an. Sie können vier zusätzliche Dimensionen für jedes erstellte Budget festlegen.;
                            ENU=Specifies a code for a budget dimension. You can specify four additional dimensions on each budget that you create.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 4 Code" }
 
     { 9   ;2   ;Field     ;
@@ -152,7 +154,7 @@
     VAR
       GLSetup@1000 : Record 98;
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@2() : Text;
     VAR
       GLBudgetName@1004 : Record 95;

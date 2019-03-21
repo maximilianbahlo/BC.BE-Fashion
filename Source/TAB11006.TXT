@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH7.10;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -47,7 +47,8 @@
                                                    Editable=No }
     { 5   ;   ;From Field No.      ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(From Table No.),
                                                                                   Type=FILTER(Option|Text|Code|Integer|Decimal|Date|Boolean),
-                                                                                  Class=CONST(Normal));
+                                                                                  Class=CONST(Normal),
+                                                                                  ObsoleteState=FILTER(<>Removed));
                                                    OnValidate=BEGIN
                                                                 CALCFIELDS("From Field Name");
                                                               END;
@@ -92,7 +93,8 @@
                                                               ENU=To Table Name];
                                                    Editable=No }
     { 9   ;   ;To Field No.        ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(To Table No.),
-                                                                                  Type=FILTER(Option|Text|Code|Integer|Decimal|Date|Boolean));
+                                                                                  Type=FILTER(Option|Text|Code|Integer|Decimal|Date|Boolean),
+                                                                                  ObsoleteState=FILTER(<>Removed));
                                                    OnValidate=BEGIN
                                                                 CALCFIELDS("To Field Name");
                                                               END;

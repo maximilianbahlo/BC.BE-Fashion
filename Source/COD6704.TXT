@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -67,7 +67,6 @@
       EXIT(FilterText);
     END;
 
-    [Internal]
     PROCEDURE SyncRecords@1(VAR BookingSync@1000 : Record 6702);
     VAR
       ExchangeSync@1003 : Record 6700;

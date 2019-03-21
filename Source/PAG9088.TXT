@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
                            ENU=Component List];
                 ToolTipML=[DEU=Gibt die Liste der Komponenten an.;
                            ENU=Specifies the list of components.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfServItemComponents(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN
@@ -66,7 +66,7 @@
                            ENU=Skilled Resources];
                 ToolTipML=[DEU=Gibt die Anzahl von qualifizierten Ressourcen in Verbindung mit Serviceartikeln an.;
                            ENU=Specifies the number of skilled resources related to service items.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfSkilledResources(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN

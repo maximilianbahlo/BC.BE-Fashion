@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,6 @@
     VAR
       ExportPathGreaterThan250Err@1000 : TextConst 'DEU=Der Exportpfad darf maximal 250 Zeichen lang sein.;ENU=The export path is longer than 250 characters.';
 
-    [Internal]
     PROCEDURE GenerateXMLFile@19(VariantRec@1000 : Variant) : Text[250];
     VAR
       FileManagement@1002 : Codeunit 419;

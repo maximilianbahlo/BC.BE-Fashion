@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,9 +21,7 @@
 
                DimMgt.InsertJobTaskDim("Job No.","Job Task No.","Global Dimension 1 Code","Global Dimension 2 Code");
 
-               CALCFIELDS(
-                 "Schedule (Total Cost)",
-                 "Usage (Total Cost)");
+               CALCFIELDS("Schedule (Total Cost)","Usage (Total Cost)");
                Job.UpdateOverBudgetValue("Job No.",TRUE,"Usage (Total Cost)");
                Job.UpdateOverBudgetValue("Job No.",FALSE,"Schedule (Total Cost)");
              END;
@@ -54,9 +52,7 @@
                IF NOT JobTaskDim.ISEMPTY THEN
                  JobTaskDim.DELETEALL;
 
-               CALCFIELDS(
-                 "Schedule (Total Cost)",
-                 "Usage (Total Cost)");
+               CALCFIELDS("Schedule (Total Cost)","Usage (Total Cost)");
                Job.UpdateOverBudgetValue("Job No.",TRUE,"Usage (Total Cost)");
                Job.UpdateOverBudgetValue("Job No.",FALSE,"Schedule (Total Cost)");
              END;
@@ -469,6 +465,18 @@
     PROCEDURE ClearTempDim@1();
     BEGIN
       DimMgt.DeleteJobTaskTempDim;
+    END;
+
+    [External]
+    PROCEDURE ApplyPurchaseLineFilters@4(VAR PurchLine@1000 : Record 39);
+    BEGIN
+      PurchLine.SETCURRENTKEY("Document Type","Job No.","Job Task No.");
+      PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
+      PurchLine.SETRANGE("Job No.","Job No.");
+      IF "Job Task Type" IN ["Job Task Type"::Total,"Job Task Type"::"End-Total"] THEN
+        PurchLine.SETFILTER("Job Task No.",Totaling)
+      ELSE
+        PurchLine.SETRANGE("Job Task No.","Job Task No.");
     END;
 
     BEGIN

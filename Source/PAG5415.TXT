@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,13 +42,13 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zum Kennzeichnen der Variante an.;
                            ENU=Specifies a code to identify the variant.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Code }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt beschreibenden Text für die Artikelvariante an.;
                            ENU=Specifies text that describes the item variant.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Description }
 
     { 2   ;2   ;Field     ;
@@ -56,7 +56,7 @@
                            ENU=Gross Requirement];
                 ToolTipML=[DEU=Gibt die Summe des gesamten Bedarfs an diesem Artikel an.;
                            ENU=Specifies the sum of the all demand for the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=GrossRequirement;
                 OnDrillDown=BEGIN
@@ -69,7 +69,7 @@
                            ENU=Scheduled Receipt];
                 ToolTipML=[DEU=Gibt die Summe aus Aufträgen an, mit denen das Lager aufgefüllt wird.;
                            ENU=Specifies the sum of items from replenishment orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=ScheduledRcpt;
                 OnDrillDown=BEGIN
@@ -82,7 +82,7 @@
                            ENU=Planned Receipt];
                 ToolTipML=[DEU=Gibt die Menge in geplanten Fertigungsaufträgen plus Planungsvorschlagszeilen plus Bestellvorschlagszeilen an.;
                            ENU=Specifies the quantity on planned production orders plus planning worksheet lines plus requisition worksheet lines.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=PlannedOrderRcpt;
                 OnDrillDown=BEGIN
@@ -95,7 +95,7 @@
                            ENU=Projected Available Balance];
                 ToolTipML=[DEU=Gibt die Artikelverfügbarkeit an. Die Menge beinhaltet alle bekannten Angebote und Nachfragen, jedoch nicht den voraussichtlichen Bedarf aus der Absatzplanung oder aus Rahmenaufträgen oder vorgeschlagenen Lieferungen aus Planungs- oder Bestellvorschlägen.;
                            ENU=Specifies the item's availability. This quantity includes all known supply and demand but does not include anticipated demand from production forecasts or blanket sales orders or suggested supplies from planning or requisition worksheets.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=ProjAvailableBalance;
                 OnDrillDown=BEGIN
@@ -109,7 +109,7 @@
                            ENU=Inventory];
                 ToolTipML=[DEU=Gibt die Lagerebene für einen Artikel an.;
                            ENU=Specifies the inventory level of an item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item.Inventory;
                 Visible=FALSE;
@@ -125,7 +125,7 @@
                            ENU=Qty. on Purch. Order];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Bestellungen eingegangen sind, d. h. in ausstehenden Bestellzeilen aufgelistet sind.;
                            ENU=Specifies how many units of the item are inbound on purchase orders, meaning listed on outstanding purchase order lines.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Qty. on Purch. Order";
                 Visible=FALSE;
@@ -141,7 +141,7 @@
                            ENU=Qty. on Sales Order];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Verkaufsaufträgen zugeordnet sind, d. h. in ausstehenden Verkaufsauftragszeilen aufgelistet sind.;
                            ENU=Specifies how many units of the item are allocated to sales orders, meaning listed on outstanding sales orders lines.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Qty. on Sales Order";
                 Visible=FALSE;
@@ -156,7 +156,7 @@
                            ENU=Qty. on Service Order];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Serviceaufträgen zugeordnet sind, d. h. in ausstehenden Serviceauftragszeilen aufgelistet sind.;
                            ENU=Specifies how many units of the item are allocated to service orders, meaning listed on outstanding service order lines.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Qty. on Service Order";
                 Visible=FALSE;
@@ -170,7 +170,7 @@
                            ENU=Qty. on Job Order];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Projekten zugeordnet sind, d. h. in ausstehenden Projektplanzeilen aufgelistet sind. Das Feld wird automatisch, basierend auf dem Feld "Restmenge" im Fenster "Projektplanzeilen" aktualisiert.;
                            ENU=Specifies how many units of the item are allocated to jobs, meaning listed on outstanding job planning lines. The field is automatically updated based on the Remaining Qty. field in the Job Planning Lines window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Qty. on Job Order";
                 Visible=FALSE;
@@ -184,7 +184,7 @@
                            ENU=Trans. Ord. Shipment (Qty.)];
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die noch ausgeliefert werden müssen. Die Anwendung berechnet diese Menge als die Differenz zwischen den Feldern "Menge" und "Menge geliefert". Das Feld wird jedes Mal aktualisiert, wenn Sie entweder das Feld "Menge" oder das Feld "Menge geliefert" aktualisieren.;
                            ENU=Specifies the quantity of the items that remains to be shipped. The program calculates this quantity as the difference between the Quantity and the Quantity Shipped fields. It automatically updates the field each time you either update the Quantity or Quantity Shipped field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Trans. Ord. Shipment (Qty.)";
                 Visible=FALSE;
@@ -198,7 +198,7 @@
                            ENU=Qty. on Asm. Comp. Lines];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels zu Montagekomponenten in Aufträgen zugeordnet sind.;
                            ENU=Specifies how many units of the item are allocated to assembly component orders.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Planning;
                 SourceExpr=Item."Qty. on Asm. Component";
                 Visible=false;
                 OnDrillDown=VAR
@@ -213,7 +213,7 @@
                            ENU=Qty. on Assembly Order];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Montageaufträgen zugeordnet sind, d. h. wie viele Einheiten in ausstehenden Montageauftragsköpfen aufgelistet sind.;
                            ENU=Specifies how many units of the item are allocated to assembly orders, which is how many are listed on outstanding assembly order headers.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Planning;
                 SourceExpr=Item."Qty. on Assembly Order";
                 Visible=False;
                 OnDrillDown=VAR
@@ -228,7 +228,7 @@
                            ENU=Qty. in Transit];
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die gerade umgelagert werden.;
                            ENU=Specifies the quantity of the items that are currently in transit.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Qty. in Transit";
                 Visible=FALSE;
@@ -242,7 +242,7 @@
                            ENU=Trans. Ord. Receipt (Qty.)];
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die noch erwartet werden, jedoch noch nicht geliefert wurden. Die Anwendung berechnet diese Menge als die Differenz zwischen den Feldern "Menge" und "Menge geliefert". Das Feld wird jedes Mal aktualisiert, wenn Sie entweder das Feld "Menge" oder das Feld "Menge geliefert" aktualisieren.;
                            ENU=Specifies the quantity of the items that remain to be received but are not yet shipped. The program calculates this quantity as the difference between the Quantity and the Quantity Shipped fields. It automatically updates the field each time you either update the Quantity or Quantity Shipped field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Trans. Ord. Receipt (Qty.)";
                 Visible=FALSE;
@@ -256,7 +256,7 @@
                            ENU=Expected Inventory];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente am Fälligkeitsdatum für den aktuellen Montageauftrag verfügbar sein sollen.;
                            ENU=Specifies how many units of the assembly component are expected to be available for the current assembly order on the due date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=ExpectedInventory;
                 Visible=FALSE;
@@ -267,7 +267,7 @@
                            ENU=Available Qty. on Hand];
                 ToolTipML=[DEU=Gibt die Menge des Artikels im Lager an, der nicht für einen anderen Bedarf reserviert ist.;
                            ENU=Specifies the quantity of the item that is currently in inventory and not reserved for other demand.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyAvailable;
                 Visible=FALSE;
@@ -278,7 +278,7 @@
                            ENU=Scheduled Receipt (Qty.)];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels für Fertigungsaufträge eingeplant sind. Die Anwendung berechnet und aktualisiert den Inhalt dieses Feldes automatisch über das Feld "Restmenge" in Fertigungsauftragszeilen.;
                            ENU=Specifies how many units of the item are scheduled for production orders. The program automatically calculates and updates the contents of the field, using the Remaining Quantity field on production order lines.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Scheduled Receipt (Qty.)";
                 Visible=FALSE;
@@ -293,7 +293,7 @@
                            ENU=Scheduled Issue (Qty.)];
                 ToolTipML=[DEU=Gibt die Summe der Artikel aus geplanten Fertigungsaufträgen an.;
                            ENU=Specifies the sum of items from planned production orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Scheduled Need (Qty.)";
                 Visible=FALSE;
@@ -308,7 +308,7 @@
                            ENU=Planned Order Releases];
                 ToolTipML=[DEU=Gibt die Summe der Artikel aus vorgeschlagenen Auffüllaufträgen (geplante Fertigungsaufträge, Planungs- und Bestellvorschlagszeilen) an, die auf der Basis des Startdatums (in Planungsvorschlägen und Fertigungsaufträgen) oder des Bestelldatums (im Bestellvorschlag) berechnet wurden. Diese Summe ist nicht im voraussichtlichen verfügbaren Lagerbestand enthalten. Sie zeigt jedoch, welche Mengen von voraussichtlichen in geplante Zugänge überführt werden sollten.;
                            ENU=Specifies the sum of items from replenishment order proposals, which include planned production orders and planning or requisition worksheets lines, that are calculated according to the starting date in the planning worksheet and production order or the order date in the requisition worksheet. This sum is not included in the projected available inventory. However, it indicates which quantities should be converted from planned to scheduled receipts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=PlannedOrderReleases;
                 OnDrillDown=BEGIN
@@ -322,7 +322,7 @@
                            ENU=Net Change];
                 ToolTipML=[DEU=Gibt die Bewegung im Lagerbestand des Artikels während des Zeitraums an, den Sie im Feld "Datumsfilter" eingegeben haben.;
                            ENU=Specifies the net change in the inventory of the item during the period entered in the Date Filter field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Net Change";
                 Visible=FALSE;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,9 +19,9 @@
                                                    Editable=No }
     { 2   ;   ;Category            ;Option        ;CaptionML=[DEU=Kategorie;
                                                               ENU=Category];
-                                                   OptionCaptionML=[DEU=" ,Erste Schritte mit Dynamics 365,,Finanzen und Buchhaltung,Verkauf,Berichte und BI,Lagermanagement,Projektmanagement,Workflows,Dienstleistungen und Erweiterungen,Einrichtung,Logistik";
-                                                                    ENU=" ,Getting Started with Dynamics 365,,Finance & Bookkeeping,Sales,Reporting & BI,Inventory Management,Project Management,Workflows,Services & Extensions,Setup,Warehouse Management"];
-                                                   OptionString=[ ,Getting Started with Financials,,Finance & Bookkeeping,Sales,Reporting & BI,Inventory Management,Project Management,Workflows,Services & Extensions,Setup,Warehouse Management] }
+                                                   OptionCaptionML=[DEU=" ,Erste Schritte,,Finanzen und Buchhaltung,Verkauf,Berichte und BI,Lagermanagement,Projektmanagement,Workflows,Dienstleistungen und Erweiterungen,Einrichtung,Logistik";
+                                                                    ENU=" ,Getting Started,,Finance & Bookkeeping,Sales,Reporting & BI,Inventory Management,Project Management,Workflows,Services & Extensions,Setup,Warehouse Management"];
+                                                   OptionString=[ ,Getting Started,,Finance & Bookkeeping,Sales,Reporting & BI,Inventory Management,Project Management,Workflows,Services & Extensions,Setup,Warehouse Management] }
     { 3   ;   ;Assisted Setup ID   ;Integer       ;TableRelation="Assisted Setup"."Page ID";
                                                    CaptionML=[DEU=ID für unterstütztes Setup;
                                                               ENU=Assisted Setup ID] }

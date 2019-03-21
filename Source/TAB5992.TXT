@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP11.00,11;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -230,7 +230,8 @@
                                                    CaptionML=[DEU=Rech. an PLZ-Code;
                                                               ENU=Bill-to Post Code] }
     { 86  ;   ;Bill-to County      ;Text30        ;CaptionML=[DEU=Rech. an Bundesregion;
-                                                              ENU=Bill-to County] }
+                                                              ENU=Bill-to County];
+                                                   CaptionClass='5,1,' + "Bill-to Country/Region Code" }
     { 87  ;   ;Bill-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Rech. an Länder-/Regionscode;
                                                               ENU=Bill-to Country/Region Code] }
@@ -240,7 +241,8 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 89  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 90  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
@@ -250,7 +252,8 @@
                                                    CaptionML=[DEU=Lief. an PLZ-Code;
                                                               ENU=Ship-to Post Code] }
     { 92  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
-                                                              ENU=Ship-to County] }
+                                                              ENU=Ship-to County];
+                                                   CaptionClass='5,1,' + "Ship-to Country/Region Code" }
     { 93  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Lief. an Länder-/Regionscode;
                                                               ENU=Ship-to Country/Region Code] }
@@ -519,29 +522,6 @@
                                                               ENU=Expected Finishing Date] }
     { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
-    { 5157894;;Payment Bank Code   ;Code20        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                PmtTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                PmtTools.ValidateMandate("Mandate ID","Posting Date",0,"Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -575,7 +555,6 @@
       NavigateForm.RUN;
     END;
 
-    [Internal]
     PROCEDURE SendRecords@6();
     VAR
       DocumentSendingProfile@1001 : Record 60;
@@ -658,16 +637,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

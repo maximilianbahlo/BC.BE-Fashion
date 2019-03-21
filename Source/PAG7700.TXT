@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                                  ENU=&Functions];
                       ToolTipML=[DEU=Greift auf Funktionen zum Einrichten der MDE-Schnittstelle zu.;
                                  ENU=Access functions to set up the ADCS interface.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#ADCS;
                       RunObject=Page 7705;
                       RunPageLink=Miniform Code=FIELD(Code);
                       Image=Action }
@@ -44,48 +44,48 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen eindeutigen Code für eine bestimmte Miniform an.;
                            ENU=Specifies a unique code for a specific miniform.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=Code }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Miniform mit dem Code auf dem Kopf an.;
                            ENU=Specifies your description of the miniform with the code on the header.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=Description }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Formtyp der Miniform an.;
                            ENU=Specifies the form type of the miniform.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Form Type" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die an das Endgerät gesendet werden, wenn die Miniform im Kopf "Selection List" oder "Data List" aufweist.;
                            ENU=Specifies the number of records that will be sent to the handheld if the miniform on the header is either Selection List or Data List.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="No. of Records in List" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Codeunit an, die den Code für die Verarbeitung dieser Miniform enthält.;
                            ENU=Specifies the number of the codeunit containing the code that handles this miniform.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Handling Codeunit";
                 LookupPageID=Objects }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welches Formular angezeigt wird, nachdem eine Auswahl im Formular "Data List" vorgenommen oder das letzte Feld in das Formular "Card" eingegeben wurde.;
                            ENU=Specifies which form will be shown next when a selection is made in a Data List form or when the last field is entered on a Card form.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Next Miniform" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass es die erste Miniform ist, die dem Benutzer beim Starten eines Endgeräts angezeigt wird.;
                            ENU=Specifies that this field is the first miniform that will be shown to the user when starting up a handheld.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Start Miniform" }
 
     { 9   ;1   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SubPageLink=Miniform Code=FIELD(Code);
                 PagePartID=Page7701 }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -58,16 +58,7 @@
                              CodeCoverageMgt.UpdateAutomaticBackupSettings(TimeInterval,BackupPath,SummaryPath);
                              MESSAGE(AppliedSettingsSuccesfullyMsg);
                            END;
-
-                OnAssistEdit=BEGIN
-                               BackupPath := GetFolder;
-                               IF BackupPath = '' THEN
-                                 ERROR(BackupPathErr);
-
-                               CodeCoverageMgt.UpdateAutomaticBackupSettings(TimeInterval,BackupPath,SummaryPath);
-                               MESSAGE(AppliedSettingsSuccesfullyMsg);
-                             END;
-                              }
+                            }
 
     { 1   ;1   ;Field     ;
                 Name=<SummaryPath>;
@@ -84,16 +75,7 @@
                              CodeCoverageMgt.UpdateAutomaticBackupSettings(TimeInterval,BackupPath,SummaryPath);
                              MESSAGE(AppliedSettingsSuccesfullyMsg);
                            END;
-
-                OnAssistEdit=BEGIN
-                               SummaryPath := GetFolder;
-                               IF SummaryPath = '' THEN
-                                 ERROR(SummaryPathErr);
-
-                               CodeCoverageMgt.UpdateAutomaticBackupSettings(TimeInterval,BackupPath,SummaryPath);
-                               MESSAGE(AppliedSettingsSuccesfullyMsg);
-                             END;
-                              }
+                            }
 
   }
   CODE
@@ -109,20 +91,6 @@
       SummaryPathErr@1005 : TextConst 'DEU=Der Zusammenfassungspfad muss einen Wert aufweisen.;ENU=Summary Path must have a value.';
       TimeIntervalErr@1004 : TextConst 'DEU=Das Zeitintervall muss größer als oder gleich 10 sein.;ENU=The time interval must be greater than or equal to 10.';
 
-    [External]
-    PROCEDURE GetFolder@1000() : Text[1024];
-    VAR
-      FolderBrowserDialog@1000 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FolderBrowserDialog" RUNONCLIENT;
-    BEGIN
-      FolderBrowserDialog := FolderBrowserDialog.FolderBrowserDialog;
-      FolderBrowserDialog.ShowNewFolderButton(TRUE);
-      FolderBrowserDialog.Description('Select Folder');
-      FolderBrowserDialog.ShowDialog;
-      IF FolderBrowserDialog.SelectedPath <> '' THEN
-        EXIT(FolderBrowserDialog.SelectedPath + '\')
-    END;
-
-    [Internal]
     PROCEDURE SetDefaultValues@2();
     BEGIN
       // Set default values for automatic backups settings, in case they don't exist

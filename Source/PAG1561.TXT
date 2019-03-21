@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,18 @@
                  ObjectOptions."Company Name" := COMPANYNAME;
                  ObjectOptions."User Name" := USERID;
                  ObjectOptions."Created By" := USERID;
+                 UpdateNameFromId(FALSE);
                END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::Cancel THEN
+                         EXIT(TRUE);
+
+                       IF ObjectOptions."Parameter Name" = '' THEN
+                         ERROR(ParameterNameIsEmptyErr);
+
+                       EXIT(TRUE);
+                     END;
 
   }
   CONTROLS
@@ -41,6 +52,14 @@
                 NotBlank=Yes;
                 SourceExpr=ObjectOptions."Parameter Name" }
 
+    { 2   ;2   ;Field     ;
+                Name=Report Name;
+                CaptionML=[DEU=Berichtsname;
+                           ENU=Report Name];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ReportName;
+                Editable=FALSE }
+
     { 3   ;2   ;Field     ;
                 Name=Report ID;
                 CaptionML=[DEU=Berichts-ID;
@@ -50,7 +69,11 @@
                 ApplicationArea=#Basic,#Suite;
                 NotBlank=Yes;
                 SourceExpr=ObjectOptions."Object ID";
-                TableRelation="Report Metadata".ID }
+                TableRelation="Report Metadata".ID;
+                OnValidate=BEGIN
+                             UpdateNameFromId(TRUE);
+                           END;
+                            }
 
     { 5   ;2   ;Field     ;
                 Name=Company Name;
@@ -76,11 +99,34 @@
   {
     VAR
       ObjectOptions@1000 : Record 2000000196;
+      ParameterNameIsEmptyErr@1001 : TextConst 'DEU=Bitte geben Sie den Namen ein.;ENU=Please enter the name.';
+      ReportName@1002 : Text;
+      UnknownReportErr@1003 : TextConst '@@@=%1 Report object ID (number);DEU=Unbekannter Bericht mit der ID %1;ENU=Unknown report with ID %1';
 
-    [Internal]
     PROCEDURE GetObjectOptions@11(VAR ObjectOptionsToReturn@1000 : Record 2000000196);
     BEGIN
       ObjectOptionsToReturn := ObjectOptions;
+    END;
+
+    [Internal]
+    PROCEDURE SetReportObjectId@1(reportObjectId@1000 : Integer);
+    BEGIN
+      ObjectOptions."Object ID" := reportObjectId;
+    END;
+
+    LOCAL PROCEDURE UpdateNameFromId@5(ThrowError@1002 : Boolean);
+    VAR
+      AllObjWithCaption@1000 : Record 2000000058;
+    BEGIN
+      IF AllObjWithCaption.GET(ObjectOptions."Object Type"::Report,ObjectOptions."Object ID") THEN BEGIN
+        ReportName := AllObjWithCaption."Object Name";
+        EXIT;
+      END;
+
+      ReportName := FORMAT(UnknownReportErr,ObjectOptions."Object ID");
+
+      IF ThrowError THEN
+        ERROR(ReportName);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,8 +42,8 @@
     { 7   ;2   ;Field     ;
                 Name=lineNumber;
                 CaptionML=[@@@={Locked};
-                           DEU=Line No.;
-                           ENU=Line No.];
+                           DEU=LineNumber;
+                           ENU=LineNumber];
                 ApplicationArea=#All;
                 SourceExpr="Line No." }
 
@@ -68,8 +68,8 @@
     { 5   ;2   ;Field     ;
                 Name=lineType;
                 CaptionML=[@@@={Locked};
-                           DEU=Line Type;
-                           ENU=Line Type];
+                           DEU=LineType;
+                           ENU=LineType];
                 ApplicationArea=#All;
                 SourceExpr="Line Type" }
 
@@ -84,8 +84,8 @@
     { 8   ;2   ;Field     ;
                 Name=dateFilter;
                 CaptionML=[@@@={Locked};
-                           DEU=Date Filter;
-                           ENU=Date Filter];
+                           DEU=DateFilter;
+                           ENU=DateFilter];
                 ApplicationArea=#All;
                 SourceExpr="Date Filter" }
 

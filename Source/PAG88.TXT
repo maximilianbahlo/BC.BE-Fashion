@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Projektkarte;
                ENU=Job Card];
     SourceTable=Table167;
-    PageType=Card;
+    PageType=Document;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Preise;
                                 ENU=New,Process,Report,Prices];
@@ -21,6 +21,7 @@
 
     OnOpenPage=BEGIN
                  SetNoFieldVisible;
+                 IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
                END;
 
     ActionList=ACTIONS
@@ -62,7 +63,7 @@
                                  ENU=&Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Blattzeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(167),
                                   No.=FIELD(No.);
@@ -85,7 +86,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Job),
                                   No.=FIELD(No.);
@@ -99,6 +100,26 @@
                       Image=Map;
                       OnAction=BEGIN
                                  DisplayMap;
+                               END;
+                                }
+      { 1901458458;2 ;Action    ;
+                      Name=Attachments;
+                      CaptionML=[DEU=Anhänge;
+                                 ENU=Attachments];
+                      ToolTipML=[DEU=Fügen Sie eine Datei als Anhang an. Sie können Bilder sowie Belege anhängen.;
+                                 ENU=Add a file as an attachment. You can attach images as well as documents.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Attach;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 DocumentAttachmentDetails@1000 : Page 1173;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 DocumentAttachmentDetails.OpenForRecRef(RecRef);
+                                 DocumentAttachmentDetails.RUNMODAL;
                                END;
                                 }
       { 81      ;1   ;ActionGroup;
@@ -430,6 +451,14 @@
                 SourceExpr="Bill-to Address 2";
                 Importance=Additional }
 
+    { 56  ;2   ;Group     ;
+                Visible=IsCountyVisible;
+                GroupType=Group }
+
+    { 52  ;3   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr="Bill-to County" }
+
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl des Debitors an, der für den Auftrag zahlt.;
                            ENU=Specifies the postal code of the customer who pays for the job.];
@@ -449,7 +478,11 @@
                            ENU=Specifies the country/region code of the customer's billing address.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Country/Region Code";
-                Importance=Additional }
+                Importance=Additional;
+                OnValidate=BEGIN
+                             IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+                           END;
+                            }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitor an, der für den Auftrag zahlt.;
@@ -461,7 +494,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung für den Auftrag für Suchvorgänge an.;
                            ENU=Specifies an additional description of the job for searching purposes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Search Description";
                 Importance=Additional }
 
@@ -552,7 +585,7 @@
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Verbrauchsposten z. B. aus dem Projektbuchungsblatt oder der Einkaufszeile mit Projektplanungszeilen verknüpft sind. Aktivieren Sie dieses Kontrollkästchen, wenn Sie die Mengen und Beträge der restlichen Arbeiten zum Abschließen eines Projekts überwachen und eine Beziehung zwischen Bedarfsplanung, Verbrauch und Verkauf erstellen können möchten. Auf einer Projektkarte können Sie dieses Kontrollkästchen aktivieren, wenn keine gebuchten Projektplanungszeilen mit der Art "Budget" vorhanden sind. Der Verbrauchslink gilt nur für Projektplanungszeilen mit der Art "Budget".;
                            ENU=Specifies whether usage entries, from the job journal or purchase line, for example, are linked to job planning lines. Select this check box if you want to be able to track the quantities and amounts of the remaining work needed to complete a job and to create a relationship between demand planning, usage, and sales. On a job card, you can select this check box if there are no existing job planning lines that include type Budget that have been posted. The usage link only applies to job planning lines that include type Budget.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Apply Usage Link";
                 Importance=Additional }
 
@@ -824,6 +857,16 @@
                 Visible=FALSE;
                 PartType=Page }
 
+    { 1901275107;1;Part   ;
+                Name=Attached Documents;
+                CaptionML=[DEU=Anhänge;
+                           ENU=Attachments];
+                ApplicationArea=#All;
+                SubPageLink=Table ID=CONST(167),
+                            No.=FIELD(No.);
+                PagePartID=Page1174;
+                PartType=Page }
+
     { 1902136407;1;Part   ;
                 ApplicationArea=#Suite;
                 SubPageLink=No.=FIELD(No.),
@@ -869,8 +912,10 @@
   CODE
   {
     VAR
+      FormatAddress@1003 : Codeunit 365;
       JobSimplificationAvailable@1000 : Boolean;
       NoFieldVisible@1001 : Boolean;
+      IsCountyVisible@1002 : Boolean;
 
     LOCAL PROCEDURE BilltoCustomerNoOnAfterValidat@19044114();
     BEGIN

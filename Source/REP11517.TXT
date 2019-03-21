@@ -1,19 +1,21 @@
-﻿OBJECT Report 11517 Inventory Value
+﻿OBJECT Report 11517 Inventory Value (Help Report)
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lagerwert;
-               ENU=Inventory Value];
+    CaptionML=[DEU=Lagerwert (Hilfsbericht);
+               ENU=Inventory Value (Help Report)];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ItemFilter := Item.GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

@@ -2,15 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sammelrechnung;
                ENU=Combine Shipments];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  OnBeforePreReport;
+                END;
+
+    OnPostReport=BEGIN
+                   OnBeforePostReport;
+                 END;
+
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -32,9 +42,18 @@
                                  Text003 +
                                  Text004 +
                                  Text005);
+
+                               OnSalesOrderHeaderOnPreDataItem(SalesOrderHeader);
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  IsHandled@1000 : Boolean;
+                                BEGIN
+                                  IsHandled := FALSE;
+                                  OnAfterGetRecordSalesOrderHeader(SalesOrderHeader,IsHandled);
+                                  IF IsHandled THEN
+                                    CurrReport.SKIP;
+
                                   CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
 
                                   Window.UPDATE(1,"Bill-to Customer No.");
@@ -129,11 +148,7 @@
                                     THEN
                                       Cust.GET("Bill-to Customer No.");
                                     IF NOT (Cust.Blocked IN [Cust.Blocked::All,Cust.Blocked::Invoice]) THEN BEGIN
-                                      IF (SalesOrderHeader."Bill-to Customer No." <> SalesHeader."Bill-to Customer No.") OR
-                                         (SalesOrderHeader."Currency Code" <> SalesHeader."Currency Code") OR
-                                         (SalesOrderHeader."EU 3-Party Trade" <> SalesHeader."EU 3-Party Trade") OR
-                                         (SalesOrderHeader."Dimension Set ID" <> SalesHeader."Dimension Set ID")
-                                      THEN BEGIN
+                                      IF ShouldFinalizeSalesInvHeader(SalesOrderHeader,SalesHeader) THEN BEGIN
                                         IF SalesHeader."No." <> '' THEN
                                           FinalizeSalesInvHeader;
                                         InsertSalesInvHeader;
@@ -200,7 +215,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Buchungsdatum für die Rechnung(en) an, die von der Stapelverarbeitung erstellt werden. Dieses Feld muss ausgefüllt werden.;
                              ENU=Specifies the posting date for the invoice(s) that the batch job creates. This field must be filled in.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
@@ -208,7 +223,7 @@
                              ENU=Document Date];
                   ToolTipML=[DEU=Gibt das Belegdatum für die Rechnung(en) an, die die Stapelverarbeitung erstellt. Dieses Feld muss ausgefüllt werden.;
                              ENU=Specifies the document date for the invoice(s) that the batch job creates. This field must be filled in.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=DocDateReq }
 
       { 2   ;2   ;Field     ;
@@ -216,7 +231,7 @@
                              ENU=Calc. Inv. Discount];
                   ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch für die Lieferung berechnet wird.;
                              ENU=Specifies if you want the invoice discount amount to be automatically calculated on the shipment.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CalcInvDisc;
                   OnValidate=BEGIN
                                SalesSetup.GET;
@@ -229,7 +244,7 @@
                              ENU=Post Invoices];
                   ToolTipML=[DEU=Gibt an, ob die Rechnungen sofort gebucht werden sollen.;
                              ENU=Specifies if you want to have the invoices posted immediately.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostInv }
 
       { 6   ;2   ;Field     ;
@@ -237,7 +252,7 @@
                              ENU=Only Std. Payment Terms];
                   ToolTipML=[DEU=Gibt an, ob Lieferungen mit Standardzahlungsbedingungen einbezogen werden sollen. Bei Auswahl dieser Option müssen alle anderen Lieferungen manuell fakturiert werden.;
                              ENU=Specifies if you want to include shipments with standard payments terms. If you select this option, you must manually invoice all other shipments.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=OnlyStdPmtTerms }
 
       { 8   ;2   ;Field     ;
@@ -245,7 +260,7 @@
                              ENU=Copy Text Lines];
                   ToolTipML=[DEU=Gibt an, ob Sie manuell einen Text für die Lieferungspositionen auf der Rechnung eingeben möchten.;
                              ENU=Specifies if you want manually written text on the shipment lines to be copied to the invoice.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CopyTextLines }
 
     }
@@ -296,6 +311,7 @@
           DELETE(TRUE);
           EXIT;
         END;
+        OnFinalizeSalesInvHeader(SalesHeader);
         IF CalcInvDisc THEN
           SalesCalcDisc.RUN(SalesLine);
         FIND;
@@ -330,10 +346,13 @@
         "Shortcut Dimension 1 Code" := SalesOrderHeader."Shortcut Dimension 1 Code";
         "Shortcut Dimension 2 Code" := SalesOrderHeader."Shortcut Dimension 2 Code";
         "Dimension Set ID" := SalesOrderHeader."Dimension Set ID";
+        OnBeforeSalesInvHeaderModify(SalesHeader,SalesOrderHeader);
         MODIFY;
         COMMIT;
         HasAmount := FALSE;
       END;
+
+      OnAfterInsertSalesInvHeader(SalesHeader,"Sales Shipment Header");
     END;
 
     PROCEDURE InitializeRequest@5(NewPostingDate@1002 : Date;NewDocDate@1003 : Date;NewCalcInvDisc@1000 : Boolean;NewPostInv@1001 : Boolean;NewOnlyStdPmtTerms@1004 : Boolean;NewCopyTextLines@1005 : Boolean);
@@ -349,6 +368,58 @@
     PROCEDURE SetHideDialog@7(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
+    END;
+
+    LOCAL PROCEDURE ShouldFinalizeSalesInvHeader@12(SalesOrderHeader@1000 : Record 36;SalesHeader@1001 : Record 36) Finalize : Boolean;
+    BEGIN
+      Finalize :=
+        (SalesOrderHeader."Bill-to Customer No." <> SalesHeader."Bill-to Customer No.") OR
+        (SalesOrderHeader."Currency Code" <> SalesHeader."Currency Code") OR
+        (SalesOrderHeader."EU 3-Party Trade" <> SalesHeader."EU 3-Party Trade") OR
+        (SalesOrderHeader."Dimension Set ID" <> SalesHeader."Dimension Set ID");
+
+      OnAfterShouldFinalizeSalesInvHeader(SalesOrderHeader,SalesHeader,Finalize);
+      EXIT(Finalize);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetRecordSalesOrderHeader@9(VAR SalesOrderHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertSalesInvHeader@3(VAR SalesHeader@1000 : Record 36;VAR SalesShipmentHeader@1001 : Record 110);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforePreReport@4();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforePostReport@8();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesInvHeaderModify@13(VAR SalesHeader@1000 : Record 36;SalesOrderHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFinalizeSalesInvHeader@6(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSalesOrderHeaderOnPreDataItem@10(VAR SalesOrderHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterShouldFinalizeSalesInvHeader@11(VAR SalesOrderHeader@1000 : Record 36;SalesHeader@1001 : Record 36;Finalize@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

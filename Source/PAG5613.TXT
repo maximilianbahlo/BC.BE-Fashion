@@ -2,23 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,FA;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Anlagenbuchungsgruppen;
                ENU=FA Posting Groups];
+    ApplicationArea=#FixedAssets;
     SourceTable=Table5606;
     PageType=List;
+    UsageCategory=Administration;
     CardPageID=FA Posting Group Card;
-    OnOpenPage=BEGIN
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPVisible := OPplusLicInfo.IsFA;
-                 // gbedv FA -------------------------------------------------- END#
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -163,14 +159,6 @@
                       RunPageLink=Code=FIELD(Code),
                                   Allocation Type=CONST("Book Value (Loss)");
                       Image=Allocate }
-      { 5483222 ;1   ;Action    ;
-                      CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung;
-                                 ENU=FA Posting Setup];
-                      RunObject=Page 5483228;
-                      RunPageView=SORTING(FA Posting Group,Gen. Bus. Posting Group);
-                      RunPageLink=FA Posting Group=FIELD(Code);
-                      Visible=OPPVisible;
-                      Image=Setup }
     }
   }
   CONTROLS
@@ -279,10 +267,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
 
-    { 5483221;2;Field     ;
-                SourceExpr="Losses Acc. on Scrapping";
-                Visible=OPPVisible }
-
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sachkontonummer an, unter die Anwendung den Buchwert von Anlagen beim Verkauf von Anlagen als Gewinn auf den Buchwert buchen soll.;
                            ENU=Specifies the G/L account number you want the program to post assets' book value to when you dispose of fixed assets at a gain on book value.];
@@ -295,10 +279,6 @@
                            ENU=Specifies the G/L account number to which to post assets' book value, when you dispose of fixed assets at a loss on book value.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)";
-                Visible=FALSE }
-
-    { 5483220;2;Field     ;
-                SourceExpr="Book Val. Acc. on Scrap (Loss)";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
@@ -459,14 +439,6 @@
                 SourceExpr="Allocated Maintenance %";
                 Visible=FALSE }
 
-    { 5483223;2;Field     ;
-                Lookup=No;
-                DrillDown=No;
-                AssistEdit=No;
-                SourceExpr="FA Posting Group Setup Exists";
-                Visible=OPPVisible;
-                Editable=FALSE }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -483,21 +455,8 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusLicInfo@5483221 : Codeunit 5158000;
-      OPPVisible@5483222 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

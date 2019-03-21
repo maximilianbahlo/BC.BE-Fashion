@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Lagerregulierungspuffer;
                ENU=Inventory Adjustment Buffer];
   }
@@ -138,7 +139,6 @@
       "Cost Amount (Expected) (ACY)" := CostAmtExpectedACY;
     END;
 
-    [Internal]
     PROCEDURE SumCostsTillValuationDate@4(VAR ValueEntry@1000 : Record 5802);
     VAR
       AccountingPeriod@1009 : Record 50;

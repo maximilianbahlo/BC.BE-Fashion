@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -45,12 +45,29 @@
       CRMCustomerContactLink@1002 : Codeunit 5351;
     BEGIN
       IF IsJobQueueEntryCRMIntegrationJob(JobQueueEntry,IntegrationTableMapping) THEN BEGIN
-        JobQueueEntry."On Hold Due to Inactivity" :=
-          IntegrationSynchJob.HaveJobsBeenIdle(JobQueueEntry.GetLastLogEntryNo);
+        IF IntegrationSynchJob.HaveJobsBeenIdle(JobQueueEntry.GetLastLogEntryNo) THEN BEGIN
+          IF JobQueueEntry."Recurring Job" THEN
+            JobQueueEntry.Status := JobQueueEntry.Status::"On Hold with Inactivity Timeout"
+        END ELSE
+          JobQueueEntry.Status := JobQueueEntry.Status::Ready;
 
         IF IntegrationTableMapping."Table ID" IN [DATABASE::Customer,DATABASE::Contact] THEN
           CRMCustomerContactLink.EnqueueJobQueueEntry(CODEUNIT::"CRM Customer-Contact Link",IntegrationTableMapping);
       END;
+    END;
+
+    [EventSubscriber(Codeunit,5150,OnDeleteIntegrationRecord)]
+    LOCAL PROCEDURE OnDeleteIntegrationRecord@70(VAR RecRef@1000 : RecordRef);
+    VAR
+      CRMIntegrationRecord@1001 : Record 5331;
+    BEGIN
+      IF CRMIntegrationRecord.FindByRecordID(RecRef.RECORDID) THEN
+        IF RecRef.NUMBER = DATABASE::"Sales Header" THEN
+          CRMIntegrationRecord.DELETE
+        ELSE BEGIN
+          CRMIntegrationRecord.Skipped := TRUE;
+          CRMIntegrationRecord.MODIFY;
+        END;
     END;
 
     [EventSubscriber(Table,472,OnFindingIfJobNeedsToBeRun)]
@@ -119,6 +136,9 @@
       RecordID@1002 : RecordID;
       RecRef@1003 : RecordRef;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       RecordID := Rec."Record ID to Process";
       IF RecordID.TABLENO = DATABASE::"Integration Table Mapping" THEN BEGIN
         RecRef := RecordID.GETRECORD;
@@ -130,7 +150,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnBeforeTransferRecordFields)]
-    [Internal]
     PROCEDURE OnBeforeTransferRecordFields@54(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -140,7 +159,6 @@
     END;
 
     [EventSubscriber(Codeunit,5336,OnTransferFieldData)]
-    [Internal]
     PROCEDURE OnTransferFieldData@22(SourceFieldRef@1000 : FieldRef;DestinationFieldRef@1001 : FieldRef;VAR NewValue@1002 : Variant;VAR IsValueFound@1003 : Boolean;VAR NeedsConversion@1004 : Boolean);
     VAR
       IntegrationTableMapping@1006 : Record 5335;
@@ -158,26 +176,15 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterTransferRecordFields)]
-    [Internal]
     PROCEDURE OnAfterTransferRecordFields@35(SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR AdditionalFieldsWereModified@1000 : Boolean;DestinationIsInserted@1003 : Boolean);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
         'CRM Account-Customer':
           AdditionalFieldsWereModified :=
-            UpdateCustomerBlocked(SourceRecordRef,DestinationRecordRef) OR
-            UpdateCustomerSalespersonCode(SourceRecordRef,DestinationRecordRef);
-        'CRM Contact-Contact':
-          AdditionalFieldsWereModified :=
-            UpdateContactSalespersonCode(SourceRecordRef,DestinationRecordRef);
-        'Customer-CRM Account':
-          AdditionalFieldsWereModified :=
-            UpdateCRMAccountOwnerID(SourceRecordRef,DestinationRecordRef);
+            UpdateCustomerBlocked(SourceRecordRef,DestinationRecordRef);
         'Sales Price-CRM Productpricelevel':
           AdditionalFieldsWereModified :=
             UpdateCRMProductPricelevelAfterTransferRecordFields(SourceRecordRef,DestinationRecordRef);
-        'Contact-CRM Contact':
-          AdditionalFieldsWereModified :=
-            UpdateCRMContactOwnerID(SourceRecordRef,DestinationRecordRef);
         'Currency-CRM Transactioncurrency':
           AdditionalFieldsWereModified :=
             UpdateCRMTransactionCurrencyAfterTransferRecordFields(SourceRecordRef,DestinationRecordRef);
@@ -200,7 +207,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnBeforeInsertRecord)]
-    [Internal]
     PROCEDURE OnBeforeInsertRecord@42(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1000 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -226,7 +232,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterInsertRecord)]
-    [Internal]
     PROCEDURE OnAfterInsertRecord@45(SourceRecordRef@1001 : RecordRef;DestinationRecordRef@1000 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -243,7 +248,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnBeforeModifyRecord)]
-    [Internal]
     PROCEDURE OnBeforeModifyRecord@49(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -253,7 +257,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterModifyRecord)]
-    [Internal]
     PROCEDURE OnAfterModifyRecord@51(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -332,30 +335,6 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateCustomerSalespersonCode@20(SourceRecordRef@1003 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef) : Boolean;
-    VAR
-      Customer@1007 : Record 18;
-      CRMAccount@1006 : Record 5341;
-    BEGIN
-      EXIT(
-        CRMSynchHelper.UpdateSalesPersonCodeIfChanged(
-          SourceRecordRef,DestinationRecordRef,
-          CRMAccount.FIELDNO(OwnerId),CRMAccount.FIELDNO(OwnerIdType),CRMAccount.OwnerIdType::systemuser,
-          Customer.FIELDNO("Salesperson Code")))
-    END;
-
-    LOCAL PROCEDURE UpdateContactSalespersonCode@10(SourceRecordRef@1003 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef) : Boolean;
-    VAR
-      CRMContact@1006 : Record 5342;
-      Contact@1004 : Record 5050;
-    BEGIN
-      EXIT(
-        CRMSynchHelper.UpdateSalesPersonCodeIfChanged(
-          SourceRecordRef,DestinationRecordRef,
-          CRMContact.FIELDNO(OwnerId),CRMContact.FIELDNO(OwnerIdType),CRMContact.OwnerIdType::systemuser,
-          Contact.FIELDNO("Salesperson Code")))
-    END;
-
     LOCAL PROCEDURE UpdateContactParentCompany@12(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1003 : RecordRef);
     VAR
       CRMContact@1008 : Record 5342;
@@ -394,28 +373,6 @@
 
       DestinationFieldRef := DestinationRecordRef.FIELD(SalespersonPurchaser.FIELDNO(Code));
       DestinationFieldRef.VALUE := STRSUBSTNO(NewCodePattern,NewCodeId);
-    END;
-
-    LOCAL PROCEDURE UpdateCRMAccountOwnerID@17(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef) : Boolean;
-    VAR
-      CRMAccount@1006 : Record 5341;
-      Customer@1009 : Record 18;
-    BEGIN
-      EXIT(
-        CRMSynchHelper.UpdateOwnerIfChanged(
-          SourceRecordRef,DestinationRecordRef,Customer.FIELDNO("Salesperson Code"),CRMAccount.FIELDNO(OwnerId),
-          CRMAccount.FIELDNO(OwnerIdType),CRMAccount.OwnerIdType::systemuser))
-    END;
-
-    LOCAL PROCEDURE UpdateCRMContactOwnerID@19(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef) : Boolean;
-    VAR
-      CRMContact@1004 : Record 5342;
-      Contact@1005 : Record 5050;
-    BEGIN
-      EXIT(
-        CRMSynchHelper.UpdateOwnerIfChanged(
-          SourceRecordRef,DestinationRecordRef,Contact.FIELDNO("Salesperson Code"),CRMContact.FIELDNO(OwnerId),
-          CRMContact.FIELDNO(OwnerIdType),CRMContact.OwnerIdType::systemuser))
     END;
 
     LOCAL PROCEDURE UpdateCRMContactParentCustomerId@14(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
@@ -472,6 +429,7 @@
       TypeHelper@1009 : Codeunit 10;
       DestinationFieldRef@1004 : FieldRef;
       AccountId@1012 : GUID;
+      OutOfMapFilter@1001 : Boolean;
     BEGIN
       SourceRecordRef.SETTABLE(SalesInvoiceHeader);
 
@@ -491,7 +449,7 @@
         IF NOT CRMSalesOrderToSalesOrder.GetCoupledCustomer(CRMSalesorder,Customer) THEN BEGIN
           IF NOT CRMSalesOrderToSalesOrder.GetCRMAccountOfCRMSalesOrder(CRMSalesorder,CRMAccount) THEN
             ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
-          IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::"CRM Account",CRMAccount.AccountId) THEN
+          IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::"CRM Account",CRMAccount.AccountId,OutOfMapFilter) THEN
             ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
         END;
         IF Customer."No." <> SalesInvoiceHeader."Sell-to Customer No." THEN
@@ -503,7 +461,7 @@
         Customer.GET(SalesInvoiceHeader."Sell-to Customer No.");
 
         IF NOT CRMIntegrationRecord.FindIDFromRecordID(Customer.RECORDID,AccountId) THEN
-          IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::Customer,Customer.RECORDID) THEN
+          IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::Customer,Customer.RECORDID,OutOfMapFilter) THEN
             ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
         CRMInvoice.CustomerId := AccountId;
         CRMInvoice.CustomerIdType := CRMInvoice.CustomerIdType::account;
@@ -1043,6 +1001,7 @@
     VAR
       CRMIntegrationRecord@1003 : Record 5331;
       Resource@1002 : Record 156;
+      OutOfMapFilter@1001 : Boolean;
     BEGIN
       CLEAR(CRMID);
       CASE SalesInvoiceLine.Type OF
@@ -1052,7 +1011,7 @@
           BEGIN
             Resource.GET(SalesInvoiceLine."No.");
             IF NOT CRMIntegrationRecord.FindIDFromRecordID(Resource.RECORDID,CRMID) THEN BEGIN
-              IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::Resource,Resource.RECORDID) THEN
+              IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::Resource,Resource.RECORDID,OutOfMapFilter) THEN
                 ERROR(CannotSynchProductErr,Resource."No.");
               IF NOT CRMIntegrationRecord.FindIDFromRecordID(Resource.RECORDID,CRMID) THEN
                 ERROR(CannotFindSyncedProductErr);
@@ -1065,10 +1024,11 @@
     VAR
       Item@1000 : Record 27;
       CRMIntegrationRecord@1002 : Record 5331;
+      OutOfMapFilter@1003 : Boolean;
     BEGIN
       Item.GET(ItemNo);
       IF NOT CRMIntegrationRecord.FindIDFromRecordID(Item.RECORDID,CRMID) THEN BEGIN
-        IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::Item,Item.RECORDID) THEN
+        IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::Item,Item.RECORDID,OutOfMapFilter) THEN
           ERROR(CannotSynchProductErr,Item."No.");
         IF NOT CRMIntegrationRecord.FindIDFromRecordID(Item.RECORDID,CRMID) THEN
           ERROR(CannotFindSyncedProductErr);

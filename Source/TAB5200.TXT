@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -129,7 +129,8 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 12  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 13  ;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
                                                    CaptionML=[DEU=Telefonnr.;
                                                               ENU=Phone No.] }
@@ -386,21 +387,28 @@
 
     [External]
     PROCEDURE FullName@1() : Text[100];
+    VAR
+      NewFullName@1000 : Text[100];
+      Handled@1001 : Boolean;
     BEGIN
+      OnBeforeGetFullName(Rec,NewFullName,Handled);
+      IF Handled THEN
+        EXIT(NewFullName);
+
       IF "Middle Name" = '' THEN
         EXIT("First Name" + ' ' + "Last Name");
 
       EXIT("First Name" + ' ' + "Middle Name" + ' ' + "Last Name");
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::Employee,"No.",FieldNumber,ShortcutDimCode);
       MODIFY;
     END;
 
-    [Internal]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -446,6 +454,11 @@
           ERROR(BlockedEmplForJnrlPostingErr,"No.");
         ERROR(BlockedEmplForJnrlErr,"No.")
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetFullName@6(Employee@1000 : Record 5200;VAR NewFullName@1001 : Text[100];VAR Handled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

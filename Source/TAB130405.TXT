@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -80,7 +80,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE Add@1(SourceCALTestLine@1000 : Record 130401;TestRunNo@1003 : Integer);
     BEGIN
       Initialize(TestRunNo,SourceCALTestLine."Test Codeunit",SourceCALTestLine."Function",SourceCALTestLine."Start Time");
@@ -102,7 +101,6 @@
       INSERT;
     END;
 
-    [Internal]
     PROCEDURE Update@6(Success@1000 : Boolean;FinishTime@1001 : DateTime);
     VAR
       Out@1002 : OutStream;

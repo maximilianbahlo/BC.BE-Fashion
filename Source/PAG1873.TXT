@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,7 @@
                            ENU=Reserved Requirement];
                 ToolTipML=[DEU=Legt die Reservierungsmengen in Bedarfsdatensätzen fest.;
                            ENU=Specifies reservation quantities on demand records.];
-                ApplicationArea=#All;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedReq;
                 Visible=ReservedReq <> 0;
@@ -80,7 +80,7 @@
                            ENU=Reserved Receipt];
                 ToolTipML=[DEU=Legt die Reservierungsmengen in Angebotsdatensätzen fest.;
                            ENU=Specifies reservation quantities on supply records.];
-                ApplicationArea=#All;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedRcpt;
                 Visible=ReservedRcpt <> 0;
@@ -104,7 +104,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels auf dem Beleg an, die derzeit reserviert ist.;
                            ENU=Specifies the quantity of the item on the document that is currently reserved.];
-                ApplicationArea=#All;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=CurrentReservedQty;
                 Visible=CurrentReservedQty <> 0;
@@ -125,7 +125,7 @@
                 Name=SubsituteExists;
                 ToolTipML=[DEU=Gibt an, dass ein Ersatzartikel für diesen Artikel vorhanden ist.;
                            ENU=Specifies that a substitute exists for this item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Substitutes Exist";
                 Editable=FALSE }
 

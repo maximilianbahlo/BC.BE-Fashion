@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -90,7 +90,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Qualität des automatischen Zahlungsausgleichs in der Buch.-Blattzeile an.;
                            ENU=Specifies the quality of the automatic payment application on the journal line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Match Confidence";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -150,7 +150,7 @@
                            ENU=Difference from Remaining Amount];
                 ToolTipML=[DEU=Gibt die Differenz zwischen dem Wert im Feld "Auszugsbetrag" im Zahlungsabstimmungsbuch.-Blatt und dem Wert im Feld "Restbetrag nach Buchung" im Fenster "Zahlungsausgleich" an.;
                            ENU=Specifies the difference between the value in the Statement Amount in the Payment Reconciliation Journal field and the value in the Remaining Amount After Posting field in the Payment Application window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=StatementToRemAmtDifference;
                 Visible=FALSE;
@@ -169,7 +169,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die angegebene Transaktion des Bankkontoauszugs mit einem oder mehreren Bank- oder Scheckposten ausgeglichen wurde.;
                            ENU=Specifies whether the transaction on the bank's statement has been applied to one or more bank account or check ledger entries.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applied Entries";
                 Visible=FALSE }
 
@@ -179,7 +179,7 @@
                            ENU=Remaining Amount After Posting];
                 ToolTipML=[DEU=Gibt den Betrag an, der für den offenen Posten noch zu zahlen ist, nachdem Sie die Zahlung im Fenster "Zahlungsabstimmungsbuch.-Blatt" gebucht haben.;
                            ENU=Specifies the amount that remains to be paid for the open entry, after you have posted the payment in the Payment Reconciliation Journal window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=RemainingAmountAfterPosting;
                 Visible=FALSE;

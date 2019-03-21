@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,12 @@
     PageType=Worksheet;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Suchen;
                                 ENU=New,Process,Report,Browse];
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
+             CanManageUsersOnTenant := PermissionManager.CanManageUsersOnTenant(USERSECURITYID);
+           END;
+
     OnOpenPage=VAR
                  User@1000 : Record 2000000120;
                BEGIN
@@ -32,7 +38,6 @@
 
     OnAfterGetRecord=BEGIN
                        FindUsers;
-                       PermissionEditable := ISNULLGUID("App ID");
                      END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -54,13 +59,16 @@
                       ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
                                  ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9803;
-                      RunPageLink=Role ID=FIELD(Role ID);
                       Promoted=Yes;
-                      Enabled=PermissionEditable;
                       PromotedIsBig=Yes;
                       Image=Permission;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PermissionPagesMgt@1000 : Codeunit 9001;
+                               BEGIN
+                                 PermissionPagesMgt.ShowPermissions(Scope,"App ID","Role ID",FALSE);
+                               END;
+                                }
       { 9       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 8       ;1   ;Action    ;
@@ -68,21 +76,22 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Berechtigungssatz kopieren;
                                  ENU=Copy Permission Set];
-                      ToolTipML=[DEU=Dient zum Erstellen einer Kopie des aktuellen Berechtigungssatzes mit einem von Ihnen angegebenen Namen.;
-                                 ENU=Create a copy of the current permission set with a name that you specify.];
+                      ToolTipML=[DEU=Eine Kopie des ausgewählten Berechtigungssatzes mit einem von Ihnen angegebenen Namen erstellen.;
+                                 ENU=Create a copy of the selected permission set with a name that you specify.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Enabled=PermissionEditable;
+                      Enabled=CanManageUsersOnTenant;
                       Image=Copy;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
-                                 PermissionSet@1035 : Record 2000000004;
-                                 CopyPermissionSet@1034 : Report 9802;
+                                 AggregatePermissionSet@1035 : Record 2000000167;
                                BEGIN
-                                 PermissionSet.SETRANGE("Role ID","Role ID");
-                                 CopyPermissionSet.SETTABLEVIEW(PermissionSet);
-                                 CopyPermissionSet.RUNMODAL;
+                                 AggregatePermissionSet.SETRANGE(Scope,Scope);
+                                 AggregatePermissionSet.SETRANGE("App ID","App ID");
+                                 AggregatePermissionSet.SETRANGE("Role ID","Role ID");
 
-                                 IF GET(Scope::System,"App ID",CopyPermissionSet.GetRoleId) THEN;
+                                 REPORT.RUNMODAL(REPORT::"Copy Permission Set",TRUE,TRUE,AggregatePermissionSet);
                                END;
                                 }
       { 7       ;1   ;Action    ;
@@ -189,8 +198,10 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt ein Profil an. Das Profil bestimmt das Layout der Homepage.;
-                           ENU=Specifies a profile. The profile determines the layout of the home page.];
+                CaptionML=[DEU=Berechtigungssatz;
+                           ENU=Permission Set];
+                ToolTipML=[DEU=Gibt den Berechtigungssatz an.;
+                           ENU=Specifies the permission set.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Role ID" }
 
@@ -205,9 +216,9 @@
                            ENU=Extension ID];
                 ToolTipML=[DEU=Gibt den eindeutigen Bezeichner für die Erweiterung an. Wenn kein Wert angegeben ist, wird ein eindeutiger Bezeichner generiert.;
                            ENU=Specifies the unique identifier for the extension. A unique identifier will be generated if a value is not provided.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="App ID";
-                Visible=False }
+                Visible=FALSE }
 
     { 29  ;2   ;Field     ;
                 CaptionML=[DEU=Erweiterungsname;
@@ -369,13 +380,13 @@
       Company@1006 : Record 2000000006;
       PermissionPagesMgt@1009 : Codeunit 9001;
       UserSecurityIDArr@1005 : ARRAY [10] OF GUID;
+      AllUsersHavePermission@1004 : Boolean;
+      CanManageUsersOnTenant@1003 : Boolean;
+      NoOfRecords@1002 : Integer;
       SelectedCompany@1007 : Text[30];
       ShowDomainName@1008 : Boolean;
       UserNameCode@1000 : ARRAY [10] OF Code[50];
       UserHasPermissionSet@1001 : ARRAY [10] OF Boolean;
-      AllUsersHavePermission@1004 : Boolean;
-      NoOfRecords@1002 : Integer;
-      PermissionEditable@1003 : Boolean;
 
     LOCAL PROCEDURE FindUsers@5();
     VAR

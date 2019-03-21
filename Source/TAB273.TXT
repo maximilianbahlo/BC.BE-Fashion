@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -287,7 +287,8 @@
       MustHaveValueQst@1015 : TextConst 'DEU=Das Bankkonto muss einen Wert in %1 aufweisen. Möchten Sie die Bankkontokarte öffnen?;ENU=The bank account must have a value in %1. Do you want to open the bank account card?';
       NoTransactionsImportedMsg@1013 : TextConst 'DEU=Es wurden keine Banktransaktionen importiert.;ENU=No bank transactions were imported.';
 
-    LOCAL PROCEDURE CreateDim@22(Type1@1000 : Integer;No1@1001 : Code[20]);
+    [External]
+    PROCEDURE CreateDim@22(Type1@1000 : Integer;No1@1001 : Code[20]);
     VAR
       SourceCodeSetup@1010 : Record 242;
       TableID@1011 : ARRAY [10] OF Integer;
@@ -334,7 +335,7 @@
       MatchBankRecLines.MatchSingle(Rec,DateRange);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ImportBankStatement@6();
     VAR
       DataExch@1001 : Record 1220;
@@ -346,7 +347,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@7(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@7(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     VAR
       DimMgt@1002 : Codeunit 408;
       OldDimSetID@1003 : Integer;
@@ -419,7 +421,6 @@
       OpenWorksheet(BankAccReconciliation);
     END;
 
-    [Internal]
     PROCEDURE ImportAndProcessToNewStatement@8();
     VAR
       BankAccount@1000 : Record 270;
@@ -466,7 +467,6 @@
       COMMIT;
     END;
 
-    [Internal]
     PROCEDURE ImportStatement@13(VAR BankAccReconciliation@1000 : Record 273;DataExch@1002 : Record 1220) : Boolean;
     VAR
       ProcessBankAccRecLines@1001 : Codeunit 1248;
@@ -676,7 +676,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR BankAccReconciliation@1000 : Record 273;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR BankAccReconciliation@1000 : Record 273;VAR FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

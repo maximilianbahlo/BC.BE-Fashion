@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -64,7 +64,7 @@
                                  ENU=Item Invoice &Lines];
                       ToolTipML=[DEU="Zeigt gebuchte Verkaufsrechnungszeilen für den Artikel an. ";
                                  ENU="View posted sales invoice lines for the item. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Image=ItemInvoice;
                       OnAction=BEGIN
                                  TESTFIELD(Type,Type::Item);
@@ -95,7 +95,7 @@
                                  ENU=&Undo Shipment];
                       ToolTipML=[DEU=Entfernen Sie die Position aus der Lieferung. Dies ist hilfreich für das Vornehmen von Korrekturen, da die Position nicht gelöscht wird. Sie können Änderungen vornehmen und sie erneut buchen.;
                                  ENU=Withdraw the line from the shipment. This is useful for making corrections, because the line is not deleted. You can make changes and post it again.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Image=UndoShipment;
                       OnAction=BEGIN
                                  UndoServShptPosting;
@@ -118,7 +118,7 @@
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;

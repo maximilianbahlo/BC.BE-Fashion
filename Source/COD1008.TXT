@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,55 +16,13 @@
   {
     VAR
       JobLedgEntry@1000 : Record 169;
+      JobLedgEntry2@1003 : Record 169;
       JobPlanningLine@1001 : Record 1003;
-      ResUsageCostAmountLCY@1050 : Decimal;
-      ResUsagePriceAmountLCY@1049 : Decimal;
-      ResSaleCostAmountLCY@1048 : Decimal;
-      ResSalePriceAmountLCY@1047 : Decimal;
-      ResSchCostAmountLCY@1046 : Decimal;
-      ResSchPriceAmountLCY@1045 : Decimal;
-      ResContCostAmountLCY@1044 : Decimal;
-      ResContPriceAmountLCY@1043 : Decimal;
-      ItemUsageCostAmountLCY@1042 : Decimal;
-      ItemUsagePriceAmountLCY@1041 : Decimal;
-      ItemSaleCostAmountLCY@1040 : Decimal;
-      ItemSalePriceAmountLCY@1039 : Decimal;
-      ItemSchCostAmountLCY@1038 : Decimal;
-      ItemSchPriceAmountLCY@1037 : Decimal;
-      ItemContCostAmountLCY@1036 : Decimal;
-      ItemContPriceAmountLCY@1035 : Decimal;
-      GLUsageCostAmountLCY@1034 : Decimal;
-      GLUsagePriceAmountLCY@1033 : Decimal;
-      GLSaleCostAmountLCY@1032 : Decimal;
-      GLSalePriceAmountLCY@1031 : Decimal;
-      GLSchCostAmountLCY@1030 : Decimal;
-      GLSchPriceAmountLCY@1029 : Decimal;
-      GLContCostAmountLCY@1028 : Decimal;
-      GLContPriceAmountLCY@1027 : Decimal;
-      ResUsageCostAmount@1026 : Decimal;
-      ResUsagePriceAmount@1025 : Decimal;
-      ResSaleCostAmount@1024 : Decimal;
-      ResSalePriceAmount@1023 : Decimal;
-      ResSchCostAmount@1022 : Decimal;
-      ResSchPriceAmount@1021 : Decimal;
-      ResContCostAmount@1020 : Decimal;
-      ResContPriceAmount@1019 : Decimal;
-      ItemUsageCostAmount@1018 : Decimal;
-      ItemUsagePriceAmount@1017 : Decimal;
-      ItemSaleCostAmount@1016 : Decimal;
-      ItemSalePriceAmount@1015 : Decimal;
-      ItemSchCostAmount@1014 : Decimal;
-      ItemSchPriceAmount@1013 : Decimal;
-      ItemContCostAmount@1012 : Decimal;
-      ItemContPriceAmount@1011 : Decimal;
-      GLUsageCostAmount@1010 : Decimal;
-      GLUsagePriceAmount@1009 : Decimal;
-      GLSaleCostAmount@1008 : Decimal;
-      GLSalePriceAmount@1007 : Decimal;
-      GLSchCostAmount@1006 : Decimal;
-      GLSchPriceAmount@1005 : Decimal;
-      GLContCostAmount@1004 : Decimal;
-      GLContPriceAmount@1003 : Decimal;
+      JobPlanningLine2@1004 : Record 1003;
+      AmountType@1052 : 'TotalCostLCY,LineAmountLCY,TotalCost,LineAmount';
+      PlanLineType@1054 : 'Schedule,Contract';
+      JobLedgAmounts@1002 : ARRAY [10,4,4] OF Decimal;
+      JobPlanAmounts@1051 : ARRAY [10,4,4] OF Decimal;
       Text000@1053 : TextConst 'DEU=Budgetpreis,Verbrauchspreis,Fakturierbarer Preis,Fakt. Preis,EP Budget,EP Verbrauch,Fakturierbare Kosten,EP fakt.,DB Budget,DB Verbrauch,Fakturierbarer Gewinn,DB fakt.;ENU=Budget Price,Usage Price,Billable Price,Inv. Price,Budget Cost,Usage Cost,Billable Cost,Inv. Cost,Budget Profit,Usage Profit,Billable Profit,Inv. Profit';
 
     [External]
@@ -237,187 +195,100 @@
     [External]
     PROCEDURE CalculateAmounts@5();
     BEGIN
-      WITH JobLedgEntry DO BEGIN
-        IF FIND('-') THEN
-          REPEAT
-            IF "Entry Type" = "Entry Type"::Usage THEN BEGIN
-              IF Type = Type::Resource THEN BEGIN
-                ResUsageCostAmountLCY := ResUsageCostAmountLCY + "Total Cost (LCY)";
-                ResUsagePriceAmountLCY := ResUsagePriceAmountLCY + "Line Amount (LCY)";
-                ResUsageCostAmount := ResUsageCostAmount + "Total Cost";
-                ResUsagePriceAmount := ResUsagePriceAmount + "Line Amount";
-              END;
-              IF Type = Type::Item THEN BEGIN
-                ItemUsageCostAmountLCY := ItemUsageCostAmountLCY + "Total Cost (LCY)";
-                ItemUsagePriceAmountLCY := ItemUsagePriceAmountLCY + "Line Amount (LCY)";
-                ItemUsageCostAmount := ItemUsageCostAmount + "Total Cost";
-                ItemUsagePriceAmount := ItemUsagePriceAmount + "Line Amount";
-              END;
-              IF Type = Type::"G/L Account" THEN BEGIN
-                GLUsageCostAmountLCY := GLUsageCostAmountLCY + "Total Cost (LCY)";
-                GLUsagePriceAmountLCY := GLUsagePriceAmountLCY + "Line Amount (LCY)";
-                GLUsageCostAmount := GLUsageCostAmount + "Total Cost";
-                GLUsagePriceAmount := GLUsagePriceAmount + "Line Amount";
-              END;
-            END;
-            IF "Entry Type" = "Entry Type"::Sale THEN BEGIN
-              IF Type = Type::Resource THEN BEGIN
-                ResSaleCostAmountLCY := ResSaleCostAmountLCY + "Total Cost (LCY)";
-                ResSalePriceAmountLCY := ResSalePriceAmountLCY + "Line Amount (LCY)";
-                ResSaleCostAmount := ResSaleCostAmount + "Total Cost";
-                ResSalePriceAmount := ResSalePriceAmount + "Line Amount";
-              END;
-              IF Type = Type::Item THEN BEGIN
-                ItemSaleCostAmountLCY := ItemSaleCostAmountLCY + "Total Cost (LCY)";
-                ItemSalePriceAmountLCY := ItemSalePriceAmountLCY + "Line Amount (LCY)";
-                ItemSaleCostAmount := ItemSaleCostAmount + "Total Cost";
-                ItemSalePriceAmount := ItemSalePriceAmount + "Line Amount";
-              END;
-              IF Type = Type::"G/L Account" THEN BEGIN
-                GLSaleCostAmountLCY := GLSaleCostAmountLCY + "Total Cost (LCY)";
-                GLSalePriceAmountLCY := GLSalePriceAmountLCY + "Line Amount (LCY)";
-                GLSaleCostAmount := GLSaleCostAmount + "Total Cost";
-                GLSalePriceAmount := GLSalePriceAmount + "Line Amount";
-              END;
-            END;
-          UNTIL NEXT = 0;
-      END;
+      CalcJobLedgAmounts(JobLedgEntry."Entry Type"::Usage,JobLedgEntry.Type::Resource);
+      CalcJobLedgAmounts(JobLedgEntry."Entry Type"::Usage,JobLedgEntry.Type::Item);
+      CalcJobLedgAmounts(JobLedgEntry."Entry Type"::Usage,JobLedgEntry.Type::"G/L Account");
+      CalcJobLedgAmounts(JobLedgEntry."Entry Type"::Sale,JobLedgEntry.Type::Resource);
+      CalcJobLedgAmounts(JobLedgEntry."Entry Type"::Sale,JobLedgEntry.Type::Item);
+      CalcJobLedgAmounts(JobLedgEntry."Entry Type"::Sale,JobLedgEntry.Type::"G/L Account");
 
-      WITH JobPlanningLine DO BEGIN
-        IF FIND('-') THEN
-          REPEAT
-            IF "Schedule Line" THEN BEGIN
-              IF Type = Type::Resource THEN BEGIN
-                ResSchCostAmountLCY := ResSchCostAmountLCY + "Total Cost (LCY)";
-                ResSchPriceAmountLCY := ResSchPriceAmountLCY + "Line Amount (LCY)";
-                ResSchCostAmount := ResSchCostAmount + "Total Cost";
-                ResSchPriceAmount := ResSchPriceAmount + "Line Amount";
-              END;
-              IF Type = Type::Item THEN BEGIN
-                ItemSchCostAmountLCY := ItemSchCostAmountLCY + "Total Cost (LCY)";
-                ItemSchPriceAmountLCY := ItemSchPriceAmountLCY + "Line Amount (LCY)";
-                ItemSchCostAmount := ItemSchCostAmount + "Total Cost";
-                ItemSchPriceAmount := ItemSchPriceAmount + "Line Amount";
-              END;
-              IF Type = Type::"G/L Account" THEN BEGIN
-                GLSchCostAmountLCY := GLSchCostAmountLCY + "Total Cost (LCY)";
-                GLSchPriceAmountLCY := GLSchPriceAmountLCY + "Line Amount (LCY)";
-                GLSchCostAmount := GLSchCostAmount + "Total Cost";
-                GLSchPriceAmount := GLSchPriceAmount + "Line Amount";
-              END;
-            END;
-            IF "Contract Line" THEN BEGIN
-              IF Type = Type::Resource THEN BEGIN
-                ResContCostAmountLCY := ResContCostAmountLCY + "Total Cost (LCY)";
-                ResContPriceAmountLCY := ResContPriceAmountLCY + "Line Amount (LCY)";
-                ResContCostAmount := ResContCostAmount + "Total Cost";
-                ResContPriceAmount := ResContPriceAmount + "Line Amount";
-              END;
-              IF Type = Type::Item THEN BEGIN
-                ItemContCostAmountLCY := ItemContCostAmountLCY + "Total Cost (LCY)";
-                ItemContPriceAmountLCY := ItemContPriceAmountLCY + "Line Amount (LCY)";
-                ItemContCostAmount := ItemContCostAmount + "Total Cost";
-                ItemContPriceAmount := ItemContPriceAmount + "Line Amount";
-              END;
-              IF Type = Type::"G/L Account" THEN BEGIN
-                GLContCostAmountLCY := GLContCostAmountLCY + "Total Cost (LCY)";
-                GLContPriceAmountLCY := GLContPriceAmountLCY + "Line Amount (LCY)";
-                GLContCostAmount := GLContCostAmount + "Total Cost";
-                GLContPriceAmount := GLContPriceAmount + "Line Amount";
-              END;
-            END;
-          UNTIL NEXT = 0;
+      CalcJobPlanAmounts(PlanLineType::Contract,JobPlanningLine.Type::Resource);
+      CalcJobPlanAmounts(PlanLineType::Contract,JobPlanningLine.Type::Item);
+      CalcJobPlanAmounts(PlanLineType::Contract,JobPlanningLine.Type::"G/L Account");
+      CalcJobPlanAmounts(PlanLineType::Schedule,JobPlanningLine.Type::Resource);
+      CalcJobPlanAmounts(PlanLineType::Schedule,JobPlanningLine.Type::Item);
+      CalcJobPlanAmounts(PlanLineType::Schedule,JobPlanningLine.Type::"G/L Account");
+    END;
+
+    LOCAL PROCEDURE CalcJobLedgAmounts@16(EntryTypeParm@1000 : Option;TypeParm@1001 : Option);
+    BEGIN
+      JobLedgEntry2.COPY(JobLedgEntry);
+      WITH JobLedgEntry2 DO BEGIN
+        SETRANGE("Entry Type",EntryTypeParm);
+        SETRANGE(Type,TypeParm);
+        CALCSUMS("Total Cost (LCY)","Line Amount (LCY)","Total Cost","Line Amount");
+        JobLedgAmounts[1 + EntryTypeParm,1 + TypeParm,1 + AmountType::TotalCostLCY] := "Total Cost (LCY)";
+        JobLedgAmounts[1 + EntryTypeParm,1 + TypeParm,1 + AmountType::LineAmountLCY] := "Line Amount (LCY)";
+        JobLedgAmounts[1 + EntryTypeParm,1 + TypeParm,1 + AmountType::TotalCost] := "Total Cost";
+        JobLedgAmounts[1 + EntryTypeParm,1 + TypeParm,1 + AmountType::LineAmount] := "Line Amount";
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcJobPlanAmounts@20(PlanLineTypeParm@1000 : Option;TypeParm@1001 : Option);
+    BEGIN
+      JobPlanningLine2.COPY(JobPlanningLine);
+      WITH JobPlanningLine2 DO BEGIN
+        SETRANGE("Schedule Line");
+        SETRANGE("Contract Line");
+        IF PlanLineTypeParm = PlanLineType::Schedule THEN
+          SETRANGE("Schedule Line",TRUE)
+        ELSE
+          SETRANGE("Contract Line",TRUE);
+        SETRANGE(Type,TypeParm);
+        CALCSUMS("Total Cost (LCY)","Line Amount (LCY)","Total Cost","Line Amount");
+        JobPlanAmounts[1 + PlanLineTypeParm,1 + TypeParm,1 + AmountType::TotalCostLCY] := "Total Cost (LCY)";
+        JobPlanAmounts[1 + PlanLineTypeParm,1 + TypeParm,1 + AmountType::LineAmountLCY] := "Line Amount (LCY)";
+        JobPlanAmounts[1 + PlanLineTypeParm,1 + TypeParm,1 + AmountType::TotalCost] := "Total Cost";
+        JobPlanAmounts[1 + PlanLineTypeParm,1 + TypeParm,1 + AmountType::LineAmount] := "Line Amount";
       END;
     END;
 
     [External]
     PROCEDURE GetLCYCostAmounts@2(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
-      Amt[1] := ResSchCostAmountLCY;
-      Amt[2] := ItemSchCostAmountLCY;
-      Amt[3] := GLSchCostAmountLCY;
-      Amt[4] := Amt[1] + Amt[2] + Amt[3];
-      Amt[5] := ResUsageCostAmountLCY;
-      Amt[6] := ItemUsageCostAmountLCY;
-      Amt[7] := GLUsageCostAmountLCY;
-      Amt[8] := Amt[5] + Amt[6] + Amt[7];
-      Amt[9] := ResContCostAmountLCY;
-      Amt[10] := ItemContCostAmountLCY;
-      Amt[11] := GLContCostAmountLCY;
-      Amt[12] := Amt[9] + Amt[10] + Amt[11];
-      Amt[13] := -ResSaleCostAmountLCY;
-      Amt[14] := -ItemSaleCostAmountLCY;
-      Amt[15] := -GLSaleCostAmountLCY;
-      Amt[16] := Amt[13] + Amt[14] + Amt[15];
+      GetArrayAmounts(Amt,AmountType::TotalCostLCY);
     END;
 
     [External]
     PROCEDURE GetCostAmounts@6(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
-      Amt[1] := ResSchCostAmount;
-      Amt[2] := ItemSchCostAmount;
-      Amt[3] := GLSchCostAmount;
-      Amt[4] := Amt[1] + Amt[2] + Amt[3];
-      Amt[5] := ResUsageCostAmount;
-      Amt[6] := ItemUsageCostAmount;
-      Amt[7] := GLUsageCostAmount;
-      Amt[8] := Amt[5] + Amt[6] + Amt[7];
-      Amt[9] := ResContCostAmount;
-      Amt[10] := ItemContCostAmount;
-      Amt[11] := GLContCostAmount;
-      Amt[12] := Amt[9] + Amt[10] + Amt[11];
-      Amt[13] := -ResSaleCostAmount;
-      Amt[14] := -ItemSaleCostAmount;
-      Amt[15] := -GLSaleCostAmount;
-      Amt[16] := Amt[13] + Amt[14] + Amt[15];
+      GetArrayAmounts(Amt,AmountType::TotalCost);
     END;
 
     [External]
     PROCEDURE GetLCYPriceAmounts@4(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
-      Amt[1] := ResSchPriceAmountLCY;
-      Amt[2] := ItemSchPriceAmountLCY;
-      Amt[3] := GLSchPriceAmountLCY;
-      Amt[4] := Amt[1] + Amt[2] + Amt[3];
-      Amt[5] := ResUsagePriceAmountLCY;
-      Amt[6] := ItemUsagePriceAmountLCY;
-      Amt[7] := GLUsagePriceAmountLCY;
-      Amt[8] := Amt[5] + Amt[6] + Amt[7];
-      Amt[9] := ResContPriceAmountLCY;
-      Amt[10] := ItemContPriceAmountLCY;
-      Amt[11] := GLContPriceAmountLCY;
-      Amt[12] := Amt[9] + Amt[10] + Amt[11];
-      Amt[13] := -ResSalePriceAmountLCY;
-      Amt[14] := -ItemSalePriceAmountLCY;
-      Amt[15] := -GLSalePriceAmountLCY;
-      Amt[16] := Amt[13] + Amt[14] + Amt[15];
+      GetArrayAmounts(Amt,AmountType::LineAmountLCY);
     END;
 
     [External]
     PROCEDURE GetPriceAmounts@7(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
-      Amt[1] := ResSchPriceAmount;
-      Amt[2] := ItemSchPriceAmount;
-      Amt[3] := GLSchPriceAmount;
+      GetArrayAmounts(Amt,AmountType::LineAmount);
+    END;
+
+    LOCAL PROCEDURE GetArrayAmounts@23(VAR Amt@1000 : ARRAY [16] OF Decimal;AmountTypeParm@1001 : Option);
+    BEGIN
+      Amt[1] := JobPlanAmounts[1 + PlanLineType::Schedule,1 + JobPlanningLine.Type::Resource,1 + AmountTypeParm];
+      Amt[2] := JobPlanAmounts[1 + PlanLineType::Schedule,1 + JobPlanningLine.Type::Item,1 + AmountTypeParm];
+      Amt[3] := JobPlanAmounts[1 + PlanLineType::Schedule,1 + JobPlanningLine.Type::"G/L Account",1 + AmountTypeParm];
       Amt[4] := Amt[1] + Amt[2] + Amt[3];
-      Amt[5] := ResUsagePriceAmount;
-      Amt[6] := ItemUsagePriceAmount;
-      Amt[7] := GLUsagePriceAmount;
+      Amt[5] := JobLedgAmounts[1 + JobLedgEntry."Entry Type"::Usage,1 + JobLedgEntry.Type::Resource,1 + AmountTypeParm];
+      Amt[6] := JobLedgAmounts[1 + JobLedgEntry."Entry Type"::Usage,1 + JobLedgEntry.Type::Item,1 + AmountTypeParm];
+      Amt[7] := JobLedgAmounts[1 + JobLedgEntry."Entry Type"::Usage,1 + JobLedgEntry.Type::"G/L Account",1 + AmountTypeParm];
       Amt[8] := Amt[5] + Amt[6] + Amt[7];
-      Amt[9] := ResContPriceAmount;
-      Amt[10] := ItemContPriceAmount;
-      Amt[11] := GLContPriceAmount;
+      Amt[9] := JobPlanAmounts[1 + PlanLineType::Contract,1 + JobPlanningLine.Type::Resource,1 + AmountTypeParm];
+      Amt[10] := JobPlanAmounts[1 + PlanLineType::Contract,1 + JobPlanningLine.Type::Item,1 + AmountTypeParm];
+      Amt[11] := JobPlanAmounts[1 + PlanLineType::Contract,1 + JobPlanningLine.Type::"G/L Account",1 + AmountTypeParm];
       Amt[12] := Amt[9] + Amt[10] + Amt[11];
-      Amt[13] := -ResSalePriceAmount;
-      Amt[14] := -ItemSalePriceAmount;
-      Amt[15] := -GLSalePriceAmount;
+      Amt[13] := -JobLedgAmounts[1 + JobLedgEntry."Entry Type"::Sale,1 + JobLedgEntry.Type::Resource,1 + AmountTypeParm];
+      Amt[14] := -JobLedgAmounts[1 + JobLedgEntry."Entry Type"::Sale,1 + JobLedgEntry.Type::Item,1 + AmountTypeParm];
+      Amt[15] := -JobLedgAmounts[1 + JobLedgEntry."Entry Type"::Sale,1 + JobLedgEntry.Type::"G/L Account",1 + AmountTypeParm];
       Amt[16] := Amt[13] + Amt[14] + Amt[15];
     END;
 
     [External]
-    PROCEDURE ShowPlanningLine@3(Showfield@1003 : Integer;JobType@1001 : ' ,Resource,Item,GL';Schedule@1000 : Boolean);
-    VAR
-      PlanningList@1002 : Page 1007;
+    PROCEDURE ShowPlanningLine@3(JobType@1001 : ' ,Resource,Item,GL';Schedule@1000 : Boolean);
     BEGIN
       WITH JobPlanningLine DO BEGIN
         FILTERGROUP(2);
@@ -431,16 +302,12 @@
         ELSE
           SETRANGE("Contract Line",TRUE);
         FILTERGROUP(0);
-        PlanningList.SETTABLEVIEW(JobPlanningLine);
-        PlanningList.SetActiveField(Showfield);
-        PlanningList.RUN;
+        PAGE.RUN(PAGE::"Job Planning Lines",JobPlanningLine);
       END;
     END;
 
     [External]
-    PROCEDURE ShowLedgEntry@9(Showfield@1003 : Integer;JobType@1001 : ' ,Resource,Item,GL';Usage@1000 : Boolean);
-    VAR
-      JobLedgEntryList@1002 : Page 92;
+    PROCEDURE ShowLedgEntry@9(JobType@1001 : ' ,Resource,Item,GL';Usage@1000 : Boolean);
     BEGIN
       JobLedgEntry.SETRANGE(Type);
       IF Usage THEN
@@ -449,9 +316,7 @@
         JobLedgEntry.SETRANGE("Entry Type",JobLedgEntry."Entry Type"::Sale);
       IF JobType > 0 THEN
         JobLedgEntry.SETRANGE(Type,JobType - 1);
-      JobLedgEntryList.SETTABLEVIEW(JobLedgEntry);
-      JobLedgEntryList.SetActiveField(Showfield);
-      JobLedgEntryList.RUN;
+      PAGE.RUN(PAGE::"Job Ledger Entries",JobLedgEntry);
     END;
 
     [External]

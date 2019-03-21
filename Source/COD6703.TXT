@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -73,7 +73,6 @@
       GetRequestParameters(ExchangeSync);
     END;
 
-    [Internal]
     PROCEDURE SyncRecords@1(VAR ExchangeSync@1000 : Record 6700;FullSync@1001 : Boolean);
     BEGIN
       SkipDateFilters := FullSync;
@@ -124,9 +123,10 @@
               Contact.MODIFY(TRUE);
             END
           END ELSE BEGIN
-            O365ContactSyncHelper.TransferExchangeContactToNavContact(LocalContact,Contact,ExchangeSync);
             Contact."No." := '';
+            Contact.Type := Contact.Type::Person;
             Contact.INSERT(TRUE);
+            O365ContactSyncHelper.TransferExchangeContactToNavContact(LocalContact,Contact,ExchangeSync);
           END;
         UNTIL (LocalContact.NEXT = 0)
     END;

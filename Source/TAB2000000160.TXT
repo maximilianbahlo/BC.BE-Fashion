@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.04.18;
+    Date=13.11.18;
     Time=12:00:00;
     Version List=;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=NAV-App;
                ENU=NAV App];
   }
@@ -76,6 +77,16 @@
                                                               ENU=Tenant ID] }
     { 29  ;   ;Show My Code        ;Boolean       ;CaptionML=[DEU=Meinen Code anzeigen;
                                                               ENU=Show My Code] }
+    { 30  ;   ;Scope               ;Integer       ;CaptionML=[DEU=Bereich;
+                                                              ENU=Scope] }
+    { 31  ;   ;Tenant Visible      ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("NAV App Extra"."Tenant Visible" WHERE (Package ID=FIELD(Package ID)));
+                                                   CaptionML=[DEU=Tenant sichtbar;
+                                                              ENU=Tenant Visible] }
+    { 32  ;   ;PerTenant Or Installed;Boolean     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("NAV App Extra"."PerTenant Or Installed" WHERE (Package ID=FIELD(Package ID)));
+                                                   CaptionML=[DEU=PerTenant oder Installiert;
+                                                              ENU=PerTenant Or Installed] }
   }
   KEYS
   {

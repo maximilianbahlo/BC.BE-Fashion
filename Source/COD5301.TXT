@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,12 +24,11 @@
       OSynchSetupDetail@1009 : Record 5310;
       GlobalRecordIDBuffer@1014 : TEMPORARY Record 5302;
       SortedEntitiesBuffer@1020 : TEMPORARY Record 5306;
-      Field@1012 : Record 2000000041;
       OSynchSetupMgt@1001 : Codeunit 5300;
       OSynchTypeConversion@1013 : Codeunit 5302;
       OSynchOutlookMgt@1018 : Codeunit 5304;
       OSynchProcessLine@1023 : Codeunit 5305;
-      XMLWriter@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
+      XMLWriter@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
       Text001@1010 : TextConst '@@@=%1 - product name;DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten nicht aus %1 abgerufen werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data could not be obtained from %1. Try again later and if the problem persists contact your system administrator.';
       Text002@1011 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten aus Microsoft Outlook nicht verarbeitet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data from Microsoft Outlook cannot be processed. Try again later and if the problem persists contact your system administrator.';
       Text003@1016 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Korrelation für das %1-Feld der %2-Einheit nicht gefunden wurde. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden  Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the correlation for the %1 field of the %2 entity cannot be found. Try again later and if the problem persists contact your system administrator.';
@@ -39,7 +38,6 @@
       Text009@1015 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Korrelation für das %1-Feld der %2-Sammlung in der %3-Einheit nicht gefunden wurde. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden  Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the correlation for the %1 field of the %2 collection in the %3 entity cannot be found. Try again later and if the problem persists contact your system administrator.';
       Text010@1003 : TextConst '@@@=%2 - product name;DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten für die %1-Einheit nicht aus %2 abgerufen werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data could not be obtained from %2 for the %1 entity. Try again later and if the problem persists contact your system administrator.';
 
-    [Internal]
     PROCEDURE StartSynchronization@25(UserID@1000 : Code[50];VAR XMLMessage@1002 : Text;SynchronizeAll@1004 : Boolean);
     VAR
       SynchStartTime@1003 : DateTime;
@@ -82,13 +80,12 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CollectConflictedEntities@11(UserID@1002 : Code[50];VAR XMLMessage@1006 : Text);
     VAR
       EntityRecRef@1010 : RecordRef;
       TempEntityRecRef@1011 : RecordRef;
       EntityRecID@1007 : RecordID;
-      XmlTextReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      XmlTextReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
       SynchEntityCode@1009 : Code[10];
       Container@1005 : Text;
       TagName@1003 : Text[80];
@@ -196,7 +193,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CollectNavisionChanges@4(UserID@1000 : Code[50];SynchronizeAll@1001 : Boolean;SynchStartTime@1002 : DateTime);
     BEGIN
       IF NOT SortedEntitiesBuffer.FINDSET THEN
@@ -641,7 +637,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE ProcessRenamedRecords@16(UserID@1010 : Code[50]);
     VAR
       ChangeLogEntry@1001 : Record 405;
@@ -730,7 +725,6 @@
         COMMIT;
     END;
 
-    [Internal]
     PROCEDURE ProcessDeletedRecords@21(UserID@1003 : Code[50]);
     VAR
       ChangeLogEntry@1001 : Record 405;
@@ -870,7 +864,7 @@
       OSynchField1@1015 : Record 5304;
       TempOSynchField@1009 : TEMPORARY Record 5304;
       OSynchOptionCorrel@1007 : Record 5307;
-      TempBLOBStore@1004 : TEMPORARY Record 2000000001;
+      TempBlob@1003 : Record 99008535;
       RelatedRecRef@1002 : RecordRef;
       DateTimeRecRef@1014 : RecordRef;
       FieldRef@1001 : FieldRef;
@@ -922,10 +916,7 @@
             XMLWriter.WriteAttribute('Name',TempOSynchField."Outlook Property");
 
             IF FieldValueDefined THEN
-              // EVALUATE(Field.Type,FORMAT(FieldRef.TYPE));
-
               CASE FORMAT(FieldRef.TYPE) OF
-                // Field.Type::Time:
                 'Time':
                   BEGIN
                     TempDate := 01014501D;
@@ -952,7 +943,6 @@
                       TempDateTime := CREATEDATETIME(TempDate,DT2TIME(TempDateTime));
                     XMLWriter.WriteElementTextContent(OSynchTypeConversion.SetDateTimeFormat(TempDateTime));
                   END;
-                // Field.Type::Date:
                 'Date':
                   BEGIN
                     TempTime := 000000T;
@@ -979,19 +969,17 @@
                       TempDateTime := CREATEDATETIME(TempDate,DT2TIME(TempDateTime));
                     XMLWriter.WriteElementTextContent(OSynchTypeConversion.SetDateTimeFormat(TempDateTime));
                   END;
-                // Field.Type::BLOB:
                 'BLOB':
                   BEGIN
                     CLEAR(InStrm);
                     FieldRef.CALCFIELD;
-                    TempBLOBStore."BLOB Reference" := FieldRef.VALUE;
-                    TempBLOBStore.CALCFIELDS("BLOB Reference");
-                    IF TempBLOBStore."BLOB Reference".HASVALUE THEN BEGIN
-                      TempBLOBStore."BLOB Reference".CREATEINSTREAM(InStrm);
+                    TempBlob.Blob := FieldRef.VALUE;
+                    TempBlob.CALCFIELDS(Blob);
+                    IF TempBlob.Blob.HASVALUE THEN BEGIN
+                      TempBlob.Blob.CREATEINSTREAM(InStrm);
                       XMLWriter.WriteStreamData(InStrm);
                     END;
                   END;
-                // Field.Type::Option:
                 'Option':
                   BEGIN
                     OSynchOptionCorrel.RESET;
@@ -1074,7 +1062,6 @@
       TempCollectionElementRecRef.CLOSE;
     END;
 
-    [Internal]
     PROCEDURE CheckSynchFieldCondition@12(SynchRecRef@1000 : RecordRef;VAR OSynchField1@1005 : Record 5304) : Boolean;
     VAR
       OSynchFilter1@1006 : Record 5303;
@@ -1097,7 +1084,6 @@
       EXIT(NOT SynchRecRef1.ISEMPTY);
     END;
 
-    [Internal]
     PROCEDURE CheckDeletedRecFilterCondition@20(VAR TempDeletedChangeLogEntry@1000 : Record 405;VAR OSynchFilterIn@1003 : Record 5303) IsMatched : Boolean;
     VAR
       ChangeLogEntry@1002 : Record 405;
@@ -1252,8 +1238,7 @@
       TempRecRef.CLOSE;
     END;
 
-    [Internal]
-    PROCEDURE WriteLinkedOutlookEntryID@35(UserID@1003 : Code[50];RecID@1000 : RecordID;VAR XMLTextWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter");
+    PROCEDURE WriteLinkedOutlookEntryID@35(UserID@1003 : Code[50];RecID@1000 : RecordID;VAR XMLTextWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter");
     VAR
       EntryIDContainer@1004 : Text;
     BEGIN
@@ -1292,7 +1277,6 @@
       TempChangeLogEntry.RESET;
     END;
 
-    [Internal]
     PROCEDURE ObtainRecordID@18(TempChangeLogEntry@1000 : Record 405;VAR RecID@1001 : RecordID);
     VAR
       TempDeletedRecordRef@1004 : RecordRef;
@@ -1359,30 +1343,19 @@
     VAR
       FromField@1004 : FieldRef;
       ToField@1003 : FieldRef;
-      RecIDFrom@1005 : RecordID;
-      RecIDTo@1006 : RecordID;
       Counter@1002 : Integer;
     BEGIN
-      EVALUATE(RecIDFrom,FORMAT(FromRec.RECORDID));
-      EVALUATE(RecIDTo,FORMAT(ToRec.RECORDID));
-      IF RecIDFrom.TABLENO <> RecIDTo.TABLENO THEN
+      IF FromRec.NUMBER <> ToRec.NUMBER THEN
         EXIT;
 
       ToRec.INIT;
-
       FOR Counter := 1 TO FromRec.FIELDCOUNT DO BEGIN
         FromField := FromRec.FIELDINDEX(Counter);
-        ToField := ToRec.FIELD(FromField.NUMBER);
-
-        IF (FORMAT(FromField.TYPE) <> 'BLOB') AND
-           (FORMAT(FromField.TYPE) <> 'Binary') AND
-           (FORMAT(FromField.TYPE) <> 'TableFilter')
-        THEN
-          ToField.VALUE := FromField.VALUE
-        ELSE
-          IF Field.Type = Field.Type::BLOB THEN;
+        IF NOT (FORMAT(FromField.TYPE) IN ['BLOB','Binary','TableFilter']) THEN BEGIN
+          ToField := ToRec.FIELD(FromField.NUMBER);
+          ToField.VALUE := FromField.VALUE;
+        END;
       END;
-
       ToRec.INSERT(ValidateOnInsert);
     END;
 

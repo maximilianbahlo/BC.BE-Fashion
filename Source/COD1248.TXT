@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
     VAR
       ProgressWindowMsg@1000 : TextConst 'DEU=Warten Sie, bis der Vorgang abgeschlossen ist.;ENU=Please wait while the operation is being completed.';
 
-    [Internal]
     PROCEDURE ImportBankStatement@6(BankAccRecon@1004 : Record 273;DataExch@1003 : Record 1220) : Boolean;
     VAR
       BankAcc@1000 : Record 270;

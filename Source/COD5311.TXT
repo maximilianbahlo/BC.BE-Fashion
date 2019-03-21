@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,10 @@
     VAR
       Text001@1000 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten aus Microsoft Outlook nicht verarbeitet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data from Microsoft Outlook cannot be processed. Try again later and if the problem persists contact your system administrator.';
 
-    [Internal]
     PROCEDURE Finalize@1(UserID@1000 : Code[50];VAR XMLMessage@1001 : Text);
     VAR
       OSynchTypeConversion@1006 : Codeunit 5302;
-      XmlTextReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      XmlTextReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
       StartSynchTime@1007 : DateTime;
       TagName@1003 : Text[80];
       RootIterator@1005 : Text[38];

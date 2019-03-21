@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.03,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Logistik Artikel Buch.-Blatt;
-               ENU=Whse. Item Journal];
+               ENU=Warehouse Item Journal];
+    ApplicationArea=#Warehouse;
     SaveValues=Yes;
     SourceTable=Table7311;
     DelayedInsert=Yes;
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
@@ -117,7 +119,7 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Warehouse;
+                      ApplicationArea=#Reservation;
                       RunObject=Page 497;
                       RunPageView=SORTING(Item No.,Variant Code,Location Code,Reservation Status,Shipment Date,Expected Receipt Date,Serial No.,Lot No.);
                       RunPageLink=Reservation Status=CONST(Reservation),
@@ -236,24 +238,12 @@
                            END;
                             }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5232651;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Size }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
@@ -331,7 +321,7 @@
       CurrentLocationCode@1006 : Code[10];
       ItemDescription@1004 : Text[50];
 
-    LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
+    LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@6212();
     BEGIN
       CurrPage.SAVERECORD;
       SetName(CurrentJnlBatchName,CurrentLocationCode,Rec);
@@ -339,9 +329,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

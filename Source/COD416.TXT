@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,9 @@
             UNTIL ServLine.NEXT = 0;
           ServLine.SETFILTER(Type,'<>%1',ServLine.Type::" ");
         END;
+
+        OnCodeOnAfterCheck(ServiceHeader,ServLine);
+
         ServLine.RESET;
         VALIDATE("Release Status","Release Status"::"Released to Ship");
         ServLine.SetServHeader(ServiceHeader);
@@ -99,26 +102,27 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnBeforeReleaseServiceDoc@5(VAR ServiceHeader@1000 : Record 5900);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterReleaseServiceDoc@4(VAR ServiceHeader@1000 : Record 5900);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnBeforeReopenServiceDoc@2(VAR ServiceHeader@1000 : Record 5900);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterReopenServiceDoc@7(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnAfterCheck@8(ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Verkaufs- oder Einkaufsbelegen zugewiesen werden können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -443,13 +443,13 @@
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#BasicHR;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#BasicHR;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 41  ;1   ;Group      }
@@ -593,7 +593,7 @@
       ApplicationProcessCanceledErr@1045 : TextConst 'DEU=Der Buchungsvorgang für den Ausgleich wurde abgebrochen.;ENU=Post application process has been canceled.';
       IsOfficeAddin@1041 : Boolean;
 
-    [Internal]
+    [External]
     PROCEDURE SetGenJnlLine@1(NewGenJnlLine@1000 : Record 81;ApplnTypeSelect@1001 : Integer);
     BEGIN
       GenJnlLine := NewGenJnlLine;
@@ -623,7 +623,6 @@
       Rec := NewEmplLedgEntry;
     END;
 
-    [Internal]
     PROCEDURE SetApplyingEmplLedgEntry@9();
     VAR
       Employee@1001 : Record 5200;
@@ -672,7 +671,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE SetEmplApplId@10();
     BEGIN
       IF (CalcType = CalcType::GenJnlLine) AND (TempApplyingEmplLedgEntry."Posting Date" < "Posting Date") THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -134,17 +134,7 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              IF Type <> Type::"Customer Ledger Entry" THEN
-                                                                EXIT;
-                                                              SetCustLedgEntryView;
-                                                              IF "Document Type" <> 0 THEN
-                                                                CustLedgEntry.SETRANGE("Document Type","Document Type");
-                                                              IF "Document No." <> '' THEN
-                                                                CustLedgEntry.SETRANGE("Document No.","Document No.");
-                                                              IF CustLedgEntry.FINDFIRST THEN;
-                                                              CustLedgEntry.SETRANGE("Document Type");
-                                                              CustLedgEntry.SETRANGE("Document No.");
-                                                              LookupCustLedgEntry;
+                                                              LookupDocNo;
                                                             END;
 
                                                    CaptionML=[DEU=Belegnr.;
@@ -330,6 +320,9 @@
     { 26  ;   ;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
                                                    CaptionML=[DEU=MwSt.-Klauselcode;
                                                               ENU=VAT Clause Code] }
+    { 30  ;   ;Detailed Interest Rates Entry;Boolean;
+                                                   CaptionML=[DEU=Detaillierter Zinsposten;
+                                                              ENU=Detailed Interest Rates Entry] }
     { 101 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry];
                                                    Editable=No }
@@ -339,9 +332,12 @@
     {    ;Finance Charge Memo No.,Line No.        ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
                                                    MaintainSIFTIndex=No;
                                                    Clustered=Yes }
-    {    ;Finance Charge Memo No.,Type            ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
+    {    ;Finance Charge Memo No.,Type,Detailed Interest Rates Entry;
+                                                   SumIndexFields=Amount,VAT Amount,Remaining Amount;
                                                    MaintainSQLIndex=No;
                                                    MaintainSIFTIndex=No }
+    {    ;Finance Charge Memo No.,Detailed Interest Rates Entry;
+                                                   SumIndexFields=Amount,VAT Amount,Remaining Amount }
   }
   FIELDGROUPS
   {
@@ -365,23 +361,32 @@
       GLAcc@1015 : Record 15;
       StdTxt@1016 : Record 7;
       GenProdPostingGrp@1017 : Record 251;
-      ApplicationManagement@1023 : Codeunit 1;
+      AutoFormatManagement@1023 : Codeunit 45;
       SalesTaxCalculate@1018 : Codeunit 398;
       InterestCalcDate@1019 : Date;
       DocTypeText@1021 : Text[30];
       CalcInterest@1022 : Boolean;
       Text004@1011 : TextConst 'DEU=Kein offener %1 mit %2 %3.;ENU=There is no open %1 with %2 %3.';
       ClosedatDate@1025 : Date;
+      NotEnoughSpaceToInsertErr@1020 : TextConst 'DEU=Es ist nicht genügend Platz vorhanden, um die zusätzlichen Zinssätze einzufügen.;ENU=There is not enough space to insert lines with additional interest rates.';
+      InvalidInterestRateDateErr@1008 : TextConst '@@@=%1 - date;DEU=Erstellen Sie einen Zinssatz mit einem Startdatum vor dem %1.;ENU=Create interest rate with start date prior to %1.';
+      Checking@1028 : Boolean;
+      NrOfDays@1027 : Integer;
+      NrOfLinesToInsert@1026 : Integer;
+      NrOfLines@1024 : Integer;
 
     LOCAL PROCEDURE CalcFinChrg@6();
     VAR
-      DtldCLE@1001 : Record 379;
-      IssuedReminderHeader@1003 : Record 297;
-      InterestStartDate@1000 : Date;
-      BaseAmount@1002 : Decimal;
-      LineFee@1004 : Decimal;
+      FinanceChargeInterestRate@1012 : Record 572;
+      ExtraFinChrgMemoLine@1011 : Record 303;
+      BaseAmount@1010 : Decimal;
+      UseDueDate@1009 : Date;
+      UseCalcDate@1008 : Date;
+      UseInterestRate@1004 : Decimal;
+      CumAmount@1002 : Decimal;
+      InsertedLines@1001 : Boolean;
     BEGIN
-      OnBeforeCalcFinCharge(Rec);
+      OnBeforeCalcFinCharge(Rec,FinChrgMemoHeader);
 
       GetFinChrgMemoHeader;
       Amount := 0;
@@ -390,15 +395,24 @@
       "Gen. Prod. Posting Group" := '';
       "VAT Prod. Posting Group" := '';
       "Interest Rate" := 0;
+      FinChrgMemoLine := Rec;
+      FinChrgMemoLine.SETRANGE("Finance Charge Memo No.","Finance Charge Memo No.");
+      FinChrgMemoLine.SETRANGE("Detailed Interest Rates Entry",TRUE);
+      FinChrgMemoLine.SETRANGE("Entry No.","Entry No.");
+      FinChrgMemoLine.DELETEALL;
       CustLedgEntry.GET("Entry No.");
       IF CustLedgEntry."On Hold" <> '' THEN
         EXIT;
 
-      "Interest Rate" := FinChrgTerms."Interest Rate";
+      CalcFinanceChargeInterestRate(FinanceChargeInterestRate,UseDueDate,UseInterestRate,UseCalcDate);
+
       CASE FinChrgTerms."Interest Calculation Method" OF
         FinChrgTerms."Interest Calculation Method"::"Average Daily Balance":
           BEGIN
-            FinChrgTerms.TESTFIELD("Interest Period (Days)");
+            IF NrOfLinesToInsert = 0 THEN
+              FinChrgTerms.TESTFIELD("Interest Period (Days)")
+            ELSE
+              FinanceChargeInterestRate.TESTFIELD("Interest Period (Days)");
             ReminderEntry.SETCURRENTKEY("Customer Entry No.");
             ReminderEntry.SETRANGE("Customer Entry No.","Entry No.");
             ReminderEntry.SETRANGE(Type,ReminderEntry.Type::"Finance Charge Memo");
@@ -411,45 +425,21 @@
               IF ReminderEntry."Document Date" > InterestCalcDate THEN
                 InterestCalcDate := ReminderEntry."Document Date";
             CalcInterest := FALSE;
-            IF CALCDATE(FinChrgTerms."Grace Period","Due Date") < FinChrgMemoHeader."Document Date" THEN BEGIN
-              CalcInterest := TRUE;
-              IF CustLedgEntry."Calculate Interest" THEN BEGIN
-                ClosedatDate := CalcClosedatDate;
-                IF ClosedatDate <= CALCDATE(FinChrgTerms."Grace Period","Due Date") THEN
-                  CalcInterest := FALSE;
-              END;
-              DtldCLE.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
-              DtldCLE.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
-              DtldCLE.SETFILTER("Entry Type",'%1|%2',
-                DtldCLE."Entry Type"::"Initial Entry",
-                DtldCLE."Entry Type"::Application);
-              DtldCLE.SETRANGE("Posting Date",0D,FinChrgMemoHeader."Document Date");
-              IF DtldCLE.FIND('-') THEN
-                REPEAT
-                  IF DtldCLE."Entry Type" = DtldCLE."Entry Type"::"Initial Entry" THEN
-                    InterestStartDate := CustLedgEntry."Due Date"
-                  ELSE
-                    InterestStartDate := DtldCLE."Posting Date";
-                  IF InterestCalcDate > InterestStartDate THEN
-                    InterestStartDate := InterestCalcDate;
-                  Amount := Amount + DtldCLE.Amount * (FinChrgMemoHeader."Document Date" - InterestStartDate);
-                UNTIL DtldCLE.NEXT = 0;
-              IF (NOT FinChrgTerms."Add. Line Fee in Interest") AND
-                 (CustLedgEntry."Document Type" = CustLedgEntry."Document Type"::Reminder) AND
-                 IssuedReminderHeader.GET(CustLedgEntry."Document No.")
-              THEN BEGIN
-                IssuedReminderHeader.CALCFIELDS("Add. Fee per Line");
-                LineFee := IssuedReminderHeader."Add. Fee per Line" + IssuedReminderHeader.CalculateLineFeeVATAmount;
-                Amount := Amount - LineFee * (FinChrgMemoHeader."Document Date" - InterestStartDate);
-                IF Amount < 0 THEN
-                  Amount := 0;
-              END;
-            END;
-            BaseAmount := Amount / FinChrgTerms."Interest Period (Days)";
-            IF CalcInterest THEN
-              Amount := Amount / FinChrgTerms."Interest Period (Days)" * "Interest Rate" / 100
-            ELSE
-              Amount := 0;
+            IF CALCDATE(FinChrgTerms."Grace Period","Due Date") < FinChrgMemoHeader."Document Date" THEN
+              IF NrOfLines = 0 THEN
+                CumulateDetailedEntries(Amount,UseDueDate,UseCalcDate,
+                  UseInterestRate,FinChrgTerms."Interest Period (Days)",BaseAmount)
+              ELSE
+                CumulateDetailedEntries(Amount,UseDueDate,UseCalcDate,
+                  UseInterestRate,FinanceChargeInterestRate."Interest Period (Days)",BaseAmount);
+            NrOfDays := UseCalcDate - UseDueDate;
+
+            IF (NrOfLinesToInsert > 0) AND
+               (FinChrgTerms."Interest Calculation Method" = FinChrgTerms."Interest Calculation Method"::"Average Daily Balance")
+            THEN
+              InsertedLines :=
+                CreateMulitplyInterestRateEntries(
+                  ExtraFinChrgMemoLine,FinanceChargeInterestRate,UseDueDate,UseCalcDate,UseInterestRate,BaseAmount,CumAmount);
           END;
         FinChrgTerms."Interest Calculation Method"::"Balance Due":
           IF CALCDATE(FinChrgTerms."Grace Period","Due Date") < FinChrgMemoHeader."Document Date" THEN BEGIN
@@ -458,25 +448,9 @@
           END;
       END;
 
-      IF FinChrgTerms."Line Description" <> '' THEN BEGIN
-        DocTypeText := DELCHR(FORMAT("Document Type"),'<');
-        IF DocTypeText = '' THEN
-          DocTypeText := Text002;
-        Description :=
-          COPYSTR(
-            STRSUBSTNO(
-              FinChrgTerms."Line Description",
-              CustLedgEntry.Description,
-              DocTypeText,
-              "Document No.",
-              "Interest Rate",
-              FORMAT("Original Amount",0,ApplicationManagement.AutoFormatTranslate(1,FinChrgMemoHeader."Currency Code")),
-              FORMAT(BaseAmount,0,ApplicationManagement.AutoFormatTranslate(1,FinChrgMemoHeader."Currency Code")),
-              "Due Date",
-              FinChrgMemoHeader."Currency Code"),
-            1,
-            MAXSTRLEN(Description));
-      END;
+      IF InsertedLines THEN
+        BuildMultiDescription(FinChrgTerms."Line Description",UseDueDate,NrOfDays);
+      BuildDescription(Description,UseInterestRate,UseDueDate,NrOfDays,BaseAmount);
 
       IF Amount <> 0 THEN BEGIN
         CustPostingGr.GET(FinChrgMemoHeader."Customer Posting Group");
@@ -486,7 +460,7 @@
         VALIDATE("VAT Prod. Posting Group",GLAcc."VAT Prod. Posting Group");
       END;
 
-      OnAfterCalcFinCharge(Rec);
+      OnAfterCalcFinCharge(Rec,FinChrgMemoHeader);
     END;
 
     [External]
@@ -608,13 +582,245 @@
         UNTIL CustLedgEntry2.NEXT = 0;
     END;
 
+    PROCEDURE SetCheckingMode@18(DoChecking@1000 : Boolean);
+    BEGIN
+      Checking := DoChecking;
+    END;
+
+    LOCAL PROCEDURE BuildDescription@15(VAR Descr@1003 : Text;InterestRate@1002 : Decimal;DueDate@1001 : Date;NrOfDays@1000 : Integer;BaseAmount@1004 : Decimal);
+    BEGIN
+      DocTypeText := DELCHR(FORMAT("Document Type"),'<');
+      IF DocTypeText = '' THEN
+        DocTypeText := Text002;
+      IF FinChrgTerms."Line Description" = '' THEN
+        Descr := COPYSTR(CustLedgEntry.Description,1,MAXSTRLEN(Description))
+      ELSE
+        Descr :=
+          COPYSTR(
+            STRSUBSTNO(
+              FinChrgTerms."Line Description",
+              CustLedgEntry.Description,
+              DocTypeText,
+              "Document No.",
+              InterestRate,
+              FORMAT("Original Amount",0,AutoFormatManagement.AutoFormatTranslate(1,FinChrgMemoHeader."Currency Code")),
+              FORMAT(BaseAmount,0,AutoFormatManagement.AutoFormatTranslate(1,FinChrgMemoHeader."Currency Code")),
+              DueDate,
+              FinChrgMemoHeader."Currency Code",
+              NrOfDays),
+            1,
+            MAXSTRLEN(Description));
+    END;
+
+    LOCAL PROCEDURE BuildMultiDescription@16(VAR Descr@1002 : Text;DueDate@1001 : Date;NrOfDays@1000 : Integer);
+    BEGIN
+      DocTypeText := DELCHR(FORMAT("Document Type"),'<');
+      IF DocTypeText = '' THEN
+        DocTypeText := Text002;
+      IF FinChrgTerms.Description = '' THEN
+        Descr := COPYSTR(CustLedgEntry.Description,1,MAXSTRLEN(Description))
+      ELSE
+        Descr :=
+          COPYSTR(
+            STRSUBSTNO(
+              FinChrgTerms."Detailed Lines Description",
+              CustLedgEntry.Description,
+              DocTypeText,
+              "Document No.",
+              FORMAT("Original Amount",0,AutoFormatManagement.AutoFormatTranslate(1,FinChrgMemoHeader."Currency Code")),
+              FORMAT("Remaining Amount",0,AutoFormatManagement.AutoFormatTranslate(1,FinChrgMemoHeader."Currency Code")),
+              DueDate,
+              FinChrgMemoHeader."Currency Code",
+              NrOfDays),
+            1,
+            MAXSTRLEN(Description));
+    END;
+
+    LOCAL PROCEDURE CumulateDetailedEntries@7(VAR CumAmount@1007 : Decimal;UseDueDate@1006 : Date;UseCalcDate@1005 : Date;UseInterestRate@1004 : Decimal;UseInterestPeriod@1003 : Integer;VAR BaseAmount@1002 : Decimal);
+    VAR
+      DetailedCustLedgEntry@1009 : Record 379;
+      IssuedReminderHeader@1008 : Record 297;
+      InterestStartDate@1001 : Date;
+      LineFee@1000 : Decimal;
+    BEGIN
+      CalcInterest := TRUE;
+      IF CustLedgEntry."Calculate Interest" THEN BEGIN
+        ClosedatDate := CalcClosedatDate;
+        IF ClosedatDate <= CALCDATE(FinChrgTerms."Grace Period","Due Date") THEN
+          CalcInterest := FALSE;
+      END;
+      DetailedCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+      DetailedCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
+      DetailedCustLedgEntry.SETFILTER("Entry Type",'%1|%2|%3|%4|%5',
+        DetailedCustLedgEntry."Entry Type"::"Initial Entry",
+        DetailedCustLedgEntry."Entry Type"::Application,
+        DetailedCustLedgEntry."Entry Type"::"Payment Tolerance",
+        DetailedCustLedgEntry."Entry Type"::"Payment Discount Tolerance (VAT Excl.)",
+        DetailedCustLedgEntry."Entry Type"::"Payment Discount Tolerance (VAT Adjustment)");
+      DetailedCustLedgEntry.SETRANGE("Posting Date",0D,FinChrgMemoHeader."Document Date");
+      CumAmount := 0;
+      IF DetailedCustLedgEntry.FINDSET THEN
+        REPEAT
+          IF DetailedCustLedgEntry."Entry Type" = DetailedCustLedgEntry."Entry Type"::"Initial Entry" THEN
+            InterestStartDate := UseDueDate
+          ELSE
+            IF UseDueDate < DetailedCustLedgEntry."Posting Date" THEN
+              InterestStartDate := DetailedCustLedgEntry."Posting Date";
+          IF InterestCalcDate > InterestStartDate THEN
+            InterestStartDate := InterestCalcDate;
+          IF InterestStartDate < UseCalcDate THEN
+            CumAmount := CumAmount + (DetailedCustLedgEntry.Amount * (UseCalcDate - InterestStartDate));
+        UNTIL DetailedCustLedgEntry.NEXT = 0;
+
+      IF NOT FinChrgTerms."Add. Line Fee in Interest" THEN
+        IF CustLedgEntry."Document Type" = CustLedgEntry."Document Type"::Reminder THEN
+          IF IssuedReminderHeader.GET(CustLedgEntry."Document No.") THEN BEGIN
+            IssuedReminderHeader.CALCFIELDS("Add. Fee per Line");
+            LineFee := IssuedReminderHeader."Add. Fee per Line" + IssuedReminderHeader.CalculateLineFeeVATAmount;
+            CumAmount := CumAmount - LineFee * (FinChrgMemoHeader."Document Date" - InterestStartDate);
+            IF CumAmount < 0 THEN
+              CumAmount := 0;
+          END;
+
+      BaseAmount := CumAmount / UseInterestPeriod;
+      IF CalcInterest THEN
+        CumAmount := ROUND(CumAmount / UseInterestPeriod * UseInterestRate / 100,Currency."Amount Rounding Precision")
+      ELSE
+        CumAmount := 0;
+    END;
+
+    PROCEDURE LookupDocNo@14();
+    BEGIN
+      IF Type <> Type::"Customer Ledger Entry" THEN
+        EXIT;
+      SetCustLedgEntryView;
+      IF "Document Type" <> 0 THEN
+        CustLedgEntry.SETRANGE("Document Type","Document Type");
+      IF "Document No." <> '' THEN
+        CustLedgEntry.SETRANGE("Document No.","Document No.");
+      IF CustLedgEntry.FINDFIRST THEN;
+      CustLedgEntry.SETRANGE("Document Type");
+      CustLedgEntry.SETRANGE("Document No.");
+      LookupCustLedgEntry;
+    END;
+
+    LOCAL PROCEDURE CalcFinanceChargeInterestRate@17(VAR FinanceChargeInterestRate@1003 : Record 572;VAR UseDueDate@1000 : Date;VAR UseInterestRate@1001 : Decimal;VAR UseCalcDate@1002 : Date);
+    VAR
+      LastRateFound@1004 : Boolean;
+    BEGIN
+      UseDueDate := CustLedgEntry."Due Date";
+      UseInterestRate := FinChrgTerms."Interest Rate";
+      UseCalcDate := 0D;
+      NrOfLinesToInsert := 0;
+
+      FinanceChargeInterestRate.INIT;
+      FinanceChargeInterestRate.SETRANGE("Fin. Charge Terms Code",FinChrgMemoHeader."Fin. Charge Terms Code");
+      FinanceChargeInterestRate."Fin. Charge Terms Code" := FinChrgMemoHeader."Fin. Charge Terms Code";
+      IF FinChrgTerms."Interest Calculation Method" = FinChrgTerms."Interest Calculation Method"::"Average Daily Balance" THEN
+        FinanceChargeInterestRate."Start Date" := CALCDATE('<+1D>',CustLedgEntry."Due Date")
+      ELSE
+        FinanceChargeInterestRate."Start Date" := FinChrgMemoHeader."Document Date";
+      NrOfLinesToInsert := 0;
+      NrOfLines := 0;
+      LastRateFound := FALSE;
+      IF FinanceChargeInterestRate.FIND('=<') THEN BEGIN
+        UseInterestRate := FinanceChargeInterestRate."Interest Rate";
+        IF FinChrgTerms."Interest Calculation Method" = FinChrgTerms."Interest Calculation Method"::"Average Daily Balance" THEN
+          REPEAT
+            IF FinanceChargeInterestRate."Start Date" <= FinChrgMemoHeader."Document Date" THEN BEGIN
+              NrOfLines := NrOfLines + 1;
+              UseInterestRate := FinanceChargeInterestRate."Interest Rate";
+              IF CALCDATE(FinChrgTerms."Grace Period","Due Date") < FinChrgMemoHeader."Document Date" THEN
+                NrOfLinesToInsert := NrOfLinesToInsert + 1
+            END ELSE
+              LastRateFound := TRUE;
+          UNTIL LastRateFound OR (FinanceChargeInterestRate.NEXT = 0);
+        IF UseCalcDate = 0D THEN BEGIN
+          FinanceChargeInterestRate.NEXT(-1);
+          UseCalcDate := FinanceChargeInterestRate."Start Date";
+        END;
+      END ELSE
+        IF FinanceChargeInterestRate.COUNT > 0 THEN
+          ERROR(InvalidInterestRateDateErr,FinanceChargeInterestRate."Start Date");
+      IF (UseCalcDate = 0D) OR (UseCalcDate < FinChrgMemoHeader."Document Date") THEN
+        UseCalcDate := FinChrgMemoHeader."Document Date";
+
+      "Interest Rate" := UseInterestRate;
+    END;
+
+    LOCAL PROCEDURE CreateMulitplyInterestRateEntries@19(VAR ExtraFinChrgMemoLine@1000 : Record 303;VAR FinanceChargeInterestRate@1003 : Record 572;VAR UseDueDate@1006 : Date;VAR UseCalcDate@1005 : Date;VAR UseInterestRate@1004 : Decimal;VAR BaseAmount@1009 : Decimal;VAR CumAmount@1010 : Decimal) InsertedLines : Boolean;
+    VAR
+      LineSpacing@1001 : Integer;
+      NextLineNo@1002 : Integer;
+      CurrInterestRateStartDate@1007 : Date;
+      UseInterestPeriod@1008 : Integer;
+    BEGIN
+      NrOfDays := 0;
+      ExtraFinChrgMemoLine.RESET;
+      ExtraFinChrgMemoLine.SETRANGE("Finance Charge Memo No.","Finance Charge Memo No.");
+      ExtraFinChrgMemoLine := Rec;
+      IF ExtraFinChrgMemoLine.FIND('>') THEN BEGIN
+        LineSpacing :=
+          (ExtraFinChrgMemoLine."Line No." - "Line No.") DIV (1 + NrOfLinesToInsert);
+        IF LineSpacing = 0 THEN
+          ERROR(NotEnoughSpaceToInsertErr);
+      END ELSE
+        LineSpacing := 10000;
+      NextLineNo := "Line No." + LineSpacing;
+      FinanceChargeInterestRate.INIT;
+      FinanceChargeInterestRate.SETRANGE("Fin. Charge Terms Code",FinChrgMemoHeader."Fin. Charge Terms Code");
+      FinanceChargeInterestRate."Fin. Charge Terms Code" := FinChrgMemoHeader."Fin. Charge Terms Code";
+      FinanceChargeInterestRate."Start Date" := CALCDATE('<+1D>',CustLedgEntry."Due Date");
+      IF FinanceChargeInterestRate.FIND('=<') THEN BEGIN
+        REPEAT
+          CalcInterest := FALSE;
+          FinanceChargeInterestRate.TESTFIELD("Interest Period (Days)");
+          UseDueDate := CALCDATE('<-1D>',FinanceChargeInterestRate."Start Date");
+          CurrInterestRateStartDate := FinanceChargeInterestRate."Start Date";
+          UseInterestRate := FinanceChargeInterestRate."Interest Rate";
+          UseInterestPeriod := FinanceChargeInterestRate."Interest Period (Days)";
+          IF FinanceChargeInterestRate.NEXT <> 0 THEN BEGIN
+            IF FinanceChargeInterestRate."Start Date" <= FinChrgMemoHeader."Document Date" THEN
+              UseCalcDate := CALCDATE('<-1D>',FinanceChargeInterestRate."Start Date")
+            ELSE
+              UseCalcDate := FinChrgMemoHeader."Document Date";
+          END ELSE
+            UseCalcDate := FinChrgMemoHeader."Document Date";
+          IF (CustLedgEntry."Closed at Date" <> 0D) AND (UseCalcDate > CustLedgEntry."Closed at Date") THEN
+            UseCalcDate := CustLedgEntry."Closed at Date";
+          ExtraFinChrgMemoLine := Rec;
+          ExtraFinChrgMemoLine."Line No." := NextLineNo;
+          ExtraFinChrgMemoLine."Due Date" := CALCDATE('<+1D>',InterestCalcDate);
+          IF CurrInterestRateStartDate > ExtraFinChrgMemoLine."Due Date" THEN
+            ExtraFinChrgMemoLine."Due Date" := CurrInterestRateStartDate;
+          ExtraFinChrgMemoLine."Interest Rate" := UseInterestRate;
+          IF InterestCalcDate < UseCalcDate THEN BEGIN
+            CumulateDetailedEntries(ExtraFinChrgMemoLine.Amount,UseDueDate,UseCalcDate,
+              UseInterestRate,UseInterestPeriod,BaseAmount);
+            IF ExtraFinChrgMemoLine.Amount <> 0 THEN BEGIN
+              NrOfDays := NrOfDays + (UseCalcDate - UseDueDate);
+              BuildDescription(ExtraFinChrgMemoLine.Description,UseInterestRate,UseDueDate,UseCalcDate - UseDueDate,BaseAmount);
+              CumAmount := CumAmount + ExtraFinChrgMemoLine.Amount;
+              ExtraFinChrgMemoLine."Detailed Interest Rates Entry" := TRUE;
+              IF NOT Checking THEN
+                ExtraFinChrgMemoLine.INSERT;
+              InsertedLines := TRUE;
+              NextLineNo := ExtraFinChrgMemoLine."Line No." + LineSpacing;
+            END;
+          END;
+          NrOfLinesToInsert := NrOfLinesToInsert - 1;
+        UNTIL NrOfLinesToInsert = 0;
+        VALIDATE(Amount,CumAmount);
+      END;
+    END;
+
     [Integration]
-    PROCEDURE OnAfterCalcFinCharge@13(VAR FinanceChargeMemoLine@1000 : Record 303);
+    PROCEDURE OnAfterCalcFinCharge@13(VAR FinanceChargeMemoLine@1000 : Record 303;VAR FinanceChargeMemoHeader@1001 : Record 302);
     BEGIN
     END;
 
     [Integration]
-    PROCEDURE OnBeforeCalcFinCharge@11(VAR FinanceChargeMemoLine@1000 : Record 303);
+    PROCEDURE OnBeforeCalcFinCharge@11(VAR FinanceChargeMemoLine@1000 : Record 303;VAR FinanceChargeMemoHeader@1001 : Record 302);
     BEGIN
     END;
 

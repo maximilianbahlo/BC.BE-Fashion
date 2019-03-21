@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Gesendete Benachrichtigungsposten;
                ENU=Sent Notification Entries];
+    ApplicationArea=#Suite;
     SourceTable=Table1514;
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 7       ;    ;ActionContainer;

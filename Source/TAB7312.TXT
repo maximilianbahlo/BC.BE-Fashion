@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN11.01,WHS;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -127,13 +127,13 @@
     { 5407;   ;Unit of Measure Code;Code10        ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Einheitencode;
                                                               ENU=Unit of Measure Code] }
-    { 6500;   ;Serial No.          ;Code20        ;OnLookup=BEGIN
+    { 6500;   ;Serial No.          ;Code50        ;OnLookup=BEGIN
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",0,"Serial No.");
                                                             END;
 
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 6501;   ;Lot No.             ;Code20        ;OnLookup=BEGIN
+    { 6501;   ;Lot No.             ;Code50        ;OnLookup=BEGIN
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",1,"Lot No.");
                                                             END;
 
@@ -158,70 +158,6 @@
     { 7382;   ;Dedicated           ;Boolean       ;CaptionML=[DEU=Dediziert;
                                                               ENU=Dedicated];
                                                    Editable=No }
-    { 5232650;;Vendor Item No.     ;Code35        ;TableRelation=Item."Vendor Item No.";
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN WHS }
-    { 5232651;;EAN Code            ;Code20        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(EAN.Code WHERE (Item No.=FIELD(Item No.),
-                                                                                      Variant Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=EAN Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232652;;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikel Nr. 2;
-                                                              ENU=Item No. 2];
-                                                   Description=FN WHS }
-    { 5232653;;Item Category Code  ;Code20        ;TableRelation="Item Category";
-                                                   CaptionML=[DEU=Artikelkategorie Code;
-                                                              ENU=Item Category Code];
-                                                   Description=FN WHS, beterna USC 01.03.18 Code10 => Code20 }
-    { 5232654;;Item Ledger Entry No.;Integer      ;CaptionML=[DEU=Artikelposten Lfd. Nr.;
-                                                              ENU=Item Ledger Entry No.];
-                                                   Description=FN WHS }
-    { 5232655;;Open                ;Boolean       ;CaptionML=[DEU=Offen;
-                                                              ENU=Offen];
-                                                   Description=FN WHS }
-    { 5232656;;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
-                                                              ENU=Positive];
-                                                   Description=FN WHS }
-    { 5232657;;Closed by Entry No. ;Integer       ;CaptionML=[DEU=Geschlossen von Lfd. Nr.;
-                                                              ENU=Closed by Entry No.];
-                                                   Description=FN WHS }
-    { 5232658;;Remaining Quantity  ;Decimal       ;CaptionML=[DEU=Restmenge;
-                                                              ENU=Remaining Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS }
-    { 5232659;;Remaining Quantity (Base);Decimal  ;CaptionML=[DEU=Restmenge (Basis);
-                                                              ENU=Remaining Quantity (Base)];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS }
-    { 5232660;;Source Type Name    ;Text30        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Object.Name WHERE (Type=CONST(Table),
-                                                                                         ID=FIELD(Source Type)));
-                                                   CaptionML=[DEU=Herkunftsart Name;
-                                                              ENU=Source Type Name];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232661;;To Location Code    ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=An Lagerort Code;
-                                                              ENU=To Location Code];
-                                                   Description=FN WHS }
-    { 5232662;;Registering Time    ;Time          ;CaptionML=[DEU=Registriert um;
-                                                              ENU=Registering Time];
-                                                   Description=FN WHS }
-    { 5232670;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   CaptionML=[DEU=Größengang;
-                                                              ENU=Size Run];
-                                                   Description=FN WHS }
-    { 5232671;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN WHS }
-    { 5232672;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   CaptionML=[DEU=Farbe;
-                                                              ENU=Colour];
-                                                   Description=FN WHS BEDAV USC 15.10.15 Code10 => Code35 }
   }
   KEYS
   {
@@ -233,9 +169,7 @@
     {    ;Item No.,Bin Code,Location Code,Variant Code,Unit of Measure Code,Lot No.,Serial No.,Entry Type,Dedicated;
                                                    SumIndexFields=Qty. (Base),Cubage,Weight,Quantity }
     {    ;Item No.,Location Code,Variant Code,Bin Type Code,Unit of Measure Code,Lot No.,Serial No.,Dedicated;
-                                                   SumIndexFields=Qty. (Base),Cubage,Weight;
-                                                   SIFTLevelsToMaintain=[{Item No.},
-                                                                         {Item No.,Location Code}] }
+                                                   SumIndexFields=Qty. (Base),Cubage,Weight }
     {    ;Bin Code,Location Code,Item No.         ;SumIndexFields=Cubage,Weight,Qty. (Base) }
     {    ;Location Code,Item No.,Variant Code,Zone Code,Bin Code,Lot No.;
                                                    SumIndexFields=Qty. (Base) }
@@ -244,11 +178,9 @@
                                                    MaintainSIFTIndex=No }
     { No ;Lot No.                                  }
     { No ;Serial No.                               }
-    {    ;Item No.,Variant Code,Location Code,Bin Code;
-                                                   SumIndexFields=Quantity }
+    {    ;Item No.,Variant Code,Location Code,Bin Code }
     {    ;Location Code,Bin Code,Item No.,Variant Code,Registering Date;
                                                    SumIndexFields=Qty. (Base) }
-    {    ;Location Code,Bin Code,Item No.,Variant Code,Open }
   }
   FIELDGROUPS
   {
@@ -279,13 +211,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV YB 25.11.16 Schlüssel (Location Code,Bin Code,Item No.,Variant Code,Open) angelegt.  (Ticket ID -756)
-      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    }
     END.
   }
 }

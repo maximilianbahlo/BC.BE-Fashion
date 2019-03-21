@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikeldaten exportieren;
                ENU=Export Item Data];
     Direction=Export;
-    Encoding=UTF-16;
     DefaultFieldsValidation=No;
     TextEncoding=UTF-16;
     OnPreXMLport=BEGIN
@@ -24,7 +23,7 @@
 
     Format=Variable Text;
     FieldDelimiter=<~>;
-    FieldSeparator=<°>;
+    FieldSeparator=<├╕>;
     UseRequestPage=No;
   }
   ELEMENTS
@@ -394,10 +393,6 @@
     { [{96E6EB27-6F14-4544-BEB6-448E00E30DFA}];2 ;Item_CreatedFromNonstockItem;Element;Field;
                                                   DataType=Boolean;
                                                   SourceField=Item::Created From Nonstock Item }
-
-    { [{DD04CA9E-6B1D-4BFD-9683-E95D3EEFB0CB}];2 ;Item_ProductGroupCode;Element;Field   ;
-                                                  DataType=Code;
-                                                  SourceField=Item::Product Group Code }
 
     { [{B725D903-9042-485E-8171-A8AA768F5614}];2 ;Item_ServiceItemGroup;Element;Field   ;
                                                   DataType=Code;
@@ -895,10 +890,6 @@
     { [{7EFBD59F-6077-49A7-A4AE-409E1A9A1434}];2 ;ItemLedgEntry_PurchasingCode;Element;Field;
                                                   DataType=Code;
                                                   SourceField=ItemLedgEntry::Purchasing Code }
-
-    { [{FABFA30C-AE1A-441A-A003-4F2A991E0462}];2 ;ItemLedgEntry_ProductGroupCode;Element;Field;
-                                                  DataType=Code;
-                                                  SourceField=ItemLedgEntry::Product Group Code }
 
     { [{3908D555-2E1F-458F-88A8-3E489328DB3D}];2 ;ItemLedgEntry_CompletelyInvoiced;Element;Field;
                                                   DataType=Boolean;

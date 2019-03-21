@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,9 +50,12 @@
            END;
 
     OnOpenPage=BEGIN
+                 SETFILTER(Show,'<>%1',Show::No);
                  AnalysisColumn.SETRANGE("Analysis Area",AnalysisColumn."Analysis Area"::Purchase);
                  AnalysisColumn.SETRANGE("Analysis Column Template",AnalysisColumn."Analysis Column Template");
                  AnalysisColumn.SETRANGE("Line No.",FirstLineNo,LastLineNo);
+                 AnalysisColumn.SETFILTER(Show,'<>%1',AnalysisColumn.Show::Never);
+
                  SetVisible;
                END;
 
@@ -75,6 +78,7 @@
                            SetStyle(i);
                            i := i + 1;
                          UNTIL AnalysisColumn.NEXT = 0;
+                       Emphasize := Bold;
                      END;
 
   }
@@ -90,13 +94,17 @@
                 ToolTipML=[DEU=Gibt eine Zeilenreferenznummer für die Analysezeile an.;
                            ENU=Specifies a row reference number for the analysis line.];
                 ApplicationArea=#PurchaseAnalysis;
-                SourceExpr="Row Ref. No." }
+                SourceExpr="Row Ref. No.";
+                Style=Strong;
+                StyleExpr=Emphasize }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Analysezeile an.;
                            ENU=Specifies a description for the analysis line.];
                 ApplicationArea=#PurchaseAnalysis;
-                SourceExpr=Description }
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=Emphasize }
 
     { 9   ;2   ;Field     ;
                 Name=Field1;
@@ -625,6 +633,7 @@
       Field30Visible@19010597 : Boolean INDATASET;
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
+      Emphasize@1006 : Boolean;
       Field1Style@1018 : Text INDATASET;
       Field2Style@1021 : Text INDATASET;
       Field3Style@1022 : Text INDATASET;

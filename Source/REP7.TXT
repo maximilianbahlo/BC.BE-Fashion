@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Rohbilanz/Vorjahresvergleich;
                ENU=Trial Balance/Previous Year];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLFilter := "G/L Account".GETFILTERS;
                   FiscalYearStartDate := "G/L Account".GETRANGEMIN("Date Filter");
@@ -22,6 +23,7 @@
                     LastYearEndDate := CLOSINGDATE(LastYearEndDate);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

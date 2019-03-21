@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN11.01,EDI;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -216,7 +216,7 @@
                                                                       ResUnitOfMeasure.INSERT;
                                                                     END ELSE BEGIN
                                                                       IF ResUnitOfMeasure."Qty. per Unit of Measure" <> 1 THEN
-                                                                        ERROR(STRSUBSTNO(BaseUnitOfMeasureQtyMustBeOneErr,"Base Unit of Measure",ResUnitOfMeasure."Qty. per Unit of Measure"));
+                                                                        ERROR(BaseUnitOfMeasureQtyMustBeOneErr,"Base Unit of Measure",ResUnitOfMeasure."Qty. per Unit of Measure");
                                                                       ResUnitOfMeasure.TESTFIELD("Related to Base Unit of Meas.");
                                                                     END;
                                                                   END;
@@ -422,7 +422,8 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 54  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 55  ;   ;Automatic Ext. Texts;Boolean       ;CaptionML=[DEU=Automat. Textbaustein;
                                                               ENU=Automatic Ext. Texts] }
     { 56  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
@@ -516,33 +517,6 @@
                                                    CaptionML=[DEU=Im Gebiet des Debitors;
                                                               ENU=In Customer Zone];
                                                    Editable=No }
-    { 5079200;;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
-                                                   OnValidate=BEGIN
-                                                                VALIDATE("Price/Profit Calculation");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
-                                                              ENU=VAT Bus. Posting Gr. (Price)];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079201;;Unit Price Gross    ;Decimal       ;OnValidate=VAR
-                                                                GLSetup_LT@1117300000 : Record 98;
-                                                                VATPostingSetup_LT@1117300001 : Record 325;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                GLSetup_LT.GET;
-                                                                VATPostingSetup_LT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
-                                                                "Unit Price" := ROUND("Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup_LT."Unit-Amount Rounding Precision");
-                                                                VALIDATE("Price/Profit Calculation");
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=VK-Preis Brutto;
-                                                              ENU=Unit Price Gross];
-                                                   Description=FN }
-    { 5079202;;EDI Charge Sign Code;Code10        ;TableRelation="EDI Charge Sign ";
-                                                   CaptionML=[DEU=EDI Zu-/Abschlagskennzeichencode;
-                                                              ENU=EDI Charge Sign Code];
-                                                   Description=BEDAV BL FN 09.05.2016 }
   }
   KEYS
   {
@@ -610,14 +584,15 @@
       END;
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::Resource,"No.",FieldNumber,ShortcutDimCode);
       MODIFY;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -714,11 +689,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI
-      BEDAV BL 09.05.2016 : neues Feld "EDI Charge Sign Code" - Steuerung Zu/Abschlagskennzeichen in EDI INVOIC
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    }
     END.
   }
 }

@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    Permissions=TableData 5896=imd;
+    Permissions=TableData 5832=r,
+                TableData 5896=imd;
     OnRun=BEGIN
           END;
 
@@ -248,8 +249,12 @@
             ValueEntry.SETCURRENTKEY("Item Ledger Entry No.","Entry Type");
             ValueEntry.SETRANGE("Item Ledger Entry No.","Entry No.");
             ValueEntry.SETFILTER("Entry Type",'<>%1',ValueEntry."Entry Type"::Rounding);
-            ValueEntry.CALCSUMS("Cost Amount (Actual)","Cost Amount (Actual) (ACY)");
-            InvtAdjmtEntryOrder.AddSingleLvlMaterialCost(-ValueEntry."Cost Amount (Actual)",-ValueEntry."Cost Amount (Actual) (ACY)");
+            ValueEntry.CALCSUMS("Cost Amount (Actual)","Cost Amount (Actual) (ACY)",
+              "Cost Amount (Non-Invtbl.)","Cost Amount (Non-Invtbl.)(ACY)");
+            InvtAdjmtEntryOrder.AddSingleLvlMaterialCost(-ValueEntry."Cost Amount (Actual)",
+              -ValueEntry."Cost Amount (Actual) (ACY)");
+            InvtAdjmtEntryOrder.AddSingleLvlMaterialCost(-ValueEntry."Cost Amount (Non-Invtbl.)",
+              -ValueEntry."Cost Amount (Non-Invtbl.)(ACY)");
             IF Positive THEN
               AdjustForRevNegCon(InvtAdjmtEntryOrder,"Entry No.");
           UNTIL NEXT = 0;
@@ -284,6 +289,7 @@
         SETRANGE("Order No.",InvtAdjmtEntryOrder."Order No.");
         SETRANGE("Routing No.",InvtAdjmtEntryOrder."Routing No.");
         SETRANGE("Routing Reference No.",InvtAdjmtEntryOrder."Routing Reference No.");
+        SETRANGE("Item No.",InvtAdjmtEntryOrder."Item No.");
         IF FIND('-') THEN
           REPEAT
             CALCFIELDS("Direct Cost","Direct Cost (ACY)","Overhead Cost","Overhead Cost (ACY)");
@@ -336,6 +342,7 @@
         SETRANGE("Order Line No.",InvtAdjmtEntryOrder."Order Line No.");
         SETRANGE("Routing No.",InvtAdjmtEntryOrder."Routing No.");
         SETRANGE("Routing Reference No.",InvtAdjmtEntryOrder."Routing Reference No.");
+        SETRANGE("Item No.",InvtAdjmtEntryOrder."Item No.");
         CALCSUMS("Output Quantity");
         ShareOfCapCost := "Output Quantity";
 

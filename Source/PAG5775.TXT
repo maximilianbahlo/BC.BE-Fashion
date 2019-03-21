@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Logistik Einrichtung;
                ENU=Warehouse Setup];
+    ApplicationArea=#Warehouse;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5769;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN

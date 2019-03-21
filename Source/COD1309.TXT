@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -50,7 +50,6 @@
       WizardHasBeenShownToUser := O365GettingStarted.GET(USERID,ClientTypeManagement.GetCurrentClientType);
 
       IF NOT WizardHasBeenShownToUser THEN BEGIN
-        EnsurePayPalDemoAccountExists;
         O365GettingStarted.OnO365DemoCompanyInitialize;
         IF Launch THEN BEGIN
           COMMIT;
@@ -119,9 +118,13 @@
     VAR
       CompanyInformationMgt@1000 : Codeunit 1306;
     BEGIN
-      EXIT(
-        (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Phone,CLIENTTYPE::Tablet,CLIENTTYPE::Desktop]) AND
-        CompanyInformationMgt.IsDemoCompany);
+      IF NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Phone,CLIENTTYPE::Tablet,CLIENTTYPE::Desktop]) THEN
+        EXIT(FALSE);
+
+      IF NOT CompanyInformationMgt.IsDemoCompany THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
     END;
 
     [External]
@@ -176,19 +179,6 @@
     PROCEDURE GetWhatIsNewTourID@18() : Integer;
     BEGIN
       EXIT(199410);
-    END;
-
-    LOCAL PROCEDURE EnsurePayPalDemoAccountExists@12();
-    VAR
-      AllObj@1000 : Record 2000000038;
-    BEGIN
-      AllObj.SETRANGE("Object Type",AllObj."Object Type"::Codeunit);
-      AllObj.SETRANGE("Object ID",1072);
-      IF NOT AllObj.FINDFIRST THEN
-        EXIT;
-
-      IF CODEUNIT.RUN(AllObj."Object ID") THEN
-        COMMIT;
     END;
 
     [External]
@@ -261,7 +251,7 @@
       EXIT(PAGE::"O365 Getting Started");
     END;
 
-    LOCAL PROCEDURE UserHasPermissionsToRunGettingStarted@21() : Boolean;
+    PROCEDURE UserHasPermissionsToRunGettingStarted@21() : Boolean;
     VAR
       DummyO365GettingStarted@1001 : Record 1309;
     BEGIN

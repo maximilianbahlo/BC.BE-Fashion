@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Dimension an.;
                            ENU=Specifies the dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Code";
                 Editable="Dimension Value Code" = '' }
 
@@ -52,13 +52,13 @@
                 Name=DimensionValueCode;
                 ToolTipML=[DEU=Gibt den Dimensionswert an.;
                            ENU=Specifies the dimension value.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Code" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den ausführlichen Namen des Felds "Dimensionswertcode" an.;
                            ENU=Specifies the descriptive name of the Dimension Value Code field.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Name" }
 
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
                  ERROR(CannotChangeIDErr);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Anlageneinheitpuffer;
                ENU=Attachment Entity Buffer];
   }
@@ -43,6 +44,10 @@
     { 8002;   ;Byte Size           ;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Große in Byte;
                                                               ENU=Byte Size] }
+    { 8003;   ;G/L Entry No.       ;Integer       ;TableRelation="G/L Entry";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sachposten Lfd. Nr.;
+                                                              ENU=G/L Entry No.] }
   }
   KEYS
   {
@@ -68,8 +73,21 @@
     VAR
       OutStream@1001 : OutStream;
     BEGIN
-      Content.CREATEOUTSTREAM(OutStream,TEXTENCODING::UTF8);
+      Content.CREATEOUTSTREAM(OutStream,GetContentTextEncoding);
       OutStream.WRITE(TextContent,STRLEN(TextContent));
+    END;
+
+    PROCEDURE SetTextContentToBLOB@2(VAR TempBlob@1000 : TEMPORARY Record 99008535;TextContent@1002 : Text);
+    VAR
+      OutStream@1001 : OutStream;
+    BEGIN
+      TempBlob.Blob.CREATEOUTSTREAM(OutStream,GetContentTextEncoding);
+      OutStream.WRITE(TextContent,STRLEN(TextContent));
+    END;
+
+    LOCAL PROCEDURE GetContentTextEncoding@4() : TextEncoding;
+    BEGIN
+      EXIT(TEXTENCODING::UTF8);
     END;
 
     BEGIN

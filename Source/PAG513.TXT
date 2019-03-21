@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikelrabattgruppen;
-               ENU=Item Disc. Groups];
+               ENU=Item Discount Groups];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table341;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -72,7 +74,7 @@
   CODE
   {
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@1() : Text;
     VAR
       ItemDiscGr@1001 : Record 341;

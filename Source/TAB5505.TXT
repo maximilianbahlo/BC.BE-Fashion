@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
                UpdateReferencedRecordIds;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Puffer für Verkaufsangebotentität;
                ENU=Sales Quote Entity Buffer];
   }
@@ -141,7 +142,8 @@
                                                               ENU=Sell-to Post Code] }
     { 89  ;   ;Sell-to County      ;Text30        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Land;
-                                                              ENU=Sell-to County] }
+                                                              ENU=Sell-to County];
+                                                   CaptionClass='5,1,' + "Sell-to Country/Region Code" }
     { 90  ;   ;Sell-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Landes-/Regionscode;
@@ -202,13 +204,15 @@
                                                    CaptionML=[DEU=Datum der Angebotsannahme;
                                                               ENU=Quote Accepted Date];
                                                    Editable=No }
-    { 167 ;   ;Last Email Sent Status;Option      ;DataClassification=SystemMetadata;
+    { 167 ;   ;Last Email Sent Status;Option      ;ObsoleteState=Removed;
+                                                   ObsoleteReason=Do not store the sent status in the entity but calculate it on a fly to avoid etag change after quote sending.;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Status der letzten gesendeten E-Mail;
                                                               ENU=Last Email Sent Status];
                                                    OptionCaptionML=[@@@={Locked};
-                                                                    DEU=,In Process,Finished,Error;
-                                                                    ENU=,In Process,Finished,Error];
-                                                   OptionString=,In Process,Finished,Error }
+                                                                    DEU=Not Sent,In Process,Finished,Error;
+                                                                    ENU=Not Sent,In Process,Finished,Error];
+                                                   OptionString=Not Sent,In Process,Finished,Error }
     { 1304;   ;Cust. Ledger Entry No.;Integer     ;TableRelation="Cust. Ledger Entry"."Entry No.";
                                                    TestTableRelation=No;
                                                    DataClassification=SystemMetadata;
@@ -500,7 +504,7 @@
     VAR
       VATBusinessPostingGroup@1000 : Record 323;
     BEGIN
-      IF ISNULLGUID("Tax Area ID") THEN BEGIN
+      IF NOT ISNULLGUID("Tax Area ID") THEN BEGIN
         VATBusinessPostingGroup.SETRANGE(Id,"Tax Area ID");
         IF VATBusinessPostingGroup.FINDFIRST THEN BEGIN
           VALIDATE("VAT Bus. Posting Group",VATBusinessPostingGroup.Code);
@@ -516,6 +520,20 @@
       GeneralLedgerSetup@1000 : Record 98;
     BEGIN
       EXIT(GeneralLedgerSetup.UseVat);
+    END;
+
+    PROCEDURE GetParentRecordNativeInvoicing@3(VAR SalesHeader@1000 : Record 36) : Boolean;
+    BEGIN
+      SalesHeader.SETAUTOCALCFIELDS("Last Email Sent Time","Last Email Sent Status","Work Description");
+      EXIT(GetParentRecord(SalesHeader));
+    END;
+
+    LOCAL PROCEDURE GetParentRecord@4(VAR SalesHeader@1003 : Record 36) : Boolean;
+    VAR
+      MainRecordFound@1002 : Boolean;
+    BEGIN
+      MainRecordFound := SalesHeader.GET(SalesHeader."Document Type"::Quote,"No.");
+      EXIT(MainRecordFound);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -87,8 +87,8 @@
                       Name=Import;
                       CaptionML=[DEU=Importieren;
                                  ENU=Import];
-                      ToolTipML=[DEU="Eine Datei mit Finanz- und Steuerdaten dem GDPdU-Prozess für den Datenzugriff und die Prüfbarkeit digitaler Unterlagen entsprechend importieren. ";
-                                 ENU="Import a file with financial data and tax data according to the process for data access and testability of digital documents (GDPdU). "];
+                      ToolTipML=[DEU="Importiert eine Datei mit Finanz- und Steuerdaten entsprechend dem Prozess für den Datenzugriff und die Prüfbarkeit digitaler Unterlagen. ";
+                                 ENU="Import a file with financial data and tax data according to the process for data access and testability of digital audit documents. "];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -127,6 +127,7 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Legt den Datenexport fest, der die Datensatzdefinition enthält.;
                            ENU=Specifies the data export that contains the record definition.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Export Code";
                 Visible=FALSE }
 
@@ -142,15 +143,9 @@
                 ApplicationArea=#All;
                 SourceExpr=Description }
 
-    { 1140007;2;Field     ;
-                ToolTipML=[DEU=Legt den Speicherort der Dateien mit den Daten aus diesem Datenexport fest.;
-                           ENU=Specifies the location where the files with the data from this data export will be stored.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Export Path" }
-
     { 1140008;2;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der DTD-Datei an, die für GDPdU erforderlich ist.;
-                           ENU=Specifies the name of the DTD file that is required for GDPdU.];
+                ToolTipML=[DEU=Gibt den Namen der DTD-Datei an, die für die digitale Prüfung erforderlich ist.;
+                           ENU=Specifies the name of the DTD file that is required for digital audit.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="DTD File Name" }
 

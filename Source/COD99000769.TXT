@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -67,6 +67,8 @@
           ItemUnitOfMeasure.GET(Item."No.",ProdBOMHeader."Unit of Measure Code");
         UNTIL Item.NEXT = 0;
       END;
+
+      OnAfterCode(ProdBOMHeader);
     END;
 
     LOCAL PROCEDURE CheckBOMStructure@2(BOMHeaderNo@1000 : Code[20];VersionCode@1001 : Code[20];Level@1002 : Integer);
@@ -123,6 +125,11 @@
       ProdBOMLine.SETRANGE("No.",'');
       IF ProdBOMLine.FINDFIRST THEN
         ProdBOMLine.FIELDERROR("No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@4(VAR ProductionBOMHeader@1000 : Record 99000771);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -158,7 +158,7 @@
       MatrixRecords@1032 : ARRAY [32] OF Record 2000000007;
       ResRec2@1028 : Record 156;
       JobRec@1013 : Record 167;
-      ApplicationManagement@1027 : Codeunit 1;
+      TextManagement@1027 : Codeunit 41;
       DateFilter@1000 : Text;
       ResourceFilter@1020 : Text;
       PeriodType@1005 : 'Day,Week,Month,Quarter,Year,Accounting Period';
@@ -171,13 +171,12 @@
 
     LOCAL PROCEDURE DateControl@6();
     BEGIN
-      IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+      TextManagement.MakeDateFilter(DateFilter);
 
       ResRec2.SETFILTER("Date Filter",DateFilter);
       DateFilter := ResRec2.GETFILTER("Date Filter");
     END;
 
-    [Internal]
     PROCEDURE SetColumns@7(SetWanted@1001 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

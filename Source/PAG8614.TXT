@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,29 +14,11 @@
     PageType=Document;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Paket;
                                 ENU=New,Process,Report,Manage,Package];
-    OnInit=BEGIN
-             SetActionVisibility;
-           END;
-
-    OnNewRecord=BEGIN
-                  IF NOT ActionVisible THEN
-                    ERROR(UnsupportedNewErr);
-                END;
-
-    OnInsertRecord=BEGIN
-                     IF NOT ActionVisible THEN
-                       ERROR(UnsupportedEditErr);
-                   END;
-
-    OnModifyRecord=BEGIN
-                     IF NOT ActionVisible THEN
-                       ERROR(UnsupportedEditErr);
-                   END;
-
-    OnDeleteRecord=BEGIN
-                     IF NOT ActionVisible THEN
-                       ERROR(UnsupportedDeleteErr);
-                   END;
+    OnOpenPage=VAR
+                 ConfigPackage@1000 : Record 8623;
+               BEGIN
+                 AditionalOptionsEnabled := ConfigPackage.WRITEPERMISSION;
+               END;
 
     ActionList=ACTIONS
     {
@@ -51,8 +33,9 @@
                                  ENU=Export Package];
                       ToolTipML=[DEU=Erstellt eine .rapidstart-Datei, die die Paketinhalte in einem komprimierten Format liefert. Konfigurationsfragebögen, Konfigurationsvorlagen und das Konfigurationsarbeitsblatt werden dem Paket automatisch hinzugefügt, es sei denn, Sie entscheiden sich speziell dafür, sie auszuschließen.;
                                  ENU=Create a .rapidstart file that which delivers the package contents in a compressed format. Configuration questionnaires, configuration templates, and the configuration worksheet are added to the package automatically unless you specifically decide to exclude them.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       PromotedIsBig=Yes;
                       Image=Export;
                       PromotedCategory=Process;
@@ -67,8 +50,9 @@
                                  ENU=Import Package];
                       ToolTipML=[DEU=Importiert eine .rapidstart-Paketdatei.;
                                  ENU=Import a .rapidstart package file.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       PromotedIsBig=Yes;
                       Image=Import;
                       PromotedCategory=Process;
@@ -83,6 +67,7 @@
                                  ENU=Export the data in the package to Excel.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       Image=ExportToExcel;
                       PromotedCategory=Category5;
                       OnAction=VAR
@@ -103,6 +88,7 @@
                                  ENU=Begin the migration of legacy data.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       Image=ImportExcel;
                       PromotedCategory=Category5;
                       OnAction=VAR
@@ -120,7 +106,7 @@
                                  ENU=Get Tables];
                       ToolTipML=[DEU=Wählt Tabellen aus, die Sie dem Konfigurationspaket hinzufügen möchten.;
                                  ENU=Select tables that you want to add to the configuration package.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=GetLines;
@@ -160,7 +146,7 @@
                                  ENU=Copy Package];
                       ToolTipML=[DEU=Kopiert ein vorhandenes Konfigurationspaket, um ein neues Paket auf Grundlage desselben Inhalts zu erstellen.;
                                  ENU=Copy an existing configuration package to create a new package based on the same content.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=CopyWorksheet;
                       OnAction=VAR
                                  CopyPackage@1000 : Report 8615;
@@ -198,7 +184,7 @@
                                  ENU=Export to Translation];
                       ToolTipML=[DEU=Die Daten in eine Datei, die sich zur Übersetzung eignet, exportieren.;
                                  ENU=Export the data to a file that is suited for translation.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Visible=FALSE;
                       Image=Export;
                       OnAction=VAR
@@ -276,18 +262,10 @@
                 SourceExpr="Exclude Config. Tables" }
 
     { 10  ;1   ;Part      ;
-                ApplicationArea=#Advanced;
-                SubPageView=SORTING(Package Code,Table ID);
-                SubPageLink=Package Code=FIELD(Code);
-                PagePartID=Page8625;
-                PartType=Page }
-
-    { 16  ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 SubPageView=SORTING(Package Code,Table ID);
                 SubPageLink=Package Code=FIELD(Code);
-                PagePartID=Page8637;
-                Visible=NOT ActionVisible;
+                PagePartID=Page8625;
                 PartType=Page }
 
   }
@@ -298,10 +276,7 @@
       Text002@1005 : TextConst 'DEU=Paket %1 überprüfen?;ENU=Validate package %1?';
       Text003@1004 : TextConst 'DEU=Daten aus Paket %1 übernehmen?;ENU=Apply data from package %1?';
       Text004@1003 : TextConst 'DEU=Paket %1 mit %2 Tabellen exportieren?;ENU=Export package %1 with %2 tables?';
-      ActionVisible@1000 : Boolean;
-      UnsupportedNewErr@1002 : TextConst 'DEU=Sie können keine neuen Konfigurationspakete erstellen.;ENU=You cannot create new Config. Packages.';
-      UnsupportedEditErr@1006 : TextConst 'DEU=Sie können "Pakete konfigurieren" nicht bearbeiten.;ENU=You cannot edit Config. Packages.';
-      UnsupportedDeleteErr@1007 : TextConst 'DEU=Sie können "Pakete konfigurieren" nicht löschen.;ENU=You cannot delete Config. Packages.';
+      AditionalOptionsEnabled@1000 : Boolean;
 
     LOCAL PROCEDURE ProcessPackageTablesWithDefaultProcessingReport@2();
     VAR
@@ -323,13 +298,6 @@
         REPEAT
           REPORT.RUNMODAL(ConfigPackageTable."Processing Report ID",FALSE,FALSE,ConfigPackageTable)
         UNTIL ConfigPackageTable.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE SetActionVisibility@1();
-    VAR
-      ApplicationAreaSetup@1000 : Record 9178;
-    BEGIN
-      ActionVisible := NOT ApplicationAreaSetup.IsFoundationEnabled;  // Only hide for Basic and Suite
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -51,9 +51,7 @@
                                         IF NOT SalesOrderLine.FIND('-') THEN BEGIN
                                           SalesOrderLine.SETRANGE("Qty. Shipped Not Invoiced");
 
-                                          SalesSetup.GET;
-                                          IF SalesSetup."Arch. Orders and Ret. Orders" THEN
-                                            ArchiveManagement.ArchSalesDocumentNoConfirm("Sales Header");
+                                          ArchiveManagement.AutoArchiveSalesDocument("Sales Header");
 
                                           IF SalesOrderLine.FIND('-') THEN
                                             REPEAT
@@ -135,10 +133,9 @@
       SalesCommentLine@1002 : Record 44;
       ItemChargeAssgntSales@1007 : Record 5809;
       WhseRequest@1008 : Record 5765;
+      ArchiveManagement@1016 : Codeunit 5063;
       Window@1004 : Dialog;
       AllLinesDeleted@1006 : Boolean;
-      SalesSetup@1140000 : Record 311;
-      ArchiveManagement@1140001 : Codeunit 5063;
 
     LOCAL PROCEDURE UpdateAssPurchOrder@1001();
     VAR

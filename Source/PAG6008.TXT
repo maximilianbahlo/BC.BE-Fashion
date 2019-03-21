@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                                  ENU=Show Matrix];
                       ToolTipML=[DEU=Öffnet das Matrixfenster, um die Daten entsprechend den festgelegten Werten anzuzeigen.;
                                  ENU=Open the matrix window to see data according to the specified values.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -53,7 +53,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -67,7 +67,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -93,7 +93,7 @@
                            ENU=Resource Filter];
                 ToolTipML=[DEU=Legt die Ressource fest, auf die die Zuordnungen zutreffen.;
                            ENU=Specifies the resource that the allocations apply to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ResourceFilter;
                 TableRelation=Resource;
                 LookupPageID=Resource List }
@@ -109,7 +109,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              DateControl;
@@ -123,7 +123,7 @@
                            ENU=Date Filter];
                 ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
                            ENU=Specifies the dates that will be used to filter the amounts in the window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=DateFilter;
                 OnValidate=BEGIN
                              DateControl;
@@ -137,7 +137,7 @@
                            ENU=Column set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ColumnsSet;
                 Editable=FALSE }
 
@@ -148,7 +148,7 @@
       MatrixRecords@1001 : ARRAY [32] OF Record 2000000007;
       ResRec2@1028 : Record 156;
       ServiceHeader@1020 : Record 5900;
-      ApplicationManagement@1027 : Codeunit 1;
+      TextManagement@1027 : Codeunit 41;
       DateFilter@1000 : Text;
       ResourceFilter@1018 : Text;
       PeriodType@1005 : 'Day,Week,Month,Quarter,Year,Accounting Period';
@@ -160,12 +160,11 @@
 
     LOCAL PROCEDURE DateControl@6();
     BEGIN
-      IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+      TextManagement.MakeDateFilter(DateFilter);
       ResRec2.SETFILTER("Date Filter",DateFilter);
       DateFilter := ResRec2.GETFILTER("Date Filter");
     END;
 
-    [Internal]
     PROCEDURE SetColumns@7(SetWanted@1001 : 'Initial,Previous,Same,Next');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

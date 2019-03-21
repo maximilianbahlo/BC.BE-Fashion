@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
             CustCheckCreditLimit@1000 : Codeunit 312;
             ItemCheckAvail@1002 : Codeunit 311;
             DocType@1003 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
+            SkipDelete@1004 : Boolean;
           BEGIN
             OnBeforeRun(Rec);
 
@@ -52,7 +53,10 @@
 
             MakeOrder(Rec);
 
-            DELETE(TRUE);
+            SkipDelete := FALSE;
+            OnBeforeServHeaderDelete(Rec,SkipDelete);
+            IF NOT SkipDelete THEN
+              DELETE(TRUE);
           END;
 
   }
@@ -96,12 +100,15 @@
       ServiceHeaderOrder."Document Date" := ServiceHeaderQuote."Document Date";
       ServiceHeaderOrder."Location Code" := ServiceHeaderQuote."Location Code";
       ServiceHeaderOrder.MODIFY;
+
+      OnAfterInsertServHeader(ServiceHeaderOrder,ServiceHeaderQuote);
     END;
 
     LOCAL PROCEDURE MakeOrder@3(ServiceHeader@1000 : Record 5900);
     VAR
       ApprovalsMgmt@1002 : Codeunit 1535;
       RecordLinkManagement@1001 : Codeunit 447;
+      SkipDelete@1003 : Boolean;
     BEGIN
       WITH NewServHeader DO BEGIN
         "No." := '';
@@ -167,6 +174,7 @@
             IF RepairStatus.FINDFIRST THEN
               ServItemLine2."Repair Status Code" := RepairStatus.Code;
             ServItemLine2.INSERT(TRUE);
+            OnAfterInsertServiceLine(ServItemLine2,ServItemLine);
           UNTIL ServItemLine.NEXT = 0;
 
         UpdateResponseDateTime;
@@ -210,12 +218,36 @@
         ServLogMgt.ServOrderQuoteChanged(NewServHeader,ServiceHeader);
         ApprovalsMgmt.CopyApprovalEntryQuoteToOrder(ServiceHeader.RECORDID,"No.",RECORDID);
         ApprovalsMgmt.DeleteApprovalEntries(ServiceHeader.RECORDID);
-        ServLine.DELETEALL(TRUE);
+
+        SkipDelete := FALSE;
+        OnBeforeServLineDeleteAll(ServiceHeader,NewServHeader,SkipDelete);
+        IF NOT SkipDelete THEN
+          ServLine.DELETEALL(TRUE);
       END;
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeRun@2(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertServHeader@5(VAR ServiceHeaderOrder@1000 : Record 5900;ServiceHeaderQuote@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertServiceLine@7(VAR ServiceItemLine2@1000 : Record 5901;ServiceItemLine@1001 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServHeaderDelete@10(VAR ServiceHeader@1000 : Record 5900;VAR SkipDelete@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLineDeleteAll@6(VAR ServiceHeader@1000 : Record 5900;VAR NewServiceHeader@1002 : Record 5900;VAR SkipDelete@1001 : Boolean);
     BEGIN
     END;
 

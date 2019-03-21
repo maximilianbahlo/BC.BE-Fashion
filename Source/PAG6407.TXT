@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -952,14 +952,6 @@
                            ENU=Dimension Set ID];
                 ApplicationArea=#All;
                 SourceExpr="Dimension Set ID" }
-
-    { 119 ;2   ;Field     ;
-                Name=creditCardNumber;
-                CaptionML=[@@@={Locked};
-                           DEU=Credit Card No.;
-                           ENU=Credit Card No.];
-                ApplicationArea=#All;
-                SourceExpr="Credit Card No." }
 
     { 120 ;2   ;Field     ;
                 Name=jobTaskNumber;

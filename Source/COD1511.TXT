@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,37 +18,31 @@
     VAR
       TempNotificationContext@1000 : TEMPORARY Record 1519;
       NotificationSentCategoryTxt@1003 : TextConst '@@@={LOCKED};DEU=AL Notification Sent;ENU=AL Notification Sent';
-      NotificationSentTelemetryMsg@1001 : TextConst '@@@={LOCKED};DEU="A notification was sent with message: %1 ";ENU="A notification was sent with message: %1 "';
+      NotificationSentTelemetryMsg@1001 : TextConst '@@@={LOCKED};DEU=A notification with ID %1 was sent for a record of table %2.;ENU=A notification with ID %1 was sent for a record of table %2.';
 
-    [Internal]
+    [External]
     PROCEDURE SendNotification@10(NotificationToSend@1000 : Notification;RecId@1002 : RecordID);
-    VAR
-      NullGuid@1001 : GUID;
     BEGIN
-      NullGuid := '00000000-0000-0000-0000-000000000000';
-      IF NotificationToSend.ID = NullGuid THEN
+      IF ISNULLGUID(NotificationToSend.ID) THEN
         NotificationToSend.ID := CREATEGUID;
 
       NotificationToSend.SEND;
-      OnAfterNotificationSent(NotificationToSend);
+      OnAfterNotificationSent(NotificationToSend,RecId.TABLENO);
       CreateNotificationContext(NotificationToSend.ID,RecId);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SendNotificationWithAdditionalContext@13(NotificationToSend@1000 : Notification;RecId@1001 : RecordID;AdditionalContextId@1002 : GUID);
-    VAR
-      NullGuid@1003 : GUID;
     BEGIN
-      NullGuid := '00000000-0000-0000-0000-000000000000';
-      IF NotificationToSend.ID = NullGuid THEN
+      IF ISNULLGUID(NotificationToSend.ID) THEN
         NotificationToSend.ID := CREATEGUID;
 
       NotificationToSend.SEND;
-      OnAfterNotificationSent(NotificationToSend);
+      OnAfterNotificationSent(NotificationToSend,RecId.TABLENO);
       CreateNotificationContextWithAdditionalContext(NotificationToSend.ID,RecId,AdditionalContextId);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE RecallNotificationsForRecord@4(RecId@1000 : RecordID;HandleDelayedInsert@1002 : Boolean);
     VAR
       TempNotificationContextToRecall@1001 : TEMPORARY Record 1519;
@@ -57,7 +51,7 @@
         RecallNotifications(TempNotificationContextToRecall);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE RecallNotificationsForRecordWithAdditionalContext@9(RecId@1000 : RecordID;AdditionalContextId@1003 : GUID;HandleDelayedInsert@1002 : Boolean);
     VAR
       TempNotificationContextToRecall@1001 : TEMPORARY Record 1519;
@@ -81,7 +75,7 @@
       TempNotificationContextOut.COPY(TempNotificationContext,TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SetRecordID@11(RecId@1000 : RecordID);
     VAR
       RecRef@1001 : RecordRef;
@@ -117,13 +111,13 @@
         UNTIL TempNotificationContextToUpdate.NEXT = 0
     END;
 
-    [Internal]
+    [External]
     PROCEDURE UpdateRecordID@3(CurrentRecId@1000 : RecordID;NewRecId@1001 : RecordID);
     BEGIN
       UpdateRecordIDHandleDelayedInsert(CurrentRecId,NewRecId,TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetNotificationsForRecord@2(RecId@1000 : RecordID;VAR TempNotificationContextOut@1001 : TEMPORARY Record 1519;HandleDelayedInsert@1003 : Boolean) : Boolean;
     BEGIN
       TempNotificationContext.RESET;
@@ -133,7 +127,7 @@
       EXIT(TempNotificationContextOut.FINDSET);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetNotificationsForRecordWithAdditionalContext@5(RecId@1000 : RecordID;AdditionalContextId@1001 : GUID;VAR TempNotificationContextOut@1002 : TEMPORARY Record 1519;HandleDelayedInsert@1004 : Boolean) : Boolean;
     BEGIN
       TempNotificationContext.RESET;
@@ -200,15 +194,15 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterNotificationSent@18(CurrentNotification@1001 : Notification);
+    LOCAL PROCEDURE OnAfterNotificationSent@18(CurrentNotification@1000 : Notification;TableNo@1001 : Integer);
     BEGIN
     END;
 
     [EventSubscriber(Codeunit,1511,OnAfterNotificationSent,"",Skip,Skip)]
-    LOCAL PROCEDURE LogNotificationSentSubscriber@14(CurrentNotification@1000 : Notification);
+    LOCAL PROCEDURE LogNotificationSentSubscriber@14(CurrentNotification@1000 : Notification;TableNo@1001 : Integer);
     BEGIN
       SENDTRACETAG('00001KO',NotificationSentCategoryTxt,VERBOSITY::Normal,
-        STRSUBSTNO(NotificationSentTelemetryMsg,CurrentNotification.MESSAGE));
+        STRSUBSTNO(NotificationSentTelemetryMsg,CurrentNotification.ID,TableNo),DATACLASSIFICATION::SystemMetadata);
     END;
 
     BEGIN

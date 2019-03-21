@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Kampagnenposten;
                ENU=Campaign Entries];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table5072;
     DataCaptionFields=Campaign No.,Description;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -28,7 +30,7 @@
                                  ENU=Interaction Log E&ntry];
                       ToolTipML=[DEU=Zeigt eine Liste der Aktivitäten an, die Sie protokolliert haben, z. B. wenn Sie eine Aktivität erstellen, ein Deckblatt oder einen Auftrag drucken usw.;
                                  ENU=View a list of the interactions that you have logged, for example, when you create an interaction, print a cover sheet, a sales order, and so on.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5076;
                       RunPageView=SORTING(Campaign No.,Campaign Entry No.);
                       RunPageLink=Campaign No.=FIELD(Campaign No.),
@@ -45,12 +47,21 @@
                                  ENU=Switch Check&mark in Canceled];
                       ToolTipML=[DEU=Ändert Datensätze mit einem Kennzeichen in "Storniert".;
                                  ENU=Change records that have a checkmark in Canceled.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       Image=ReopenCancelled;
                       OnAction=BEGIN
                                  ToggleCanceledCheckmark;
                                END;
                                 }
+      { 3       ;2   ;Action    ;
+                      Name=Delete Canceled Entries;
+                      CaptionML=[DEU=Stornierte Posten löschen;
+                                 ENU=Delete Canceled Entries];
+                      ToolTipML=[DEU=Stornierte Kampagnenposten suchen und löschen.;
+                                 ENU=Find and delete canceled campaign entries.];
+                      ApplicationArea=#All;
+                      RunObject=Report 5189;
+                      Image=Delete }
     }
   }
   CONTROLS

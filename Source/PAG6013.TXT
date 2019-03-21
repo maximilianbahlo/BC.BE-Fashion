@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                  ENU=Update &Capacity];
                       ToolTipML=[DEU=Die Kapazität basierend auf den im Fenster vorgenommenen Änderungen aktualisieren.;
                                  ENU=Update the capacity based on the changes you have made in the window.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Approve;
                       PromotedCategory=Process;

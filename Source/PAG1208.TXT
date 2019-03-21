@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -136,7 +136,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
@@ -215,7 +215,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das zugehörige Lastschriftmandat für eine oder mehrere Lastschriften erstellt wird.;
                            ENU=Specifies if the related direct-debit mandate is created for one or multiple direct debit collections.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Mandate Type of Payment";
                 Visible=FALSE }
 

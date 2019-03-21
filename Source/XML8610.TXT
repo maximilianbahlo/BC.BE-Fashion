@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
 
     { [{90E7E83D-3FDB-438B-B9CC-CB3F8852307A}];2 ;name                ;Attribute;Text   ;
                                                   Export::OnBeforePassVariable=BEGIN
-                                                                                 name := 'DataList';
+                                                                                 name := GetRootElementName;
                                                                                END;
                                                                                 }
 
@@ -152,6 +152,12 @@
   {
     VAR
       ConfigXMLExchange@1000 : Codeunit 8614;
+
+    [External]
+    PROCEDURE GetRootElementName@1() : Text;
+    BEGIN
+      EXIT('DataList');
+    END;
 
     BEGIN
     END.

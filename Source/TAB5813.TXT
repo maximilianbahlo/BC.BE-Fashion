@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,8 @@
     { 40  ;   ;Used in Ledger Entries;Integer     ;FieldClass=FlowField;
                                                    CalcFormula=Count("Value Entry" WHERE (Location Code=FIELD(Location Code),
                                                                                           Inventory Posting Group=FIELD(Invt. Posting Group Code)));
+                                                   ObsoleteState=Removed;
+                                                   ObsoleteReason=Replaced by code;
                                                    CaptionML=[DEU=In Posten verwendet;
                                                               ENU=Used in Ledger Entries];
                                                    Editable=No }
@@ -98,9 +100,12 @@
       PostingSetupMgt@1003 : Codeunit 48;
 
     LOCAL PROCEDURE CheckSetupUsage@1();
+    VAR
+      ValueEntry@1000 : Record 5802;
     BEGIN
-      CALCFIELDS("Used in Ledger Entries");
-      IF "Used in Ledger Entries" > 0 THEN
+      ValueEntry.SETRANGE("Location Code","Location Code");
+      ValueEntry.SETRANGE("Inventory Posting Group","Invt. Posting Group Code");
+      IF NOT ValueEntry.ISEMPTY THEN
         ERROR(YouCannotDeleteErr,"Location Code","Invt. Posting Group Code");
     END;
 

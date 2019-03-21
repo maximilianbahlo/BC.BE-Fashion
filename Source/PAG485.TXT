@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,13 +31,13 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die erforderlichen MwSt.-Informationen automatisch erstellt werden.;
                            ENU=Specifies that the required tax information is created automatically.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Auto. Create Tax Details" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gruppencode für nicht steuerpflichtige Verkäufe an.;
                            ENU=Specifies the group code for non-taxable sales.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Non-Taxable Tax Group Code" }
 
     { 5   ;1   ;Group     ;
@@ -49,37 +49,37 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete Steuer gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated tax.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Tax Account (Sales)" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete Steuer gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated tax.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Tax Account (Purchases)" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete, unrealisierte MwSt. für die Verkaufstransaktion gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated unrealized tax on sales transaction.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unreal. Tax Acc. (Sales)" }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete, unrealisierte MwSt. für Einkaufstransaktionen gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated unrealized tax on purchase transactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unreal. Tax Acc. (Purchases)" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete Erwerbssteuer für Einkaufstransaktionen gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated reverse-charge tax on purchase transactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reverse Charge (Purchases)" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete, unrealisierte Erwerbssteuer für Einkaufstransaktionen gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated unrealized reverse-charge tax on purchase transactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unreal. Rev. Charge (Purch.)" }
 
   }

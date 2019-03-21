@@ -2,24 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Währungswechselkurs-Dienste;
                ENU=Currency Exchange Rate Services];
+    ApplicationArea=#Suite;
     ModifyAllowed=No;
     SourceTable=Table1650;
     PageType=List;
+    UsageCategory=Administration;
     CardPageID=Curr. Exch. Rate Service Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrichtung;
                                 ENU=New,Process,Report,Setup];
     OnOpenPage=BEGIN
-                 IF ISEMPTY THEN
-                   CODEUNIT.RUN(CODEUNIT::"Set Up Curr Exch Rate Service");
+                 SetupService;
                END;
 
     ActionList=ACTIONS

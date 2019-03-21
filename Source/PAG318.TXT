@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=MwSt.-Abrechnung Vorlagen;
                ENU=VAT Statement Templates];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table255;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -54,6 +56,7 @@
     { 1140000;2;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Berichts an, der für die MwSt.-Abrechnungsvorlage gedruckt werden kann. Standardmäßig wird die vorgegebene MwSt.-Abrechnungsberichts-ID aus dem Programm eingegeben. Sie können eine andere MwSt.-Abrechnungsberichts-ID auswählen, wenn das Programm mehrere IDs enthält.;
                            ENU=Specifies the ID of the report that you can print for the VAT statement template. The standard VAT statement report ID that comes with the program is entered by default. You can select a different VAT statement report ID if your program contains more than one.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Statement Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -61,6 +64,7 @@
     { 1140002;2;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des MwSt.-Abrechnungsberichts an, der gedruckt werden kann. Das Feld mit dem MwSt.-Abrechnungsnamen entspricht der Berichts-ID der MwSt.-Abrechnung, die im Feld "MwSt.-Abrechnung Berichts-ID" ausgewählt wurde.;
                            ENU=Specifies the name of the VAT statement report that can be printed. The field with the VAT statement name corresponding to the VAT statement report ID selected in the VAT Statement Report ID field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Statement Report Caption";
                 Visible=FALSE }
 

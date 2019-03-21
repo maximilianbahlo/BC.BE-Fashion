@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                ERROR(Text002,TABLECAPTION);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Geschäftsdiagrammpuffer;
                ENU=Business Chart Buffer];
   }
@@ -69,17 +70,17 @@
     VAR
       TempBusChartMapToColumn@1001 : TEMPORARY Record 486;
       TempBusChartMapToMeasure@1000 : TEMPORARY Record 486;
-      dotNetChartData@1012 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartData";
+      dotNetChartData@1012 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartData";
       dotNetDataTable@1013 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataTable";
       IsInitialized@1014 : Boolean;
       Text001@1002 : TextConst 'DEU=Der Datentyp für die Maßeinheit %1 muss auf ''Integer'' oder ''Decimal'' festgelegt sein.;ENU=Data Type must be Integer or Decimal for Measure %1.';
       Text002@1007 : TextConst 'DEU=Das Einfügen in Tabelle %1 ist nicht möglich.;ENU=You cannot insert into table %1.';
       Text003@1005 : TextConst 'DEU=Sie können nicht mehr als %1 Kennzahlen hinzufügen.;ENU=You cannot add more than %1 measures.';
 
-    [Internal]
+    [External]
     PROCEDURE Initialize@2();
     VAR
-      dotNetCultureInfo@1000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+      dotNetCultureInfo@1000 : DotNet "'mscorlib'.System.Globalization.CultureInfo";
     BEGIN
       IF NOT IsInitialized THEN BEGIN
         dotNetDataTable := dotNetDataTable.DataTable('DataTable');
@@ -115,7 +116,7 @@
       dotNetChartData.XDimension := Caption;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SetPeriodXAxis@38();
     VAR
       DataType@1000 : Option;
@@ -136,7 +137,7 @@
     [External]
     PROCEDURE AddMeasure@4(Caption@1000 : Text;Value@1001 : Variant;ValueType@1004 : Option;ChartType@1002 : Integer);
     VAR
-      DotNetChartType@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType";
+      DotNetChartType@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType";
     BEGIN
       "Data Type" := ValueType;
       IF NOT ("Data Type" IN ["Data Type"::Integer,"Data Type"::Decimal]) THEN
@@ -187,7 +188,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE AddPeriodColumn@34(Value@1000 : Variant);
+    [External]
+    PROCEDURE AddPeriodColumn@34(Value@1000 : Variant);
     VAR
       Caption@1001 : Text;
     BEGIN
@@ -241,7 +243,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SetValue@10(MeasureName@1001 : Text;XAxisIndex@1000 : Integer;Value@1002 : Variant);
     VAR
       dotNetDataRow@1003 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
@@ -348,32 +350,19 @@
     END;
 
     [External]
-    PROCEDURE Update@15(dotNetChartAddIn@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn");
+    PROCEDURE Update@15(dotNetChartAddIn@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn");
     BEGIN
       dotNetChartData.DataTable := dotNetDataTable;
       dotNetChartAddIn.Update(dotNetChartData);
     END;
 
-    [Internal]
-    PROCEDURE SetDrillDownIndexes@1(dotNetPoint@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
-    VAR
-      XValueString@1007 : Text;
-      MeasureName@1004 : Text;
-      YValue@1005 : Decimal;
+    [External]
+    PROCEDURE SetDrillDownIndexes@1(dotNetPoint@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
-      MeasureName := dotNetPoint.Measures.GetValue(0);
-      "Drill-Down Measure Index" := TempBusChartMapToMeasure.GetIndex(MeasureName);
-
-      XValueString := dotNetPoint.XValueString;
-      IF IsXAxisDateTime THEN
-        XValueString := GetDateString(XValueString);
-      "Drill-Down X Index" := TempBusChartMapToColumn.GetIndex(XValueString);
-
-      IF EVALUATE(YValue,FORMAT(dotNetPoint.YValues.GetValue(0))) THEN
-        "Drill-Down Y Value" := YValue;
+      SetDrillDownIndexesByCoordinate(dotNetPoint.Measures.GetValue(0),dotNetPoint.XValueString,dotNetPoint.YValues.GetValue(0));
     END;
 
-    LOCAL PROCEDURE GetDateString@17(XValueString@1000 : Text) : Text;
+    LOCAL PROCEDURE GetDateString@17(XValueString@1000 : Text[249]) : Text[249];
     VAR
       Days@1002 : Decimal;
       DateTime@1001 : DateTime;
@@ -385,13 +374,12 @@
       EXIT(XValueString);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE IsXAxisDateTime@26() : Boolean;
     BEGIN
       EXIT(FORMAT(dotNetDataTable.Columns.Item(0).DataType) = 'System.DateTime')
     END;
 
-    [External]
     PROCEDURE WriteToXML@48(VAR XMLDoc@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       XMLElement@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
@@ -507,7 +495,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetPeriodCaption@33(Date@1000 : Variant) : Text;
+    [External]
+    PROCEDURE GetPeriodCaption@33(Date@1000 : Variant) : Text;
     VAR
       PeriodFormManagement@1001 : Codeunit 359;
     BEGIN
@@ -516,7 +505,7 @@
       EXIT(FORMAT(Date,0,9));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetPeriodFromMapColumn@43(ColumnIndex@1002 : Integer;VAR FromDate@1001 : Date;VAR ToDate@1000 : Date);
     BEGIN
       ToDate := GetXValueAsDate(ColumnIndex);
@@ -530,7 +519,7 @@
       "Period Filter End Date" := EndDate;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE RecalculatePeriodFilter@44(VAR StartDate@1005 : Date;VAR EndDate@1004 : Date;MovePeriod@1000 : ' ,Next,Previous');
     VAR
       Calendar@1003 : Record 2000000007;
@@ -557,6 +546,18 @@
 
       StartDate := Calendar."Period Start";
       EndDate := Calendar."Period End";
+    END;
+
+    [External]
+    PROCEDURE SetDrillDownIndexesByCoordinate@45(MeasureName@1000 : Text[249];XValueString@1001 : Text[249];YValue@1002 : Decimal);
+    BEGIN
+      "Drill-Down Measure Index" := TempBusChartMapToMeasure.GetIndex(MeasureName);
+
+      IF IsXAxisDateTime THEN
+        XValueString := GetDateString(XValueString);
+
+      "Drill-Down X Index" := TempBusChartMapToColumn.GetIndex(XValueString);
+      "Drill-Down Y Value" := YValue;
     END;
 
     BEGIN

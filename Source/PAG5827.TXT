@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -217,7 +217,7 @@
                            ENU=Location Filter];
                 ToolTipML=[DEU=Gibt die Lagerorte an, für die Statistiken angezeigt werden.;
                            ENU=Specifies the locations that statistics are shown for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=LocationFilter;
                 OnLookup=VAR
                            Location@1002 : Record 14;
@@ -239,7 +239,7 @@
                            ENU=Variant Filter];
                 ToolTipML=[DEU=Gibt einen Filter an, um die im Fenster anzuzeigenden Varianten anzugeben.;
                            ENU=Specifies a filter to specify the variants that will be shown in the window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=VariantFilter;
                 OnLookup=VAR
                            ItemVariant@1002 : Record 5401;

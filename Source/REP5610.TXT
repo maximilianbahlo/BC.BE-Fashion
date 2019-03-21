@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Anlage - Fibu-Analyse;
-               ENU=Fixed Asset - G/L Analysis];
+               ENU=Fixed Asset G/L Analysis];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   DeprBook.GET(DeprBookCode);
                   FAFilter := "Fixed Asset".GETFILTERS;
@@ -25,6 +26,7 @@
                   END;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

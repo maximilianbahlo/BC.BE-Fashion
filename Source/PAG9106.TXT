@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,9 +13,6 @@
     SourceTable=Table21;
     PageType=CardPart;
     OnOpenPage=BEGIN
-                 // gbedv EA -------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv EA -------------------------------------------------- END
                  DocumentHeading := GetDocumentHeading(Rec);
                  CalcNoOfRecords;
                END;
@@ -25,10 +22,6 @@
                    NoOfAppliedEntries := 0;
                    DocumentHeading := '';
 
-                   // gbedv EA -------------------------------------------------- BEGIN
-                   LastSEPAFollowUpCode := '';
-                   NoOfSEPAFollowUpCodes := 0;
-                   // gbedv EA -------------------------------------------------- END
                    EXIT(FIND(Which));
                  END;
 
@@ -82,7 +75,7 @@
                            ENU=Reminder/Fin. Charge Entries];
                 ToolTipML=[DEU=Gibt Mahnungsposten oder Zinsrechnungsposten für den Debitorenposten an.;
                            ENU=Specifies reminder entries or finance charge entries for the customer ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=NoOfReminderFinEntries;
                 OnDrillDown=VAR
                               ReminderFinEntry@1001 : Record 300;
@@ -126,54 +119,6 @@
                             END;
                              }
 
-    { 5157802;1;Field     ;
-                DrillDown=Yes;
-                CaptionML=[DEU=SEPA Nachverfolgungen;
-                           ENU=SEPA Follow Ups];
-                ToolTipML=[DEU=Gibt SEPA Nachverfolgungen für den Debitorenposten an.;
-                           ENU=Specifies sepa follow ups for the customer ledger entry.];
-                SourceExpr=NoOfSEPAFollowUpCodes;
-                Visible=OPplusEAEnabled;
-                Enabled=OPplusEAEnabled;
-                OnDrillDown=VAR
-                              SEPAFollowUp@5157802 : Record 5157822;
-                              SEPAFollowUps@5157803 : Page 5157991;
-                            BEGIN
-                              // gbedv EA --------------------------------------------------- BEGIN
-                              SEPAFollowUp.SETRANGE("Posting Date","Posting Date");
-                              SEPAFollowUp.SETRANGE("Document No.","Document No.");
-                              SEPAFollowUps.SETTABLEVIEW(SEPAFollowUp);
-                              SEPAFollowUps.RUN;
-                              CLEAR(SEPAFollowUps);
-                              // gbedv EA --------------------------------------------------- BEGIN
-                            END;
-                             }
-
-    { 5157803;1;Field     ;
-                DrillDown=Yes;
-                CaptionML=[DEU=Letzte SEPA Nachverfolgung;
-                           ENU=Last SEPA Follow Up];
-                ToolTipML=[DEU=Gibt die letzte SEPA Nachverfolgung für den Debitorenposten an.;
-                           ENU=Specifies the last sepa follow up for the customer ledger entry.];
-                SourceExpr=LastSEPAFollowUpCode;
-                Visible=OPplusEAEnabled;
-                Enabled=OPplusEAEnabled;
-                OnDrillDown=VAR
-                              SEPAFollowUp@5157803 : Record 5157822;
-                              SEPAFollowUps@5157802 : Page 5157991;
-                            BEGIN
-                              // gbedv EA --------------------------------------------------- BEGIN
-                              SEPAFollowUp.SETRANGE("Posting Date","Posting Date");
-                              SEPAFollowUp.SETRANGE("Document No.","Document No.");
-                              IF SEPAFollowUp.FINDLAST THEN;
-                              SEPAFollowUps.SETTABLEVIEW(SEPAFollowUp);
-                              SEPAFollowUps.SETRECORD(SEPAFollowUp);
-                              SEPAFollowUps.RUN;
-                              CLEAR(SEPAFollowUps);
-                              // gbedv EA --------------------------------------------------- BEGIN
-                            END;
-                             }
-
   }
   CODE
   {
@@ -183,17 +128,11 @@
       NoOfDetailedCustomerEntries@1004 : Integer;
       DocumentHeading@1001 : Text[250];
       Text000@1003 : TextConst 'DEU=Beleg;ENU=Document';
-      "+++OPplus+++"@5157802 : Integer;
-      OPplusEAEnabled@5157805 : Boolean INDATASET;
-      LastSEPAFollowUpCode@5157803 : Code[10];
-      NoOfSEPAFollowUpCodes@5157804 : Integer;
 
     LOCAL PROCEDURE CalcNoOfRecords@3();
     VAR
       ReminderFinChargeEntry@1005 : Record 300;
       DetailedCustLedgEntry@1000 : Record 379;
-      "+++OPplus+++"@5157802 : Integer;
-      SEPAFollowUp@5157803 : Record 5157822;
     BEGIN
       ReminderFinChargeEntry.RESET;
       ReminderFinChargeEntry.SETRANGE("Customer Entry No.","Entry No.");
@@ -207,17 +146,6 @@
       DetailedCustLedgEntry.SETRANGE("Cust. Ledger Entry No.","Entry No.");
       DetailedCustLedgEntry.SETRANGE("Customer No.","Customer No.");
       NoOfDetailedCustomerEntries := DetailedCustLedgEntry.COUNT;
-
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF OPplusEAEnabled THEN BEGIN
-        SEPAFollowUp.SETRANGE("Posting Date","Posting Date");
-        SEPAFollowUp.SETRANGE("Document No.","Document No.");
-        IF SEPAFollowUp.FINDLAST THEN
-          LastSEPAFollowUpCode := SEPAFollowUp."Sepa Error Code";
-
-        NoOfSEPAFollowUpCodes := SEPAFollowUp.COUNT;
-      END;
-      // gbedv EA -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE GetNoOfAppliedEntries@1(CustLedgerEntry@1000 : Record 21) : Integer;
@@ -300,29 +228,7 @@
       EXIT(Heading);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv EA --------------------------------------------------- BEGIN
-      OPplusEAEnabled := OPPLicenseInfo.IsBasics;
-      // gbedv EA --------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  24.11.17   OPplus Modules
-      -----------------------------------------------------
-    }
     END.
   }
 }

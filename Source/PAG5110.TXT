@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
                       ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Image=Questionaire;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  CASE Type OF
@@ -136,6 +137,7 @@
                       ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Image=MoveUp;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  MoveUp;
@@ -149,6 +151,7 @@
                       ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Image=MoveDown;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  MoveDown

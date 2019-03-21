@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       { 1140006 ;2   ;Action    ;
                       CaptionML=[DEU=Seriennr.-Informationskarte;
                                  ENU=Serial No. Information Card];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 6509;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -38,6 +39,7 @@
       { 1140004 ;2   ;Action    ;
                       CaptionML=[DEU=Chargennr.-Informationskarte;
                                  ENU=Lot No. Information Card];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 6508;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -59,97 +61,115 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
                            ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Variant Code" }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort des verfolgten Artikels an.;
                            ENU=Specifies the location of the traced item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 1140007;2;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Artikels an, der in der Belegzeile bearbeitet wird.;
                            ENU=Specifies the serial number of the item that is being handled on the document line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Serial No." }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort des verfolgten Artikels an.;
                            ENU=Specifies the location of the traced item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Lot No." }
 
     { 1140011;2;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Differenz positiv ist.;
                            ENU=Specifies that the difference is positive.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Positive }
 
     { 1140013;2;Field     ;
                 ToolTipML=[DEU=Gibt Menge des Datensatzes an.;
                            ENU=Specifies the quantity of the record.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Quantity }
 
     { 1140015;2;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele der Basiseinheiten in einer Einheit des Artikels enthalten sind.;
                            ENU=Specifies how many of the base unit of measure are contained in one unit of the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 
     { 1140017;2;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Zeile in Basiseinheiten an.;
                            ENU=Specifies the quantity on the line, expressed in base units of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Quantity (Base)";
                 Visible=FALSE }
 
     { 1140019;2;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels in der Basiseinheit an, die in einer Lageraktivität bewegt werden muss.;
                            ENU=Specifies the quantity of item, in the base unit of measure, to be handled in a warehouse activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. to Handle (Base)";
                 Visible=FALSE }
 
     { 1140021;2;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die noch fakturiert werden muss. Sie wird aus der Menge abzüglich der fakturierten Menge berechnet.;
                            ENU=Specifies the quantity, in the base unit of measure, that remains to be invoiced. It is calculated as Quantity - Qty. Invoiced.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. to Invoice (Base)";
                 Visible=FALSE }
 
     { 1140023;2;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise aus einem gewünschten Lieferdatum plus der Beschaffungszeit berechnet.;
                            ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipment Date" }
 
     { 1140025;2;Field     ;
                 ToolTipML=[DEU="Gibt das Datum an, an dem die Artikel in Ihrem Lager voraussichtlich verfügbar sind. Wenn Sie das Feld leer lassen, wird es folgendermaßen berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
                            ENU="Specifies the date you expect the items to be available in your warehouse. If you leave the field blank, it will be calculated as follows: Planned Receipt Date + Safety Lead Time + Inbound Warehouse Handling Time = Expected Receipt Date."];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Expected Receipt Date" }
 
     { 1140027;2;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
                            ENU=Specifies a description of the record.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 1140029;2;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Reservierung an.;
                            ENU=Specifies the status of the reservation.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Reservation Status" }
 
     { 1140031;2;Field     ;
                 ToolTipML=[DEU=Gibt den Benutzer an, der den verfolgten Datensatz erstellt hat.;
                            ENU=Specifies the user who created the traced record.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Created By";
                 Visible=FALSE }
 
     { 1140033;2;Field     ;
                 ToolTipML=[DEU=Gibt an, wann der verfolgte Datensatz erstellt wurde.;
                            ENU=Specifies when the traced record was created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Creation Date";
                 Visible=FALSE }
 
     { 1140035;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer an, die dem Posten zugeordnet ist.;
                            ENU=Specifies the number that is assigned to the entry.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                DeliveryReminderLevel.GET("Reminder Terms Code","Reminder Level");
              END;
 
-    CaptionML=[DEU=Lieferbenachrichtigungstext;
+    CaptionML=[DEU=Lieferanmahnungstext;
                ENU=Delivery Reminder Text];
     LookupPageID=Page5005283;
     DrillDownPageID=Page5005283;

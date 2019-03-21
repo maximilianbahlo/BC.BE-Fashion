@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 5410=r;
     DataCaptionFields=Code,Name;
     CaptionML=[DEU=Abteilung;
                ENU=Work Center Group];

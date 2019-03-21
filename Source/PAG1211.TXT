@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Datenaustauschdefinitionen;
                ENU=Data Exchange Definitions];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table1222;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Data Exch Def Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Import/Export;
                                 ENU=New,Process,Report,Import/Export];
@@ -81,8 +83,8 @@
                 ShowMandatory=TRUE }
 
     { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Codeunit an, die Daten in und aus Tabellen in Microsoft Dynamics NAV überträgt.;
-                           ENU=Specifies the codeunit that transfers data in and out of tables in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt die Codeunit an, die Daten in und aus Tabellen in Microsoft Dynamics 365 überträgt.;
+                           ENU=Specifies the codeunit that transfers data in and out of tables in Microsoft Dynamics 365.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Handling Codeunit" }
 
@@ -142,6 +144,10 @@
                            ENU=Specifies how columns in the file are separated, if the file is of type Variable Text.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Column Separator" }
+
+    { 27  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Custom Column Separator" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Codierung der zu importierenden Datei an. Dieses Feld ist nur für den Import relevant.;

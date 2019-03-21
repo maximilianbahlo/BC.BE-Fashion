@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE DrillDown@4(VAR BusChartBuf@1002 : Record 485);
     VAR
       ToDate@1003 : Date;
@@ -80,7 +79,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE UpdateData@6(VAR BusChartBuf@1004 : Record 485) : Boolean;
     VAR
       BusChartMapColumn@1005 : Record 486;
@@ -197,7 +195,6 @@
       EXIT(CashFlowForecast.GetEntryDate(Which));
     END;
 
-    [Internal]
     PROCEDURE CollectSourceTypes@1(CashFlowForecast@1000 : Record 840;VAR BusChartBuf@1001 : Record 485) : Integer;
     VAR
       CFForecastEntry@1004 : Record 847;
@@ -228,7 +225,6 @@
       EXIT(Index);
     END;
 
-    [Internal]
     PROCEDURE CollectAccounts@11(CashFlowForecast@1000 : Record 840;VAR BusChartBuf@1001 : Record 485) : Integer;
     VAR
       CFForecastEntry@1004 : Record 847;
@@ -259,7 +255,6 @@
       EXIT(Index);
     END;
 
-    [Internal]
     PROCEDURE CollectPosNeg@10(CashFlowForecast@1000 : Record 840;VAR BusChartBuf@1009 : Record 485) : Integer;
     VAR
       CFForecastEntry@1004 : Record 847;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
       Text009@1010 : TextConst 'DEU=Sie können die Zeile %1 von %2 %3 nicht beenden. Verbrauchs- oder Kapazitätsbuchungen wurden ohne Istmeldungen durchgeführt.;ENU=You cannot finish line %1 on %2 %3. It has consumption or capacity posted with no output.';
       Text010@1019 : TextConst 'DEU=Sie müssen in %2 %3 %4 einen %1 angeben.;ENU=You must specify a %1 in %2 %3 %4.';
 
+    [External]
     PROCEDURE ChangeStatusOnProdOrder@10(ProdOrder@1000 : Record 5405;NewStatus@1003 : 'Quote,Planned,Firm Planned,Released,Finished';NewPostingDate@1004 : Date;NewUpdateUnitCost@1005 : Boolean);
     BEGIN
       SetPostingInfo(NewStatus,NewPostingDate,NewUpdateUnitCost);
@@ -193,6 +194,7 @@
             ToProdOrderLine.VALIDATE("Unit Cost","Unit Cost");
             OnCopyFromProdOrderLine(ToProdOrderLine,FromProdOrderLine);
             ToProdOrderLine.MODIFY;
+            OnAfterToProdOrderLineModify(ToProdOrderLine,FromProdOrderLine,NewStatus);
           UNTIL NEXT = 0;
           OnAfterTransProdOrderLines(FromProdOrder,ToProdOrder);
           DELETEALL;
@@ -440,6 +442,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FlushProdOrder@4(ProdOrder@1000 : Record 5405;NewStatus@1001 : 'Simulated,Planned,Firm Planned,Released,Finished';PostingDate@1002 : Date);
     VAR
       Item@1003 : Record 27;
@@ -502,22 +505,7 @@
               END;
 
             REPEAT
-              ItemJnlLine.INIT;
-              ItemJnlLine.VALIDATE("Entry Type",ItemJnlLine."Entry Type"::Output);
-              ItemJnlLine.VALIDATE("Posting Date",PostingDate);
-              ItemJnlLine."Document No." := ProdOrder."No.";
-              ItemJnlLine.VALIDATE("Order Type",ItemJnlLine."Order Type"::Production);
-              ItemJnlLine.VALIDATE("Order No.",ProdOrder."No.");
-              ItemJnlLine.VALIDATE("Order Line No.",ProdOrderLine."Line No.");
-              ItemJnlLine.VALIDATE("Item No.",ProdOrderLine."Item No.");
-              ItemJnlLine.VALIDATE("Routing Reference No.",ProdOrderRtngLine."Routing Reference No.");
-              ItemJnlLine.VALIDATE("Routing No.",ProdOrderRtngLine."Routing No.");
-              ItemJnlLine.VALIDATE("Variant Code",ProdOrderLine."Variant Code");
-              ItemJnlLine."Location Code" := ProdOrderLine."Location Code";
-              ItemJnlLine.VALIDATE("Bin Code",ProdOrderLine."Bin Code");
-              IF ItemJnlLine."Unit of Measure Code" <> ProdOrderLine."Unit of Measure Code" THEN
-                ItemJnlLine.VALIDATE("Unit of Measure Code",ProdOrderLine."Unit of Measure Code");
-              ItemJnlLine.VALIDATE("Operation No.",ProdOrderRtngLine."Operation No.");
+              InitItemJnlLineFromProdOrderLine(ItemJnlLine,ProdOrder,ProdOrderLine,ProdOrderRtngLine,PostingDate);
               IF ProdOrderRtngLine."Concurrent Capacities" = 0 THEN
                 ProdOrderRtngLine."Concurrent Capacities" := 1;
               SetTimeAndQuantityOmItemJnlLine(ItemJnlLine,ProdOrderRtngLine,OutputQtyBase,OutputQty);
@@ -527,6 +515,7 @@
                   ItemJnlLine."Shortcut Dimension 2 Code");
                 IF ProdOrderRtngLine."Next Operation No." = '' THEN
                   ReserveProdOrderLine.TransferPOLineToItemJnlLine(ProdOrderLine,ItemJnlLine,ItemJnlLine."Output Quantity (Base)");
+                OnBeforePostFlushItemJnlLine(ItemJnlLine);
                 ItemJnlPostLine.RunWithCheck(ItemJnlLine);
               END;
 
@@ -580,37 +569,67 @@
             QtyToPost := ROUND(QtyToPost,Item."Rounding Precision",'>');
 
             IF QtyToPost <> 0 THEN BEGIN
-              ItemJnlLine.INIT;
-              ItemJnlLine.VALIDATE("Entry Type",ItemJnlLine."Entry Type"::Consumption);
-              ItemJnlLine.VALIDATE("Posting Date",PostingDate);
-              ItemJnlLine."Order Type" := ItemJnlLine."Order Type"::Production;
-              ItemJnlLine."Order No." := ProdOrder."No.";
-              ItemJnlLine."Source No." := ProdOrderLine."Item No.";
-              ItemJnlLine."Source Type" := ItemJnlLine."Source Type"::Item;
-              ItemJnlLine."Order Line No." := ProdOrderLine."Line No.";
-              ItemJnlLine."Document No." := ProdOrder."No.";
-              ItemJnlLine.VALIDATE("Item No.","Item No.");
-              ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Line No.");
-              IF ItemJnlLine."Unit of Measure Code" <> "Unit of Measure Code" THEN
-                ItemJnlLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
-              ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-              ItemJnlLine.Description := Description;
-              ItemJnlLine.VALIDATE(Quantity,QtyToPost);
-              ItemJnlLine.VALIDATE("Unit Cost","Unit Cost");
-              ItemJnlLine."Location Code" := "Location Code";
-              ItemJnlLine."Bin Code" := "Bin Code";
-              ItemJnlLine."Variant Code" := "Variant Code";
-              ItemJnlLine."Source Code" := SourceCodeSetup.Flushing;
-              ItemJnlLine."Gen. Bus. Posting Group" := ProdOrder."Gen. Bus. Posting Group";
+              InitItemJnlLineFromProdOrderComp(ItemJnlLine,ProdOrder,ProdOrderLine,ProdOrderComp,PostingDate,QtyToPost);
               ItemJnlLine."Gen. Prod. Posting Group" := Item."Gen. Prod. Posting Group";
               IF Item."Item Tracking Code" <> '' THEN
                 ItemTrackingMgt.CopyItemTracking(RowID1,ItemJnlLine.RowID1,FALSE);
+              OnBeforePostFlushItemJnlLine(ItemJnlLine);
               ItemJnlPostLine.RUN(ItemJnlLine);
             END;
           UNTIL NEXT = 0;
           Window.CLOSE;
         END;
       END;
+    END;
+
+    LOCAL PROCEDURE InitItemJnlLineFromProdOrderLine@29(VAR ItemJnlLine@1000 : Record 83;ProdOrder@1003 : Record 5405;ProdOrderLine@1001 : Record 5406;ProdOrderRoutingLine@1004 : Record 5409;PostingDate@1002 : Date);
+    BEGIN
+      ItemJnlLine.INIT;
+      ItemJnlLine.VALIDATE("Entry Type",ItemJnlLine."Entry Type"::Output);
+      ItemJnlLine.VALIDATE("Posting Date",PostingDate);
+      ItemJnlLine."Document No." := ProdOrder."No.";
+      ItemJnlLine.VALIDATE("Order Type",ItemJnlLine."Order Type"::Production);
+      ItemJnlLine.VALIDATE("Order No.",ProdOrder."No.");
+      ItemJnlLine.VALIDATE("Order Line No.",ProdOrderLine."Line No.");
+      ItemJnlLine.VALIDATE("Item No.",ProdOrderLine."Item No.");
+      ItemJnlLine.VALIDATE("Routing Reference No.",ProdOrderRoutingLine."Routing Reference No.");
+      ItemJnlLine.VALIDATE("Routing No.",ProdOrderRoutingLine."Routing No.");
+      ItemJnlLine.VALIDATE("Variant Code",ProdOrderLine."Variant Code");
+      ItemJnlLine."Location Code" := ProdOrderLine."Location Code";
+      ItemJnlLine.VALIDATE("Bin Code",ProdOrderLine."Bin Code");
+      IF ItemJnlLine."Unit of Measure Code" <> ProdOrderLine."Unit of Measure Code" THEN
+        ItemJnlLine.VALIDATE("Unit of Measure Code",ProdOrderLine."Unit of Measure Code");
+      ItemJnlLine.VALIDATE("Operation No.",ProdOrderRoutingLine."Operation No.");
+      IF ItemJnlLine."Unit of Measure Code" <> ProdOrderLine."Unit of Measure Code" THEN
+        ItemJnlLine.VALIDATE("Unit of Measure Code",ProdOrderLine."Unit of Measure Code");
+      ItemJnlLine.VALIDATE("Operation No.",ProdOrderRoutingLine."Operation No.");
+    END;
+
+    LOCAL PROCEDURE InitItemJnlLineFromProdOrderComp@38(VAR ItemJnlLine@1000 : Record 83;ProdOrder@1003 : Record 5405;ProdOrderLine@1002 : Record 5406;ProdOrderComp@1004 : Record 5407;PostingDate@1001 : Date;QtyToPost@1005 : Decimal);
+    BEGIN
+      ItemJnlLine.INIT;
+      ItemJnlLine.VALIDATE("Entry Type",ItemJnlLine."Entry Type"::Consumption);
+      ItemJnlLine.VALIDATE("Posting Date",PostingDate);
+      ItemJnlLine."Order Type" := ItemJnlLine."Order Type"::Production;
+      ItemJnlLine."Order No." := ProdOrder."No.";
+      ItemJnlLine."Source No." := ProdOrderLine."Item No.";
+      ItemJnlLine."Source Type" := ItemJnlLine."Source Type"::Item;
+      ItemJnlLine."Order Line No." := ProdOrderLine."Line No.";
+      ItemJnlLine."Document No." := ProdOrder."No.";
+      ItemJnlLine.VALIDATE("Item No.",ProdOrderComp."Item No.");
+      ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.",ProdOrderComp."Line No.");
+      IF ItemJnlLine."Unit of Measure Code" <> ProdOrderComp."Unit of Measure Code" THEN
+        ItemJnlLine.VALIDATE("Unit of Measure Code",ProdOrderComp."Unit of Measure Code");
+      ItemJnlLine."Qty. per Unit of Measure" := ProdOrderComp."Qty. per Unit of Measure";
+      ItemJnlLine.Description := ProdOrderComp.Description;
+      ItemJnlLine.VALIDATE(Quantity,QtyToPost);
+      ItemJnlLine.VALIDATE("Unit Cost",ProdOrderComp."Unit Cost");
+      ItemJnlLine."Location Code" := ProdOrderComp."Location Code";
+      ItemJnlLine."Bin Code" := ProdOrderComp."Bin Code";
+      ItemJnlLine."Variant Code" := ProdOrderComp."Variant Code";
+      ItemJnlLine."Source Code" := SourceCodeSetup.Flushing;
+      ItemJnlLine."Gen. Bus. Posting Group" := ProdOrder."Gen. Bus. Posting Group";
+      ItemJnlLine."Gen. Prod. Posting Group" := Item."Gen. Prod. Posting Group";
     END;
 
     LOCAL PROCEDURE CheckBeforeFinishProdOrder@3(ProdOrder@1000 : Record 5405);
@@ -759,6 +778,7 @@
       CapLedgEntry.SETCURRENTKEY("Order Type","Order No.","Order Line No.","Routing No.","Routing Reference No.");
       CapLedgEntry.SETRANGE("Order Type",CapLedgEntry."Order Type"::Production);
       CapLedgEntry.SETRANGE("Order No.",ProdOrderLine."Prod. Order No.");
+      CapLedgEntry.SETRANGE("Order Line No.",ProdOrderLine."Line No.");
       CapLedgEntry.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
       CapLedgEntry.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
       EXIT(NOT CapLedgEntry.ISEMPTY);
@@ -835,12 +855,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterToProdOrderLineModify@27(VAR ToProdOrderLine@1000 : Record 5406;VAR FromProdOrderLine@1001 : Record 5406;VAR NewStatus@1002 : 'Quote,Planned,Firm Planned,Released,Finished');
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterChangeStatusOnProdOrder@33(VAR ProdOrder@1000 : Record 5405;VAR ToProdOrder@1001 : Record 5405);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeChangeStatusOnProdOrder@34(VAR ProductionOrder@1000 : Record 5405;NewStatus@1001 : 'Quote,Planned,Firm Planned,Released,Finished');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostFlushItemJnlLine@28(VAR ItemJournalLine@1000 : Record 83);
     BEGIN
     END;
 

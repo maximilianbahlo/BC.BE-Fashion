@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -276,7 +276,7 @@
         IF Location."Bin Mandatory" AND
            (NOT Location."Always Create Pick Line")
         THEN
-          IF PickWkshLine.CalcAvailableQtyBase(TRUE) < 0 THEN
+          IF PickWkshLine.CalcAvailableQtyBase < PickWkshLine."Qty. to Handle" THEN
             ERROR(
               Text003,
               PickWkshLine.TABLECAPTION,PickWkshLine.FIELDCAPTION("Worksheet Template Name"),
@@ -407,7 +407,7 @@
     LOCAL PROCEDURE CheckPickActivity@5();
     BEGIN
       IF FirstPickNo = '' THEN
-        ERROR(NothingToHandleErr,CreatePick.GetExpiredItemMessage);
+        ERROR(NothingToHandleErr,CreatePick.GetCannotBeHandledReason);
     END;
 
     LOCAL PROCEDURE SetPickFilters@6();

@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 112=rimd;
+    Permissions=TableData 112=rimd,
+                TableData 1062=rimd;
     OnDelete=BEGIN
                DeletePaymentServiceSetup(TRUE);
              END;
@@ -206,7 +207,8 @@
       UNTIL TempPaymentServiceSetup.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE SaveSet@21(VAR TempPaymentServiceSetup@1000 : TEMPORARY Record 1060) : Integer;
+    [External]
+    PROCEDURE SaveSet@21(VAR TempPaymentServiceSetup@1000 : TEMPORARY Record 1060) : Integer;
     VAR
       TempRecordSetBuffer@1002 : TEMPORARY Record 8402;
       RecordSetManagement@1003 : Codeunit 8400;
@@ -215,7 +217,8 @@
       EXIT(RecordSetManagement.SaveSet(TempRecordSetBuffer));
     END;
 
-    LOCAL PROCEDURE LoadSet@20(VAR TempPaymentServiceSetup@1001 : TEMPORARY Record 1060;SetID@1000 : Integer);
+    [External]
+    PROCEDURE LoadSet@20(VAR TempPaymentServiceSetup@1001 : TEMPORARY Record 1060;SetID@1000 : Integer);
     VAR
       TempRecordSetBuffer@1004 : TEMPORARY Record 8402;
       RecordSetManagement@1003 : Codeunit 8400;
@@ -432,6 +435,12 @@
     [Integration]
     [External]
     PROCEDURE OnCreatePaymentService@3(VAR PaymentServiceSetup@1000 : Record 1060);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnDoNotIncludeAnyPaymentServicesOnAllDocuments@1030();
     BEGIN
     END;
 

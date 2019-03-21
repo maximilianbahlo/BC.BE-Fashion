@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                CheckEditingIsAllowed;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Workflow;
                ENU=Workflow];
     DrillDownPageID=Page1501;
@@ -688,7 +689,6 @@
         UNTIL WorkflowStep.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE ExportToBlob@31(VAR TempBlob@1000 : Record 99008535);
     VAR
       OutStream@1001 : OutStream;
@@ -698,7 +698,6 @@
       XMLPORT.EXPORT(XMLPORT::"Import / Export Workflow",OutStream,Rec);
     END;
 
-    [Internal]
     PROCEDURE ImportFromBlob@32(VAR TempBlob@1000 : Record 99008535);
     VAR
       ImportExportWorkflow@1002 : XMLport 1501;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -174,7 +174,11 @@
       IF SalesQuoteEntityBuffer.ISTEMPORARY OR (NOT GraphMgtGeneralTools.IsApiEnabled) THEN
         EXIT;
 
-      SalesHeader.GET(SalesHeader."Document Type"::Quote,SalesQuoteEntityBuffer."No.");
+      IF NOT SalesHeader.GET(SalesHeader."Document Type"::Quote,SalesQuoteEntityBuffer."No.") THEN BEGIN
+        GraphMgtGeneralTools.CleanAggregateWithoutParent(SalesQuoteEntityBuffer);
+        EXIT;
+      END;
+
       SalesHeader.DELETE(TRUE);
     END;
 
@@ -222,9 +226,7 @@
         EXIT;
       END;
 
-      IF ((SalesHeader."Quote Valid Until Date" = 0D) OR (SalesHeader."Quote Valid Until Date" >= WORKDATE)) AND
-         (SalesHeader."Quote Sent to Customer" <> 0DT)
-      THEN BEGIN
+      IF SalesHeader."Quote Sent to Customer" <> 0DT THEN BEGIN
         SalesQuoteEntityBuffer.Status := SalesQuoteEntityBuffer.Status::Sent;
         EXIT;
       END;

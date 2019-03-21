@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -66,6 +66,15 @@
                 SourceExpr=CustVendNo;
                 Editable=FALSE }
 
+    { 1   ;2   ;Field     ;
+                Name=AccountName;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Debitors oder Kreditors an.;
+                           ENU=Specifies the name of the customer or vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AccountName }
+
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Belegnr.;
                            ENU=Document No.];
@@ -124,6 +133,7 @@
       BalanceAmount@1009 : Decimal;
       Posting@1015 : ' ,Payment Tolerance Accounts,Remaining Amount';
       NewPostingAction@1005 : Integer;
+      AccountName@1000 : Text;
 
     [External]
     PROCEDURE SetValues@1(ShowPostingDate@1000 : Date;ShowCustVendNo@1001 : Code[20];ShowDocNo@1003 : Code[20];ShowCurrencyCode@1002 : Code[10];ShowAmount@1004 : Decimal;ShowAppliedAmount@1005 : Decimal;ShowBalance@1007 : Decimal);
@@ -135,6 +145,12 @@
       Amount := ShowAmount;
       AppliedAmount := ShowAppliedAmount;
       BalanceAmount := ShowBalance;
+    END;
+
+    [External]
+    PROCEDURE SetAccountName@6(NewAccountName@1000 : Text);
+    BEGIN
+      AccountName := NewAccountName;
     END;
 
     [External]

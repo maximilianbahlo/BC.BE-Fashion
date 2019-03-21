@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -19,8 +19,11 @@
              END;
 
     OnRename=BEGIN
+               IF NOT Posted THEN
+                 ERROR(CannotChangeNumberOnNonPostedErr);
+
                IF Posted AND (NOT IsRenameAllowed) THEN
-                 ERROR(CannotModifyPostedInvioceErr);
+                 ERROR(CannotModifyPostedInvoiceErr);
 
                "Last Modified Date Time" := CURRENTDATETIME;
                UpdateReferencedRecordIds;
@@ -129,7 +132,8 @@
                                                    CaptionML=[DEU=Verk. an PLZ-Code;
                                                               ENU=Sell-to Post Code] }
     { 89  ;   ;Sell-to County      ;Text30        ;CaptionML=[DEU=Verk. an Bundesregion;
-                                                              ENU=Sell-to County] }
+                                                              ENU=Sell-to County];
+                                                   CaptionClass='5,1,' + "Sell-to Country/Region Code" }
     { 90  ;   ;Sell-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Verk. an Länder-/Regionscode;
                                                               ENU=Sell-to Country/Region Code] }
@@ -168,12 +172,22 @@
     { 122 ;   ;Invoice Discount Value;Decimal     ;CaptionML=[DEU=Rechnungsrabattwert;
                                                               ENU=Invoice Discount Value];
                                                    AutoFormatType=1 }
-    { 167 ;   ;Last Email Sent Status;Option      ;CaptionML=[DEU=Status der letzten gesendeten E-Mail;
+    { 167 ;   ;Last Email Sent Status;Option      ;ObsoleteState=Removed;
+                                                   ObsoleteReason=Do not store the sent status in the entity but calculate it on a fly to avoid etag change after invoice sending.;
+                                                   CaptionML=[DEU=Status der letzten gesendeten E-Mail;
                                                               ENU=Last Email Sent Status];
                                                    OptionCaptionML=[@@@={Locked};
                                                                     DEU=Not Sent,In Process,Finished,Error;
                                                                     ENU=Not Sent,In Process,Finished,Error];
                                                    OptionString=Not Sent,In Process,Finished,Error }
+    { 170 ;   ;IsTest              ;Boolean       ;CaptionML=[DEU=IsTest;
+                                                              ENU=IsTest] }
+    { 171 ;   ;Sell-to Phone No.   ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Verk. an Telefonnr.;
+                                                              ENU=Sell-to Phone No.] }
+    { 172 ;   ;Sell-to E-Mail      ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=Email] }
     { 1304;   ;Cust. Ledger Entry No.;Integer     ;TableRelation="Cust. Ledger Entry"."Entry No.";
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Debitorenposten Lfd. Nr.;
@@ -267,7 +281,8 @@
   CODE
   {
     VAR
-      CannotModifyPostedInvioceErr@1001 : TextConst '@@@={Locked};DEU=The invoice has been posted and can no longer be modified.;ENU=The invoice has been posted and can no longer be modified.';
+      CannotChangeNumberOnNonPostedErr@1004 : TextConst 'DEU=Die Rechnungsnummer kann nicht geändert werden.;ENU=The number of the invoice can not be changed.';
+      CannotModifyPostedInvoiceErr@1001 : TextConst '@@@={Locked};DEU=The invoice has been posted and can no longer be modified.;ENU=The invoice has been posted and can no longer be modified.';
       IsRenameAllowed@1000 : Boolean;
       SalesTaxOnlyFieldErr@1002 : TextConst '@@@=%1 - Name of the field, e.g. Tax Liable, Tax Group Code, VAT Business posting group;DEU=Die aktuelle Steuereinrichtung ist auf "MwSt." festgelegt.Feld %1 kann nur mit Umsatzsteuer verwendet werden.;ENU=Current Tax setup is set to VAT. Field %1 can only be used with Sales Tax.';
       VATOnlyFieldErr@1003 : TextConst '@@@=%1 - Name of the field, e.g. Tax Liable, Tax Group Code, VAT Business posting group;DEU=Die aktuelle Steuereinrichtung ist auf "Umsatzsteuer" festgelegt.Feld %1 kann nur mit MwSt. verwendet werden.;ENU=Current Tax setup is set to Sales Tax. Field %1 can only be used with VAT.';
@@ -541,9 +556,37 @@
       EXIT(GeneralLedgerSetup.UseVat);
     END;
 
+    PROCEDURE GetIsRenameAllowed@13() : Boolean;
+    BEGIN
+      EXIT(IsRenameAllowed);
+    END;
+
     PROCEDURE SetIsRenameAllowed@11(RenameAllowed@1000 : Boolean);
     BEGIN
       IsRenameAllowed := RenameAllowed;
+    END;
+
+    PROCEDURE GetParentRecordNativeInvoicing@14(VAR SalesHeader@1005 : Record 36;VAR SalesInvoiceHeader@1004 : Record 112) : Boolean;
+    BEGIN
+      SalesInvoiceHeader.SETAUTOCALCFIELDS("Last Email Sent Time","Last Email Sent Status","Work Description");
+      SalesHeader.SETAUTOCALCFIELDS("Last Email Sent Time","Last Email Sent Status","Work Description");
+
+      EXIT(GetParentRecord(SalesHeader,SalesInvoiceHeader));
+    END;
+
+    LOCAL PROCEDURE GetParentRecord@27(VAR SalesHeader@1005 : Record 36;VAR SalesInvoiceHeader@1004 : Record 112) : Boolean;
+    VAR
+      MainRecordFound@1000 : Boolean;
+    BEGIN
+      IF Posted THEN BEGIN
+        MainRecordFound := SalesInvoiceHeader.GET("No.");
+        CLEAR(SalesHeader);
+      END ELSE BEGIN
+        MainRecordFound := SalesHeader.GET(SalesHeader."Document Type"::Invoice,"No.");
+        CLEAR(SalesInvoiceHeader);
+      END;
+
+      EXIT(MainRecordFound);
     END;
 
     BEGIN

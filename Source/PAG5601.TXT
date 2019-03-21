@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00,FA;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Anlagenübersicht;
-               ENU=Fixed Asset List];
+    CaptionML=[DEU=Anlagen;
+               ENU=Fixed Assets];
+    ApplicationArea=#FixedAssets;
     SourceTable=Table5600;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Fixed Asset Card;
     ActionList=ACTIONS
     {
@@ -22,25 +24,6 @@
                       CaptionML=[DEU=A&nlage;
                                  ENU=Fixed &Asset];
                       Image=FixedAssets }
-      { 5483220 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5483220 : Codeunit 5158001;
-                                 RecRef@5483221 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=&AfA-Bücher;
                                  ENU=Depreciation &Books];
@@ -72,7 +55,7 @@
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5600),
                                   No.=FIELD(No.);
@@ -85,7 +68,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=DimensionSets;
                       PromotedCategory=Process;
@@ -132,7 +115,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Fixed Asset),
                                   No.=FIELD(No.);
@@ -389,7 +372,7 @@
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Mitarbeiter für die Anlage verantwortlich ist.;
                            ENU=Specifies which employee is responsible for the fixed asset.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Responsible Employee" }
 
     { 25  ;2   ;Field     ;
@@ -441,32 +424,11 @@
                 PartType=System;
                 SystemPartID=Notes }
 
-    { 5483221;1;Part      ;
-                SubPageLink=Table ID=CONST(5600),
-                            No.=FIELD(No.);
-                PagePartID=Page9083;
-                PartType=Page }
-
-    { 5483222;1;Part      ;
-                SubPageView=SORTING(FA No.,Depreciation Book Code);
-                SubPageLink=FA No.=FIELD(No.);
-                PagePartID=Page5483227;
-                PartType=Page }
-
   }
   CODE
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   24.11.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

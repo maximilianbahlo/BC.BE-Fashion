@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
     { 5   ;   ;Source Name         ;Text50        ;CaptionML=[DEU=Herkunftsname;
                                                               ENU=Source Name];
                                                    Editable=No }
-    { 6   ;   ;Customized Changes Exist;Boolean   ;CaptionML=[DEU=Spezifische Änderungen vorh.;
+    { 6   ;   ;Customized Changes Exist;Boolean   ;CaptionML=[DEU=Benutzerdefinierte Änderungen vorh.;
                                                               ENU=Customized Changes Exist];
                                                    Editable=No }
   }

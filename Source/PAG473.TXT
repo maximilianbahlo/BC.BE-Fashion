@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,9 +15,6 @@
     PageType=Card;
     OnOpenPage=BEGIN
                  SetAccountsVisibility(UnrealizedVATVisible,AdjustForPmtDiscVisible);
-                 // gbedv TAX ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv TAX ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -45,8 +42,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Kopieren;
                                  ENU=&Copy];
-                      ToolTipML=[DEU=Kopieren Sie einen Datensatz mit ausgewählten oder allen Feldern aus der "MwSt.-Buchungsmatrix Einr." in einen neuen Datensatz. Zuvor müssen Sie jedoch den neuen Datensatz erstellen.;
-                                 ENU=Copy a record with selected fields or all fields from the Tax posting setup to a new record. Before you start to copy you have to create the new record.];
+                      ToolTipML=[DEU=Kopiert ausgewählte Felder oder alle Felder aus dem Fenster "MwSt.-Buchungsmatrix Einr." in einen neuen Datensatz. Zuvor müssen Sie jedoch den neuen Datensatz erstellen.;
+                                 ENU=Copy selected fields or all fields in the VAT Posting Setup window to a new record. Before you start to copy, you must create the new record.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Copy;
@@ -196,29 +193,6 @@
                            ENU=Usage];
                 GroupType=Group }
 
-    { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der MwSt.-Buchungsposten mit dieser Buchungsgruppe an.;
-                           ENU=Specifies number of VAT posting ledger entries with this posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Ledger Entries" }
-
-    { 5157803;1;Group     ;
-                CaptionML=[DEU=OPplus;
-                           ENU=OPplus] }
-
-    { 5157802;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen der Erwerbssteuer gebucht werden soll.;
-                           ENU=Specifies the general ledger account number to which to post purchase VAT for the particular combination of business group and product group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Income Date VAT Post. Grp.";
-                Visible=OPplusTAXEnabled;
-                Enabled=OPplusTAXEnabled }
-
-    { 5157804;2;Field     ;
-                SourceExpr="Shift Posting Type Sales/Purch";
-                Visible=OPplusTAXEnabled;
-                Enabled=OPplusTAXEnabled }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -239,33 +213,8 @@
       CopyVATPostingSetup@1000 : Report 85;
       UnrealizedVATVisible@1003 : Boolean;
       AdjustForPmtDiscVisible@1002 : Boolean;
-      "+++OPplus+++"@5157802 : Integer;
-      OPplusTAXEnabled@5157803 : Boolean INDATASET;
-
-    PROCEDURE "++++OPplus++++"@5157802();
-    BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

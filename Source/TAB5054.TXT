@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -156,6 +156,65 @@
       IF FindByRelation(LinkType,LinkNo) THEN
         EXIT("Contact No.");
       EXIT('');
+    END;
+
+    PROCEDURE CreateRelation@5(ContactNo@1002 : Code[20];LinkNo@1004 : Code[20];LinkToTable@1003 : Option);
+    BEGIN
+      INIT;
+      "Contact No." := ContactNo;
+      "Business Relation Code" := GetBusinessRelationCodeFromSetup(LinkToTable);
+      "Link to Table" := LinkToTable;
+      "No." := LinkNo;
+      INSERT(TRUE);
+    END;
+
+    PROCEDURE FindOrRestoreContactBusinessRelation@7(VAR Cont@1000 : Record 5050;RecVar@1006 : Variant;LinkToTable@1002 : Option);
+    VAR
+      ContCompany@1004 : Record 5050;
+      CustContUpdate@1008 : Codeunit 5056;
+      VendContUpdate@1005 : Codeunit 5057;
+      RecRef@1007 : RecordRef;
+      FieldRef@1010 : FieldRef;
+    BEGIN
+      RecRef.GETTABLE(RecVar);
+      FieldRef := RecRef.FIELD(1);
+
+      IF NOT FindByRelation(LinkToTable,FORMAT(FieldRef.VALUE)) THEN
+        IF Cont.Type = Cont.Type::Person THEN
+          IF ContCompany.GET(Cont."Company No.") THEN BEGIN
+            ContCompany.CheckForExistingRelationships(LinkToTable);
+            CreateRelation(ContCompany."No.",FORMAT(FieldRef.VALUE),LinkToTable);
+          END ELSE BEGIN
+            CASE RecRef.NUMBER OF
+              DATABASE::Customer:
+                CustContUpdate.OnInsert(RecVar);
+              DATABASE::Vendor:
+                VendContUpdate.OnInsert(RecVar);
+            END;
+            FINDFIRST;
+            Cont.VALIDATE("Company No.","Contact No.");
+            Cont.MODIFY(TRUE);
+          END;
+    END;
+
+    LOCAL PROCEDURE GetBusinessRelationCodeFromSetup@6(LinkToTable@1002 : Option) : Code[10];
+    VAR
+      MarketingSetup@1000 : Record 5079;
+      ContactBusinessRelation@1001 : Record 5054;
+    BEGIN
+      MarketingSetup.GET;
+      CASE LinkToTable OF
+        ContactBusinessRelation."Link to Table"::Customer:
+          BEGIN
+            MarketingSetup.TESTFIELD("Bus. Rel. Code for Customers");
+            EXIT(MarketingSetup."Bus. Rel. Code for Customers");
+          END;
+        ContactBusinessRelation."Link to Table"::Vendor:
+          BEGIN
+            MarketingSetup.TESTFIELD("Bus. Rel. Code for Vendors");
+            EXIT(MarketingSetup."Bus. Rel. Code for Vendors");
+          END;
+      END;
     END;
 
     BEGIN

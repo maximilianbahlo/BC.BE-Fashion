@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,12 +16,20 @@
     PageType=List;
     OnOpenPage=BEGIN
                  BINDSUBSCRIPTION(NativeAPILanguageHandler);
+                 SELECTLATESTVERSION;
                END;
 
     OnAfterGetRecord=VAR
+                       SalesHeader@1001 : Record 36;
                        GraphMgtSalesQuoteBuffer@1000 : Codeunit 5506;
+                       GraphMgtGeneralTools@1003 : Codeunit 5465;
                      BEGIN
-                       SetCalculatedFields;
+                       IF NOT GetParentRecordNativeInvoicing(SalesHeader) THEN BEGIN
+                         GraphMgtGeneralTools.CleanAggregateWithoutParent(Rec);
+                         EXIT;
+                       END;
+
+                       SetCalculatedFields(SalesHeader);
                        GraphMgtSalesQuoteBuffer.RedistributeInvoiceDiscounts(Rec);
                      END;
 
@@ -30,6 +38,7 @@
                 END;
 
     OnInsertRecord=VAR
+                     SalesHeader@1002 : Record 36;
                      GraphMgtSalesQuoteBuffer@1001 : Codeunit 5506;
                    BEGIN
                      CheckCustomer;
@@ -44,12 +53,16 @@
                      UpdateCoupons;
                      SetNoteForCustomer;
 
-                     SetCalculatedFields;
+                     IF NOT GetParentRecordNativeInvoicing(SalesHeader) THEN
+                       ERROR(AggregateParentIsMissingErr);
+
+                     SetCalculatedFields(SalesHeader);
 
                      EXIT(FALSE);
                    END;
 
     OnModifyRecord=VAR
+                     SalesHeader@1001 : Record 36;
                      GraphMgtSalesQuoteBuffer@1000 : Codeunit 5506;
                    BEGIN
                      IF xRec.Id <> Id THEN
@@ -65,7 +78,10 @@
                      UpdateCoupons;
                      SetNoteForCustomer;
 
-                     SetCalculatedFields;
+                     IF NOT GetParentRecordNativeInvoicing(SalesHeader) THEN
+                       ERROR(AggregateParentIsMissingErr);
+
+                     SetCalculatedFields(SalesHeader);
 
                      EXIT(FALSE);
                    END;
@@ -391,6 +407,17 @@
                            END;
                             }
 
+    { 39  ;2   ;Field     ;
+                Name=currencyCode;
+                CaptionML=[@@@={Locked};
+                           DEU=currencyCode;
+                           ENU=currencyCode];
+                ToolTipML=[DEU=Gibt den Währungscode an.;
+                           ENU=Specifies the currency code.];
+                ApplicationArea=#All;
+                SourceExpr=CurrencyCodeTxt;
+                Editable=FALSE }
+
     { 8   ;2   ;Field     ;
                 Name=lines;
                 CaptionML=[@@@={Locked};
@@ -555,7 +582,7 @@
                 ToolTipML=[DEU=Gibt den Status der zuletzt gesendeten E-Mail an: Nicht gesendet, In Bearbeitung, Fertig oder Fehler.;
                            ENU=Specifies the status of the last sent email, Not Sent, In Process, Finished, or Error.];
                 ApplicationArea=#All;
-                SourceExpr="Last Email Sent Status";
+                SourceExpr=LastEmailSentStatus;
                 Editable=FALSE }
 
     { 37  ;2   ;Field     ;
@@ -567,6 +594,17 @@
                            ENU=Specifies the time that the last email was sent.];
                 ApplicationArea=#All;
                 SourceExpr=LastEmailSentTime;
+                Editable=FALSE }
+
+    { 38  ;2   ;Field     ;
+                Name=isCustomerBlocked;
+                CaptionML=[@@@={Locked};
+                           DEU=isCustomerBlocked;
+                           ENU=isCustomerBlocked];
+                ToolTipML=[DEU=Gibt an, wenn der Debitor gesperrt ist.;
+                           ENU=Specifies if the customer is blocked.];
+                ApplicationArea=#All;
+                SourceExpr=IsCustomerBlocked;
                 Editable=FALSE }
 
   }
@@ -604,14 +642,18 @@
       DueDateVar@1011 : Date;
       CannotFindQuoteErr@1041 : TextConst 'DEU=Das Angebot kann nicht gefunden werden.;ENU=The quote cannot be found.';
       EmptyEmailErr@1043 : TextConst 'DEU=Das Feld "Empfänger-E-Mail" ist leer. Geben Sie eine E-Mail-Adresse für den Debitor oder für das Angebot in der E-Mail-Vorschau an.;ENU=The send-to email is empty. Specify email either for the customer or for the quote in email preview.';
-      MailNotConfiguredErr@1044 : TextConst 'DEU=Ein E-Mail-Konto muss konfiguriert werden, um E-Mails zu senden.;ENU=An email account must be configured to send emails.';
       InvoiceDiscountPctMustBePositiveErr@1028 : TextConst 'DEU=Der Rechnungsrabattprozentsatz muss positiv sein.;ENU=Invoice discount percentage must be positive.';
       InvoiceDiscountPctMustBeBelowHundredErr@1027 : TextConst 'DEU=Der Rechnungsrabattprozentsatz muss unter 100 liegen.;ENU=Invoice discount percentage must be below 100.';
       InvoiceDiscountAmtMustBePositiveErr@1029 : TextConst 'DEU=Der Rechnungsrabatt muss positiv sein.;ENU=Invoice discount must be positive.';
       CustomerIdSet@1032 : Boolean;
       LastEmailSentTime@1031 : DateTime;
+      LastEmailSentStatus@1034 : 'Not Sent,In Process,Finished,Error';
+      AggregateParentIsMissingErr@1035 : TextConst 'DEU=Bitte versuchen Sie den Vorgang erneut. Falls der Fehler weiterhin auftritt, wenden Sie sich an den Support.;ENU=Please try the operation again. If the error persists, please contact support.';
+      CurrencyCodeTxt@1038 : Text;
+      LCYCurrencyCode@1037 : Code[10];
+      IsCustomerBlocked@1036 : Boolean;
 
-    LOCAL PROCEDURE SetCalculatedFields@6();
+    LOCAL PROCEDURE SetCalculatedFields@6(VAR SalesHeader@1006 : Record 36);
     VAR
       TempSalesInvoiceLineAggregate@1002 : TEMPORARY Record 5476;
       DummyNativeAPITaxSetup@1005 : Record 2850;
@@ -619,12 +661,19 @@
       NativeEDMTypes@1001 : Codeunit 2801;
       NativeCoupons@1003 : Codeunit 2815;
       NativeAttachments@1004 : Codeunit 2820;
+      GraphMgtGeneralTools@1007 : Codeunit 5465;
     BEGIN
       BillingPostalAddressJSONText := GraphMgtSalesQuote.BillToCustomerAddressToJSON(Rec);
-      IF Customer.GET("Sell-to Customer No.") THEN
-        CustomerEmail := Customer."E-Mail"
-      ELSE
-        CustomerEmail := '';
+      CurrencyCodeTxt := GraphMgtGeneralTools.TranslateNAVCurrencyCodeToCurrencyCode(LCYCurrencyCode,"Currency Code");
+
+      IF "Sell-to Customer No." <> '' THEN
+        IF Customer.GET("Sell-to Customer No.") THEN BEGIN
+          CustomerEmail := Customer."E-Mail";
+          IsCustomerBlocked := Customer.IsBlocked
+        END ELSE BEGIN
+          IsCustomerBlocked := FALSE;
+          CustomerEmail := '';
+        END;
 
       LoadLines(TempSalesInvoiceLineAggregate,Rec);
       SalesQuoteLinesJSON := NativeEDMTypes.WriteSalesLinesJSON(TempSalesInvoiceLineAggregate);
@@ -637,8 +686,8 @@
       PreviousAttachmentsJSON := AttachmentsJSON;
       TaxAreaDisplayName := DummyNativeAPITaxSetup.GetTaxAreaDisplayName("Tax Area ID");
 
-      GetNoteForCustomer;
-      GetLastEmailSentTime;
+      GetNoteForCustomer(SalesHeader);
+      GetLastEmailSentFields(SalesHeader);
     END;
 
     LOCAL PROCEDURE ClearCalculatedFields@10();
@@ -653,6 +702,8 @@
       CLEAR(WorkDescription);
       CLEAR(TaxAreaDisplayName);
       CLEAR(LastEmailSentTime);
+      CLEAR(LastEmailSentStatus);
+      CLEAR(CurrencyCodeTxt);
       TempFieldBuffer.DELETEALL;
     END;
 
@@ -838,41 +889,27 @@
         ERROR(CustomerNotProvidedErr);
     END;
 
-    LOCAL PROCEDURE GetLastEmailSentTime@19();
-    VAR
-      SalesHeader@1001 : Record 36;
+    LOCAL PROCEDURE GetLastEmailSentFields@19(VAR SalesHeader@1000 : Record 36);
     BEGIN
-      CLEAR(LastEmailSentTime);
-      SalesHeader.SETAUTOCALCFIELDS("Last Email Sent Time");
-      SalesHeader.GET("Document Type","No.");
       LastEmailSentTime := SalesHeader."Last Email Sent Time";
+      LastEmailSentStatus := SalesHeader."Last Email Sent Status";
     END;
 
-    LOCAL PROCEDURE GetNoteForCustomer@9();
-    VAR
-      SalesHeader@1001 : Record 36;
-      WorkDescriptionInStream@1002 : InStream;
+    LOCAL PROCEDURE GetNoteForCustomer@9(VAR SalesHeader@1000 : Record 36);
     BEGIN
       CLEAR(WorkDescription);
-
-      SalesHeader.SETAUTOCALCFIELDS("Work Description");
-      SalesHeader.GET(SalesHeader."Document Type"::Quote,"No.");
-      SalesHeader."Work Description".CREATEINSTREAM(WorkDescriptionInStream);
-
-      WorkDescriptionInStream.READ(WorkDescription);
+      WorkDescription := SalesHeader.GetWorkDescriptionWorkDescriptionCalculated;
     END;
 
     LOCAL PROCEDURE SetNoteForCustomer@22();
     VAR
       SalesHeader@1000 : Record 36;
-      WorkDescriptionOutStream@1001 : OutStream;
     BEGIN
       IF NOT NoteForCustomerSet THEN
         EXIT;
 
       SalesHeader.GET(SalesHeader."Document Type"::Quote,"No.");
-      SalesHeader."Work Description".CREATEOUTSTREAM(WorkDescriptionOutStream);
-      WorkDescriptionOutStream.WRITE(WorkDescription);
+      SalesHeader.SetWorkDescription(WorkDescription);
       SalesHeader.MODIFY(TRUE);
       FIND;
     END;
@@ -910,12 +947,13 @@
         ERROR(CannotFindQuoteErr);
     END;
 
-    LOCAL PROCEDURE CheckSmtpMailSetup@30();
+    LOCAL PROCEDURE CheckAttachmentsSize@29(RecordVariant@1001 : Variant);
     VAR
-      O365SetupEmail@1001 : Codeunit 2135;
+      IncomingDocumentAttachment@1000 : Record 133;
+      O365SalesAttachmentMgt@1002 : Codeunit 2112;
     BEGIN
-      IF NOT O365SetupEmail.SMTPEmailIsSetUp THEN
-        ERROR(MailNotConfiguredErr);
+      O365SalesAttachmentMgt.GetAttachments(RecordVariant,IncomingDocumentAttachment);
+      O365SalesAttachmentMgt.AssertIncomingDocumentSizeBelowMax(IncomingDocumentAttachment);
     END;
 
     LOCAL PROCEDURE CheckSendToEmailAddress@21();
@@ -956,19 +994,20 @@
       DummyO365SalesDocument@1003 : Record 2103;
       LinesInstructionMgt@1002 : Codeunit 1320;
       O365SendResendInvoice@1001 : Codeunit 2104;
-      GraphIntBusinessProfile@1004 : Codeunit 5442;
+      O365SetupEmail@1004 : Codeunit 2135;
+      O365SalesEmailManagement@1005 : Codeunit 2151;
     BEGIN
       O365SendResendInvoice.CheckDocumentIfNoItemsExists(SalesHeader,FALSE,DummyO365SalesDocument);
       LinesInstructionMgt.SalesCheckAllLinesHaveQuantityAssigned(SalesHeader);
-      CheckSmtpMailSetup;
+      O365SetupEmail.SilentSetup;
       CheckSendToEmailAddress;
-      GraphIntBusinessProfile.SyncFromGraphSynchronously;
 
+      O365SalesEmailManagement.NativeAPISaveEmailBodyText(Id);
       SalesHeader.SETRECFILTER;
       SalesHeader.EmailRecords(FALSE);
     END;
 
-    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR SalesHeader@1000 : Record 36);
     VAR
       ODataActionManagement@1003 : Codeunit 6711;
     BEGIN
@@ -981,7 +1020,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE MakeInvoice@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE MakeInvoice@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1001 : Record 36;
       SalesQuoteToInvoice@1005 : Codeunit 1305;
@@ -995,11 +1034,12 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1005 : Record 36;
     BEGIN
       GetQuote(SalesHeader);
+      CheckAttachmentsSize(SalesHeader);
       SendQuote(SalesHeader);
       SetActionResponse(ActionContext,SalesHeader);
     END;

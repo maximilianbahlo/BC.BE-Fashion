@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,10 @@
                EmployeeAbsence.SETCURRENTKEY("Entry No.");
                IF EmployeeAbsence.FINDLAST THEN
                  "Entry No." := EmployeeAbsence."Entry No." + 1
-               ELSE
+               ELSE BEGIN
+                 CheckBaseUOM;
                  "Entry No." := 1;
+               END;
              END;
 
     CaptionML=[DEU=Mitarbeiter Abwesenheit;
@@ -112,6 +114,14 @@
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+    END;
+
+    LOCAL PROCEDURE CheckBaseUOM@1();
+    VAR
+      HumanResourcesSetup@1000 : Record 5218;
+    BEGIN
+      HumanResourcesSetup.GET;
+      HumanResourcesSetup.TESTFIELD("Base Unit of Measure");
     END;
 
     BEGIN

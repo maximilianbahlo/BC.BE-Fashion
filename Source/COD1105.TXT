@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
       MESSAGE(Text002,FirstGLEntryNo,NoOfJnlLines);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE TransferGLtoCA@2();
     BEGIN
       CLEARALL;
@@ -67,7 +67,7 @@
       Window.CLOSE;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetGLEntries@3();
     VAR
       SourceCodeSetup@1000 : Record 242;

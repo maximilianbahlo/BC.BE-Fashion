@@ -1,10 +1,10 @@
-﻿OBJECT Report 11000 Intrastat Disk (Labels)
+﻿OBJECT Report 11000 Intrastat  Disk (Labels)
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -52,8 +52,8 @@
                                   TESTFIELD("Registration No.");
                                   VATIDNo := COPYSTR(DELCHR(UPPERCASE("Company Information"."Registration No."),'=',Text1140000),1,11);
 
-                                  FileName := Path + "Purch. Authorized No." + Text1140002;
-                                  IF NOT UPLOAD(FileName,Path,'',FileName,FileName) THEN
+                                  FileName := "Purch. Authorized No." + Text1140002;
+                                  IF NOT UPLOAD(FileName,'','',FileName,FileName) THEN
                                     CurrReport.QUIT;
 
                                   IntraFile.TEXTMODE := TRUE;
@@ -68,8 +68,8 @@
                                     IntrastatPurchRepMonth := COPYSTR(ReadString,3,2);
                                   END;
                                   IntraFile.CLOSE;
-                                  FileName := Path + "Sales Authorized No." + Text1140002;
-                                  IF NOT UPLOAD(FileName,Path,'',FileName,FileName) THEN
+                                  FileName := "Sales Authorized No." + Text1140002;
+                                  IF NOT UPLOAD(FileName,'','',FileName,FileName) THEN
                                     CurrReport.QUIT;
 
                                   IntraFile.TEXTMODE := TRUE;
@@ -186,38 +186,9 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnInit=BEGIN
-               PathControlVisible := TRUE;
-             END;
-
-      OnOpenPage=VAR
-                   IntraJnlManagement@1140000 : Codeunit 350;
-                 BEGIN
-                   IF Path = '' THEN
-                     Path := IntraJnlManagement.GetDefaultSaveFolderPath;
-                   PathControlVisible := FALSE;
-                 END;
-
     }
     CONTROLS
     {
-      { 1900000001;0;Container;
-                  ContainerType=ContentArea }
-
-      { 1900000002;1;Group  ;
-                  CaptionML=[DEU=Optionen;
-                             ENU=Options] }
-
-      { 1   ;2   ;Field     ;
-                  Name=PathControl;
-                  CaptionML=[DEU=Pfad;
-                             ENU=Path];
-                  ToolTipML=[DEU=Gibt den Speicherort des Datenträgers an.;
-                             ENU=Specifies the location of the disk.];
-                  ApplicationArea=#All;
-                  SourceExpr=Path;
-                  Visible=PathControlVisible }
-
     }
   }
   LABELS
@@ -238,7 +209,6 @@
       FileName@1140011 : Text;
       ShowCurrency@1140012 : Code[10];
       ReadString@1140014 : Text[128];
-      Path@1140027 : Text;
       RecordsPurchase@1140016 : Integer;
       RecordsSales@1140017 : Integer;
       IntrastatPurchRepMonth@1140018 : Code[2];
@@ -248,7 +218,6 @@
       IntrastatPurchStatistical@1140022 : Decimal;
       IntrastatSalesStatistical@1140023 : Decimal;
       Decimal@1140024 : Decimal;
-      PathControlVisible@19036374 : Boolean INDATASET;
       Identification_No_CaptionLbl@1141018 : TextConst 'DEU=IdNr.;ENU=Identification No.';
       Company_NameCaptionLbl@1141763 : TextConst 'DEU=Mandantenname;ENU=Company Name';
       ReceiptCaptionLbl@1143575 : TextConst 'DEU=Wareneingang;ENU=Receipt';

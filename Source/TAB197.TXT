@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Kontenschema KPI-Puffer;
                ENU=Acc. Sched. KPI Buffer];
   }
@@ -80,26 +81,29 @@
 
     [External]
     PROCEDURE AddColumnValue@1(ColumnLayout@1000 : Record 334;Value@1001 : Decimal);
+    VAR
+      PreviousFiscalYearFormula@1002 : DateFormula;
     BEGIN
+      EVALUATE(PreviousFiscalYearFormula,'<-1Y>');
       IF ColumnLayout."Column Type" = ColumnLayout."Column Type"::"Net Change" THEN
         IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             "Net Change Actual Last Year" += Value
           ELSE
             "Net Change Actual" += Value
         ELSE
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             "Net Change Budget Last Year" += Value
           ELSE
             "Net Change Budget" += Value
       ELSE
         IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             "Balance at Date Act. Last Year" += Value
           ELSE
             "Balance at Date Actual" += Value
         ELSE
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             "Balance at Date Bud. Last Year" += Value
           ELSE
             "Balance at Date Budget" += Value;
@@ -107,26 +111,29 @@
 
     [External]
     PROCEDURE GetColumnValue@2(ColumnLayout@1000 : Record 334) Result : Decimal;
+    VAR
+      PreviousFiscalYearFormula@1001 : DateFormula;
     BEGIN
+      EVALUATE(PreviousFiscalYearFormula,'<-1Y>');
       IF ColumnLayout."Column Type" = ColumnLayout."Column Type"::"Net Change" THEN
         IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             Result := "Net Change Actual Last Year"
           ELSE
             Result := "Net Change Actual"
         ELSE
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             Result := "Net Change Budget Last Year"
           ELSE
             Result := "Net Change Budget"
       ELSE
         IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             Result := "Balance at Date Act. Last Year"
           ELSE
             Result := "Balance at Date Actual"
         ELSE
-          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = FORMAT(PreviousFiscalYearFormula) THEN
             Result := "Balance at Date Bud. Last Year"
           ELSE
             Result := "Balance at Date Budget";

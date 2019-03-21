@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Vorläufige Rohbilanz;
                ENU=Provisional Trial Balance];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GlAccFilter := "G/L Account".GETFILTERS;
                   JourNameFilter := JourName1 + '   ' + JourName2 + '   ' + JourName3;
@@ -17,6 +18,7 @@
                   GLSetup.GET;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

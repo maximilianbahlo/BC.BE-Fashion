@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
     { 3   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
-    { 4   ;   ;Serial/Lot No.      ;Code20        ;CaptionML=[DEU=Seriennr./Chargennr.;
+    { 4   ;   ;Serial/Lot No.      ;Code50        ;CaptionML=[DEU=Seriennr./Chargennr.;
                                                               ENU=Serial/Lot No.];
                                                    NotBlank=Yes }
     { 5   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;

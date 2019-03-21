@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE CreateWebService@1(ObjectType@1002 : Option;ObjectId@1003 : Integer;ObjectName@1004 : Text;Published@1005 : Boolean);
     VAR
       AllObj@1000 : Record 2000000038;
@@ -44,7 +43,7 @@
       WebService.Published := Published;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CreateTenantWebService@3(ObjectType@1002 : Option;ObjectId@1003 : Integer;ObjectName@1004 : Text;Published@1005 : Boolean);
     VAR
       AllObj@1000 : Record 2000000038;

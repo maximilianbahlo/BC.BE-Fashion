@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,14 +13,6 @@
     SourceTable=Table5401;
     DataCaptionFields=Item No.;
     PageType=List;
-    OnOpenPage=BEGIN
-                 VariantEditable_G := NOT CalledFromItemCopy_G;  // Fashion
-                 // Fashion beterna SFI 06.07.18 ...
-                 IF NOT CalledFromItemCopy_G THEN
-                   CurrPage.EDITABLE := FALSE;
-                 // ... Fashion beterna SFI 06.07.18
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -34,7 +26,7 @@
                                  ENU=Translations];
                       ToolTipML=[DEU=Zeigt übersetzte Artikelbeschreibungen an oder bearbeitet sie. Übersetzte Artikelbeschreibungen werden automatisch gemäß dem Sprachcode in Belege eingefügt.;
                                  ENU=View or edit translated item descriptions. Translated item descriptions are automatically inserted on documents according to the language code.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 35;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Code);
@@ -49,57 +41,31 @@
     { 1   ;1   ;Group     ;
                 GroupType=Repeater }
 
-    { 5079203;2;Field     ;
-                SourceExpr=Selected;
-                Visible=CalledFromItemCopy_G;
-                Editable=CalledFromItemCopy_G }
-
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Artikelkarte an, von der aus Sie das Fenster "Artikelvariantenübersetzungen" geöffnet haben.;
                            ENU=Specifies the number of the item card from which you opened the Item Variant Translations window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Item No.";
-                Visible=FALSE;
-                Editable=VariantEditable_G }
+                Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zum Kennzeichnen der Variante an.;
                            ENU=Specifies a code to identify the variant.];
-                ApplicationArea=#Advanced;
-                SourceExpr=Code;
-                Editable=VariantEditable_G }
-
-    { 5079200;2;Field     ;
-                SourceExpr=Colour;
-                Editable=VariantEditable_G }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Size Run";
-                Editable=VariantEditable_G }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size;
-                Editable=VariantEditable_G }
+                ApplicationArea=#Planning;
+                SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt beschreibenden Text für die Artikelvariante an.;
                            ENU=Specifies text that describes the item variant.];
-                ApplicationArea=#Advanced;
-                SourceExpr=Description;
-                Editable=VariantEditable_G }
+                ApplicationArea=#Planning;
+                SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelvariante detaillierter als im Feld "Beschreibung" an.;
                            ENU=Specifies the item variant in more detail than the Description field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Description 2";
-                Visible=FALSE;
-                Editable=VariantEditable_G }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Blocked for Purchase";
-                Visible=FALSE;
-                Editable=VariantEditable_G }
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -117,21 +83,8 @@
   }
   CODE
   {
-    VAR
-      CalledFromItemCopy_G@5079200 : Boolean INDATASET;
-      VariantEditable_G@5079201 : Boolean INDATASET;
-
-    PROCEDURE SetCalledFromItemCopy@5079200(Parameter_P@5079200 : Boolean);
-    BEGIN
-      // Fashion
-      CalledFromItemCopy_G := Parameter_P;
-    END;
 
     BEGIN
-    {
-      Fashion: Auswahl von Varianten bei "Artikel kopieren" eingebaut
-      beterna SFI 06.07.18 Page stand fest auf Editable = false, aber Artikelkopieren benötigt eine Änderung um Selected auszwählen
-    }
     END.
   }
 }

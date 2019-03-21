@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -266,21 +266,36 @@
     PROCEDURE ValidateTotaling@5(NewTotaling@1001 : Text);
     VAR
       GLAccount@1000 : Record 15;
+      OldTotaling@1002 : Text;
     BEGIN
+      OldTotaling := GetTotaling;
+      IF NewTotaling = OldTotaling THEN
+        EXIT;
       IF NewTotaling <> '' THEN BEGIN
         GLAccount.SETFILTER("No.",NewTotaling);
         GLAccount.SETRANGE("Income/Balance","Income/Balance");
         GLAccount.LOCKTABLE;
         IF NOT GLAccount.FINDSET THEN
           ERROR(NoAccountsInFilterErr,"Income/Balance");
+        IF OldTotaling <> '' THEN
+          ClearGLAccountSubcategoryEntryNo(OldTotaling,"Income/Balance");
         REPEAT
           GLAccount.VALIDATE("Account Subcategory Entry No.","Entry No.");
           GLAccount.MODIFY(TRUE);
         UNTIL GLAccount.NEXT = 0;
-      END;
+      END ELSE
+        ClearGLAccountSubcategoryEntryNo(OldTotaling,"Income/Balance");
     END;
 
-    [Internal]
+    LOCAL PROCEDURE ClearGLAccountSubcategoryEntryNo@3(Filter@1000 : Text;IncomeBalance@1002 : Integer);
+    VAR
+      GLAccount@1001 : Record 15;
+    BEGIN
+      GLAccount.SETFILTER("No.",Filter);
+      GLAccount.SETRANGE("Income/Balance",IncomeBalance);
+      GLAccount.MODIFYALL("Account Subcategory Entry No.",0);
+    END;
+
     PROCEDURE LookupTotaling@22();
     VAR
       GLAccount@1001 : Record 15;
@@ -331,7 +346,6 @@
       EXIT(Balance + GLEntry.Amount);
     END;
 
-    [Internal]
     PROCEDURE GetTotaling@2() : Text[250];
     VAR
       GLAccount@1000 : Record 15;

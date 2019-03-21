@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -67,7 +67,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Variante an, die als Ersatzartikel verwendet werden kann.;
                            ENU=Specifies the code of the variant that can be used as a substitute.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Substitute Variant Code";
                 Visible=FALSE }
 
@@ -79,7 +79,7 @@
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer des Katalogersatzartikels an.;
-                           ENU=Specifies the item number of the nonstock substitute item.];
+                           ENU=Specifies the item number of the catalog substitute item.];
                 ApplicationArea=#Service;
                 SourceExpr="Sub. Item No." }
 

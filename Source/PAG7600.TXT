@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                                  ENU=&Where-Used List];
                       ToolTipML=[DEU=Eine Liste der Stücklisten anzeigen, welche die ausgewählten Artikel als Komponenten enthalten.;
                                  ENU=View a list of the BOMs that the selected items are components of.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Image=Track;
                       OnAction=VAR
                                  CalendarMgt@1000 : Codeunit 7600;
@@ -51,7 +51,7 @@
                                  ENU=&Maintain Base Calendar Changes];
                       ToolTipML=[DEU=Zeigt einen Basiskalender an oder bearbeitet diesen. Sie würden normalerweise alle freien Tage eingeben, die Sie in einem von Ihnen eingerichteten Basiskalender anwenden, um ihren Status von "Arbeitstag" in "freien Tag" zu ändern. In diesem Fenster können Sie auch einen Basiskalender bearbeiten, der bereits eingerichtet wurde.;
                                  ENU=View or edit a base calendar. You would typically enter any nonworking days that you want to apply to a base calendar that you are setting up, to change their status from working to nonworking. You can also use this window to edit a base calendar that has already been set up.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 7602;
                       RunPageLink=Base Calendar Code=FIELD(Code);
                       Image=Edit }
@@ -71,27 +71,28 @@
                            ENU=Code];
                 ToolTipML=[DEU=Gibt einen Code für den Basiskalender an, den Sie einrichten.;
                            ENU=Specifies a code for the base calendar you are setting up.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Basiskalenders im Posten an.;
                            ENU=Specifies the name of the base calendar in the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
-                CaptionML=[DEU=Spezifische Änderungen vorh.;
+                CaptionML=[DEU=Benutzerdefinierte Änderungen vorh.;
                            ENU=Customized Changes Exist];
-                ToolTipML=[DEU=Gibt an, dass der Basiskalender verwendet wurde, um spezifische Kalender anzulegen.;
+                ToolTipML=[DEU=Gibt an, dass der Basiskalender verwendet wurde, um benutzerdefinierte Kalender anzulegen.;
                            ENU=Specifies that the base calendar has been used to create customized calendars.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Customized Changes Exist" }
 
     { 23  ;1   ;Part      ;
                 Name=BaseCalendarEntries;
-                ApplicationArea=#Advanced;
-                PagePartID=Page7604 }
+                ApplicationArea=#Suite;
+                PagePartID=Page7604;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

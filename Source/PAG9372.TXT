@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Lageranalyseansichtsübersicht;
-               ENU=Analysis View List Inventory];
+    CaptionML=[DEU=Lageranalyseansichten;
+               ENU=Inventory Analysis Views];
+    ApplicationArea=#Dimensions,#InventoryAnalysis;
     SourceTable=Table7152;
     SourceTableView=WHERE(Analysis Area=CONST(Inventory));
     DataCaptionFields=Analysis Area;
     PageType=List;
+    UsageCategory=ReportsAndAnalysis;
     CardPageID=Invt. Analysis View Card;
     ActionList=ACTIONS
     {
@@ -29,7 +31,7 @@
                                  ENU=Filter];
                       ToolTipML=[DEU=Filter anwenden.;
                                  ENU=Apply the filter.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       RunObject=Page 7152;
                       RunPageLink=Analysis Area=FIELD(Analysis Area),
                                   Analysis View Code=FIELD(Code);
@@ -42,7 +44,7 @@
                                  ENU=Edit Analysis View];
                       ToolTipML=[DEU=Bearbeitet die Einstellungen für die Analyseansicht, wie Spalte oder Zeile.;
                                  ENU=Edit the settings for the analysis view such as a column or line.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Promoted=Yes;
                       Image=Edit;
                       PromotedCategory=Process;
@@ -58,7 +60,7 @@
                                  ENU=&Update];
                       ToolTipML=[DEU=Abrufen der aktuellen Einträge für die Analyseansicht.;
                                  ENU=Get the latest entries into the analysis view.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       RunObject=Codeunit 7150;
                       Promoted=Yes;
                       Image=Refresh;
@@ -76,13 +78,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Analyseansicht an.;
                            ENU=Specifies a code for the analysis view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analyseansicht an.;
                            ENU=Specifies the name of the analysis view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Name }
 
     { 22  ;2   ;Field     ;
@@ -94,7 +96,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Analyseansicht zuletzt aktualisiert wurde.;
                            ENU=Specifies the date on which the analysis view was last updated.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr="Last Date Updated";
                 Editable=FALSE }
 

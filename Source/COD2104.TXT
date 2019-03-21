@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,10 +23,18 @@
       O365SalesEmailManagement@1004 : Codeunit 2151;
       CustomerDoesNotExistInvoiceErr@1009 : TextConst '@@@="%1 = Customer Name";DEU=Debitor %1 kann nicht gefunden werden.\\Um die Rechnung zu senden, müssen Sie den Debitorendatensatz neu erstellen.;ENU=Customer %1 cannot be found.\\To send the invoice, you must recreate the customer.';
       CustomerDoesNotExistQuoteErr@1005 : TextConst '@@@="%1 = Customer Name";DEU=Debitor %1 kann nicht gefunden werden.\\Um die Schätzung zu senden, müssen Sie den Debitorendatensatz neu erstellen.;ENU=Customer %1 cannot be found.\\To send the estimate, you must recreate the customer.';
-      ConfirmPostingZeroAmountInvoiceQst@1010 : TextConst 'DEU=Sie sind im Begriff, eine Rechnung zu speichern, die nicht zu einer Zahlung führt. Möchten Sie fortfahren?;ENU=You''re about to save an invoice that will not result in any payment. Continue?';
-      ConfirmSendingZeroAmountEstimateQst@1006 : TextConst 'DEU=Sie sind im Begriff, eine Schätzung zu speichern, die nicht zu einer Zahlung führt. Möchten Sie fortfahren?;ENU=You''re about to save an estimate that will not result in any payment. Continue?';
+      ConfirmPostingZeroAmountInvoiceQst@1010 : TextConst 'DEU=Sie sind im Begriff, eine Rechnung zu senden, die nicht zu einer Zahlung führt. Möchten Sie fortfahren?;ENU=You''re about to send an invoice that will not result in any payment. Continue?';
+      ConfirmSendingZeroAmountEstimateQst@1006 : TextConst 'DEU=Sie sind im Begriff, eine Schätzung zu senden, die nicht zu einer Zahlung führt. Möchten Sie fortfahren?;ENU=You''re about to send an estimate that will not result in any payment. Continue?';
       ConfirmConvertToInvoiceQst@1007 : TextConst 'DEU=Möchten Sie die Schätzung zu einem Rechnungsentwurf machen?;ENU=Do you want to turn the estimate into a draft invoice?';
       CouponsNotValidMsg@1011 : TextConst 'DEU=Eine oder mehrere Coupons sind nicht mehr gültig. Entfernen Sie diese, und versuchen Sie es dann erneut.;ENU=One or more coupons are no longer valid. Remove them, and then try again.';
+      NextNoSeriesUsedInvoiceErr@1012 : TextConst 'DEU=Die nächste Rechnungsnummer wurde bereits verwendet. \ Bitte wenden Sie sich an Ihren Steuerberater, und aktualisieren Sie den Nummernkreis in den Einstellungen.;ENU=The next number for invoices has already been used. \ Please consult with your accountant, and then update the number sequence in settings.';
+      NextNoSeriesUsedEstimateErr@1013 : TextConst 'DEU=Die nächste Nummer für Schätzungen wurde bereits verwendet. \ Bitte wenden Sie sich an Ihren Steuerberater, und aktualisieren Sie den Nummernkreis in den Einstellungen.;ENU=The next number for estimates has already been used. \ Please consult with your accountant, and then update the number sequence in settings.';
+      DraftInvoiceCategoryLbl@1019 : TextConst '@@@={Locked};DEU=AL Draft Invoice;ENU=AL Draft Invoice';
+      SentInvoiceCategoryLbl@1020 : TextConst '@@@={Locked};DEU=AL Sent Invoice;ENU=AL Sent Invoice';
+      EstimateCategoryLbl@1021 : TextConst '@@@={Locked};DEU=AL Estimate;ENU=AL Estimate';
+      InvoiceSentTelemetryTxt@1015 : TextConst '@@@={Locked};DEU=Invoice re-sent.;ENU=Invoice re-sent.';
+      QuoteSentTelemetryTxt@1017 : TextConst '@@@={Locked};DEU=Estimate sent.;ENU=Estimate sent.';
+      DraftInvoiceSentTelemetryTxt@1018 : TextConst '@@@={Locked};DEU=Invoice sent.;ENU=Invoice sent.';
 
     PROCEDURE SendOrResendSalesDocument@1(O365SalesDocument@1000 : Record 2103) : Boolean;
     VAR
@@ -59,6 +67,8 @@
           EXIT(FALSE);
 
         EmailRecords(FALSE);
+        SENDTRACETAG('0000243',SentInvoiceCategoryLbl,VERBOSITY::Normal,
+          InvoiceSentTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
         MESSAGE(InvoiceSendingMsg);
       END;
 
@@ -66,6 +76,9 @@
     END;
 
     LOCAL PROCEDURE SendSalesInvoiceOrOpenPage@3(SalesHeader@1000 : Record 36;OpenInvoiceIfNoItems@1001 : Boolean;O365SalesDocument@1002 : Record 2103;ShowMessage@1003 : Boolean) : Boolean;
+    VAR
+      EmailParameter@1005 : Record 9510;
+      O365SalesInvoiceMgmt@1004 : Codeunit 2310;
     BEGIN
       WITH SalesHeader DO BEGIN
         SETRECFILTER;
@@ -76,12 +89,20 @@
           EXIT(FALSE);
 
         FIND;
+
+        IF EmailParameter.GET("No.","Document Type",EmailParameter."Parameter Type"::Address) THEN
+          O365SalesInvoiceMgmt.ValidateCustomerEmail(SalesHeader,COPYSTR(EmailParameter.GetParameterValue,1,80));
+
         IF "Document Type" = "Document Type"::Quote THEN BEGIN
           EmailRecords(FALSE);
+          SENDTRACETAG('0000244',EstimateCategoryLbl,VERBOSITY::Normal,
+            QuoteSentTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
           IF ShowMessage THEN
             MESSAGE(EstimateSendingMsg);
         END ELSE BEGIN
           SendToPosting(CODEUNIT::"Sales-Post + Email");
+          SENDTRACETAG('0000245',DraftInvoiceCategoryLbl,VERBOSITY::Normal,
+            DraftInvoiceSentTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
           IF ShowMessage THEN
             MESSAGE(InvoiceSendingMsg);
         END;
@@ -104,25 +125,20 @@
       EXIT(SendSalesInvoiceOrOpenPage(SalesHeader,FALSE,O365SalesDocument,FALSE));
     END;
 
-    PROCEDURE SendInvoiceFromQuote@5(SalesHeader@1000 : Record 36;OpenInvoiceIfNoItems@1003 : Boolean) : Boolean;
+    PROCEDURE SendInvoiceFromQuote@5(SalesHeaderQuote@1000 : Record 36;OpenInvoiceIfNoItems@1003 : Boolean) : Boolean;
     VAR
       O365SalesDocument@1004 : Record 2103;
+      SalesHeaderInvoice@1031 : Record 36;
     BEGIN
-      IF NOT CheckDocumentCanBeSent(SalesHeader,OpenInvoiceIfNoItems,O365SalesDocument) THEN
+      IF NOT CheckDocumentCanBeSent(SalesHeaderQuote,OpenInvoiceIfNoItems,O365SalesDocument) THEN
         EXIT(FALSE);
 
-      MakeInvoiceFromQuote(SalesHeader,FALSE);
+      MakeInvoiceFromQuote(SalesHeaderInvoice,SalesHeaderQuote,FALSE);
 
-      IF NOT O365SalesEmailManagement.ShowEmailDialog(SalesHeader."No.") THEN
-        EXIT(TRUE);
-
-      SalesHeader.FIND;
-      SalesHeader.SendToPosting(CODEUNIT::"Sales-Post + Email");
-      MESSAGE(InvoiceSendingMsg);
-      EXIT(TRUE);
+      SendSalesInvoiceOrOpenPage(SalesHeaderInvoice,FALSE,O365SalesDocument,TRUE);
     END;
 
-    PROCEDURE MakeInvoiceFromQuote@6(VAR SalesHeader@1001 : Record 36;ShowConfirmDialog@1002 : Boolean) : Boolean;
+    PROCEDURE MakeInvoiceFromQuote@6(VAR SalesHeaderInvoice@1001 : Record 36;SalesHeaderQuote@1003 : Record 36;ShowConfirmDialog@1002 : Boolean) : Boolean;
     VAR
       SalesQuoteToInvoice@1000 : Codeunit 1305;
     BEGIN
@@ -130,10 +146,10 @@
         IF NOT CONFIRM(ConfirmConvertToInvoiceQst,FALSE) THEN
           EXIT(FALSE);
 
-      SalesHeader.LOCKTABLE;
-      SalesHeader.FIND;
-      SalesQuoteToInvoice.RUN(SalesHeader);
-      SalesQuoteToInvoice.GetSalesInvoiceHeader(SalesHeader);
+      SalesHeaderQuote.LOCKTABLE;
+      SalesHeaderQuote.FIND;
+      SalesQuoteToInvoice.RUN(SalesHeaderQuote);
+      SalesQuoteToInvoice.GetSalesInvoiceHeader(SalesHeaderInvoice);
       EXIT(TRUE);
     END;
 
@@ -148,10 +164,12 @@
         IF NOT Customer.GET("Sell-to Customer No.") THEN
           CASE "Document Type" OF
             "Document Type"::Invoice:
-              ERROR(STRSUBSTNO(CustomerDoesNotExistInvoiceErr,"Sell-to Customer Name"));
+              ERROR(CustomerDoesNotExistInvoiceErr,"Sell-to Customer Name");
             ELSE
-              ERROR(STRSUBSTNO(CustomerDoesNotExistQuoteErr,"Sell-to Customer Name"));
+              ERROR(CustomerDoesNotExistQuoteErr,"Sell-to Customer Name");
           END;
+
+        CheckNextNoSeriesIsAvailable("Document Type"::Invoice);
 
         // Verify all coupons are still valid
         O365CouponClaim.SETRANGE("Document Type Filter","Document Type");
@@ -187,7 +205,7 @@
       WITH SalesHeader DO
         IF NOT SalesLinesExist THEN BEGIN
           IF OpenInvoiceIfNoItems AND (O365SalesDocument."No." <> '') THEN
-            O365SalesDocument.OpenInvoice;
+            O365SalesDocument.OpenDocument;
           CASE "Document Type" OF
             "Document Type"::Invoice:
               ERROR(ThereIsNothingToSellInvoiceErr);
@@ -195,6 +213,54 @@
               ERROR(ThereIsNothingToSellQuoteErr);
           END;
         END;
+    END;
+
+    PROCEDURE SendTestInvoiceFromBC@10(SalesHeader@1000 : Record 36) : Boolean;
+    VAR
+      O365SalesDocument@1001 : Record 2103;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        SETRECFILTER;
+
+        IF "Document Type" <> "Document Type"::Invoice THEN
+          EXIT(FALSE);
+
+        CheckDocumentIfNoItemsExists(SalesHeader,FALSE,O365SalesDocument);
+        CODEUNIT.RUN(CODEUNIT::"O365 Setup Email");
+
+        IF NOT O365SalesEmailManagement.ShowEmailDialog("No.") THEN
+          EXIT(FALSE);
+
+        EmailRecords(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckNextNoSeriesIsAvailable@110(DocumentType@1001 : Option);
+    VAR
+      SalesInvoiceHeader@1003 : Record 112;
+      DummyO365SalesDocument@1006 : Record 2103;
+      SalesHeader@1005 : Record 36;
+      SalesReceivablesSetup@1004 : Record 311;
+      NoSeriesManagement@1000 : Codeunit 396;
+      NextNoSeries@1002 : Code[20];
+    BEGIN
+      SalesReceivablesSetup.GET;
+
+      CASE DocumentType OF
+        DummyO365SalesDocument."Document Type"::Quote:
+          BEGIN
+            NextNoSeries := NoSeriesManagement.ClearStateAndGetNextNo(SalesReceivablesSetup."Quote Nos.");
+            IF SalesHeader.GET(SalesHeader."Document Type"::Quote,NextNoSeries) THEN
+              ERROR(NextNoSeriesUsedEstimateErr);
+          END;
+        DummyO365SalesDocument."Document Type"::Invoice:
+          BEGIN
+            NextNoSeries := NoSeriesManagement.ClearStateAndGetNextNo(SalesReceivablesSetup."Posted Invoice Nos.");
+            IF SalesInvoiceHeader.GET(NextNoSeries) THEN
+              ERROR(NextNoSeriesUsedInvoiceErr);
+          END;
+      END;
     END;
 
     BEGIN

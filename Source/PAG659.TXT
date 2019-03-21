@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Gebuchte Genehmigungseinträge;
                ENU=Posted Approval Entries];
+    ApplicationArea=#Suite;
     SourceTable=Table456;
     DataCaptionFields=Document No.;
     PageType=List;
+    UsageCategory=History;
     OnAfterGetRecord=BEGIN
                        PostedRecordID := FORMAT("Posted Record ID",0,1);
                      END;
@@ -98,7 +100,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Tabelle an, in der der zu genehmigende Datensatz gespeichert ist.;
                            ENU=Specifies the ID of the table where the record that is subject to approval is stored.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 

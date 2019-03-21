@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -305,6 +305,8 @@
             FieldRef := RecRef.FIELD(Item.FIELDNO(Description));
             Field2Value := FORMAT(FieldRef.VALUE);
           END;
+        ELSE
+          OnSetReportFieldPlaceholders(RecRef,Field1Label,Field1Value,Field2Label,Field2Value);
       END;
 
       CASE "Notification Entry".Type OF
@@ -462,6 +464,11 @@
     LOCAL PROCEDURE FormatAmount@8(Amount@1000 : Decimal) : Text;
     BEGIN
       EXIT(FORMAT(Amount,0,'<Precision,2><Standard Format,0>'));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetReportFieldPlaceholders@9(RecRef@1000 : RecordRef;VAR Field1Label@1005 : Text;VAR Field1Value@1004 : Text;VAR Field2Label@1003 : Text;VAR Field2Value@1002 : Text);
+    BEGIN
     END;
 
     BEGIN

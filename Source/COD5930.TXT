@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,9 +31,8 @@
       ServHeader.GET(DocumentType,DocumentNo);
       IF ServHeader.Status = ServHeader.Status::Finished THEN
         ERROR(
-          STRSUBSTNO(
-            Text000,
-            ServHeader."No.",ServHeader.Status));
+          Text000,
+          ServHeader."No.",ServHeader.Status);
       IF ServOrderAlloc.GET(EntryNo) THEN BEGIN
         CheckServiceItemLineFinished(ServHeader,ServOrderAlloc."Service Item Line No.");
         ServOrderAlloc."Allocation Date" := CurrentDate;
@@ -105,7 +104,7 @@
     END;
 
     [External]
-    PROCEDURE CreateAllocationEntry@8(DocumentType@1007 : Integer;DocumentNo@1000 : Code[20];ServItemLineNo@1001 : Integer;ServItemNo@1002 : Code[20];ServSerialNo@1003 : Code[20]);
+    PROCEDURE CreateAllocationEntry@8(DocumentType@1007 : Integer;DocumentNo@1000 : Code[20];ServItemLineNo@1001 : Integer;ServItemNo@1002 : Code[20];ServSerialNo@1003 : Code[50]);
     VAR
       ServHeader@1004 : Record 5900;
       ServOrderAlloc@1005 : Record 5950;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -159,6 +159,7 @@
       ConfirmDeleteQst@1000 : TextConst 'DEU=Diese Aufgabe wurde gestartet, ist jedoch noch nicht abgeschlossen. Trotzdem löschen?;ENU=This task is started but not complete, delete anyway?';
       ConfirmDeleteAllOccurrencesQst@1001 : TextConst 'DEU=Alle Vorkommen dieser Aufgabe löschen?;ENU=Delete all occurrences of this task?';
 
+    [External]
     PROCEDURE CreateRecurrence@3(RecurringStartDate@1000 : Date;Recurrence@1001 : DateFormula;Occurrences@1002 : Integer);
     VAR
       UserTaskTemp@1005 : Record 1170;
@@ -188,6 +189,7 @@
       END
     END;
 
+    [External]
     PROCEDURE SetCompleted@2();
     BEGIN
       "Percent Complete" := 100;
@@ -208,6 +210,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetDescription@4() : Text;
     VAR
       TypeHelper@1000 : Codeunit 10;
@@ -221,6 +224,7 @@
       EXIT(StreamText);
     END;
 
+    [External]
     PROCEDURE SetDescription@5(StreamText@1000 : Text);
     VAR
       TypeHelper@1002 : Codeunit 10;
@@ -236,6 +240,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsCompleted@6() : Boolean;
     BEGIN
       EXIT("Percent Complete" = 100);

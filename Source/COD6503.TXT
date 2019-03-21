@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -90,7 +90,7 @@
       TempItemLedgEntry.RESET;
     END;
 
-    LOCAL PROCEDURE FillTrackingSpecBuffer@69(VAR TempTrackingSpecBuffer@1011 : TEMPORARY Record 336;Type@1007 : Integer;Subtype@1006 : Integer;ID@1005 : Code[20];BatchName@1004 : Code[10];ProdOrderLine@1003 : Integer;RefNo@1002 : Integer;Description@1010 : Text[50];ItemNo@1009 : Code[20];LN@1001 : Code[20];SN@1000 : Code[20];Qty@1008 : Decimal;Correction@1013 : Boolean);
+    LOCAL PROCEDURE FillTrackingSpecBuffer@69(VAR TempTrackingSpecBuffer@1011 : TEMPORARY Record 336;Type@1007 : Integer;Subtype@1006 : Integer;ID@1005 : Code[20];BatchName@1004 : Code[10];ProdOrderLine@1003 : Integer;RefNo@1002 : Integer;Description@1010 : Text[50];ItemNo@1009 : Code[20];LN@1001 : Code[50];SN@1000 : Code[50];Qty@1008 : Decimal;Correction@1013 : Boolean);
     VAR
       LastEntryNo@1012 : Integer;
     BEGIN
@@ -181,7 +181,7 @@
         TempItemLedgEntry,TempTrackingSpecBuffer,Type,Subtype,ID,BatchName,ProdOrderLine,RefNo,Description);
     END;
 
-    LOCAL PROCEDURE InitTrackingSpecBuffer@64(VAR TempTrackingSpecBuffer@1010 : TEMPORARY Record 336;EntryNo@1011 : Integer;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1000 : Integer;Description@1001 : Text[50];ItemNo@1007 : Code[20];LN@1009 : Code[20];SN@1008 : Code[20];Correction@1012 : Boolean);
+    LOCAL PROCEDURE InitTrackingSpecBuffer@64(VAR TempTrackingSpecBuffer@1010 : TEMPORARY Record 336;EntryNo@1011 : Integer;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1000 : Integer;Description@1001 : Text[50];ItemNo@1007 : Code[20];LN@1009 : Code[50];SN@1008 : Code[50];Correction@1012 : Boolean);
     BEGIN
       // initializes a new record for TempTrackingSpecBuffer
 
@@ -200,7 +200,7 @@
       TempTrackingSpecBuffer.Correction := Correction;
     END;
 
-    LOCAL PROCEDURE ItemTrackingExistsInBuffer@65(VAR TempTrackingSpecBuffer@1008 : TEMPORARY Record 336;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1001 : Integer;LotNo@1000 : Code[20];SerialNo@1007 : Code[20]) : Boolean;
+    LOCAL PROCEDURE ItemTrackingExistsInBuffer@65(VAR TempTrackingSpecBuffer@1008 : TEMPORARY Record 336;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1001 : Integer;LotNo@1000 : Code[50];SerialNo@1007 : Code[50]) : Boolean;
     BEGIN
       // searches after existing record in TempTrackingSpecBuffer
       TempTrackingSpecBuffer.SetSourceFilter(Type,Subtype,ID,RefNo,TRUE);
@@ -215,6 +215,8 @@
 
     [External]
     PROCEDURE RetrieveDocumentItemTracking@82(VAR TempTrackingSpecBuffer@1003 : TEMPORARY Record 336;SourceID@1000 : Code[20];SourceType@1001 : Integer;SourceSubType@1002 : Option) : Integer;
+    VAR
+      Found@1004 : Boolean;
     BEGIN
       // retrieves Item Tracking for Purchase Header, Sales Header, Sales Shipment Header, Sales Invoice Header
       TempTrackingSpecBuffer.DELETEALL;
@@ -225,6 +227,8 @@
           RetrieveTrackingSales(TempTrackingSpecBuffer,SourceID,SourceSubType);
         DATABASE::"Service Header":
           RetrieveTrackingService(TempTrackingSpecBuffer,SourceID,SourceSubType);
+        DATABASE::"Purch. Rcpt. Header":
+          RetrieveTrackingPurchaseReceipt(TempTrackingSpecBuffer,SourceID);
         DATABASE::"Sales Shipment Header":
           RetrieveTrackingSalesShipment(TempTrackingSpecBuffer,SourceID);
         DATABASE::"Sales Invoice Header":
@@ -233,8 +237,11 @@
           RetrieveTrackingServiceShipment(TempTrackingSpecBuffer,SourceID);
         DATABASE::"Service Invoice Header":
           RetrieveTrackingServiceInvoice(TempTrackingSpecBuffer,SourceID);
-        ELSE
-          ERROR(TableNotSupportedErr,SourceType);
+        ELSE BEGIN
+          OnRetrieveDocumentItemTracking(TempTrackingSpecBuffer,SourceID,Found);
+          IF NOT Found THEN
+            ERROR(TableNotSupportedErr,SourceType);
+        END;
       END;
       TempTrackingSpecBuffer.RESET;
       EXIT(TempTrackingSpecBuffer.COUNT);
@@ -310,6 +317,29 @@
               PurchaseLine."Document No.",'',0,PurchaseLine."Line No.",Descr);
           END;
         UNTIL PurchaseLine.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE RetrieveTrackingPurchaseReceipt@2(VAR TempTrackingSpecBuffer@1001 : TEMPORARY Record 336;SourceID@1000 : Code[20]);
+    VAR
+      PurchRcptLine@1002 : Record 121;
+      Item@1003 : Record 27;
+      Descr@1004 : Text[50];
+    BEGIN
+      PurchRcptLine.SETRANGE("Document No.",SourceID);
+      IF PurchRcptLine.FINDSET THEN BEGIN
+        REPEAT
+          IF (PurchRcptLine.Type = PurchRcptLine.Type::Item) AND
+             (PurchRcptLine."No." <> '') AND
+             (PurchRcptLine."Quantity (Base)" <> 0)
+          THEN BEGIN
+            IF Item.GET(PurchRcptLine."No.") THEN
+              Descr := Item.Description;
+            FindShptRcptEntries(
+              TempTrackingSpecBuffer,
+              DATABASE::"Purch. Rcpt. Line",0,PurchRcptLine."Document No.",'',0,PurchRcptLine."Line No.",Descr);
+          END;
+        UNTIL PurchRcptLine.NEXT = 0;
       END;
     END;
 
@@ -489,7 +519,7 @@
     END;
 
     [External]
-    PROCEDURE ShowItemTrackingForMasterData@25(SourceType@1001 : ' ,Customer,Vendor,Item';SourceNo@1002 : Code[20];ItemNo@1005 : Code[20];VariantCode@1009 : Code[20];SerialNo@1007 : Code[20];LotNo@1008 : Code[20];LocationCode@1010 : Code[10]);
+    PROCEDURE ShowItemTrackingForMasterData@25(SourceType@1001 : ' ,Customer,Vendor,Item';SourceNo@1002 : Code[20];ItemNo@1005 : Code[20];VariantCode@1009 : Code[20];SerialNo@1007 : Code[50];LotNo@1008 : Code[50];LocationCode@1010 : Code[10]);
     VAR
       ItemLedgEntry@1003 : Record 32;
       TempItemLedgEntry@1000 : TEMPORARY Record 32;
@@ -618,6 +648,11 @@
         EXIT(TableSignFactor(TableNo));
 
       EXIT(1);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRetrieveDocumentItemTracking@1(VAR TempTrackingSpecBuffer@1001 : TEMPORARY Record 336;SourceID@1000 : Code[20];VAR Found@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

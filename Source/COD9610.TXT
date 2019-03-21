@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,6 @@
       ExtensionElementTypeTok@1000 : TextConst '@@@={Locked};DEU=Extension;ENU=Extension';
       CouldNotFindRelatedSchema@1003 : Boolean;
 
-    [Internal]
     PROCEDURE LoadSchema@1(VAR XMLSchema@1003 : Record 9600);
     BEGIN
       IF XMLSchema.Indentation = 0 THEN
@@ -942,7 +941,6 @@
       TempXMLSchemaRestriction.DELETEALL;
     END;
 
-    [Internal]
     PROCEDURE CreateXMLPortFile@2(VAR XMLSchemaElement@1001 : Record 9610;NewObjectNo@1000 : Integer;NewName@1010 : Text[30];ShowFileDialog@1002 : Boolean;ForImport@1014 : Boolean) : Text;
     VAR
       XMLSchema@1012 : Record 9600;

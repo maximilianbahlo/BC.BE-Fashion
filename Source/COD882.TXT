@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
   {
     VAR
       JobDelayMinutesTxt@1001 : TextConst '@@@={Locked};DEU=5;ENU=5';
+      MaxNoOfAttemptsTxt@1000 : TextConst '@@@={Locked};DEU=3;ENU=3';
 
     LOCAL PROCEDURE SyncMasterData@18();
     VAR
@@ -45,22 +46,18 @@
       JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
       JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"OCR - Sync Master Data");
       JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Ready);
-      IF JobQueueEntry.FINDFIRST THEN
-        EXIT;
-
-      JobQueueEntry.SETFILTER(Status,'%1|%2',JobQueueEntry.Status::"On Hold",JobQueueEntry.Status::Finished);
       IF JobQueueEntry.FINDFIRST THEN BEGIN
-        JobQueueEntry.Restart;
+        RestartJob(JobQueueEntry);
         EXIT;
       END;
 
-      JobQueueEntry.LOCKTABLE;
-      JobQueueEntry.INIT;
-      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
-      JobQueueEntry."Object ID to Run" := CODEUNIT::"OCR - Sync Master Data";
-      JobQueueEntry."Earliest Start Date/Time" := CURRENTDATETIME + JobDelayMinutes * MillisecondsInMinute;
-      JobQueueEntry."Maximum No. of Attempts to Run" := 3;
-      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+      JobQueueEntry.SETFILTER(Status,'%1|%2',JobQueueEntry.Status::"On Hold",JobQueueEntry.Status::Finished);
+      IF JobQueueEntry.FINDFIRST THEN BEGIN
+        RestartJob(JobQueueEntry);
+        EXIT;
+      END;
+
+      CreateNewJob;
     END;
 
     [External]
@@ -74,6 +71,42 @@
         JobQueueEntry.Cancel;
     END;
 
+    LOCAL PROCEDURE RestartJob@20(VAR JobQueueEntry@1001 : Record 472);
+    BEGIN
+      IF ModifiedByUser(JobQueueEntry) THEN BEGIN
+        CancelJob;
+        CreateNewJob;
+      END ELSE
+        IF JobQueueEntry.Status <> JobQueueEntry.Status::Ready THEN
+          JobQueueEntry.Restart;
+    END;
+
+    LOCAL PROCEDURE ModifiedByUser@31(VAR JobQueueEntry@1001 : Record 472) : Boolean;
+    BEGIN
+      CASE TRUE OF
+        JobQueueEntry."Maximum No. of Attempts to Run" <> MaxNoOfAttempts:
+          EXIT(TRUE);
+        JobQueueEntry."Rerun Delay (sec.)" <> JobDelayMinutes * 60:
+          EXIT(TRUE);
+        JobQueueEntry."Earliest Start Date/Time" > CURRENTDATETIME + JobDelayMinutes * 60000:
+          EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateNewJob@32();
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      JobQueueEntry.LOCKTABLE;
+      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
+      JobQueueEntry."Object ID to Run" := CODEUNIT::"OCR - Sync Master Data";
+      JobQueueEntry."Earliest Start Date/Time" := CURRENTDATETIME + JobDelayMinutes * 60000;
+      JobQueueEntry."Maximum No. of Attempts to Run" := MaxNoOfAttempts;
+      JobQueueEntry."Rerun Delay (sec.)" := JobDelayMinutes * 60;
+      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+    END;
+
     LOCAL PROCEDURE JobDelayMinutes@23() : Integer;
     VAR
       Result@1000 : Integer;
@@ -82,9 +115,12 @@
       EXIT(Result);
     END;
 
-    LOCAL PROCEDURE MillisecondsInMinute@3() : Integer;
+    LOCAL PROCEDURE MaxNoOfAttempts@22() : Integer;
+    VAR
+      Result@1000 : Integer;
     BEGIN
-      EXIT(60000);
+      EVALUATE(Result,MaxNoOfAttemptsTxt);
+      EXIT(Result);
     END;
 
     [EventSubscriber(Table,23,OnAfterDeleteEvent)]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
                            ENU=Date];
                 ToolTipML=[DEU=Gibt das Datum an, an dem eine Formatvorlage der Tabelle hinzugefügt wurde.;
                            ENU=Specifies the date that a style sheet was added to the table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Date;
                 Visible=FALSE }
 

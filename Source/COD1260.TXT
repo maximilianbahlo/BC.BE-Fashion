@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
     VAR
       StatementIDTxt@1000 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Id;ENU=/Document/BkToCstmrStmt/Stmt/Id';
       IBANTxt@1001 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Acct/Id/IBAN;ENU=/Document/BkToCstmrStmt/Stmt/Acct/Id/IBAN';
+      BankIDTxt@1003 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Acct/Id/Othr/Id;ENU=/Document/BkToCstmrStmt/Stmt/Acct/Id/Othr/Id';
       CurrencyTxt@1002 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Bal/Amt[@Ccy];ENU=/Document/BkToCstmrStmt/Stmt/Bal/Amt[@Ccy]';
 
     LOCAL PROCEDURE PreProcess@1(VAR GenJnlLine@1000 : Record 81);
@@ -39,7 +40,7 @@
       PrePostProcessXMLImport.PreProcessFile(DataExch,StatementIDTxt);
       CASE GenJnlLine."Bal. Account Type" OF
         GenJnlLine."Bal. Account Type"::"Bank Account":
-          PrePostProcessXMLImport.PreProcessBankAccount(DataExch,GenJnlLine."Bal. Account No.",IBANTxt,CurrencyTxt);
+          PrePostProcessXMLImport.PreProcessBankAccount(DataExch,GenJnlLine."Bal. Account No.",IBANTxt,BankIDTxt,CurrencyTxt);
         GenJnlLine."Bal. Account Type"::"G/L Account":
           PrePostProcessXMLImport.PreProcessGLAccount(DataExch,GenJnlLine,CurrencyTxt);
       END;

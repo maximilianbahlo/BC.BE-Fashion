@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
       XTAXSALESORDERSTxt@1030 : TextConst 'DEU=Steuer aus Verkaufsaufträgen;ENU=Tax from Sales Orders';
       XTAXPURCHORDERSTxt@1029 : TextConst 'DEU=Steuer aus Bestellungen;ENU=Tax from Purchase Orders';
       XSALESORDERSTxt@1007 : TextConst 'DEU=Verkaufsaufträge;ENU=Sales Orders';
-      XPURCHORDERSTxt@1003 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      XPURCHORDERSTxt@1003 : TextConst 'DEU=Einkaufsbestellungen;ENU=Purchase Orders';
       CortanaIntelligenceMustBeEnabledErr@1013 : TextConst '@@@="%1 =Cortana Intelligence Enabled field, %2-Cash Flow Setup";DEU=%1 in %2 muss auf "wahr" festgelegt sein.;ENU=%1 in %2 must be set to true.';
       CortanaIntelligenceAPIURLEmptyErr@1014 : TextConst '@@@="%1 =API URL field,%2 =API Key field, %3-Cash Flow Setup";DEU=Geben Sie ein %1 und ein %2 für die %3 an.;ENU=You must specify an %1 and an %2 for the %3.';
       AzureMachineLearningLimitReachedErr@1015 : TextConst 'DEU=Die Microsoft Azure Maschine Learning-Begrenzung wurde erreicht. Wenden Sie sich an den Systemadministrator.;ENU=The Microsoft Azure Machine Learning limit has been reached. Please contact your system administrator.';
@@ -48,7 +48,6 @@
       DontAskAgainTxt@1021 : TextConst 'DEU=Meldung nicht mehr anzeigen;ENU=Don''t ask again';
       ScheduledForecastingEnabledMsg@1020 : TextConst '@@@="%1 = weekday (e.g. Monday)";DEU=Die Cortana Intelligence-Prognose wurde aktiviert.;ENU=The Cortana Intelligence forecast has been enabled.';
 
-    [Internal]
     PROCEDURE CalculateForecast@1() : Boolean;
     BEGIN
       TempErrorMessage.ClearLog;
@@ -438,15 +437,15 @@
         UNTIL SourceTimeSeriesBuffer.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE Initialize@3() : Boolean;
     VAR
-      AzureMachineLearningUsage@1003 : Record 2002;
+      CortanaIntelligenceUsage@1003 : Record 2003;
       APIURL@1002 : Text[250];
       APIKey@1001 : Text[200];
       LimitValue@1000 : Decimal;
       IsInitialized@1004 : Boolean;
       TimeSeriesLibState@1005 : 'Uninitialized,Initialized,Data Prepared,Done';
+      UsingStandardCredentials@1006 : Boolean;
     BEGIN
       IF NOT CashFlowSetup.GET THEN
         EXIT(FALSE);
@@ -464,7 +463,7 @@
       END;
 
       // check Azure ML settings
-      IF NOT CashFlowSetup.GetMLCredentials(APIURL,APIKey,LimitValue) THEN BEGIN
+      IF NOT CashFlowSetup.GetMLCredentials(APIURL,APIKey,LimitValue,UsingStandardCredentials) THEN BEGIN
         TempErrorMessage.LogMessage(
           CashFlowSetup,CashFlowSetup.FIELDNO("API URL"),ErrorMessage."Message Type"::Error,
           STRSUBSTNO(CortanaIntelligenceAPIURLEmptyErr,CashFlowSetup.FIELDCAPTION("API URL"),
@@ -476,13 +475,13 @@
 
       // check - it will be fixed with Time Series Lib
       IF NOT CashFlowSetup.IsAPIUserDefined THEN
-        IF AzureMachineLearningUsage.IsAzureMLLimitReached(LimitValue) THEN BEGIN
+        IF CortanaIntelligenceUsage.IsAzureMLLimitReached(CortanaIntelligenceUsage.Service::"Machine Learning",LimitValue) THEN BEGIN
           TempErrorMessage.LogSimpleMessage(ErrorMessage."Message Type"::Error,AzureMachineLearningLimitReachedErr);
           EXIT(FALSE);
         END;
 
       // Time series Lib
-      TimeSeriesManagement.Initialize(APIURL,APIKey,CashFlowSetup.TimeOut);
+      TimeSeriesManagement.Initialize(APIURL,APIKey,CashFlowSetup.TimeOut,UsingStandardCredentials);
       TimeSeriesManagement.SetMaximumHistoricalPeriods(CashFlowSetup."Historical Periods");
       TimeSeriesManagement.GetState(TimeSeriesLibState);
       IF NOT (TimeSeriesLibState = TimeSeriesLibState::Initialized) THEN BEGIN

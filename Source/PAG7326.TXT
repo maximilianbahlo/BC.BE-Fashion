@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.03,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Logistik Inventur Buch.-Blatt;
-               ENU=Whse. Phys. Invt. Journal];
+               ENU=Warehouse Physical Inventory Journal];
+    ApplicationArea=#Warehouse;
     SaveValues=Yes;
     SourceTable=Table7311;
     DelayedInsert=Yes;
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     OnInit=BEGIN
              LotNoEditable := TRUE;
@@ -288,24 +290,12 @@
                            END;
                             }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5232651;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Size }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
@@ -458,9 +448,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

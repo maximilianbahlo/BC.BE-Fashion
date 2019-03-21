@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN9.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -54,7 +54,7 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ReservationLedger;
@@ -109,7 +109,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Zeile an.;
                            ENU=Specifies the line's number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
@@ -128,7 +128,7 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -154,7 +154,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Wert im Feld "Reservierte Menge" fest, in Basiseinheiten ausgedrückt.;
                            ENU=Specifies the value in the Reserved Quantity field, expressed in the base unit of measure.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Qty. (Base)" }
 
     { 28  ;2   ;Field     ;
@@ -172,21 +172,21 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
                            ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
                            ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource in der Mandantenwährung an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
                            ENU=Specifies the price, in LCY, of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price (LCY)";
                 Visible=FALSE }
 
@@ -197,27 +197,24 @@
                 BlankZero=Yes;
                 SourceExpr="Line Amount" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Amount Including VAT" }
-
     { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an. Wenn Sie dieses Feld und das Feld "Projektaufgabennr." ausfüllen, wird ein Artikelposten zusammen mit der Einkaufszeile gebucht.;
                            ENU=Specifies the number of the related job. If you fill in this field and the Job Task No. field, then a job ledger entry will be posted together with the purchase line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 1006;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
                            ENU=Specifies the number of the related job task.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Visible=FALSE }
 
     { 1008;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Projektplanungszeile zusammen mit der Buchung eines Projektpostens an.;
                            ENU=Specifies a Job Planning Line together with the posting of a job ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Line Type";
                 Visible=FALSE }
 
@@ -304,14 +301,14 @@
     { 1002;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag in MW für diejenigen Artikel der Bestellung an, die noch nicht geliefert wurden.;
                            ENU=Specifies the amount for the items on the order that have not yet been received in LCY.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outstanding Amount (LCY)";
                 Visible=FALSE }
 
     { 1004;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe in MW für eingegangene Artikel an, die noch nicht fakturiert wurden. Der Wert des Felds "Nicht fakt. Lieferbetrag (MW)" wird bei Belegen des Typs "Auftrag" für Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.;
                            ENU=Specifies the sum, in LCY, for items that have been received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amt. Rcd. Not Invoiced (LCY)";
                 Visible=FALSE }
 

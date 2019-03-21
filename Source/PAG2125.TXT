@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
     DataCaptionExpr=FORMAT(Type);
     PageType=Card;
     SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     ShowFilter=No;
     ActionList=ACTIONS
     {
@@ -33,6 +35,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Cancel;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  MarkPaymentAsUnpaid;
                                END;

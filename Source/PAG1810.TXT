@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
     OnOpenPage=BEGIN
                  ShowBalance := FALSE;
                  HideSelected := FALSE;
+                 Description := 'Verify that the number of records are correct.';
                END;
 
   }
@@ -26,6 +27,18 @@
   {
     { 1   ;0   ;Container ;
                 ContainerType=ContentArea }
+
+    { 8   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 9   ;2   ;Group     ;
+                GroupType=Group }
+
+    { 7   ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ShowCaption=No }
 
     { 2   ;1   ;Group     ;
                 Name=Group;
@@ -64,6 +77,7 @@
     VAR
       ShowBalance@1000 : Boolean;
       HideSelected@1001 : Boolean;
+      Description@1002 : Text;
 
     [External]
     PROCEDURE CopyToSourceTable@1(VAR TempDataMigrationEntity@1000 : TEMPORARY Record 1801);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -543,6 +543,8 @@
       ReservEngineMgt@1003 : Codeunit 99000831;
       QtyToAdd@1006 : Decimal;
     BEGIN
+      OnBeforeRemoveTrackingFromReservation(ReservEntry,ItemTrackingCode);
+
       ReservEntry.SetPointerFilter;
       ReservEntry.SetTrackingFilterFromReservEntry(ReservEntry);
 
@@ -555,6 +557,8 @@
         TrackingSpecification."Quantity (Base)",QtyToAdd,
         ItemTrackingCodeRec."SN Specific Tracking",
         ItemTrackingCodeRec."Lot Specific Tracking");
+
+      OnAfterRemoveTrackingFromReservation(ReservEntry,TrackingSpecification,ItemTrackingCodeRec);
     END;
 
     LOCAL PROCEDURE RestoreItemTracking@37(VAR TrackingSpecification@1003 : Record 336;SalesLine@1001 : Record 37);
@@ -642,7 +646,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE RollUpPrice@22(SalesHeader@1005 : Record 36;VAR SalesLine@1000 : Record 37);
     VAR
       AsmLine@1001 : Record 901;
@@ -796,7 +799,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SalesLineCheckAvailShowWarning@24(SalesLine@1000 : Record 37;VAR TempAsmHeader@1004 : TEMPORARY Record 900;VAR TempAsmLine@1001 : TEMPORARY Record 901) : Boolean;
     VAR
       AsmLine@1003 : Record 901;
@@ -823,7 +826,7 @@
       EXIT(TransAvailBOMCompToAsmLines(TempAsmHeader,TempAsmLine));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ATOCopyCheckAvailShowWarning@29(FromAsmHeader@1001 : Record 900;SalesLine@1005 : Record 37;VAR TempAsmHeader@1000 : TEMPORARY Record 900;VAR TempAsmLine@1003 : TEMPORARY Record 901;Recalculate@1004 : Boolean) : Boolean;
     VAR
       SalesSetup@1009 : Record 311;
@@ -845,7 +848,7 @@
       EXIT(TransAvailBOMCompToAsmLines(TempAsmHeader,TempAsmLine));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE PstdATOCopyCheckAvailShowWarn@42(FromPostedAsmHeader@1001 : Record 910;SalesLine@1005 : Record 37;VAR TempAsmHeader@1000 : TEMPORARY Record 900;VAR TempAsmLine@1003 : TEMPORARY Record 901;Recalculate@1004 : Boolean) : Boolean;
     VAR
       SalesSetup@1009 : Record 311;
@@ -1243,6 +1246,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateAsm@71(AsmHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRemoveTrackingFromReservation@72(VAR ReservationEntry@1000 : Record 337;VAR TrackingSpecification@1001 : Record 336;ItemTrackingCode@1002 : Record 6502);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRemoveTrackingFromReservation@20(VAR ReservEntry@1000 : Record 337;ItemTrackingCode@1001 : Code[10]);
     BEGIN
     END;
 

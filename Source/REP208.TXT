@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,17 @@
                   AsmHeaderExists := FALSE;
                 END;
 
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Sales Shipment Header".FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(
+                           5,"Sales Shipment Header"."No.",0,0,DATABASE::Customer,"Sales Shipment Header"."Sell-to Customer No.",
+                           "Sales Shipment Header"."Salesperson Code","Sales Shipment Header"."Campaign No.",
+                           "Sales Shipment Header"."Posting Description",'');
+                       UNTIL "Sales Shipment Header".NEXT = 0;
+                 END;
+
     PreviewMode=PrintLayout;
   }
   DATASET
@@ -38,12 +49,6 @@
                                   FormatDocumentFields("Sales Shipment Header");
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      SegManagement.LogDocument(
-                                        5,"No.",0,0,DATABASE::Customer,"Sell-to Customer No.","Salesperson Code",
-                                        "Campaign No.","Posting Description",'');
                                 END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -74,7 +79,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Sales Shpt.-Printed","Sales Shipment Header");
                               END;
                                }
@@ -450,7 +455,6 @@
                SourceExpr=PostedAsmLine.Quantity }
 
     { 107 ;5   ;Column  ;PostedAsmLineUOMCode;
-               DecimalPlaces=0:5;
                SourceExpr=GetUnitOfMeasureDescr(PostedAsmLine."Unit of Measure Code") }
 
     { 3476;3   ;DataItem;Total               ;
@@ -615,7 +619,7 @@
                              ENU=No. of Copies];
                   ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
                              ENU=Specifies how many copies of the document to print.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
@@ -623,7 +627,7 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob der Beleg interne Informationen anzeigt.;
                              ENU=Specifies if the document shows internal information.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowInternalInfo }
 
       { 4   ;2   ;Field     ;
@@ -632,7 +636,7 @@
                              ENU=Log Interaction];
                   ToolTipML=[DEU=Gibt an, ob die Berichte erfasst werden sollen, die Sie als Aktivitäten drucken.;
                              ENU=Specifies if you want to record the reports that you print as interactions.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -642,7 +646,7 @@
                              ENU=Show Correction Lines];
                   ToolTipML=[DEU=Gibt an, ob die Korrekturzeilen bei einer rückgängig gemachten Mengenbuchung im Bericht angezeigt werden.;
                              ENU=Specifies if the correction lines of an undoing of quantity posting will be shown on the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowCorrectionLines }
 
       { 9   ;2   ;Field     ;
@@ -650,7 +654,7 @@
                              ENU=Show Serial/Lot Number Appendix];
                   ToolTipML=[DEU=Gibt an, ob ein Anhang zum Verkaufslieferbericht gedruckt werden soll, der die Chargen- und Seriennummern der Lieferung anzeigt.;
                              ENU=Specifies if you want to print an appendix to the sales shipment report showing the lot and serial numbers in the shipment.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowLotSN }
 
       { 3   ;2   ;Field     ;
@@ -751,6 +755,13 @@
       ShowCorrectionLines := NewShowCorrectionLines;
       ShowLotSN := NewShowLotSN;
       DisplayAssemblyInformation := DisplayAsmInfo;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE FormatAddressFields@3(SalesShipmentHeader@1000 : Record 110);

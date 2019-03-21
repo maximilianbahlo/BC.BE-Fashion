@@ -2,20 +2,36 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348,NAVDE11.00.00.20348;
+    Version List=NAVW113.00,NAVDACH13.00,NAVDE13.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 314=i,
+    Permissions=TableData 79=i,
+                TableData 98=i,
+                TableData 131=i,
+                TableData 311=i,
+                TableData 312=i,
+                TableData 313=i,
+                TableData 314=i,
                 TableData 315=i,
+                TableData 326=i,
+                TableData 743=i,
                 TableData 843=i,
                 TableData 870=i,
                 TableData 905=i,
                 TableData 1006=i,
+                TableData 1108=i,
+                TableData 1806=i,
+                TableData 5079=i,
+                TableData 5122=i,
                 TableData 5218=i,
-                TableData 5603=i;
+                TableData 5603=i,
+                TableData 5719=i,
+                TableData 5769=i,
+                TableData 5911=i,
+                TableData 8627=i;
     OnRun=VAR
             BankPmtApplRule@1003 : Record 1252;
             TransformationRule@1005 : Record 1237;
@@ -61,7 +77,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=Mandant wird initialisiert...;ENU=Initializing company...';
       SEPACTCodeTxt@1076 : TextConst '@@@=No need to translate - but can be translated at will.;DEU=SEPACT;ENU=SEPACT';
-      SEPACTNameTxt@1083 : TextConst 'DEU=SEPA Kreditübertragung;ENU=SEPA Credit Transfer';
+      SEPACTNameTxt@1083 : TextConst 'DEU=SEPA-Überweisung;ENU=SEPA Credit Transfer';
       SEPADDCodeTxt@1033 : TextConst '@@@=No need to translate - but can be translated at will.;DEU=SEPADD;ENU=SEPADD';
       SEPADDNameTxt@1020 : TextConst 'DEU=SEPA-Lastschrift;ENU=SEPA Direct Debit';
       Text001@1001 : TextConst 'DEU=VERKAUF;ENU=SALES';
@@ -158,7 +174,7 @@
       Text097@1009 : TextConst 'DEU=AKTIVBUCH;ENU=JOBGLWIP';
       Text098@1122 : TextConst 'DEU=WIP-Posten;ENU=WIP Entry';
       Text099@1123 : TextConst 'DEU=Datumskompr. Projektposten;ENU=Date Compress Job Ledge';
-      Text100@1032 : TextConst '@@@="{Locked} ";DEU=COMPRIBUDG;ENU=COMPRIBUDG';
+      Text100@1032 : TextConst '@@@={Locked};DEU=COMPRIBUDG;ENU=COMPRIBUDG';
       Text101@1117 : TextConst 'DEU=Abgeschl. Vertrag;ENU=Completed Contract';
       Text102@1116 : TextConst 'DEU=Vertriebskosten;ENU=Cost of Sales';
       Text103@1101 : TextConst 'DEU=Einstandswert;ENU=Cost Value';
@@ -180,7 +196,7 @@
       Text1140007@1140007 : TextConst 'DEU=INVAUFTR;ENU=PHYINVORD';
       Text1140003@1140003 : TextConst 'DEU=Inventuraufträge;ENU=Phys. Invt. Orders';
       Text1140004@1140004 : TextConst 'DEU=LIEFANM;ENU=DELREM';
-      Text1140005@1140005 : TextConst 'DEU=Lieferbenachrichtigungen;ENU=Delivery Reminders';
+      Text1140005@1140005 : TextConst 'DEU=Lieferanmahnungen;ENU=Delivery Reminders';
       BankClearingStandardCode1Tok@1085 : TextConst '@@@={Locked};DEU=AustrianBankleitzahl;ENU=AustrianBankleitzahl';
       BankClearingStandardDesc1Txt@1086 : TextConst 'DEU=Österreichische BLZ;ENU=Austrian BLZ number';
       BankClearingStandardCode2Tok@1088 : TextConst '@@@={Locked};DEU=CanadianPaymentsARN;ENU=CanadianPaymentsARN';
@@ -234,7 +250,7 @@
       BankDataConvPmtTypeCode8Tok@1165 : TextConst '@@@={Locked};DEU=DomAcc2AccInterComp;ENU=DomAcc2AccInterComp';
       BankDataConvPmtTypeDesc8Txt@1164 : TextConst 'DEU=Inlandskonto für Kontoüberweisungen (Intercompany);ENU=Domestic account to account transfer (inter company)';
       BankDataConvPmtTypeCode9Tok@1167 : TextConst '@@@={Locked};DEU=EurAcc2AccSepa;ENU=EurAcc2AccSepa';
-      BankDataConvPmtTypeDesc9Txt@1166 : TextConst 'DEU=SEPA-Kreditübertragung;ENU=SEPA credit transfer';
+      BankDataConvPmtTypeDesc9Txt@1166 : TextConst 'DEU=SEPA-Überweisung;ENU=SEPA credit transfer';
       PEPPOL21_ElectronicFormatTxt@1168 : TextConst '@@@={Locked};DEU=PEPPOL 2.1;ENU=PEPPOL 2.1';
       PEPPOL21_ElectronicFormatDescriptionTxt@1170 : TextConst 'DEU=PEPPOL 2.1-Format (Pan-European Public Procurement Online);ENU=PEPPOL 2.1 Format (Pan-European Public Procurement Online)';
       PEPPOL20_ElectronicFormatTxt@1172 : TextConst '@@@={Locked};DEU=PEPPOL 2.0;ENU=PEPPOL 2.0';
@@ -512,13 +528,13 @@
         IF NOT FINDFIRST THEN BEGIN
           InsertRepSelection(Usage::"Pro Forma S. Invoice",'1',REPORT::"Standard Sales - Pro Forma Inv");
           InsertRepSelection(Usage::"S.Invoice Draft",'1',REPORT::"Standard Sales - Draft Invoice");
-          InsertRepSelection(Usage::"S.Quote",'1',REPORT::"Sales - Quote");
+          InsertRepSelection(Usage::"S.Quote",'1',REPORT::"Standard Sales - Quote");
           InsertRepSelection(Usage::"S.Blanket",'1',REPORT::"Blanket Sales Order");
-          InsertRepSelection(Usage::"S.Order",'1',REPORT::"Order Confirmation");
+          InsertRepSelection(Usage::"S.Order",'1',REPORT::"Standard Sales - Order Conf.");
           InsertRepSelection(Usage::"S.Work Order",'1',REPORT::"Work Order");
-          InsertRepSelection(Usage::"S.Invoice",'1',REPORT::"Sales - Invoice");
+          InsertRepSelection(Usage::"S.Invoice",'1',REPORT::"Standard Sales - Invoice");
           InsertRepSelection(Usage::"S.Return",'1',REPORT::"Return Order Confirmation");
-          InsertRepSelection(Usage::"S.Cr.Memo",'1',REPORT::"Sales - Credit Memo");
+          InsertRepSelection(Usage::"S.Cr.Memo",'1',REPORT::"Standard Sales - Credit Memo");
           InsertRepSelection(Usage::"S.Shipment",'1',REPORT::"Sales - Shipment");
           InsertRepSelection(Usage::"S.Ret.Rcpt.",'1',REPORT::"Sales - Return Receipt");
           InsertRepSelection(Usage::"S.Test",'1',REPORT::"Sales Document - Test");
@@ -564,8 +580,10 @@
           InsertRepSelection(Usage::"P.Arch. Order",'1',REPORT::"Archived Purchase Order");
           InsertRepSelection(Usage::"P. Arch. Return Order",'1',REPORT::"Arch.Purch. Return Order");
           InsertRepSelection(Usage::"S. Arch. Return Order",'1',REPORT::"Arch. Sales Return Order");
+          InsertRepSelection(Usage::"S. Arch. Blanket Order",'1',REPORT::"Archived Blanket Sales Order");
+          InsertRepSelection(Usage::"P. Arch. Blanket Order",'1',REPORT::"Archived Blanket Purch. Order");
           InsertRepSelection(Usage::"S.Order Pick Instruction",'1',REPORT::"Pick Instruction");
-          InsertRepSelection(Usage::"C.Statement",'1',REPORT::Statement);
+          InsertRepSelection(Usage::"C.Statement",'1',REPORT::"Standard Statement");
         END;
     END;
 
@@ -621,7 +639,7 @@
           InsertDACHRepSelection(Usage::"Intrastat Form",'1',REPORT::"Intrastat - Form DE");
           InsertDACHRepSelection(Usage::"Intrastat Disk",'1',REPORT::"Intrastat - Disk Tax Auth DE");
           InsertDACHRepSelection(Usage::"Intrastat Checklist",'1',REPORT::"Intrastat - Checklist DE");
-          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat Disk (Labels)");
+          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat  Disk (Labels)");
         END;
     END;
 
@@ -846,6 +864,21 @@
         ClientAddIn.Category::"JavaScript Control Add-in",
         'Microsoft Flow Integration control add-in',
         APPLICATIONPATH + 'Add-ins\FlowIntegration\Microsoft.Dynamics.Nav.Client.FlowIntegration.zip');
+      InsertClientAddIn(
+        'Microsoft.Dynamics.Nav.Client.RoleCenterSelector','31bf3856ad364e35','',
+        ClientAddIn.Category::"JavaScript Control Add-in",
+        'Microsoft Role Center Selector control add-in',
+        APPLICATIONPATH + 'Add-ins\RoleCenterSelector\Microsoft.Dynamics.Nav.Client.RoleCenterSelector.zip');
+      InsertClientAddIn(
+        'Microsoft.Dynamics.Nav.Client.WelcomeWizard','31bf3856ad364e35','',
+        ClientAddIn.Category::"JavaScript Control Add-in",
+        'Microsoft Welcome Wizard control add-in',
+        APPLICATIONPATH + 'Add-ins\WelcomeWizard\Microsoft.Dynamics.Nav.Client.WelcomeWizard.zip');
+      InsertClientAddIn(
+        'Microsoft.Dynamics.Nav.Client.PowerBIManagement','31bf3856ad364e35','',
+        ClientAddIn.Category::"JavaScript Control Add-in",
+        'Microsoft Power BI Management control add-in',
+        APPLICATIONPATH + 'Add-ins\PowerBIManagement\Microsoft.Dynamics.Nav.Client.PowerBIManagement.zip');
     END;
 
     LOCAL PROCEDURE InsertClientAddIn@17(ControlAddInName@1000 : Text[220];PublicKeyToken@1001 : Text[20];Version@1002 : Text[25];Category@1006 : Option;Description@1003 : Text[250];ResourceFilePath@1005 : Text[250]);
@@ -937,15 +970,31 @@
 
     LOCAL PROCEDURE InitApplicationAreasForSaaS@22();
     VAR
-      ApplicationAreaSetup@1001 : Record 9178;
+      ExperienceTierSetup@1004 : Record 9176;
+      Company@1005 : Record 2000000006;
+      CompanyInformationMgt@1002 : Codeunit 1306;
+      ApplicationAreaMgmt@1001 : Codeunit 9178;
+      ApplicationAreaMgmtFacade@1006 : Codeunit 9179;
       PermissionManager@1000 : Codeunit 9002;
+      ExperienceTier@1003 : Text;
     BEGIN
-      IF PermissionManager.SoftwareAsAService THEN
-        ApplicationAreaSetup.ResetNonSelectableApplicationAreas;
+      ApplicationAreaMgmtFacade.SetHideApplicationAreaError(TRUE);
+      IF NOT ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(ExperienceTier) THEN
+        IF PermissionManager.SoftwareAsAService THEN BEGIN
+          Company.GET(COMPANYNAME);
+
+          IF NOT (CompanyInformationMgt.IsDemoCompany OR Company."Evaluation Company") THEN
+            ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential))
+          ELSE
+            ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Basic));
+          EXIT;
+        END;
+      IF ExperienceTierSetup.GET(COMPANYNAME) THEN;
+      IF ExperienceTier IN [ExperienceTierSetup.FIELDCAPTION(Basic),ExperienceTierSetup.FIELDCAPTION(Essential)] THEN
+        ApplicationAreaMgmt.SetExperienceTierCurrentCompany(ExperienceTierSetup);
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnCompanyInitialize@27();
     BEGIN
     END;
@@ -959,6 +1008,7 @@
       ApplicationAreaSetup@1005 : Record 9178;
       CustomReportLayout@1006 : Record 9650;
       ReportLayoutSelection@1007 : Record 9651;
+      ExperienceTierSetup@1008 : Record 9176;
     BEGIN
       IF Rec.ISTEMPORARY THEN
         EXIT;
@@ -975,6 +1025,9 @@
       CustomReportLayout.DELETEALL;
       ReportLayoutSelection.SETRANGE("Company Name",Rec.Name);
       ReportLayoutSelection.DELETEALL;
+
+      IF ExperienceTierSetup.GET(Rec.Name) THEN
+        ExperienceTierSetup.DELETE;
     END;
 
     BEGIN

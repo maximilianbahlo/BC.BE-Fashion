@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Komponente - Artikel-Infobox;
-               ENU=Component - Item FactBox];
+    CaptionML=[DEU=Komponente - Artikel;
+               ENU=Component - Item];
     SourceTable=Table901;
     PageType=CardPart;
     OnAfterGetRecord=BEGIN
@@ -85,7 +85,7 @@
                            ENU=Available Inventory];
                 ToolTipML=[DEU=Gibt die Menge des Artikels im Lager an, der nicht für einen anderen Bedarf reserviert ist.;
                            ENU=Specifies the quantity of the item that is currently in inventory and not reserved for other demand.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcAvailableInventory(Rec) }
@@ -107,7 +107,7 @@
                            ENU=Reserved Receipt];
                 ToolTipML=[DEU=Legt die Reservierungsmengen von Komponentenartikeln fest.;
                            ENU=Specifies reservation quantities of component items.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcReservedReceipt(Rec) }
@@ -129,7 +129,7 @@
                            ENU=Reserved Requirement];
                 ToolTipML=[DEU=Legt die Reservierungsmengen von Komponentenartikeln fest.;
                            ENU=Specifies reservation quantities of component items.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcReservedRequirement(Rec) }

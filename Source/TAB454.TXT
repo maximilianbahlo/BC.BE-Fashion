@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -161,7 +161,7 @@
       RecNotExistTxt@1002 : TextConst 'DEU=Der Datensatz ist nicht vorhanden.;ENU=The record does not exist.';
       ChangeRecordDetailsTxt@1003 : TextConst '@@@="Prefix = Record information %1 = field caption %2 = old value %3 = new value. Example: Customer 123455; Credit Limit changed from 100.00 to 200.00";DEU="; %1 geändert von %2 zu %3";ENU="; %1 changed from %2 to %3"';
 
-    [Internal]
+    [External]
     PROCEDURE ShowRecord@1();
     VAR
       RecRef@1000 : RecordRef;
@@ -172,10 +172,10 @@
       PageManagement.PageRun(RecRef);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE RecordCaption@4() : Text;
     VAR
-      Object@1000 : Record 2000000001;
+      AllObjWithCaption@1000 : Record 2000000058;
       RecRef@1002 : RecordRef;
       PageNo@1001 : Integer;
     BEGIN
@@ -184,13 +184,12 @@
       PageNo := PageManagement.GetPageID(RecRef);
       IF PageNo = 0 THEN
         EXIT;
-      Object.GET(Object.Type::Page,'',PageNo);
-      Object.CALCFIELDS(Caption);
-      EXIT(STRSUBSTNO('%1 %2',Object.Caption,"Document No."));
+      AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Page,PageNo);
+      EXIT(STRSUBSTNO('%1 %2',AllObjWithCaption."Object Caption","Document No."));
     END;
 
     [External]
-    PROCEDURE RecordDetails@3() : Text;
+    PROCEDURE RecordDetails@3() Details : Text;
     VAR
       SalesHeader@1001 : Record 36;
       PurchHeader@1000 : Record 38;
@@ -207,19 +206,23 @@
           BEGIN
             RecRef.SETTABLE(SalesHeader);
             SalesHeader.CALCFIELDS(Amount);
-            EXIT(STRSUBSTNO('%1 ; %2: %3',SalesHeader."Sell-to Customer Name",
-                SalesHeader.FIELDCAPTION(Amount),SalesHeader.Amount));
+            Details :=
+              STRSUBSTNO(
+                '%1 ; %2: %3',SalesHeader."Sell-to Customer Name",SalesHeader.FIELDCAPTION(Amount),SalesHeader.Amount);
           END;
         DATABASE::"Purchase Header":
           BEGIN
             RecRef.SETTABLE(PurchHeader);
             PurchHeader.CALCFIELDS(Amount);
-            EXIT(STRSUBSTNO('%1 ; %2: %3',PurchHeader."Buy-from Vendor Name",
-                PurchHeader.FIELDCAPTION(Amount),PurchHeader.Amount));
+            Details :=
+              STRSUBSTNO(
+                '%1 ; %2: %3',PurchHeader."Buy-from Vendor Name",PurchHeader.FIELDCAPTION(Amount),PurchHeader.Amount);
           END;
         ELSE
-          EXIT(FORMAT("Record ID to Approve",0,1) + ChangeRecordDetails);
+          Details := FORMAT("Record ID to Approve",0,1) + ChangeRecordDetails;
       END;
+
+      OnAfterGetRecordDetails(RecRef,ChangeRecordDetails,Details);
     END;
 
     [External]
@@ -306,6 +309,12 @@
           MARK(TRUE);
         UNTIL NEXT = 0;
       MARKEDONLY(TRUE);
+      FILTERGROUP(0);
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterGetRecordDetails@8(RecRef@1001 : RecordRef;ChangeRecordDetails@1000 : Text;VAR Details@1002 : Text);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the data overview according to the selected filters and options.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -62,7 +62,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -76,7 +76,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -141,7 +141,7 @@
       ResRec2@1041 : Record 156;
       ServMgtSetup@1001 : Record 5911;
       ServHeader@1002 : Record 5900;
-      ApplicationManagement@1039 : Codeunit 1;
+      TextManagement@1039 : Codeunit 41;
       CurrentDocumentType@1019 : Integer;
       CurrentDocumentNo@1007 : Code[20];
       CurrentServItemLineNo@1008 : Integer;
@@ -169,12 +169,11 @@
 
     LOCAL PROCEDURE DateControl@6();
     BEGIN
-      IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+      TextManagement.MakeDateFilter(DateFilter);
       ResRec2.SETFILTER("Date Filter",DateFilter);
       DateFilter := ResRec2.GETFILTER("Date Filter");
     END;
 
-    [Internal]
     PROCEDURE SetColumns@11(SetWanted@1001 : 'Initial,Previous,Same,Next');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

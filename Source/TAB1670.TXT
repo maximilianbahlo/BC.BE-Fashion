@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Options-Lookup-Puffer;
                ENU=Option Lookup Buffer];
     LookupPageID=Page1670;
@@ -19,15 +20,15 @@
                                                               ENU=ID];
                                                    Editable=No }
     { 2   ;   ;Option Caption      ;Text30        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Optionsbezeichnung;
-                                                              ENU=Option Caption];
+                                                   CaptionML=[DEU=Optionswerte;
+                                                              ENU=Option Values];
                                                    Editable=No }
     { 3   ;   ;Lookup Type         ;Option        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lookup-Typ;
                                                               ENU=Lookup Type];
-                                                   OptionCaptionML=[DEU=Verkäufe,Einkäufe;
-                                                                    ENU=Sales,Purchases];
-                                                   OptionString=Sales,Purchases;
+                                                   OptionCaptionML=[DEU=Einkäufe,Verkäufe,Berechtigungen;
+                                                                    ENU=Sales,Purchases,Permissions];
+                                                   OptionString=Sales,Purchases,Permissions;
                                                    Editable=No }
   }
   KEYS
@@ -43,17 +44,21 @@
     VAR
       UnsupportedTypeErr@1001 : TextConst 'DEU=Nicht unterstützter Lookup-Typ.;ENU=Unsupported Lookup Type.';
       InvalidTypeErr@1000 : TextConst '@@@="%1 = Type caption. Fx. Item";DEU=''%1'' ist kein gültiger Typ für dieses Dokument.;ENU=''%1'' is not a valid type for this document.';
+      CurrentType@1002 : Text[30];
 
     PROCEDURE FillBuffer@1(LookupType@1007 : Option);
     VAR
       SalesLine@1000 : Record 37;
       PurchaseLine@1003 : Record 39;
+      Permission@1001 : Record 2000000005;
     BEGIN
       CASE LookupType OF
         "Lookup Type"::Sales:
           FillBufferInternal(DATABASE::"Sales Line",SalesLine.FIELDNO(Type),SalesLine.FIELDNO("No."),LookupType);
         "Lookup Type"::Purchases:
           FillBufferInternal(DATABASE::"Purchase Line",PurchaseLine.FIELDNO(Type),PurchaseLine.FIELDNO("No."),LookupType);
+        "Lookup Type"::Permissions:
+          FillBufferInternal(DATABASE::Permission,Permission.FIELDNO("Read Permission"),0,LookupType);
         ELSE
           ERROR(UnsupportedTypeErr);
       END;
@@ -63,6 +68,7 @@
     VAR
       SalesLine@1002 : Record 37;
       PurchaseLine@1003 : Record 39;
+      Permission@1004 : Record 2000000005;
     BEGIN
       Option := DELCHR(Option,'<>');
       IF Option = '' THEN
@@ -71,6 +77,8 @@
             Option := SalesLine.FormatType;
           "Lookup Type"::Purchases:
             Option := PurchaseLine.FormatType;
+          "Lookup Type"::Permissions:
+            Option := FORMAT(Permission."Read Permission");
           ELSE
             EXIT(FALSE);
         END;
@@ -90,11 +98,18 @@
       END;
 
       SETFILTER("Option Caption",'%1','@*' + Option + '*');
-      IF NOT FINDFIRST THEN
-        EXIT(FALSE);
+      IF FINDFIRST THEN BEGIN
+        Option := "Option Caption";
+        EXIT(TRUE);
+      END;
 
-      Option := "Option Caption";
-      EXIT(TRUE);
+      SETRANGE("Option Caption",CurrentType);
+      IF FINDFIRST THEN BEGIN
+        Option := "Option Caption";
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
     END;
 
     PROCEDURE ValidateOption@4(Option@1000 : Text[30]);
@@ -167,7 +182,7 @@
     VAR
       SalesLine@1002 : Record 37;
       PurchaseLine@1003 : Record 39;
-      ApplicationAreaSetup@1004 : Record 9178;
+      ApplicationAreaMgmtFacade@1004 : Codeunit 9179;
     BEGIN
       CASE LookupType OF
         "Lookup Type"::Sales:
@@ -175,7 +190,13 @@
             SalesLine.Type::" ",SalesLine.Type::"G/L Account",SalesLine.Type::Item:
               EXIT(TRUE);
             SalesLine.Type::"Charge (Item)":
-              IF ApplicationAreaSetup.IsItemChargesEnabled THEN
+              IF ApplicationAreaMgmtFacade.IsItemChargesEnabled THEN
+                EXIT(TRUE);
+            SalesLine.Type::"Fixed Asset":
+              IF ApplicationAreaMgmtFacade.IsFixedAssetEnabled THEN
+                EXIT(TRUE);
+            SalesLine.Type::Resource:
+              IF ApplicationAreaMgmtFacade.IsJobsEnabled THEN
                 EXIT(TRUE);
           END;
         "Lookup Type"::Purchases:
@@ -183,10 +204,23 @@
             PurchaseLine.Type::" ",PurchaseLine.Type::"G/L Account",PurchaseLine.Type::Item:
               EXIT(TRUE);
             PurchaseLine.Type::"Charge (Item)":
-              IF ApplicationAreaSetup.IsItemChargesEnabled THEN
+              IF ApplicationAreaMgmtFacade.IsItemChargesEnabled THEN
+                EXIT(TRUE);
+            PurchaseLine.Type::"Fixed Asset":
+              IF ApplicationAreaMgmtFacade.IsFixedAssetEnabled THEN
                 EXIT(TRUE);
           END;
+        "Lookup Type"::Permissions:
+          EXIT(TRUE);
       END;
+    END;
+
+    PROCEDURE SetCurrentType@5(LineType@1000 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)');
+    BEGIN
+      CurrentType := FORMAT(LineType::Item); // Default value
+      IF LineType = LineType::" " THEN
+        EXIT;
+      CurrentType := FORMAT(LineType);
     END;
 
     BEGIN

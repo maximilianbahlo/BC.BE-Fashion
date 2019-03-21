@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -98,7 +98,6 @@
     PROCEDURE UpdateDefaultPaymentTerms@3(PaymentTermsCode@1003 : Code[10]);
     VAR
       Customer@1002 : Record 18;
-      SalesHeader@1001 : Record 36;
       O365SalesInitialSetup@1004 : Record 2110;
       PaymentTerms@1005 : Record 3;
       ConfigTemplateManagement@1000 : Codeunit 8612;
@@ -108,10 +107,6 @@
 
       ConfigTemplateManagement.ReplaceDefaultValueForAllTemplates(
         DATABASE::Customer,Customer.FIELDNO("Payment Terms Code"),PaymentTermsCode);
-      Customer.SETRANGE("Payment Terms Code",O365SalesInitialSetup."Default Payment Terms Code");
-      Customer.MODIFYALL("Payment Terms Code",PaymentTermsCode,TRUE);
-      SalesHeader.SETRANGE("Payment Terms Code",O365SalesInitialSetup."Default Payment Terms Code");
-      SalesHeader.MODIFYALL("Payment Terms Code",PaymentTermsCode,TRUE);
       O365SalesInitialSetup."Default Payment Terms Code" := PaymentTermsCode;
       O365SalesInitialSetup.MODIFY(TRUE);
 
@@ -125,7 +120,6 @@
     PROCEDURE UpdateDefaultPaymentMethod@4(PaymentMethodCode@1003 : Code[10]);
     VAR
       Customer@1002 : Record 18;
-      SalesHeader@1001 : Record 36;
       O365SalesInitialSetup@1004 : Record 2110;
       PaymentMethod@1005 : Record 289;
       ConfigTemplateManagement@1000 : Codeunit 8612;
@@ -135,10 +129,6 @@
 
       ConfigTemplateManagement.ReplaceDefaultValueForAllTemplates(
         DATABASE::Customer,Customer.FIELDNO("Payment Method Code"),PaymentMethodCode);
-      Customer.SETRANGE("Payment Method Code",O365SalesInitialSetup."Default Payment Method Code");
-      Customer.MODIFYALL("Payment Method Code",PaymentMethodCode,TRUE);
-      SalesHeader.SETRANGE("Payment Method Code",O365SalesInitialSetup."Default Payment Method Code");
-      SalesHeader.MODIFYALL("Payment Method Code",PaymentMethodCode,TRUE);
       O365SalesInitialSetup."Default Payment Method Code" := PaymentMethodCode;
       O365SalesInitialSetup.MODIFY(TRUE);
 

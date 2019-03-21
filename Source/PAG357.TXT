@@ -2,23 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Mandanten;
                ENU=Companies];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table2000000006;
     PageType=List;
+    UsageCategory=Lists;
     RefreshOnActivate=Yes;
     OnInit=VAR
-             ApplicationAreaSetup@1001 : Record 9178;
              PermissionManager@1000 : Codeunit 9002;
+             ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
            BEGIN
              SoftwareAsAService := PermissionManager.SoftwareAsAService;
-             IsFoundation := ApplicationAreaSetup.IsFoundationEnabled;
+             IsFoundation := ApplicationAreaMgmtFacade.IsFoundationEnabled;
            END;
 
     OnAfterGetRecord=VAR
@@ -40,9 +42,7 @@
                        ERROR(InsertNotAllowedErr);
                    END;
 
-    OnDeleteRecord=VAR
-                     AssistedCompanySetupStatus@1000 : Record 1802;
-                   BEGIN
+    OnDeleteRecord=BEGIN
                      IF SoftwareAsAService AND (COUNT = 1) THEN BEGIN
                        MESSAGE(DeleteLastCompanyMsg);
                        ERROR('');
@@ -50,9 +50,6 @@
 
                      IF NOT CONFIRM(DeleteCompanyQst,FALSE) THEN
                        EXIT(FALSE);
-
-                     IF AssistedCompanySetupStatus.GET(Name) THEN
-                       AssistedCompanySetupStatus.DELETE;
 
                      EXIT(TRUE);
                    END;
@@ -73,6 +70,7 @@
                       Visible=SoftwareAsAService;
                       PromotedIsBig=Yes;
                       Image=Company;
+                      PromotedCategory=New;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  // Action invoked through event subscriber to avoid hard coupling to other objects,
@@ -89,10 +87,15 @@
                       Promoted=Yes;
                       PromotedIsBig=No;
                       Image=Copy;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  Company@1000 : Record 2000000006;
                                  CopyCompany@1001 : Report 357;
+                                 PermissionManager@1002 : Codeunit 9002;
                                BEGIN
+                                 IF NOT PermissionManager.IsSuper(USERSECURITYID) THEN
+                                   ERROR(OnlySuperCanCreateNewCompanyErr);
+
                                  Company.SETRANGE(Name,Name);
                                  CopyCompany.SETTABLEVIEW(Company);
                                  CopyCompany.RUNMODAL;
@@ -131,6 +134,21 @@
                 SourceExpr="Evaluation Company";
                 Visible=IsFoundation;
                 Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                Name=EnableAssistedCompanySetup;
+                CaptionML=[DEU=Unterstützte Unternehmenseinrichtung aktivieren;
+                           ENU=Enable Assisted Company Setup];
+                ToolTipML=[DEU=Legt fest, dass der Benutzer beim Einrichten des Unternehmens unterstützt wird.;
+                           ENU=Specifies that the user will be assisted in setting up the company.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=EnableAssistedCompanySetup;
+                OnValidate=VAR
+                             AssistedCompanySetupStatus@1000 : Record 1802;
+                           BEGIN
+                             AssistedCompanySetupStatus.SetEnabled(Name,EnableAssistedCompanySetup,FALSE);
+                           END;
+                            }
 
     { 9   ;2   ;Field     ;
                 Name=SetupStatus;
@@ -174,6 +192,7 @@
       InsertNotAllowedErr@1003 : TextConst 'DEU=Um ein neues Unternehmen zu erstellen, wählen Sie die Schaltfläche "Neues Unternehmen erstellen" aus. Ein unterstütztes Setup gewährleistet, dass Sie alles erhalten, was Sie für den Einstieg benötigen.;ENU=To create a new company, choose the Create New Company button. An assisted setup guide will make sure you get everything you need to get started.';
       DeleteLastCompanyMsg@1005 : TextConst 'DEU=Dieses Unternehmen kann nicht gelöscht werden. Es ist das einzige Unternehmen. Es muss mindestens ein Unternehmen vorhanden sein.;ENU=Cannot delete this company. It''s the only company you have, and you must have at least one.';
       IsFoundation@1006 : Boolean;
+      OnlySuperCanCreateNewCompanyErr@1007 : TextConst 'DEU=Nur Benutzer mit dem Berechtigungssatz SUPER können ein neues Unternehmen erstellen.;ENU=Only users with the SUPER permission set can create a new company.';
 
     BEGIN
     END.

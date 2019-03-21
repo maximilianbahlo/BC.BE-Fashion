@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -108,12 +108,13 @@
       ImageO365GettingStartedPageData@1000 : Record 1308;
       ImagePageDataMediaResources@1006 : Record 2000000182;
       O365GettingStartedMgt@1004 : Codeunit 1309;
-      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
-      BodyText@1005 : BigText;
+      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      BodyText@1005 : Text;
       ExitWizardQst@1002 : TextConst 'DEU=Möchten Sie die Erste-Schritte-Tour wirklich beenden?;ENU=Are you sure that you want to exit the Getting Started tour?';
       ExitWizardInstructionTxt@1016 : TextConst 'DEU=\\Sie können die Erste Schritte-Tour später jederzeit über die Startseite fortsetzen.;ENU=\\You can always resume the Getting Started tour later from the Home page.';
       ShowToursWizard@1001 : Boolean;
       CurrentPage@1003 : Integer;
+      Tour1Txt@1008 : TextConst '@@@="%1=PRODUCTNAME.MARKETING";DEU=Wir freuen uns darauf, Ihnen die Möglichkeiten von %1 zur Optimierung Ihrer Prozesse vorzustellen.;ENU=We''d love to show you more of how %1 can streamline your business.';
 
     LOCAL PROCEDURE MarkWizardAsDone@7();
     BEGIN
@@ -140,22 +141,12 @@
     END;
 
     LOCAL PROCEDURE UpdateImageAndBodyText@25();
-    VAR
-      BodyTextO365GettingStartedPageData@1000 : Record 1308;
-      MediaResourcesMgt@1001 : Codeunit 9755;
-      TempBodyText@1002 : Text;
     BEGIN
       ImageO365GettingStartedPageData.GetPageImage(
         ImageO365GettingStartedPageData,CurrentPage,PAGE::"O365 Tour Complete");
       IF ImagePageDataMediaResources.GET(ImageO365GettingStartedPageData."Media Resources Ref") THEN;
 
-      IF BodyTextO365GettingStartedPageData.GetPageBodyText(BodyTextO365GettingStartedPageData,CurrentPage,PAGE::"O365 Tour Complete") THEN BEGIN
-        TempBodyText := MediaResourcesMgt.ReadTextFromMediaResource(BodyTextO365GettingStartedPageData."Media Resources Ref");
-        IF TempBodyText = '' THEN
-          EXIT;
-        CLEAR(BodyText);
-        BodyText.ADDTEXT(STRSUBSTNO(TempBodyText,PRODUCTNAME.MARKETING));
-      END;
+      BodyText := STRSUBSTNO(Tour1Txt,PRODUCTNAME.MARKETING);
     END;
 
     BEGIN

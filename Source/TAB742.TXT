@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                VATReportSetup@1000 : Record 743;
              BEGIN
                VATReportSetup.GET;
-               VATReportHeader.GET("VAT Report No.");
+               VATReportHeader.GET("VAT Report Config. Code","VAT Report No.");
 
                IF (VATReportHeader.Status = VATReportHeader.Status::Released) AND
                   (NOT VATReportSetup."Modify Submitted Reports")
@@ -40,7 +40,7 @@
                                                    CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Line No.];
                                                    Editable=No }
-    { 4   ;   ;Row No.             ;Code10        ;CaptionML=[DEU=Zeilennr.;
+    { 4   ;   ;Row No.             ;Code10        ;CaptionML=[DEU=Rubrikennr.;
                                                               ENU=Row No.] }
     { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }

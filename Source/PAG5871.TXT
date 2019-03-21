@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -47,7 +47,7 @@
                                  ENU=Event];
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvail(ItemAvailFormsMgt.ByEvent);
@@ -58,7 +58,7 @@
                                  ENU=Period];
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvail(ItemAvailFormsMgt.ByPeriod);
@@ -69,7 +69,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvail(ItemAvailFormsMgt.ByVariant);
@@ -81,7 +81,7 @@
                                  ENU=Location];
                       ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
                                  ENU=View the actual and projected quantity of the item per location.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Warehouse;
                       OnAction=BEGIN
                                  ItemAvail(ItemAvailFormsMgt.ByLocation);
@@ -94,7 +94,7 @@
                                  ENU=Previous Period];
                       ToolTipML=[DEU=Zeigt die Informationen auf Grundlage der vorherigen Periode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
@@ -110,7 +110,7 @@
                                  ENU=Next Period];
                       ToolTipML=[DEU=Zeigen Sie die Informationen auf Grundlage der Folgeperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the next period. If you set the View by field to Day, the date filter changes to the day before.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextRecord;
@@ -126,7 +126,7 @@
                                  ENU=Show Warnings];
                       ToolTipML=[DEU=Zeigt Details über Engpässe an.;
                                  ENU=View details about bottlenecks.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ErrorLog;
@@ -143,7 +143,7 @@
                                  ENU=Item - Able to Make (Timeline)];
                       ToolTipML=[DEU=Zeigt fünf wichtige Verfügbarkeitszahlen über einen Zeitraum für den ausgewählten übergeordneten Artikel an. Die Zahlen ändern sich entsprechend den erwarteten Angebots- und Nachfrageereignissen sowie nach Vorrat, der auf verfügbaren Komponenten basiert, die montiert bzw. gefertigt werden können. Sie können den Bericht verwenden, um festzustellen, ob Sie einen Verkaufsauftrag für einen Artikel an einem bestimmten Datum erfüllen können, indem Sie die aktuelle Verfügbarkeit in Verbindung mit den möglichen Mengen anzeigen, die die einzelnen Komponenten bereitstellen können, wenn ein Montageauftrag begonnen wird.;
                                  ENU=View five key availability figures over time for the selected parent item. The figures change according to expected supply and demand events and to supply that is based on available components that can be assembled or produced. You can use the report to see whether you can fulfill a sales order for an item on a specified date by looking at its current availability in combination with the potential quantities that its components can supply if an assembly order were started.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Trendscape;
@@ -224,7 +224,7 @@
                            ENU=Variant Filter];
                 ToolTipML=[DEU=Gibt die Artikelvariante an, für die Sie die Verfügbarkeit anzeigen möchten.;
                            ENU=Specifies the item variant you want to show availability for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=VariantFilter;
                 OnValidate=BEGIN
                              IsCalculated := FALSE;
@@ -335,7 +335,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Variantencode an, den Sie im Feld "Variantenfilter" im Fenster "Artikelverfügbarkeit nach Stücklistenebene" eingegeben haben.;
                            ENU=Specifies the variant code that you entered in the Variant Filter field in the Item Availability by BOM Level window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -381,7 +381,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Teil der Gesamtverfügbarkeit des Artikels an, der nicht zum Herstellen der Mengen notwendig ist, die in den Feldern angezeigt werden.;
                            ENU=Specifies the part of the item's total availability that is not required to make the quantities that are shown in the fields.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unused Quantity";
                 Visible=FALSE }
 
@@ -411,7 +411,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Bedarf für den Artikel an.;
                            ENU=Specifies the total demand for the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Gross Requirement";
                 Visible=FALSE;
@@ -420,7 +420,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Aufträgen eingegangen sind.;
                            ENU=Specifies how many units of the item are inbound on orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Scheduled Receipts";
                 Visible=FALSE;
@@ -429,7 +429,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen beliebigen Sicherheitszuschlag zur Beschaffungszeit an, der für den Artikel definiert wird.;
                            ENU=Specifies any safety lead time that is defined for the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Safety Lead Time";
                 Visible=FALSE;
                 Editable=FALSE }

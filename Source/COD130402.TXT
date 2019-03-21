@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
             CodeCoverageMgt@1003 : Codeunit 9990;
             CALTestMgt@1004 : Codeunit 130401;
           BEGIN
+            SELECTLATESTVERSION;
             TestRunNo := CALTestResult.LastTestRunNo + 1;
             CompanyWorkDate := WORKDATE;
 
@@ -34,11 +35,10 @@
   CODE
   {
     VAR
-      LibraryRandom@1002 : Codeunit 130440;
+      CALTestRunnerPublisher@1002 : Codeunit 130403;
       TestRunNo@1001 : Integer;
       CompanyWorkDate@1000 : Date;
 
-    [Internal]
     PROCEDURE OnBeforeTestRun@1(CodeunitID@1000 : Integer;CodeunitName@1001 : Text[30];FunctionName@1002 : Text[128];FunctionTestPermissions@1003 : TestPermissions) : Boolean;
     VAR
       CALTestResult@1004 : Record 130405;
@@ -46,7 +46,7 @@
       IF FunctionName = '' THEN
         EXIT(TRUE);
 
-      LibraryRandom.SetSeed(1);
+      CALTestRunnerPublisher.SetSeed(1);
       APPLICATIONAREA('');
 
       WORKDATE := CompanyWorkDate;
@@ -56,7 +56,6 @@
       EXIT(TRUE)
     END;
 
-    [Internal]
     PROCEDURE OnAfterTestRun@2(CodeunitID@1002 : Integer;CodeunitName@1001 : Text[30];FunctionName@1000 : Text[128];FunctionTestPermissions@1005 : TestPermissions;Success@1003 : Boolean);
     VAR
       CALTestResult@1004 : Record 130405;

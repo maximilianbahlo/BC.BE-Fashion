@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
                                  ENU=Show Worksheet];
                       ToolTipML=[DEU="Öffnen Sie den Bestellvorschlag, aus dem die Zeilen stammen. ";
                                  ENU="Open the requisition worksheet that the lines come from. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ViewWorksheet;
                       OnAction=BEGIN
                                  ReqWkshTmpl.GET("Worksheet Template Name");
@@ -53,7 +53,7 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
@@ -98,82 +98,82 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Bestellvorschlagsvorlage an.;
                            ENU=Specifies the name of the requisition worksheet template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Worksheet Template Name" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, in dem Posten gebucht wurden.;
                            ENU=Specifies the name of the journal batch, a personalized journal layout, that the entries were posted from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Journal Batch Name" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Bestellvorschlagszeile an.;
                            ENU=Specifies the number of the requisition worksheet line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Bestellvorschlagszeile an, die Sie erstellen.;
                            ENU=Specifies the type of requisition worksheet line you are creating.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Type }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="No." }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt beschreibenden Text für den Posten an.;
                            ENU=Specifies text that describes the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Description }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die bestellten Artikel registriert werden.;
                            ENU=Specifies a code for an inventory location where the items that are being ordered will be registered.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Location Code";
                 Visible=TRUE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels an.;
                            ENU=Specifies the number of units of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Quantity }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten dieses Artikels reserviert wurden.;
                            ENU=Specifies how many units of this item have been reserved.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity" }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Artikel in der Bestellung liefern wird.;
                            ENU=Specifies the number of the vendor who will ship the items in the purchase order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Vendor No." }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
                            ENU=Specifies the number of the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Sell-to Customer No.";
                 Visible=FALSE }
 
@@ -248,14 +248,14 @@
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der betreffende Auftrag erstellt wurde.;
                            ENU=Specifies the date when the related order was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Order Date";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das erwartete Lieferdatum der Artikel an.;
                            ENU=Specifies the date when you can expect to receive the items.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Due Date" }
 
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -72,7 +72,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByVariant);
@@ -197,7 +197,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Manufacturing;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  IF Status IN [Status::Simulated,Status::Planned] THEN
@@ -262,7 +262,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -364,7 +364,7 @@
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten dieses Artikels reserviert wurden.;
                            ENU=Specifies how many units of this item have been reserved.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE;
                 OnDrillDown=BEGIN
@@ -617,52 +617,52 @@
           END;
     END;
 
-    LOCAL PROCEDURE ItemNoOnAfterValidate@19061248();
+    LOCAL PROCEDURE ItemNoOnAfterValidate@5061();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE Scrap37OnAfterValidate@19025934();
+    LOCAL PROCEDURE Scrap37OnAfterValidate@9739();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE CalculationFormulaOnAfterValid@19008162();
+    LOCAL PROCEDURE CalculationFormulaOnAfterValid@1965();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE LengthOnAfterValidate@19043825();
+    LOCAL PROCEDURE LengthOnAfterValidate@7634();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE WidthOnAfterValidate@19005050();
+    LOCAL PROCEDURE WidthOnAfterValidate@8851();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE WeightOnAfterValidate@19006099();
+    LOCAL PROCEDURE WeightOnAfterValidate@9900();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE DepthOnAfterValidate@19062485();
+    LOCAL PROCEDURE DepthOnAfterValidate@6298();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE QuantityperOnAfterValidate@19039016();
+    LOCAL PROCEDURE QuantityperOnAfterValidate@2825();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE UnitofMeasureCodeOnAfterValida@19057939();
+    LOCAL PROCEDURE UnitofMeasureCodeOnAfterValida@1752();
     BEGIN
       ReserveComp;
     END;
 
-    LOCAL PROCEDURE LocationCodeOnAfterValidate@19034787();
+    LOCAL PROCEDURE LocationCodeOnAfterValidate@8594();
     BEGIN
       ReserveComp;
     END;

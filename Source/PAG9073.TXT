@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -91,7 +91,7 @@
                                              ENU=New Purchase Order];
                                   ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
                                              ENU=Purchase goods or services from a vendor.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Suite;
                                   RunObject=Page 50;
                                   RunPageMode=Create }
                 }
@@ -100,7 +100,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl freigegebener Bestellungen an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of released purchase orders that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Released Purchase Orders";
                 DrillDownPageID=Purchase Order List }
 
@@ -172,8 +172,8 @@
                   { 33      ;0   ;Action    ;
                                   CaptionML=[DEU=Bankkontoabstimmung bearbeiten;
                                              ENU=Edit Bank Acc. Reconciliation];
-                                  ToolTipML=[DEU=Banktransaktionen mit Bankposten abstimmen, um sicherzustellen, dass Ihr Bankkonto in Dynamics NAV die tatsächliche Liquidität anzeigt.;
-                                             ENU=Reconcile bank transactions with bank account ledger entries to ensure that your bank account in Dynamics NAV reflects your actual liquidity.];
+                                  ToolTipML=[DEU=Banktransaktionen mit Bankposten abstimmen, um sicherzustellen, dass Ihr Bankkonto in Dynamics 365 die tatsächliche Liquidität anzeigt.;
+                                             ENU=Reconcile bank transactions with bank account ledger entries to ensure that your bank account in Dynamics 365 reflects your actual liquidity.];
                                   ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 379 }
                 }

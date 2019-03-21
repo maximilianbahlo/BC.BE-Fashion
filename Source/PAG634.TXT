@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Sachkontensaldo am letzten im Feld "Datumsfilter" festgelegten Datum an.;
                            ENU=Specifies the G/L account balance on the last date included in the Date Filter field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Balance at Date";
                 Visible=FALSE }
@@ -94,7 +94,7 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bewegung im Kontensaldo an.;
                            ENU=Specifies the net change in the account balance.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Additional-Currency Net Change";
                 Visible=FALSE }
@@ -102,7 +102,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Sachkontensaldo in Berichtswährung am letzten im Feld "Datumsfilter" festgelegten Datum an.;
                            ENU=Specifies the G/L account balance, in the additional reporting currency, on the last date included in the Date Filter field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Add.-Currency Balance at Date";
                 Visible=FALSE }
@@ -110,7 +110,7 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Saldo für dieses Konto in der Berichtswährung an.;
                            ENU=Specifies the balance on this account, in the additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Additional-Currency Balance";
                 Visible=FALSE }
@@ -118,7 +118,7 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt entweder das Gesamtbudget des Sachkontos oder, wenn Sie im Feld "Budgetname" einen Namen angegeben haben, ein bestimmtes Budget an.;
                            ENU=Specifies either the G/L account's total budget or, if you have specified a name in the Budget Name field, a specific budget.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Budgeted Amount";
                 Visible=FALSE;

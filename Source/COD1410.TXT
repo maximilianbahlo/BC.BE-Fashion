@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CheckConnection@10();
     VAR
       DocExchServiceSetup@1000 : Record 1275;
@@ -83,7 +82,6 @@
         Trace.LogStreamToTempFile(GLBResponseInStream,'checkstatus',TempTraceTempBlob);
     END;
 
-    [Internal]
     PROCEDURE SendUBLDocument@36(DocVariant@1003 : Variant;FileName@1000 : Text) : Text;
     VAR
       DocRecRef@1002 : RecordRef;
@@ -109,7 +107,6 @@
       EXIT(GLBLastUsedGUID);
     END;
 
-    [Internal]
     PROCEDURE SendDocument@20(DocVariant@1003 : Variant;FileName@1001 : Text) : Text;
     VAR
       DocRecRef@1002 : RecordRef;
@@ -173,7 +170,6 @@
       LogActivitySucceeded(DocRecRef.RECORDID,DispatchDocTxt,DocDispatchSuccessMsg);
     END;
 
-    [Internal]
     PROCEDURE GetDocumentStatus@18(DocRecordID@1000 : RecordID;DocIdentifier@1003 : Text[50];DocOrigIdentifier@1002 : Text[50]) : Text;
     VAR
       Errors@1005 : Text;
@@ -223,7 +219,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE GetDocumentMetadata@19(DocRecordID@1000 : RecordID;DocIdentifier@1003 : Text[50];VAR NewStatus@1002 : Text) : Boolean;
     VAR
       XmlDoc@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -251,7 +246,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE ReceiveDocuments@9(ContextRecordID@1002 : RecordID);
     VAR
       XmlDoc@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -373,6 +367,7 @@
     BEGIN
       FileName := XMLDOMMgt.GetAttributeValue(Node,'filename');
       FilePath := FileMgt.ServerTempFileName(FileMgt.GetExtension(FileName));
+      FileMgt.IsAllowedPath(FilePath,FALSE);
       TempFile.WriteAllBytes(FilePath,Convert.FromBase64String(Node.InnerText));
       IncomingDocument.AddAttachmentFromServerFile(FileName,FilePath);
     END;
@@ -380,9 +375,9 @@
     LOCAL PROCEDURE Initialize@3(URL@1002 : Text;Method@1001 : Text[6];BodyFilePath@1003 : Text);
     VAR
       DocExchServiceSetup@1000 : Record 1275;
-      OAuthAuthorization@1006 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
-      OAuthConsumer@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
-      OAuthToken@1004 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
+      OAuthAuthorization@1006 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
+      OAuthConsumer@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
+      OAuthToken@1004 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
     BEGIN
       CheckCredentials;
 

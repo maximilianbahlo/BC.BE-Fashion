@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeitnachweisübersicht;
-               ENU=Time Sheet List];
+    CaptionML=[DEU=Arbeitszeitnachweise;
+               ENU=Time Sheets];
+    ApplicationArea=#Jobs;
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table950;
     SourceTableView=SORTING(Resource No.,Starting Date);
     PageType=List;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  IF UserSetup.GET(USERID) THEN
                    CurrPage.EDITABLE := UserSetup."Time Sheet Admin.";
@@ -75,7 +77,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 955;
                       RunPageLink=No.=FIELD(No.),
                                   Time Sheet Line No.=CONST(0);
@@ -117,7 +119,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Bemerkung zu diesem Beleg eingegeben wurde.;
                            ENU=Specifies that a comment about this document has been entered.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
   }

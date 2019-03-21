@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,8 +25,7 @@
                  IF DimVal.FINDSET THEN
                    REPEAT
                      IF DimVal.CheckIfDimValueUsed THEN
-                       ERROR(Text000,
-                         GetCheckDimErr);
+                       ERROR(Text000,GetCheckDimErr);
                    UNTIL DimVal.NEXT = 0;
                  ERROR(Text001,GetCheckDimErr);
                END;
@@ -192,7 +191,7 @@
       UsedAsAnalysisViewDim@1020 : Boolean;
       UsedAsItemBudgetDim@1028 : Boolean;
       UsedAsItemAnalysisViewDim@1027 : Boolean;
-      CheckDimErr@1021 : Text[250];
+      CheckDimErr@1021 : Text;
       Text014@1026 : TextConst 'DEU="Artikelbudgetnamen, ";ENU="Item Budget Names, "';
       Text015@1025 : TextConst 'DEU="Artikelanalyseansicht-Karte, ";ENU="Item Analysis View Card, "';
 
@@ -214,6 +213,7 @@
       AnalysisView@1006 : Record 363;
       ItemBudgetName@1015 : Record 7132;
       ItemAnalysisView@1014 : Record 7152;
+      CustomDimErr@1018 : Text;
       CheckAllDim@1007 : Boolean;
       CheckGlobalDim@1008 : Boolean;
       CheckShortcutDim@1009 : Boolean;
@@ -221,9 +221,12 @@
       CheckAnalysisViewDim@1011 : Boolean;
       CheckItemBudgetDim@1013 : Boolean;
       CheckItemAnalysisViewDim@1012 : Boolean;
+      UsedAsCustomDim@1017 : Boolean;
     BEGIN
       IF DimChecked = '' THEN
         EXIT;
+
+      OnBeforeCheckIfDimUsed(DimChecked,DimTypeChecked,UsedAsCustomDim,CustomDimErr);
 
       CheckAllDim := DimTypeChecked IN [DimTypeChecked::" "];
       CheckGlobalDim := DimTypeChecked IN [DimTypeChecked::Global1,DimTypeChecked::Global2];
@@ -381,15 +384,16 @@
          UsedAsBudgetDim OR
          UsedAsAnalysisViewDim OR
          UsedAsItemBudgetDim OR
-         UsedAsItemAnalysisViewDim
+         UsedAsItemAnalysisViewDim OR
+         UsedAsCustomDim
       THEN BEGIN
-        MakeCheckDimErr;
+        MakeCheckDimErr(CustomDimErr);
         EXIT(TRUE);
       END;
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE MakeCheckDimErr@6();
+    LOCAL PROCEDURE MakeCheckDimErr@6(CustomDimErr@1000 : Text);
     BEGIN
       CheckDimErr := Text010;
       IF UsedAsGlobalDim OR UsedAsShortcutDim THEN
@@ -402,6 +406,8 @@
         CheckDimErr := CheckDimErr + Text014;
       IF UsedAsItemAnalysisViewDim THEN
         CheckDimErr := CheckDimErr + Text015;
+      IF CustomDimErr <> '' THEN
+        CheckDimErr := CheckDimErr + CustomDimErr;
       CheckDimErr := COPYSTR(CheckDimErr,1,STRLEN(CheckDimErr) - 2) + '.';
     END;
 
@@ -520,14 +526,19 @@
 
     LOCAL PROCEDURE IsApplicationLanguage@14(LanguageID@1000 : Integer) : Boolean;
     VAR
-      ApplicationManagement@1003 : Codeunit 1;
+      LanguageManagement@1003 : Codeunit 43;
     BEGIN
-      EXIT(LanguageID = ApplicationManagement.ApplicationLanguage);
+      EXIT(LanguageID = LanguageManagement.ApplicationLanguage);
     END;
 
     LOCAL PROCEDURE SetLastModifiedDateTime@39();
     BEGIN
       "Last Modified Date Time" := CURRENTDATETIME;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckIfDimUsed@15(DimChecked@1001 : Code[20];DimTypeChecked@1000 : ' ,Global1,Global2,Shortcut3,Shortcut4,Shortcut5,Shortcut6,Shortcut7,Shortcut8,Budget1,Budget2,Budget3,Budget4,Analysis1,Analysis2,Analysis3,Analysis4,ItemBudget1,ItemBudget2,ItemBudget3,ItemAnalysis1,ItemAnalysis2,ItemAnalysis3';VAR UsedAsCustomDim@1002 : Boolean;VAR CustomDimErr@1003 : Text);
+    BEGIN
     END;
 
     BEGIN

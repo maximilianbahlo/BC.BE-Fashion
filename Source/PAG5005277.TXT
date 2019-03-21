@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferbenachrichtigungsbemerkungen;
+    CaptionML=[DEU=Lieferanmahnungsbemerkungen;
                ENU=Delivery Reminder Comment Line];
     MultipleNewLines=Yes;
     SourceTable=Table5005275;
@@ -39,6 +39,7 @@
     { 1140006;2;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Bemerkung an.;
                            ENU=Specifies a code for the comment.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code;
                 Visible=FALSE }
 

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geschäftsdaten exportieren;
                ENU=Export Business Data];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnInitReport=VAR
                    AccPeriod@1140000 : Record 50;
@@ -24,6 +25,7 @@
                   GLSetup.GET;
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -43,7 +45,6 @@
 
                OnAfterGetRecord=VAR
                                   DataExportManagement@1140000 : Codeunit 11000;
-                                  ExportPath@1140001 : Text;
                                   ServerPath@1140002 : Text;
                                   StartDateTime@1140004 : DateTime;
                                   LastStreamNo@1140003 : Integer;
@@ -52,8 +53,6 @@
                                   IF "DTD File Name" = '' THEN
                                     ERROR(DTDFileNotExistsErr);
 
-                                  TESTFIELD("Export Path");
-                                  ExportPath := CreateExportFolder("Export Path","Data Exp. Rec. Type Code");
                                   ServerPath := GetTempFilePath;
 
                                   CheckRecordDefinition("Data Export Code","Data Exp. Rec. Type Code");
@@ -72,7 +71,7 @@
                                     Window.UPDATE(1,CreatingLogFileMsg);
                                   CreateLogFile(ServerPath,CURRENTDATETIME - StartDateTime);
 
-                                  DownloadFiles("Data Export Record Definition",ServerPath,ExportPath);
+                                  DownloadFiles("Data Export Record Definition",ServerPath);
                                 END;
 
                ReqFilterFields=Data Export Code,Data Exp. Rec. Type Code }
@@ -140,7 +139,6 @@
       NextStep@1140074 : Integer;
       CloseDate@1140071 : Boolean;
       ValueWithQuotesMsg@1140001 : TextConst 'DEU="""%1""";ENU="""%1"""';
-      PathDoesNotExistErr@1140004 : TextConst 'DEU=Der Exportpfad existiert nicht.;ENU=The export path does not exist.';
       CreatingXMLFileMsg@1140005 : TextConst 'DEU=Erstelle XML Datei...;ENU=Creating XML File...';
       StartDateErr@1140008 : TextConst 'DEU=Sie müssen ein Startdatum angeben.;ENU=You must enter a starting date.';
       EndDateErr@1140009 : TextConst 'DEU=Sie müssen ein Enddatum angeben.;ENU=You must enter an ending date.';
@@ -150,7 +148,7 @@
       NoticeMsg@1140037 : TextConst 'DEU=Wichtiger Hinweis:;ENU=Important Notice:';
       PrimaryKeyField1Msg@1140038 : TextConst '@@@=The <Data Export Record Field> for table <G/L Entry> that you defined.;DEU=Der %1 für die von Ihnen definierte Tabelle %2 enthält Primärschlüsselfelder, die nicht oben in der Liste angegeben sind.;ENU=The %1 for table %2 that you defined contains primary key fields that are not specified at the top of the list.';
       PrimaryKeyField2Msg@1140039 : TextConst 'DEU=In diesem Fall stimmt die Reihenfolge der zu exportierenden Felder nicht mit der in der XML-Datei angegebenen Reihenfolge überein.;ENU=In this case, the order of the fields that you want to export will not match the order that is stated in the .xml file.';
-      PrimaryKeyField3Msg@1140040 : TextConst 'DEU=Wenn Sie die exportierten Daten für GDPdU-Zwecke verwenden möchten, stellen Sie sicher, dass die Primärschlüsselfelder zuerst und die gewöhnlichen Felder anschließend angegeben werden.;ENU=If you want to use the exported data for GDPdU purposes, make sure that primary key fields are specified first, followed by ordinary fields.';
+      PrimaryKeyField3Msg@1140040 : TextConst 'DEU=Wenn Sie die exportierten Daten für Prüfzwecke verwenden möchten, stellen Sie sicher, dass die Primärschlüsselfelder zuerst und die gewöhnlichen Felder anschließend angegeben werden.;ENU=If you want to use the exported data for digital audit purposes, make sure that primary key fields are specified first, followed by ordinary fields.';
       PrimaryKeyField4Msg@1140041 : TextConst 'DEU=Soll der Vorgang fortgesetzt werden?;ENU=Do you want to continue?';
       TableNameMsg@1140042 : TextConst 'DEU=Tabellenname:                   #1#################\;ENU=Table Name:       #1#################\';
       CreatingLogFileMsg@1140046 : TextConst 'DEU=Protokolldatei wird erstellt...;ENU=Creating Log File...';
@@ -160,12 +158,12 @@
       IndexFileNameTxt@1140006 : TextConst 'DEU=index.xml;ENU=index.xml';
       NoOfDefinedTablesMsg@1140003 : TextConst 'DEU=Anzahl der definierten Tabellen: %1.;ENU=Number of defined tables: %1.';
       NoOfEmptyTablesMsg@1140051 : TextConst 'DEU=Anzahl der leeren Tabellen: %1.;ENU=Number of empty tables: %1.';
-      OverwriteFolderQst@1140053 : TextConst 'DEU=Eine Datei/ein Ordner mit dem gleichen Namen ist bereits vorhanden. Überschreiben?;ENU=A file or folder with the same name alreadys exists. Do you want to overwrite it?';
       ProgressBarMsg@1140089 : TextConst 'DEU=Status:                         @5@@@@@@@@@@@@@@@@@\;ENU=Progress:         @5@@@@@@@@@@@@@@@@@\';
       NoExportFieldsErr@1140002 : TextConst 'DEU=Daten können nicht exportiert werden, da für mindestens eine Tabelle im Datenexport %1 keine Felder definiert wurden.;ENU=Data cannot be exported because no fields have been defined for one or more tables in the %1 data export.';
       CharsToDelete@1140019 : Text;
       NewLine@1140025 : Text[2];
       ExceedNoOfStreamsErr@1140045 : TextConst '@@@=%2 - product name;DEU=%2 kann nicht in mehr als %1 Dateien schreiben.;ENU=%2 cannot write to more than %1 files.';
+      ClientFileName@1140000 : Text;
 
     PROCEDURE InitializeRequest@1140020(FromDate@1140000 : Date;ToDate@1140001 : Date);
     BEGIN
@@ -453,30 +451,8 @@
     END;
 
     LOCAL PROCEDURE ConvertString@1140006(String@1140000 : Text) NewString : Text;
-    VAR
-      i@1140001 : Integer;
-      StrLength@1140002 : Integer;
     BEGIN
       NewString := DELCHR(String,'=',CharsToDelete);
-    END;
-
-    LOCAL PROCEDURE CreateExportFolder@1140012(DefExportPath@1140001 : Text[250];DataExpRecTypeCode@1140000 : Text) NewFolder : Text;
-    VAR
-      ClientDirectoryHelper@1140002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
-    BEGIN
-      IF DefExportPath[STRLEN(DefExportPath)] = '\' THEN
-        DefExportPath := DELSTR(DefExportPath,STRLEN(DefExportPath),1);
-      IF NOT ClientDirectoryHelper.Exists(DefExportPath) THEN
-        ERROR(PathDoesNotExistErr);
-
-      NewFolder := DefExportPath + '\' + DataExpRecTypeCode;
-      IF ClientDirectoryHelper.Exists(NewFolder) THEN BEGIN
-        IF GUIALLOWED THEN
-          IF NOT CONFIRM(OverwriteFolderQst) THEN
-            CurrReport.BREAK;
-        ClientDirectoryHelper.Delete(NewFolder,TRUE);
-      END;
-      ClientDirectoryHelper.CreateDirectory(NewFolder)
     END;
 
     LOCAL PROCEDURE GetTempFilePath@1140017() : Text[1024];
@@ -589,6 +565,7 @@
         Field.SETRANGE(Type,Field.Type::Date);
         Field.SETRANGE(Class,Field.Class::FlowFilter);
         Field.SETRANGE(Enabled,TRUE);
+        Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
         IF Field.FINDSET THEN
           REPEAT
             SetFlowFilter(Field."No.",DataExportRecordField."Date Filter Handling",RecRef)
@@ -627,6 +604,11 @@
       END;
     END;
 
+    PROCEDURE SetClientFileName@1140010(NewClientFileName@1140000 : Text);
+    BEGIN
+      ClientFileName := NewClientFileName;
+    END;
+
     LOCAL PROCEDURE CalcEndDate@1140009(Date@1140000 : Date) : Date;
     BEGIN
       IF CloseDate THEN
@@ -660,15 +642,17 @@
         StreamArr[i].Close;
     END;
 
-    LOCAL PROCEDURE DownloadFiles@1140042(DataExportRecordDefinition@1140000 : Record 11003;ServerPath@1140003 : Text;ExportPath@1140002 : Text);
+    LOCAL PROCEDURE DownloadFiles@1140042(DataExportRecordDefinition@1140000 : Record 11003;ServerPath@1140003 : Text);
     VAR
-      ZipFileNameOnClient@1140001 : Text;
       ZipFileNameOnServer@1140008 : Text;
+      ZipFileName@1140004 : Text;
     BEGIN
       ZipFileNameOnServer := ZipFilesOnServer(ServerPath,DataExportRecordDefinition."DTD File Name");
-      ZipFileNameOnClient := ExportPath + '\' + DataExportRecordDefinition."Data Exp. Rec. Type Code" + '.zip';
-      FileMgt.DownloadToFile(ZipFileNameOnServer,ZipFileNameOnClient);
-      ExtractFilesOnClient(ExportPath + '\',ZipFileNameOnClient);
+      ZipFileName := DataExportRecordDefinition."Data Exp. Rec. Type Code" + '.zip';
+      IF ClientFileName <> '' THEN
+        FileMgt.DownloadToFile(ZipFileNameOnServer,ClientFileName)
+      ELSE
+        DOWNLOAD(ZipFileNameOnServer,'','','',ZipFileName);
     END;
 
     LOCAL PROCEDURE ZipFilesOnServer@1140147(ServerPath@1140000 : Text;DTDFileName@1140001 : Text) ZipFileNameOnServer : Text;
@@ -694,13 +678,6 @@
         FileMgt.AddFileToZipArchive(ServerPath + '\' + FileName,FileName);
         ERASE(ServerPath + '\' + FileName);
       END;
-    END;
-
-    LOCAL PROCEDURE ExtractFilesOnClient@1140068(ExtractDirectory@1140000 : Text;FileName@1140002 : Text);
-    VAR
-      ZipFile@1140001 : DotNet "'System.IO.Compression.FileSystem, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.ZipFile" RUNONCLIENT;
-    BEGIN
-      ZipFile.ExtractToDirectory(FileName,ExtractDirectory);
     END;
 
     PROCEDURE GetMaxOptionIndex@1140007(InputString@1140001 : Text) : Integer;

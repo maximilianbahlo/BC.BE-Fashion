@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -209,10 +209,6 @@
                                                                   "Interaction Group Code" := InteractTmpl."Interaction Group Code";
                                                                   IF Description = '' THEN
                                                                     Description := InteractTmpl.Description;
-                                                                  IF EmailDraftLogging THEN BEGIN
-                                                                    Subject := GetEmailDraftSubject;
-                                                                    Description := EmailDraftTxt;
-                                                                  END;
                                                                   "Cost (LCY)" := InteractTmpl."Unit Cost (LCY)";
                                                                   "Duration (Min.)" := InteractTmpl."Unit Duration (Min.)";
                                                                   "Information Flow" := InteractTmpl."Information Flow";
@@ -449,7 +445,6 @@
       Text013@1024 : TextConst 'DEU=Sie müssen die Telefonnr. eingeben.;ENU=You must fill in the phone number.';
       Text024@1032 : TextConst '@@@="%1=Correspondence Type";DEU=''%1'' kann nicht auf ''%2'' festgelegt werden.;ENU="%1 = %2 cannot be specified."';
       Text025@1033 : TextConst '@@@=%2 - product name;DEU=Die E-Mail konnte aufgrund des folgenden Fehlers nicht gesendet werden: %1.\Hinweis: Falls Sie %2 als Administrator ausführen, müssen Sie auch Outlook als Administrator ausführen.;ENU=The email could not be sent because of the following error: %1.\Note: if you run %2 as administrator, you must run Outlook as administrator as well.';
-      EmailDraftTxt@1019 : TextConst 'DEU=E-Mail-Entwurf;ENU=Email Draft';
 
     [External]
     PROCEDURE InitLine@1();
@@ -486,7 +481,6 @@
       EXIT('');
     END;
 
-    [Internal]
     PROCEDURE MaintainAttachment@9();
     VAR
       Cont@1000 : Record 5050;
@@ -504,7 +498,6 @@
         CreateAttachment;
     END;
 
-    [Internal]
     PROCEDURE CreateAttachment@8();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -521,7 +514,6 @@
       SegInteractLanguage.CreateAttachment;
     END;
 
-    [Internal]
     PROCEDURE OpenAttachment@2();
     VAR
       Attachment@1004 : Record 5062;
@@ -557,7 +549,6 @@
       END
     END;
 
-    [Internal]
     PROCEDURE ImportAttachment@3();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -573,7 +564,6 @@
       SegInteractLanguage.ImportAttachment;
     END;
 
-    [Internal]
     PROCEDURE ExportAttachment@4();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -883,6 +873,8 @@
       "Salesperson Code" := Task."Salesperson Code";
       "Campaign No." := Task."Campaign No.";
       "Opportunity No." := Task."Opportunity No.";
+
+      OnAfterCreateFromTask(Rec,Task);
     END;
 
     LOCAL PROCEDURE GetContactName@41() : Text[50];
@@ -917,7 +909,7 @@
         RelationshipPerformanceMgt.SendCreateOpportunityNotification(Rec);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CheckStatus@16();
     VAR
       InteractTmpl@1000 : Record 5064;
@@ -1000,7 +992,9 @@
             IF Mail.GetErrorDesc <> '' THEN
               ERROR(Text025,Mail.GetErrorDesc,PRODUCTNAME.FULL);
         END;
-      END
+      END;
+
+      OnAfterFinishWizard(Rec,InteractionLogEntry,IsFinish,Flag);
     END;
 
     LOCAL PROCEDURE ErrorMessage@17(FieldName@1000 : Text[1024]);
@@ -1190,7 +1184,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE LogPhoneCall@23();
     VAR
       TempAttachment@1000 : TEMPORARY Record 5062;
@@ -1235,7 +1228,6 @@
       EXIT(TempAttachment.IsHTML);
     END;
 
-    [Internal]
     PROCEDURE PreviewHTMLContent@30();
     BEGIN
       TempAttachment.FIND;
@@ -1328,24 +1320,18 @@
       ODataFieldsExport.RUNMODAL;
     END;
 
-    LOCAL PROCEDURE EmailDraftLogging@40() : Boolean;
-    VAR
-      InteractionMgt@1000 : Codeunit 5067;
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromInteractionLogEntry@11(VAR SegmentLine@1000 : Record 5077;InteractionLogEntry@1001 : Record 5065);
     BEGIN
-      EXIT(InteractionMgt.GetEmailDraftLogging);
-    END;
-
-    LOCAL PROCEDURE GetEmailDraftSubject@44() : Text[50];
-    BEGIN
-      EXIT(
-        COPYSTR(
-          STRSUBSTNO('%1 - %2',"Document Type","Document No."),
-          1,
-          MAXSTRLEN(Subject)));
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopyFromInteractionLogEntry@11(VAR SegmentLine@1000 : Record 5077;InteractionLogEntry@1001 : Record 5065);
+    LOCAL PROCEDURE OnAfterCreateFromTask@40(VAR SegmentLine@1000 : Record 5077;Task@1001 : Record 5080);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinishWizard@44(VAR SegmentLine@1000 : Record 5077;InteractionLogEntry@1001 : Record 5065;IsFinish@1002 : Boolean;Flag@1003 : Boolean);
     BEGIN
     END;
 

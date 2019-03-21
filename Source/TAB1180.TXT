@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,8 +32,7 @@
     { 5   ;   ;Entity Filter       ;BLOB          ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einheitenfilter;
                                                               ENU=Entity Filter] }
-    { 6   ;   ;Include             ;Boolean       ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Einschließen;
+    { 6   ;   ;Include             ;Boolean       ;CaptionML=[DEU=Einschließen;
                                                               ENU=Include] }
     { 7   ;   ;Fields              ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count(Field WHERE (TableNo=FIELD(Table No.),
@@ -41,32 +40,26 @@
                                                                                   Class=CONST(Normal)));
                                                    CaptionML=[DEU=Felder;
                                                               ENU=Fields] }
-    { 8   ;   ;Status              ;Option        ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Status;
+    { 8   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
                                                               ENU=Status];
                                                    OptionCaptionML=[DEU=Überprüfung erforderlich,Überprüft;
                                                                     ENU=Review Needed,Reviewed];
                                                    OptionString=Review Needed,Reviewed }
-    { 9   ;   ;Reviewed            ;Boolean       ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Überprüft;
+    { 9   ;   ;Reviewed            ;Boolean       ;CaptionML=[DEU=Überprüft;
                                                               ENU=Reviewed] }
-    { 10  ;   ;Status 2            ;Option        ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Status 2;
+    { 10  ;   ;Status 2            ;Option        ;CaptionML=[DEU=Status 2;
                                                               ENU=Status 2];
                                                    OptionCaptionML=[DEU=Überprüfung erforderlich,Überprüft;
                                                                     ENU=Review Needed,Reviewed];
                                                    OptionString=Review Needed,Reviewed }
-    { 11  ;   ;Page No.            ;Integer       ;DataClassification=ToBeClassified;
+    { 11  ;   ;Page No.            ;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Seitennr.;
                                                               ENU=Page No.] }
-    { 12  ;   ;Similar Fields Reviewed;Boolean    ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Ähnliche Felder überprüft;
+    { 12  ;   ;Similar Fields Reviewed;Boolean    ;CaptionML=[DEU=Ähnliche Felder überprüft;
                                                               ENU=Similar Fields Reviewed] }
-    { 13  ;   ;Similar Fields Label;Text120       ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Ähnliche Felder Bezeichnung;
+    { 13  ;   ;Similar Fields Label;Text120       ;CaptionML=[DEU=Ähnliche Felder Bezeichnung;
                                                               ENU=Similar Fields Label] }
-    { 14  ;   ;Default Data Sensitivity;Option    ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Standarddatensensitivität;
+    { 14  ;   ;Default Data Sensitivity;Option    ;CaptionML=[DEU=Standarddatensensitivität;
                                                               ENU=Default Data Sensitivity];
                                                    OptionCaptionML=[DEU=Nicht klassifiziert,Vertraulich,Persönlich,Firma (vertraulich),Normal;
                                                                     ENU=Unclassified,Sensitive,Personal,Company Confidential,Normal];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -17,7 +17,13 @@
                 TableData 6507=ri;
     OnRun=VAR
             ConfMessage@1000 : Text[250];
+            IsHandled@1001 : Boolean;
           BEGIN
+            IsHandled := FALSE;
+            OnBeforeOnRun(Rec,IsHandled);
+            IF IsHandled THEN
+              EXIT;
+
             IF NOT FIND('-') THEN
               EXIT;
 
@@ -146,6 +152,8 @@
             PostResJnlLine(ServShptLine);
 
           InsertNewShipmentLine(ServShptLine,ItemShptEntryNo);
+          OnAfterInsertNewShipmentLine(ServShptLine,PostedWhseShptLine,PostedWhseShptLineFound);
+
           IF PostedWhseShptLineFound THEN
             WhseUndoQty.UndoPostedWhseShptLine(PostedWhseShptLine);
 
@@ -181,6 +189,8 @@
         END;
         WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
       END;
+
+      OnAfterCode(ServShptLine);
     END;
 
     LOCAL PROCEDURE GetCorrectiveShptLineNoStep@29(DocumentNo@1001 : Code[20];LineNo@1002 : Integer) LineSpacing : Integer;
@@ -204,6 +214,8 @@
     VAR
       TempItemLedgEntry@1015 : TEMPORARY Record 32;
     BEGIN
+      OnBeforeCheckServShptLine(ServShptLine);
+
       WITH ServShptLine DO BEGIN
         TESTFIELD(Quantity);
         TESTFIELD("Qty. Shipped Not Invoiced",Quantity);
@@ -251,6 +263,8 @@
         ItemJnlLine.Quantity := -"Quantity (Base)";
         ItemJnlLine."Quantity (Base)" := -"Quantity (Base)";
         ItemJnlLine."Document Date" := ServShptHeader."Document Date";
+
+        OnAfterCopyItemJnlLineFromServShpt(ItemJnlLine,ServShptHeader,ServShptLine);
 
         WhseUndoQty.InsertTempWhseJnlLine(ItemJnlLine,
           DATABASE::"Service Line",
@@ -307,6 +321,7 @@
       WITH ServShptLine DO BEGIN
         ServLine.GET(ServLine."Document Type"::Order,"Order No.","Order Line No.");
         UndoPostingMgt.UpdateServLine(ServLine,Quantity,"Quantity (Base)",TempGlobalItemLedgEntry);
+        OnAfterUpdateOrderLine(ServLine,ServShptLine);
       END;
     END;
 
@@ -358,8 +373,8 @@
         "Reason Code" := ServiceShptHeader."Reason Code";
         "Source Type" := "Source Type"::Customer;
         "Source No." := ServiceShptLine."Bill-to Customer No.";
-
         "Qty. per Unit of Measure" := ServiceShptLine."Qty. per Unit of Measure";
+        OnBeforePostResJnlLine(ResJnlLine,ServiceShptLine);
         ResJnlPostLine.RunWithCheck(ResJnlLine);
       END;
 
@@ -379,6 +394,41 @@
           IF ServItem.CheckIfCanBeDeleted = '' THEN
             IF ServItem.DELETE(TRUE) THEN;
         UNTIL ServItem.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@13(VAR ServiceShipmentLine@1000 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromServShpt@21(VAR ItemJournalLine@1000 : Record 83;ServiceShipmentHeader@1001 : Record 5990;ServiceShipmentLine@1002 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertNewShipmentLine@10(VAR ServiceShipmentLine@1000 : Record 5991;PostedWhseShptLine@1001 : Record 7323;VAR PostedWhseShptLineFound@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateOrderLine@6(VAR ServiceLine@1000 : Record 5902;VAR ServiceShptLine@1001 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckServShptLine@7(VAR ServiceShptLine@1000 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostResJnlLine@9(VAR ResJournalLine@1000 : Record 207;VAR ServiceShptLine@1001 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@14(VAR ServiceShipmentLine@1000 : Record 5991;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

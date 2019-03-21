@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
                                                               ENU=API URL] }
     { 3   ;   ;Expire Time         ;DateTime      ;CaptionML=[DEU=Ablaufzeit;
                                                               ENU=Expire Time] }
-    { 4   ;   ;Time Between Requests;Integer      ;ObsoleteState=Pending;
+    { 4   ;   ;Time Between Requests;Integer      ;ObsoleteState=Removed;
                                                    ObsoleteReason=This field is not needed and it is not used anymore.;
                                                    CaptionML=[DEU=Zeit zwischen Anforderungen;
                                                               ENU=Time Between Requests] }
@@ -38,7 +38,6 @@
       NpsApiUrlTxt@1002 : TextConst '@@@={Locked};DEU=NpsApiUrl;ENU=NpsApiUrl';
       NpsCacheLifeTimeTxt@1001 : TextConst '@@@={Locked};DEU=NpsCacheLifeTime;ENU=NpsCacheLifeTime';
 
-    [Internal]
     PROCEDURE GetApiUrl@2() : Text;
     VAR
       InStream@1000 : InStream;

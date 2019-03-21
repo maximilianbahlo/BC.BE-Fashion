@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,28 +15,25 @@
                   AccountingPeriod."Starting Date" := FiscalYearStartDate;
                   AccountingPeriod.TESTFIELD("Starting Date");
 
+                  AccountingPeriod.SETRANGE(Closed,FALSE);
                   IF AccountingPeriod.FIND('-') THEN BEGIN
                     FirstPeriodStartDate := AccountingPeriod."Starting Date";
                     FirstPeriodLocked := AccountingPeriod."Date Locked";
                     IF (NOT HideDialog) AND (FiscalYearStartDate < FirstPeriodStartDate) AND FirstPeriodLocked THEN
                       IF NOT CONFIRM(CreateAndCloseQst) THEN
                         EXIT;
-                    IF AccountingPeriod.FIND('+') THEN
-                      LastPeriodStartDate := AccountingPeriod."Starting Date";
                   END ELSE
                     IF NOT HideDialog THEN
                       IF NOT CONFIRM(CreateQst) THEN
                         EXIT;
 
+                  AccountingPeriod.SETRANGE(Closed);
                   FiscalYearStartDate2 := FiscalYearStartDate;
 
                   FOR i := 1 TO NoOfPeriods + 1 DO BEGIN
                     IF (FiscalYearStartDate <= FirstPeriodStartDate) AND (i = NoOfPeriods + 1) THEN
                       EXIT;
 
-                    IF FirstPeriodStartDate <> 0D THEN
-                      IF (FiscalYearStartDate >= FirstPeriodStartDate) AND (FiscalYearStartDate < LastPeriodStartDate) THEN
-                        ERROR(OnlyBeforeOrAfterErr);
                     AccountingPeriod.INIT;
                     AccountingPeriod."Starting Date" := FiscalYearStartDate;
                     AccountingPeriod.VALIDATE("Starting Date");
@@ -58,7 +55,7 @@
                   END;
 
                   AccountingPeriod.GET(FiscalYearStartDate2);
-                  AccountingPeriod.UpdateAvgItems(0);
+                  AccountingPeriod.UpdateAvgItems;
                 END;
 
   }
@@ -126,7 +123,6 @@
     VAR
       CreateAndCloseQst@1000 : TextConst 'DEU=Das neue Geschäftsjahr beginnt vor einem vorhandenen Geschäftsjahr, das neue Jahr wird daher automatisch geschlossen.\\Möchten Sie das Geschäftsjahr erstellen und schließen?;ENU=The new fiscal year begins before an existing fiscal year, so the new year will be closed automatically.\\Do you want to create and close the fiscal year?';
       CreateQst@1002 : TextConst 'DEU=Nach dem Erstellen des neuen Geschäftsjahres können Sie sein Anfangsdatum nicht ändern.\\Möchten Sie das Geschäftsjahr erstellen?;ENU=After you create the new fiscal year, you cannot change its starting date.\\Do you want to create the fiscal year?';
-      OnlyBeforeOrAfterErr@1004 : TextConst 'DEU=Neue Geschäftsjahre können nur vor oder nach den bestehenden eröffnet werden.;ENU=It is only possible to create new fiscal years before or after the existing ones.';
       AccountingPeriod@1005 : Record 50;
       InvtSetup@1013 : Record 313;
       NoOfPeriods@1006 : Integer;
@@ -134,7 +130,6 @@
       FiscalYearStartDate@1008 : Date;
       FiscalYearStartDate2@1015 : Date;
       FirstPeriodStartDate@1009 : Date;
-      LastPeriodStartDate@1010 : Date;
       FirstPeriodLocked@1011 : Boolean;
       i@1012 : Integer;
       HideDialog@1014 : Boolean;

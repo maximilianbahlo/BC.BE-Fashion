@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.] }
     { 4   ;   ;Posting Date        ;Date          ;OnValidate=BEGIN
+                                                                TESTFIELD("Posting Date");
                                                                 VALIDATE("Document Date","Posting Date");
                                                                 IF "Currency Code" <> '' THEN BEGIN
                                                                   UpdateCurrencyFactor;
@@ -98,7 +99,7 @@
                                                                     ENU=Resource,Item,G/L Account];
                                                    OptionString=Resource,Item,G/L Account }
     { 8   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
-                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(Item)) Item WHERE (Blocked=CONST(No))
                                                                  ELSE IF (Type=CONST(G/L Account)) "G/L Account";
                                                    OnValidate=BEGIN
                                                                 IF ("No." = '') OR ("No." <> xRec."No.") THEN BEGIN
@@ -254,7 +255,7 @@
                                                    OnValidate=BEGIN
                                                                 "Bin Code" := '';
                                                                 IF "Location Code" <> '' THEN
-                                                                  IF IsServiceItem THEN
+                                                                  IF IsNonInventoriableItem THEN
                                                                     Item.TESTFIELD(Type,Item.Type::Inventory);
                                                                 GetLocation("Location Code");
                                                                 Location.TESTFIELD("Directed Put-away and Pick",FALSE);
@@ -414,7 +415,7 @@
     { 90  ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
                                                    CaptionML=[DEU=Verfahren;
                                                               ENU=Transaction Specification] }
-    { 91  ;   ;Serial No.          ;Code20        ;OnLookup=BEGIN
+    { 91  ;   ;Serial No.          ;Code50        ;OnLookup=BEGIN
                                                               TESTFIELD(Type,Type::Item);
                                                               SelectItemEntry(FIELDNO("Serial No."));
                                                             END;
@@ -784,7 +785,7 @@
                                                               ENU=Service Order No.] }
     { 5901;   ;Posted Service Shipment No.;Code20 ;CaptionML=[DEU=Gebuchte Servicelieferungsnr.;
                                                               ENU=Posted Service Shipment No.] }
-    { 6501;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 6501;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.];
                                                    Editable=No }
   }
@@ -962,9 +963,12 @@
       "Source Code" := JobJnlTemplate."Source Code";
       "Reason Code" := JobJnlBatch."Reason Code";
       "Posting No. Series" := JobJnlBatch."Posting No. Series";
+
+      OnAfterSetUpNewLine(Rec,LastJobJnlLine,JobJnlTemplate,JobJnlBatch);
     END;
 
-    LOCAL PROCEDURE CreateDim@13(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1002 : Integer;No2@1003 : Code[20];Type3@1004 : Integer;No3@1005 : Code[20]);
+    [External]
+    PROCEDURE CreateDim@13(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1002 : Integer;No2@1003 : Code[20];Type3@1004 : Integer;No3@1005 : Code[20]);
     VAR
       TableID@1006 : ARRAY [10] OF Integer;
       No@1007 : ARRAY [10] OF Code[20];
@@ -1308,7 +1312,13 @@
     END;
 
     LOCAL PROCEDURE RetrieveCostPrice@35() : Boolean;
+    VAR
+      ShouldRetrieveCostPrice@1000 : Boolean;
     BEGIN
+      OnBeforeRetrieveCostPrice(Rec,xRec,ShouldRetrieveCostPrice);
+      IF ShouldRetrieveCostPrice THEN
+        EXIT(TRUE);
+
       CASE Type OF
         Type::Item:
           IF ("No." <> xRec."No.") OR
@@ -1389,11 +1399,10 @@
 
     LOCAL PROCEDURE UpdateTotalPrice@6();
     BEGIN
-      "Total Price" := Quantity * "Unit Price";
+      "Total Price" := ROUND(Quantity * "Unit Price",AmountRoundingPrecisionFCY);
       "Total Price (LCY)" := ROUND(
           CurrExchRate.ExchangeAmtFCYToLCY(
             "Posting Date","Currency Code","Total Price","Currency Factor"),AmountRoundingPrecision);
-      "Total Price" := ROUND("Total Price",AmountRoundingPrecisionFCY);
 
       OnAfterUpdateTotalPrice(Rec);
     END;
@@ -1509,14 +1518,25 @@
     END;
 
     [External]
-    PROCEDURE IsServiceItem@68() : Boolean;
+    PROCEDURE IsNonInventoriableItem@21() : Boolean;
     BEGIN
       IF Type <> Type::Item THEN
         EXIT(FALSE);
       IF "No." = '' THEN
         EXIT(FALSE);
       GetItem;
-      EXIT(Item.Type = Item.Type::Service);
+      EXIT(Item.IsNonInventoriableType);
+    END;
+
+    [External]
+    PROCEDURE IsInventoriableItem@50() : Boolean;
+    BEGIN
+      IF Type <> Type::Item THEN
+        EXIT(FALSE);
+      IF "No." = '' THEN
+        EXIT(FALSE);
+      GetItem;
+      EXIT(Item.IsInventoriableType);
     END;
 
     [External]
@@ -1560,6 +1580,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@49(VAR JobJournalLine@1000 : Record 210;LastJobJournalLine@1001 : Record 210;JobJournalTemplate@1002 : Record 209;JobJournalBatch@1003 : Record 237);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterUpdateTotalCost@46(VAR JobJournalLine@1000 : Record 210);
     BEGIN
     END;
@@ -1575,7 +1600,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR JobJournalLine@1000 : Record 210;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR JobJournalLine@1000 : Record 210;VAR FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRetrieveCostPrice@53(JobJournalLine@1000 : Record 210;xJobJournalLine@1001 : Record 210;VAR ShouldRetrieveCostPrice@1002 : Boolean);
     BEGIN
     END;
 

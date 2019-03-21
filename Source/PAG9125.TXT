@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Artikelausgleich-Infobox;
-               ENU=Item Application FactBox];
+    CaptionML=[DEU=Artikelausgleich;
+               ENU=Item Application];
     SourceTable=Table32;
     PageType=CardPart;
     OnFindRecord=BEGIN
@@ -39,13 +39,13 @@
     { 9   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 
     { 11  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels im Posten an.;
                            ENU=Specifies the number of the item in the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
     { 3   ;1   ;Field     ;
@@ -53,37 +53,37 @@
                            ENU=Costing Method];
                 ToolTipML=[DEU=Gibt an, welche Lagerabgangsmethode für die Artikelnummer gilt.;
                            ENU=Specifies which costing method applies to the item number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Item."Costing Method" }
 
     { 13  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
                            ENU=Specifies the entry's posting date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date" }
 
     { 15  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt an, aus welcher Art Transaktion der Posten erstellt wurde.;
                            ENU=Specifies which type of transaction that the entry is created from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry Type" }
 
     { 17  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Artikelposten an.;
                            ENU=Specifies the number of units of the item in the item entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Quantity }
 
     { 20  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile reserviert wurden.;
                            ENU=Specifies how many units of the item on the line have been reserved.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity" }
 
     { 4   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel im Feld "Menge" an, die noch verarbeitet werden müssen.;
                            ENU=Specifies the quantity in the Quantity field that remains to be processed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Quantity" }
 
     { 22  ;1   ;Field     ;
@@ -91,7 +91,7 @@
                            ENU=Available];
                 ToolTipML=[DEU=Gibt die verfügbare Anzahl für den betreffenden Posten an.;
                            ENU=Specifies the number available for the relevant entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=Available }
 
@@ -100,7 +100,7 @@
                            ENU=Applied];
                 ToolTipML=[DEU=Gibt die angewendete Anzahl für den betreffenden Posten an.;
                            ENU=Specifies the number applied to the relevant entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=Applied }
 
@@ -108,8 +108,8 @@
   CODE
   {
     VAR
-      Item@1102601000 : Record 27;
-      ItemApplnEntry@1102601001 : Record 339;
+      Item@1565 : Record 27;
+      ItemApplnEntry@1566 : Record 339;
       Available@1000 : Decimal;
       Applied@1001 : Decimal;
 

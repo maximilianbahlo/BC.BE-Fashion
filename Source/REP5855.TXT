@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
                   IF DocNo = '' THEN
                     ERROR(Text001);
                   IF StdCostWkshName = '' THEN
-                    ERROR(STRSUBSTNO(Text002));
+                    ERROR(Text002);
                 END;
 
   }
@@ -101,7 +101,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Datum an, an dem die Neubewertung stattfinden soll.;
                              ENU=Specifies the date that the revaluation should take place.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   NotBlank=Yes;
                   SourceExpr=PostingDate }
 
@@ -111,7 +111,7 @@
                              ENU=Document No.];
                   ToolTipML=[DEU=Gibt die Nummer der Neubewertungs Buch.-Blattzeilen an.;
                              ENU=Specifies the number of the revaluation journal lines.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=DocNo }
 
       { 6   ;2   ;Field     ;
@@ -120,7 +120,7 @@
                              ENU="Item Journal Template "];
                   ToolTipML=[DEU=Gibt den Namen der Neubewertungs-Buch.-Blattvorlage an.;
                              ENU=Specifies the name of the revaluation journal template.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   NotBlank=Yes;
                   SourceExpr=RevalItemJnlTemplate.Name;
                   TableRelation="Item Journal Template" WHERE (Type=CONST(Revaluation)) }
@@ -131,7 +131,7 @@
                              ENU=Item Journal Batch Name];
                   ToolTipML=[DEU=Gibt den Namen des tatsächlichen Neubewertungs Buch.-Blatts an.;
                              ENU=Specifies the name of the actual revaluation journal.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   NotBlank=Yes;
                   SourceExpr=RevalItemJnlBatch.Name;
                   TableRelation="Item Journal Batch".Name;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN9.02,FK;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -14,14 +14,10 @@
             SalesHeader.TESTFIELD("Document Type",SalesHeader."Document Type"::Invoice);
             SalesHeader.TESTFIELD(Status,SalesHeader.Status::Open);
 
-            // Fashion BEDAV TK 07.03.2016 Performance...
-            // SalesShptLine.SETCURRENTKEY("Bill-to Customer No.");
-            SalesShptLine.SETCURRENTKEY("Bill-to Customer No.","Sell-to Customer No.","Document No.","Line No.","Complete in Invoice","Qty. Shipped Not Invoiced","Authorized for Credit Card");
-            // ...Fashion
+            SalesShptLine.SETCURRENTKEY("Bill-to Customer No.");
             SalesShptLine.SETRANGE("Bill-to Customer No.",SalesHeader."Bill-to Customer No.");
             SalesShptLine.SETRANGE("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
             SalesShptLine.SETFILTER("Qty. Shipped Not Invoiced",'<>0');
-            SalesShptLine.SETRANGE("Complete in Invoice",FALSE);  // Fashion
             SalesShptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
             SalesShptLine.SETRANGE("Authorized for Credit Card",FALSE);
             OnRunAfterFilterSalesShpLine(SalesShptLine,SalesHeader);
@@ -44,19 +40,14 @@
       GetShipments@1005 : Page 5708;
       Text002@1007 : TextConst 'DEU=Verkaufsrechnungszeilen werden erstellt\;ENU=Creating Sales Invoice Lines\';
       Text003@1006 : TextConst 'DEU=Eingefügte Zeilen             #1######;ENU=Inserted lines             #1######';
-      HideDialog_G@5079201 : Boolean;
 
+    [External]
     PROCEDURE CreateInvLines@1(VAR SalesShptLine2@1000 : Record 111);
     VAR
       Window@1006 : Dialog;
       LineCount@1005 : Integer;
       TransferLine@1001 : Boolean;
-      Text001_L@5079200 : TextConst 'DEU=%1 oder %2 abweichend;ENU=%1 or %2 different';
-      Text002_L@5079201 : TextConst 'DEU=Rechnungsrabatt abweichend;ENU=Invoice Discount different';
-      SalesHeaderCreated_LTT@5079202 : TEMPORARY Record 36;
-      PostWhsShipHeader_LTT@5079203 : TEMPORARY Record 7322;
-      WhseFreightCostMgt_LC@5079205 : Codeunit 5079204;
-      PostedWhsShipNo_L@5079204 : Code[20];
+      PrepmtAmtToDeductRounding@1002 : Decimal;
     BEGIN
       WITH SalesShptLine2 DO BEGIN
         SETFILTER("Qty. Shipped Not Invoiced",'<>0');
@@ -66,29 +57,15 @@
           SalesLine.SETRANGE("Document No.",SalesHeader."No.");
           SalesLine."Document Type" := SalesHeader."Document Type";
           SalesLine."Document No." := SalesHeader."No.";
-          IF NOT HideDialog_G THEN  // Fashion BEDAV TK 04.03.2016 Performance
-            Window.OPEN(Text002 + Text003);
+          Window.OPEN(Text002 + Text003);
+          OnBeforeInsertLines(SalesHeader);
 
           REPEAT
             LineCount := LineCount + 1;
-            IF NOT HideDialog_G THEN  // Fashion BEDAV TK 04.03.2016 Performance
-              Window.UPDATE(1,LineCount);
+            Window.UPDATE(1,LineCount);
             IF SalesShptHeader."No." <> "Document No." THEN BEGIN
               SalesShptHeader.GET("Document No.");
               TransferLine := TRUE;
-              // Fashion...
-              IF IsEmptyInvoice_FN(SalesHeader) THEN BEGIN
-                FillSalesHeaderInvFieldsFromSaleShpHeader_FN(SalesHeader,SalesShptHeader);  // BEDAV SF 23.02.16 in Funktion ausgelagert
-              END ELSE BEGIN
-                // BEDAV SF 23.02.16...
-                TransferLine := CheckSalesHeaderInFieldsWithSalesShpHeader_FN(1,
-                                                                         SalesHeader,
-                                                                         SalesShptHeader,
-                                                                         SalesHeaderCreated_LTT);  // wird für Typ 1 nicht verwendet
-                // ...BEDAV SF 23.02.16
-              END;
-              // ...Fashion
-
               IF SalesShptHeader."Currency Code" <> SalesHeader."Currency Code" THEN BEGIN
                 MESSAGE(
                   Text001,
@@ -105,29 +82,24 @@
                   SalesShptHeader.TABLECAPTION,SalesShptHeader."No.");
                 TransferLine := FALSE;
               END;
+              OnBeforeTransferLineToSalesDoc(SalesShptHeader,SalesShptLine2,SalesHeader,TransferLine);
             END;
             IF TransferLine THEN BEGIN
               SalesShptLine := SalesShptLine2;
               SalesShptLine.TESTFIELD("VAT Bus. Posting Group",SalesHeader."VAT Bus. Posting Group");
               SalesShptLine.InsertInvLineFromShptLine(SalesLine);
-              // Fashion...
-              // BEDAV SF 26.02.16 WA Nr. zurück (für Frachtkosten in Rechnung)...
-              PostedWhsShipNo_L := SalesLine."Posted Whse. Shipment No.";
-              IF (PostedWhsShipNo_L <> '') AND NOT PostWhsShipHeader_LTT.GET(PostedWhsShipNo_L) THEN BEGIN
-                PostWhsShipHeader_LTT.INIT;
-                PostWhsShipHeader_LTT."No." := PostedWhsShipNo_L;
-                PostWhsShipHeader_LTT.INSERT;
-              END;
-              // ...BEDAV SF 26.02.16
-              // ...Fashion
+              CalcUpdatePrepmtAmtToDeductRounding(SalesShptLine,SalesLine,PrepmtAmtToDeductRounding);
               IF Type = Type::"Charge (Item)" THEN
                 GetItemChargeAssgnt(SalesShptLine2,SalesLine."Qty. to Invoice");
             END;
+            OnAfterInsertLine(SalesShptLine,SalesLine);
           UNTIL NEXT = 0;
 
+          OnAfterInsertLines(SalesHeader);
           CalcInvoiceDiscount(SalesLine);
 
-          WhseFreightCostMgt_LC.FreightCostsCalculation(SalesHeader,PostWhsShipHeader_LTT);  // Fashion BEDAV SF 26.02.16
+          IF TransferLine THEN
+            AdjustPrepmtAmtToDeductRounding(SalesLine,PrepmtAmtToDeductRounding);
         END;
       END;
     END;
@@ -179,7 +151,7 @@
           REPEAT
             IF ItemChargeAssgntSales."Qty. to Assign" <> 0 THEN BEGIN
               ItemChargeAssgntSales2 := ItemChargeAssgntSales;
-              ItemChargeAssgntSales2."Qty. to Assign" := QtyFactor * ItemChargeAssgntSales2."Qty. to Assign";
+              ItemChargeAssgntSales2."Qty. to Assign" := ROUND(QtyFactor * ItemChargeAssgntSales2."Qty. to Assign",0.00001);
               SalesLine2.SETRANGE("Shipment No.",SalesShptLine."Document No.");
               SalesLine2.SETRANGE("Shipment Line No.",SalesShptLine."Line No.");
               IF SalesLine2.FINDSET THEN
@@ -257,265 +229,59 @@
       SalesCalcDiscount@1002 : Codeunit 60;
     BEGIN
       SalesReceivablesSetup.GET;
-      IF SalesReceivablesSetup."Calc. Inv. Discount" THEN
+      IF SalesReceivablesSetup."Calc. Inv. Discount" THEN BEGIN
         SalesCalcDiscount.CalculateInvoiceDiscountOnLine(SalesLine);
-    END;
-
-    PROCEDURE "###Fashion###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE IsEmptyInvoice_FN@5079200(SalesHeader_PT@5079201 : Record 36) : Boolean;
-    VAR
-      SalesLine_LT@5079200 : Record 37;
-    BEGIN
-      // Fashion...
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
-      EXIT(SalesLine_LT.ISEMPTY);
-      // ...Fashion
-    END;
-
-    PROCEDURE GetShipmentsByHeaders_FN@5079205(SalesHeader_PT@71000 : Record 36);
-    VAR
-      SalesShipmentHeader_LT@71001 : Record 110;
-      Text001_L@71003 : TextConst 'DEU=%1 Lieferscheine übernehmen?;ENU=Get %1 Shipments?';
-      SalesShpmtLine_LT@71004 : Record 111;
-      DialogMgt_LC@71005 : Codeunit 5232540;
-      Text002_L@71006 : TextConst 'DEU=Übernehme Lieferscheine;ENU=Get Shipments';
-      SalesGetShipment_LC@63000 : Codeunit 64;
-      PostedSalesShipments_LP@63001 : Page 142;
-    BEGIN
-      // Fashion...
-      // BEDAV SF 19.02.16 nicht temporär da Filter etc. + markieren nicht immer zusammenspielt
-      SalesHeader_PT.TESTFIELD("Document Type",SalesHeader_PT."Document Type"::Invoice);
-      SalesHeader_PT.TESTFIELD("Bill-to Customer No.");
-      CLEAR(SalesGetShipment_LC);
-      SalesGetShipment_LC.SetSalesHeader(SalesHeader_PT);
-
-      SalesShipmentHeader_LT.RESET;
-      SalesShipmentHeader_LT.SETCURRENTKEY("Bill-to Customer No.");
-      SalesShipmentHeader_LT.SETRANGE("Bill-to Customer No.",SalesHeader_PT."Bill-to Customer No.");
-      SalesShipmentHeader_LT.SETRANGE("Shipped Not Invoiced",TRUE);
-      SalesShipmentHeader_LT.SETRANGE("Currency Code",SalesHeader_PT."Currency Code");
-      SalesShipmentHeader_LT.SETRANGE("Not Complete in Invoice",TRUE);
-
-      PostedSalesShipments_LP.SETTABLEVIEW(SalesShipmentHeader_LT);
-      PostedSalesShipments_LP.LOOKUPMODE(TRUE);
-      IF PostedSalesShipments_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
-        PostedSalesShipments_LP.GetSelectedRecords_FN(SalesShipmentHeader_LT);
-        IF SalesShipmentHeader_LT.FINDSET THEN BEGIN
-          IF NOT CONFIRM(Text001_L,TRUE,SalesShipmentHeader_LT.COUNT) THEN
-            EXIT;
-
-          DialogMgt_LC.OpenDialog(SalesShipmentHeader_LT.COUNT,Text002_L);
-          REPEAT
-            SalesShpmtLine_LT.RESET;
-            SalesShpmtLine_LT.SETRANGE("Document No.",SalesShipmentHeader_LT."No.");
-            SalesShpmtLine_LT.SETRANGE("Complete in Invoice",FALSE);
-            IF NOT SalesShpmtLine_LT.ISEMPTY THEN BEGIN
-              SalesGetShipment_LC.SetHideDialog_FN(TRUE);  // BEDAV TK 04.03.2016 Performance
-              SalesGetShipment_LC.CreateInvLines(SalesShpmtLine_LT);
-            END;
-            DialogMgt_LC.UpdateDialog(0);
-
-            COMMIT;  // Falls BEdinungen mal nicht passen und dann nicht komplett zurück gerollt wird
-          UNTIL SalesShipmentHeader_LT.NEXT = 0;
-          DialogMgt_LC.CloseDialog;
-        END;
+        OnAfterCalcInvoiceDiscount(SalesLine);
       END;
-      // ...Fashion
     END;
 
-    PROCEDURE FillSalesHeaderInvFieldsFromSaleShpHeader_FN@5079202(VAR SalesHeader_PT@5079200 : Record 36;SalesShipmentHeader_PT@5079201 : Record 110);
+    LOCAL PROCEDURE CalcUpdatePrepmtAmtToDeductRounding@9(SalesShptLine@1005 : Record 111;SalesLine@1002 : Record 37;VAR RoundingAmount@1004 : Decimal);
+    VAR
+      SalesOrderLine@1003 : Record 37;
+      Fraction@1001 : Decimal;
+      FractionAmount@1000 : Decimal;
     BEGIN
-      // Fashion...
-      // BEDAV SF 23.02.16 Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlichen
-      // Aufruf  C64
-      //         C5763 --> Wurde auskommentiert, da in C5763 immer die C64 aufgerufen wird
-      SalesHeader_PT.TESTFIELD("Document Type",SalesHeader_PT."Document Type" :: Invoice);
-      SalesHeader_PT.TESTFIELD("No.");
-      SalesHeader_PT.TESTFIELD("Sell-to Customer No.");
-      SalesHeader_PT.TESTFIELD("Bill-to Customer No.");
-
-      IF SalesHeader_PT."Currency Code" <> SalesShipmentHeader_PT."Currency Code" THEN
-        SalesHeader_PT.VALIDATE("Currency Code",SalesShipmentHeader_PT."Currency Code");
-      SalesHeader_PT.VALIDATE("Payment Terms Code",SalesShipmentHeader_PT."Payment Terms Code");
-      SalesHeader_PT.VALIDATE("Payment Method Code",SalesShipmentHeader_PT."Payment Method Code");
-      IF SalesShipmentHeader_PT."Valuta Days" <> 0 THEN
-        SalesHeader_PT.VALIDATE("Valuta Days",SalesShipmentHeader_PT."Valuta Days");
-
-      SalesHeader_PT.VALIDATE("Shipping Agent Code",SalesShipmentHeader_PT."Shipping Agent Code");
-      SalesHeader_PT.VALIDATE("Shipping Agent Service Code",SalesShipmentHeader_PT."Shipping Agent Service Code");
-      SalesHeader_PT."Shipment Method Code" := SalesShipmentHeader_PT."Shipment Method Code";
-
-      IF (SalesShipmentHeader_PT."Ship-to Name" <> SalesHeader_PT."Ship-to Name") OR
-         (SalesShipmentHeader_PT."Ship-to Name 2" <> SalesHeader_PT."Ship-to Name 2") OR
-         (SalesShipmentHeader_PT."Ship-to Address" <> SalesHeader_PT."Ship-to Address") OR
-         (SalesShipmentHeader_PT."Ship-to Address 2" <> SalesHeader_PT."Ship-to Address 2") OR
-         (SalesShipmentHeader_PT."Ship-to City" <> SalesHeader_PT."Ship-to City") OR
-         (SalesShipmentHeader_PT."Ship-to Post Code" <> SalesHeader_PT."Ship-to Post Code") OR
-         (SalesShipmentHeader_PT."Ship-to County" <> SalesHeader_PT."Ship-to County") OR
-         (SalesShipmentHeader_PT."Ship-to Country/Region Code" <> SalesHeader_PT."Ship-to Country/Region Code")
+      IF (SalesLine."Prepayment %" > 0) AND (SalesLine."Prepayment %" < 100) AND
+         (SalesLine."Document Type" = SalesLine."Document Type"::Invoice)
       THEN BEGIN
-        SalesHeader_PT."Ship-to Code" := SalesShipmentHeader_PT."Ship-to Code";
-        SalesHeader_PT."Ship-to Name" := SalesShipmentHeader_PT."Ship-to Name";
-        SalesHeader_PT."Ship-to Name 2" := SalesShipmentHeader_PT."Ship-to Name 2";
-        SalesHeader_PT."Ship-to Address" := SalesShipmentHeader_PT."Ship-to Address";
-        SalesHeader_PT."Ship-to Address 2" := SalesShipmentHeader_PT."Ship-to Address 2";
-        SalesHeader_PT."Ship-to City" := SalesShipmentHeader_PT."Ship-to City";
-        SalesHeader_PT."Ship-to Post Code" := SalesShipmentHeader_PT."Ship-to Post Code";
-        SalesHeader_PT.VALIDATE("Ship-to County",SalesShipmentHeader_PT."Ship-to County");
-        SalesHeader_PT.VALIDATE("Ship-to Country/Region Code",SalesShipmentHeader_PT."Ship-to Country/Region Code");
+        SalesOrderLine.GET(SalesOrderLine."Document Type"::Order,SalesShptLine."Order No.",SalesShptLine."Order Line No.");
+        Fraction := SalesShptLine.Quantity / SalesOrderLine.Quantity;
+        FractionAmount := Fraction * SalesOrderLine."Prepmt Amt to Deduct";
+        RoundingAmount += SalesLine."Prepmt Amt to Deduct" - FractionAmount;
       END;
-
-      SalesHeader_PT."Bill-to Name" := SalesShipmentHeader_PT."Bill-to Name";
-      SalesHeader_PT."Bill-to Name 2" := SalesShipmentHeader_PT."Bill-to Name 2";
-      SalesHeader_PT."Bill-to Address" := SalesShipmentHeader_PT."Bill-to Address";
-      SalesHeader_PT."Bill-to Address 2" := SalesShipmentHeader_PT."Bill-to Address 2";
-      SalesHeader_PT."Bill-to City" := SalesShipmentHeader_PT."Bill-to City";
-      SalesHeader_PT."Bill-to Contact" := SalesShipmentHeader_PT."Bill-to Contact";
-      SalesHeader_PT."Bill-to Post Code" := SalesShipmentHeader_PT."Bill-to Post Code";
-      SalesHeader_PT."Bill-to County" := SalesShipmentHeader_PT."Bill-to County";
-      SalesHeader_PT."Bill-to Country/Region Code" := SalesShipmentHeader_PT."Bill-to Country/Region Code";
-
-      SalesHeader_PT."Sell-to Customer Name" := SalesShipmentHeader_PT."Sell-to Customer Name";
-      SalesHeader_PT."Sell-to Customer Name 2" := SalesShipmentHeader_PT."Sell-to Customer Name 2";
-      SalesHeader_PT."Sell-to Address" := SalesShipmentHeader_PT."Sell-to Address";
-      SalesHeader_PT."Sell-to Address 2" := SalesShipmentHeader_PT."Sell-to Address 2";
-      SalesHeader_PT."Sell-to City" := SalesShipmentHeader_PT."Sell-to City";
-      SalesHeader_PT."Sell-to Contact" := SalesShipmentHeader_PT."Sell-to Contact";
-      SalesHeader_PT."Sell-to Post Code" := SalesShipmentHeader_PT."Sell-to Post Code";
-      SalesHeader_PT."Sell-to County" := SalesShipmentHeader_PT."Sell-to County";
-      SalesHeader_PT."Sell-to Country/Region Code" := SalesShipmentHeader_PT."Sell-to Country/Region Code";
-
-
-      SalesHeader_PT."Agent No." := SalesShipmentHeader_PT."Agent No.";
-      SalesHeader_PT."Invoice Disc. Code" := SalesShipmentHeader_PT."Invoice Disc. Code";
-      SalesHeader_PT."Invoice Discount Calculation" := SalesShipmentHeader_PT."Invoice Discount Calculation";
-      SalesHeader_PT."Invoice Discount Value" := SalesShipmentHeader_PT."Invoice Discount Value";
-      SalesHeader_PT."Order Season" := SalesShipmentHeader_PT."Order Season";
-      SalesHeader_PT."Order Type (variable)" := SalesShipmentHeader_PT."Order Type (variable)";
-      SalesHeader_PT."Webshop Channel Code" := SalesShipmentHeader_PT."Webshop Channel Code"; //BEDAV SF 18.02.16
-      SalesHeader_PT."Freight Cost From Shop":=SalesShptHeader."Freight Cost From Shop";
-
-      SalesHeader_PT.VALIDATE("Document Date");
-      SalesHeader_PT.MODIFY;
-      // ...Fashion
     END;
 
-    PROCEDURE CheckSalesHeaderInFieldsWithSalesShpHeader_FN@5079204(TypeOfCheck_P@5079200 : 'Filter,Compare';SalesHeader_PT@5079201 : Record 36;SalesShipmentHeader_PT@5079202 : Record 110;VAR SalesHeader_PTT@5079203 : TEMPORARY Record 36) : Boolean;
-    VAR
-      Text003_L@5079205 : TextConst 'DEU=Art der Überprüfung nicht implementiert.';
-      Text001_L@5079206 : TextConst 'DEU=%1 oder %2 abweichend;ENU=%1 or %2 different';
-      TransferLine_L@5079207 : Boolean;
-      Text002_L@5079208 : TextConst 'DEU=Rechnungsrabatt abweichend;ENU=Invoice Discount different';
-      Text004_L@5079204 : TextConst 'DEU=%1 abweichend;ENU=%1 different';
+    LOCAL PROCEDURE AdjustPrepmtAmtToDeductRounding@19(VAR SalesLine@1000 : Record 37;RoundingAmount@1001 : Decimal);
     BEGIN
-      // Fashion...
-      // BEDAV SF 23.02.16 Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlichen
-      // Aufruf C 64 oder C 5763
-      // TypOfCheck_P
-      //          0  Filter  --> Analog C5763 (USE SalesShipmentHeader_PT and SalesHeader_PTT)
-      //          1  Compare --> Analog C64   (USE SalesShipmentHeader_PT and SalesHeader_PT)
-
-      CASE TypeOfCheck_P OF
-        TypeOfCheck_P :: Filter:
-          BEGIN
-            SalesHeader_PTT.RESET;
-            SalesHeader_PTT.SETRANGE("Document Type",SalesHeader_PTT."Document Type"::Invoice);
-            SalesHeader_PTT.SETRANGE("Bill-to Customer No.",SalesShipmentHeader_PT."Bill-to Customer No.");
-            SalesHeader_PTT.SETRANGE("Payment Terms Code",SalesShipmentHeader_PT."Payment Terms Code");
-            SalesHeader_PTT.SETRANGE("Payment Method Code",SalesShipmentHeader_PT."Payment Method Code");
-
-            SalesHeader_PTT.SETRANGE("Valuta Days",SalesShipmentHeader_PT."Valuta Days");
-            SalesHeader_PTT.SETRANGE("Valuta Date",SalesShipmentHeader_PT."Valuta Date");
-            SalesHeader_PTT.SETRANGE("Shipping Agent Code",SalesShipmentHeader_PT."Shipping Agent Code");
-            SalesHeader_PTT.SETRANGE("Shipping Agent Service Code",SalesShipmentHeader_PT."Shipping Agent Service Code");
-            SalesHeader_PTT.SETRANGE("Invoice Disc. Code",SalesShipmentHeader_PT."Invoice Disc. Code");
-            SalesHeader_PTT.SETRANGE("Invoice Discount Calculation",SalesShipmentHeader_PT."Invoice Discount Calculation");
-            SalesHeader_PTT.SETRANGE("Invoice Discount Value",SalesShipmentHeader_PT."Invoice Discount Value");
-            SalesHeader_PTT.SETRANGE("Order Season",SalesShipmentHeader_PT."Order Season");
-            SalesHeader_PTT.SETRANGE("Order Type (variable)",SalesShipmentHeader_PT."Order Type (variable)");
-            SalesHeader_PTT.SETRANGE("Currency Code",SalesShipmentHeader_PT."Currency Code");
-            SalesHeader_PTT.SETRANGE("Freight Cost From Shop",SalesShptHeader."Freight Cost From Shop");
-            SalesHeader_PTT.SETRANGE("Webshop Channel Code",SalesShipmentHeader_PT."Webshop Channel Code"); //BEDAV SF 18.02.16
-
-            IF NOT SalesHeader_PTT.FINDFIRST THEN
-              EXIT(FALSE);
-
-            EXIT(TRUE);
-          END;
-
-        TypeOfCheck_P :: Compare:
-          BEGIN
-            TransferLine_L := TRUE;
-
-            IF (SalesHeader_PT."Payment Terms Code" <> SalesShipmentHeader_PT."Payment Terms Code") OR
-               (SalesHeader_PT."Payment Method Code" <> SalesShipmentHeader_PT."Payment Method Code") THEN BEGIN
-              MESSAGE(Text001_L,SalesHeader_PT.FIELDCAPTION("Payment Terms Code"),SalesHeader_PT.FIELDCAPTION("Payment Method Code"));
-              TransferLine_L := FALSE;
-            END;
-            IF (SalesHeader_PT."Valuta Days" <> SalesShipmentHeader_PT."Valuta Days") OR
-               (SalesHeader_PT."Valuta Date" <> SalesShipmentHeader_PT."Valuta Date")
-            THEN BEGIN
-              MESSAGE(Text001_L,SalesHeader_PT.FIELDCAPTION("Valuta Days"),SalesHeader_PT.FIELDCAPTION("Valuta Date"));
-              TransferLine_L := FALSE;
-            END;
-            IF (SalesHeader_PT."Shipping Agent Code" <> SalesShipmentHeader_PT."Shipping Agent Code") OR
-               (SalesHeader_PT."Shipping Agent Service Code" <> SalesShipmentHeader_PT."Shipping Agent Service Code")
-            THEN BEGIN
-              MESSAGE(Text001_L,SalesHeader_PT.FIELDCAPTION("Shipping Agent Code"),
-                SalesHeader_PT.FIELDCAPTION("Shipping Agent Service Code"));
-              TransferLine_L := FALSE;
-            END;
-
-            IF (SalesHeader_PT."Invoice Disc. Code" <> SalesShipmentHeader_PT."Invoice Disc. Code") OR
-               (SalesHeader_PT."Invoice Discount Calculation" <> SalesShipmentHeader_PT."Invoice Discount Calculation") OR
-               (SalesHeader_PT."Invoice Discount Value" <> SalesShipmentHeader_PT."Invoice Discount Value")
-            THEN BEGIN
-              MESSAGE(Text002_L);
-              TransferLine_L := FALSE;
-            END;
-
-            IF (SalesHeader_PT."Order Season" <> SalesShipmentHeader_PT."Order Season") OR
-               (SalesHeader_PT."Order Type (variable)" <> SalesShipmentHeader_PT."Order Type (variable)")
-            THEN BEGIN
-              MESSAGE(Text001_L,SalesHeader_PT.FIELDCAPTION("Order Season"),SalesHeader_PT.FIELDCAPTION("Order Type (variable)"));
-              TransferLine_L := FALSE;
-            END;
-
-            IF SalesHeader."Freight Cost From Shop"<>SalesShptHeader."Freight Cost From Shop" THEN BEGIN
-              MESSAGE(Text004_L,SalesHeader.FIELDCAPTION("Freight Cost From Shop"));
-              TransferLine_L := FALSE;
-            END;
-
-            IF (SalesShipmentHeader_PT."Webshop Channel Code" <> '') AND (SalesHeader_PT."Webshop Channel Code" <> '') THEN BEGIN
-              IF SalesShipmentHeader_PT."Webshop Channel Code" <> SalesHeader_PT."Webshop Channel Code" THEN BEGIN
-                MESSAGE(
-                  Text001,
-                  SalesHeader_PT.FIELDCAPTION("Webshop Channel Code"),
-                  SalesHeader_PT.TABLECAPTION,SalesHeader_PT."No.",
-                  SalesShipmentHeader_PT.TABLECAPTION,SalesShipmentHeader_PT."No.");
-                TransferLine_L := FALSE;
-              END;
-            END;
-
-            EXIT(TransferLine_L);
-
-          END;
-          ELSE
-            ERROR(Text003_L);
+      IF ROUND(RoundingAmount) <> 0 THEN BEGIN
+        SalesLine."Prepmt Amt to Deduct" -= ROUND(RoundingAmount);
+        SalesLine.MODIFY;
       END;
-
-      ERROR(Text003_L);
-      // ...Fashion
     END;
 
-    PROCEDURE SetHideDialog_FN@5079203(HideDialog_P@5079200 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcInvoiceDiscount@11(VAR SalesLine@1000 : Record 37);
     BEGIN
-      HideDialog_G := HideDialog_P;  // Fashion
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertLine@10(VAR SalesShptLine@1000 : Record 111;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertLines@6(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertLines@8(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferLineToSalesDoc@7(SalesShipmentHeader@1000 : Record 110;SalesShipmentLine@1001 : Record 111;VAR SalesHeader@1002 : Record 36;VAR TransferLine@1003 : Boolean);
+    BEGIN
     END;
 
     [Integration]
@@ -524,15 +290,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FK
-
-      BEDAV SF 18.02.16 Webshop Channel Zuweisen, + Bedingung
-      BEDAV SF 19.02.16 new fkt. GetShipmentsByHeaders
-      BEDAV SF 23.02.16 new fkt. FillSalesHeaderInvFieldsFromSaleShpHeader,CheckSalesHeaderInFieldsWithSalesShpHeader -->Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlicht
-      BEDAV SF 26.02.16 Frachtkosten
-      BEDAV TK 04.03.2016 Performance
-    }
     END.
   }
 }

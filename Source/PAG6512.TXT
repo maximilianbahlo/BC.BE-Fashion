@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -105,7 +105,7 @@
                            ENU=SN Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Seriennummern für eingehende Buchungen aus der Fertigung benötigt werden, also in der Regel Istmeldungen.;
                            ENU=Specifies that serial numbers are required with inbound posting from production - typically output.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="SN Manuf. Inbound Tracking" }
 
     { 82  ;2   ;Group      }
@@ -115,7 +115,7 @@
                            ENU=SN Warehouse Tracking];
                 ToolTipML=[DEU=Gibt an, dass Logistikbelegzeilen Seriennummern benötigen.;
                            ENU=Specifies that warehouse document lines require serial numbers.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="SN Warehouse Tracking" }
 
     { 18  ;3   ;Field     ;
@@ -183,7 +183,7 @@
                            ENU=SN Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Seriennummern für ausgehende Buchungen aus der Fertigung benötigt werden, also in der Regel Verbrauchsbuchungen.;
                            ENU=Specifies that serial numbers are required with outbound posting from production - typically consumption.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="SN Manuf. Outbound Tracking" }
 
     { 1903605001;1;Group  ;
@@ -257,7 +257,7 @@
                            ENU=Lot Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Chargennummern für ausgehende Buchungen aus der Fertigung benötigt werden, also in der Regel Istmeldungen.;
                            ENU=Specifies that lot numbers are required with outbound posting from production - typically output.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Lot Manuf. Inbound Tracking" }
 
     { 81  ;2   ;Group      }
@@ -267,7 +267,7 @@
                            ENU=Lot Warehouse Tracking];
                 ToolTipML=[DEU=Gibt an, dass Logistikbelegzeilen eine Chargennummer benötigen.;
                            ENU=Specifies that warehouse document lines require a lot number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Warehouse Tracking" }
 
     { 45  ;3   ;Field     ;
@@ -335,7 +335,7 @@
                            ENU=Lot Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Chargennummern für ausgehende Buchungen aus der Fertigung benötigt werden, also in der Regel Verbrauchsbuchungen.;
                            ENU=Specifies that lot numbers are required with outbound posting from production - typically consumption.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Lot Manuf. Outbound Tracking" }
 
     { 1905489801;1;Group  ;
@@ -370,13 +370,11 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

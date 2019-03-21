@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Serviceaufgaben;
                ENU=Service Tasks];
+    ApplicationArea=#Service;
     SaveValues=Yes;
     InsertAllowed=No;
     SourceTable=Table5901;
     SourceTableView=SORTING(Response Date,Response Time,Priority);
     PageType=Worksheet;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  IF UserMgt.GetServiceFilter <> '' THEN BEGIN
                    FILTERGROUP(2);
@@ -411,7 +413,7 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -468,13 +470,11 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#Service;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#Service;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -526,10 +526,10 @@
     [External]
     PROCEDURE SetRespDateFilter@6();
     VAR
-      ApplicationManagement@1000 : Codeunit 1;
+      TextManagement@1000 : Codeunit 41;
     BEGIN
       FILTERGROUP(2);
-      IF ApplicationManagement.MakeDateFilter(RespDateFilter) = 0 THEN;
+      TextManagement.MakeDateFilter(RespDateFilter);
       SETFILTER("Response Date",RespDateFilter);
       RespDateFilter := GETFILTER("Response Date");
       FILTERGROUP(0);

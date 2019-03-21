@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
     Permissions=TableData 2000000053=rimd;
+    ReplicateData=No;
     CaptionML=[DEU=Benutzergruppen-Zugriffssteuerung;
                ENU=User Group Access Control];
   }
@@ -22,7 +23,7 @@
                                                    DataClassification=EndUserPseudonymousIdentifiers;
                                                    CaptionML=[DEU=Benutzersicherheitskennung;
                                                               ENU=User Security ID] }
-    { 3   ;   ;Role ID             ;Code20        ;TableRelation="Permission Set";
+    { 3   ;   ;Role ID             ;Code20        ;TableRelation="Aggregate Permission Set"."Role ID";
                                                    CaptionML=[DEU=Rollen-ID;
                                                               ENU=Role ID];
                                                    Editable=No }
@@ -46,6 +47,7 @@
   {
     {    ;User Group Code,User Security ID,Role ID,Company Name,Scope,App ID;
                                                    Clustered=Yes }
+    {    ;User Security ID,Role ID,Company Name,Scope,App ID }
   }
   FIELDGROUPS
   {

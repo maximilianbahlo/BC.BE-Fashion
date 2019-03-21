@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,7 @@
                                  ENU=In Process];
                       ToolTipML=[DEU="Laufende Serviceaufträge anzeigen. ";
                                  ENU="View ongoing service orders. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       RunObject=Page 9318;
                       RunPageView=WHERE(Status=FILTER(In Process)) }
       { 6       ;1   ;Action    ;
@@ -80,7 +80,7 @@
                                  ENU=Customers];
                       ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
                                  ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       RunObject=Page 22;
                       Image=Customer }
       { 19      ;1   ;Action    ;
@@ -88,7 +88,7 @@
                                  ENU=Loaners];
                       ToolTipML=[DEU=Zeigen Sie Artikel an, die Sie Debitoren temporär als Ersatz ausleihen, während ihr Artikel im Service ist, oder bearbeiten Sie sie.;
                                  ENU=View or select from items that you lend out temporarily to customers to replace items that they have in service.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       RunObject=Page 5923;
                       Image=Loaners }
       { 20      ;1   ;Action    ;
@@ -104,7 +104,7 @@
                                  ENU=Items];
                       ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
                                  ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       RunObject=Page 31;
                       Image=Item }
       { 1900000012;0 ;ActionContainer;
@@ -157,31 +157,31 @@
     { 1900724808;1;Group   }
 
     { 1900744308;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 PagePartID=Page9066;
                 PartType=Page }
 
     { 1900724708;1;Group   }
 
     { 8   ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
     { 1907692008;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 PagePartID=Page9150;
                 PartType=Page }
 
     { 4   ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 PagePartID=Page681;
                 Visible=FALSE;
                 PartType=Page }
 
     { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 PartType=System;
                 SystemPartID=MyNotes }
 

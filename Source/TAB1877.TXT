@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,10 +42,12 @@
                                                    OptionCaptionML=[DEU=,Artikel,Dienste;
                                                                     ENU=,Items,Services];
                                                    OptionString=,Items,Services }
+    { 24  ;   ;Default             ;Boolean       ;CaptionML=[DEU=Standard;
+                                                              ENU=Default] }
   }
   KEYS
   {
-    {    ;VAT Prod. Posting Group                 ;Clustered=Yes }
+    {    ;VAT Prod. Posting Group,Default         ;Clustered=Yes }
   }
   FIELDGROUPS
   {
@@ -53,20 +55,20 @@
   CODE
   {
     VAR
-      FULLNORMTok@1601 : TextConst '@@@={Locked};DEU=FULL NORM;ENU=FULL NORM';
-      FULLREDTok@1602 : TextConst '@@@={Locked};DEU=FULL RED;ENU=FULL RED';
-      REDUCEDTok@1603 : TextConst '@@@={Locked};DEU=REDUCED;ENU=REDUCED';
-      SERVNORMTok@1604 : TextConst '@@@={Locked};DEU=SERV NORM;ENU=SERV NORM';
-      SERVREDTok@1605 : TextConst '@@@={Locked};DEU=SERV RED;ENU=SERV RED';
-      STANDARDTok@1606 : TextConst '@@@={Locked};DEU=STANDARD;ENU=STANDARD';
-      ZEROTok@1607 : TextConst '@@@={Locked};DEU=ZERO;ENU=ZERO';
+      FULLNORMTok@1601 : TextConst '@@@=the same as values in Product posting group;DEU=VOLL NORM.;ENU=FULL NORM';
+      FULLREDTok@1602 : TextConst '@@@=the same as values in Product posting group;DEU=VOLL RED.;ENU=FULL RED';
+      REDUCEDTok@1603 : TextConst '@@@=the same as values in Product posting group;DEU=REDUZIERT;ENU=REDUCED';
+      SERVNORMTok@1604 : TextConst '@@@=the same as values in Product posting group;DEU=SERV-NORM.;ENU=SERV NORM';
+      SERVREDTok@1605 : TextConst '@@@=the same as values in Product posting group;DEU=SERV-RED.;ENU=SERV RED';
+      STANDARDTok@1606 : TextConst '@@@=the same as values in Product posting group;DEU=STANDARD;ENU=STANDARD';
+      ZEROTok@1607 : TextConst '@@@=the same as values in Product posting group;DEU=NULL;ENU=ZERO';
       FULLNORMTxt@1608 : TextConst 'DEU=Rechnungen nur mit 25 % MwSt.;ENU=VAT Only Invoices 25%';
       FULLREDTxt@1609 : TextConst 'DEU=Rechnungen nur mit 10 % MwSt.;ENU=VAT Only Invoices 10%';
       REDUCEDTxt@1610 : TextConst 'DEU=Reduzierte MwSt. (10 %);ENU=Reduced VAT (10%)';
       SERVNORMTxt@1611 : TextConst 'DEU=Diverse mit 25 % MwSt.;ENU=Miscellaneous 25 VAT';
       SERVREDTxt@1612 : TextConst 'DEU=Diverse mit 10 % MwSt.;ENU=Miscellaneous 10 VAT';
       STANDARDTxt@1613 : TextConst 'DEU=Standard-MwSt. (25 %);ENU=Standard VAT (25%)';
-      ZEROTxt@1614 : TextConst 'DEU=Keine MwSt.;ENU=No VAT';
+      ZEROTxt@1614 : TextConst 'DEU=Ohne MwSt.;ENU=No VAT';
       InvalidGLAccountsTxt@1000 : TextConst '@@@=%1 is placeholder for the invalid gl account code;DEU=%1 ist kein gültiges Sachkonto.;ENU=%1 is not valid G/L Account.';
       VATAssistedAccountsMsg@1001 : TextConst 'DEU=Sie haben nicht für alle MwSt.-Beträge Sachkonten für Verkäufe und Einkäufe zugewiesen. Sie können die MwSt. für die fehlenden Konten nicht berechnen und buchen. Wenn Sie diesen Schritt absichtlich übersprungen haben, können Sie später auf der Seite "MwSt.-Buchungsmatrix Einr." manuell Konten zuweisen.;ENU=You have not assigned general ledger accounts for sales and purchases for all VAT amounts. You won''t be able to calculate and post VAT for the missing accounts. If you''re skipping this step on purpose, you can manually assign accounts later in the VAT Posting Setup page.';
 
@@ -76,29 +78,44 @@
     BEGIN
       VATSetupPostingGroups.RESET;
       VATSetupPostingGroups.SETRANGE(Selected,TRUE);
+      VATSetupPostingGroups.SETRANGE(Default,FALSE);
       EXIT(NOT VATSetupPostingGroups.ISEMPTY);
     END;
 
     PROCEDURE PopulateVATProdGroups@37();
+    VAR
+      VATSetupPostingGroups@1000 : Record 1877;
     BEGIN
+      SETRANGE(Default,FALSE);
       DELETEALL;
-      InsertProdPostingGrp(FULLNORMTok,FULLNORMTxt,100,'','',FALSE);
-      InsertProdPostingGrp(FULLREDTok,FULLREDTxt,100,'','',FALSE);
-      InsertProdPostingGrp(REDUCEDTok,REDUCEDTxt,10,'5611','5631',FALSE);
-      InsertProdPostingGrp(SERVNORMTok,SERVNORMTxt,25,'5611','5631',TRUE);
-      InsertProdPostingGrp(SERVREDTok,SERVREDTxt,10,'5611','5631',TRUE);
-      InsertProdPostingGrp(STANDARDTok,STANDARDTxt,25,'5610','5630',FALSE);
-      InsertProdPostingGrp(ZEROTok,ZEROTxt,0,'5610','5630',FALSE);
+
+      SETRANGE(Default,TRUE);
+      IF NOT FINDSET THEN BEGIN
+        InitWithStandardValues;
+        FINDSET;
+      END;
+
+      REPEAT
+        VATSetupPostingGroups.TRANSFERFIELDS(Rec);
+        VATSetupPostingGroups.Default := FALSE;
+        VATSetupPostingGroups.INSERT;
+      UNTIL NEXT = 0;
     END;
 
-    LOCAL PROCEDURE InsertProdPostingGrp@2(ProdGrpCode@1001 : Code[10];GrpDesc@1002 : Text[50];VatRate@1003 : Integer;SalesAccount@1004 : Code[20];PurchAccount@1005 : Code[20];IsService@1006 : Boolean);
+    PROCEDURE AddOrUpdateProdPostingGrp@2(ProdGrpCode@1001 : Code[20];GrpDesc@1002 : Text[50];VatRate@1003 : Decimal;SalesAccount@1004 : Code[20];PurchAccount@1005 : Code[20];IsService@1006 : Boolean;IsDefault@1007 : Boolean) : Boolean;
     VAR
       GLAccount@1000 : Record 15;
     BEGIN
-      INIT;
-      "VAT Prod. Posting Group" := ProdGrpCode;
+      IF NOT GET(ProdGrpCode,IsDefault) THEN BEGIN
+        INIT;
+        "VAT Prod. Posting Group" := ProdGrpCode;
+        Default := IsDefault;
+        INSERT;
+      END;
+
       "VAT Prod. Posting Grp Desc." := GrpDesc;
-      "VAT %" := VatRate;
+      IF VatRate <> 0 THEN
+        "VAT %" := VatRate;
       IF GLAccount.GET(SalesAccount) THEN
         "Sales VAT Account" := SalesAccount;
       IF GLAccount.GET(PurchAccount) THEN
@@ -107,7 +124,7 @@
       IF IsService THEN
         "Application Type" := "Application Type"::Services;
       Selected := TRUE;
-      INSERT;
+      EXIT(MODIFY);
     END;
 
     PROCEDURE CheckExistingItemAndServiceWithVAT@20(VATProdPostingGroupCode@1002 : Code[20];IsService@1001 : Boolean) : Boolean;
@@ -154,6 +171,17 @@
       UNTIL VATSetupPostingGroups.NEXT = 0;
       ErrorMessage := '';
       EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE InitWithStandardValues@4();
+    BEGIN
+      AddOrUpdateProdPostingGrp(FULLNORMTok,FULLNORMTxt,100,'','',FALSE,TRUE);
+      AddOrUpdateProdPostingGrp(FULLREDTok,FULLREDTxt,100,'','',FALSE,TRUE);
+      AddOrUpdateProdPostingGrp(REDUCEDTok,REDUCEDTxt,10,'5611','5631',FALSE,TRUE);
+      AddOrUpdateProdPostingGrp(SERVNORMTok,SERVNORMTxt,25,'5611','5631',TRUE,TRUE);
+      AddOrUpdateProdPostingGrp(SERVREDTok,SERVREDTxt,10,'5611','5631',TRUE,TRUE);
+      AddOrUpdateProdPostingGrp(STANDARDTok,STANDARDTxt,25,'5610','5630',FALSE,TRUE);
+      AddOrUpdateProdPostingGrp(ZEROTok,ZEROTxt,0,'5610','5630',FALSE,TRUE);
     END;
 
     BEGIN

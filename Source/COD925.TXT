@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,8 +27,8 @@
       SetFromRefNo@1006 : Integer;
       SetFromVariantCode@1005 : Code[10];
       SetFromLocationCode@1004 : Code[10];
-      SetFromSerialNo@1003 : Code[20];
-      SetFromLotNo@1002 : Code[20];
+      SetFromSerialNo@1003 : Code[50];
+      SetFromLotNo@1002 : Code[50];
       SetFromQtyPerUOM@1001 : Decimal;
       Text000@1013 : TextConst 'DEU=Die reservierte Menge kann nicht größer als %1 sein.;ENU=Reserved quantity cannot be greater than %1.';
       Text001@1012 : TextConst 'DEU=Codeunit wurde nicht korrekt initialisiert.;ENU=Codeunit is not initialized correctly.';
@@ -37,7 +37,7 @@
       Text003@1018 : TextConst '@@@=starts with some field name;DEU=darf nicht geändert werden, wenn eine Menge reserviert ist.;ENU=must not be changed when a quantity is reserved';
 
     [External]
-    PROCEDURE CreateReservation@1(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
+    PROCEDURE CreateReservation@1(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN

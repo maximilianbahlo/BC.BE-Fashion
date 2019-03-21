@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,13 +33,13 @@
       SetFromRefNo@1014 : Integer;
       SetFromVariantCode@1015 : Code[10];
       SetFromLocationCode@1016 : Code[10];
-      SetFromSerialNo@1018 : Code[20];
-      SetFromLotNo@1019 : Code[20];
+      SetFromSerialNo@1018 : Code[50];
+      SetFromLotNo@1019 : Code[50];
       SetFromQtyPerUOM@1020 : Decimal;
       DeleteItemTracking@1004 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@4(VAR TransLine@1000 : Record 5741;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20];Direction@1007 : 'Outbound,Inbound');
+    PROCEDURE CreateReservation@4(VAR TransLine@1000 : Record 5741;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50];Direction@1007 : 'Outbound,Inbound');
     VAR
       ShipmentDate@1008 : Date;
     BEGIN
@@ -238,6 +238,8 @@
         HasErrorOutbnd := TRUE;
       END;
 
+      OnVerifyChangeOnBeforeHasError(NewTransLine,OldTransLine,HasErrorInbnd,HasErrorOutbnd,ShowErrorInbnd,ShowErrorOutbnd);
+
       IF HasErrorOutbnd THEN BEGIN
         AutoTracking(OldTransLine,NewTransLine,TempReservEntry,0);
         AssignForPlanning(NewTransLine,0);
@@ -332,6 +334,8 @@
           OldReservEntry.TestItemFields(TransLine."Item No.",TransLine."Variant Code",TransferLocation);
           OldReservEntry."New Serial No." := OldReservEntry."Serial No.";
           OldReservEntry."New Lot No." := OldReservEntry."Lot No.";
+
+          OnTransferTransferToItemJnlLineTransferFields(OldReservEntry,TransLine,ItemJnlLine,TransferQty,Direction);
 
           TransferQty :=
             CreateReservEntry.TransferReservEntry(DATABASE::"Item Journal Line",
@@ -654,6 +658,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCallItemTracking@172(VAR TransferLine@1000 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferTransferToItemJnlLineTransferFields@12(VAR ReservationEntry@1000 : Record 337;VAR TransferLine@1001 : Record 5741;VAR ItemJournalLine@1002 : Record 83;TransferQty@1003 : Decimal;Direction@1004 : 'Outbound,Inbound');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@173(NewTransLine@1000 : Record 5741;OldTransLine@1001 : Record 5741;VAR HasErrorInbnd@1002 : Boolean;VAR HasErrorOutbnd@1004 : Boolean;VAR ShowErrorInbnd@1003 : Boolean;VAR ShowErrorOutbnd@1005 : Boolean);
     BEGIN
     END;
 

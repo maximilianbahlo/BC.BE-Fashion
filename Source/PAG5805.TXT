@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,8 @@
                                  ItemChargeAssgntPurch@1001 : Record 5805;
                                  ReceiptLines@1002 : Page 5806;
                                BEGIN
+                                 PurchLine2.TESTFIELD("Qty. to Invoice");
+
                                  ItemChargeAssgntPurch.SETRANGE("Document Type","Document Type");
                                  ItemChargeAssgntPurch.SETRANGE("Document No.","Document No.");
                                  ItemChargeAssgntPurch.SETRANGE("Document Line No.","Document Line No.");
@@ -95,7 +97,7 @@
                                  ENU=Get &Transfer Receipt Lines];
                       ToolTipML=[DEU=Wählen Sie einen gebuchten Umlagerungseingangsbeleg für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie den ursprünglichen gebuchten Umlagerungseingangsbeleg gebucht haben.;
                                  ENU=Select a posted transfer receipt for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original transfer receipt.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Location;
                       Image=TransferReceipt;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1001 : Record 5805;
@@ -122,7 +124,7 @@
                                  ENU=Get Return &Shipment Lines];
                       ToolTipML=[DEU=Wählen Sie eine gebuchte Rücklieferung für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Rücklieferung gebucht haben.;
                                  ENU=Select a posted return shipment for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original return shipment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#SalesReturnOrder;
                       Image=ReturnShipment;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1001 : Record 5805;
@@ -149,7 +151,7 @@
                                  ENU=Get S&ales Shipment Lines];
                       ToolTipML=[DEU=Wählen Sie eine gebuchte Verkaufslieferung für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Verkaufslieferung gebucht haben.;
                                  ENU=Select a posted sales shipment for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original sales shipment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=SalesShipment;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1001 : Record 5805;
@@ -176,7 +178,7 @@
                                  ENU=Get Ret&urn Receipt Lines];
                       ToolTipML=[DEU=Wählen Sie eine gebuchte Rücksendung für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Rücksendung gebucht haben.;
                                  ENU=Select a posted return receipt for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original return receipt.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#PurchReturnOrder;
                       Image=ReturnReceipt;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1000 : Record 5805;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
                OnAfterGetRecord=VAR
                                   WhseJnlLine2@1000 : Record 7311;
                                   WhseJnlLine3@1001 : Record 7311;
+                                  UserSetupManagement@1003 : Codeunit 5700;
                                   InvtPeriodEndDate@1002 : Date;
                                 BEGIN
                                   IF ("Item No." = '') AND (Quantity = 0) THEN
@@ -83,24 +84,8 @@
                                         AddError(Text006);
                                     LastPostingDate := "Registering Date";
 
-                                    IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                      IF USERID <> '' THEN
-                                        IF UserSetup.GET(USERID) THEN BEGIN
-                                          AllowPostingFrom := UserSetup."Allow Posting From";
-                                          AllowPostingTo := UserSetup."Allow Posting To";
-                                        END;
-                                      IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                        AllowPostingFrom := GLSetup."Allow Posting From";
-                                        AllowPostingTo := GLSetup."Allow Posting To";
-                                      END;
-                                      IF AllowPostingTo = 0D THEN
-                                        AllowPostingTo := DMY2DATE(31,12,9999);
-                                    END;
-
-                                    IF ("Registering Date" < AllowPostingFrom) OR ("Registering Date" > AllowPostingTo) THEN
-                                      AddError(
-                                        STRSUBSTNO(
-                                          Text007,FORMAT("Registering Date")))
+                                    IF NOT UserSetupManagement.IsPostingDateValid("Registering Date") THEN
+                                      AddError(STRSUBSTNO(Text007,FORMAT("Registering Date")))
                                     ELSE BEGIN
                                       InvtPeriodEndDate := "Registering Date";
                                       IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
@@ -322,14 +307,11 @@
       Text017@1016 : TextConst 'DEU=Es besteht eine Lücke in der Nr.-Serie.;ENU=There is a gap in the number series.';
       InvtSetup@1018 : Record 313;
       GLSetup@1019 : Record 98;
-      UserSetup@1020 : Record 91;
       Item@1022 : Record 27;
       WhseJnlTemplate@1023 : Record 7309;
       NoSeries@1025 : Record 308;
       InvtPeriod@1000 : Record 5814;
       WhseJnlLineFilter@1028 : Text;
-      AllowPostingFrom@1029 : Date;
-      AllowPostingTo@1030 : Date;
       ErrorCounter@1041 : Integer;
       ErrorText@1042 : ARRAY [30] OF Text[250];
       LastPostingDate@1044 : Date;

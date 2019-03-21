@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Deb.- & Kred.-Konten abstimmen;
-               ENU=Reconcile Cust. and Vend. Accs];
+               ENU=Reconcile Customer and Vendor Accounts];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLFilter := "G/L Account".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

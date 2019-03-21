@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 52=rimd,
                 TableData 53=rimd;
     OnRun=BEGIN
+            RunCustomProcessing;
           END;
 
   }
@@ -19,11 +20,13 @@
     VAR
       PostingTemplateMsg@1007 : TextConst '@@@=1 - overall progress;DEU=Wird verarbeitet: @1@@@@@@@;ENU=Processing: @1@@@@@@@';
       TempErrorMessage@1001 : TEMPORARY Record 700;
+      RecRefCustomerProcessing@1005 : RecordRef;
       ProcessingCodeunitID@1008 : Integer;
       BatchID@1010 : GUID;
       ProcessingCodeunitNotSetErr@1000 : TextConst 'DEU=Es wurde keine verarbeitende Codeunit ausgewählt.;ENU=A processing codeunit has not been selected.';
       BatchCompletedMsg@1002 : TextConst 'DEU=Alle Belege wurden gebucht.;ENU=All the documents were posted.';
       BatchCompletedWithErrorsMsg@1003 : TextConst 'DEU=Mindestens einer der Belege konnte nicht gebucht werden.;ENU=One or more of the documents could not be posted.';
+      IsCustomProcessingHandled@1004 : Boolean;
 
     PROCEDURE BatchProcess@2(VAR RecRef@1000 : RecordRef);
     VAR
@@ -73,6 +76,8 @@
             MESSAGE(BatchCompletedMsg);
         END;
       END;
+
+      OnAfterBatchProcess(RecRef,CounterPosted);
     END;
 
     LOCAL PROCEDURE CanProcessRecord@8(VAR RecRef@1000 : RecordRef) : Boolean;
@@ -115,25 +120,34 @@
 
     LOCAL PROCEDURE InvokeProcessing@28(VAR RecRef@1001 : RecordRef) : Boolean;
     VAR
+      BatchProcessingMgt@1000 : Codeunit 1380;
       RecVar@1007 : Variant;
       Result@1005 : Boolean;
-      Handled@1006 : Boolean;
     BEGIN
-      OnCustomProcessing(RecRef,Handled);
-      IF Handled THEN
-        EXIT(TRUE);
+      CLEARLASTERROR;
+
+      BatchProcessingMgt.SetRecRefForCustomProcessing(RecRef);
+      Result := BatchProcessingMgt.RUN;
+      BatchProcessingMgt.GetRecRefForCustomProcessing(RecRef);
 
       RecVar := RecRef;
 
-      CLEARLASTERROR;
-
-      Result := CODEUNIT.RUN(ProcessingCodeunitID,RecVar);
+      IF (GETLASTERRORCALLSTACK = '') AND Result AND NOT BatchProcessingMgt.GetIsCustomProcessingHandled THEN
+        Result := CODEUNIT.RUN(ProcessingCodeunitID,RecVar);
 
       LogError(RecVar,Result);
 
       RecRef.GETTABLE(RecVar);
 
       EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE RunCustomProcessing@7();
+    VAR
+      Handled@1000 : Boolean;
+    BEGIN
+      OnCustomProcessing(RecRefCustomerProcessing,Handled);
+      IsCustomProcessingHandled := Handled;
     END;
 
     LOCAL PROCEDURE InitBatchID@4();
@@ -161,7 +175,7 @@
       EXIT(ProcessingResult);
     END;
 
-    LOCAL PROCEDURE ResetBatchID@30();
+    PROCEDURE ResetBatchID@30();
     VAR
       BatchProcessingParameter@1000 : Record 52;
       BatchProcessingParameterMap@1001 : Record 53;
@@ -206,6 +220,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetParameterBoolean@44(RecordID@1000 : RecordID;ParameterId@1001 : Integer;VAR ParameterValue@1003 : Boolean) : Boolean;
     VAR
       Result@1005 : Boolean;
@@ -236,6 +251,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetParameterDate@46(RecordID@1000 : RecordID;ParameterId@1004 : Integer;VAR ParameterValue@1003 : Date) : Boolean;
     VAR
       Result@1005 : Date;
@@ -251,6 +267,21 @@
       EXIT(TRUE);
     END;
 
+    PROCEDURE GetIsCustomProcessingHandled@21() : Boolean;
+    BEGIN
+      EXIT(IsCustomProcessingHandled);
+    END;
+
+    PROCEDURE GetRecRefForCustomProcessing@31(VAR RecRef@1000 : RecordRef);
+    BEGIN
+      RecRef := RecRefCustomerProcessing;
+    END;
+
+    PROCEDURE SetRecRefForCustomProcessing@18(RecRef@1000 : RecordRef);
+    BEGIN
+      RecRefCustomerProcessing := RecRef;
+    END;
+
     PROCEDURE SetProcessingCodeunit@9(NewProcessingCodeunitID@1000 : Integer);
     BEGIN
       ProcessingCodeunitID := NewProcessingCodeunitID;
@@ -263,6 +294,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeBatchProcessing@15(VAR RecRef@1000 : RecordRef;VAR BatchConfirm@1001 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterBatchProcess@3(VAR RecRef@1000 : RecordRef;VAR CounterPosted@1001 : Integer);
     BEGIN
     END;
 

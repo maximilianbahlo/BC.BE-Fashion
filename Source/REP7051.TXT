@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -89,6 +89,8 @@
                                     IF CurrentUnitPrice > PriceLowerLimit THEN
                                       "New Unit Price" := CurrentUnitPrice * UnitPriceFactor;
 
+                                    OnBeforeRoundMethod(SalesPriceWksh,Item,ToCurrency,UnitPriceFactor,PriceLowerLimit,CurrentUnitPrice);
+
                                     IF RoundingMethod.Code <> '' THEN BEGIN
                                       RoundingMethod."Minimum Amount" := "New Unit Price";
                                       IF RoundingMethod.FIND('=<') THEN BEGIN
@@ -108,6 +110,8 @@
                                       "Current Unit Price" := CurrentUnitPrice;
                                       "VAT Bus. Posting Gr. (Price)" := Item."VAT Bus. Posting Gr. (Price)";
                                     END;
+
+                                    OnBeforeModifyOrInsertSalesPriceWksh(SalesPriceWksh);
 
                                     IF PriceAlreadyExists OR CreateNewPrices THEN BEGIN
                                       SalesPriceWksh2 := SalesPriceWksh;
@@ -246,7 +250,7 @@
                              ENU=Currency Code];
                   ToolTipML=[DEU=Gibt den Code für die Währung an, in der die Beträge angezeigt werden.;
                              ENU=Specifies the code for the currency that amounts are shown in.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToCurrency.Code;
                   TableRelation=Currency }
 
@@ -370,6 +374,16 @@
       UnitPriceFactor := NewUnitPriceFactor;
       RoundingMethod.Code := NewRoundingMethodCode;
       CreateNewPrices := NewCreateNewPrices;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRoundMethod@2(VAR SalesPriceWorksheet@1000 : Record 7023;Item@1001 : Record 27;ToCurrency@1002 : Record 4;UnitPriceFactor@1003 : Decimal;PriceLowerLimit@1004 : Decimal;VAR CurrentUnitPrice@1005 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyOrInsertSalesPriceWksh@4(VAR SalesPriceWorksheet@1000 : Record 7023);
+    BEGIN
     END;
 
     BEGIN

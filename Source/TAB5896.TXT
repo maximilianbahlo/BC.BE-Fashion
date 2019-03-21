@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -227,6 +227,8 @@
       "Single-Lvl Subcontrd Cost(ACY)" := "Single-Level Subcontrd. Cost" * CurrExchRate;
       "Single-Lvl Cap. Ovhd Cost(ACY)" := "Single-Level Cap. Ovhd Cost" * CurrExchRate;
       "Single-Lvl Mfg. Ovhd Cost(ACY)" := "Single-Level Mfg. Ovhd Cost" * CurrExchRate;
+
+      OnAfterGetSingleLevelCosts(Rec,Item);
     END;
 
     LOCAL PROCEDURE CalcCostFromCostShares@29();
@@ -269,11 +271,11 @@
       "Routing Reference No." := ProdOrderLine."Routing Reference No.";
       "Cost is Adjusted" := FALSE;
       "Is Finished" := ProdOrderLine.Status = ProdOrderLine.Status::Finished;
-
       "Indirect Cost %" := ProdOrderLine."Indirect Cost %";
       "Overhead Rate" := ProdOrderLine."Overhead Rate";
-      GetUnitCostsFromProdOrderLine;
+      OnAfterSetProdOrderLineTransferFields(Rec,ProdOrderLine);
 
+      GetUnitCostsFromProdOrderLine;
       IF NOT INSERT THEN;
     END;
 
@@ -444,6 +446,16 @@
         RndRes := UnRoundedCost - Cost;
         EXIT(Cost);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSingleLevelCosts@31(VAR InventoryAdjmtEntryOrder@1000 : Record 5896;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetProdOrderLineTransferFields@22(VAR InventoryAdjmtEntryOrder@1000 : Record 5896;ProdOrderLine@1001 : Record 5406);
+    BEGIN
     END;
 
     BEGIN

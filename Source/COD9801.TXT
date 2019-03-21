@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,54 +15,48 @@
   CODE
   {
     VAR
-      UserAccountHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=11.0.*.*, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+      TenantManagementHelper@1005 : Codeunit 417;
+      UserAccountHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.*.*, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
       NavTok@1000 : TextConst '@@@={Locked};DEU=NAV;ENU=NAV';
       InvoiceTok@1001 : TextConst '@@@={Locked};DEU=INV;ENU=INV';
       FinancialsTok@1002 : TextConst '@@@={Locked};DEU=FIN;ENU=FIN';
       C5Tok@1004 : TextConst '@@@={Locked};DEU=C5;ENU=C5';
 
-    [Internal]
     PROCEDURE SetAuthenticationKey@1(UserSecurityID@1000 : GUID;Key@1001 : Text[80]);
     BEGIN
       IF NOT UserAccountHelper.TrySetAuthenticationKey(UserSecurityID,Key) THEN
         ERROR(GETLASTERRORTEXT);
     END;
 
-    [Internal]
     PROCEDURE GetAuthenticationKey@14(UserSecurityID@1000 : GUID) Key : Text[80];
     BEGIN
       IF NOT UserAccountHelper.TryGetAuthenticationKey(UserSecurityID,Key) THEN
         Key := FORMAT(GETLASTERRORTEXT,80);
     END;
 
-    [Internal]
     PROCEDURE GetNameIdentifier@2(UserSecurityID@1000 : GUID) NameID : Text[250];
     BEGIN
       IF NOT UserAccountHelper.TryGetNameIdentifier(UserSecurityID,NameID) THEN
         NameID := FORMAT(GETLASTERRORTEXT,250);
     END;
 
-    [Internal]
     PROCEDURE GetObjectId@29(UserSecurityID@1000 : GUID) ObjectID : Text[250];
     BEGIN
       IF NOT UserAccountHelper.TryGetAuthenticationObjectId(UserSecurityID,ObjectID) THEN
         ObjectID := FORMAT(GETLASTERRORTEXT,250);
     END;
 
-    [Internal]
     PROCEDURE CreateWebServicesKey@8(UserSecurityID@1000 : GUID;ExpiryDate@1001 : DateTime) Key : Text[80];
     BEGIN
       IF NOT UserAccountHelper.TryCreateWebServicesKey(UserSecurityID,ExpiryDate,Key) THEN
         ERROR(GETLASTERRORTEXT);
     END;
 
-    [Internal]
     PROCEDURE GetPuid@23() : Text;
     BEGIN
       EXIT(UserAccountHelper.GetPuid);
     END;
 
-    [Internal]
     PROCEDURE CreateWebServicesKeyNoExpiry@13(UserSecurityID@1000 : GUID) Key : Text[80];
     VAR
       ExpiryDate@1001 : DateTime;
@@ -71,14 +65,12 @@
         ERROR(GETLASTERRORTEXT);
     END;
 
-    [Internal]
     PROCEDURE ClearWebServicesKey@22(UserSecurityID@1000 : GUID);
     BEGIN
       IF NOT UserAccountHelper.TryClearWebServicesKey(UserSecurityID) THEN
         ERROR(GETLASTERRORTEXT);
     END;
 
-    [Internal]
     PROCEDURE GetWebServicesKey@4(UserSecurityID@1000 : GUID) Key : Text[80];
     VAR
       ExpiryDate@1001 : DateTime;
@@ -87,13 +79,11 @@
         Key := FORMAT(GETLASTERRORTEXT,80);
     END;
 
-    [Internal]
     PROCEDURE IsAzure@5() Ok : Boolean;
     BEGIN
       Ok := UserAccountHelper.IsAzure;
     END;
 
-    [Internal]
     PROCEDURE GetWebServiceExpiryDate@6(UserSecurityID@1000 : GUID) ExpiryDate : DateTime;
     VAR
       Key@1001 : Text[80];
@@ -102,7 +92,6 @@
         ExpiryDate := CURRENTDATETIME;
     END;
 
-    [Internal]
     PROCEDURE GetACSStatus@7(UserSecurityID@1001 : GUID) ACSStatus : Integer;
     VAR
       ACSStatusOption@1000 : 'Disabled,Pending,Registered,Unknown';
@@ -180,7 +169,6 @@
       IsValid := ValidateKeyStrength(AuthKey);
     END;
 
-    [Internal]
     PROCEDURE GetMaskedNavPassword@15(UserSecurityID@1000 : GUID) MaskedPassword : Text[80];
     BEGIN
       IF UserAccountHelper.IsPasswordSet(UserSecurityID) THEN
@@ -189,25 +177,21 @@
         MaskedPassword := '';
     END;
 
-    [Internal]
     PROCEDURE IsWindowsAuthentication@16() Ok : Boolean;
     BEGIN
       Ok := UserAccountHelper.IsWindowsAuthentication;
     END;
 
-    [Internal]
     PROCEDURE IsUserNamePasswordAuthentication@17() Ok : Boolean;
     BEGIN
       Ok := UserAccountHelper.IsUserNamePasswordAuthentication;
     END;
 
-    [Internal]
     PROCEDURE IsAccessControlServiceAuthentication@18() Ok : Boolean;
     BEGIN
       Ok := UserAccountHelper.IsAccessControlServiceAuthentication;
     END;
 
-    [Internal]
     PROCEDURE UserName@19(Sid@1000 : Text) : Text[208];
     BEGIN
       IF Sid = '' THEN
@@ -216,7 +200,6 @@
       EXIT(UserAccountHelper.UserName(Sid));
     END;
 
-    [Internal]
     PROCEDURE SetAuthenticationEmail@12(UserSecurityId@1000 : GUID;AuthenticationEmail@1001 : Text[250]);
     BEGIN
       CLEARLASTERROR;
@@ -224,7 +207,6 @@
         ERROR(GETLASTERRORTEXT);
     END;
 
-    [Internal]
     PROCEDURE GetAuthenticationStatus@21(UserSecurityId@1001 : GUID) O365AuthStatus : Integer;
     BEGIN
       O365AuthStatus := UserAccountHelper.GetAuthenticationStatus(UserSecurityId);
@@ -233,7 +215,7 @@
     [External]
     PROCEDURE GetAadTenantId@3() : Text;
     BEGIN
-      EXIT(UserAccountHelper.AadTenantId);
+      EXIT(TenantManagementHelper.GetAadTenantId);
     END;
 
     [External]

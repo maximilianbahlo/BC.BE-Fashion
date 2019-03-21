@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1261=rimd;
-    CaptionML=[DEU=Dynamics 365 for Sales-Verbindungseinrichtung;
-               ENU=Dynamics 365 for Sales Connection Setup];
+    CaptionML=[DEU=" Dynamics 365-Verbindungseinrichtung";
+               ENU=Dynamics 365 Connection Setup];
     SourceTable=Table5330;
     PageType=NavigatePage;
     SourceTableTemporary=Yes;
@@ -26,6 +26,7 @@
                    "Server Address" := CRMConnectionSetup."Server Address";
                    "User Name" := CRMConnectionSetup."User Name";
                  END;
+                 InitializeDefaultProxyVersion;
                  INSERT;
                  Step := Step::Start;
                  EnableControls;
@@ -175,8 +176,8 @@
                 GroupType=Group }
 
     { 24  ;2   ;Group     ;
-                CaptionML=[DEU=Willkommen bei der Dynamics 365 for Sales-Verbindungseinrichtung;
-                           ENU=Welcome to Dynamics 365 for Sales Connection Setup];
+                CaptionML=[DEU=Willkommen bei der Dynamics 365-Verbindungseinrichtung;
+                           ENU=Welcome to Dynamics 365 Connection Setup];
                 GroupType=Group }
 
     { 23  ;3   ;Group     ;
@@ -275,15 +276,15 @@
                             }
 
     { 26  ;3   ;Field     ;
-                CaptionML=[DEU=Sie müssen Ihren Verkäufern in Dynamics 365 for Sales die Sicherheitsrolle "Dynamics NAV-Produktverfügbarkeitsbenutzer" zuweisen.;
-                           ENU=You must assign the security role Dynamics NAV Product Availability User to your sales people in Dynamics 365 for Sales.];
+                CaptionML=[DEU=Sie müssen Ihren Verkäufern in Dynamics 365 for Sales die Sicherheitsrolle "Business Central-Produktverfügbarkeitsbenutzer" zuweisen.;
+                           ENU=You must assign the security role Business Central Product Availability User to your sales people in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite }
 
     { 30  ;3   ;Field     ;
                 Name=NAVODataUsername;
                 Lookup=Yes;
-                CaptionML=[DEU=Dynamics NAV OData-Webdienst-Benutzername;
-                           ENU=Dynamics NAV OData Web Service User Name];
+                CaptionML=[DEU=Business Central OData-Webdienste-Benutzername;
+                           ENU=Business Central OData Web Service User Name];
                 ApplicationArea=#Suite;
                 SourceExpr="Dynamics NAV OData Username";
                 Enabled=PublishItemAvailabilityServiceEnabled;
@@ -301,8 +302,8 @@
 
     { 14  ;3   ;Field     ;
                 Name=NAVODataAccesskey;
-                CaptionML=[DEU=Dynamics NAV OData-Webdienste-Zugriffsschlüssel;
-                           ENU=Dynamics NAV OData Web Service Access Key];
+                CaptionML=[DEU=Business Central OData-Webdienste-Zugriffsschlüssel;
+                           ENU=Business Central OData Web Service Access Key];
                 ApplicationArea=#Suite;
                 SourceExpr="Dynamics NAV OData Accesskey";
                 Enabled=PublishItemAvailabilityServiceEnabled;
@@ -323,6 +324,24 @@
                 ApplicationArea=#Suite;
                 SourceExpr=EnableCRMConnection;
                 Enabled=EnableCRMConnectionEnabled }
+
+    { 28  ;3   ;Field     ;
+                Name=SDKVersion;
+                AssistEdit=Yes;
+                CaptionML=[DEU=Dynamics 365 SDK-Version;
+                           ENU=Dynamics 365 SDK Version];
+                ApplicationArea=#Suite;
+                SourceExpr="Proxy Version";
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               TempStack@1000 : TEMPORARY Record 9160;
+                             BEGIN
+                               IF PAGE.RUNMODAL(PAGE::"SDK Version List",TempStack) = ACTION::LookupOK THEN BEGIN
+                                 "Proxy Version" := TempStack.StackOrder;
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                             END;
+                              }
 
     { 20  ;2   ;Group     ;
                 GroupType=Group;
@@ -474,7 +493,8 @@
       IF ImportSolution AND ImportCRMSolutionEnabled THEN BEGIN
         IF NOT PromptForCredentials(AdminEmail,AdminPassKey) THEN
           EXIT(FALSE);
-        CRMIntegrationManagement.ImportCRMSolution("Server Address","User Name",AdminEmail,AdminPassKey);
+        CRMIntegrationManagement.ImportCRMSolution(
+          "Server Address","User Name",AdminEmail,AdminPassKey,"Proxy Version");
       END;
       IF PublishItemAvailabilityService THEN
         CRMIntegrationManagement.SetupItemAvailabilityService;
@@ -556,6 +576,13 @@
     LOCAL PROCEDURE GetDomainFromEmail@5(Email@1000 : Text) : Text;
     BEGIN
       EXIT(DELSTR(Email,1,STRPOS(Email,'@')));
+    END;
+
+    LOCAL PROCEDURE InitializeDefaultProxyVersion@9();
+    VAR
+      CRMIntegrationManagement@1000 : Codeunit 5330;
+    BEGIN
+      VALIDATE("Proxy Version",CRMIntegrationManagement.GetLastProxyVersionItem);
     END;
 
     BEGIN

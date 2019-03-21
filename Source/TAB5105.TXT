@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                DimMgt.DeleteDefaultDim(DATABASE::"Customer Template",Code);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Debitorenvorlage;
                ENU=Customer Template];
     LookupPageID=Page5156;
@@ -123,7 +124,8 @@
       GenBusPostingGrp@1001 : Record 250;
       DimMgt@1000 : Codeunit 408;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@1(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@1(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
     BEGIN
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::"Customer Template",Code,FieldNumber,ShortcutDimCode);

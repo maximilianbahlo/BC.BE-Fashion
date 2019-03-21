@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1504=r;
+    ReplicateData=No;
     CaptionML=[DEU=Wert der Workflowtabellenrelation;
                ENU=Workflow Table Relation Value];
   }

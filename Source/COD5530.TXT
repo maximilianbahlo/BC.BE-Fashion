@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -895,7 +895,7 @@
       AssemblyHeader@1000 : Record 900;
       AssemblyLine@1001 : Record 901;
       ReqWkshTemplate@1004 : Record 244;
-      ProdForecastPage@1015 : Page 99000919;
+      DemandForecast@1015 : Page 99000919;
       PlanningWorksheet@1003 : Page 99000852;
       RecRef@1014 : RecordRef;
     BEGIN
@@ -1035,8 +1035,8 @@
         DATABASE::"Production Forecast Name":
           BEGIN
             RecRef.SETTABLE(ProdForecastName);
-            ProdForecastPage.SetProductionForecastName(ProdForecastName.Name);
-            ProdForecastPage.RUNMODAL;
+            DemandForecast.SetProductionForecastName(ProdForecastName.Name);
+            DemandForecast.RUNMODAL;
           END;
         DATABASE::"Requisition Line":
           BEGIN

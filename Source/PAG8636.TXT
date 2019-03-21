@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,8 +29,8 @@
                 SourceExpr="Old Value" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert in den Daten in Dynamics NAV an, dem der alte Wert zugeordnet werden soll. Normalerweise ist der Wert in einer bestehenden Optionsliste vorhanden.;
-                           ENU=Specifies the value in the data in Dynamics NAV to which you want to map the old value. Usually, the value is one that is in an existing option list.];
+                ToolTipML=[DEU=Gibt den Wert in den Daten in Business Central an, dem der alte Wert zugeordnet werden soll. Normalerweise ist der Wert in einer bestehenden Optionsliste vorhanden.;
+                           ENU=Specifies the value in the data in Business Central to which you want to map the old value. Usually, the value is one that is in an existing option list.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="New Value" }
 

@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     TableNo=220;
     Permissions=TableData 17=rimd;
     OnRun=VAR
-            PostDebit@1002 : Boolean;
             PreviousDate@1000 : Date;
             i@1001 : Integer;
           BEGIN
@@ -73,7 +72,7 @@
               REPEAT
                 Window.UPDATE(3,TempSubsidGLAcc."No.");
                 DimBufMgt.DeleteAllDimensions;
-                InitializeGLAccount(PostDebit);
+                InitializeGLAccount;
                 PreviousDate := 0D;
                 IF TempSubsidGLEntry.FINDSET THEN
                   REPEAT
@@ -97,7 +96,7 @@
                               DimBufMgt.GetDimensions(TempGLEntry."Entry No.",TempDimBufOut);
                               TempDimBufOut.SETRANGE("Entry No.",TempGLEntry."Entry No.");
                             END;
-                            CreateAndPostGenJnlLine(GenJnlLine,TempGLEntry,TempDimBufOut,PostDebit);
+                            CreateAndPostGenJnlLine(GenJnlLine,TempGLEntry,TempDimBufOut);
                           UNTIL TempGLEntry.NEXT = 0;
                       END;
                       TempGLEntry.RESET;
@@ -132,7 +131,7 @@
                       DimBufMgt.GetDimensions(TempGLEntry."Entry No.",TempDimBufOut);
                       TempDimBufOut.SETRANGE("Entry No.",TempGLEntry."Entry No.");
                     END;
-                    CreateAndPostGenJnlLine(GenJnlLine,TempGLEntry,TempDimBufOut,PostDebit);
+                    CreateAndPostGenJnlLine(GenJnlLine,TempGLEntry,TempDimBufOut);
                   UNTIL TempGLEntry.NEXT = 0;
               UNTIL TempSubsidGLAcc.NEXT = 0;
 
@@ -416,6 +415,7 @@
       TempSubsidGLEntry."Credit Amount" := NewGLEntry."Credit Amount";
       TempSubsidGLEntry."Add.-Currency Debit Amount" := NewGLEntry."Add.-Currency Debit Amount";
       TempSubsidGLEntry."Add.-Currency Credit Amount" := NewGLEntry."Add.-Currency Credit Amount";
+      OnBeforeInsertGLEntry(TempSubsidGLEntry,NewGLEntry);
       TempSubsidGLEntry.INSERT;
       EXIT(NextEntryNo);
     END;
@@ -497,7 +497,6 @@
         UNTIL TempSubsidGLEntry.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE ImportFromXML@7(FileName@1000 : Text);
     VAR
       Consolidation@1003 : XMLport 1;
@@ -525,7 +524,6 @@
       SelectAllImportedDimensions;
     END;
 
-    [Internal]
     PROCEDURE ExportToXML@8(FileName@1000 : Text);
     VAR
       Consolidation@1003 : XMLport 1;
@@ -1042,7 +1040,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateAndPostGenJnlLine@24(GenJnlLine@1000 : Record 81;VAR GLEntry@1001 : Record 17;VAR DimBuf@1002 : Record 360;PostDebit@1004 : Boolean);
+    LOCAL PROCEDURE CreateAndPostGenJnlLine@24(GenJnlLine@1000 : Record 81;VAR GLEntry@1001 : Record 17;VAR DimBuf@1002 : Record 360);
     VAR
       TempDimSetEntry2@1007 : TEMPORARY Record 480;
       DimValue@1012 : Record 349;
@@ -1055,19 +1053,16 @@
       OriginalTranslationMethod@1011 : Integer;
     BEGIN
       WITH GenJnlLine DO BEGIN
-        IF PostDebit THEN BEGIN
-          IF BusUnit."Data Source" = BusUnit."Data Source"::"Local Curr. (LCY)" THEN
-            AmountToPost := GLEntry."Debit Amount" - GLEntry."Credit Amount"
-          ELSE
-            AmountToPost := GLEntry."Add.-Currency Debit Amount" - GLEntry."Add.-Currency Credit Amount";
-          "Account No." := TempSubsidGLAcc."Consol. Debit Acc.";
-        END ELSE BEGIN
-          IF BusUnit."Data Source" = BusUnit."Data Source"::"Local Curr. (LCY)" THEN
-            AmountToPost := -GLEntry."Credit Amount" + GLEntry."Debit Amount"
-          ELSE
-            AmountToPost := -GLEntry."Add.-Currency Credit Amount" + GLEntry."Add.-Currency Debit Amount";
+        IF BusUnit."Data Source" = BusUnit."Data Source"::"Local Curr. (LCY)" THEN
+          AmountToPost := GLEntry."Debit Amount" - GLEntry."Credit Amount"
+        ELSE
+          AmountToPost := GLEntry."Add.-Currency Debit Amount" - GLEntry."Add.-Currency Credit Amount";
+
+        IF AmountToPost > 0 THEN
+          "Account No." := TempSubsidGLAcc."Consol. Debit Acc."
+        ELSE
           "Account No." := TempSubsidGLAcc."Consol. Credit Acc.";
-        END;
+
         IF "Account No." = '' THEN
           "Account No." := TempSubsidGLAcc."No.";
         IF AmountToPost = 0 THEN
@@ -1373,15 +1368,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE InitializeGLAccount@43(VAR PostDebit@1000 : Boolean);
+    LOCAL PROCEDURE InitializeGLAccount@43();
     BEGIN
       TestGLAccounts;
-      TempSubsidGLAcc.CALCFIELDS(
-        "Debit Amount","Credit Amount","Add.-Currency Debit Amount","Add.-Currency Credit Amount");
-      IF BusUnit."Data Source" = BusUnit."Data Source"::"Local Curr. (LCY)" THEN
-        PostDebit := TempSubsidGLAcc."Debit Amount" > TempSubsidGLAcc."Credit Amount"
-      ELSE
-        PostDebit := TempSubsidGLAcc."Add.-Currency Debit Amount" > TempSubsidGLAcc."Add.-Currency Credit Amount";
       TempGLEntry.RESET;
       TempGLEntry.DELETEALL;
       TempSubsidGLEntry.SETRANGE("G/L Account No.",TempSubsidGLAcc."No.");
@@ -1389,6 +1378,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeGenJnlPostLine@38(VAR GenJnlLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertGLEntry@39(VAR SubsidGLEntry@1000 : Record 17;GLEntry@1001 : Record 17);
     BEGIN
     END;
 

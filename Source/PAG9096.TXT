@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
                            ENU=Quotes];
                 ToolTipML=[DEU=Gibt die Anzahl der Anfragen an, die für den Kreditor vorhanden sind.;
                            ENU=Specifies the number of quotes that exist for the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Quotes";
                 DrillDownPageID=Purchase Quotes }
 
@@ -60,7 +60,7 @@
                            ENU=Blanket Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Rahmenaufträge an.;
                            ENU=Specifies the number of blanket orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Blanket Orders";
                 DrillDownPageID=Blanket Purchase Orders }
 
@@ -69,7 +69,7 @@
                            ENU=Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Bestellungen an, die für den Kreditor vorhanden sind.;
                            ENU=Specifies the number of posted orders that exist for the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Orders";
                 DrillDownPageID=Purchase Order List }
 
@@ -87,7 +87,7 @@
                            ENU=Return Orders];
                 ToolTipML=[DEU=Gibt an, wie viele Reklamationen für den Debitor registriert wurden, wenn der Debitor als Zahlungsempfänger auftritt.;
                            ENU=Specifies how many return orders have been registered for the customer when the customer acts as the pay-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Pay-to No. of Return Orders";
                 DrillDownPageID=Purchase Return Order List }
 
@@ -105,7 +105,7 @@
                            ENU=Pstd. Return Shipments];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Rücklieferungen an, die für den Kreditor vorhanden sind.;
                            ENU=Specifies the number of posted return shipments that exist for the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Pay-to No. of Pstd. Return S." }
 
     { 16  ;2   ;Field     ;
@@ -113,7 +113,7 @@
                            ENU=Pstd. Receipts];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Lieferungen an, die für den Kreditor vorhanden sind.;
                            ENU=Specifies the number of posted receipts that exist for the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Pstd. Receipts" }
 
     { 18  ;2   ;Field     ;
@@ -142,7 +142,7 @@
                            ENU=Quotes];
                 ToolTipML=[DEU=Gibt die Anzahl der Anfragen an, die für den Kreditor vorhanden sind.;
                            ENU=Specifies the number of quotes that exist for the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Quotes";
                 DrillDownPageID=Purchase Quotes }
 
@@ -152,7 +152,7 @@
                            ENU=Blanket Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Rahmenaufträge an.;
                            ENU=Specifies the number of blanket orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Blanket Orders";
                 DrillDownPageID=Blanket Purchase Orders }
 
@@ -162,7 +162,7 @@
                            ENU=Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Bestellungen an, die für den Debitor vorhanden sind.;
                            ENU=Specifies the number of posted orders that exist for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Orders";
                 DrillDownPageID=Purchase Order List }
 
@@ -182,7 +182,7 @@
                            ENU=Return Orders];
                 ToolTipML=[DEU=Gibt an, wie viele Reklamationen für den Debitor registriert wurden, wenn der Debitor als Zahlungsempfänger auftritt.;
                            ENU=Specifies how many return orders have been registered for the customer when the customer acts as the pay-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Pay-to No. of Return Orders";
                 DrillDownPageID=Purchase Return Order List }
 
@@ -202,7 +202,7 @@
                            ENU=Pstd. Return Shipments];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Rücklieferungen an, die für den Kreditor vorhanden sind.;
                            ENU=Specifies the number of posted return shipments that exist for the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Pay-to No. of Pstd. Return S." }
 
     { 7   ;2   ;Field     ;
@@ -211,7 +211,7 @@
                            ENU=Pstd. Receipts];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Lieferungen an, die für den Kreditor vorhanden sind.;
                            ENU=Specifies the number of posted receipts that exist for the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Pay-to No. of Pstd. Receipts" }
 
     { 5   ;2   ;Field     ;

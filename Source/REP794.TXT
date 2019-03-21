@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikelpreise justieren;
                ENU=Adjust Item Costs/Prices];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   RoundingMethod.SETRANGE(Code,RoundingMethod.Code);
@@ -18,6 +19,7 @@
                     FilteredItem.COPYFILTERS(Item);
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -174,7 +176,7 @@
                              ENU=Specifies which card is to be adjusted.];
                   OptionCaptionML=[DEU=Artikelkarte,Lagerhaltungsdatenkarte;
                                    ENU=Item Card,Stockkeeping Unit Card];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=AdjustCard;
                   OnValidate=BEGIN
                                UpdateEnabled;
@@ -189,7 +191,7 @@
                              ENU=Specifies which field should be adjusted.];
                   OptionCaptionML=[DEU=VK-Preis,Gewinn %,Indirekte Kosten %,Direkte Kosten (neueste),Einstandspreis (fest);
                                    ENU=Unit Price,Profit %,Indirect Cost %,Last Direct Cost,Standard Cost];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Selection;
                   OnValidate=BEGIN
                                IF Selection = Selection::"Indirect Cost %" THEN
@@ -207,7 +209,7 @@
                              ENU=Adjustment Factor];
                   ToolTipML=[DEU=Gibt einen Korrekturfaktor an, mit dem die Beträge, die Sie kopieren möchten, multipliziert werden. Durch die Eingabe eines Korrekturfaktors können Sie die Beträge erhöhen oder verringern.;
                              ENU=Specifies an adjustment factor to multiply the amounts that you want to copy. By entering an adjustment factor, you can increase or decrease the amounts.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   DecimalPlaces=0:5;
                   SourceExpr=AdjFactor;
                   MinValue=0 }
@@ -218,7 +220,7 @@
                              ENU=Rounding Method];
                   ToolTipML=[DEU=Gibt einen Code für die Rundungsmethode an, die auf Kosten oder Preise angewendet werden soll, die Sie regulieren.;
                              ENU=Specifies a code for the rounding method that you want to apply to costs or prices that you adjust.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=RoundingMethod.Code;
                   TableRelation="Rounding Method" }
 

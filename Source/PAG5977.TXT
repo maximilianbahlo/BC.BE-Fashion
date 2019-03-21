@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Gebuchte Servicerechnungen;
                ENU=Posted Service Invoices];
+    ApplicationArea=#Service;
     SourceTable=Table5992;
     PageType=List;
+    UsageCategory=History;
     CardPageID=Posted Service Invoice;
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
@@ -57,7 +59,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Service;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Service Invoice Header),
                                   No.=FIELD(No.),
@@ -117,7 +119,7 @@
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -152,6 +154,13 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Service;
                 SourceExpr="No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Auftrags an.;
+                           ENU=Specifies the number of the related order.];
+                ApplicationArea=#Service;
+                SourceExpr="Order No.";
+                Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf der Rechnung gehören.;

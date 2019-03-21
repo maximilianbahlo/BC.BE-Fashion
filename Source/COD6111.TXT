@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
       InternalVendorNotSetErr@1002 : TextConst 'DEU=Interner Kreditor ist nicht festgelegt. Erstellen Sie ihn zuerst.;ENU=Internal Vendor is not set. Create it first.';
       GenJournalLineIsSet@1005 : Boolean;
       InternalGenJournalLineNotSetErr@1006 : TextConst 'DEU=Interne Fibu Buch.-Blattzeile ist nicht festgelegt. Erstellen Sie sie zuerst.;ENU=Internal Gen. Journal Line is not set. Create it first.';
+      InternalVendorPostingSetupNotSetErr@1007 : TextConst 'DEU=Die interne Kreditorenbuchungsmatrix-Einrichtung ist nicht festgelegt. Erstellen Sie sie zuerst.;ENU=Internal Vendor Posting Setup is not set. Create it first.';
 
     [Integration(TRUE)]
     LOCAL PROCEDURE OnMigrateVendor@1(RecordIdToMigrate@1000 : RecordID);
@@ -125,6 +126,56 @@
         DataMigrationFacadeHelper.CreateDimensionSetId(GlobalGenJournalLine."Dimension Set ID",
           DimensionCode,DimensionDescription,
           DimensionValueCode,DimensionValueName));
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineDocumentType@42(DocumentTypeToSet@1000 : ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund');
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Document Type",DocumentTypeToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineBalAccountNo@50(BalAccountNoToSet@1000 : Code[20]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Bal. Account No.",BalAccountNoToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineSourceCode@57(SourceCodeToSet@1000 : Code[10]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Source Code",SourceCodeToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineExternalDocumentNo@66(ExternalDocumentNoToSet@1000 : Code[35]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("External Document No.",ExternalDocumentNoToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLinePaymentTerms@41(PaymentTermsCodeToSet@1000 : Code[10]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Payment Terms Code",PaymentTermsCodeToSet);
       GlobalGenJournalLine.MODIFY(TRUE);
     END;
 
@@ -345,6 +396,58 @@
     END;
 
     [External]
+    PROCEDURE SetGenBusPostingGroup@29(GenBusinessPostingCode@1000 : Code[20]) : Boolean;
+    VAR
+      GenBusinessPostingGroup@1001 : Record 250;
+    BEGIN
+      IF NOT VendorIsSet THEN
+        ERROR(InternalVendorNotSetErr);
+
+      IF NOT GenBusinessPostingGroup.GET(GenBusinessPostingCode) THEN
+        EXIT;
+
+      GlobalVendor.VALIDATE("Gen. Bus. Posting Group",GenBusinessPostingCode);
+
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetEmail@38(Email@1000 : Text[80]);
+    BEGIN
+      IF NOT VendorIsSet THEN
+        ERROR(InternalVendorNotSetErr);
+
+      GlobalVendor.VALIDATE("E-Mail",Email);
+    END;
+
+    [External]
+    PROCEDURE SetName2@58(Name2@1000 : Text[50]);
+    BEGIN
+      IF NOT VendorIsSet THEN
+        ERROR(InternalVendorNotSetErr);
+
+      GlobalVendor.VALIDATE("Name 2",Name2);
+    END;
+
+    [External]
+    PROCEDURE SetTaxLiable@59(TaxLiable@1000 : Boolean);
+    BEGIN
+      IF NOT VendorIsSet THEN
+        ERROR(InternalVendorNotSetErr);
+
+      GlobalVendor.VALIDATE("Tax Liable",TaxLiable);
+    END;
+
+    [External]
+    PROCEDURE SetTaxAreaCode@44(TaxAreaCodeToSet@1000 : Code[20]);
+    BEGIN
+      IF NOT VendorIsSet THEN
+        ERROR(InternalVendorNotSetErr);
+
+      GlobalVendor.VALIDATE("Tax Area Code",TaxAreaCodeToSet);
+    END;
+
+    [External]
     PROCEDURE DoesVendorExist@52(VendorNo@1000 : Code[20]) : Boolean;
     VAR
       Vendor@1001 : Record 23;
@@ -410,6 +513,12 @@
     END;
 
     [External]
+    PROCEDURE CreateTaxAreaIfNeeded@65(TaxAreaCodeToSet@1000 : Code[20];TaxDescriptionToSet@1003 : Text[50]) : Code[20];
+    BEGIN
+      EXIT(DataMigrationFacadeHelper.CreateTaxAreaIfNeeded(TaxAreaCodeToSet,TaxDescriptionToSet));
+    END;
+
+    [External]
     PROCEDURE DoesPostCodeExist@30(CodeToSearch@1002 : Code[20];CityToSearch@1001 : Text[30]) : Boolean;
     BEGIN
       EXIT(DataMigrationFacadeHelper.DoesPostCodeExist(CodeToSearch,CityToSearch));
@@ -448,6 +557,158 @@
     [Integration(TRUE)]
     LOCAL PROCEDURE OnMigrateVendorTransactions@99(RecordIdToMigrate@1001 : RecordID;ChartOfAccountsMigrated@1000 : Boolean);
     BEGIN
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupAccounts@34(VendorPostingGroupCode@1002 : Code[20];PayablesAccount@1001 : Code[20];ServiceChargeAcc@1003 : Code[20];PaymentDiscDebitAcc@1004 : Code[20];InvoiceRoundingAccount@1005 : Code[20];DebitCurrApplnRndgAcc@1008 : Code[20];CreditCurrApplnRndgAcc@1009 : Code[20];DebitRoundingAccount@1010 : Code[20];CreditRoundingAccount@1011 : Code[20];PaymentDiscCreditAcc@1012 : Code[20];PaymentToleranceDebitAcc@1013 : Code[20];PaymentToleranceCreditAcc@1014 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        EXIT;
+
+      VendorPostingGroup.VALIDATE("Payables Account",PayablesAccount);
+      VendorPostingGroup.VALIDATE("Service Charge Acc.",ServiceChargeAcc);
+      VendorPostingGroup.VALIDATE("Payment Disc. Debit Acc.",PaymentDiscDebitAcc);
+      VendorPostingGroup.VALIDATE("Invoice Rounding Account",InvoiceRoundingAccount);
+      VendorPostingGroup.VALIDATE("Debit Curr. Appln. Rndg. Acc.",DebitCurrApplnRndgAcc);
+      VendorPostingGroup.VALIDATE("Credit Curr. Appln. Rndg. Acc.",CreditCurrApplnRndgAcc);
+      VendorPostingGroup.VALIDATE("Debit Rounding Account",DebitRoundingAccount);
+      VendorPostingGroup.VALIDATE("Credit Rounding Account",CreditRoundingAccount);
+      VendorPostingGroup.VALIDATE("Payment Disc. Credit Acc.",PaymentDiscCreditAcc);
+      VendorPostingGroup.VALIDATE("Payment Tolerance Debit Acc.",PaymentToleranceDebitAcc);
+      VendorPostingGroup.VALIDATE("Payment Tolerance Credit Acc.",PaymentToleranceCreditAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupServiceChargeAcc@39(VendorPostingGroupCode@1002 : Code[20];ServiceChargeAcc@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Service Charge Acc.",ServiceChargeAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupPaymentDiscDebitAcc@55(VendorPostingGroupCode@1002 : Code[20];PaymentDiscDebitAcc@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Payment Disc. Debit Acc.",PaymentDiscDebitAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupInvoiceRoundingAccount@54(VendorPostingGroupCode@1002 : Code[20];InvoiceRoundingAccount@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Invoice Rounding Account",InvoiceRoundingAccount);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupDebitCurrApplnRndgAcc@53(VendorPostingGroupCode@1002 : Code[20];DebitCurrApplnRndgAcc@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Debit Curr. Appln. Rndg. Acc.",DebitCurrApplnRndgAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupCreditCurrApplnRndgAcc@51(VendorPostingGroupCode@1002 : Code[20];CreditCurrApplnRndgAcc@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Credit Curr. Appln. Rndg. Acc.",CreditCurrApplnRndgAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupDebitRoundingAccount@49(VendorPostingGroupCode@1002 : Code[20];DebitRoundingAccount@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Debit Rounding Account",DebitRoundingAccount);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupCreditRoundingAccount@48(VendorPostingGroupCode@1002 : Code[20];CreditRoundingAccount@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Credit Rounding Account",CreditRoundingAccount);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupPaymentDiscCreditAcc@47(VendorPostingGroupCode@1002 : Code[20];PaymentDiscCreditAcc@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Payment Disc. Credit Acc.",PaymentDiscCreditAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupPaymentToleranceDebitAcc@46(VendorPostingGroupCode@1002 : Code[20];PaymentToleranceDebitAcc@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Payment Tolerance Debit Acc.",PaymentToleranceDebitAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorPostingGroupPaymentToleranceCreditAcc@45(VendorPostingGroupCode@1002 : Code[20];PaymentToleranceCreditAcc@1001 : Code[20]);
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      IF NOT VendorPostingGroup.GET(VendorPostingGroupCode) THEN
+        ERROR(InternalVendorPostingSetupNotSetErr);
+
+      VendorPostingGroup.VALIDATE("Payment Tolerance Credit Acc.",PaymentToleranceCreditAcc);
+      VendorPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetVendorAlternativeContact@56(NameToSet@1003 : Text[50];AddressToSet@1004 : Text[50];Address2ToSet@1005 : Text[50];PostCodeToSet@1006 : Code[20];CityToSet@1007 : Text[30];CountryToSet@1012 : Code[10];EmailToset@1008 : Text[80];PhoneNoToSet@1009 : Text[30];FaxToSet@1010 : Text[30];MobileNoToSet@1011 : Text[30]);
+    BEGIN
+      IF NOT VendorIsSet THEN
+        ERROR(InternalVendorNotSetErr);
+
+      DataMigrationFacadeHelper.SetAlternativeContact(NameToSet,AddressToSet,Address2ToSet,PostCodeToSet,CityToSet,CountryToSet,
+        EmailToset,PhoneNoToSet,FaxToSet,MobileNoToSet,DATABASE::Vendor,GlobalVendor."No.");
     END;
 
     BEGIN

@@ -1,10 +1,10 @@
-﻿OBJECT Codeunit 1247 Process Gen. Journal Lines
+﻿OBJECT Codeunit 1247 Process Gen. Journal  Lines
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
     VAR
       ProgressWindowMsg@1000 : TextConst 'DEU=Warten Sie, bis der Vorgang abgeschlossen ist.;ENU=Please wait while the operation is being completed.';
 
-    [Internal]
     PROCEDURE ImportBankStatement@700(GenJnlLine@1004 : Record 81);
     VAR
       GenJnlBatch@1005 : Record 232;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -383,6 +383,7 @@
       EXIT(Totals);
     END;
 
+    [External]
     PROCEDURE CalculateShipToBillToOptions@13(VAR ShipToOptions@1002 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';VAR BillToOptions@1001 : 'Default (Customer),Another Customer';SalesHeader@1000 : Record 36);
     VAR
       ShipToNameEqualsSellToName@1003 : Boolean;

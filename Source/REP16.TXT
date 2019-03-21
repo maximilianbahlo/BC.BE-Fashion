@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Konsolidierungseliminierungen;
                ENU=G/L Consolidation Eliminations];
+    ApplicationArea=#Suite;
     OnPreReport=BEGIN
                   GLFilter := "G/L Account".GETFILTERS;
                   IF ConsolidStartDate = 0D THEN
@@ -32,6 +33,7 @@
                   GenJnlBatch.GET("Gen. Journal Line"."Journal Template Name","Gen. Journal Line"."Journal Batch Name");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

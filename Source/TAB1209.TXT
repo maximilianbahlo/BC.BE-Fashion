@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
                "Re-exported By" := USERID;
              END;
 
-    CaptionML=[DEU=Verlauf erneuter Export Kreditübertragungen;
+    CaptionML=[DEU=Verlauf erneuter Export Überweisungen;
                ENU=Credit Trans Re-export History];
   }
   FIELDS
@@ -23,7 +23,7 @@
                                                               ENU=No.] }
     { 2   ;   ;Credit Transfer Register No.;Integer;
                                                    TableRelation="Credit Transfer Register";
-                                                   CaptionML=[DEU=Kreditübertragungsjournalnr.;
+                                                   CaptionML=[DEU=Überweisungsjournalnr.;
                                                               ENU=Credit Transfer Register No.] }
     { 3   ;   ;Re-export Date      ;DateTime      ;CaptionML=[DEU=Datum des erneuten Exports;
                                                               ENU=Re-export Date] }

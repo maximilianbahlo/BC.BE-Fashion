@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Servicegebiete;
                ENU=Service Zones];
+    ApplicationArea=#Service;
     SourceTable=Table5957;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -25,7 +27,7 @@
                                  ENU=Resource Service Zones];
                       ToolTipML=[DEU=Die Zuweisung von Ressourcen zu Servicegebieten anzeigen. Wenn Sie einer Serviceaufgabe, die beim Debitor vor Ort ausgeführt werden soll, eine Ressource zuordnen, können Sie eine Ressource auswählen, die sich im Servicegebiet des Debitors befindet.;
                                  ENU=View the assignment of resources to service zones. When you allocate a resource to a service task that is to be performed at the customer site, you can select a resource that is located in the same service zone as the customer.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       RunObject=Page 6021;
                       RunPageView=SORTING(Service Zone Code);
                       RunPageLink=Service Zone Code=FIELD(Code);
@@ -43,13 +45,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für das Servicegebiet an.;
                            ENU=Specifies a code for the service zone.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Servicegebiets an.;
                            ENU=Specifies a description of the service zone.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

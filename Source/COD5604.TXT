@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,FA;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,9 +14,6 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusTriggerManagement@5483221 : Codeunit 5158001;
 
     [External]
     PROCEDURE CopyFromFAJnlLine@1(VAR FALedgEntry@1000 : Record 5601;FAJnlLine@1001 : Record 5621);
@@ -52,9 +49,6 @@
         "Journal Batch Name" := FAJnlLine."Journal Batch Name";
         "FA Posting Type" := FAJnlLine.ConvertToLedgEntry(FAJnlLine);
         "No. Series" := FAJnlLine."Posting No. Series";
-        // gbedv FA ------------------------------------------------- BEGIN
-        OPplusTriggerManagement.SetScrappingFromFAJLine(FALedgEntry,FAJnlLine);
-        // gbedv FA ------------------------------------------------- END
       END;
 
       OnAfterCopyFromFAJnlLine(FALedgEntry,FAJnlLine);
@@ -107,9 +101,6 @@
         "No. Series" := GenJnlLine."Posting No. Series";
         FAJnlLine."FA Posting Type" := GenJnlLine."FA Posting Type" - 1;
         "FA Posting Type" := FAJnlLine.ConvertToLedgEntry(FAJnlLine);
-        // gbedv FA ------------------------------------------------- BEGIN
-        OPplusTriggerManagement.SetScrappingFromGJLine(FALedgEntry,GenJnlLine);
-        // gbedv FA ------------------------------------------------- END
       END;
 
       OnAfterCopyFromGenJnlLine(FALedgEntry,GenJnlLine);
@@ -117,7 +108,11 @@
 
     [External]
     PROCEDURE CopyFromFACard@3(VAR FALedgEntry@1000 : Record 5601;VAR FA@1001 : Record 5600;VAR FADeprBook@1002 : Record 5612);
+    VAR
+      xFALedgerEntry@1003 : Record 5601;
     BEGIN
+      OnBeforeCopyFromFACard(FALedgEntry,FA,FADeprBook,xFALedgerEntry);
+
       WITH FALedgEntry DO BEGIN
         "FA Class Code" := FA."FA Class Code";
         "FA Subclass Code" := FA."FA Subclass Code";
@@ -140,7 +135,7 @@
         "Property Class (Custom 1)" := FADeprBook."Property Class (Custom 1)";
       END;
 
-      OnAfterCopyFromFACard(FALedgEntry,FA,FADeprBook);
+      OnAfterCopyFromFACard(FALedgEntry,FA,FADeprBook,xFALedgerEntry);
     END;
 
     [Integration]
@@ -154,20 +149,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopyFromFACard@6(VAR FALedgerEntry@1000 : Record 5601;FixedAsset@1001 : Record 5600;FADepreciationBook@1002 : Record 5612);
+    LOCAL PROCEDURE OnAfterCopyFromFACard@6(VAR FALedgerEntry@1000 : Record 5601;VAR FixedAsset@1001 : Record 5600;VAR FADepreciationBook@1002 : Record 5612;VAR xFALedgerEntry@1003 : Record 5601);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyFromFACard@7(VAR FALedgerEntry@1000 : Record 5601;VAR FixedAsset@1001 : Record 5600;VAR FADepreciationBook@1002 : Record 5612;VAR xFALedgerEntry@1003 : Record 5601);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

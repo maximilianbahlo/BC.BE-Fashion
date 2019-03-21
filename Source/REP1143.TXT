@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   IF ToCostBudgetName = '' THEN
-                    ERROR(STRSUBSTNO(Text000));
+                    ERROR(Text000);
 
                   IF CostType.FIND('-') THEN BEGIN
                     REPEAT
@@ -154,7 +154,7 @@
                              ENU=Specifies whether the budget entries are added from Excel to budget entries that are currently in cost accounting, or whether the entries are replaced in cost accounting with the budget entries from Excel.];
                   OptionCaptionML=[DEU=Posten ersetzen,Posten hinzufügen;
                                    ENU=Replace entries,Add entries];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ImportOption }
 
       { 1   ;2   ;Field     ;
@@ -162,7 +162,7 @@
                              ENU=Description];
                   ToolTipML=[DEU=Gibt die Beschreibung des Imports aus Excel an.;
                              ENU=Specifies the description of what you are importing from Excel.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=Description }
 
     }

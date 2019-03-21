@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -219,9 +219,21 @@
                                                    AutoFormatExpr="Currency Code" }
     { 86  ;   ;Applying Entry      ;Boolean       ;CaptionML=[DEU=Ausgleichsposten;
                                                               ENU=Applying Entry] }
+    { 87  ;   ;Reversed            ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Storniert;
+                                                              ENU=Reversed] }
+    { 88  ;   ;Reversed by Entry No.;Integer      ;TableRelation="Employee Ledger Entry";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Storniert durch Eintrag Nr.;
+                                                              ENU=Reversed by Entry No.];
+                                                   BlankZero=Yes }
+    { 89  ;   ;Reversed Entry No.  ;Integer       ;TableRelation="Employee Ledger Entry";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Stornierter Eintrag Nr.;
+                                                              ENU=Reversed Entry No.];
+                                                   BlankZero=Yes }
     { 170 ;   ;Creditor No.        ;Code20        ;CaptionML=[DEU=Gläubiger-Identifikationsnummer;
-                                                              ENU=Creditor No.];
-                                                   Numeric=Yes }
+                                                              ENU=Creditor No.] }
     { 171 ;   ;Payment Reference   ;Code50        ;OnValidate=BEGIN
                                                                 IF "Payment Reference" <> '' THEN
                                                                   TESTFIELD("Creditor No.");
@@ -350,13 +362,11 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCopyEmployeeLedgerEntryFromGenJnlLine@8(VAR EmployeeLedgerEntry@1000 : Record 5222;GenJournalLine@1001 : Record 81);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCopyEmplLedgerEntryFromCVLedgEntryBuffer@18(VAR EmployeeLedgerEntry@1000 : Record 5222;CVLedgerEntryBuffer@1001 : Record 382);
     BEGIN
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -275,13 +275,12 @@
                OnPreDataItem=BEGIN
                                SETRANGE("Posting Date",ConsolidStartDate,ConsolidEndDate);
 
-                               TempDimBufIn.SETRANGE("Table ID",DATABASE::"G/L Entry");
-
                                ReportedClosingDateError := FALSE;
                                GLEntryAddedToDataset := FALSE;
                              END;
 
                OnAfterGetRecord=VAR
+                                  TempDimBufIn@1003 : TEMPORARY Record 360;
                                   TableID@1000 : ARRAY [10] OF Integer;
                                   No@1001 : ARRAY [10] OF Code[20];
                                   CheckFinished@1002 : Boolean;
@@ -298,7 +297,6 @@
 
                                   IF TempSelectedDim.FINDFIRST THEN BEGIN
                                     DimSetEntry.SETRANGE("Dimension Set ID","Dimension Set ID");
-                                    TempDimBufIn.RESET;
                                     TempDimBufIn.DELETEALL;
                                     IF DimSetEntry.FINDSET THEN BEGIN
                                       REPEAT
@@ -337,13 +335,11 @@
                                       TableID[3] := DATABASE::Job;
                                       No[3] := "Job No.";
                                       CheckFinished := DimMgt.CheckDimBufferValuePosting(TempDimBufIn,TableID,No);
-                                      IF NOT CheckFinished THEN BEGIN
+                                      IF NOT CheckFinished THEN
                                         AddError(STRSUBSTNO(
                                             '%1 %2: %3',
                                             TABLECAPTION,"Entry No.",
                                             DimMgt.GetDimValuePostingErr));
-                                        TempDimBufIn.DELETE;
-                                      END;
                                     END;
                                   END;
                                   IF GLEntryAddedToDataset THEN
@@ -424,7 +420,7 @@
                              ENU=Copy Dimensions];
                   ToolTipML=[DEU=Gibt die Dimensionen an, die kopiert werden sollen.;
                              ENU=Specifies dimensions that are to be copied.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -461,7 +457,6 @@
       ConsolidDimVal@1023 : Record 349;
       TempConsolidDim@1024 : TEMPORARY Record 348;
       TempConsolidDimVal@1025 : TEMPORARY Record 349;
-      TempDimBufIn@1026 : TEMPORARY Record 360;
       DimSetEntry@1000 : Record 480;
       DimSelectionBuf@1030 : Record 368;
       DimMgt@1031 : Codeunit 408;

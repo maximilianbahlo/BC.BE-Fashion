@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Überfällige Genehmigungsbenachrichtigungen senden;
                ENU=Send Overdue Approval Notifications];
+    ApplicationArea=#Suite;
     ProcessingOnly=Yes;
     OnPreReport=VAR
                   ApprovalsMgmt@1001 : Codeunit 1535;
@@ -21,6 +22,7 @@
                 END;
 
     UseRequestPage=No;
+    UsageCategory=Tasks;
   }
   DATASET
   {

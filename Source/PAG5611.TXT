@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=AfA-Buch Übersicht;
-               ENU=Depreciation Book List];
+    CaptionML=[DEU=AfA-Bücher;
+               ENU=Depreciation Books];
+    ApplicationArea=#FixedAssets;
     SourceTable=Table5611;
     PageType=List;
+    UsageCategory=Administration;
     CardPageID=Depreciation Book Card;
     ActionList=ACTIONS
     {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -111,21 +111,21 @@
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
                            ENU=Specifies the number of the related job.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
                            ENU=Specifies the number of the related job task.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Buchungsblattzeile an, die in der Tabelle "Projektplanungszeile" aus dieser Zeile erstellt wird.;
                            ENU=Specifies the type of journal line that is created in the Job Planning Line table from this line.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Line Type";
                 Visible=FALSE }
 

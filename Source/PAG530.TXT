@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -96,7 +96,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -123,14 +123,14 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Buchungsart an, wenn Feld "Kontoart" den Eintrag "Anlage" enthält.;
                            ENU=Specifies the posting type, if Account Type field contains Fixed Asset.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das der Posten gebucht wird, wenn Sie im Feld "Art" für diesen Posten "Anlage" ausgewählt haben.;
                            ENU=Specifies the code for the depreciation book to which the line will be posted if you have selected Fixed Asset in the Type field for this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Depreciation Book Code";
                 Visible=FALSE }
 
@@ -149,7 +149,7 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
                            ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
@@ -162,21 +162,21 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
                            ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
                            ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource in der Mandantenwährung an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
                            ENU=Specifies the price, in LCY, of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price (LCY)";
                 Visible=FALSE }
 
@@ -189,7 +189,7 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Nettobetrag (inkl. MwSt.) für diese Zeile an.;
                            ENU=Specifies the net amount, including VAT, for this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amount Including VAT";
                 Visible=FALSE }
 
@@ -202,35 +202,35 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Artikel auf der Zeile gewährt wird.;
                            ENU=Specifies the discount amount that is granted for the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Discount Amount";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Rechnungszeile bei der Berechnung des Rechnungsrabatts berücksichtigt wird.;
                            ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamt-Rechnungsrabattbetrag an, der für die Zeile berechnet wurde.;
                            ENU=Specifies the total calculated invoice discount amount for the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inv. Discount Amount";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
                            ENU=Specifies the number of the item ledger entry that the document or journal line is applied to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Appl.-to Item Entry";
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
                            ENU=Specifies the number of the related job.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
@@ -244,28 +244,28 @@
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Versicherungsnummer der Gutschriftenzeile an.;
                            ENU=Specifies the insurance number on the purchase credit memo line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Insurance No.";
                 Visible=FALSE }
 
     { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob bis zum Anlagedatum der Zeile AfA berechnet wurde.;
                            ENU=Specifies if depreciation was calculated until the FA posting date of the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. until FA Posting Date";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob bei der Buchung dieser Zeile bereits eine Abschreibung der zusätzlichen Anschaffungskosten erfolgte, die sich proportional zu dem Betrag verhält, um den die Anlage bereits abgeschrieben wurde.;
                            ENU=Specifies if, when this line was posted, the additional acquisition cost posted on the line was depreciated in proportion to the amount by which the fixed asset had already been depreciated.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. Acquisition Cost";
                 Visible=FALSE }
 
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer einer Anlage mit aktiviertem Kontrollkästchen "Plananlage" an. Wenn Sie das Buch.-Blatt oder die Belegzeile buchen, wird ein zusätzlicher Posten für die budgetierte Anlage erstellt, bei der der Betrag das umgekehrte Vorzeichen hat.;
                            ENU=Specifies the number of a fixed asset with the Budgeted Asset check box selected. When you post the journal or document line, an additional entry is created for the budgeted fixed asset where the amount has the opposite sign.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Budgeted FA No.";
                 Visible=FALSE }
 

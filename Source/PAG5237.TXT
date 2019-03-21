@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 5222=m;
     CaptionML=[DEU=Mitarbeiterposten;
                ENU=Employee Ledger Entries];
+    ApplicationArea=#BasicHR;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5222;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 22      ;0   ;ActionContainer;
@@ -43,7 +45,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, z. B. einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -132,6 +134,54 @@
                                  EmplEntryApplyPostedEntries@1000 : Codeunit 224;
                                BEGIN
                                  EmplEntryApplyPostedEntries.UnApplyEmplLedgEntry("Entry No.");
+                               END;
+                                }
+      { 35      ;2   ;Action    ;
+                      Name=CreatePayment;
+                      CaptionML=[DEU=Zahlung erstellen;
+                                 ENU=Create Payment];
+                      ToolTipML=[DEU=Ein Zahlungs-Buch.-Blatt auf Grundlage der ausgewählten Posten erstellen.;
+                                 ENU=Create a payment journal based on the selected entries.];
+                      ApplicationArea=#BasicHR;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SuggestVendorPayments;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EmployeeLedgerEntry@1000 : Record 5222;
+                                 GenJournalBatch@1001 : Record 232;
+                                 GenJnlManagement@1002 : Codeunit 230;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(EmployeeLedgerEntry);
+                                 IF CreateEmployeePayment.RUNMODAL = ACTION::OK THEN BEGIN
+                                   CreateEmployeePayment.MakeGenJnlLines(EmployeeLedgerEntry);
+                                   GetBatchRecord(GenJournalBatch);
+                                   GenJnlManagement.TemplateSelectionFromBatch(GenJournalBatch);
+                                   CLEAR(CreateEmployeePayment);
+                                 END ELSE
+                                   CLEAR(CreateEmployeePayment);
+                               END;
+                                }
+      { 37      ;2   ;Action    ;
+                      Name=ReverseTransaction;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Transaktion stornieren;
+                                 ENU=Reverse Transaction];
+                      ToolTipML=[DEU=Stornieren Sie einen fehlerhaften Mitarbeiter-Sachkontoeintrag.;
+                                 ENU=Reverse an erroneous employee ledger entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ReverseRegister;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 ReversalEntry@1000 : Record 179;
+                               BEGIN
+                                 CLEAR(ReversalEntry);
+                                 IF Reversed THEN
+                                   ReversalEntry.AlreadyReversedEntry(TABLECAPTION,"Entry No.");
+                                 IF "Journal Batch Name" = '' THEN
+                                   ReversalEntry.TestFieldError;
+                                 TESTFIELD("Transaction No.");
+                                 ReversalEntry.ReverseTransaction("Transaction No.");
                                END;
                                 }
     }
@@ -279,14 +329,8 @@
                            ENU=Specifies that the entry was created as a result of exporting a payment journal line.];
                 ApplicationArea=#BasicHR;
                 SourceExpr="Exported to Payment File";
-                Visible=FALSE }
-
-    { 35  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Gläubiger an, der den Mitarbeiterbeleg gesendet hat.;
-                           ENU=Specifies the creditor who sent the employee document.];
-                ApplicationArea=#BasicHR;
-                SourceExpr="Creditor No.";
-                Visible=FALSE }
+                Visible=FALSE;
+                Editable=TRUE }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahlung für den Mitarbeiter an.;
@@ -305,6 +349,26 @@
   }
   CODE
   {
+    VAR
+      CreateEmployeePayment@1000 : Page 1191;
+
+    LOCAL PROCEDURE GetBatchRecord@1(VAR GenJournalBatch@1002 : Record 232);
+    VAR
+      GenJournalTemplate@1001 : Record 80;
+      JournalTemplateName@1000 : Code[10];
+      JournalBatchName@1003 : Code[10];
+    BEGIN
+      GenJournalTemplate.RESET;
+      GenJournalTemplate.SETRANGE(Type,GenJournalTemplate.Type::Payments);
+      GenJournalTemplate.SETRANGE(Recurring,FALSE);
+      IF GenJournalTemplate.FINDFIRST THEN
+        JournalTemplateName := GenJournalTemplate.Name;
+
+      JournalBatchName := CreateEmployeePayment.GetBatchNumber;
+
+      GenJournalTemplate.GET(JournalTemplateName);
+      GenJournalBatch.GET(JournalTemplateName,JournalBatchName);
+    END;
 
     BEGIN
     END.

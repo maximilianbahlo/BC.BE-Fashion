@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -734,7 +734,6 @@
       E011Err@1011 : TextConst '@@@="%1=Bal. VAT Amount field caption;%2=Bal. VAT Base Amount field caption;%3=Amount field caption";DEU=%1 + %2 muss -%3 sein.;ENU=%1 + %2 must be -%3.';
       E012Err@1012 : TextConst '@@@="%1=Sales/Purch. (LCY) field caption;%2=Amount field caption";DEU=%1 muss ein anderes Vorzeichen als %2 haben.;ENU=%1 must have a different sign than %2.';
       E013Err@1013 : TextConst '@@@="%1=Posting Date field caption";DEU=%1 darf nur ein Ultimodatum für Sachposten sein.;ENU=%1 must only be a closing date for G/L entries.';
-      E014Err@1014 : TextConst '@@@="%1=Posting Date format";DEU=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=%1 is not within your allowed range of posting dates.';
       E015Err@1015 : TextConst 'DEU=Die Zeilen sind nicht nach dem Buchungsdatum sortiert, da sie nicht in dieser Reihenfolge eingegeben wurden.;ENU=The lines are not listed according to Posting Date because they were not entered in that order.';
       E016Err@1016 : TextConst 'DEU=Es besteht eine Lücke in der Nr.-Serie.;ENU=There is a gap in the number series.';
       E017Err@1017 : TextConst '@@@="%1=Account Type field caption;%2=Bal. Account Type field caption";DEU=%1 oder %2 muss Sach- oder Bankkonto sein.;ENU=%1 or %2 must be G/L Account or Bank Account.';
@@ -842,8 +841,6 @@
       CompanyInformation@1113 : Record 79;
       CurrExchRate@1112 : Record 330;
       GenJnlLineFilter@1110 : Text;
-      AllowPostingFrom@1109 : Date;
-      AllowPostingTo@1108 : Date;
       AllowFAPostingFrom@1107 : Date;
       AllowFAPostingTo@1106 : Date;
       LastDate@1105 : Date;
@@ -2075,7 +2072,7 @@
 
         IF "Document No." = '' THEN BEGIN
           AddError(STRSUBSTNO(E002Err,FIELDCAPTION("Document No.")));
-          ERROR(STRSUBSTNO(E002Err,FIELDCAPTION("Document No.")));
+          ERROR(E002Err,FIELDCAPTION("Document No."));
         END;
         IF "Gen. Journal Batch"."No. Series" <> '' THEN BEGIN
           IF (LastEntrdDocNo <> '') AND
@@ -2359,6 +2356,8 @@
     END;
 
     LOCAL PROCEDURE CheckNonZeroPostingDate@57(VAR GenJournalLine@1000 : Record 81);
+    VAR
+      UserSetupManagement@1001 : Codeunit 5700;
     BEGIN
       WITH GenJournalLine DO BEGIN
         IF "Posting Date" <> NORMALDATE("Posting Date") THEN
@@ -2369,23 +2368,7 @@
               STRSUBSTNO(
                 E013Err,FIELDCAPTION("Posting Date")));
 
-        IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-          IF USERID <> '' THEN
-            IF UserSetup.GET(USERID) THEN BEGIN
-              AllowPostingFrom := UserSetup."Allow Posting From";
-              AllowPostingTo := UserSetup."Allow Posting To";
-            END;
-          IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-            AllowPostingFrom := GLSetup."Allow Posting From";
-            AllowPostingTo := GLSetup."Allow Posting To";
-          END;
-          IF AllowPostingTo = 0D THEN
-            AllowPostingTo := DMY2DATE(31,12,9999);
-        END;
-        IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-          AddError(
-            STRSUBSTNO(
-              E014Err,FORMAT("Posting Date")));
+        UserSetupManagement.CheckAllowedPostingDate("Posting Date");
 
         IF "Gen. Journal Batch"."No. Series" <> '' THEN BEGIN
           IF NoSeries."Date Order" AND ("Posting Date" < LastEntrdDate) THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -139,6 +139,7 @@
           ProdOrderRoutingLine.UpdateDatetime;
           OnAfterTransferRoutingLine(ProdOrderLine,RoutingLine,ProdOrderRoutingLine);
           ProdOrderRoutingLine.INSERT;
+          OnAfterInsertProdRoutingLine(ProdOrderRoutingLine,ProdOrderLine);
           TransferTaskInfo(ProdOrderRoutingLine,ProdOrderLine."Routing Version Code");
         UNTIL RoutingLine.NEXT = 0;
 
@@ -186,7 +187,7 @@
       RoutingQualityMeasure.SETRANGE("Version Code",VersionCode);
       IF RoutingQualityMeasure.FIND('-') THEN
         REPEAT
-          ProdOrderRtngQltyMeas.TRANSFERFIELDS(ProdOrderRtngQltyMeas);
+          ProdOrderRtngQltyMeas.TRANSFERFIELDS(RoutingQualityMeasure);
           ProdOrderRtngQltyMeas.Status := FromProdOrderRoutingLine.Status;
           ProdOrderRtngQltyMeas."Prod. Order No." := FromProdOrderRoutingLine."Prod. Order No.";
           ProdOrderRtngQltyMeas."Routing Reference No." := FromProdOrderRoutingLine."Routing Reference No.";
@@ -242,13 +243,6 @@
       END ELSE
         BOMHeader.TESTFIELD(Status,BOMHeader.Status::Certified);
 
-      // Fashion...
-      ProdBOMLine[Level].SETRANGE("Model No.",ProdOrderLine."Item No.");
-      ProdBOMLine[Level].SETRANGE("Model Variant",ProdOrderLine."Variant Code");
-      ProdBOMLine[Level].SETRANGE("Model Size Run",ProdOrderLine."Size Run");
-      ProdBOMLine[Level].SETRANGE("Model Size",ProdOrderLine.Size);
-      ProdBOMLine[Level].SETRANGE("Model Colour",ProdOrderLine.Colour);
-      // ...Fashion
       ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
       ProdBOMLine[Level].SETRANGE("Version Code",VersionCode);
       ProdBOMLine[Level].SETFILTER("Starting Date",'%1|..%2',0D,ProdOrderLine."Starting Date");
@@ -291,6 +285,7 @@
                   ProdOrderComp.SETRANGE(Weight,ProdBOMLine[Level].Weight);
                   ProdOrderComp.SETRANGE(Depth,ProdBOMLine[Level].Depth);
                   ProdOrderComp.SETRANGE("Unit of Measure Code",ProdBOMLine[Level]."Unit of Measure Code");
+                  OnAfterProdOrderCompFilter(ProdOrderComp,ProdBOMLine[Level]);
                   IF NOT ProdOrderComp.FINDFIRST THEN BEGIN
                     ProdOrderComp.RESET;
                     ProdOrderComp.SETRANGE(Status,ProdOrderLine.Status);
@@ -308,8 +303,7 @@
                     ProdOrderComp."Prod. Order Line No." := ProdOrderLine."Line No.";
                     ProdOrderComp."Line No." := NextProdOrderCompLineNo;
                     ProdOrderComp.VALIDATE("Item No.",ProdBOMLine[Level]."No.");
-                    // Fashion: ProdOrderComp."Variant Code" := ProdBOMLine[Level]."Variant Code";
-                    ProdOrderComp.VALIDATE("Variant Code",ProdBOMLine[Level]."Variant Code");  // Fashion
+                    ProdOrderComp."Variant Code" := ProdBOMLine[Level]."Variant Code";
                     ProdOrderComp."Location Code" := SKU."Components at Location";
                     ProdOrderComp."Bin Code" := GetDefaultBin;
                     ProdOrderComp.Description := ProdBOMLine[Level].Description;
@@ -326,12 +320,6 @@
                     ProdOrderComp.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
                     ProdOrderComp.VALIDATE("Scrap %",ProdBOMLine[Level]."Scrap %");
                     ProdOrderComp.VALIDATE("Calculation Formula",ProdBOMLine[Level]."Calculation Formula");
-                    // Fashion...
-                    ProdOrderComp."Variant Code" := ProdBOMLine[Level]."Variant Code";
-                    ProdOrderComp."Size Run" := ProdBOMLine[Level]."Ingredient Size Run";
-                    ProdOrderComp.Size := ProdBOMLine[Level]."Ingredient Size";
-                    ProdOrderComp.Colour := ProdBOMLine[Level]."Ingredient Colour";
-                    // ...Fashion
 
                     GetPlanningParameters.AtSKU(
                       ComponentSKU,ProdOrderComp."Item No.",
@@ -621,7 +609,7 @@
         ProdOrder.MODIFY;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE Calculate@1(ProdOrderLine2@1000 : Record 5406;Direction@1001 : 'Forward,Backward';CalcRouting@1002 : Boolean;CalcComponents@1003 : Boolean;DeleteRelations@1004 : Boolean;LetDueDateDecrease@1012 : Boolean) : Boolean;
     VAR
       CapLedgEntry@1005 : Record 5832;
@@ -861,6 +849,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInsertProdRoutingLine@23(VAR ProdOrderRoutingLine@1000 : Record 5409;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTransferTaskInfo@15(VAR ProdOrderRoutingLine@1000 : Record 5409;VersionCode@1001 : Code[20]);
     BEGIN
     END;
@@ -877,6 +870,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferBOMComponent@21(VAR ProdOrderLine@1000 : Record 5406;VAR ProductionBOMLine@1001 : Record 99000772;VAR ProdOrderComponent@1002 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterProdOrderCompFilter@16(VAR ProdOrderComp@1000 : Record 5407;ProdBOMLine@1001 : Record 99000772);
     BEGIN
     END;
 

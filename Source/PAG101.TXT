@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Fibu Buch.-Blattvorlagen;
                ENU=General Journal Templates];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table80;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -132,7 +134,7 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
                            ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Page ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -141,14 +143,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den angezeigten Namen des Buch.-Blatts oder Arbeitsblatts an, das diese Vorlage verwendet.;
                            ENU=Specifies the displayed name of the journal or worksheet that uses the template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Page Caption";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Testbericht an, der gedruckt wird, wenn Sie auf "Testbericht" klicken.;
                            ENU=Specifies the test report that is printed when you click Test Report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Test Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -157,14 +159,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Testberichts an, der beim Ausdrucken eines Buch.-Blatts unter dieser Buch.-Blattvorlage gedruckt wird.;
                            ENU=Specifies the name of the test report that is printed when you print a journal under this journal template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Test Report Caption";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Buchungsbericht an, der gedruckt wird, wenn Sie "Buchen und drucken" auswählen.;
                            ENU=Specifies the posting report that is printed when you choose Post and Print.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Posting Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -173,21 +175,21 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Berichts an, der beim Ausdrucken des Buch.-Blatts gedruckt wird.;
                            ENU=Specifies the name of the report that is printed when you print the journal.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Posting Report Caption";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Bericht bei der Buchung automatisch gedruckt wird.;
                            ENU=Specifies whether a report is printed automatically when you post.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Force Posting Report";
                 Visible=FALSE }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
                            ENU=Specifies how to print customer receipts when you post.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Cust. Receipt Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -196,14 +198,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
                            ENU=Specifies how to print customer receipts when you post.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Cust. Receipt Report Caption";
                 Visible=FALSE }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
                            ENU=Specifies how to print customer receipts when you post.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Vendor Receipt Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -212,7 +214,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt an, wie Kreditorenbestätigungen beim Buchen gedruckt werden.;
                            ENU=Specifies how to print vendor receipts when you post.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Vendor Receipt Report Caption";
                 Visible=FALSE }
 

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Konsolidierung Rohbilanz;
                ENU=Consolidated Trial Balance];
+    ApplicationArea=#Suite;
     OnPreReport=BEGIN
                   IF ConsolidStartDate = 0D THEN
                     ERROR(Text000);
@@ -20,6 +21,7 @@
                   PeriodText := "G/L Account".GETFILTER("Date Filter");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

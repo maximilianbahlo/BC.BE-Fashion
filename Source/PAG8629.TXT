@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Willkommen bei RapidStart Services für Microsoft Dynamics NAV;
-               ENU=Welcome to RapidStart Services for Microsoft Dynamics NAV];
+    CaptionML=[DEU=Willkommen bei RapidStart Services für Business Central;
+               ENU=Welcome to RapidStart Services for Business Central];
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
@@ -253,12 +253,13 @@
                 GroupType=Group }
 
     { 4   ;3   ;Field     ;
+                Name=PackageFileNameRtc;
                 CaptionML=[DEU=Wählen Sie das Konfigurationspaket aus, das Sie laden möchten:;
                            ENU=Select the configuration package you want to load:];
                 ToolTipML=[DEU=Gibt den Namen des Konfigurationspakets an, das Sie erstellt haben.;
                            ENU=Specifies the name of the configuration package that you have created.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Package File Name";
+                SourceExpr=PackageFileName;
                 Editable=FALSE;
                 OnValidate=BEGIN
                              IF "Package File Name" = '' THEN
@@ -268,15 +269,15 @@
                            END;
 
                 OnAssistEdit=VAR
-                               FileMgt@1000 : Codeunit 419;
+                               FileManagement@1000 : Codeunit 419;
                                ConfigXMLExchange@1001 : Codeunit 8614;
                              BEGIN
                                IF ConfigVisible THEN
-                                 ERROR(Text005);
+                                 ERROR(PackageIsAlreadyAppliedErr);
 
                                "Package File Name" :=
                                  COPYSTR(
-                                   FileMgt.OpenFileDialog(
+                                   FileManagement.OpenFileDialog(
                                      Text004,'',ConfigXMLExchange.GetFileDialogFilter),1,MAXSTRLEN("Package File Name"));
 
                                IF "Package File Name" <> '' THEN BEGIN
@@ -284,6 +285,7 @@
                                  ApplyVisible := TRUE;
                                END ELSE
                                  ApplyVisible := FALSE;
+                               PackageFileName := FileManagement.GetFileName("Package File Name");
                              END;
                               }
 
@@ -301,8 +303,8 @@
                 Editable=FALSE }
 
     { 19  ;3   ;Field     ;
-                CaptionML=[DEU=Wählen Sie die Aktion 'Paket übernehmen', um die Daten aus der Konfiguration in Microsoft Dynamics NAV-Tabellen zu laden.;
-                           ENU=Choose Apply Package action to load the data from the configuration to Microsoft Dynamics NAV tables.];
+                CaptionML=[DEU=Wählen Sie die Aktion "Paket übernehmen", um die Daten aus der Konfiguration in Business Central-Tabellen zu laden.;
+                           ENU=Choose Apply Package action to load the data from the configuration to Business Central tables.];
                 ToolTipML=[DEU=Gibt die Aktion an, die die Konfigurationsdaten lädt.;
                            ENU=Specifies the action that loads the configuration data.];
                 ApplicationArea=#Basic,#Suite }
@@ -357,10 +359,10 @@
 
     { 3   ;3   ;Field     ;
                 Name=BeforeSetupCloseMessage;
-                CaptionML=[DEU=Falls Sie noch Einrichtungsdaten ändern müssen, ändern Sie das Profil nicht. Klicken Sie auf die Schaltfläche 'OK', um den Assistenten zu schließen, und verwenden Sie den Konfigurationsvorschlag, um die Einrichtung von Microsoft Dynamics NAV fortzusetzen.;
-                           ENU=If you still need to change setup data, do not change the profile. Choose the OK button to close the wizard, and then use the configuration worksheet to continue setting up Microsoft Dynamics NAV.];
-                ToolTipML=[DEU=Gibt an, wie Microsoft Dynamics NAV eingerichtet wird;
-                           ENU=Specifies how to set up Microsoft Dynamics NAV];
+                CaptionML=[DEU=Falls Sie noch Einrichtungsdaten ändern müssen, ändern Sie das Profil nicht. Klicken Sie auf die Schaltfläche "OK", um den Assistenten zu schließen, und verwenden Sie den Konfigurationsvorschlag, um die Einrichtung von Microsoft Business Central fortzusetzen.;
+                           ENU=If you still need to change setup data, do not change the profile. Choose the OK button to close the wizard, and then use the configuration worksheet to continue setting up Business Central.];
+                ToolTipML=[DEU=Gibt an, wie Dynamics 365 Business Central eingerichtet wird;
+                           ENU=Specifies how to set up Dynamics 365 Business Central];
                 ApplicationArea=#Basic,#Suite;
                 Style=Attention;
                 StyleExpr=TRUE }
@@ -374,7 +376,8 @@
       YourProfileCode@1004 : Code[30];
       ApplyVisible@1002 : Boolean;
       ConfigVisible@1003 : Boolean;
-      Text005@1005 : TextConst 'DEU=Paket ist bereits ausgewählt und übernommen.;ENU=A package has already been selected and applied.';
+      PackageIsAlreadyAppliedErr@1005 : TextConst 'DEU=Paket ist bereits ausgewählt und übernommen.;ENU=A package has already been selected and applied.';
+      PackageFileName@1008 : Text;
 
     BEGIN
     END.

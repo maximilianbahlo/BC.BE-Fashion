@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Import;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  XMLPORT.RUN(XMLPORT::"Imp / Exp Data Exch Def & Map",FALSE,TRUE);
                                END;
@@ -58,6 +59,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Export;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  DataExchDef@1000 : Record 1222;
                                BEGIN
@@ -122,8 +124,8 @@
                 ShowMandatory=TRUE }
 
     { 26  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Codeunit an, die Daten in und aus Tabellen in Microsoft Dynamics NAV überträgt.;
-                           ENU=Specifies the codeunit that transfers data in and out of tables in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt die Codeunit an, die Daten in und aus Tabellen in Microsoft Dynamics 365 überträgt.;
+                           ENU=Specifies the codeunit that transfers data in and out of tables in Microsoft Dynamics 365.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Handling Codeunit";
                 Importance=Additional }
@@ -184,6 +186,10 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Column Separator";
                 Enabled=IsDelimitedFileType }
+
+    { 27  ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Custom Column Separator" }
 
     { 20  ;2   ;Group     ;
                 CaptionML=[DEU=Typ: Import;

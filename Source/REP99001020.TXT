@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -474,8 +474,6 @@
     END;
 
     LOCAL PROCEDURE CheckCopyToWksh@4(ToReqWkshTempl@1000 : Code[10];ToReqWkshName@1001 : Code[10]);
-    VAR
-      ReqLine@1002 : Record 246;
     BEGIN
       IF (ToReqWkshTempl <> '') AND
          (CurrReqWkshTemp = ToReqWkshTempl) AND
@@ -485,15 +483,6 @@
 
       IF (ToReqWkshTempl = '') OR (ToReqWkshName = '') THEN
         ERROR(Text009);
-
-      WITH ReqLine DO BEGIN
-        IF "Requisition Line"."Planning Line Origin" = "Planning Line Origin"::"Order Planning" THEN
-          EXIT;
-
-        SETRANGE("Worksheet Template Name",ToReqWkshTempl);
-        SETRANGE("Journal Batch Name",ToReqWkshName);
-        DELETEALL(TRUE);
-      END;
     END;
 
     LOCAL PROCEDURE CheckPreconditions@6();

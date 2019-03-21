@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Cashfloweinrichtung;
                ENU=Cash Flow Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table843;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -38,11 +40,12 @@
                       Name=Open Cortana Intelligence Gallery;
                       CaptionML=[DEU=Cortana Intelligence-Katalog öffnen;
                                  ENU=Open Cortana Intelligence Gallery];
-                      ToolTipML=[DEU=Erkunden Sie Modelle für Azure Machine Learning, und verwenden Sie Azure Machine Learning Studio, um das Forecasting Model for Microsoft Dynamics NAV bereitzustellen.;
-                                 ENU=Explore models for Azure Machine Learning, and use Azure Machine Learning Studio to build, test, and deploy the Forecasting Model for Microsoft Dynamics NAV.];
+                      ToolTipML=[DEU=Erkunden Sie Modelle für Azure Machine Learning, und verwenden Sie Azure Machine Learning Studio, um das Forecasting Model für Dynamics 365 Business Central bereitzustellen.;
+                                 ENU=Explore models for Azure Machine Learning, and use Azure Machine Learning Studio to build, test, and deploy the Forecasting Model for Dynamics 365 Business Central.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=LinkWeb;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  HYPERLINK('https://go.microsoft.com/fwlink/?linkid=828352');
                                END;
@@ -97,19 +100,19 @@
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einkaufsbestellungskontonummer an, die in Cashflowplanungen verwendet wird.;
                            ENU=Specifies the purchase order account number that is used in cash flow forecasts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Purch. Order CF Account No." }
 
     { 1009;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anlagenbudgetkontonummer an, die in Cashflowplanungen verwendet wird.;
                            ENU=Specifies the fixed asset budget account number that is used in cash flow forecasts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="FA Budget CF Account No." }
 
     { 1011;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anlagenabgangskontonummer an, die in Cashflowplanungen verwendet wird.;
                            ENU=Specifies the fixed asset disposal account number that is used in cash flow forecasts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="FA Disposal CF Account No." }
 
     { 2   ;2   ;Field     ;
@@ -231,13 +234,13 @@
                 ToolTipML=[DEU=Gibt die gesamte Verarbeitungszeit des Azure Machine Learning-Diensts an.;
                            ENU=Specifies total processing time of the Azure Machine Learning Service.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=FORMAT(AzureMachineLearningUsage.GetTotalProcessingTime) }
+                SourceExpr=FORMAT(CortanaIntelligenceUsage.GetTotalProcessingTime(CortanaIntelligenceUsage.Service::"Machine Learning")) }
 
   }
   CODE
   {
     VAR
-      AzureMachineLearningUsage@1001 : Record 2002;
+      CortanaIntelligenceUsage@1001 : Record 2003;
       TaxAccountTypeValid@1000 : Boolean;
 
     BEGIN

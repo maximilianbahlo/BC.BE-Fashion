@@ -2,19 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04,NOT;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Aufgabenwarteschlangen-Protokolleinträge;
                ENU=Job Queue Log Entries];
+    ApplicationArea=#Basic,#Suite;
+    LinksAllowed=No;
     SourceTable=Table474;
     SourceTableView=SORTING(Start Date/Time,ID)
                     ORDER(Descending);
     PageType=List;
+    UsageCategory=Lists;
     OnOpenPage=BEGIN
                  IF FINDFIRST THEN;
                END;
@@ -55,9 +58,22 @@
                       ToolTipML=[DEU=Zeigt die Fehlermeldung an, durch die der Posten beendet wurde.;
                                  ENU=Show the error message that has stopped the entry.];
                       ApplicationArea=#Basic,#Suite;
+                      Enabled=Status = Status::Error;
                       Image=Error;
                       OnAction=BEGIN
                                  ShowErrorMessage;
+                               END;
+                                }
+      { 21      ;1   ;Action    ;
+                      CaptionML=[DEU=Fehleraufrufliste anzeigen;
+                                 ENU=Show Error Call Stack];
+                      ToolTipML=[DEU=Zeigt die Aufrufliste für den Fehler an, durch den die Eingabe beendet wurde.;
+                                 ENU=Show the call stack for the error that has stopped the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=Status = Status::Error;
+                      Image=StepInto;
+                      OnAction=BEGIN
+                                 ShowErrorCallStack;
                                END;
                                 }
       { 18      ;1   ;Action    ;
@@ -148,7 +164,7 @@
                            ENU=Duration];
                 ToolTipML=[DEU=Gibt an, wie lange die Ausführung des Aufgabenwarteschlangenpostens dauert.;
                            ENU=Specifies how long the job queue log entry will take to run.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Duration }
 
     { 6   ;2   ;Field     ;
@@ -173,37 +189,16 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Benutzer-ID des Aufgabenwarteschlangenposten-Bearbeiters an. Die Benutzer-ID stammt von der Karte für den Aufgabenwarteschlangenposten.;
                            ENU=Specifies the user ID of the job queue entry processor. The user ID comes from the job queue entry card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Processed by User ID";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Kategoriecode für den Eintrag im Aufgabenwarteschlangenprotokoll an.;
                            ENU=Specifies the category code for the entry in the job queue log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Queue Category Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Error Notification sent";
-                Editable=false }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Success Notification sent";
-                Editable=false }
-
-    { 1900000007;0;Container;
-                ContainerType=FactBoxArea }
-
-    { 1900383207;1;Part   ;
-                Visible=FALSE;
-                PartType=System;
-                SystemPartID=RecordLinks }
-
-    { 1905767507;1;Part   ;
-                Visible=FALSE;
-                PartType=System;
-                SystemPartID=Notes }
 
   }
   CODE
@@ -217,9 +212,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
     END.
   }
 }

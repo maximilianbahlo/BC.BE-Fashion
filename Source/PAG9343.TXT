@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Registr. Einlagerungsübersicht;
-               ENU=Registered Whse. Put-away List];
+    CaptionML=[DEU=Registrierte Einlagerungsübersicht;
+               ENU=Registered Warehouse Put-away List];
+    ApplicationArea=#Warehouse;
     SourceTable=Table5772;
     SourceTableView=WHERE(Type=CONST(Put-away));
     PageType=List;
+    UsageCategory=History;
     CardPageID=Registered Put-away;
     OnFindRecord=BEGIN
                    IF FIND(Which) THEN BEGIN
@@ -75,6 +77,24 @@
                                   Type=FIELD(Type),
                                   No.=FIELD(No.);
                       Image=ViewComments }
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=Delete Registered Movements;
+                      CaptionML=[DEU=Registrierte Einlagerungen löschen;
+                                 ENU=Delete Registered Put-aways];
+                      ToolTipML=[DEU=Registrierte Einlagerungen löschen.;
+                                 ENU=Delete registered warehouse put-aways.];
+                      ApplicationArea=#All;
+                      Image=Delete;
+                      OnAction=VAR
+                                 DeleteRegisteredWhseDocs@1000 : Report 5755;
+                                 XmlParameters@1001 : Text;
+                               BEGIN
+                                 XmlParameters := DeleteRegisteredWhseDocs.RUNREQUESTPAGE(ReportParametersTxt);
+                                 REPORT.EXECUTE(REPORT::"Delete Registered Whse. Docs.",XmlParameters);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -154,6 +174,7 @@
     VAR
       RegisteredWhseActivHeader@1001 : Record 5772;
       WMSManagement@1000 : Codeunit 7302;
+      ReportParametersTxt@1002 : TextConst '@@@={Locked};DEU="<?xml version=""1.0"" standalone=""yes""?><ReportParameters name=""Delete Registered Whse. Docs."" id=""5755""><DataItems><DataItem name=""Registered Whse. Activity Hdr."">VERSION(1) SORTING(Field1,Field2) WHERE(Field1=1(1))</DataItem></DataItems></ReportParameters>";ENU="<?xml version=""1.0"" standalone=""yes""?><ReportParameters name=""Delete Registered Whse. Docs."" id=""5755""><DataItems><DataItem name=""Registered Whse. Activity Hdr."">VERSION(1) SORTING(Field1,Field2) WHERE(Field1=1(1))</DataItem></DataItems></ReportParameters>"';
 
     BEGIN
     END.

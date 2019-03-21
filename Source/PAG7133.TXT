@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikelbudgetposten;
                ENU=Item Budget Entries];
+    ApplicationArea=#ItemBudget;
     SourceTable=Table7134;
     DataCaptionExpr=GetCaption;
     DelayedInsert=Yes;
     PageType=List;
+    UsageCategory=History;
     OnInit=BEGIN
              BudgetDimension3CodeEnable := TRUE;
              BudgetDimension2CodeEnable := TRUE;

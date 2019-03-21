@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Planungsvorschlag;
-               ENU=Planning Worksheet];
+    CaptionML=[DEU=Planungsvorschläge;
+               ENU=Planning Worksheets];
+    ApplicationArea=#Planning;
     SaveValues=Yes;
     MultipleNewLines=Yes;
     SourceTable=Table246;
     DelayedInsert=Yes;
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
@@ -102,7 +104,7 @@
                                  ENU=Components];
                       ToolTipML=[DEU=Komponenten eines Fertigungsauftrags des übergeordneten Artikels in der Zeile anzeigen oder bearbeiten.;
                                  ENU=View or edit the production order components of the parent item on the line.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000862;
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
@@ -113,7 +115,7 @@
                                  ENU=Ro&uting];
                       ToolTipML=[DEU=Arbeitsgangliste des übergeordneten Artikels in der Zeile anzeigen oder bearbeiten.;
                                  ENU=View or edit the operations list of the parent item on the line.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000863;
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
@@ -150,7 +152,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByVariant)
@@ -213,9 +215,7 @@
                                    SetUpNewLine(Rec);
                                END;
                                 }
-      { 109     ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
+      { 109     ;2   ;Separator  }
       { 101     ;2   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Änderungsplanung berechnen;
@@ -266,7 +266,7 @@
                                  ENU=Re&fresh Planning Line];
                       ToolTipML=[DEU=Die ausgewählte Planungszeile mit vorgenommenen Änderungen aktualisieren, die seit der Erstellung die Planungszeile an Planungskomponenten und Arbeitsgängen vorgenommen wurden.;
                                  ENU=Update the selected planning line with any changes that are made to planning components and routing lines since the planning line was created.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=RefreshPlanningLine;
                       PromotedCategory=Process;
@@ -316,7 +316,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
@@ -408,18 +408,9 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Aktion an, die unternommen werden soll, um die Bedarfssituation auszugleichen.;
@@ -646,7 +637,7 @@
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten dieses Artikels reserviert wurden.;
                            ENU=Specifies how many units of this item have been reserved.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE;
                 OnDrillDown=BEGIN
@@ -772,8 +763,8 @@
       RoutingDescription@1005 : Text[50];
       ShortcutDimCode@1006 : ARRAY [8] OF Code[20];
       OpenedFromBatch@1007 : Boolean;
-      DescriptionIndent@19057867 : Integer INDATASET;
-      Warning@19070923 : ' ,Emergency,Exception,Attention';
+      DescriptionIndent@1680 : Integer INDATASET;
+      Warning@4738 : ' ,Emergency,Exception,Attention';
 
     LOCAL PROCEDURE PlanningWarningLevel@40();
     VAR
@@ -782,31 +773,31 @@
       Warning := Transparency.ReqLineWarningLevel(Rec);
     END;
 
-    LOCAL PROCEDURE CurrentWkshBatchNameOnAfterVal@19053116();
+    LOCAL PROCEDURE CurrentWkshBatchNameOnAfterVal@6927();
     BEGIN
       CurrPage.SAVERECORD;
       ReqJnlManagement.SetName(CurrentWkshBatchName,Rec);
       CurrPage.UPDATE(FALSE);
     END;
 
-    LOCAL PROCEDURE StartingDateTimeOnFormat@19018669();
+    LOCAL PROCEDURE StartingDateTimeOnFormat@2474();
     BEGIN
       IF ("Starting Date" < WORKDATE) AND
          ("Action Message" IN ["Action Message"::New,"Action Message"::Reschedule,"Action Message"::"Resched. & Chg. Qty."])
       THEN;
     END;
 
-    LOCAL PROCEDURE StartingDateOnFormat@19039781();
+    LOCAL PROCEDURE StartingDateOnFormat@3590();
     BEGIN
       IF "Starting Date" < WORKDATE THEN;
     END;
 
-    LOCAL PROCEDURE DescriptionOnFormat@19023855();
+    LOCAL PROCEDURE DescriptionOnFormat@7660();
     BEGIN
       DescriptionIndent := "Planning Level";
     END;
 
-    LOCAL PROCEDURE RefOrderNoOnFormat@19059185();
+    LOCAL PROCEDURE RefOrderNoOnFormat@2998();
     VAR
       PurchHeader@1000 : Record 38;
       TransfHeader@1003 : Record 5740;
@@ -825,7 +816,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE PlanningWarningLevel1OnFormat@19030151();
+    LOCAL PROCEDURE PlanningWarningLevel1OnFormat@3958();
     BEGIN
       PlanningWarningLevel;
     END;

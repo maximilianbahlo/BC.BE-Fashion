@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
 
     { 8   ;1   ;Part      ;
                 Name=ItemAvailabilityCheckDet;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page1873;
                 PartType=Page }
@@ -61,7 +61,6 @@
       InventoryQty@1000 : Decimal;
       TotalQuantity@1001 : Decimal;
 
-    [Internal]
     PROCEDURE SetValues@9(ItemNo@1009 : Code[20];UnitOfMeasureCode@1007 : Code[10];InventoryQty2@1005 : Decimal;GrossReq@1004 : Decimal;ReservedReq@1006 : Decimal;SchedRcpt@1003 : Decimal;ReservedRcpt@1010 : Decimal;CurrentQuantity@1002 : Decimal;CurrentReservedQty@1008 : Decimal;TotalQuantity2@1001 : Decimal;EarliestAvailDate@1000 : Date);
     BEGIN
       GET(ItemNo);

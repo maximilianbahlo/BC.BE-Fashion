@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkehrszweige;
                ENU=Transport Methods];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table259;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -24,13 +26,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Verkehrszweig an.;
                            ENU=Specifies a code for the transport method.];
-                ApplicationArea=#Basic,#Suite,#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Verkehrszweigs an.;
                            ENU=Specifies a description of the transport method.];
-                ApplicationArea=#Basic,#Suite,#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=MwSt.-Abrechnung Meldung;
                ENU=VAT Statement Germany];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   IF EndDateReq = 0D THEN
                     EndDate := 31129999D
@@ -26,6 +27,7 @@
                   SelectionInt := Selection;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -403,6 +405,7 @@
               ELSE
                 VATEntry.SETRANGE(Closed);
             END;
+            OnBeforeCalcAmountVATEntryTotaling(VATEntry,VATStmtLine2);
             CASE VATStmtLine2."Amount Type" OF
               VATStmtLine2."Amount Type"::Amount:
                 BEGIN
@@ -517,6 +520,11 @@
         EXIT(GLSetup."Additional Reporting Currency");
 
       EXIT('');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcAmountVATEntryTotaling@1140005(VAR VATEntry@1140000 : Record 254;VAR VATStatementLine@1140001 : Record 256);
+    BEGIN
     END;
 
     BEGIN

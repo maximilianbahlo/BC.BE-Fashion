@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,16 +20,19 @@
       MissingCredentialsErr@1001 : TextConst 'DEU=Der Benutzername und das Kennwort müssen auf der Seite %1 ausgefüllt sein.;ENU=The user name and password must be filled in %1 page.';
       ResultPathTxt@1002 : TextConst '@@@={Locked};DEU="/amc:%1/return/syslog[syslogtype[text()=""error""]]";ENU="/amc:%1/return/syslog[syslogtype[text()=""error""]]"';
       FinstaPathTxt@1003 : TextConst '@@@={Locked};DEU=/amc:%1/return/finsta/transactions;ENU=/amc:%1/return/finsta/transactions';
+      FinstaPathAPIXXTxt@1008 : TextConst '@@@={Locked};DEU=/amc:%1/return/finsta/statement/finstatransus;ENU=/amc:%1/return/finsta/statement/finstatransus';
       HeaderErrPathTxt@1005 : TextConst '@@@={Locked};DEU="/amc:%1/return/header/result[text()=""error""]";ENU="/amc:%1/return/header/result[text()=""error""]"';
       ConvErrPathTxt@1004 : TextConst '@@@={Locked};DEU="/amc:%1/return/pack/convertlog[syslogtype[text()=""error""]]";ENU="/amc:%1/return/pack/convertlog[syslogtype[text()=""error""]]"';
       DataPathTxt@1006 : TextConst '@@@={Locked};DEU=/amc:%1/return/pack/data/text();ENU=/amc:%1/return/pack/data/text()';
+      ApiVersionTxt@1007 : TextConst '@@@={Locked};DEU=nav02;ENU=nav02';
 
     [External]
     PROCEDURE InitDefaultURLs@11(VAR BankDataConvServiceSetup@1000 : Record 1260);
     BEGIN
       BankDataConvServiceSetup."Sign-up URL" := 'https://amcbanking.com/store/amc-banking/microsoft-dynamics-nav/version-2015-2016/';
-      BankDataConvServiceSetup."Service URL" := 'https://nav.amcbanking.com/nav02';
+      BankDataConvServiceSetup."Service URL" := 'https://nav.amcbanking.com/' + BankDataConvApiVersion;
       BankDataConvServiceSetup."Support URL" := 'http://www.amcbanking.dk/nav/support';
+      BankDataConvServiceSetup."Namespace API Version" := BankDataConvApiVersion;
     END;
 
     [External]
@@ -42,7 +45,7 @@
     [External]
     PROCEDURE GetNamespace@1() : Text;
     BEGIN
-      EXIT('http://nav02.soap.xml.link.amc.dk/');
+      EXIT('http://' + BankDataConvApiVersion + '.soap.xml.link.amc.dk/');
     END;
 
     [External]
@@ -92,7 +95,9 @@
     [External]
     PROCEDURE GetFinstaXPath@7(ResponseNode@1000 : Text) : Text;
     BEGIN
-      EXIT(STRSUBSTNO(FinstaPathTxt,ResponseNode));
+      IF BankDataConvApiVersion = ApiVersionTxt THEN
+        EXIT(STRSUBSTNO(FinstaPathTxt,ResponseNode));
+      EXIT(STRSUBSTNO(FinstaPathAPIXXTxt,ResponseNode));
     END;
 
     [External]
@@ -132,6 +137,18 @@
         ServiceConnection.InsertServiceConnection(
           ServiceConnection,RecRef.RECORDID,TABLENAME,"Service URL",PAGE::"Bank Data Conv. Service Setup");
       END;
+    END;
+
+    [External]
+    PROCEDURE BankDataConvApiVersion@12() : Text[10];
+    VAR
+      BankDataConvServiceSetup@1000 : Record 1260;
+    BEGIN
+      IF BankDataConvServiceSetup.GET THEN
+        IF BankDataConvServiceSetup."Namespace API Version" <> '' THEN
+          EXIT(BankDataConvServiceSetup."Namespace API Version");
+
+      EXIT(ApiVersionTxt);
     END;
 
     BEGIN

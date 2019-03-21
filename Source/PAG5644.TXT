@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Insurance),
                                   No.=FIELD(No.);
@@ -48,7 +48,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5628),
                                   No.=FIELD(No.);
@@ -203,7 +203,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Suchbeschreibung für die Versicherungspolice an.;
                            ENU=Specifies a search description for the insurance policy.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Search Description" }
 
     { 18  ;2   ;Field     ;
@@ -251,7 +251,7 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Standortcode der Anlage(n) an, die mit dieser Versicherung verknüpft werden soll/sollen.;
                            ENU=Specifies the code of the location of the fixed asset(s) linked to the insurance policy.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="FA Location Code";
                 Importance=Promoted }
 

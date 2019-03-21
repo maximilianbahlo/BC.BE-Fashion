@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,6 @@
       OutboundDocument := xmlout;
     END;
 
-    [Internal]
     PROCEDURE SendError@1(ErrorString@1000 : Text[250]);
     VAR
       XMLDOMMgt@1006 : Codeunit 6224;
@@ -51,7 +50,6 @@
       CLEAR(Child);
     END;
 
-    [Internal]
     PROCEDURE ProcessDocument@2(Document@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       MiniformMgt@1000 : Codeunit 7702;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -101,21 +101,21 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the name. This field is intended only for internal use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Line Template Name";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the name. This field is intended only for internal use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Column Template Name";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Analyseberichtsspalten oder -zeilen an, die Sie im Fenster "Analysebericht - Diagrammeinrichtung" zur Anzeige auswählen.;
                            ENU=Specifies the analysis report columns or lines that you select to insert in the Analysis Report Chart Setup window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Original Measure Name";
                 Visible=FALSE }
 

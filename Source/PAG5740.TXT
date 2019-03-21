@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN11.00,NOS,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,15 +18,10 @@
     OnOpenPage=BEGIN
                  SetDocNoVisible;
                  EnableTransferFields := NOT IsPartiallyShipped;
+                 ActivateFields;
                END;
 
     OnAfterGetRecord=BEGIN
-                       // Fashion...
-                       SETRANGE("No.");
-                       IF "No." <> xRec."No." THEN
-                         Cancel_G := FALSE;
-                       // ...Fashion
-
                        EnableTransferFields := NOT IsPartiallyShipped;
                      END;
 
@@ -65,7 +60,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5750;
                       RunPageLink=Document Type=CONST(Transfer Order),
                                   No.=FIELD(No.);
@@ -78,7 +73,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Location;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Dimensions;
                       PromotedCategory=Category6;
@@ -269,38 +264,6 @@
                                  GetBinContent.RUNMODAL;
                                END;
                                 }
-      { 5079215 ;2   ;Action    ;
-                      CaptionML=[DEU=Beleg kopieren;
-                                 ENU=Copy Document];
-                      Promoted=Yes;
-                      Image=Copy;
-                      OnAction=VAR
-                                 CopyTransferDocument_LR@5079200 : Report 5079234;
-                               BEGIN
-                                 // Fashion...
-                                 CLEAR(CopyTransferDocument_LR);
-
-                                 CopyTransferDocument_LR.SetTransferHeader(Rec);
-                                 CopyTransferDocument_LR.RUNMODAL;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079219 ;2   ;Action    ;
-                      CaptionML=[DEU=Kompletten Bestand holen;
-                                 ENU=Get completly Inventory];
-                      Image=Info;
-                      OnAction=BEGIN
-                                 GetCompletlyInventory_FN(Rec,TRUE);//BEDAV SF 27.04.15
-                               END;
-                                }
-      { 5079216 ;2   ;Action    ;
-                      CaptionML=[DEU=Verfügbaren Mengen holen (Filter);
-                                 ENU=Get completly Availaible Quantities];
-                      Image=Info;
-                      OnAction=BEGIN
-                                 GetAvailableQuantityWithItemFilter_FN(Rec);//BEDAV SF 27.04.15
-                               END;
-                                }
       { 62      ;1   ;ActionGroup;
                       CaptionML=[DEU=Bu&chung;
                                  ENU=P&osting];
@@ -417,9 +380,6 @@
                 Enabled=(NOT "Direct Transfer") AND (Status = Status::Open);
                 Editable=EnableTransferFields }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Return Reason Code" }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Umlagerungsauftrags an.;
                            ENU=Specifies the posting date of the transfer order.];
@@ -433,7 +393,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Location;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Importance=Additional;
                 Editable=EnableTransferFields }
@@ -441,7 +401,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Location;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Importance=Additional;
                 Editable=EnableTransferFields }
@@ -460,50 +420,6 @@
                 ApplicationArea=#Location;
                 SourceExpr=Status;
                 Importance=Promoted }
-
-    { 5079224;2;Field     ;
-                SourceExpr="Source Type";
-                Editable=false }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Source No.";
-                Editable=false }
-
-    { 5079223;2;Group     ;
-                CaptionML=[DEU=Schnellerfassung;
-                           ENU=Fast Entry];
-                GroupType=Group }
-
-    { 5079222;3;Field     ;
-                Name=FastEntry;
-                CaptionML=[DEU=Artikelnr.(Alt.Nr.2) Schnelleingabe;
-                           ENU=Item No.  (alt. Nr.2)  Fast entry];
-                SourceExpr=ItemNo2_G;
-                OnValidate=BEGIN
-                             FastEntry_FN;  // Fashion
-                           END;
-
-                OnLookup=VAR
-                           Item_LT@62300 : Record 27;
-                         BEGIN
-                           // Fashion...
-                           IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
-                             ItemNo2_G := Item_LT."No. 2";
-                           END;
-                           FastEntry_FN;
-                           // ...Fashion
-                         END;
-                          }
-
-    { 5079221;3;Field     ;
-                Name=FocusHandler2;
-                CaptionML=DEU=FocusHandler;
-                ControlAddIn=[Beterna.NavAddins.FocusHandler;PublicKeyToken=b43dcd1e9b11a8fc] }
-
-    { 5079220;3;Field     ;
-                Name=PingPong2;
-                CaptionML=DEU=PingPong;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
 
     { 55  ;1   ;Part      ;
                 Name=TransferLines;
@@ -606,12 +522,16 @@
                 Editable=(Status = Status::Open) AND EnableTransferFields }
 
     { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Senders am Lagerort an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies the name of the sender at the location that the items are transferred from.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-from Name" }
 
     { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Name 2;
+                           ENU=Name 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil des Namens des Senders am Lagerort an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies an additional part of the name of the sender at the location that the items are transferred from.];
                 ApplicationArea=#Location;
@@ -619,6 +539,8 @@
                 Importance=Additional }
 
     { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse des Lagerorts an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies the address of the location that the items are transferred from.];
                 ApplicationArea=#Location;
@@ -626,27 +548,57 @@
                 Importance=Additional }
 
     { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Adresse des Lagerorts an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies an additional part of the address of the location that items are transferred from.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-from Address 2";
                 Importance=Additional }
 
-    { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an, von dem aus die Artikel umgelagert werden.;
-                           ENU=Specifies the postal code of the location that the items are transferred from.];
-                ApplicationArea=#Location;
-                SourceExpr="Transfer-from Post Code";
-                Importance=Additional }
-
     { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
                 ToolTipML=[DEU=Gibt den Ort des Lagerorts an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies the city of the location that the items are transferred from.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-from City";
                 Importance=Additional }
 
+    { 17  ;2   ;Group     ;
+                Visible=IsFromCountyVisible;
+                GroupType=Group }
+
+    { 15  ;3   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#Location;
+                SourceExpr="Transfer-from County";
+                Importance=Additional }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the postal code of the location that the items are transferred from.];
+                ApplicationArea=#Location;
+                SourceExpr="Transfer-from Post Code";
+                Importance=Additional }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#Location;
+                SourceExpr="Trsf.-from Country/Region Code";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             IsFromCountyVisible := FormatAddress.UseCounty("Trsf.-from Country/Region Code");
+                           END;
+                            }
+
     { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Lagerort an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies the name of the contact person at the location that the items are transferred from.];
                 ApplicationArea=#Location;
@@ -659,12 +611,16 @@
                 Editable=(Status = Status::Open) AND EnableTransferFields }
 
     { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Empfängers am Lagerort an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies the name of the recipient at the location that the items are transferred to.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-to Name" }
 
     { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Name 2;
+                           ENU=Name 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil des Namens des Empfängers am Lagerort an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies an additional part of the name of the recipient at the location that the items are transferred to.];
                 ApplicationArea=#Location;
@@ -672,6 +628,8 @@
                 Importance=Additional }
 
     { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse des Lagerorts an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies the address of the location that the items are transferred to.];
                 ApplicationArea=#Location;
@@ -679,32 +637,67 @@
                 Importance=Additional }
 
     { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Adresse des Lagerorts an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies an additional part of the address of the location that the items are transferred to.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-to Address 2";
                 Importance=Additional }
 
-    { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an, zu dem die Artikel umgelagert werden.;
-                           ENU=Specifies the postal code of the location that the items are transferred to.];
-                ApplicationArea=#Location;
-                SourceExpr="Transfer-to Post Code";
-                Importance=Additional }
-
     { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
                 ToolTipML=[DEU=Gibt den Ort des Lagerorts an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies the city of the location that items are transferred to.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-to City";
                 Importance=Additional }
 
+    { 24  ;2   ;Group     ;
+                Visible=IsToCountyVisible;
+                GroupType=Group }
+
+    { 23  ;3   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#Location;
+                SourceExpr="Transfer-to County";
+                Importance=Additional }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the postal code of the location that the items are transferred to.];
+                ApplicationArea=#Location;
+                SourceExpr="Transfer-to Post Code";
+                Importance=Additional }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#Location;
+                SourceExpr="Trsf.-to Country/Region Code";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             IsToCountyVisible := FormatAddress.UseCounty("Trsf.-to Country/Region Code");
+                           END;
+                            }
+
     { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Lagerort an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies the name of the contact person at the location that items are transferred to.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-to Contact";
                 Importance=Additional }
+
+    { 19  ;1   ;Group     ;
+                CaptionML=[DEU=Logistik;
+                           ENU=Warehouse];
+                GroupType=Group }
 
     { 91  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die benötigte Zeit an, um Artikel dem verfügbaren Lagerbestand hinzuzufügen, nachdem die Artikel als "geliefert" gebucht wurden.;
@@ -724,160 +717,37 @@
     { 104 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
                            ENU=Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Transaction Type";
                 Importance=Promoted }
 
     { 102 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Spezifikation für die Transaktion des Belegs für INTRASTAT-Berichte an.;
                            ENU=Specifies a specification of the document's transaction, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Transaction Specification" }
 
     { 100 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verkehrszweig für INTRASTAT-Berichte an.;
                            ENU=Specifies the transport method, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Transport Method";
                 Importance=Promoted }
 
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Gebiet der Debitor- oder Kreditoradresse für INTRASTAT-Berichte an.;
                            ENU=Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Area }
 
     { 83  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Entladehafens an, an dem die Artikel in Ihr Land/Ihre Region oder in den Einladehafen gekommen sind.;
                            ENU=Specifies the code of either the port of entry at which the items passed into your country/region, or the port of exit.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Entry/Exit Point" }
-
-    { 5079204;1;Group     ;
-                CaptionML=[DEU=Artikel Scan;
-                           ENU=Item];
-                GroupType=Group }
-
-    { 5079206;2;Field     ;
-                Name=ScanField;
-                CaptionML=[DEU=Scannen;
-                           ENU=Scan];
-                SourceExpr=Barcode_G;
-                OnValidate=VAR
-                             TransferLine_LT@5079201 : Record 5741;
-                             BarcodeScanMgt_LC@5079202 : Codeunit 5079472;
-                             Barcode_L@5079200 : Code[20];
-                           BEGIN
-                             // Fashion...
-                             IF Barcode_G = '' THEN
-                               EXIT;
-                             CLEAR(TransferLine_LT);
-
-                             MODIFY(TRUE);
-                             Barcode_L := Barcode_G;
-
-                             BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_G,Rec,Cancel_G);
-
-                             GetLastScannInformation_FN(Rec,Barcode_L,
-                                                        LastScanItemNo_G,
-                                                        LastScanItemDescription_G,
-                                                        LastScanSize_G,
-                                                        LastScanColour_G,
-                                                        LastScanColourText_G,
-                                                        LastEAN_G,
-                                                        QtyScannedLastSKU_G,
-                                                        QtyTotalScanned_G);
-
-                             CLEAR(Barcode_G);
-                             Cancel_G := FALSE;
-                             CurrPage.UPDATE(FALSE);
-                             CurrPage.TransferLines.PAGE.FindLastRecord_FN;
-
-                             CurrPage.PingPong.Ping(0);
-                             // ...Fashion
-                           END;
-                            }
-
-    { 5079203;2;Field     ;
-                CaptionML=[DEU=Storno;
-                           ENU=Cancel];
-                SourceExpr=Cancel_G }
-
-    { 5079202;2;Field     ;
-                Name=FocusHandler;
-                ControlAddIn=[Beterna.NavAddins.FocusHandler;PublicKeyToken=b43dcd1e9b11a8fc] }
-
-    { 5079201;2;Field     ;
-                Name=PingPong;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
-
-    { 5079214;2;Group     ;
-                CaptionML=[DEU=Information;
-                           ENU=Information];
-                Editable=false;
-                GroupType=Group }
-
-    { 5079213;3;Field     ;
-                CaptionML=[DEU=Artikelnr.;
-                           ENU=Itemno.];
-                SourceExpr=LastScanItemNo_G;
-                Editable=false }
-
-    { 5079212;3;Field     ;
-                CaptionML=[DEU=Artikelbeschreibung;
-                           ENU=Itemdescription];
-                SourceExpr=LastScanItemDescription_G;
-                Editable=false }
-
-    { 5079211;3;Field     ;
-                CaptionML=[DEU=Farbe;
-                           ENU=Colour];
-                SourceExpr=LastScanColour_G + '  ' + LastScanColourText_G;
-                Editable=false }
-
-    { 5079210;3;Field     ;
-                CaptionML=[DEU=Größe;
-                           ENU=Size];
-                SourceExpr=LastScanSize_G;
-                Editable=false }
-
-    { 5079209;3;Field     ;
-                CaptionML=[DEU=Barcode;
-                           ENU=Barcode];
-                SourceExpr=LastEAN_G;
-                Editable=false }
-
-    { 5079208;3;Field     ;
-                CaptionML=[DEU=SKU Menge gescannt;
-                           ENU=Qty. last SKU scanned from User];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyScannedLastSKU_G;
-                Editable=false }
-
-    { 5079207;3;Field     ;
-                CaptionML=[DEU=Gesamtmenge gescannt;
-                           ENU=Total Qty. scanned];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyTotalScanned_G;
-                Editable=false }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079217;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page5232583;
-                ProviderID=55;
-                PartType=Page }
-
-    { 5079218;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page9090;
-                ProviderID=55;
-                Visible=TRUE;
-                PartType=Page }
 
     { 1900383207;1;Part   ;
                 Visible=FALSE;
@@ -892,21 +762,19 @@
   CODE
   {
     VAR
-      Barcode_G@5079200 : Code[20];
-      Cancel_G@5079201 : Boolean;
       Text000@1000 : TextConst 'DEU=Möchten Sie %1 in allen verknüpften Datensätzen im Lager ändern?;ENU=Do you want to change %1 in all related records in the warehouse?';
-      LastScanItemNo_G@5079209 : Code[20];
-      LastScanItemDescription_G@5079208 : Text[50];
-      LastScanSize_G@5079207 : Code[10];
-      LastScanColour_G@5079206 : Code[35];
-      LastScanColourText_G@5079205 : Text[50];
-      LastEAN_G@5079204 : Code[20];
-      QtyScannedLastSKU_G@5079203 : Decimal;
-      QtyTotalScanned_G@5079202 : Decimal;
-      ItemNo2_G@5079210 : Code[20];
+      FormatAddress@1006 : Codeunit 365;
       DocNoVisible@1001 : Boolean;
       DisableEditDirectTransfer@1002 : Boolean;
       EnableTransferFields@1003 : Boolean;
+      IsFromCountyVisible@1004 : Boolean;
+      IsToCountyVisible@1005 : Boolean;
+
+    LOCAL PROCEDURE ActivateFields@7();
+    BEGIN
+      IsFromCountyVisible := FormatAddress.UseCounty("Trsf.-from Country/Region Code");
+      IsToCountyVisible := FormatAddress.UseCounty("Trsf.-to Country/Region Code");
+    END;
 
     LOCAL PROCEDURE PostingDateOnAfterValidate@19003005();
     BEGIN
@@ -948,17 +816,6 @@
       CurrPage.TransferLines.PAGE.UpdateForm(FALSE);
     END;
 
-    PROCEDURE FastEntry_FN@62314();
-    BEGIN
-      // Fashion BEDAV SF 27.04.15...
-      MODIFY(TRUE);
-      InsertTransferLineFromItemNo2_FN(ItemNo2_G,Rec,TRUE);
-      CLEAR(ItemNo2_G);
-      CurrPage.PingPong2.Ping(0);
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion BEDAV SF 27.04.15
-    END;
-
     LOCAL PROCEDURE SetDocNoVisible@2();
     VAR
       DocumentNoVisibility@1000 : Codeunit 1400;
@@ -975,44 +832,7 @@
       EXIT(NOT TransferLine.ISEMPTY);
     END;
 
-    EVENT PingPong@-5079201::AddInReady@2();
     BEGIN
-    END;
-
-    EVENT PingPong@-5079201::Pong@3();
-    BEGIN
-      CurrPage.FocusHandler.SelectControl(PAGE::"Transfer Order",5079206);
-    END;
-
-    EVENT PingPong2@-5079220::AddInReady@2();
-    BEGIN
-    END;
-
-    EVENT PingPong2@-5079220::Pong@3();
-    BEGIN
-      // Fashion BEDAV LT 09.06.15
-      CurrPage.FocusHandler2.SelectControl(PAGE::"Transfer Order",5079222);
-    END;
-
-    EVENT FocusHandler@-5079202::AddinReady@2(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
-    BEGIN
-    END;
-
-    EVENT FocusHandler2@-5079221::AddinReady@2(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
-    BEGIN
-    END;
-
-    BEGIN
-    {
-      Fashion NOS (Feld: "From Replenishment Doc.-No.")
-      Fashion WHS - Felder eingeblendet
-
-      BEDAV SF 20.03.15 Scannfeld, neue Funktion Beleg kopieren
-      BEDAV SF 27.04.15 2 neue fkt. hole Bestand, hole verf. Menge, neues Feld Schnellerfassung
-      BEDAV LT 09.06.15 PingPong2 auf falschen Focushandler
-      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (LastScanColour_G Code10 => Code35)
-      beterna DAN 29.09.17 #1011 Anpassung Scanfunktion für Identnummern
-    }
     END.
   }
 }

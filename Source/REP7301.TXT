@@ -2,18 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Umlagerungsübersicht;
-               ENU=Movement List];
+    AccessByPermission=TableData 14=R;
+    CaptionML=[DEU=Lagerplatzumlagerung;
+               ENU=Warehouse Movement];
+    ApplicationArea=#Warehouse;
     OnPreReport=BEGIN
                   MovementFilter := "Warehouse Activity Header".GETFILTERS;
                 END;
 
+    UsageCategory=Documents;
   }
   DATASET
   {
@@ -24,7 +27,7 @@
                OnAfterGetRecord=BEGIN
                                   GetLocation("Location Code");
                                   InvtMovement := Type = Type::"Invt. Movement";
-                                  IF NOT CurrReport.PREVIEW THEN
+                                  IF NOT IsReportInPreviewMode THEN
                                     CODEUNIT.RUN(CODEUNIT::"Whse.-Printed","Warehouse Activity Header");
                                 END;
 
@@ -408,6 +411,13 @@
       ELSE
         IF Location.Code <> LocationCode THEN
           Location.GET(LocationCode);
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     [External]

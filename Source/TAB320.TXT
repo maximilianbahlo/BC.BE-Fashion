@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -86,6 +86,8 @@
 
                                                    CaptionML=[DEU=Skonto berichtigen;
                                                               ENU=Adjust for Payment Discount] }
+    { 15  ;   ;Name                ;Text30        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
   }
   KEYS
   {
@@ -207,6 +209,14 @@
       IF TaxJurisdictionTranslation.GET(Code,Language.GetUserLanguage) THEN
         EXIT(TaxJurisdictionTranslation.Description);
       EXIT(Description);
+    END;
+
+    PROCEDURE GetName@8() : Text[30];
+    BEGIN
+      IF Name = '' THEN
+        Name := Code;
+
+      EXIT(Name);
     END;
 
     BEGIN

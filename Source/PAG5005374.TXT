@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -48,16 +48,19 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer an.;
                            ENU=Specifies the serial number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer an.;
                            ENU=Specifies the lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No" }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Basismenge an.;
                            ENU=Specifies the expected base quantity.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Qty. Expected (Base)" }
 
   }

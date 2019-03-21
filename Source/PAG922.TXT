@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.05;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Gebuchte Montageaufträge;
                ENU=Posted Assembly Orders];
+    ApplicationArea=#Assembly;
     SourceTable=Table910;
     DataCaptionFields=No.;
     PageType=List;
+    UsageCategory=History;
     CardPageID=Posted Assembly Order;
     ActionList=ACTIONS
     {
@@ -59,7 +61,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -71,7 +73,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 907;
                       RunPageLink=Document Type=CONST(Posted Assembly),
                                   Document No.=FIELD(No.),
@@ -168,24 +170,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Item No. 2" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EAN-Code" }
-
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels mit diesem gebuchten Montageauftrag gebucht wurden.;
                            ENU=Specifies how many units of the assembly item were posted with this posted assembly order.];
@@ -214,10 +198,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Fashion Felder rein
-    }
     END.
   }
 }

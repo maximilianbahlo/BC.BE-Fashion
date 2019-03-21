@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Nummernserie;
                ENU=No. Series];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table308;
     PageType=List;
+    UsageCategory=Administration;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigate;
                                 ENU=New,Process,Report,Navigate];
@@ -81,7 +83,7 @@
                            ENU=Starting Date];
                 ToolTipML=[DEU=Gibt das Datum an, ab dem diese Zeile gilt.;
                            ENU=Specifies the date from which this line applies.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=StartDate;
                 Visible=FALSE;
                 Editable=FALSE;
@@ -150,7 +152,7 @@
                            ENU=Warning No.];
                 ToolTipML=[DEU=Gibt den Namen der Sprache des Diagramms an.;
                            ENU=Specifies the language name of the chart memo.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=WarningNo;
                 Visible=FALSE;
                 Editable=FALSE;
@@ -164,7 +166,7 @@
                            ENU=Increment-by No.];
                 ToolTipML=[DEU=Gibt die Intervallgröße an, um die die Nummern in der Serie jeweils erhöht werden soll.;
                            ENU=Specifies a number that represents the size of the interval by which the numbers in the series are spaced.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=IncrementByNo;
                 Visible=FALSE;
                 Editable=FALSE;

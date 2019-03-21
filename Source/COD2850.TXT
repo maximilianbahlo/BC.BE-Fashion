@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
   {
     VAR
       ClashWhileSettingTheLanguageTxt@1000 : TextConst '@@@={Locked};DEU=Clash while setting the language. Something else is trying to change langauge at the same time.;ENU=Clash while setting the language. Something else is trying to change langauge at the same time.';
+      LanguageFound@1001 : Boolean;
+      CachedLanguageID@1002 : Integer;
 
     [EventSubscriber(Table,8,OnGetUserLanguageId)]
     LOCAL PROCEDURE InvoicingAPIGetUserLanguageHandler@1(VAR UserLanguageId@1000 : Integer;VAR Handled@1001 : Boolean);
@@ -25,10 +27,17 @@
     BEGIN
       // Breaking handled pattern here - API subscriber must win, log a clash
       IF Handled THEN
-        SENDTRACETAG('00001LJ','NativeInvoicingLanguageHanlder',VERBOSITY::Error,ClashWhileSettingTheLanguageTxt);
+        SENDTRACETAG(
+          '00001LJ','NativeInvoicingLanguageHanlder',VERBOSITY::Error,
+          ClashWhileSettingTheLanguageTxt,DATACLASSIFICATION::SystemMetadata);
 
-      UserLanguageId := Language.GetUserSelectedLanguageId;
+      // Performance optimization - Calling GetUserSelectedLanguageId is creating 1-2 SQL queries each time
+      IF NOT LanguageFound THEN BEGIN
+        CachedLanguageID := Language.GetUserSelectedLanguageId;
+        LanguageFound := TRUE;
+      END;
 
+      UserLanguageId := CachedLanguageID;
       Handled := TRUE;
     END;
 

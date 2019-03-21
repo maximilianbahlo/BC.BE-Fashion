@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -92,7 +92,8 @@
                                                               ENU=Ship-to Post Code];
                                                    Editable=No }
     { 92  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
-                                                              ENU=Ship-to County] }
+                                                              ENU=Ship-to County];
+                                                   CaptionClass='5,1,' + "Ship-to Country/Region Code" }
     { 93  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Lief. an Länder-/Regionscode;
                                                               ENU=Ship-to Country/Region Code] }

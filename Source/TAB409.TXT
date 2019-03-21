@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -32,6 +32,8 @@
                                                    OptionString=Anonymous,NTLM,Basic }
     { 4   ;   ;User ID             ;Text250       ;OnValidate=BEGIN
                                                                 "User ID" := DELCHR("User ID",'<>',' ');
+                                                                IF "User ID" = '' THEN
+                                                                  EXIT;
                                                                 TESTFIELD(Authentication,Authentication::Basic);
                                                               END;
 
@@ -46,6 +48,8 @@
                                                               ENU=Secure Connection] }
     { 8   ;   ;Password Key        ;GUID          ;CaptionML=[DEU=Kennwortschlüssel;
                                                               ENU=Password Key] }
+    { 9   ;   ;Send As             ;Text250       ;CaptionML=[DEU=Senden als;
+                                                              ENU=Send As] }
   }
   KEYS
   {
@@ -58,7 +62,27 @@
   {
 
     [External]
-    PROCEDURE SetPassword@1(NewPassword@1000 : Text[250]);
+    PROCEDURE GetSetup@41() : Boolean;
+    VAR
+      AzureKeyVaultManagement@1000 : Codeunit 2200;
+    BEGIN
+      IF NOT GET THEN BEGIN
+        IF NOT WRITEPERMISSION THEN BEGIN
+          AzureKeyVaultManagement.GetSMTPCredentials(Rec);
+          EXIT("SMTP Server" <> '');
+        END;
+        INIT;
+        INSERT;
+      END;
+
+      IF "SMTP Server" = '' THEN
+        AzureKeyVaultManagement.GetSMTPCredentials(Rec);
+
+      EXIT("SMTP Server" <> '');
+    END;
+
+    [External]
+    PROCEDURE SetPassword@1(NewPassword@1000 : Text);
     VAR
       ServicePassword@1001 : Record 1261;
     BEGIN
@@ -73,7 +97,7 @@
     END;
 
     [External]
-    PROCEDURE GetPassword@3() : Text[250];
+    PROCEDURE GetPassword@3() : Text;
     VAR
       ServicePassword@1000 : Record 1261;
     BEGIN
@@ -99,6 +123,51 @@
 
         CLEAR("Password Key");
       END;
+    END;
+
+    PROCEDURE GetSender@5() : Text[250];
+    BEGIN
+      IF "Send As" = '' THEN
+        "Send As" := "User ID";
+
+      EXIT("Send As");
+    END;
+
+    PROCEDURE GetConnectionString@6() : Text[250];
+    BEGIN
+      IF GetSender = "User ID" THEN
+        EXIT("User ID");
+
+      EXIT(COPYSTR(STRSUBSTNO('%1\%2',"User ID","Send As"),1,MAXSTRLEN("User ID")));
+    END;
+
+    PROCEDURE SplitUserIdAndSendAs@7(ConnectionString@1001 : Text[250]);
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+      AtLocation@1002 : Integer;
+      SlashLocation@1003 : Integer;
+    BEGIN
+      ConnectionString := DELCHR(ConnectionString);
+      IF (ConnectionString = '') OR MailManagement.CheckValidEmailAddress(ConnectionString) THEN BEGIN
+        "User ID" := ConnectionString;
+        "Send As" := ConnectionString;
+        EXIT;
+      END;
+
+      AtLocation := STRPOS(ConnectionString,'@');
+
+      IF AtLocation > 0 THEN BEGIN
+        SlashLocation := STRPOS(ConnectionString,'\');
+        IF SlashLocation > AtLocation THEN BEGIN
+          "User ID" := COPYSTR(ConnectionString,1,SlashLocation - 1);
+          "Send As" := COPYSTR(ConnectionString,SlashLocation + 1);
+          IF MailManagement.CheckValidEmailAddress("User ID") AND MailManagement.CheckValidEmailAddress("Send As") THEN
+            EXIT;
+        END;
+      END;
+
+      "User ID" := ConnectionString;
+      "Send As" := ConnectionString;
     END;
 
     BEGIN

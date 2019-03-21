@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,9 @@
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Berichte abrufen;
                                 ENU=New,Process,Report,Manage,Get Reports];
     OnOpenPage=BEGIN
-                 LoadReportsList;
+                 IF NOT TryLoadReportsList THEN
+                   ShowErrorMessage(GETLASTERRORTEXT);
+
                  IsSaaS := AzureADMgt.IsSaaS;
                END;
 
@@ -84,7 +86,11 @@
                       PromotedCategory=Category5;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
-                                 LoadReportsList;
+                                 IsErrorMessageVisible := FALSE;
+                                 IsUrlFieldVisible := FALSE;
+
+                                 IF NOT TryLoadReportsList THEN
+                                   ShowErrorMessage(GETLASTERRORTEXT);
                                END;
                                 }
       { 10      ;1   ;Action    ;
@@ -132,6 +138,22 @@
                       Image=Setup;
                       PromotedCategory=Category5;
                       PromotedOnly=Yes }
+      { 18      ;1   ;Action    ;
+                      Name=CleanDeployments;
+                      CaptionML=[DEU=Standardberichte;
+                                 ENU=Default Reports];
+                      ToolTipML=[DEU=Verwalten Sie Ihre bereitgestellten Standardberichte.;
+                                 ENU=Manage your deployed default reports.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(PAGE::"Power BI Deployments");
+                                 // TODO: Set this button's visibility to equal "IsSaaS" so it's not visible for on-prem, where we won't have OOB uploads anyways.
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -141,7 +163,7 @@
 
     { 2   ;1   ;Group     ;
                 Name=Group;
-                Visible=HasReports;
+                Visible=HasReports AND NOT IsErrorMessageVisible AND NOT IsUrlFieldVisible;
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
@@ -154,9 +176,10 @@
                 SourceExpr=ReportName;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              // Throw an error if the selected report is disabled
-                              IF NOT Enabled THEN
-                                ERROR(DisabledReportSelectedErr);
+                              // Event handler for when the user clicks the report name hyperlink. This automatically selects
+                              // and enables the report and closes the window, so the user immediately sees the clicked report
+                              // on the parent page.
+                              Enabled := TRUE;
 
                               // OnDrillDown returns a LookupCancel Action when the page closes.
                               // IsPgclosedOkay is used to tell the caller of this page that inspite of the LookupCancel
@@ -174,7 +197,7 @@
                 SourceExpr=Enabled }
 
     { 6   ;1   ;Group     ;
-                Visible=NOT HasReports;
+                Visible=NOT HasReports AND NOT IsErrorMessageVisible AND NOT IsUrlFieldVisible;
                 GroupType=Group }
 
     { 13  ;2   ;Field     ;
@@ -185,11 +208,42 @@
                            ENU=Specifies that the user needs to select Power BI reports.];
                 ApplicationArea=#Basic,#Suite }
 
+    { 14  ;1   ;Group     ;
+                Visible=IsErrorMessageVisible AND NOT IsUrlFieldVisible;
+                GroupType=Group }
+
+    { 15  ;2   ;Field     ;
+                Name=ErrorMessage;
+                ToolTipML=[DEU=Gibt einen Fehler an, der aufgetreten ist.;
+                           ENU=Specifies an error that occurred.];
+                ApplicationArea=#All;
+                SourceExpr=ErrorMessageText;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 17  ;1   ;Group     ;
+                Visible=IsUrlFieldVisible;
+                GroupType=Group }
+
+    { 16  ;2   ;Field     ;
+                Name=ErrorLink;
+                ToolTipML=[DEU=Gibt einen aufgetretenen Fehler und dessen Lösung an.;
+                           ENU=Specifies an error that occurred and how to resolve it.];
+                ApplicationArea=#All;
+                SourceExpr=ErrorUrlText;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              HYPERLINK(ErrorUrlPath);
+                            END;
+
+                ShowCaption=No }
+
   }
   CODE
   {
     VAR
-      DisabledReportSelectedErr@1000 : TextConst 'DEU=Der ausgewählte Bericht ist deaktiviert und kann nicht im Rollencenter geöffnet werden. Aktivieren Sie den ausgewählten Bericht, oder wählen Sie einen anderen Bericht aus.;ENU=The report that you selected is disabled and cannot be opened on the role center. Enable the selected report or select another report.';
       AzureADMgt@1002 : Codeunit 6300;
       PowerBIServiceMgt@1005 : Codeunit 6301;
       Context@1001 : Text[30];
@@ -197,6 +251,11 @@
       IsPgClosedOkay@1003 : Boolean;
       IsSaaS@1006 : Boolean;
       HasReports@1007 : Boolean;
+      IsErrorMessageVisible@1000 : Boolean;
+      IsUrlFieldVisible@1009 : Boolean;
+      ErrorMessageText@1008 : Text;
+      ErrorUrlText@1010 : Text;
+      ErrorUrlPath@1011 : Text;
 
     [External]
     PROCEDURE SetContext@2(ParentContext@1000 : Text[30]);
@@ -221,12 +280,19 @@
         SETFILTER(ReportName,'%1','@*' + NameFilter + '*');
     END;
 
+    [TryFunction]
+    LOCAL PROCEDURE TryLoadReportsList@1();
+    BEGIN
+      LoadReportsList;
+    END;
+
     LOCAL PROCEDURE LoadReportsList@6();
     VAR
       ExceptionMessage@1000 : Text;
       ExceptionDetails@1001 : Text;
     BEGIN
       // Clears and retrieves a list of all reports in the user's Power BI account.
+      RESET;
       DELETEALL;
       PowerBIServiceMgt.GetReports(Rec,ExceptionMessage,ExceptionDetails,Context);
 
@@ -249,19 +315,21 @@
       // ShareTable = TRUE makes a shallow copy of the record, which is OK since no modifications are made to the records themselves
       TempPowerBiReportBuffer.COPY(Rec,TRUE);
 
+      // Clear out all old records before re-adding (easiest way to remove invalid rows, e.g. deleted reports).
+      PowerBiReportConfiguration.SETFILTER("User Security ID",USERSECURITYID);
+      PowerBiReportConfiguration.SETFILTER(Context,Context);
+      PowerBiReportConfiguration.DELETEALL;
+      PowerBiReportConfiguration.RESET;
+
+      TempPowerBiReportBuffer.SETRANGE(Enabled,TRUE);
       IF TempPowerBiReportBuffer.FIND('-') THEN
         REPEAT
-          IF PowerBiReportConfiguration.GET(USERSECURITYID,TempPowerBiReportBuffer.ReportID,Context) THEN BEGIN
-            IF NOT TempPowerBiReportBuffer.Enabled THEN
-              PowerBiReportConfiguration.DELETE;
-          END ELSE
-            IF TempPowerBiReportBuffer.Enabled THEN BEGIN
-              PowerBiReportConfiguration.INIT;
-              PowerBiReportConfiguration."User Security ID" := USERSECURITYID;
-              PowerBiReportConfiguration."Report ID" := TempPowerBiReportBuffer.ReportID;
-              PowerBiReportConfiguration.Context := Context;
-              PowerBiReportConfiguration.INSERT;
-            END;
+          PowerBiReportConfiguration.INIT;
+          PowerBiReportConfiguration."User Security ID" := USERSECURITYID;
+          PowerBiReportConfiguration."Report ID" := TempPowerBiReportBuffer.ReportID;
+          PowerBiReportConfiguration.Context := Context;
+          PowerBiReportConfiguration.EmbedUrl := TempPowerBiReportBuffer.EmbedUrl;
+          PowerBiReportConfiguration.INSERT;
         UNTIL TempPowerBiReportBuffer.NEXT = 0;
 
       IsPgClosedOkay := TRUE;
@@ -272,6 +340,22 @@
     PROCEDURE IsPageClosedOkay@3() : Boolean;
     BEGIN
       EXIT(IsPgClosedOkay);
+    END;
+
+    LOCAL PROCEDURE ShowErrorMessage@7(TextToShow@1000 : Text);
+    BEGIN
+      // Dealing with 401 Unauthorized error URL, per page 6303.
+      IF TextToShow = PowerBIServiceMgt.GetUnauthorizedErrorText THEN BEGIN
+        ErrorUrlText := TextToShow;
+        ErrorUrlPath := PowerBIServiceMgt.GetPowerBIUrl;
+        IsUrlFieldVisible := TRUE;
+      END ELSE BEGIN
+        IF TextToShow = '' THEN
+          TextToShow := PowerBIServiceMgt.GetGenericError;
+
+        ErrorMessageText := TextToShow;
+        IsErrorMessageVisible := TRUE;
+      END;
     END;
 
     BEGIN

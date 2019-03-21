@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kostenrechnungseinrichtung;
                ENU=Cost Accounting Setup];
+    ApplicationArea=#CostAccounting;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table1108;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -36,7 +38,7 @@
                                  ENU=Update Cost Acctg. Dimensions];
                       ToolTipML=[DEU=Aktualisieren Sie vorhandene Kostenstellen- und Kostenträgerdimensionen mit den neuen Kostenstellen- und Kostenträgerdimensionen.;
                                  ENU=Update existing cost center and cost object dimensions to the new cost center and cost object dimensions.];
-                      ApplicationArea=#CostAccounting;
+                      ApplicationArea=#Dimensions;
                       Image=CostAccountingDimensions;
                       PromotedCategory=New;
                       OnAction=BEGIN
@@ -77,14 +79,14 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Änderungen in den Dimensionen in den Kostenstellenplan übertragen werden.;
                            ENU=Specifies how changes in dimensions are carried over to the chart of cost centers.];
-                ApplicationArea=#CostAccounting;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Align Cost Center Dimension";
                 MultiLine=Yes }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Änderungen in den Dimensionen in den Kostenstellenplan übertragen werden.;
                            ENU=Specifies how changes in dimensions are carried over to the chart of cost centers.];
-                ApplicationArea=#CostAccounting;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Align Cost Object Dimension";
                 MultiLine=Yes }
 
@@ -132,14 +134,14 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Kostenstellencode an. Der Code dient als Standardwert für die Kostenbuchung, der zu einem späteren Zeitpunkt im Kosten-Buch.-Blatt erfasst wird.;
                            ENU=Specifies the cost center code. The code serves as a default value for cost posting that is captured later in the cost journal.];
-                ApplicationArea=#CostAccounting;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Cost Center Dimension";
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Kostenträgercode an. Der Code dient als Standardwert für die Kostenbuchung, der zu einem späteren Zeitpunkt im Kosten-Buch.-Blatt erfasst wird.;
                            ENU=Specifies the cost object code. The code serves as a default value for cost posting that is captured later in the cost journal.];
-                ApplicationArea=#CostAccounting;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Cost Object Dimension";
                 Editable=FALSE }
 

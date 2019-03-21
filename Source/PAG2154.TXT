@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,19 +18,65 @@
     SourceTable=Table2154;
     PageType=List;
     SourceTableTemporary=Yes;
-    OnOpenPage=VAR
-                 PaymentMethod@1000 : Record 289;
-               BEGIN
-                 DELETEALL;
-                 PaymentMethod.SETRANGE("Use for Invoicing",TRUE);
-                 IF PaymentMethod.FINDSET THEN
-                   REPEAT
-                     Code := PaymentMethod.Code;
-                     Description := PaymentMethod.GetDescriptionInCurrentLanguage;
-                     IF INSERT THEN;
-                   UNTIL PaymentMethod.NEXT = 0;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 RefreshRecords;
                END;
 
+    OnFindRecord=BEGIN
+                   RefreshRecords;
+
+                   EXIT(FIND(Which));
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=NewPaymentMethod;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ToolTipML=[DEU=Eine neue Zahlungsbedingung erstellen.;
+                                 ENU=Create a new payment term.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=New;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      RunPageMode=Create;
+                      OnAction=BEGIN
+                                 IF PAGE.RUNMODAL(PAGE::"BC O365 Payment Method Card") = ACTION::LookupOK THEN;
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=EditPaymentMethod;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Edit];
+                      ToolTipML=[DEU=Zahlungsbedingung bearbeiten;
+                                 ENU=Edit this payment term];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 PaymentMethod@1001 : Record 289;
+                                 BCO365PaymentMethodCard@1000 : Page 2321;
+                               BEGIN
+                                 IF PaymentMethod.GET(Code) THEN BEGIN
+                                   BCO365PaymentMethodCard.SetPaymentMethod(PaymentMethod);
+                                   BCO365PaymentMethodCard.LOOKUPMODE(TRUE);
+                                   IF BCO365PaymentMethodCard.RUNMODAL = ACTION::LookupOK THEN;
+                                 END;
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -41,17 +87,17 @@
                 Name=Group;
                 GroupType=Repeater }
 
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Kurzname;
+                           ENU=Short name];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Code }
+
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Zahlungsform an.;
                            ENU=Specifies a description of the payment method.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Description }
-
-    { 5   ;2   ;Field     ;
-                CaptionML=[DEU=Kurzname;
-                           ENU=Short name];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Code }
 
   }
   CODE

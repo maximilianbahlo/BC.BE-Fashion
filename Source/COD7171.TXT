@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       IF GetItem(SalesLine) THEN BEGIN
         SetItemFilter(Item,SalesLine);
 
+        EVALUATE(LookaheadDateformula,'<0D>');
         EXIT(
           ConvertQty(
             AvailableToPromise.QtyAvailabletoPromise(
@@ -158,8 +159,7 @@
       SalesLine.TESTFIELD(Type,SalesLine.Type::Item);
       SalesLine.TESTFIELD("No.");
       GetItem(SalesLine);
-      // Fashion: PAGE.RUNMODAL(PAGE::"Item Card",Item);
-      Item.OpenItemDetailsPage_FN(Item);  // Fashion
+      PAGE.RUNMODAL(PAGE::"Item Card",Item);
     END;
 
     LOCAL PROCEDURE GetItem@24(VAR SalesLine@1000 : Record 37) : Boolean;
@@ -189,6 +189,12 @@
       Item.SETRANGE("Variant Filter",SalesLine."Variant Code");
       Item.SETRANGE("Location Filter",SalesLine."Location Code");
       Item.SETRANGE("Drop Shipment Filter",FALSE);
+      OnAfterSetItemFilter(Item,SalesLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetItemFilter@1(VAR Item@1000 : Record 27;SalesLine@1001 : Record 37);
+    BEGIN
     END;
 
     BEGIN

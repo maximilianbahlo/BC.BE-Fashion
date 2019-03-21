@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -412,6 +412,8 @@
       "Last Entry No." := 0;
       "Last Date Updated" := 0D;
       AnalysisviewBudgetReset;
+
+      OnAfterAnalysisViewReset;
     END;
 
     [External]
@@ -638,6 +640,11 @@
     PROCEDURE SetSkipConfirmationDialogue@16();
     BEGIN
       SkipConfirmationDialogue := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAnalysisViewReset@17();
+    BEGIN
     END;
 
     BEGIN

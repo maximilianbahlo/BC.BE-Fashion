@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Ebene für die ausgewählte Dimension an.;
                            ENU=Specifies the level for the selected dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Level;
                 OnValidate=VAR
                              DimSelectBuffer@1001 : Record 368;
@@ -50,21 +50,21 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die ausgewählte Dimension an.;
                            ENU=Specifies the code for the selected dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der ausgewählten Dimension an.;
                            ENU=Specifies a description of the selected dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Description;
                 Editable=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswert an, auf dem die Analyseansicht basiert.;
                            ENU=Specifies the dimension value that the analysis view is based on.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Filter" }
 
   }

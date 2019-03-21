@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -90,7 +90,7 @@
                                  ENU=Reserve];
                       ToolTipML=[DEU=Artikel für die ausgewählte Position reservieren.;
                                  ENU=Reserve items for the selected line.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  FIND;
@@ -111,8 +111,8 @@
                                 }
       { 1901742204;2 ;Action    ;
                       AccessByPermission=TableData 5718=R;
-                      CaptionML=[DEU=Katalog&artikel;
-                                 ENU=&Nonstock Items];
+                      CaptionML=[DEU=&Katalogartikel;
+                                 ENU=&Catalog Items];
                       ToolTipML=[DEU="Zeigt die Liste der Artikel an, die Sie nicht im Lager führen. ";
                                  ENU="View the list of items that you do not carry in inventory. "];
                       ApplicationArea=#Service;
@@ -156,7 +156,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByVariant);
@@ -239,7 +239,7 @@
                                  ENU=Order &Promising Line];
                       ToolTipML=[DEU=Das berechnete Lieferdatum anzeigen.;
                                  ENU=View the calculated delivery date.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#OrderPromising;
                       OnAction=BEGIN
                                  ShowOrderPromisingLine;
                                END;
@@ -277,13 +277,13 @@
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel ein Katalogartikel ist.;
-                           ENU=Specifies that the item is a nonstock item.];
+                           ENU=Specifies that the item is a catalog item.];
                 ApplicationArea=#Service;
                 SourceExpr=Nonstock;
                 Visible=FALSE }
@@ -304,7 +304,7 @@
     { 86  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, ob für Artikel in dieser Zeile Reservierungen vorgenommen werden können.;
                            ENU=Specifies whether a reservation can be made for items on this line.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Reservation;
                 SourceExpr=Reserve;
                 Visible=FALSE }
 
@@ -313,7 +313,13 @@
                            ENU=Specifies the inventory location from where the items on the line should be taken and where they should be registered.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                OnValidate=BEGIN
+                OnValidate=VAR
+                             Item@1000 : Record 27;
+                           BEGIN
+                             IF ("Location Code" <> '') AND (Type = Type::Item) THEN
+                               IF Item.GET("No.") THEN
+                                 Item.TESTFIELD(Type,Item.Type::Inventory);
+
                              LocationCodeOnAfterValidate;
                            END;
                             }
@@ -351,7 +357,7 @@
     { 88  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Artikeleinheiten in dieser Zeile reserviert wurden.;
                            ENU=Specifies how many item units on this line have been reserved.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE }
 
@@ -663,6 +669,7 @@
     VAR
       TransferExtendedText@1001 : Codeunit 378;
     BEGIN
+      OnBeforeInsertExtendedText(Rec);
       IF TransferExtendedText.ServCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
         CurrPage.SAVERECORD;
         TransferExtendedText.InsertServExtText(Rec);
@@ -702,7 +709,7 @@
       MODIFY;
     END;
 
-    LOCAL PROCEDURE NoOnAfterValidate@19066594();
+    LOCAL PROCEDURE NoOnAfterValidate@409();
     BEGIN
       InsertExtendedText(FALSE);
 
@@ -716,7 +723,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE LocationCodeOnAfterValidate@19034787();
+    LOCAL PROCEDURE LocationCodeOnAfterValidate@8594();
     BEGIN
       IF (Reserve = Reserve::Always) AND
          ("Outstanding Qty. (Base)" <> 0) AND
@@ -728,7 +735,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE QuantityOnAfterValidate@19032465();
+    LOCAL PROCEDURE QuantityOnAfterValidate@6272();
     BEGIN
       IF Type = Type::Item THEN
         CASE Reserve OF
@@ -746,7 +753,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE PostingDateOnAfterValidate@19003005();
+    LOCAL PROCEDURE PostingDateOnAfterValidate@6806();
     BEGIN
       IF (Reserve = Reserve::Always) AND
          ("Outstanding Qty. (Base)" <> 0) AND
@@ -756,6 +763,11 @@
         AutoReserve;
         CurrPage.UPDATE(FALSE);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertExtendedText@2(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

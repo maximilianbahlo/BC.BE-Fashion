@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,17 +28,17 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Herkunftsart;
                            ENU=Source Type];
-                ToolTipML=[DEU=Gibt an, ob dieser spezifische Kalenderposten für Ihre Firma, Ihren Kunden, Lieferanten, Lagerort, Zusteller oder Service angelegt wurde.;
+                ToolTipML=[DEU=Gibt an, ob dieser benutzerdefinierte Kalenderposten für Ihre Firma, Ihren Kunden, Lieferanten, Lagerort, Zusteller oder Service angelegt wurde.;
                            ENU=Specifies whether this customized calendar entry was set up for your company, a customer, vendor, location, shipping agent, or a service.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Type" }
 
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Herkunftscode;
                            ENU=Source Code];
-                ToolTipML=[DEU=Gibt die Quellidentität des Geschäftspartners an, für den der Kalender eingerichtet wurde.;
+                ToolTipML=[DEU=Gibt die Quellidentität des Geschäftspartners an, für den der benutzerdefinierte Kalender eingerichtet wurde.;
                            ENU=Specifies the source identity of the business partner the customized calendar is set up for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code" }
 
     { 13  ;2   ;Field     ;
@@ -46,7 +46,7 @@
                            ENU=Additional Source Code];
                 ToolTipML=[DEU=Legt den Code der Zustellertransportart fest, wenn das Feld "Herkunftsart" die Option "Zusteller" enthält.;
                            ENU=Specifies the code of the shipping agent service if the Source Type field contains Shipping Agent.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Additional Source Code" }
 
     { 6   ;2   ;Field     ;
@@ -54,15 +54,15 @@
                            ENU=Source Name];
                 ToolTipML=[DEU=Gibt den Herkunftsnamen an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the source name associated with this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Name" }
 
     { 8   ;2   ;Field     ;
-                CaptionML=[DEU=Spezifische Änderungen vorh.;
+                CaptionML=[DEU=Benutzerdefinierte Änderungen vorh.;
                            ENU=Customized Changes Exist];
-                ToolTipML=[DEU=Gibt an, dass dieser Posten den Basiskalender verwendet hat, um einen spezifischen Kalender anzulegen.;
+                ToolTipML=[DEU=Gibt an, dass dieser Posten den Basiskalender verwendet hat, um einen benutzerdefinierten Kalender anzulegen.;
                            ENU=Specifies that this entry has used the base calendar to create a customized calendar.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Customized Changes Exist" }
 
     { 1900000007;0;Container;

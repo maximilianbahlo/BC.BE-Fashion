@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN11.00,IC;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,9 +32,9 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Intercompanytransaktionen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to intercompany transactions to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(413),
                                   No.=FIELD(Code);
@@ -134,7 +134,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Art von Artikelnummer im IC-Partnerreferenz-Feld für Artikel auf Einkaufszeilen eingegeben wird, die Sie an diesen IC-Partner senden.;
                            ENU=Specifies what type of item number is entered in the IC Partner Reference field for items on purchase lines that you send to this IC partner.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Intercompany;
                 SourceExpr="Outbound Sales Item No. Type" }
 
     { 11  ;1   ;Group     ;
@@ -163,13 +163,13 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Art von Artikelnummer im IC-Partnerreferenz-Feld für Artikel auf Einkaufszeilen eingegeben wird, die Sie an diesen IC-Partner senden.;
                            ENU=Specifies what type of item number is entered in the IC Partner Reference field for items on purchase lines that you send to this IC partner.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Intercompany;
                 SourceExpr="Outbound Purch. Item No. Type" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Kosten in der Mandantenwährung einem oder mehreren IC-Partnern zugeordnet werden.;
                            ENU=Specifies whether costs are allocated in local currency to one or several IC partners.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Intercompany;
                 SourceExpr="Cost Distribution in LCY" }
 
     { 1900000007;0;Container;
@@ -212,9 +212,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC: Felder Debitor/Kreditor eingeblendet
-    }
     END.
   }
 }

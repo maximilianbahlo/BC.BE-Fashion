@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       InvoicePostedMsg@1000 : TextConst '@@@="%1=The invoice number";DEU=Die Rechnung %1 wurde gebucht.;ENU=Invoice %1 was posted.';
       InvoicePaidMsg@1002 : TextConst '@@@="%1=The invoice number";DEU=Rechnung %1 wurde bezahlt.;ENU=Invoice %1 was paid.';
       InvoiceOverdueMsg@1005 : TextConst '@@@="%1=The invoice number";DEU=Rechnung %1 ist überfällig.;ENU=Invoice %1 is overdue.';
+      KpiUpdateMsg@1009 : TextConst 'DEU=Die KPIs wurden aktualisiert.;ENU=The KPIs were updated.';
       InvoiceDraftMsg@1003 : TextConst 'DEU=Es sind nicht gesendete Rechnungen vorhanden.;ENU=There are unsent invoices.';
       InvoiceInactivityMsg@1004 : TextConst 'DEU=Zuletzt wurden keine Rechnungen gesendet.;ENU=No invoices have been sent recently.';
       UnsupportedTypeErr@1001 : TextConst 'DEU=Dieser Ereignistyp wird nicht unterstützt.;ENU=This event type is not supported.';
@@ -64,6 +65,8 @@
           END;
         O365SalesEvent.Type::"Invoicing Inactivity":
           O365SalesWebService.SendInvoiceInactivityEvent;
+        O365SalesEvent.Type::"KPI Update":
+          O365SalesWebService.SendKPI;
         ELSE
           ERROR(UnsupportedTypeErr);
       END;
@@ -86,7 +89,7 @@
 
       SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
       IF CalendarEvent.GET(O365C2GraphEventSettings."Inv. Draft Event") AND (NOT CalendarEvent.Archived) THEN BEGIN
-        IF SalesHeader.ISEMPTY OR (NOT O365C2GraphEventSettings."Inv. Draft Enabled") THEN
+        IF SalesHeader.ISEMPTY THEN
           CalendarEvent.DELETE(TRUE)
         ELSE BEGIN
           CalendarEvent.VALIDATE("Scheduled Date",NewDate);
@@ -96,13 +99,14 @@
         EXIT;
       END;
 
-      IF SalesHeader.ISEMPTY OR (NOT O365C2GraphEventSettings."Inv. Draft Enabled") THEN
+      IF SalesHeader.ISEMPTY THEN
         EXIT;
 
       CreateEvent(O365SalesEvent,O365SalesEvent.Type::"Draft Reminder",'');
       EventNo :=
         CalendarEventMangement.CreateCalendarEvent(
-          NewDate,InvoiceDraftMsg,CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID);
+          NewDate,InvoiceDraftMsg,CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID,
+          O365C2GraphEventSettings."Inv. Draft Enabled");
 
       O365C2GraphEventSettings."Inv. Draft Event" := EventNo;
       O365C2GraphEventSettings.MODIFY(TRUE);
@@ -123,23 +127,16 @@
       NewDate := CALCDATE(STRSUBSTNO('<%1D>',O365C2GraphEventSettings."Inv. Inactivity Duration (Day)"),TODAY);
 
       IF CalendarEvent.GET(O365C2GraphEventSettings."Inv. Inactivity Event") AND (NOT CalendarEvent.Archived) THEN BEGIN
-        IF NOT O365C2GraphEventSettings."Inv. Inactivity Enabled" THEN
-          CalendarEvent.DELETE(TRUE)
-        ELSE BEGIN
-          CalendarEvent.VALIDATE("Scheduled Date",NewDate);
-          CalendarEvent.MODIFY(TRUE);
-        END;
-
+        CalendarEvent.VALIDATE("Scheduled Date",NewDate);
+        CalendarEvent.MODIFY(TRUE);
         EXIT;
       END;
-
-      IF NOT O365C2GraphEventSettings."Inv. Inactivity Enabled" THEN
-        EXIT;
 
       CreateEvent(O365SalesEvent,O365SalesEvent.Type::"Invoicing Inactivity",'');
       EventNo :=
         CalendarEventMangement.CreateCalendarEvent(
-          NewDate,InvoiceInactivityMsg,CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID);
+          NewDate,InvoiceInactivityMsg,CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID,
+          O365C2GraphEventSettings."Inv. Inactivity Enabled");
 
       O365C2GraphEventSettings."Inv. Inactivity Event" := EventNo;
       O365C2GraphEventSettings.MODIFY(TRUE);
@@ -150,12 +147,10 @@
       O365SalesEvent@1001 : Record 2163;
       CalendarEventMangement@1002 : Codeunit 2160;
     BEGIN
-      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Sent") THEN
-        EXIT;
-
       CreateEvent(O365SalesEvent,O365SalesEvent.Type::"Invoice Sent",DocNo);
       CalendarEventMangement.CreateCalendarEvent(
-        TODAY,STRSUBSTNO(InvoicePostedMsg,DocNo),CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID);
+        TODAY,STRSUBSTNO(InvoicePostedMsg,DocNo),CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID,
+        O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Sent"));
     END;
 
     LOCAL PROCEDURE CreateOverdueEvent@14(DocNo@1000 : Code[20];DueDate@1003 : Date);
@@ -163,12 +158,10 @@
       O365SalesEvent@1002 : Record 2163;
       CalendarEventMangement@1001 : Codeunit 2160;
     BEGIN
-      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Overdue") THEN
-        EXIT;
-
       CreateEvent(O365SalesEvent,O365SalesEvent.Type::"Invoice Overdue",DocNo);
       CalendarEventMangement.CreateCalendarEvent(
-        DueDate,STRSUBSTNO(InvoiceOverdueMsg,DocNo),CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID);
+        DueDate,STRSUBSTNO(InvoiceOverdueMsg,DocNo),CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID,
+        O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Overdue"));
     END;
 
     LOCAL PROCEDURE CreatePaidEvent@15(DocNo@1000 : Code[20]);
@@ -176,13 +169,21 @@
       O365SalesEvent@1002 : Record 2163;
       CalendarEventMangement@1001 : Codeunit 2160;
     BEGIN
-      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Paid") THEN
-        EXIT;
-
       CreateEvent(O365SalesEvent,O365SalesEvent.Type::"Invoice Paid",DocNo);
       CalendarEventMangement.CreateCalendarEvent(
         TODAY,STRSUBSTNO(InvoicePaidMsg,DocNo),CODEUNIT::"O365 Sales Invoice Events",
-        O365SalesEvent.RECORDID);
+        O365SalesEvent.RECORDID,
+        O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Paid"));
+    END;
+
+    LOCAL PROCEDURE CreateKpiEvent@20();
+    VAR
+      O365SalesEvent@1001 : Record 2163;
+      CalendarEventMangement@1000 : Codeunit 2160;
+    BEGIN
+      CreateEvent(O365SalesEvent,O365SalesEvent.Type::"KPI Update",'');
+      CalendarEventMangement.CreateCalendarEvent(TODAY,KpiUpdateMsg,CODEUNIT::"O365 Sales Invoice Events",O365SalesEvent.RECORDID,
+        O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"KPI Update"));
     END;
 
     LOCAL PROCEDURE CreateEmailFailedEventEstimate@11(DocNo@1000 : Code[20]);
@@ -190,13 +191,11 @@
       O365SalesEvent@1002 : Record 2163;
       CalendarEventMangement@1001 : Codeunit 2160;
     BEGIN
-      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Estimate Email Failed") THEN
-        EXIT;
-
       CreateEvent(O365SalesEvent,O365SalesEvent.Type::"Estimate Email Failed",DocNo);
       CalendarEventMangement.CreateCalendarEvent(
         TODAY,STRSUBSTNO(EstimateEmailFailedMsg,DocNo),CODEUNIT::"O365 Sales Quote Events",
-        O365SalesEvent.RECORDID);
+        O365SalesEvent.RECORDID,
+        O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Estimate Email Failed"));
     END;
 
     LOCAL PROCEDURE CreateEmailFailedEventInvoice@12(DocNo@1000 : Code[20]);
@@ -204,13 +203,11 @@
       O365SalesEvent@1002 : Record 2163;
       CalendarEventMangement@1001 : Codeunit 2160;
     BEGIN
-      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Email Failed") THEN
-        EXIT;
-
       CreateEvent(O365SalesEvent,O365SalesEvent.Type::"Invoice Email Failed",DocNo);
       CalendarEventMangement.CreateCalendarEvent(
         TODAY,STRSUBSTNO(InvoiceEmailFailedMsg,DocNo),CODEUNIT::"O365 Sales Invoice Events",
-        O365SalesEvent.RECORDID);
+        O365SalesEvent.RECORDID,
+        O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Email Failed"));
     END;
 
     LOCAL PROCEDURE CreateEvent@5(VAR O365SalesEvent@1002 : Record 2163;Type@1000 : Integer;DocNo@1001 : Code[20]);
@@ -253,11 +250,13 @@
     [EventSubscriber(Codeunit,80,OnAfterPostSalesDoc)]
     PROCEDURE OnAfterPostSalesDoc@2(VAR SalesHeader@1005 : Record 36;VAR GenJnlPostLine@1004 : Codeunit 12;SalesShptHdrNo@1003 : Code[20];RetRcpHdrNo@1002 : Code[20];SalesInvHdrNo@1001 : Code[20];SalesCrMemoHdrNo@1000 : Code[20]);
     BEGIN
-      IF NOT IsInvoice(SalesHeader) THEN
-        EXIT;
-
       IF NOT IsInvoicing THEN
         EXIT;
+
+      IF NOT IsInvoice(SalesHeader) THEN BEGIN
+        CreateKpiEvent;
+        EXIT;
+      END;
 
       IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Invoice THEN
         EXIT;
@@ -269,28 +268,46 @@
       UpdateInactivityEvent;
     END;
 
-    [EventSubscriber(Codeunit,980,OnAfterPostPaymentRegistration)]
-    PROCEDURE OnAfterPostPaymentRegistrationBuffer@3(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
+    [EventSubscriber(Table,379,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertDetailedCustLedgEntry@19(VAR Rec@1000 : Record 379;RunTrigger@1001 : Boolean);
     VAR
       O365SalesEvent@1002 : Record 2163;
       SalesInvoiceHeader@1004 : Record 112;
       CalendarEvent@1003 : Record 2160;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF Rec."Initial Document Type" <> Rec."Document Type"::Invoice THEN
+        EXIT;
+
+      IF Rec."Document Type" <> Rec."Document Type"::Payment THEN
+        EXIT;
+
       IF NOT IsInvoicing THEN
         EXIT;
 
-      IF TempPaymentRegistrationBuffer."Document Type" <> TempPaymentRegistrationBuffer."Document Type"::Invoice THEN
+      SalesInvoiceHeader.SETAUTOCALCFIELDS(Cancelled,Closed,Corrective,"Remaining Amount");
+      SalesInvoiceHeader.SETRANGE("Cust. Ledger Entry No.",Rec."Cust. Ledger Entry No.");
+      IF NOT SalesInvoiceHeader.FINDFIRST THEN
         EXIT;
 
-      IF NOT SalesInvoiceHeader.GET(TempPaymentRegistrationBuffer."Document No.") THEN
+      IF SalesInvoiceHeader.Cancelled THEN
+        EXIT;
+
+      IF SalesInvoiceHeader.Corrective THEN
+        EXIT;
+
+      IF NOT SalesInvoiceHeader.Closed THEN
         EXIT;
 
       // Verify paid
-      SalesInvoiceHeader.CALCFIELDS("Remaining Amount");
-      IF SalesInvoiceHeader."Remaining Amount" > 0 THEN
+      IF SalesInvoiceHeader."Remaining Amount" > 0 THEN BEGIN
+        CreateKpiEvent;
         EXIT;
+      END;
 
-      CreatePaidEvent(TempPaymentRegistrationBuffer."Document No.");
+      CreatePaidEvent(SalesInvoiceHeader."No.");
 
       // Remove overdue event
       O365SalesEvent.SETRANGE(Type,O365SalesEvent.Type::"Invoice Overdue");

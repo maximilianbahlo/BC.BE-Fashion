@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -185,9 +185,15 @@
               THEN
                 WhseRqstCreated := FALSE;
             END;
+            OnAfterCheckWhseRqstProdOrderLine(ProdOrderLine2,WhseRqst,WhseRqstCreated);
           UNTIL (ProdOrderLine2.NEXT = 0) OR NOT WhseRqstCreated;
       END;
       EXIT(WhseRqstCreated);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckWhseRqstProdOrderLine@5(ProdOrderLine@1000 : Record 5406;WhseRequest@1001 : Record 5765;VAR WhseRequestCreated@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

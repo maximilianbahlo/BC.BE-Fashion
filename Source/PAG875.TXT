@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Infobox für Social Media-Analysen;
-               ENU=Social Media Insights FactBox];
+    CaptionML=[DEU=Social Media-Analysen;
+               ENU=Social Media Insights];
     SourceTable=Table871;
     PageType=CardPart;
     OnAfterGetCurrRecord=BEGIN
@@ -25,7 +25,7 @@
 
     { 2   ;1   ;Field     ;
                 Name=SocialListening;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.SocialListening;PublicKeyToken=31bf3856ad364e35] }
 
   }

@@ -2,25 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,OPP10.00;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=MwSt.-Abrechnung;
-               ENU=VAT Statement];
+               ENU=VAT Statements];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     MultipleNewLines=Yes;
     SourceTable=Table256;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     OnOpenPage=VAR
                  StmtSelected@1000 : Boolean;
                BEGIN
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
                  OpenedFromBatch := ("Statement Name" <> '') AND ("Statement Template Name" = '');
                  IF OpenedFromBatch THEN BEGIN
                    CurrentStmtName := "Statement Name";
@@ -65,15 +64,6 @@
                       Image=Report;
                       PromotedCategory=Report;
                       OnAction=BEGIN
-                                 // gbedv AFF -------------------------------------------------- BEGIN
-                                 VATStmtName.GET("Statement Template Name","Statement Name");
-                                 IF VATStmtName.Affiliation THEN BEGIN
-                                   VATStmtName.SETRECFILTER;
-                                   VATStmtName.SETRANGE(Affiliation,TRUE);
-                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
-                                   VATStmtName.RESET;
-                                 END ELSE
-                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtLine(Rec);
                                END;
                                 }
@@ -96,23 +86,16 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  VATStmtName.GET("Statement Template Name","Statement Name");
-                                 // gbedv AFF -------------------------------------------------- BEGIN
-                                 IF VATStmtName.Affiliation THEN BEGIN
-                                   VATStmtName.SETRECFILTER;
-                                   VATStmtName.SETRANGE(Affiliation,TRUE);
-                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
-                                   VATStmtName.RESET;
-                                 END ELSE
-                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtName(VATStmtName);
                                END;
                                 }
       { 33      ;2   ;Action    ;
+                      Name=Calc. and Post VAT Settlement;
                       Ellipsis=Yes;
                       CaptionML=[DEU=MwSt. abrechnen und buchen;
-                                 ENU=Calc. and Post VAT Settlement];
-                      ToolTipML=[DEU=Schließen Sie offene Steuerposten und übertragen Sie Einkaufs- und Verkaufssteuerbeträge in das MwSt.-Abrechnungskonto.;
-                                 ENU=Close open Tax entries and transfers purchase and sales Tax amounts to the Tax settlement account.];
+                                 ENU=Calculate and Post VAT Settlement];
+                      ToolTipML=[DEU=Schließen Sie offene MwSt.-Posten, und übertragen Sie Einkaufs- sowie MwSt.-Beträge in das MwSt.-Abrechnungskonto.;
+                                 ENU=Close open VAT entries and transfers purchase and sales VAT amounts to the VAT settlement account.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Report 20;
                       Promoted=Yes;
@@ -121,7 +104,7 @@
       { 1140000 ;2   ;Action    ;
                       Name=SalesVATAdvNotAccProof;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=UVA Kontennachweis;
+                      CaptionML=[DEU=USt.-Kontennachweis;
                                  ENU=Sales VAT Adv. Not. Acc. Proof];
                       ToolTipML=[DEU=Den MwSt.-Betrag auf der Umsatzsteuervoranmeldung prüfen, die an die Steuerbehörde gesendet werden soll. Wenn Sie in den Zeilen Sachkonten ausgewählt haben, wird nur die Betragsspalte gefüllt. Wenn Sie MwSt.-Summen als Art angegeben haben, dann werden sowohl die Bemessungsgrundlagen als auch die Steuerbeträge angezeigt, unabhängig von der gewählten Betragsart.;
                                  ENU=Verify the VAT on the sales VAT advance notification to be sent to the tax authorities. If you selected G/L accounts in the rows, then only the amount column will be filled. If you selected VAT Totals as the type, then both the taxable bases and the tax amounts will be shown, independently of the selected amount type.];
@@ -243,7 +226,7 @@
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die MwSt.-Abrechnungszeile die MwSt.-Beträge oder die Bemessungsgrundlagen anzeigt, nach denen die MwSt. berechnet wird.;
-                           ENU=Specifies if the VAT statement line shows the VAT amounts, or the base amounts on which the VAT is calculated.];
+                           ENU=Specifies if the VAT statement line shows the VAT amounts or the base amounts on which the VAT is calculated.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amount Type" }
 
@@ -253,20 +236,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Row Totaling" }
 
-    { 5157802;2;Field     ;
-                SourceExpr="From Company";
-                Visible=OPplusTaxEnabled;
-                Enabled=OPplusTaxEnabled }
-
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob das Vorzeichen der MwSt.-Posten beim Durchführen der Berechnungen umgekehrt werden soll.;
-                           ENU=Specifies whether to reverse the sign of VAT entries when it performs calculations.];
+                ToolTipML=[DEU=Gibt an, ob die Beträge auf der MwSt.-Abrechnung mit ihrem ursprünglichen oder mit einem umgekehrten Vorzeichen berechnet werden sollen.;
+                           ENU=Specifies whether amounts on the VAT statement will be calculated with their original sign or with the sign reversed.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calculate with" }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob die MwSt.-Abrechnungszeile in dem Bericht gedruckt werden soll, der die fertige MwSt.-Abrechnung beinhaltet. Ist es mit einem Häkchen versehen, so wird die Zeile ausgedruckt.;
-                           ENU=Specifies whether the VAT statement line will be printed on the report that contains the finished VAT statement. A check mark in the field means that the line will be printed.];
+                ToolTipML=[DEU=Gibt an, ob die MwSt.-Abrechnungszeile in dem Bericht gedruckt werden soll, der die fertige MwSt.-Abrechnung beinhaltet.;
+                           ENU=Specifies whether the VAT statement line will be printed on the report that contains the finished VAT statement.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Print }
 
@@ -305,8 +283,6 @@
       DocPrint@1140001 : Codeunit 229;
       CurrentStmtName@1002 : Code[10];
       OpenedFromBatch@1003 : Boolean;
-      "+++OPplus+++"@5157802 : Integer;
-      OPplusTAXEnabled@5157803 : Boolean INDATASET;
 
     LOCAL PROCEDURE CurrentStmtNameOnAfterValidate@19076269();
     BEGIN
@@ -315,30 +291,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      AFF  01.11.08   Affiliation VAT Statement
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

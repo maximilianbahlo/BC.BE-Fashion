@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
+
+                 ActivateFields;
                END;
 
     OnFindRecord=BEGIN
@@ -62,7 +64,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Service;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5911;
                       RunPageLink=Type=CONST(General),
                                   Table Name=CONST(Service Cr.Memo Header),
@@ -144,7 +146,7 @@
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -191,42 +193,63 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
-    { 53  ;2   ;Field     ;
+    { 13  ;2   ;Group     ;
+                CaptionML=[DEU=Verkauf an;
+                           ENU=Sell-to];
+                GroupType=Group }
+
+    { 53  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie den Service auf der Gutschrift geliefert haben.;
                            ENU=Specifies the name of the customer to whom you shipped the service on the credit memo.];
                 ApplicationArea=#Service;
                 SourceExpr=Name;
                 Editable=FALSE }
 
-    { 55  ;2   ;Field     ;
+    { 55  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Adresse des Debitors auf der Gutschrift an.;
                            ENU=Specifies the address of the customer on the credit memo.];
                 ApplicationArea=#Service;
                 SourceExpr=Address;
                 Editable=FALSE }
 
-    { 57  ;2   ;Field     ;
+    { 57  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
                 ApplicationArea=#Service;
                 SourceExpr="Address 2";
                 Editable=FALSE }
 
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl an.;
-                           ENU=Specifies the postal code.];
-                ApplicationArea=#Service;
-                SourceExpr="Post Code";
-                Editable=FALSE }
-
-    { 59  ;2   ;Field     ;
+    { 59  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
                 ApplicationArea=#Service;
                 SourceExpr=City;
                 Editable=FALSE }
 
-    { 61  ;2   ;Field     ;
+    { 18  ;3   ;Group     ;
+                Visible=IsSellToCountyVisible;
+                GroupType=Group }
+
+    { 15  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion an.;
+                           ENU=Specifies state, province or county.];
+                ApplicationArea=#Service;
+                SourceExpr=County;
+                Editable=FALSE }
+
+    { 6   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Service;
+                SourceExpr="Post Code";
+                Editable=FALSE }
+
+    { 16  ;3   ;Field     ;
+                ApplicationArea=#Service;
+                SourceExpr="Country/Region Code";
+                Editable=FALSE }
+
+    { 61  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitorenunternehmen an.;
                            ENU=Specifies the name of the contact person at the customer company.];
                 ApplicationArea=#Service;
@@ -283,7 +306,7 @@
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
                            ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr="Responsibility Center";
                 Editable=FALSE }
 
@@ -313,42 +336,79 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
-    { 22  ;2   ;Field     ;
+    { 19  ;2   ;Group     ;
+                CaptionML=[DEU=Rech. an;
+                           ENU=Bill-to];
+                GroupType=Group }
+
+    { 22  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
                            ENU=Specifies the name of the customer that you send or sent the invoice or credit memo to.];
                 ApplicationArea=#Service;
                 SourceExpr="Bill-to Name";
                 Editable=FALSE }
 
-    { 24  ;2   ;Field     ;
+    { 24  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den Sie die Gutschrift gesendet haben.;
                            ENU=Specifies the address of the customer to whom you sent the credit memo.];
                 ApplicationArea=#Service;
                 SourceExpr="Bill-to Address";
                 Editable=FALSE }
 
-    { 26  ;2   ;Field     ;
+    { 26  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
                            ENU=Specifies an additional line of the address.];
                 ApplicationArea=#Service;
                 SourceExpr="Bill-to Address 2";
                 Editable=FALSE }
 
-    { 70  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
-                           ENU=Specifies the postal code of the customer's billing address.];
-                ApplicationArea=#Service;
-                SourceExpr="Bill-to Post Code";
-                Editable=FALSE }
-
-    { 28  ;2   ;Field     ;
+    { 28  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
                 ApplicationArea=#Service;
                 SourceExpr="Bill-to City";
                 Editable=FALSE }
 
-    { 30  ;2   ;Field     ;
+    { 25  ;3   ;Group     ;
+                Visible=IsBillToCountyVisible;
+                GroupType=Group }
+
+    { 21  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion der Adresse an.;
+                           ENU=Specifies the state, province or county of the address.];
+                ApplicationArea=#Service;
+                SourceExpr="Bill-to County";
+                Editable=FALSE }
+
+    { 70  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the postal code of the customer's billing address.];
+                ApplicationArea=#Service;
+                SourceExpr="Bill-to Post Code";
+                Editable=FALSE }
+
+    { 23  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#Service;
+                SourceExpr="Bill-to Country/Region Code";
+                Editable=FALSE }
+
+    { 30  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson des Debitors an der Rechnungsadresse an.;
                            ENU=Specifies the name of the contact person at the customer's billing address.];
                 ApplicationArea=#Service;
@@ -380,42 +440,79 @@
                 SourceExpr="Ship-to Code";
                 Editable=FALSE }
 
-    { 34  ;2   ;Field     ;
+    { 35  ;2   ;Group     ;
+                CaptionML=[DEU=Lief. an;
+                           ENU=Ship-to];
+                GroupType=Group }
+
+    { 34  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
                            ENU=Specifies the name of the customer at the address that the items are shipped to.];
                 ApplicationArea=#Service;
                 SourceExpr="Ship-to Name";
                 Editable=FALSE }
 
-    { 36  ;2   ;Field     ;
+    { 36  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Lieferadresse für die Artikel an.;
                            ENU=Specifies the address that the items are shipped to.];
                 ApplicationArea=#Service;
                 SourceExpr="Ship-to Address";
                 Editable=FALSE }
 
-    { 38  ;2   ;Field     ;
+    { 38  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Text für die Lieferadresse an, falls es sich um eine lange Adresse handelt.;
                            ENU=Specifies an additional part of the ship-to address, in case it is a long address.];
                 ApplicationArea=#Service;
                 SourceExpr="Ship-to Address 2";
                 Editable=FALSE }
 
-    { 72  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
-                           ENU=Specifies the postal code of the address that the items are shipped to.];
-                ApplicationArea=#Service;
-                SourceExpr="Ship-to Post Code";
-                Editable=FALSE }
-
-    { 40  ;2   ;Field     ;
+    { 40  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
                 ToolTipML=[DEU=Gibt die Stadt zur Lieferadresse für die Artikel an.;
                            ENU=Specifies the city of the address that the items are shipped to.];
                 ApplicationArea=#Service;
                 SourceExpr="Ship-to City";
                 Editable=FALSE }
 
-    { 42  ;2   ;Field     ;
+    { 27  ;3   ;Group     ;
+                Visible=IsShipToCountyVisible;
+                GroupType=Group }
+
+    { 31  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the state, province or county of the address that the items are shipped to.];
+                ApplicationArea=#Service;
+                SourceExpr="Ship-to County";
+                Editable=FALSE }
+
+    { 72  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the postal code of the address that the items are shipped to.];
+                ApplicationArea=#Service;
+                SourceExpr="Ship-to Post Code";
+                Editable=FALSE }
+
+    { 33  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#Service;
+                SourceExpr="Ship-to Country/Region Code";
+                Editable=FALSE }
+
+    { 42  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Adresse an, an die die Artikel geliefert werden.;
                            ENU=Specifies the name of the contact person at the address that the items are shipped to.];
                 ApplicationArea=#Service;
@@ -476,9 +573,20 @@
   {
     VAR
       ServCrMemoHeader@1000 : Record 5994;
+      FormatAddress@1007 : Codeunit 365;
       ChangeExchangeRate@1001 : Page 511;
       DocExchStatusStyle@1002 : Text;
       DocExchStatusVisible@1003 : Boolean;
+      IsSellToCountyVisible@1006 : Boolean;
+      IsShipToCountyVisible@1005 : Boolean;
+      IsBillToCountyVisible@1004 : Boolean;
+
+    LOCAL PROCEDURE ActivateFields@2();
+    BEGIN
+      IsSellToCountyVisible := FormatAddress.UseCounty("Country/Region Code");
+      IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+      IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+    END;
 
     BEGIN
     END.

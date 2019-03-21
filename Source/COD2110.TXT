@@ -2,51 +2,54 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 2100=rimd,
                 TableData 5079=rimd;
     OnRun=BEGIN
-            PromptToActivateMicrosoftGraphIfDisabled;
             InitializeO365SalesCompany;
             InitializeAccountingPeriod; // ensure accounting period is always valid
             EnableCompanyInvoicingApplicationArea;
             CreatePaymentRegistrationSetupForCurrentUser; // payment registration setup needs to be initialized per user
+            ValidateUserLocale;
+            DisableGraphSync;
+            DisableCoupons;
+            DisableKPIs;
           END;
 
   }
   CODE
   {
     VAR
+      Company@1025 : Record 2000000006;
       O365SalesInitialSetup@1000 : Record 2110;
+      IdentityManagement@1098 : Codeunit 9801;
       OverrideDefaultsWithSalesSetupQst@1001 : TextConst 'DEU=Wir möchten einige Konfigurationsdaten aktualisieren, haben aber festgestellt, dass Rechnungen vorhanden sind. Möchten Sie die Konfigurationsdaten trotzdem aktualisieren?;ENU=We would like to update some configuration data but have detected some existing invoices. Would you like to update the configuration data anyway?';
       ConfigTemplateManagement@1003 : Codeunit 8612;
-      ClientTypeManagement@1020 : Codeunit 4;
       HideDialogs@1002 : Boolean;
       SetupCompleteMsg@1005 : TextConst 'DEU=Hallo, hier ist Ihre Fakturierungsübersicht. Die von Ihnen erstellte Rechnung wurde als Entwurf gespeichert.;ENU=Hello, this is your invoicing overview. The invoice you created has been saved as a draft.';
-      InvoiceBackgroundSetupTxt@1012 : TextConst 'DEU=Fakturierungs-Hintergrundeinrichtung;ENU=Invoicing Background Setup';
       ViewInvoiceLbl@1013 : TextConst 'DEU=Entwurf anzeigen;ENU=View Draft';
       DeleteInvoiceLbl@1015 : TextConst 'DEU=Entwurf verwerfen;ENU=Discard Draft';
       NoInvoiceMsg@1016 : TextConst 'DEU=Der Rechnungsentwurf existiert nicht.;ENU=The draft invoice does not exist.';
       ConfirmInvoiceDeleteQst@1017 : TextConst '@@@="%1 = customer name";DEU=Möchten Sie die Rechnung für %1 wirklich löschen?;ENU=Are you sure you want to delete the invoice for %1?';
-      NotAnInvoicingCompanyErr@1018 : TextConst '@@@="%1 = The name of your company,%2 = product name";DEU=Das Unternehmen %1 kann in Microsoft Invoicing nicht verwendet werden, da es bereits in %2 verwendet wird.;ENU=You cannot use the company %1 in Microsoft Invoicing because you use it in %2.';
+      NotAnInvoicingCompanyErr@1018 : TextConst '@@@="%1 = The name of your company";DEU=Das Unternehmen %1 kann in Microsoft Invoicing nicht verwendet werden, da es bereits in Microsoft Dynamics 365 verwendet wird.;ENU=You cannot use the company %1 in Microsoft Invoicing because you use it in Microsoft Dynamics 365.';
       DefaultLbl@1004 : TextConst 'DEU=Standard;ENU=Default';
       TaxableCodeTxt@1009 : TextConst '@@@={Locked};DEU=TAXABLE;ENU=TAXABLE';
       TaxableDescriptionTxt@1008 : TextConst 'DEU=Steuerpflichtig;ENU=Taxable';
       DefaultCityTxt@1006 : TextConst 'DEU=Standard;ENU=Default';
-      ActivateSyncWithMicrosoftAppsQst@1039 : TextConst 'DEU=Die Synchronisierung mit Microsoft-Apps ist anscheinend derzeit deaktiviert. Möchten Sie die Synchronisierung jetzt aktivieren?;ENU=It looks like synchronization with Microsoft apps is currently disabled. Do you want to enable sync now?';
-      RemindMeToActivateSyncTxt@1040 : TextConst 'DEU=Einige Funktionen sind erst verfügbar, nachdem die Synchronisierung aktiviert worden ist.;ENU=Some features are not available until you enable sync.';
-      RemindMeToActivateSyncQst@1041 : TextConst 'DEU=Synchronisierung aktivieren,Später benachrichtigen,Meldung nicht mehr anzeigen;ENU=Enable sync,Remind me later,Don''t ask again';
-      ActivateSyncFromSettingsMsg@1042 : TextConst 'DEU=Sie können die Synchronisierung mit Microsoft Apps in den Einstellungen immer aktivieren.;ENU=You can always enable sync with Microsoft apps in the settings.';
       CompanyCodeTok@1011 : TextConst '@@@={Locked};DEU=COMPANY;ENU=COMPANY';
       PersonCodeTok@1010 : TextConst '@@@={Locked};DEU=PERSON;ENU=PERSON';
-      InvoicingApplicationAreaTok@1007 : TextConst '@@@={Locked};DEU=#Invoicing;ENU=#Invoicing';
       SalesMailTok@1014 : TextConst '@@@={Locked};DEU=SALESEMAIL;ENU=SALESEMAIL';
-      OutOfDateCompanyErr@1019 : TextConst '@@@=No translation needed for url;DEU="Sie haben dieses Unternehmen in Dynamics NAV vor langer Zeit verwendet. Wechseln Sie zu Dynamics NAV, und erstellen Sie den Mandanten neu. Wenn Sie Ihre Anmeldedaten vergessen haben, hilft Ihnen die Website weiter.\Weitere Informationen finden Sie unter https://go.microsoft.com/fwlink/?linkid=860971.";ENU="You have used this company in Dynamics NAV a long time ago. Please go to Dynamics NAV and recreate the company. If you have forgotten your login details, the site will help you.\For more information, see https://go.microsoft.com/fwlink/?linkid=860971."';
+      OutOfDateCompanyErr@1019 : TextConst '@@@=No translation needed for url;DEU="Sie haben dieses Unternehmen vor langer Zeit in Dynamics 365 verwendet. Wechseln Sie zu Dynamics 365 Business Central, und erstellen Sie den Mandanten neu. Wenn Sie Ihre Anmeldedaten vergessen haben, hilft Ihnen die Website weiter.\Weitere Informationen finden Sie unter https://go.microsoft.com/fwlink/?linkid=860971.";ENU="You have used this company in Dynamics 365 a long time ago. Please go to Dynamics 365 Business Central and recreate the company. If you have forgotten your login details, the site will help you.\For more information, see https://go.microsoft.com/fwlink/?linkid=860971."';
+      CannotSendTestInvoiceErr@1007 : TextConst 'DEU=Sie können keine Testrechnung senden.;ENU=You cannot send a test invoice.';
+      InitialSetupCategoryTxt@1022 : TextConst '@@@={Locked};DEU=AL InvInitialSetup;ENU=AL InvInitialSetup';
+      BadLocaleMsg@1023 : TextConst '@@@={Locked};DEU=An invalid locale was detected for the current user: %1. Resetting to %2.;ENU=An invalid locale was detected for the current user: %1. Resetting to %2.';
+      CompanyRead@1021 : Boolean;
+      O365SalesInitSetupRead@1024 : Boolean;
 
     PROCEDURE HideConfirmDialog@5();
     BEGIN
@@ -59,7 +62,7 @@
       Overwrite@1001 : Boolean;
     BEGIN
       // Override defaults for O365 Sales
-      IF NOT O365SalesInitialSetup.GET THEN
+      IF NOT GetO365SalesInitialSetup THEN
         EXIT;
       IF O365SalesInitialSetup."Is initialized" THEN
         EXIT;
@@ -83,8 +86,8 @@
         InitializeDefaultBCC;
         InitializeCustomerTemplate;
         InitializeContactToCustomerTemplate;
+        InitializePaymentInstructions;
         InitializeItemTemplate;
-        InitializeBackgroundSetup;
         ClearPaymentMethodsBalAccount;
       END;
 
@@ -465,7 +468,7 @@
       CreateFiscalYear@1002 : Report 93;
       DateFormulaVariable@1001 : DateFormula;
     BEGIN
-      IF NOT (O365SalesInitialSetup.GET AND O365SalesInitialSetup."Is initialized") THEN
+      IF NOT (GetO365SalesInitialSetup AND O365SalesInitialSetup."Is initialized") THEN
         EXIT;
 
       IF AccountingPeriod.FINDLAST THEN
@@ -476,6 +479,11 @@
       Item.SETRANGE("Costing Method",Item."Costing Method"::Average);
       IF NOT Item.ISEMPTY THEN
         EXIT;
+
+      AccountingPeriod.LOCKTABLE;
+      IF AccountingPeriod.FINDLAST THEN
+        IF AccountingPeriod."Starting Date" > WORKDATE + 366 THEN
+          EXIT;
 
       AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
       IF NOT AccountingPeriod.FINDLAST THEN
@@ -506,6 +514,27 @@
       CompanyInformationMgt.UpdateCompanyBankAccount(CompanyInformation,'',BankAccount);
     END;
 
+    LOCAL PROCEDURE InitializePaymentInstructions@36();
+    VAR
+      O365PaymentInstructions@1000 : Record 2155;
+      O365PaymentInstrTransl@1001 : Record 2156;
+    BEGIN
+      IF GetCompany THEN;
+      O365PaymentInstructions.SETRANGE(Default,TRUE);
+      IF O365PaymentInstructions.FINDFIRST THEN BEGIN
+        O365PaymentInstructions.SetPaymentInstructions(
+          STRSUBSTNO(O365PaymentInstructions.GetPaymentInstructions,Company."Display Name"));
+        O365PaymentInstructions.MODIFY(TRUE);
+        O365PaymentInstrTransl.SETRANGE(Id,O365PaymentInstructions.Id);
+        IF O365PaymentInstrTransl.FINDSET THEN
+          REPEAT
+            O365PaymentInstrTransl.SetTranslPaymentInstructions(
+              STRSUBSTNO(O365PaymentInstrTransl.GetTransPaymentInstructions,Company."Display Name"));
+            O365PaymentInstrTransl.MODIFY(TRUE);
+          UNTIL O365PaymentInstrTransl.NEXT = 0;
+      END;
+    END;
+
     LOCAL PROCEDURE InitializeDefaultBCC@16();
     VAR
       O365EmailSetup@1000 : Record 2118;
@@ -519,10 +548,14 @@
           EXIT;
       END;
 
-      IF O365EmailSetup.GET(BccEmail,O365EmailSetup.RecipientType::BCC) THEN
+      O365EmailSetup.SETCURRENTKEY(Email,RecipientType);
+      O365EmailSetup.SETRANGE(Email,BccEmail);
+      O365EmailSetup.SETRANGE(RecipientType,O365EmailSetup.RecipientType::BCC);
+      IF O365EmailSetup.FINDFIRST THEN
         EXIT;
 
       // Add the email to BCC on all invoices
+      O365EmailSetup.RESET;
       O365EmailSetup.INIT;
       O365EmailSetup.VALIDATE(RecipientType,O365EmailSetup.RecipientType::BCC);
       O365EmailSetup.Email := BccEmail;
@@ -536,14 +569,94 @@
       VATRegistrationLogMgt.EnableService;
     END;
 
-    LOCAL PROCEDURE InitializeBackgroundSetup@22();
+    LOCAL PROCEDURE DisableGraphSync@40();
     VAR
-      CalendarEventMangement@1000 : Codeunit 2160;
+      CompanyInformation@1000 : Record 79;
+      O365SalesBackgroundSetup@1001 : Codeunit 2111;
     BEGIN
-      CalendarEventMangement.QueueBackgroundSystemEvent(
-        InvoiceBackgroundSetupTxt,
-        CODEUNIT::"O365 Sales Background Setup",
-        O365SalesInitialSetup.RECORDID);
+      IF NOT CompanyInformation.WRITEPERMISSION THEN
+        EXIT;
+
+      IF NOT CompanyInformation.GET THEN
+        EXIT;
+      IF NOT CompanyInformation."Sync with O365 Bus. profile" THEN
+        EXIT;
+
+      CompanyInformation.LOCKTABLE;
+      IF NOT CompanyInformation.GET THEN
+        EXIT;
+      IF NOT CompanyInformation."Sync with O365 Bus. profile" THEN
+        EXIT;
+
+      CompanyInformation.VALIDATE("Sync with O365 Bus. profile",FALSE);
+      CompanyInformation.MODIFY(TRUE);
+      O365SalesBackgroundSetup.InitializeGraphSync(FALSE,FALSE);
+    END;
+
+    LOCAL PROCEDURE DisableCoupons@41();
+    BEGIN
+      IF NOT O365SalesInitialSetup.WRITEPERMISSION THEN
+        EXIT;
+
+      IF NOT O365SalesInitialSetup.GET THEN
+        EXIT;
+      IF NOT O365SalesInitialSetup."Coupons Integration Enabled" THEN
+        EXIT;
+
+      O365SalesInitialSetup.LOCKTABLE;
+      IF NOT O365SalesInitialSetup.GET THEN
+        EXIT;
+      IF NOT O365SalesInitialSetup."Coupons Integration Enabled" THEN
+        EXIT;
+
+      O365SalesInitialSetup."Coupons Integration Enabled" := FALSE;
+      O365SalesInitialSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE DisableKPIs@42();
+    VAR
+      O365C2GraphEventSettings@1000 : Record 2162;
+    BEGIN
+      IF NOT O365C2GraphEventSettings.WRITEPERMISSION THEN
+        EXIT;
+
+      IF NOT O365C2GraphEventSettings.GET THEN
+        EXIT;
+
+      O365C2GraphEventSettings.SetEventsEnabled(FALSE);
+      O365C2GraphEventSettings.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ValidateUserLocale@37();
+    VAR
+      UserPersonalization@1000 : Record 2000000073;
+      WindowsLanguage@1001 : Record 2000000045;
+      LanguageManagement@1002 : Codeunit 43;
+    BEGIN
+      IF NOT (UserPersonalization.READPERMISSION AND UserPersonalization.WRITEPERMISSION) THEN
+        EXIT;
+      IF NOT WindowsLanguage.READPERMISSION THEN
+        EXIT;
+      IF NOT UserPersonalization.GET(USERSECURITYID) THEN
+        EXIT;
+
+      IF WindowsLanguage.GET(UserPersonalization."Locale ID") THEN
+        EXIT; // Valid configuration
+
+      // Locale may be invalid, perform check again with a lock to be sure
+      UserPersonalization.LOCKTABLE;
+      IF NOT UserPersonalization.GET(USERSECURITYID) THEN
+        EXIT;
+      IF WindowsLanguage.GET(UserPersonalization."Locale ID") THEN
+        EXIT;
+
+      SENDTRACETAG(
+        '00001UN',InitialSetupCategoryTxt,VERBOSITY::Warning,
+        STRSUBSTNO(BadLocaleMsg,UserPersonalization."Locale ID",LanguageManagement.ApplicationLanguage),
+        DATACLASSIFICATION::SystemMetadata);
+
+      UserPersonalization.VALIDATE("Locale ID",LanguageManagement.ApplicationLanguage);
+      UserPersonalization.MODIFY(TRUE);
     END;
 
     LOCAL PROCEDURE TryGetEmailFromSmtpSetup@9() : Text[80];
@@ -552,7 +665,7 @@
       MailManagement@1001 : Codeunit 9520;
       BccEmail@1002 : Text[80];
     BEGIN
-      IF NOT (SMTPMailSetup.GET AND MailManagement.IsSMTPEnabled) THEN
+      IF NOT (SMTPMailSetup.GetSetup AND MailManagement.IsSMTPEnabled) THEN
         EXIT;
 
       IF SMTPMailSetup.Authentication <> SMTPMailSetup.Authentication::Basic THEN
@@ -596,6 +709,7 @@
       SetupCompletedNotification.MESSAGE(SetupCompleteMsg);
       SetupCompletedNotification.ADDACTION(ViewInvoiceLbl,CODEUNIT::"O365 Sales Initial Setup",'ViewInitialDraftInvoice');
       SetupCompletedNotification.ADDACTION(DeleteInvoiceLbl,CODEUNIT::"O365 Sales Initial Setup",'RemoveInitialDraftInvoice');
+      InvoiceRecordId := SalesHeader.RECORDID;
       IF SalesHeader.GET(SalesHeader."Document Type"::Invoice,SalesInvoiceNo) THEN
         InvoiceRecordId := SalesHeader.RECORDID;
       NotificationLifecycleMgt.SendNotification(SetupCompletedNotification,InvoiceRecordId);
@@ -722,18 +836,19 @@
       EXIT(TRUE);
     END;
 
-    [EventSubscriber(Codeunit,1,OnAfterCompanyOpen)]
+    [EventSubscriber(Codeunit,40,OnAfterCompanyOpen)]
     LOCAL PROCEDURE OnAfterCompanyOpen@26();
     VAR
-      Company@1001 : Record 2000000006;
-      IdentityManagement@1000 : Codeunit 9801;
       CompanyInformationMgt@1003 : Codeunit 1306;
       FinancialsCompanyName@1002 : Text;
     BEGIN
+      IF CURRENTCLIENTTYPE = CLIENTTYPE::Background THEN
+        EXIT;
+
       IF NOT IdentityManagement.IsInvAppId THEN
         EXIT;
 
-      IF Company.GET(COMPANYNAME) AND Company."Evaluation Company" THEN
+      IF GetCompany AND Company."Evaluation Company" THEN
         EXIT;
 
       IF CompanyInformationMgt.IsDemoCompany THEN
@@ -744,14 +859,14 @@
 
       // Do not setup Invoicing App for financials users.
       IF NOT IsNewCompany THEN
-        IF NOT (O365SalesInitialSetup.GET AND O365SalesInitialSetup."Is initialized") THEN BEGIN
+        IF NOT (GetO365SalesInitialSetup AND O365SalesInitialSetup."Is initialized") THEN BEGIN
           FinancialsCompanyName := COMPANYNAME;
-          IF Company.GET(COMPANYNAME) THEN
+          IF GetCompany THEN
             FinancialsCompanyName := Company."Display Name";
-          ERROR(NotAnInvoicingCompanyErr,FinancialsCompanyName,PRODUCTNAME.MARKETING);
+          ERROR(NotAnInvoicingCompanyErr,FinancialsCompanyName);
         END;
 
-      IF (NOT O365SalesInitialSetup.GET) OR
+      IF (NOT GetO365SalesInitialSetup) OR
          ((NOT O365SalesInitialSetup."Is initialized") AND (O365SalesInitialSetup."Sales Quote No. Series" = ''))
       THEN
         ERROR(OutOfDateCompanyErr); // User signed up for financials a long time ago and is now trying to use MS invoicing
@@ -766,6 +881,9 @@
       ConfigTemplateLine@1005 : Record 8619;
       DummyCustomer@1004 : Record 18;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       IF (Rec."Country/Region Code" <> xRec."Country/Region Code") AND (Rec."Country/Region Code" <> '') THEN
         IF ConfigTemplateHeader.GET(O365SalesInitialSetup."Default Customer Template") THEN BEGIN
           ConfigTemplateLine.SETRANGE("Data Template Code",ConfigTemplateHeader.Code);
@@ -778,27 +896,21 @@
 
     LOCAL PROCEDURE EnableCompanyInvoicingApplicationArea@19();
     VAR
-      ApplicationAreaSetup@1000 : Record 9178;
-      Company@1001 : Record 2000000006;
+      ApplicationAreaSetup@1001 : Record 9178;
+      ExperienceTierSetup@1003 : Record 9176;
+      ApplicationAreaMgmtFacade@1002 : Codeunit 9179;
+      CurrentExperienceTier@1000 : Text;
     BEGIN
-      IF NOT (O365SalesInitialSetup.GET AND O365SalesInitialSetup."Is initialized") THEN
+      IF NOT (GetO365SalesInitialSetup AND O365SalesInitialSetup."Is initialized") THEN
         EXIT;
 
-      IF Company.GET(COMPANYNAME) AND Company."Evaluation Company" THEN
+      IF GetCompany AND Company."Evaluation Company" THEN
         EXIT;
 
-      WITH ApplicationAreaSetup DO BEGIN
-        SETRANGE("Company Name",COMPANYNAME);
-        IF FINDFIRST AND Invoicing THEN
-          EXIT; // #Invoicing application area has already been set
-        DELETEALL;
-
-        INIT;
-        "Company Name" := COMPANYNAME;
-        Invoicing := TRUE;
-        INSERT;
-      END;
-      APPLICATIONAREA(InvoicingApplicationAreaTok);
+      IF ApplicationAreaMgmtFacade.GetApplicationAreaSetupRecFromCompany(ApplicationAreaSetup,COMPANYNAME) THEN;
+      IF ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(CurrentExperienceTier) THEN;
+      IF NOT ApplicationAreaSetup.Invoicing OR (CurrentExperienceTier <> ExperienceTierSetup.FIELDCAPTION(Invoicing)) THEN
+        ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Invoicing));
     END;
 
     LOCAL PROCEDURE ClearPaymentMethodsBalAccount@21();
@@ -807,50 +919,6 @@
     BEGIN
       PaymentMethod.SETRANGE("Use for Invoicing",TRUE);
       PaymentMethod.MODIFYALL("Bal. Account No.",'');
-    END;
-
-    LOCAL PROCEDURE PromptToActivateMicrosoftGraphIfDisabled@30();
-    VAR
-      MarketingSetup@1000 : Record 5079;
-      CalendarEvent@1001 : Record 2160;
-      EnvironmentMgt@1003 : Codeunit 9005;
-    BEGIN
-      IF GUIALLOWED AND (ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone) THEN
-        IF MarketingSetup.GET AND NOT MarketingSetup."Sync with Microsoft Graph" THEN
-          IF O365SalesInitialSetup.GET AND O365SalesInitialSetup."Is initialized" THEN
-            IF O365SalesInitialSetup."Graph Enablement Reminder" THEN BEGIN
-              // Check that there is no sync event scheduled for today: the sync is actually disabled
-              CalendarEvent.SETRANGE("Object ID to Run",CODEUNIT::"O365 Sales Background Setup");
-              CalendarEvent.SETRANGE(State,CalendarEvent.State::Queued,CalendarEvent.State::"In Progress");
-              CalendarEvent.SETRANGE("Scheduled Date",TODAY);
-              IF CalendarEvent.ISEMPTY THEN
-                IF EnvironmentMgt.IsPROD THEN
-                  PromptToActivateMicrosoftGraph;
-            END;
-    END;
-
-    LOCAL PROCEDURE PromptToActivateMicrosoftGraph@31();
-    VAR
-      O365SalesBackgroundSetup@1000 : Codeunit 2111;
-    BEGIN
-      COMMIT;
-      IF CONFIRM(ActivateSyncWithMicrosoftAppsQst,TRUE) THEN
-        O365SalesBackgroundSetup.InitializeGraphSync(TRUE,FALSE)
-      ELSE
-        CASE STRMENU(RemindMeToActivateSyncQst,1,RemindMeToActivateSyncTxt) OF
-          1: // Enable sync
-            O365SalesBackgroundSetup.InitializeGraphSync(TRUE,FALSE);
-          0,2: // Cancel,Remind me later
-            EXIT;
-          3: // Don't ask again
-            BEGIN
-              IF O365SalesInitialSetup.GET THEN BEGIN
-                O365SalesInitialSetup.VALIDATE("Graph Enablement Reminder",FALSE);
-                O365SalesInitialSetup.MODIFY(TRUE);
-              END;
-              MESSAGE(ActivateSyncFromSettingsMsg);
-            END;
-        END;
     END;
 
     PROCEDURE EnsureConfigurationTemplatateSelectionRuleExists@32(TableId@1001 : Integer);
@@ -864,7 +932,7 @@
       IF ConfigTmplSelectionRules.FINDFIRST THEN
         EXIT;
 
-      IF NOT O365SalesInitialSetup.GET THEN
+      IF NOT GetO365SalesInitialSetup THEN
         EXIT;
 
       ConfigTmplSelectionRules.VALIDATE("Table ID",TableId);
@@ -894,6 +962,54 @@
 
       ConfigTmplSelectionRules.VALIDATE("Template Code",ExpectedCode);
       ConfigTmplSelectionRules.INSERT(TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostSalesDoc)]
+    LOCAL PROCEDURE BlockSendingTestInvoices@34(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      IF SalesHeader.IsTest THEN
+        ERROR(CannotSendTestInvoiceErr);
+    END;
+
+    [EventSubscriber(Page,1518,OnAfterInitializingNotificationWithDefaultState)]
+    LOCAL PROCEDURE OnAfterInitializingNotificationsDisable@35();
+    VAR
+      MyNotifications@1000 : Record 1518;
+    BEGIN
+      IF NOT GetO365SalesInitialSetup THEN
+        EXIT;
+      IF NOT O365SalesInitialSetup."Is initialized" THEN
+        EXIT;
+
+      MyNotifications.SETRANGE("User Id",USERID);
+      MyNotifications.MODIFYALL(Enabled,FALSE,TRUE);
+    END;
+
+    LOCAL PROCEDURE GetCompany@38() : Boolean;
+    BEGIN
+      IF NOT CompanyRead THEN
+        CompanyRead := Company.GET(COMPANYNAME);
+      EXIT(CompanyRead);
+    END;
+
+    LOCAL PROCEDURE GetO365SalesInitialSetup@39() : Boolean;
+    BEGIN
+      IF NOT O365SalesInitSetupRead THEN
+        O365SalesInitSetupRead := O365SalesInitialSetup.GET;
+      EXIT(O365SalesInitSetupRead);
+    END;
+
+    [EventSubscriber(Table,1518,OnAfterIsNotificationEnabled)]
+    LOCAL PROCEDURE DisableMyNotifications@22(NotificationId@1001 : GUID;VAR IsNotificationEnabled@1002 : Boolean);
+    BEGIN
+      IF NOT IdentityManagement.IsInvAppId THEN
+        EXIT;
+      IF NOT O365SalesInitialSetup.GET THEN
+        EXIT;
+      IF NOT O365SalesInitialSetup."Is initialized" THEN
+        EXIT;
+
+      IsNotificationEnabled := FALSE;
     END;
 
     BEGIN

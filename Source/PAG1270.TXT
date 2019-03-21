@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=OCR-Dienst einrichten;
                ENU=OCR Service Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table1270;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Verschlüsselung;
                                 ENU=New,Process,Page,Encryption];
     ShowFilter=No;
@@ -136,7 +138,7 @@
                                  ENU=Encryption Management];
                       ToolTipML=[DEU=Aktivieren oder deaktivieren Sie die Datenverschlüsselung. Mit der Datenverschlüsselung wird sichergestellt, dass nicht autorisierte Benutzer keine Unternehmensdaten lesen können.;
                                  ENU=Enable or disable data encryption. Data encryption helps make sure that unauthorized users cannot read business data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9905;
                       Promoted=Yes;
                       Enabled=EditableByNotEnabled;

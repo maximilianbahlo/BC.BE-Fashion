@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,12 +33,12 @@
       SetFromRefNo@1014 : Integer;
       SetFromVariantCode@1015 : Code[10];
       SetFromLocationCode@1016 : Code[10];
-      SetFromSerialNo@1018 : Code[20];
-      SetFromLotNo@1019 : Code[20];
+      SetFromSerialNo@1018 : Code[50];
+      SetFromLotNo@1019 : Code[50];
       SetFromQtyPerUOM@1020 : Decimal;
 
     [External]
-    PROCEDURE CreateReservation@1(PlanningComponent@1000 : Record 99000829;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
+    PROCEDURE CreateReservation@1(PlanningComponent@1000 : Record 99000829;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -195,6 +195,8 @@
       IF NewPlanningComponent."Line No." <> OldPlanningComponent."Line No." THEN
         HasError := TRUE;
 
+      OnVerifyChangeOnBeforeHasError(NewPlanningComponent,OldPlanningComponent,HasError,ShowError);
+
       IF HasError THEN
         IF (NewPlanningComponent."Item No." <> OldPlanningComponent."Item No.") OR
            FindReservEntry(NewPlanningComponent,TempReservEntry)
@@ -210,8 +212,7 @@
           ReservMgt.AutoTrack(NewPlanningComponent."Net Quantity (Base)");
         END;
 
-      IF HasError OR (NewPlanningComponent."Due Date" <> OldPlanningComponent."Due Date")
-      THEN BEGIN
+      IF HasError OR (NewPlanningComponent."Due Date" <> OldPlanningComponent."Due Date") THEN BEGIN
         AssignForPlanning(NewPlanningComponent);
         IF (NewPlanningComponent."Item No." <> OldPlanningComponent."Item No.") OR
            (NewPlanningComponent."Variant Code" <> OldPlanningComponent."Variant Code") OR
@@ -417,6 +418,11 @@
         ReqLine."Variant Code",ReqLine."Location Code",ReqLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
       CreateBindingReservation(PlanningComp,ReqLine.Description,ReqLine."Ending Date",ReservQty,ReservQtyBase);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@21(NewPlanningComponent@1000 : Record 99000829;OldPlanningComponent@1001 : Record 99000829;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

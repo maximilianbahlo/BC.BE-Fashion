@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -189,42 +189,42 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Währung an, die in der Verkaufsbelegzeile verwendet werden muss, um den Verkaufspreis oder Rabatt zu garantieren.;
                            ENU=Specifies the currency that must be used on the sales document line to warrant the sales price or discount.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Preis, der gewährt wird, MwSt. enthält.;
                            ENU=Specifies if the price that is granted includes VAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Price Includes VAT";
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Rechnungsrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if an invoice discount will be calculated when the sales price is offered.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Geschäftsbuchungsgruppe für Debitoren an, denen Sie den Verkaufspreis zuweisen möchten. Dieser Preis enthält MwSt.;
                            ENU=Specifies the VAT business posting group for customers who you want to apply the sales price to. This price includes VAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Gr. (Price)";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante an, die in der Verkaufsbelegzeile verwendet werden muss, um den Verkaufspreis oder Rabatt zu garantieren.;
                            ENU=Specifies the variant that must be used on the sales document line to warrant the sales price or discount.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Zeilenrabatte zulässig sind.;
                            ENU=Specifies if line discounts are allowed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Line Disc.";
                 Visible=FALSE }
 

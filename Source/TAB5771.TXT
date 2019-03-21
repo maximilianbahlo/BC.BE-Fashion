@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -135,7 +135,7 @@
                                                               END;
 
                                                    AccessByPermission=TableData 110=R;
-                                                   CaptionML=[DEU=Aufträge;
+                                                   CaptionML=[DEU=Verkaufsaufträge;
                                                               ENU=Sales Orders] }
     { 102 ;   ;Sales Return Orders ;Boolean       ;InitValue=Yes;
                                                    OnValidate=BEGIN
@@ -153,7 +153,7 @@
                                                               END;
 
                                                    AccessByPermission=TableData 120=R;
-                                                   CaptionML=[DEU=Bestellungen;
+                                                   CaptionML=[DEU=Einkaufsbestellungen;
                                                               ENU=Purchase Orders] }
     { 104 ;   ;Purchase Return Orders;Boolean     ;InitValue=Yes;
                                                    OnValidate=BEGIN
@@ -349,6 +349,8 @@
       TransLine.SETFILTER("Shipping Agent Code","Shipping Agent Code Filter");
       TransLine.SETFILTER("Shipping Agent Service Code","Shipping Agent Service Filter");
 
+      OnBeforeSetTableView(WhseRequest,SalesHeader,SalesLine,PurchLine,TransLine,ServiceHeader,ServiceLine);
+
       GetSourceBatch.SETTABLEVIEW(WhseRequest);
       GetSourceBatch.SETTABLEVIEW(SalesHeader);
       GetSourceBatch.SETTABLEVIEW(SalesLine);
@@ -377,6 +379,11 @@
     BEGIN
       IF NOT ("Sales Orders" OR "Purchase Return Orders" OR "Outbound Transfers" OR "Service Orders") THEN
         ERROR(Text000,FIELDCAPTION("Source Document"));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetTableView@4(VAR WarehouseRequest@1000 : Record 5765;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37;VAR PurchaseLine@1003 : Record 39;VAR TransferLine@1004 : Record 5741;VAR ServiceHeader@1005 : Record 5900;VAR ServiceLine@1006 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

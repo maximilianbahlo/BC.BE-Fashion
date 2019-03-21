@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
                CheckEditingIsAllowed;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Workflowschritt-Argument;
                ENU=Workflow Step Argument];
     LookupPageID=Page1523;
@@ -92,7 +93,7 @@
                                                               ENU=Workflow User Group Code] }
     { 15  ;   ;Due Date Formula    ;DateFormula   ;OnValidate=BEGIN
                                                                 IF COPYSTR(FORMAT("Due Date Formula"),1,1) = '-' THEN
-                                                                  ERROR(STRSUBSTNO(NoNegValuesErr,FIELDCAPTION("Due Date Formula")));
+                                                                  ERROR(NoNegValuesErr,FIELDCAPTION("Due Date Formula"));
                                                               END;
 
                                                    CaptionML=[DEU=Fälligkeitsdatumsformel;
@@ -172,7 +173,6 @@
       EXIT(WorkflowStepArgument.ID);
     END;
 
-    [Internal]
     PROCEDURE Equals@9(WorkflowStepArgument@1000 : Record 1523;SkipBlob@1004 : Boolean) : Boolean;
     VAR
       TypeHelper@1003 : Codeunit 10;

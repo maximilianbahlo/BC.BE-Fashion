@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN11.02;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -20,13 +20,11 @@
       SalesSetup@1003 : Record 311;
       PurchSetup@1004 : Record 312;
 
-    [Internal]
     PROCEDURE EmailSalesHeader@12(SalesHeader@1000 : Record 36);
     BEGIN
       DoPrintSalesHeader(SalesHeader,TRUE);
     END;
 
-    [Internal]
     PROCEDURE PrintSalesHeader@1(SalesHeader@1000 : Record 36);
     BEGIN
       DoPrintSalesHeader(SalesHeader,FALSE);
@@ -35,9 +33,14 @@
     LOCAL PROCEDURE DoPrintSalesHeader@14(SalesHeader@1000 : Record 36;SendAsEmail@1002 : Boolean);
     VAR
       ReportSelections@1001 : Record 77;
+      IsPrinted@1003 : Boolean;
     BEGIN
       SalesHeader.SETRANGE("No.",SalesHeader."No.");
       CalcSalesDisc(SalesHeader);
+      OnBeforeDoPrintSalesHeader(SalesHeader,GetSalesDocTypeUsage(SalesHeader),SendAsEmail,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
       IF SendAsEmail THEN
         ReportSelections.SendEmailToCust(
           GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader."No.",SalesHeader.GetDocTypeTxt,TRUE,SalesHeader.GetBillToNo)
@@ -49,11 +52,14 @@
     PROCEDURE PrintPurchHeader@5(PurchHeader@1000 : Record 38);
     VAR
       ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
-      //BEterna TK 30.05.18 #1144
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type");
       PurchHeader.SETRANGE("No.",PurchHeader."No.");
-      //Ende
+      CalcPurchDisc(PurchHeader);
+      OnBeforeDoPrintPurchHeader(PurchHeader,GetPurchDocTypeUsage(PurchHeader),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
       ReportSelections.PrintWithGUIYesNoVendor(
         GetPurchDocTypeUsage(PurchHeader),PurchHeader,TRUE,PurchHeader.FIELDNO("Buy-from Vendor No."));
     END;
@@ -62,8 +68,12 @@
     PROCEDURE PrintBankAccStmt@10(BankAccStmt@1000 : Record 275);
     VAR
       ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       BankAccStmt.SETRECFILTER;
+      OnBeforePrintBankAccStmt(BankAccStmt,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelections.Print(ReportSelections.Usage::"B.Stmt",BankAccStmt,0);
     END;
@@ -73,9 +83,13 @@
     VAR
       GenJnlLine@1001 : Record 81;
       ReportSelections@1002 : Record 77;
+      IsPrinted@1003 : Boolean;
     BEGIN
       GenJnlLine.COPY(NewGenJnlLine);
       GenJnlLine.OnCheckGenJournalLinePrintCheckRestrictions;
+      OnBeforePrintCheck(GenJnlLine,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelections.Print(ReportSelections.Usage::"B.Check",GenJnlLine,0);
     END;
@@ -84,8 +98,12 @@
     PROCEDURE PrintTransferHeader@2(TransHeader@1000 : Record 5740);
     VAR
       ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       TransHeader.SETRANGE("No.",TransHeader."No.");
+      OnBeforePrintTransferHeader(TransHeader,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelections.Print(ReportSelections.Usage::Inv1,TransHeader,0);
     END;
@@ -94,8 +112,12 @@
     PROCEDURE PrintServiceContract@3(ServiceContract@1000 : Record 5965);
     VAR
       ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       ServiceContract.SETRANGE("Contract No.",ServiceContract."Contract No.");
+      OnBeforePrintServiceContract(ServiceContract,GetServContractTypeUsage(ServiceContract),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelection.FilterPrintUsage(GetServContractTypeUsage(ServiceContract));
       IF ReportSelection.ISEMPTY THEN
@@ -109,9 +131,13 @@
     PROCEDURE PrintServiceHeader@4(ServiceHeader@1000 : Record 5900);
     VAR
       ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       ServiceHeader.SETRANGE("No.",ServiceHeader."No.");
       CalcServDisc(ServiceHeader);
+      OnBeforePrintServiceHeader(ServiceHeader,GetServHeaderDocTypeUsage(ServiceHeader),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelection.FilterPrintUsage(GetServHeaderDocTypeUsage(ServiceHeader));
       IF ReportSelection.ISEMPTY THEN
@@ -124,8 +150,12 @@
     PROCEDURE PrintAsmHeader@9(AsmHeader@1000 : Record 900);
     VAR
       ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       AsmHeader.SETRANGE("No.",AsmHeader."No.");
+      OnBeforePrintAsmHeader(AsmHeader,GetAsmHeaderDocTypeUsage(AsmHeader),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelections.Print(GetAsmHeaderDocTypeUsage(AsmHeader),AsmHeader,0);
     END;
@@ -134,12 +164,16 @@
     PROCEDURE PrintSalesOrder@6(SalesHeader@1000 : Record 36;Usage@1001 : 'Order Confirmation,Work Order,Pick Instruction');
     VAR
       ReportSelection@1002 : Record 77;
+      IsPrinted@1003 : Boolean;
     BEGIN
       IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Order THEN
         EXIT;
 
       SalesHeader.SETRANGE("No.",SalesHeader."No.");
       CalcSalesDisc(SalesHeader);
+      OnBeforePrintSalesOrder(SalesHeader,GetSalesOrderUsage(Usage),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelection.PrintWithGUIYesNo(GetSalesOrderUsage(Usage),SalesHeader,GUIALLOWED,SalesHeader.FIELDNO("Bill-to Customer No."));
     END;
@@ -148,8 +182,12 @@
     PROCEDURE PrintSalesHeaderArch@7(SalesHeaderArch@1000 : Record 5107);
     VAR
       ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       SalesHeaderArch.SETRECFILTER;
+      OnBeforePrintSalesHeaderArch(SalesHeaderArch,GetSalesArchDocTypeUsage(SalesHeaderArch),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelection.Print(GetSalesArchDocTypeUsage(SalesHeaderArch),SalesHeaderArch,SalesHeaderArch.FIELDNO("Bill-to Customer No."));
     END;
@@ -158,8 +196,12 @@
     PROCEDURE PrintPurchHeaderArch@8(PurchHeaderArch@1000 : Record 5109);
     VAR
       ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       PurchHeaderArch.SETRECFILTER;
+      OnBeforePrintPurchHeaderArch(PurchHeaderArch,GetPurchArchDocTypeUsage(PurchHeaderArch),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
 
       ReportSelection.PrintWithGUIYesNoVendor(
         GetPurchArchDocTypeUsage(PurchHeaderArch),PurchHeaderArch,TRUE,PurchHeaderArch.FIELDNO("Buy-from Vendor No."));
@@ -235,44 +277,17 @@
       UNTIL DACHReportSelection.NEXT = 0;
     END;
 
-    PROCEDURE PrintDACHSalesHeaderArch@1140005(SalesHeaderArch@1140000 : Record 5107);
-    VAR
-      DACHReportSelection@1140001 : Record 26100;
-    BEGIN
-      SalesHeaderArch.SETRANGE("No.",SalesHeaderArch."No.");
-      SalesHeaderArch.SETRANGE("Doc. No. Occurrence",SalesHeaderArch."Doc. No. Occurrence");
-      SalesHeaderArch.SETRANGE("Version No.",SalesHeaderArch."Version No.");
-      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"S.Arch. Blanket Order");
-      SalesHeaderArch.SETRANGE("Document Type",SalesHeaderArch."Document Type"::"Blanket Order");
-      DACHReportSelection.SETFILTER("Report ID",'<>0');
-      DACHReportSelection.FIND('-');
-      REPEAT
-        REPORT.RUNMODAL(DACHReportSelection."Report ID",TRUE,FALSE,SalesHeaderArch)
-      UNTIL DACHReportSelection.NEXT = 0;
-    END;
-
-    PROCEDURE PrintDACHPurchHeaderArch@1140006(PurchHeaderArch@1140000 : Record 5109);
-    VAR
-      DACHReportSelection@1140001 : Record 26100;
-    BEGIN
-      PurchHeaderArch.SETRANGE("No.",PurchHeaderArch."No.");
-      PurchHeaderArch.SETRANGE("Doc. No. Occurrence",PurchHeaderArch."Doc. No. Occurrence");
-      PurchHeaderArch.SETRANGE("Version No.",PurchHeaderArch."Version No.");
-      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"P.Arch. Blanket Order");
-      PurchHeaderArch.SETRANGE("Document Type",PurchHeaderArch."Document Type"::"Blanket Order");
-      DACHReportSelection.SETFILTER("Report ID",'<>0');
-      DACHReportSelection.FIND('-');
-      REPEAT
-        REPORT.RUNMODAL(DACHReportSelection."Report ID",TRUE,FALSE,PurchHeaderArch)
-      UNTIL DACHReportSelection.NEXT = 0;
-    END;
-
     [External]
     PROCEDURE PrintProformaSalesInvoice@15(SalesHeader@1000 : Record 36);
     VAR
       ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
     BEGIN
       SalesHeader.SETRECFILTER;
+      OnBeforePrintProformaSalesInvoice(SalesHeader,ReportSelections.Usage::"Pro Forma S. Invoice",IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
       ReportSelections.Print(ReportSelections.Usage::"Pro Forma S. Invoice",SalesHeader,SalesHeader.FIELDNO("Bill-to Customer No."));
     END;
 
@@ -389,6 +404,8 @@
           EXIT(ReportSelections.Usage::"S.Arch. Order");
         SalesHeaderArchive."Document Type"::"Return Order":
           EXIT(ReportSelections.Usage::"S. Arch. Return Order");
+        SalesHeaderArchive."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"S. Arch. Blanket Order");
         ELSE
           ERROR('');
       END
@@ -405,6 +422,8 @@
           EXIT(ReportSelections.Usage::"P.Arch. Order");
         PurchHeaderArchive."Document Type"::"Return Order":
           EXIT(ReportSelections.Usage::"P. Arch. Return Order");
+        PurchHeaderArchive."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"P. Arch. Blanket Order");
         ELSE
           ERROR('');
       END;
@@ -458,49 +477,67 @@
       END;
     END;
 
-    LOCAL PROCEDURE "###FASHION###"@5079200();
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDoPrintSalesHeader@16(VAR SalesHeader@1000 : Record 36;ReportUsage@1001 : Integer;SendAsEmail@1002 : Boolean;VAR IsPrinted@1003 : Boolean);
     BEGIN
     END;
 
-    PROCEDURE EmailPurchOrder_FN@5079201(PurchaseHeader_PT@5079200 : Record 38);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDoPrintPurchHeader@19(VAR PurchHeader@1000 : Record 38;ReportUsage@1001 : Integer;VAR IsPrinted@1003 : Boolean);
     BEGIN
-      DoPrintPurchHeader_FN(PurchaseHeader_PT,TRUE);  // Fashion
     END;
 
-    LOCAL PROCEDURE DoPrintPurchHeader_FN@5079202(PurchHeader_PT@1000 : Record 38;SendAsEmail_P@5079200 : Boolean);
-    VAR
-      ReportSelection_LT@1001 : Record 77;
-      DocName_L@5079203 : Text[10];
-      QuoteTxt_L@5079202 : TextConst 'DEU=Angebot;ENU=Quote';
-      OrderTxt_L@5079201 : TextConst 'DEU=Auftrag;ENU=Order';
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintBankAccStmt@33(VAR BankAccountStatement@1000 : Record 275;VAR IsPrinted@1001 : Boolean);
     BEGIN
-      // Fashion...
-      PurchHeader_PT.SETRANGE("No.",PurchHeader_PT."No.");
-      CalcPurchDisc(PurchHeader_PT);
-      IF SendAsEmail_P THEN BEGIN
-        CASE PurchHeader_PT."Document Type" OF
-          PurchHeader_PT."Document Type"::Quote:
-            DocName_L := QuoteTxt_L;
-          PurchHeader_PT."Document Type"::"Blanket Order":
-            DocName_L := '';
-          PurchHeader_PT."Document Type"::Order:
-            DocName_L := OrderTxt_L;
-          PurchHeader_PT."Document Type"::"Return Order":
-            DocName_L := '';
-        END;
-        ReportSelection_LT.SendEmailToVendor(
-          GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."No.",DocName_L,TRUE,PurchHeader_PT."Buy-from Vendor No.")
-      END ELSE
-        ReportSelection_LT.Print(GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT.FIELDNO("Buy-from Vendor No."));
-      // ...Fashion
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintCheck@36(VAR GenJournalLine@1000 : Record 81;VAR IsPrinted@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintTransferHeader@26(VAR TransferHeader@1000 : Record 5740;VAR IsPrinted@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintServiceContract@27(VAR ServiceContractHeader@1000 : Record 5965;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintServiceHeader@37(VAR ServiceHeader@1000 : Record 5900;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintAsmHeader@38(VAR AssemblyHeader@1000 : Record 900;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintSalesOrder@40(VAR SalesHeader@1000 : Record 36;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintSalesHeaderArch@42(VAR SalesHeaderArchive@1000 : Record 5107;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintPurchHeaderArch@43(VAR PurchaseHeaderArchive@1000 : Record 5109;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintProformaSalesInvoice@45(VAR SalesHeader@1000 : Record 36;ReportUsage@1002 : Integer;VAR IsPrinted@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      - Erweiterungen für E-Mail-Versand von Einkaufsbelegen auf Basis der Sales-Funktionen
-      - BEterna TK 30.05.18 #1144
-    }
     END.
   }
 }

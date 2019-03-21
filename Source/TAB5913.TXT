@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -111,7 +111,7 @@
                                                    CaptionML=[DEU=Verliehen;
                                                               ENU=Lent];
                                                    Editable=No }
-    { 14  ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 14  ;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
     { 15  ;   ;Document Type       ;Option        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Loaner Entry"."Document Type" WHERE (Loaner No.=FIELD(No.),

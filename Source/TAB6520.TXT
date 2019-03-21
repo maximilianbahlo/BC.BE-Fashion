@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Artikelverfolgungspuffer;
                ENU=Item Tracing Buffer];
   }
@@ -99,7 +100,7 @@
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code];
                                                    Editable=No }
-    { 19  ;   ;Serial No.          ;Code20        ;OnLookup=BEGIN
+    { 19  ;   ;Serial No.          ;Code50        ;OnLookup=BEGIN
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",0,"Serial No.");
                                                             END;
 
@@ -107,7 +108,7 @@
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.];
                                                    Editable=No }
-    { 20  ;   ;Lot No.             ;Code20        ;OnLookup=BEGIN
+    { 20  ;   ;Lot No.             ;Code50        ;OnLookup=BEGIN
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",1,"Lot No.");
                                                             END;
 

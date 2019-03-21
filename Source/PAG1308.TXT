@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=App abrufen;
                ENU=Get the App];
+    ApplicationArea=#All;
     SourceTable=Table1307;
     PageType=StandardDialog;
+    UsageCategory=Administration;
     OnAfterGetRecord=BEGIN
                        SetupURL := SetupURLTxt;
                      END;
@@ -35,6 +37,7 @@
                                      ENU=To install the app, point your smartphone browser to this URL or scan the QR code] }
 
     { 4   ;3   ;Field     ;
+                ExtendedDatatype=URL;
                 CaptionML=[DEU=In Browser öffnen;
                            ENU=Open in browser];
                 ApplicationArea=#Basic,#Suite;
@@ -53,15 +56,15 @@
                 CaptionML=[DEU=2. IN APP;
                            ENU=2. IN APP];
                 GroupType=Group;
-                InstructionalTextML=[DEU=Geben Sie den Benutzernamen und das Kennwort ein, die Sie bei der Anmeldung für Dynamics 365 for Finance and Operations, Business edition, erstellt haben, und befolgen Sie die Anweisungen auf dem Bildschirm.;
-                                     ENU=Enter your user name and password that you created during sign-up for Dynamics 365 for Finance and Operations, Business edition and follow the instructions on the screen.] }
+                InstructionalTextML=[DEU=Geben Sie den Benutzernamen und das Kennwort ein, die Sie bei der Anmeldung für Dynamics 365 Business Central erstellt haben, und folgen Sie den Anweisungen auf dem Bildschirm.;
+                                     ENU=Enter your user name and password that you created during sign-up for Dynamics 365 Business Central and follow the instructions on the screen.] }
 
   }
   CODE
   {
     VAR
       SetupURL@1000 : Text[250];
-      SetupURLTxt@1001 : TextConst '@@@={Locked};DEU=aka.ms/BusinessEditionApp;ENU=aka.ms/BusinessEditionApp';
+      SetupURLTxt@1001 : TextConst '@@@={Locked};DEU=aka.ms/BusinessCentralApp;ENU=aka.ms/BusinessCentralApp';
 
     BEGIN
     END.

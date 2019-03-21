@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
                      ShowColumn := FALSE;
                  END;
                  ReminderTermsCodeVisible := ShowColumn;
+                 IsSaaS := PermissionManager.SoftwareAsAService;
                END;
 
     OnNewRecord=BEGIN
@@ -116,6 +117,7 @@
                       ToolTipML=[DEU=Zeigt zusätzliche Gebühren in einem Diagramm an.;
                                  ENU=View additional fees in a chart.];
                       ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsSaaS;
                       Image=Forecast;
                       OnAction=VAR
                                  AddFeeChart@1000 : Page 1051;
@@ -202,13 +204,11 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -219,11 +219,13 @@
     VAR
       ReminderTerms@1000 : Record 292;
       FileMgt@1006 : Codeunit 419;
+      PermissionManager@1004 : Codeunit 9002;
       ShowColumn@1001 : Boolean;
       ReminderTermsCodeVisible@19022050 : Boolean INDATASET;
       AddFeeSetupEnabled@1002 : Boolean;
       AddFeeFieldsEnabled@1003 : Boolean;
       ChartNotAvailableInWebErr@1007 : TextConst '@@@=%1 - product name;DEU=Das Diagramm kann im %1-Webclient nicht angezeigt werden. Verwenden Sie den %1-Windows-Client, um das Diagramm anzuzeigen.;ENU=The chart cannot be shown in the %1 Web client. To see the chart, use the %1 Windows client.';
+      IsSaaS@1005 : Boolean;
 
     LOCAL PROCEDURE CheckAddFeeCalcType@1000();
     BEGIN

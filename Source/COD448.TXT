@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,18 +13,16 @@
     OnRun=BEGIN
             SELECTLATESTVERSION;
             GET(ID);
-            IF IsReadyToStart THEN
-              IF IsExpired(CURRENTDATETIME) THEN
-                DeleteTask
+            IF NOT IsReadyToStart THEN
+              EXIT;
+
+            IF IsExpired(CURRENTDATETIME) THEN
+              DeleteTask
+            ELSE
+              IF WaitForOthersWithSameCategory(Rec) THEN
+                Reschedule(Rec)
               ELSE
-                IF WaitForOthersWithSameCategory(Rec) THEN
-                  Reschedule(Rec)
-                ELSE BEGIN
-                  RefreshLocked;
-                  IF NOT IsReadyToStart THEN
-                    EXIT;
-                  HandleRequest(Rec);
-                END;
+                HandleRequest(Rec);
             COMMIT;
           END;
 
@@ -38,10 +36,16 @@
     VAR
       JobQueueLogEntry@1003 : Record 474;
       WasSuccess@1002 : Boolean;
-      WasInactive@1001 : Boolean;
+      PrevStatus@1001 : Option;
     BEGIN
+      JobQueueEntry.RefreshLocked;
+      IF NOT JobQueueEntry.IsReadyToStart THEN
+        EXIT;
+
+      OnBeforeHandleRequest(JobQueueEntry);
+
       WITH JobQueueEntry DO BEGIN
-        IF Status = Status::Ready THEN BEGIN
+        IF Status IN [Status::Ready,Status::"On Hold with Inactivity Timeout"] THEN BEGIN
           Status := Status::"In Process";
           "User Session Started" := CURRENTDATETIME;
           MODIFY;
@@ -52,11 +56,11 @@
         // To avoid NavCSideException we have either to add the COMMIT before the call or do not use a returned value.
         COMMIT;
         WasSuccess := CODEUNIT.RUN(CODEUNIT::"Job Queue Start Codeunit",JobQueueEntry);
-        WasInactive := "On Hold Due to Inactivity";
+        PrevStatus := Status;
 
         // user may have deleted it in the meantime
         IF DoesExistLocked THEN
-          SetResult(WasSuccess,WasInactive)
+          SetResult(WasSuccess,PrevStatus)
         ELSE
           SetResultDeletedEntry;
         COMMIT;
@@ -65,20 +69,29 @@
         IF DoesExistLocked THEN
           FinalizeRun;
       END;
+
+      OnAfterHandleRequest(JobQueueEntry,WasSuccess);
     END;
 
     LOCAL PROCEDURE WaitForOthersWithSameCategory@9(VAR CurrJobQueueEntry@1000 : Record 472) : Boolean;
     VAR
       JobQueueEntry@1001 : Record 472;
+      JobQueueCategory@1002 : Record 471;
     BEGIN
+      OnBeforeWaitForOthersWithSameCategory(CurrJobQueueEntry,JobQueueEntry);
+
       IF CurrJobQueueEntry."Job Queue Category Code" = '' THEN
+        EXIT(FALSE);
+
+      // Use the Job Queue Category as a semaphore so only one checks at the time.
+      JobQueueCategory.LOCKTABLE;
+      IF NOT JobQueueCategory.GET(CurrJobQueueEntry."Job Queue Category Code") THEN
         EXIT(FALSE);
 
       WITH JobQueueEntry DO BEGIN
         SETFILTER(ID,'<>%1',CurrJobQueueEntry.ID);
         SETRANGE("Job Queue Category Code",CurrJobQueueEntry."Job Queue Category Code");
-        SETFILTER(Status,'%1|%2',Status::"In Process",Status::Ready);
-        SETFILTER("Earliest Start Date/Time",'<%1',CURRENTDATETIME + 500); // already started or imminent start
+        SETRANGE(Status,Status::"In Process");
         EXIT(NOT ISEMPTY);
       END;
     END;
@@ -86,6 +99,7 @@
     LOCAL PROCEDURE Reschedule@15(VAR JobQueueEntry@1000 : Record 472);
     BEGIN
       WITH JobQueueEntry DO BEGIN
+        RefreshLocked;
         RANDOMIZE;
         CLEAR("System Task ID"); // to avoid canceling this task, which has already been executed
         "Earliest Start Date/Time" := CURRENTDATETIME + 2000 + RANDOM(5000);
@@ -106,6 +120,15 @@
         NewRunDateTime := CREATEDATETIME(DT2DATE(StartingDateTime) + 1,0T);
       END;
 
+      EXIT(CalcRunTimeForRecurringJob(JobQueueEntry,NewRunDateTime));
+    END;
+
+    [External]
+    PROCEDURE CalcNextRunTimeHoldDuetoInactivityJob@3(VAR JobQueueEntry@1000 : Record 472;StartingDateTime@1008 : DateTime) : DateTime;
+    VAR
+      NewRunDateTime@1002 : DateTime;
+    BEGIN
+      NewRunDateTime := TypeHelper.AddMinutesToDateTime(StartingDateTime,JobQueueEntry."Inactivity Timeout Period");
       EXIT(CalcRunTimeForRecurringJob(JobQueueEntry,NewRunDateTime));
     END;
 
@@ -172,6 +195,21 @@
           NewRunDateTime := CREATEDATETIME(DT2DATE(NewRunDateTime) + NoOfDays,DT2TIME(NewRunDateTime));
       END;
       EXIT(NewRunDateTime);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterHandleRequest@2(VAR JobQueueEntry@1000 : Record 472;WasSuccess@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandleRequest@8(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWaitForOthersWithSameCategory@5(VAR CurrJobQueueEntry@1000 : Record 472;VAR JobQueueEntry@1001 : Record 472);
+    BEGIN
     END;
 
     BEGIN

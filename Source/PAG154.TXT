@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -71,7 +71,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(G/L Account),
                                   No.=FIELD(No.);
@@ -82,7 +82,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(15),
                                   No.=FIELD(No.);
@@ -211,7 +211,7 @@
                            ENU=Global Dimension 1 Filter];
                 ToolTipML=[DEU=Gibt an, welche globalen Dimensionsdaten angezeigt werden. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies by which global dimension data is shown. Global dimensions are the dimensions that you analyze most frequently. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=GlobalDim1Filter;
                 CaptionClass='1,3,1';
                 Enabled=GlobalDim1FilterEnable;
@@ -236,7 +236,7 @@
                            ENU=Global Dimension 2 Filter];
                 ToolTipML=[DEU=Gibt an, welche globalen Dimensionsdaten angezeigt werden. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies by which global dimension data is shown. Global dimensions are the dimensions that you analyze most frequently. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=GlobalDim2Filter;
                 CaptionClass='1,3,2';
                 Enabled=GlobalDim2FilterEnable;

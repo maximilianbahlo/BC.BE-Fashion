@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Arbeitszeitnachweise erstellen;
                ENU=Create Time Sheets];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnInitReport=BEGIN
                    ResourcesSetup.GET;
@@ -45,19 +46,24 @@
                   FOR i := 1 TO NoOfPeriods DO
                     LastDate := CALCDATE('<1W>',LastDate);
 
-                  AccountingPeriod.SETFILTER("Starting Date",'..%1',StartingDate);
-                  AccountingPeriod.FINDLAST;
-                  FirstAccPeriodStartingDate := AccountingPeriod."Starting Date";
+                  IF AccountingPeriod.ISEMPTY THEN BEGIN
+                    FirstAccPeriodStartingDate := CALCDATE('<-CM>',StartingDate);
+                    LastAccPeriodStartingDate := CALCDATE('<CM>',StartingDate);
+                  END ELSE BEGIN
+                    AccountingPeriod.SETFILTER("Starting Date",'..%1',StartingDate);
+                    AccountingPeriod.FINDLAST;
+                    FirstAccPeriodStartingDate := AccountingPeriod."Starting Date";
 
-                  AccountingPeriod.SETFILTER("Starting Date",'..%1',LastDate);
-                  AccountingPeriod.FINDLAST;
-                  LastAccPeriodStartingDate := AccountingPeriod."Starting Date";
+                    AccountingPeriod.SETFILTER("Starting Date",'..%1',LastDate);
+                    AccountingPeriod.FINDLAST;
+                    LastAccPeriodStartingDate := AccountingPeriod."Starting Date";
 
-                  AccountingPeriod.SETRANGE("Starting Date",FirstAccPeriodStartingDate,LastAccPeriodStartingDate);
-                  AccountingPeriod.FINDSET;
-                  REPEAT
-                    AccountingPeriod.TESTFIELD(Closed,FALSE);
-                  UNTIL AccountingPeriod.NEXT = 0;
+                    AccountingPeriod.SETRANGE("Starting Date",FirstAccPeriodStartingDate,LastAccPeriodStartingDate);
+                    AccountingPeriod.FINDSET;
+                    REPEAT
+                      AccountingPeriod.TESTFIELD(Closed,FALSE);
+                    UNTIL AccountingPeriod.NEXT = 0;
+                  END;
                 END;
 
     OnPostReport=BEGIN
@@ -65,6 +71,7 @@
                      MESSAGE(Text003,TimeSheetCounter);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

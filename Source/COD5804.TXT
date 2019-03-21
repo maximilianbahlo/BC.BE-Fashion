@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,13 @@
       CheckItem@1008 : Record 27;
       AverageCost@1011 : Decimal;
       AverageCostACY@1010 : Decimal;
+      UnitCostUpdated@1012 : Boolean;
     BEGIN
+      OnBeforeUpdateUnitCost(
+        Item,LocationCode,VariantCode,LastDirectCost,NewStdCost,UpdateSKU,FilterSKU,RecalcStdCost,CalledByFieldNo,UnitCostUpdated);
+      IF UnitCostUpdated THEN
+        EXIT;
+
       WITH Item DO BEGIN
         IF NewStdCost <> 0 THEN
           "Standard Cost" := NewStdCost;
@@ -101,13 +107,17 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateUnitCostSKU@4(Item@1010 : Record 27;VAR SKU@1001 : Record 5700;LastDirectCost@1007 : Decimal;NewStdCost@1006 : Decimal;MatchSKU@1000 : Boolean;CalledByFieldNo@1004 : Integer);
     VAR
       ValueEntry@1005 : Record 5802;
       AverageCost@1003 : Decimal;
       AverageCostACY@1002 : Decimal;
+      UnitCostUpdated@1008 : Boolean;
     BEGIN
+      OnBeforeUpdateUnitCostSKU(Item,SKU,LastDirectCost,NewStdCost,MatchSKU,CalledByFieldNo,UnitCostUpdated);
+      IF UnitCostUpdated THEN
+        EXIT;
+
       WITH SKU DO BEGIN
         IF NewStdCost <> 0 THEN
           "Standard Cost" := NewStdCost;
@@ -148,6 +158,7 @@
         END ELSE
           "Unit Cost" := "Standard Cost";
 
+        OnUpdateUnitCostSKUOnBeforeMatchSKU(SKU,Item);
         IF MatchSKU AND (LastDirectCost <> 0) THEN
           "Last Direct Cost" := LastDirectCost;
 
@@ -180,7 +191,12 @@
       ItemLedgEntry@1004 : Record 32;
       ComputeThisEntry@1005 : Boolean;
       IsSubOptimal@1006 : Boolean;
+      AvgCostCalculated@1007 : Boolean;
     BEGIN
+      OnBeforeCalcLastAdjEntryAvgCost(Item,AverageCost,AverageCostACY,AvgCostCalculated);
+      IF AvgCostCalculated THEN
+        EXIT;
+
       AverageCost := 0;
       AverageCostACY := 0;
 
@@ -229,7 +245,12 @@
       CostAmtACY@1005 : Decimal;
       NeedCalcPreciseAmt@1006 : Boolean;
       NeedCalcPreciseAmtACY@1007 : Boolean;
+      AvgCostCalculated@1008 : Boolean;
     BEGIN
+      OnBeforeCalculateAverageCost(Item,AverageCost,AverageCostACY,AvgCostCalculated);
+      IF AvgCostCalculated THEN
+        EXIT;
+
       AverageCost := 0;
       AverageCostACY := 0;
 
@@ -437,6 +458,31 @@
               ("Location Code" = LocationCode) AND ("Variant Code" = VariantCode),0);
           UNTIL NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcLastAdjEntryAvgCost@22(VAR Item@1002 : Record 27;VAR AverageCost@1001 : Decimal;VAR AverageCostACY@1000 : Decimal;VAR AvgCostCalculated@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalculateAverageCost@24(VAR Item@1003 : Record 27;VAR AverageCost@1002 : Decimal;VAR AverageCostACY@1001 : Decimal;VAR AvgCostCalculated@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateUnitCost@15(VAR Item@1008 : Record 27;LocationCode@1007 : Code[10];VariantCode@1006 : Code[10];LastDirectCost@1005 : Decimal;NewStdCost@1004 : Decimal;UpdateSKU@1003 : Boolean;FilterSKU@1002 : Boolean;RecalcStdCost@1001 : Boolean;CalledByFieldNo@1000 : Integer;VAR UnitCostUpdated@1009 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateUnitCostSKU@17(Item@1005 : Record 27;VAR SKU@1004 : Record 5700;LastDirectCost@1003 : Decimal;NewStdCost@1002 : Decimal;MatchSKU@1001 : Boolean;CalledByFieldNo@1000 : Integer;VAR UnitCostUpdated@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateUnitCostSKUOnBeforeMatchSKU@16(VAR StockkeepingUnit@1000 : Record 5700;Item@1001 : Record 27);
+    BEGIN
     END;
 
     BEGIN

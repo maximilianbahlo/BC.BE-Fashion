@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
       OSynchUserSetup@1014 : Record 5305;
       Field@1001 : Record 2000000041;
       OSynchTypeConversion@1035 : Codeunit 5302;
-      OObjLibrary@1005 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookObjectLibrary";
+      OObjLibrary@1005 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookObjectLibrary";
       Text001@1021 : TextConst 'DEU=Sie müssen eine Tabelle auswählen und einen Filter definieren.;ENU=You should select a table and define a filter.';
       Text002@1015 : TextConst 'DEU=Für dieses Feld kann keine Korrelation mit einer Eigenschaft eines Outlook-Eintrags eingerichtet werden, weil es nicht den Typ ''Option'' aufweist.;ENU=You cannot setup a correlation with a property of an Outlook item for this field because it is not of the Option type.';
       Text003@1009 : TextConst 'DEU=Der Filter kann nicht verarbeitet werden, weil seine Länge %1 Zeichen überschreitet. Definieren Sie die Kriterien neu.;ENU=The filter cannot be processed because its length exceeds %1 symbols. Please redefine your criteria.';
@@ -56,7 +56,6 @@
         FieldID := Field."No.";
     END;
 
-    [Internal]
     PROCEDURE ShowOItemsList@4() ItemName : Text[80];
     VAR
       TempOSynchLookupName@1002 : TEMPORARY Record 5306;
@@ -77,11 +76,10 @@
       ItemName := ShowLookupNames(TempOSynchLookupName);
     END;
 
-    [Internal]
     PROCEDURE ShowOItemProperties@8(ItemName@1000 : Text) PropertyName : Text[80];
     VAR
       TempOSynchLookupName@1002 : TEMPORARY Record 5306;
-      PropertyList@1003 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyList@1003 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
       Counter@1001 : Integer;
     BEGIN
       CLEAR(OObjLibrary);
@@ -102,11 +100,10 @@
       PropertyName := ShowLookupNames(TempOSynchLookupName);
     END;
 
-    [Internal]
     PROCEDURE ShowOCollectionsList@5(ItemName@1000 : Text) CollectionName : Text[80];
     VAR
       TempOSynchLookupName@1002 : TEMPORARY Record 5306;
-      PropertyList@1003 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyList@1003 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
       Counter@1001 : Integer;
     BEGIN
       CLEAR(OObjLibrary);
@@ -127,12 +124,11 @@
       CollectionName := COPYSTR(ShowLookupNames(TempOSynchLookupName),1,250);
     END;
 
-    [Internal]
     PROCEDURE ShowOCollectionProperties@10(ItemName@1001 : Text;CollectionName@1000 : Text) PropertyName : Text[80];
     VAR
       TempOSynchLookupName@1003 : TEMPORARY Record 5306;
-      PropertyList@1005 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      InnerPropertyList@1006 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyList@1005 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      InnerPropertyList@1006 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
       Counter@1002 : Integer;
       Counter1@1004 : Integer;
     BEGIN
@@ -222,14 +218,13 @@
         OptionID := TempOSynchLookupName."Entry No.";
     END;
 
-    [Internal]
     PROCEDURE ShowEnumerationsLookup@31(ItemName@1002 : Text;CollectionName@1001 : Text;PropertyName@1000 : Text;VAR EnumerationNo@1007 : Integer) SelectedName : Text[80];
     VAR
       TempOSynchLookupName@1005 : TEMPORARY Record 5306;
-      PropertyList@1008 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      InnerPropertyList@1010 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      PropertyItem@1009 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
-      InnerPropertyItem@1011 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
+      PropertyList@1008 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      InnerPropertyList@1010 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyItem@1009 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
+      InnerPropertyItem@1011 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
       Counter@1004 : Integer;
       Counter1@1003 : Integer;
       Counter2@1006 : Integer;
@@ -342,7 +337,6 @@
         ERROR(Text008,OSynchEntityElement.FIELDCAPTION("Table Relation"));
     END;
 
-    [Internal]
     PROCEDURE ShowOOptionCorrelForm@13(OSynchFieldIn@1000 : Record 5304);
     VAR
       OSynchOptionCorrel@1001 : Record 5307;
@@ -411,14 +405,13 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE ValidateEnumerationValue@33(VAR InputValue@1000 : Text;VAR EnumerationNo@1001 : Integer;ItemName@1004 : Text;CollectionName@1003 : Text;PropertyName@1002 : Text);
     VAR
       TempOSynchLookupName@1008 : TEMPORARY Record 5306;
-      PropertyList@1011 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      InnerPropertyList@1013 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      PropertyItem@1012 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
-      InnerPropertyItem@1014 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
+      PropertyList@1011 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      InnerPropertyList@1013 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyItem@1012 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
+      InnerPropertyItem@1014 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
       Counter@1007 : Integer;
       Counter1@1006 : Integer;
       Counter2@1005 : Integer;
@@ -519,7 +512,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ValidateOutlookItemName@25(VAR InputString@1000 : Text) : Boolean;
     VAR
       TempOSynchLookupName@1002 : TEMPORARY Record 5306;
@@ -546,11 +538,10 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ValidateOutlookCollectionName@18(VAR InputString@1000 : Text;ItemName@1004 : Text) : Boolean;
     VAR
       TempOSynchLookupName@1002 : TEMPORARY Record 5306;
-      PropertyList@1003 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyList@1003 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
       Counter@1001 : Integer;
     BEGIN
       CLEAR(OObjLibrary);
@@ -577,12 +568,11 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ValidateOItemPropertyName@11(VAR InputString@1002 : Text;ItemName@1003 : Text;VAR IsReadOnly@1004 : Boolean;FullTextSearch@1005 : Boolean) : Boolean;
     VAR
       TempOSynchLookupName@1001 : TEMPORARY Record 5306;
-      PropertyList@1007 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      PropertyItem@1006 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
+      PropertyList@1007 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyItem@1006 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyInfo";
       Counter@1000 : Integer;
     BEGIN
       IF ISNULL(OObjLibrary) THEN
@@ -615,12 +605,11 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ValidateOCollectPropertyName@26(VAR InputString@1004 : Text;ItemName@1003 : Text;CollectionName@1005 : Text;VAR IsReadOnly@1006 : Boolean;FullTextSearch@1007 : Boolean) : Boolean;
     VAR
       TempOSynchLookupName@1002 : TEMPORARY Record 5306;
-      PropertyList@1008 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      InnerPropertyList@1009 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyList@1008 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      InnerPropertyList@1009 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
       Counter@1001 : Integer;
       Counter1@1000 : Integer;
     BEGIN
@@ -818,7 +807,6 @@
       IF OSynchFilterIn.INSERT(TRUE) THEN;
     END;
 
-    [Internal]
     PROCEDURE CheckPKFieldsQuantity@21(TableID@1000 : Integer) : Boolean;
     VAR
       TempRecRef@1001 : RecordRef;
@@ -835,11 +823,10 @@
       ERROR(Text011,TempRecRef.CAPTION);
     END;
 
-    [Internal]
     PROCEDURE CheckOEnumeration@32(OSynchFieldIn@1001 : Record 5304) IsEnumeration : Boolean;
     VAR
-      PropertyList@1007 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
-      InnerPropertyList@1008 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      PropertyList@1007 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
+      InnerPropertyList@1008 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookPropertyList";
       Counter@1002 : Integer;
       Counter1@1005 : Integer;
     BEGIN

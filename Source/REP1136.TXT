@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,8 @@
                                     GLBudgetEntryTarget.UpdateDimSet(TempDimSetEntry,CostAccSetup."Cost Object Dimension","Cost Object Code");
                                   GLBudgetEntryTarget."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
                                   UpdateBudgetDimensions(GLBudgetEntryTarget);
+                                  OnAfterUpdateBudgetDimensions(GLBudgetEntryTarget);
+
                                   GLBudgetEntryTarget.Description :=
                                     COPYSTR(STRSUBSTNO(Text006,GETFILTER("Budget Name")),1,MAXSTRLEN(GLBudgetEntryTarget.Description));
                                   GLBudgetEntryTarget."User ID" := USERID;
@@ -146,7 +148,7 @@
                              ENU=Allocation Target Budget Name];
                   ToolTipML=[DEU=Gibt einen Finanzbudgetnamen an.;
                              ENU=Specifies a general ledger budget name.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=GLBudgetNameTarget.Name;
                   TableRelation="G/L Budget Name" }
 
@@ -156,7 +158,7 @@
                              ENU=Amount multiplication factor];
                   ToolTipML=[DEU=Gibt den Multiplikationsfaktor für den Betrag an. Geben Sie 1,00 ein, wenn die Werte 1:1 kopiert werden sollen. Der Wert 1,05 erhöht die Budgetzahlen um 5 Prozent.;
                              ENU=Specifies the amount multiplication factor. Enter a 1.00 if you want to copy the values 1:1. The value 1.05 increases the budget figures by 5 percent.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=Factor }
 
       { 8   ;2   ;Field     ;
@@ -165,7 +167,7 @@
                              ENU=No. of Copies];
                   ToolTipML=[DEU=Gibt an, wie oft das Kostenrechnungsbudget kopiert wird.;
                              ENU=Specifies how many times the cost accounting budget is copied.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=NoOfCopies }
 
       { 6   ;2   ;Field     ;
@@ -174,7 +176,7 @@
                              ENU=Date Change Formula];
                   ToolTipML=[DEU=Gibt an, wie die Datumsangaben der kopierten Posten geändert werden. Wenn Sie beispielsweise das Budget der letzten Woche in die laufende Woche kopieren möchten, verwenden Sie die Formel 1W (eine Woche).;
                              ENU=Specifies how the dates on the entries that are copied will be changed. For example, to copy last week's budget to this week, use the formula 1W, which is one week.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   DateFormula=Yes;
                   SourceExpr=DateChange;
                   OnValidate=BEGIN
@@ -247,6 +249,11 @@
         IF DimSetEntry.GET("Dimension Set ID",GLBudgetName."Budget Dimension 4 Code") THEN
           "Budget Dimension 4 Code" := DimSetEntry."Dimension Value Code";
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateBudgetDimensions@2(VAR GLBudgetEntryTarget@1000 : Record 96);
+    BEGIN
     END;
 
     BEGIN

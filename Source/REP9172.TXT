@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Profile importieren;
                ENU=Import Profiles];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnInitReport=VAR
                    ConfPersMgt@1102601001 : Codeunit 9170;
@@ -24,6 +25,7 @@
                  END;
 
     UseRequestPage=No;
+    UsageCategory=Tasks;
   }
   DATASET
   {

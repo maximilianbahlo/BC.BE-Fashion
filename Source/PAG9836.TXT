@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Infobox 'Benutzergruppenmitgliedschaften';
-               ENU=User Group Memberships FactBox];
+    CaptionML=[DEU=Benutzergruppenmitgliedschaften;
+               ENU=User Group Memberships];
     SourceTable=Table9001;
     PageType=ListPart;
   }
@@ -32,7 +32,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Benutzergruppe an.;
                            ENU=Specifies the name of the user group.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User Group Name";
                 Visible=FALSE }
 

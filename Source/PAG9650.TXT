@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Benutzerdefinierte Berichtslayouts;
                ENU=Custom Report Layouts];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     SourceTable=Table9650;
     SourceTableView=SORTING(Report ID,Company Name,Type);
     PageType=List;
+    UsageCategory=Administration;
     OnOpenPage=VAR
                  FileMgt@1000 : Codeunit 419;
                BEGIN
@@ -54,6 +56,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=NewDocument;
+                      PromotedCategory=New;
                       OnAction=BEGIN
                                  CopyBuiltInLayout;
                                END;
@@ -67,6 +70,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CopyDocument;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CopyRecord;
                                END;
@@ -200,8 +204,8 @@
                 SourceExpr=Description }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Dynamics NAV-Unternehmen an, für das das Berichtslayout gilt. Dies ermöglicht Ihnen die Erstellung von Berichtslayouts, die nur in Berichten, die für ein bestimmtes Unternehmen ausgeführt werden, verwendet werden können. Wenn das Feld leer ist, ist das Layout zur Verwendung in allen Unternehmen verfügbar.;
-                           ENU=Specifies the Dynamics NAV company that the report layout applies to. You to create report layouts that can only be used on reports when they are run for a specific to a company. If the field is blank, then the layout will be available for use in all companies.];
+                ToolTipML=[DEU=Gibt das Business Central-Unternehmen an, für das das Berichtslayout gilt. Dies ermöglicht Ihnen die Erstellung von Berichtslayouts, die nur in Berichten, die für ein bestimmtes Unternehmen ausgeführt werden, verwendet werden können. Wenn das Feld leer ist, ist das Layout zur Verwendung in allen Unternehmen verfügbar.;
+                           ENU=Specifies the Business Central company that the report layout applies to. You to create report layouts that can only be used on reports when they are run for a specific to a company. If the field is blank, then the layout will be available for use in all companies.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Company Name" }
 
@@ -222,14 +226,14 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der letzten Änderung des Berichtslayoutpostens an.;
                            ENU=Specifies the date and time of the last change to the report layout entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Last Modified";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Benutzer an, der die letzte Änderung am Berichtslayoutposten vorgenommen hat.;
                            ENU=Specifies the user who made the last change to the report layout entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Last Modified by User";
                 Visible=FALSE }
 

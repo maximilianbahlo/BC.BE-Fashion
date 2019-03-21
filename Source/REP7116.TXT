@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lageranalysezeilenvorl. ausf.;
-               ENU=Run Invt. Analysis Line Temp.];
+    CaptionML=[DEU=Bestandsanalysezeilen-Vorlagen;
+               ENU=Inventory Analysis Line Templates];
+    ApplicationArea=#InventoryAnalysis;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   AnalysisLineTemplate.FILTERGROUP := 2;
@@ -19,6 +20,7 @@
                 END;
 
     UseRequestPage=No;
+    UsageCategory=Administration;
   }
   DATASET
   {

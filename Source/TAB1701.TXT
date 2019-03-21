@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,12 +13,9 @@
                DeferralLine@1000 : Record 1702;
              BEGIN
                // If the user deletes the header, all associated lines should also be deleted
-               DeferralLine.SETRANGE("Deferral Doc. Type","Deferral Doc. Type");
-               DeferralLine.SETRANGE("Gen. Jnl. Template Name","Gen. Jnl. Template Name");
-               DeferralLine.SETRANGE("Gen. Jnl. Batch Name","Gen. Jnl. Batch Name");
-               DeferralLine.SETRANGE("Document Type","Document Type");
-               DeferralLine.SETRANGE("Document No.","Document No.");
-               DeferralLine.SETRANGE("Line No.","Line No.");
+               DeferralUtilities.FilterDeferralLines(
+                 DeferralLine,"Deferral Doc. Type","Gen. Jnl. Template Name","Gen. Jnl. Batch Name",
+                 "Document Type","Document No.","Line No.");
                DeferralLine.DELETEALL;
              END;
 
@@ -81,6 +78,9 @@
                                                               BEGIN
                                                                 IF GenJnlCheckLine.DateNotAllowed("Start Date") THEN
                                                                   ERROR(InvalidPostingDateErr,"Start Date");
+
+                                                                IF AccountingPeriod.ISEMPTY THEN
+                                                                  EXIT;
 
                                                                 AccountingPeriod.SETFILTER("Starting Date",'>=%1',"Start Date");
                                                                 IF AccountingPeriod.ISEMPTY THEN

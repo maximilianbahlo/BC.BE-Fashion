@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
     VAR
       PostedInvoiceIsPaidCorrectErr@1000 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da sie vollständig oder teilweise bezahlt wurde.\\Zum Stornieren einer bezahlten Verkaufsrechnung müssen Sie manuell eine Verkaufsgutschrift erstellen.;ENU=You cannot correct this posted sales invoice because it is fully or partially paid.\\To reverse a paid sales invoice, you must manually create a sales credit memo.';
       PostedInvoiceIsPaidCCancelErr@1019 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da sie vollständig oder teilweise bezahlt wurde.\\Zum Stornieren einer bezahlten Verkaufsrechnung müssen Sie manuell eine Verkaufsgutschrift erstellen.;ENU=You cannot cancel this posted sales invoice because it is fully or partially paid.\\To reverse a paid sales invoice, you must manually create a sales credit memo.';
+      PostedInvoiceIsPaidCancelInInvAppErr@1046 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da sie vollständig oder teilweise bezahlt wurde.\\Zum Stornieren einer bezahlten Verkaufsrechnung müssen Sie alle vorhandenen Zahlungen löschen und dann mit der Stornierung fortfahren.;ENU=You cannot cancel this posted sales invoice because it is fully or partially paid.\\To reverse a paid sales invoice, you must delete all existing payments and then proceed to cancellation.';
       AlreadyCorrectedErr@1001 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da sie storniert wurde.;ENU=You cannot correct this posted sales invoice because it has been canceled.';
       AlreadyCancelledErr@1005 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da sie bereits storniert wurde.;ENU=You cannot cancel this posted sales invoice because it has already been canceled.';
       CorrCorrectiveDocErr@1010 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, weil sie eine Korrektur einer Gutschrift darstellt.;ENU=You cannot correct this posted sales invoice because it represents a correction of a credit memo.';
@@ -77,7 +78,6 @@
       WrongDocumentTypeForCopyDocumentErr@1043 : TextConst 'DEU=Sie können diesen Belegtyp nicht korrigieren oder stornieren.;ENU=You cannot correct or cancel this type of document.';
       CheckPrepaymentErr@1045 : TextConst 'DEU=Sie können gebuchte Vorauszahlungsrechnungen nicht korrigieren oder stornieren.\\Öffnen Sie den entsprechenden Verkaufsauftrag und wählen Sie "Vorauszahlungsgutschrift buchen" aus.;ENU=You cannot correct or cancel a posted sales prepayment invoice.\\Open the related sales order and choose the Post Prepayment Credit Memo.';
 
-    [Internal]
     PROCEDURE CancelPostedInvoice@4(VAR SalesInvoiceHeader@1000 : Record 112) : Boolean;
     BEGIN
       CancellingOnly := TRUE;
@@ -173,7 +173,6 @@
       EXIT(ToJobPlanningLine."Job Contract Entry No.");
     END;
 
-    [Internal]
     PROCEDURE CancelPostedInvoiceStartNewInvoice@1(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1002 : Record 36);
     BEGIN
       CancellingOnly := FALSE;
@@ -190,7 +189,6 @@
       CancellingOnly := Cancelling;
 
       SalesInvoiceHeader.CALCFIELDS(Amount);
-      SalesInvoiceHeader.TESTFIELD(Amount);
       TestIfPostingIsAllowed(SalesInvoiceHeader);
       TestIfInvoiceIsCorrectedOnce(SalesInvoiceHeader);
       TestIfInvoiceIsNotCorrectiveDoc(SalesInvoiceHeader);
@@ -419,6 +417,8 @@
     END;
 
     LOCAL PROCEDURE TestSalesLineType@19(SalesInvoiceLine@1000 : Record 113);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
       IF SalesInvoiceLine.IsCancellationSupported THEN
         EXIT;
@@ -426,7 +426,10 @@
       IF (SalesInvoiceLine."Job No." <> '') AND (SalesInvoiceLine.Type = SalesInvoiceLine.Type::Resource) THEN
         EXIT;
 
-      ErrorHelperLine(ErrorType::WrongItemType,SalesInvoiceLine);
+      IsHandled := FALSE;
+      OnAfterTestSalesLineType(SalesInvoiceLine,IsHandled);
+      IF NOT IsHandled THEN
+        ErrorHelperLine(ErrorType::WrongItemType,SalesInvoiceLine);
     END;
 
     LOCAL PROCEDURE TestGenPostingSetup@20(SalesInvoiceLine@1000 : Record 113);
@@ -571,11 +574,16 @@
     LOCAL PROCEDURE ErrorHelperHeader@22(ErrorOption@1000 : Option;SalesInvoiceHeader@1001 : Record 112);
     VAR
       Customer@1003 : Record 18;
+      IdentityManagement@1002 : Codeunit 9801;
     BEGIN
       IF CancellingOnly THEN
         CASE ErrorOption OF
           ErrorType::IsPaid:
-            ERROR(PostedInvoiceIsPaidCCancelErr);
+            BEGIN
+              IF IdentityManagement.IsInvAppId THEN
+                ERROR(PostedInvoiceIsPaidCancelInInvAppErr);
+              ERROR(PostedInvoiceIsPaidCCancelErr);
+            END;
           ErrorType::CustomerBlocked:
             BEGIN
               Customer.GET(SalesInvoiceHeader."Bill-to Customer No.");
@@ -694,6 +702,11 @@
           ErrorType::DimErr:
             ERROR(InvalidDimCodeCorrectErr,AccountCaption,AccountNo,No,Name);
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestSalesLineType@38(SalesInvoiceLine@1000 : Record 113;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

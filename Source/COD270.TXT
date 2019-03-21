@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       Text005@1005 : TextConst 'DEU=Standard Buch.-Blatt;ENU=Default Journal';
       OldResNo@1006 : Code[20];
       OpenFromBatch@1007 : Boolean;
+      ResJnlBatchEmptyErr@1500 : TextConst 'DEU=Ressourcen-Buch.-Stapelverarbeitung ist leer.;ENU=The Resource Journal batch job is empty.';
 
     [External]
     PROCEDURE TemplateSelection@1(PageID@1004 : Integer;RecurringJnl@1000 : Boolean;VAR ResJnlLine@1003 : Record 207;VAR JnlSelected@1002 : Boolean);
@@ -126,7 +127,9 @@
           CheckTemplateName(ResJnlTemplate.Name,ResJnlBatch.Name);
         ResJnlTemplate.SETRANGE(Recurring);
       END;
-      ResJnlBatch.FIND('-');
+      IF NOT ResJnlBatch.FIND('-') THEN
+        ERROR(ResJnlBatchEmptyErr);
+
       JnlSelected := TRUE;
       ResJnlBatch.CALCFIELDS(Recurring);
       ResJnlTemplate.SETRANGE(Recurring,ResJnlBatch.Recurring);

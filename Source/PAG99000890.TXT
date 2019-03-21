@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -53,7 +53,7 @@
                            ENU=Period Start];
                 ToolTipML=[DEU=Gibt das Startdatum für die Bewertung der Arbeitsplätze an, die in der aktuellen Planung verwendet werden.;
                            ENU=Specifies the starting date for the evaluation of the machine centers, which according to the actual planning are overloaded.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 SourceExpr="Period Start" }
 
     { 14  ;2   ;Field     ;
@@ -110,7 +110,7 @@
                            ENU=Availability After Orders];
                 ToolTipML=[DEU=Gibt die verfügbare Kapazität des Arbeitsplatzes an, die in einer bestimmten Periode nicht verwendet wird.;
                            ENU=Specifies the available capacity of this machine center that is not used in the planning of a given time period.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=CapacityAvailable }
 

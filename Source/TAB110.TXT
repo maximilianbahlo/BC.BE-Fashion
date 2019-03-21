@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP11.00,11,FN11.01,BC,EDI,FK,IC;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -213,7 +213,8 @@
                                                    CaptionML=[DEU=Rech. an PLZ-Code;
                                                               ENU=Bill-to Post Code] }
     { 86  ;   ;Bill-to County      ;Text30        ;CaptionML=[DEU=Rech. an Bundesregion;
-                                                              ENU=Bill-to County] }
+                                                              ENU=Bill-to County];
+                                                   CaptionClass='5,1,' + "Bill-to Country/Region Code" }
     { 87  ;   ;Bill-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Rech. an Länder-/Regionscode;
                                                               ENU=Bill-to Country/Region Code] }
@@ -223,7 +224,8 @@
                                                    CaptionML=[DEU=Verk. an PLZ-Code;
                                                               ENU=Sell-to Post Code] }
     { 89  ;   ;Sell-to County      ;Text30        ;CaptionML=[DEU=Verk. an Bundesregion;
-                                                              ENU=Sell-to County] }
+                                                              ENU=Sell-to County];
+                                                   CaptionClass='5,1,' + "Sell-to Country/Region Code" }
     { 90  ;   ;Sell-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Verk. an Länder-/Regionscode;
                                                               ENU=Sell-to Country/Region Code] }
@@ -233,7 +235,8 @@
                                                    CaptionML=[DEU=Lief. an PLZ-Code;
                                                               ENU=Ship-to Post Code] }
     { 92  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
-                                                              ENU=Ship-to County] }
+                                                              ENU=Ship-to County];
+                                                   CaptionClass='5,1,' + "Ship-to Country/Region Code" }
     { 93  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Lief. an Länder-/Regionscode;
                                                               ENU=Ship-to Country/Region Code] }
@@ -308,6 +311,15 @@
     { 151 ;   ;Quote No.           ;Code20        ;CaptionML=[DEU=Angebotsnr.;
                                                               ENU=Quote No.];
                                                    Editable=No }
+    { 171 ;   ;Sell-to Phone No.   ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Verk. an Telefonnr.;
+                                                              ENU=Sell-to Phone No.] }
+    { 172 ;   ;Sell-to E-Mail      ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=Email] }
+    { 200 ;   ;Work Description    ;BLOB          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Arbeitsbeschreibung;
+                                                              ENU=Work Description] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
@@ -348,260 +360,6 @@
                                                               ENU=Shipping Agent Service Code] }
     { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
-    { 5079200;;Allocation Document No.;Code20     ;CaptionML=[DEU=Zuteilungsbelegnr.;
-                                                              ENU=Allocation Document];
-                                                   Description=FN }
-    { 5079230;;Season              ;Code10        ;TableRelation=Season;
-                                                   CaptionML=[DEU=Saisoncode;
-                                                              ENU=Season Code];
-                                                   Description=FN }
-    { 5079235;;Not Complete in Invoice;Boolean    ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Sales Shipment Line" WHERE (Document No.=FIELD(No.),
-                                                                                                  Type=FILTER(Item),
-                                                                                                  Complete in Invoice=CONST(No),
-                                                                                                  Qty. Shipped Not Invoiced=FILTER(<>0)));
-                                                   CaptionML=[DEU=Nicht Vollständig in Rechnung;
-                                                              ENU=Not Complete in Invoice];
-                                                   Description=FN BEDAV SF 19.02.16 }
-    { 5079241;;Block Order         ;Boolean       ;CaptionML=[DEU=Blockauftrag;
-                                                              ENU=Block Order];
-                                                   Description=FN }
-    { 5079242;;Attached to Block Order No.;Code20 ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
-                                                   CaptionML=[DEU=Gehört zu Blockauftragsnr.;
-                                                              ENU=Attached to Bock Order No.];
-                                                   Description=FN }
-    { 5079243;;Only One Shipment allowed;Boolean  ;CaptionML=[DEU=Einmal-Lieferung gewünscht;
-                                                              ENU=Only One Shipment allowed];
-                                                   Description=FN }
-    { 5079244;;Invoice Copies      ;Integer       ;CaptionML=[DEU=Anzahl Rechnungskopien;
-                                                              ENU=Invoice Copies];
-                                                   Description=FN }
-    { 5079245;;Transfer Customer   ;Boolean       ;CaptionML=[DEU=Umlagerungsdebitor;
-                                                              ENU=Transfer Customer];
-                                                   Description=FN }
-    { 5079246;;Transfer Cust. Location Code;Code10;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
-                                                   CaptionML=[DEU=Umlagerungsdebitor Lagerortcode;
-                                                              ENU=Transfer Cust. Location Code];
-                                                   Description=FN }
-    { 5079255;;Supplier Condition  ;Code10        ;TableRelation="Supplier Condition".Code WHERE (Type=CONST(Customer),
-                                                                                                  Source No.=FIELD(Sell-to Customer No.));
-                                                   CaptionML=[DEU=Lieferantenkondition;
-                                                              ENU=Supplier Condition];
-                                                   Description=FN }
-    { 5079256;;Order Season        ;Code10        ;TableRelation=Season;
-                                                   CaptionML=[DEU=Auftragssaisoncode;
-                                                              ENU=Order Season Code];
-                                                   Description=FN }
-    { 5079257;;Reducing Type       ;Option        ;InitValue=Chain Discount;
-                                                   CaptionML=[DEU=Rabattart;
-                                                              ENU=Reducing Type];
-                                                   OptionCaptionML=[DEU=Addition,Kettenrabatt;
-                                                                    ENU=Addition,Chain Discount];
-                                                   OptionString=Addition,Chain Discount;
-                                                   Description=FN }
-    { 5079258;;1. Reduce %         ;Decimal       ;CaptionML=[DEU=1. Rabatt %;
-                                                              ENU=1. Reduce %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079259;;2. Reduce %         ;Decimal       ;CaptionML=[DEU=2. Rabatt %;
-                                                              ENU=2. Reduce %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079260;;3. Reduce %         ;Decimal       ;CaptionML=[DEU=3. Rabatt %;
-                                                              ENU=3. Reduce %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079261;;4. Reduce %         ;Decimal       ;CaptionML=[DEU=4. Rabatt %;
-                                                              ENU=Before Order Reduce %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079262;;5. Reduce %         ;Decimal       ;CaptionML=[DEU=5. Rabatt %;
-                                                              ENU=After Order Reduce %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079263;;Whole Reduce %      ;Decimal       ;CaptionML=[DEU=Gesamtrabatt %;
-                                                              ENU=Whole Reduce %];
-                                                   DecimalPlaces=1:3;
-                                                   Description=FN }
-    { 5079264;;Valuta Days         ;Integer       ;CaptionML=[DEU=Valuta-Tage;
-                                                              ENU=Valuta Days];
-                                                   Description=FN }
-    { 5079265;;Valuta Date         ;Date          ;CaptionML=[DEU=Valuta-Datum;
-                                                              ENU=Valuta Date];
-                                                   Description=FN }
-    { 5079270;;Order Type (variable);Code10       ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
-                                                   CaptionML=[DEU=Auftragsart (variabel);
-                                                              ENU=Order Type (variable)];
-                                                   Description=FN }
-    { 5079361;;Agent No.           ;Code20        ;TableRelation=Agent;
-                                                   CaptionML=[DEU=Vertreternr.;
-                                                              ENU=Agent No.];
-                                                   Description=FN }
-    { 5079362;;Option Order        ;Boolean       ;CaptionML=[DEU=Optionauftrag;
-                                                              ENU=Option Order];
-                                                   Description=FN }
-    { 5079363;;Option Order End Date;Date         ;CaptionML=[DEU=Optionauftrag Endedatum;
-                                                              ENU=Option Order End Date];
-                                                   Description=FN }
-    { 5079364;;Customer Type       ;Option        ;CaptionML=[DEU=Kundenart;
-                                                              ENU=Customer Type];
-                                                   OptionCaptionML=[DEU=Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner;
-                                                                    ENU=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner];
-                                                   OptionString=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner;
-                                                   Description=FN }
-    { 5079365;;Business Type       ;Option        ;CaptionML=[DEU=Geschäftstyp;
-                                                              ENU=Business Type];
-                                                   OptionCaptionML=[DEU=Großhandel,Einzelhandel;
-                                                                    ENU=Whole Sale,Retail];
-                                                   OptionString=Whole Sale,Retail;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079366;;Order Type (fix)    ;Option        ;CaptionML=[DEU=Auftragsart (fix);
-                                                              ENU=Order Type (fix)];
-                                                   OptionCaptionML=[DEU=" ,Vororder,Nachorder,Muster,Posten";
-                                                                    ENU=" ,Preorder,Immediatly Order,Sample,Special"];
-                                                   OptionString=[ ,Preorder,Immediatly Order,Sample,Special];
-                                                   Description=FN }
-    { 5079369;;Item Line Discount %;Decimal       ;CaptionML=[DEU=Artikel Zeilenrabatt %;
-                                                              ENU=Item Line Discount %];
-                                                   DecimalPlaces=1:3;
-                                                   Description=FN }
-    { 5079376;;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
-                                                              ENU=Priority];
-                                                   Description=FN }
-    { 5079412;;Whse. Shipment No.  ;Code20        ;CaptionML=[DEU=Warenausgangs Nr.;
-                                                              ENU=Whse. Shipment No.];
-                                                   Description=FN }
-    { 5079447;;Substitute Order    ;Boolean       ;CaptionML=[DEU=Ersatzauftrag;
-                                                              ENU=Substitute Order];
-                                                   Description=FN }
-    { 5079448;;From Return Order No.;Code20       ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Return Order),
-                                                                                           No.=FIELD(From Return Order No.));
-                                                   CaptionML=[DEU=Aus Reklamationnr.;
-                                                              ENU=From Return Order];
-                                                   Description=FN }
-    { 5079449;;Last Modification User ID;Code50   ;CaptionML=[DEU=Letzte Änderung Benutzer;
-                                                              ENU=Last Modification User ID];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079450;;Last Modification Date;Date        ;CaptionML=[DEU=Letzte Änderung Datum;
-                                                              ENU=Last Modification Date];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079451;;Last Modification Time;Time        ;CaptionML=[DEU=Letzte Änderung Uhrzeit;
-                                                              ENU=Last Modification Time];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079480;;Invoice Discount Calculation;Option;CaptionML=[DEU=Rechnungsrab.-Berechnung;
-                                                              ENU=Invoice Discount Calculation];
-                                                   OptionCaptionML=[DEU=Kein,%,Betrag;
-                                                                    ENU=None,%,Amount];
-                                                   OptionString=None,%,Amount;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079481;;Invoice Discount Value;Decimal     ;CaptionML=[DEU=Rechnungsrab.-Wert;
-                                                              ENU=Invoice Discount Value];
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5079482;;Shipped Not Invoiced;Boolean       ;CaptionML=[DEU=Lief. nicht fakt.;
-                                                              ENU=Shipped Not Invoiced];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079485;;Amount (LCY)        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Shipment Line"."Amount (LCY)" WHERE (Document No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Betrag (MW);
-                                                              ENU=Amount (LCY)];
-                                                   BlankZero=Yes;
-                                                   Description=FN BEDAV SF 22.02.16 FF;
-                                                   Editable=No;
-                                                   AutoFormatType=1;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5079486;;Amount              ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Shipment Line".Amount WHERE (Document No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Betrag;
-                                                              ENU=Amount];
-                                                   BlankZero=Yes;
-                                                   Description=FN BEDAV SF 22.02.16 FF;
-                                                   Editable=No;
-                                                   AutoFormatType=1;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5079487;;Quantity in Invoice ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Shipment Line"."Quantity in Invoice" WHERE (Document No.=FIELD(No.),
-                                                                                                                      Type=CONST(Item)));
-                                                   CaptionML=[DEU=Menge in Rechnung;
-                                                              ENU=Quantity in Invoice];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079490;;Payment Terms Description;Text50   ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Terms".Description WHERE (Code=FIELD(Payment Terms Code)));
-                                                   CaptionML=[DEU=Zlg.-Bedingung Beschreibung;
-                                                              ENU=Payment Terms Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079491;;Shipment Method Description;Text50 ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipment Method".Description WHERE (Code=FIELD(Shipment Method Code)));
-                                                   CaptionML=[DEU=Lieferbedingung Beschreibung;
-                                                              ENU=Shipment Method Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079492;;Payment Method Description;Text50  ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Method".Description WHERE (Code=FIELD(Payment Method Code)));
-                                                   CaptionML=[DEU=Zahlungsform Beschreibung;
-                                                              ENU=Payment Method Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079493;;Per Order one Whs.Shipment;Boolean ;CaptionML=[DEU=Pro Auftrag ein Warenausgang;
-                                                              ENU=Per Order one Whs.Shipment];
-                                                   Description=FN BEDAV LT 27.04.15 }
-    { 5157894;;Payment Bank Code   ;Code20        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
-    { 5232600;;IC Source Company   ;Text30        ;TableRelation=Company;
-                                                   CaptionML=[DEU=IC Herkunftsmandant;
-                                                              ENU=IC Source Company];
-                                                   Description=FN IC }
-    { 5232601;;IC Source Subtype   ;Option        ;CaptionML=[DEU=IC Herkunftsunterart;
-                                                              ENU=IC Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN IC }
-    { 5232602;;IC Source No.       ;Code20        ;CaptionML=[DEU=IC Herkunftsnr.;
-                                                              ENU=IC Source No.];
-                                                   Description=FN IC }
-    { 5407541;;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
-                                                   CaptionML=[DEU=Webshopkanalcode;
-                                                              ENU=Webshop Channel Code];
-                                                   NotBlank=Yes;
-                                                   Description=FN BE.Commerce }
-    { 5407701;;Freight Cost From Shop;Boolean     ;CaptionML=[DEU=Frachtkosten vom Shop;
-                                                              ENU=Freight Cost From Shop];
-                                                   Description=FN FK BEDAV SF 01.03.16 }
-    { 5407702;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN CZ 12.04.16 }
-    { 5407703;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9;
-                                                   Description=FN CZ 12.04.16 }
-    { 5407704;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN CZ 12.04.16 }
   }
   KEYS
   {
@@ -610,8 +368,6 @@
     {    ;Bill-to Customer No.                     }
     {    ;Sell-to Customer No.                     }
     {    ;Posting Date                             }
-    {    ;Bill-to Customer No.,Currency Code,Shipped Not Invoiced }
-    {    ;Shipped Not Invoiced                     }
   }
   FIELDGROUPS
   {
@@ -644,20 +400,29 @@
     PROCEDURE PrintRecords@3(ShowRequestForm@1000 : Boolean);
     VAR
       ReportSelection@1001 : Record 77;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH SalesShptHeader DO BEGIN
         COPY(Rec);
+        OnBeforePrintRecords(SalesShptHeader,ShowRequestForm,IsHandled);
+        IF IsHandled THEN
+          EXIT;
+
         ReportSelection.PrintWithGUIYesNo(
           ReportSelection.Usage::"S.Shipment",SalesShptHeader,ShowRequestForm,FIELDNO("Bill-to Customer No."));
       END;
     END;
 
-    [Internal]
     PROCEDURE EmailRecords@17(ShowDialog@1000 : Boolean);
     VAR
       DocumentSendingProfile@1003 : Record 60;
       DummyReportSelections@1001 : Record 77;
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeEmailRecords(Rec,ShowDialog,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       DocumentSendingProfile.TrySendToEMail(
         DummyReportSelections.Usage::"S.Shipment",Rec,FIELDNO("No."),DocTxt,FIELDNO("Bill-to Customer No."),ShowDialog);
     END;
@@ -720,32 +485,31 @@
       EXIT(TrackingInternetAddr);
     END;
 
+    PROCEDURE GetWorkDescription@9() : Text;
+    VAR
+      TempBlob@1000 : TEMPORARY Record 99008535;
+      CR@1004 : Text[1];
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      CALCFIELDS("Work Description");
+      IF NOT "Work Description".HASVALUE THEN
+        EXIT('');
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   OPplus Granules
-                      - New Field added
-      -----------------------------------------------------
+      CR[1] := 10;
+      TempBlob.Blob := "Work Description";
+      EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
+    END;
 
-      Fashion Keys: Create OUT DESADV  => EDI
-                    Bill-to Customer No.,Currency Code,Shipped Not Invoiced => Lieferscheine holen
+    [Integration]
+    LOCAL PROCEDURE OnBeforeEmailRecords@8(VAR SalesShipmentHeader@1000 : Record 110;SendDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
 
-      Fashion BC,EDI,FK,IC
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintRecords@10(VAR SalesShipmentHeader@1000 : Record 110;ShowDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
 
-      BEDAV LT 27.04.15 Field 5079493
-      BEDAV SF 18.02.16 new field 5407541
-      BEDAV SF 19.02.16 new field 5079235
-      BEDAV SF 22.02.16 new fields 5079485..5079486
-      BEDAV SF 01.03.16 new field 5407701
-      BEDAV TK 07.03.2016 neuer Index: Bill-to Customer No.,Currency Code,Shipped Not Invoiced -> Lieferscheine holen
-      BEDAV CLI 08.04.16 neues Feld 5079487
-      BEDAV CZ 24.05.16 EDI Felder 5079440..5079445 entfernt
-      beterna USC 28.02.2018 - #1096 CalcFormula von Feld "Not Complete in Invoice" korrigiert
-    }
+    BEGIN
     END.
   }
 }

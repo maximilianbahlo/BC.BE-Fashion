@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Konsolidierung exportieren;
                ENU=Export Consolidation];
+    ApplicationArea=#Suite;
     ProcessingOnly=Yes;
     OnInitReport=BEGIN
                    TransferPerDay := TRUE;
@@ -37,6 +38,7 @@
                      FileManagement.DownloadToFile(ServerFileName,ClientFileName);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -133,6 +135,7 @@
                OnAfterGetRecord=BEGIN
                                   Window.UPDATE(2,"Posting Date");
                                   SETRANGE("Posting Date","Posting Date");
+                                  OnBeforeGLEntryOnAfterGetRecord("G/L Entry",TempSelectedDim);
 
                                   IF NOT TempSelectedDim.FINDFIRST THEN BEGIN
                                     CALCSUMS(
@@ -209,6 +212,8 @@
                                   END;
 
                                   SETRANGE("Posting Date",ConsolidStartDate,ConsolidEndDate);
+
+                                  OnAfterGLEntryOnAfterGetRecord("G/L Entry",TempSelectedDim);
                                 END;
 
                DataItemLink=G/L Account No.=FIELD(No.) }
@@ -327,7 +332,7 @@
                              ENU=Copy Dimensions];
                   ToolTipML=[DEU=Gibt an, ob die Posten beim Transfer nach Dimensionen klassifiziert werden sollen.;
                              ENU=Specifies if you want the entries to be classified by dimensions when they are transferred.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -508,6 +513,16 @@
     LOCAL PROCEDURE IsWebClient@4() : Boolean;
     BEGIN
       EXIT(FileManagement.IsWebClient);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGLEntryOnAfterGetRecord@8(VAR GLEntry@1000 : Record 17;VAR TempSelectedDim@1001 : TEMPORARY Record 369);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGLEntryOnAfterGetRecord@7(VAR GLEntry@1000 : Record 17;VAR TempSelectedDim@1001 : TEMPORARY Record 369);
+    BEGIN
     END;
 
     BEGIN

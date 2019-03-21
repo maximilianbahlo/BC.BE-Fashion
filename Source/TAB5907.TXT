@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
     { 14  ;   ;Item No. (Serviced) ;Code20        ;TableRelation=Item;
                                                    CaptionML=[DEU=Artikelnr. (Serviceartikel);
                                                               ENU=Item No. (Serviced)] }
-    { 15  ;   ;Serial No. (Serviced);Code20       ;CaptionML=[DEU=Seriennr. (Serviceartikel);
+    { 15  ;   ;Serial No. (Serviced);Code50       ;CaptionML=[DEU=Seriennr. (Serviceartikel);
                                                               ENU=Serial No. (Serviced)] }
     { 16  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
                                                    OnLookup=VAR
@@ -295,7 +295,7 @@
     END;
 
     [External]
-    PROCEDURE CopyServicedInfo@3(ServiceItemNo@1000 : Code[20];ItemNo@1001 : Code[20];SerialNo@1002 : Code[20];VariantCode@1003 : Code[10]);
+    PROCEDURE CopyServicedInfo@3(ServiceItemNo@1000 : Code[20];ItemNo@1001 : Code[20];SerialNo@1002 : Code[50];VariantCode@1003 : Code[10]);
     BEGIN
       "Service Item No. (Serviced)" := ServiceItemNo;
       "Item No. (Serviced)" := ItemNo;

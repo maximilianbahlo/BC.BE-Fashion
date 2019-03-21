@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Einlagerung/Kommissionierung/Umlagerung erstellen;
-               ENU=Create Invt. Put-away/Pick/Movement];
+    AccessByPermission=TableData 14=R;
+    CaptionML=[DEU=Bestandseinlagerung/Kommissionierung/Umlagerung erstellen;
+               ENU=Create Inventory Put-away/Pick/Movement];
+    ApplicationArea=#Warehouse;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   IF NOT CreatePutAway AND NOT (CreatePick OR CreateMovement)THEN
@@ -22,6 +24,7 @@
                    TempWhseActivHdr.DELETEALL;
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

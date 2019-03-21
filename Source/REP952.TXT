@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -69,6 +69,7 @@
                              JobJnlLine.VALIDATE(Quantity,QtyToPost);
                              JobJnlLine.VALIDATE(Chargeable,TempTimeSheetLine.Chargeable);
                              JobJnlLine."Reason Code" := JobJnlBatch."Reason Code";
+                             OnAfterTransferTimeSheetDetailToJobJnlLine(JobJnlLine,JobJnlTemplate,TempTimeSheetLine,TimeSheetDetail);
                              JobJnlLine.INSERT;
                            END;
                          UNTIL TimeSheetDetail.NEXT = 0;
@@ -194,6 +195,8 @@
     END;
 
     LOCAL PROCEDURE FillTimeSheetLineBuffer@3();
+    VAR
+      SkipLine@1000 : Boolean;
     BEGIN
       IF ResourceNoFilter <> '' THEN
         TimeSheetHeader.SETFILTER("Resource No.",ResourceNoFilter);
@@ -217,9 +220,21 @@
           IF TimeSheetLine.FINDSET THEN
             REPEAT
               TempTimeSheetLine := TimeSheetLine;
-              TempTimeSheetLine.INSERT;
+              OnBeforeInsertTempTimeSheetLine(JobJnlLine,TimeSheetHeader,TempTimeSheetLine,SkipLine);
+              IF NOT SkipLine THEN
+                TempTimeSheetLine.INSERT;
             UNTIL TimeSheetLine.NEXT = 0;
         UNTIL TimeSheetHeader.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertTempTimeSheetLine@4(JobJournalLine@1000 : Record 210;TimeSheetHeader@1001 : Record 950;VAR TempTimeSheetLine@1002 : TEMPORARY Record 951;VAR SkipLine@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferTimeSheetDetailToJobJnlLine@5(VAR JobJournalLine@1000 : Record 210;JobJournalTemplate@1001 : Record 209;VAR TempTimeSheetLine@1002 : TEMPORARY Record 951;TimeSheetDetail@1003 : Record 952);
+    BEGIN
     END;
 
     BEGIN

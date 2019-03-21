@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -64,8 +64,9 @@
                             }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferbenachrichtigung buchen möchten.;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferanmahnung buchen möchten.;
                            ENU=Specifies the number of the vendor who you want to post a delivery reminder for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE }
 
@@ -110,7 +111,7 @@
                 SourceExpr="Order Date" }
 
     { 1140021;2;Field     ;
-                ToolTipML=[DEU=Gibt das Datumsfeld der Bestellzeile an, die der Lieferbenachrichtigung entspricht.;
+                ToolTipML=[DEU=Gibt das Datumsfeld der Bestellzeile an, die der Lieferanmahnung entspricht.;
                            ENU=Specifies the date field of the purchase order line corresponding to the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Del. Rem. Date Field" }
@@ -141,7 +142,7 @@
                 SourceExpr="Days overdue" }
 
     { 1140031;2;Field     ;
-                ToolTipML=[DEU=Gibt die Stufe der Lieferbenachrichtigung an.;
+                ToolTipML=[DEU=Gibt die Stufe der Lieferanmahnung an.;
                            ENU=Specifies the delivery reminder's level.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
@@ -155,6 +156,7 @@
 
     PROCEDURE InsertExtendedText@1140000(Unconditionally@1140000 : Boolean);
     BEGIN
+      OnBeforeInsertExtendedText(Rec);
       IF TransferExtendedDelivRemText.ReminderCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
         CurrPage.SAVERECORD;
         TransferExtendedDelivRemText.DelivReminInsertExtendedText(Rec);
@@ -166,6 +168,11 @@
     LOCAL PROCEDURE NoOnAfterValidate@19066594();
     BEGIN
       InsertExtendedText(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertExtendedText@1140001(VAR DeliveryReminderLine@1140000 : Record 5005271);
+    BEGIN
     END;
 
     BEGIN

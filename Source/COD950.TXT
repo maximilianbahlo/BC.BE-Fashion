@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -113,6 +113,8 @@
     VAR
       AccountingPeriod@1001 : Record 50;
     BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT;
       AccountingPeriod.SETFILTER("Starting Date",'..%1',Date);
       AccountingPeriod.FINDLAST;
       AccountingPeriod.TESTFIELD(Closed,FALSE);
@@ -378,6 +380,7 @@
             ToTimeSheetLine.Description := FromTimeSheetLine.Description;
             ToTimeSheetLine.Chargeable := FromTimeSheetLine.Chargeable;
             ToTimeSheetLine."Work Type Code" := FromTimeSheetLine."Work Type Code";
+            OnBeforeToTimeSheetLineInsert(ToTimeSheetLine,FromTimeSheetLine);
             ToTimeSheetLine.INSERT;
           UNTIL FromTimeSheetLine.NEXT = 0;
       END;
@@ -438,18 +441,23 @@
     LOCAL PROCEDURE FillJobPlanningBuffer@40(TimeSheetHeader@1000 : Record 950;VAR JobPlanningLineBuffer@1004 : Record 1003);
     VAR
       JobPlanningLine@1003 : Record 1003;
+      SkipLine@1001 : Boolean;
     BEGIN
       JobPlanningLine.SETRANGE(Type,JobPlanningLine.Type::Resource);
       JobPlanningLine.SETRANGE("No.",TimeSheetHeader."Resource No.");
       JobPlanningLine.SETRANGE("Planning Date",TimeSheetHeader."Starting Date",TimeSheetHeader."Ending Date");
       IF JobPlanningLine.FINDSET THEN
         REPEAT
-          JobPlanningLineBuffer.SETRANGE("Job No.",JobPlanningLine."Job No.");
-          JobPlanningLineBuffer.SETRANGE("Job Task No.",JobPlanningLine."Job Task No.");
-          IF JobPlanningLineBuffer.ISEMPTY THEN BEGIN
-            JobPlanningLineBuffer."Job No." := JobPlanningLine."Job No.";
-            JobPlanningLineBuffer."Job Task No." := JobPlanningLine."Job Task No.";
-            JobPlanningLineBuffer.INSERT;
+          SkipLine := FALSE;
+          OnCheckInsertJobPlanningLine(JobPlanningLine,JobPlanningLineBuffer,SkipLine);
+          IF NOT SkipLine THEN BEGIN
+            JobPlanningLineBuffer.SETRANGE("Job No.",JobPlanningLine."Job No.");
+            JobPlanningLineBuffer.SETRANGE("Job Task No.",JobPlanningLine."Job Task No.");
+            IF JobPlanningLineBuffer.ISEMPTY THEN BEGIN
+              JobPlanningLineBuffer."Job No." := JobPlanningLine."Job No.";
+              JobPlanningLineBuffer."Job Task No." := JobPlanningLine."Job Task No.";
+              JobPlanningLineBuffer.INSERT;
+            END;
           END;
         UNTIL JobPlanningLine.NEXT = 0;
       JobPlanningLineBuffer.RESET;
@@ -730,6 +738,16 @@
     END;
 
     [External]
+    PROCEDURE CopyFilteredTimeSheetLinesToBuffer@22(VAR TimeSheetLineFrom@1000 : Record 951;VAR TimeSheetLineTo@1001 : Record 951);
+    BEGIN
+      IF TimeSheetLineFrom.FINDSET THEN
+        REPEAT
+          TimeSheetLineTo := TimeSheetLineFrom;
+          TimeSheetLineTo.INSERT;
+        UNTIL TimeSheetLineFrom.NEXT = 0;
+    END;
+
+    [External]
     PROCEDURE UpdateTimeAllocation@36(TimeSheetLine@1001 : Record 951;AllocatedQty@1000 : ARRAY [7] OF Decimal);
     VAR
       TimeSheetHeader@1005 : Record 950;
@@ -902,6 +920,16 @@
         ServiceLine.VALIDATE("Work Type Code",TimeSheetLine."Work Type Code");
         ServiceLine.INSERT;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckInsertJobPlanningLine@21(JobPlanningLine@1000 : Record 1003;VAR JobPlanningLineBuffer@1001 : Record 1003;VAR SkipLine@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToTimeSheetLineInsert@45(VAR ToTimeSheetLine@1000 : Record 951;FromTimeSheetLine@1001 : Record 951);
+    BEGIN
     END;
 
     BEGIN

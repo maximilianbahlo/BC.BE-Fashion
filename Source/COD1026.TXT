@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,8 @@
             MatchedQty := RemainingQtyToMatch;
           MatchedTotalCost := (JobLedgerEntry."Total Cost" / JobLedgerEntry."Quantity (Base)") * MatchedQty;
           MatchedLineAmount := (JobLedgerEntry."Line Amount" / JobLedgerEntry."Quantity (Base)") * MatchedQty;
+
+          OnBeforeJobPlanningLineUse(JobPlanningLine,JobLedgerEntry);
           JobPlanningLine.Use(CalcQtyFromBaseQty(MatchedQty,JobPlanningLine."Qty. per Unit of Measure"),
             MatchedTotalCost,MatchedLineAmount);
           RemainingQtyToMatch -= MatchedQty;
@@ -93,6 +95,7 @@
     VAR
       Resource@1003 : Record 156;
       Filter@1002 : Text;
+      JobPlanningLineFound@1004 : Boolean;
     BEGIN
       JobPlanningLine.RESET;
       JobPlanningLine.SETCURRENTKEY("Job No.","Schedule Line",Type,"No.","Planning Date");
@@ -157,7 +160,9 @@
       IF JobPlanningLine.FINDFIRST THEN
         EXIT(TRUE);
 
-      EXIT(FALSE);
+      JobPlanningLineFound := FALSE;
+      OnAfterFindMatchingJobPlanningLine(JobPlanningLine,JobLedgerEntry,JobPlanningLineFound);
+      EXIT(JobPlanningLineFound);
     END;
 
     LOCAL PROCEDURE CreateJobPlanningLine@4(VAR JobPlanningLine@1000 : Record 1003;JobLedgerEntry@1002 : Record 169;RemainingQtyToMatch@1003 : Decimal);
@@ -182,6 +187,7 @@
       JobPlanningLine.FINDLAST;
       JobPlanningLine.VALIDATE("Usage Link",TRUE);
       JobPlanningLine.VALIDATE(Quantity,RemainingQtyToMatch);
+      OnBeforeModifyJobPlanningLine(JobPlanningLine,JobLedgerEntry);
       JobPlanningLine.MODIFY;
 
       // If type is Both Budget And Billable and that type isn't allowed,
@@ -203,6 +209,21 @@
       IF QtyPerUnitOfMeasure <> 0 THEN
         EXIT(ROUND(BaseQty / QtyPerUnitOfMeasure,0.00001));
       EXIT(BaseQty);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindMatchingJobPlanningLine@2(VAR JobPlanningLine@1000 : Record 1003;JobLedgerEntry@1001 : Record 169;VAR JobPlanningLineFound@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyJobPlanningLine@3(VAR JobPlanningLine@1000 : Record 1003;JobLedgerEntry@1001 : Record 169);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPlanningLineUse@6(VAR JobPlanningLine@1000 : Record 1003;JobLedgerEntry@1001 : Record 169);
+    BEGIN
     END;
 
     BEGIN

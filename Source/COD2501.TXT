@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,8 +25,7 @@
       AppsourceTxt@1006 : TextConst '@@@={Locked};DEU=https://appsource.microsoft.com;ENU=https://appsource.microsoft.com';
       AppsourcePPETxt@1007 : TextConst '@@@={Locked};DEU=https://appsource.microsoft.com;ENU=https://appsource.microsoft.com';
       EmbedRelativeTxt@1009 : TextConst '@@@={Locked};DEU="/embed/en-us/marketplace?product=project-madeira";ENU="/embed/en-us/marketplace?product=project-madeira"';
-      ExtensionInstallationFailureErr@1011 : TextConst '@@@="%1=name of extension";DEU=Die Erweiterung %1 konnte nicht installiert werden.;ENU=The extension %1 failed to install.';
-      ExtensionNotFoundErr@1010 : TextConst '@@@=Error message for trying to install an extension that is not published;DEU=Die ausgewählte Erweiterung konnte nicht installiert werden, weil sie nicht veröffentlicht ist.;ENU=Selected extension could not be installed because it is not published.';
+      MarketplaceDisabledSecretTxt@1010 : TextConst '@@@={Locked};DEU=extmgmt-marketplace-disable;ENU=extmgmt-marketplace-disable';
 
     [External]
     PROCEDURE GetMarketplaceEmbeddedUrl@1() : Text;
@@ -186,7 +185,7 @@
       END;
 
       IF NOT TokenFound THEN
-        ERROR(STRSUBSTNO(ParseApplicationIdErr,ExpectedToken));
+        ERROR(ParseApplicationIdErr,ExpectedToken);
 
       // Select the value of the token
       GlobalId := SELECTSTR(2,CurrentToken);
@@ -214,7 +213,6 @@
       EXIT(NullGuidTok);
     END;
 
-    [Internal]
     PROCEDURE MakeMarketplaceTelemetryCallback@13(TelemetryUrl@1000 : Text;OperationResult@1001 : 'UserNotAuthorized,DeploymentFailedDueToPackage,DeploymentFailed,Successful,UserCancel,UserTimeOut';PackageId@1007 : Text);
     VAR
       ActivityLog@1006 : Record 710;
@@ -227,7 +225,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE GetLoadMarketplaceMessage@20() Message : Text;
     VAR
       User@1002 : Record 2000000120;
@@ -268,36 +265,34 @@
     [TryFunction]
     PROCEDURE InstallExtension@14(ApplicationID@1000 : Text;TelemetryUrl@1001 : Text);
     VAR
-      NavAppTable@1006 : Record 2000000160;
-      NavExtensionInstallationMgmt@1005 : Codeunit 2500;
-      ExtensionInstallation@1004 : Page 2503;
+      MarketplaceExtnDeployment@1008 : Page 2510;
       ID@1003 : GUID;
-      ExtensionNotFound@1002 : Boolean;
-      OperationResult@1007 : 'UserNotAuthorized,DeploymentFailedDueToPackage,DeploymentFailed,Successful,UserCancel,UserTimeOut';
     BEGIN
-      ID := MapMarketplaceIdToPackageId(ApplicationID);
-      NavAppTable.SETFILTER("Package ID",'%1',ID);
-      ExtensionNotFound := NOT NavAppTable.FINDFIRST;
-      IF ExtensionNotFound THEN BEGIN
-        ID := MapMarketplaceIdToAppId(ApplicationID);
-        NavAppTable.SETFILTER("Package ID",'%1',NavExtensionInstallationMgmt.GetLatestVersionPackageId(ID));
-        ExtensionNotFound := NOT NavAppTable.FINDFIRST;
-      END;
+      ID := MapMarketplaceIdToAppId(ApplicationID);
 
-      IF NOT ExtensionNotFound THEN BEGIN
-        NavAppTable.responseUrl := COPYSTR(TelemetryUrl,1,MAXSTRLEN(NavAppTable.responseUrl));
-        ExtensionInstallation.SETRECORD(NavAppTable);
-        IF ExtensionInstallation.RUNMODAL = ACTION::OK THEN
-          EXIT;
-        NavAppTable.RESET;
-        ExtensionInstallation.GETRECORD(NavAppTable);
-        IF NOT NavExtensionInstallationMgmt.IsInstalled(NavAppTable."Package ID") THEN
-          ERROR(ExtensionInstallationFailureErr);
-      END ELSE BEGIN
-        IF TelemetryUrl <> '' THEN
-          MakeMarketplaceTelemetryCallback(TelemetryUrl,OperationResult::DeploymentFailedDueToPackage,NavAppTable."Package ID");
-        ERROR(ExtensionNotFoundErr);
-      END;
+      MarketplaceExtnDeployment.SetAppIDAndTelemetryUrl(ID,TelemetryUrl);
+      MarketplaceExtnDeployment.RUNMODAL;
+    END;
+
+    PROCEDURE IsMarketplaceEnabled@11() : Boolean;
+    VAR
+      AzureKeyVaultManagement@1000 : Codeunit 2200;
+      DisabledSecret@1001 : Text[250];
+      DisabledValue@1002 : Boolean;
+    BEGIN
+      // Try to retrieve config value from keyvault, but if we fail (not there, or not boolean) then assume true
+      IF AzureKeyVaultManagement.GetAzureKeyVaultSecret(DisabledSecret,MarketplaceDisabledSecretTxt) THEN
+        IF EVALUATE(DisabledValue,DisabledSecret) THEN
+          EXIT(NOT DisabledValue);
+
+      EXIT(TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,2000000006,InvokeExtensionInstallation)]
+    LOCAL PROCEDURE InvokeExtensionInstallation@12(AppId@1000 : Text;ResponseUrl@1001 : Text);
+    BEGIN
+      IF NOT InstallExtension(AppId,ResponseUrl) THEN
+        MESSAGE(GETLASTERRORTEXT);
     END;
 
     BEGIN

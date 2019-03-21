@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -153,6 +153,8 @@
                                COPYFILTERS(WhseWkshLine);
                                SETFILTER("Qty. to Handle (Base)",'>0');
                                LOCKTABLE;
+
+                               OnBeforeProcessWhseMovWkshLines("Whse. Mov.-Worksheet Line");
                              END;
 
                OnAfterGetRecord=VAR
@@ -860,6 +862,11 @@
         WhseDoc::Assembly:
           EXIT(AssemblyHeader."Location Code");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeProcessWhseMovWkshLines@1(VAR WhseWorksheetLine@1000 : Record 7326);
+    BEGIN
     END;
 
     BEGIN

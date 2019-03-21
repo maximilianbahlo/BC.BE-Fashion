@@ -2,20 +2,30 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Anlagen - Liste;
-               ENU=Fixed Asset - List];
-    OnPreReport=BEGIN
+    CaptionML=[DEU=Anlagenliste;
+               ENU=Fixed Asset List];
+    ApplicationArea=#FixedAssets;
+    OnPreReport=VAR
+                  GeneralLedgerSetup@1000 : Record 98;
+                  Dimension@1001 : Record 348;
+                BEGIN
                   DeprBook.GET(DeprBookCode);
                   FAFilter := "Fixed Asset".GETFILTERS;
                   DeprBookText := STRSUBSTNO('%1%2 %3',DeprBook.TABLECAPTION,':',DeprBookCode);
+                  GeneralLedgerSetup.GET;
+                  Dimension.GET(GeneralLedgerSetup."Global Dimension 1 Code");
+                  GlobalDim1CodeCaption := Dimension."Code Caption";
+                  Dimension.GET(GeneralLedgerSetup."Global Dimension 2 Code");
+                  GlobalDim2CodeCaption := Dimension."Code Caption";
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -79,8 +89,14 @@
     { 7   ;1   ;Column  ;ComponentFieldname  ;
                SourceExpr=ComponentFieldname }
 
+    { 2   ;1   ;Column  ;GlobalDim1CodeCaption;
+               SourceExpr=GlobalDim1CodeCaption }
+
     { 20  ;1   ;Column  ;FAGlobalDim1Code    ;
                SourceExpr="Global Dimension 1 Code" }
+
+    { 4   ;1   ;Column  ;GlobalDim2CodeCaption;
+               SourceExpr=GlobalDim2CodeCaption }
 
     { 23  ;1   ;Column  ;FAGlobalDim2Code    ;
                SourceExpr="Global Dimension 2 Code" }
@@ -289,6 +305,8 @@
       FADeprBookProjDisplDateCaptionLbl@5979 : TextConst 'DEU=Erwartetes Abgangsdatum;ENU=Projected Disposal Date';
       FADeprBookStartDateCustomCaptionLbl@1957 : TextConst 'DEU=Startdatum Sonder-AfA;ENU=Depr. Starting Date (Custom 1)';
       FADeprBookEndDateCustomCptnLbl@8697 : TextConst 'DEU=Enddatum Sonder-AfA;ENU=Depr. Ending Date (Custom 1)';
+      GlobalDim1CodeCaption@1007 : Text[80];
+      GlobalDim2CodeCaption@1010 : Text[80];
 
     BEGIN
     END.
@@ -348,8 +366,14 @@
         <Field Name="ComponentFieldname">
           <DataField>ComponentFieldname</DataField>
         </Field>
+        <Field Name="GlobalDim1CodeCaption">
+          <DataField>GlobalDim1CodeCaption</DataField>
+        </Field>
         <Field Name="FAGlobalDim1Code">
           <DataField>FAGlobalDim1Code</DataField>
+        </Field>
+        <Field Name="GlobalDim2CodeCaption">
+          <DataField>GlobalDim2CodeCaption</DataField>
         </Field>
         <Field Name="FAGlobalDim2Code">
           <DataField>FAGlobalDim2Code</DataField>
@@ -1522,13 +1546,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="DepartmentCodeCaption">
+                        <Textbox Name="GlobalDim1CodeCaption">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>="Department Code"</Value>
+                                  <Value>=Fields!GlobalDim1CodeCaption.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1550,7 +1574,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="DepartmentCode">
+                        <Textbox Name="GlobalDim1Code">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
@@ -1695,13 +1719,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="ProjectCodeCaption">
+                        <Textbox Name="GlobalDim2CodeCaption">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>="Project Code"</Value>
+                                  <Value>=Fields!GlobalDim2CodeCaption.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1723,7 +1747,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="ProjectCode">
+                        <Textbox Name="GlobalDim2Code">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>

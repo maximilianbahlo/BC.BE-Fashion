@@ -2,42 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN9.02,INV;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Inventurauftragsübersicht;
-               ENU=Phys. Inventory Order List];
+    CaptionML=[DEU=Inventurauftrag;
+               ENU=Physical Inventory Order];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table5005350;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Phys. Inventory Order;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
-      { 5079200 ;0   ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 5079201 ;1   ;Action    ;
-                      CaptionML=[DEU=Inventurterminverwaltung;
-                                 ENU=Phys. Inventory Management];
-                      RunObject=Page 5407531;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=DataEntry;
-                      PromotedCategory=Process }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1903115606;1 ;Action    ;
@@ -45,15 +25,16 @@
                                  ENU=Phys. Inventory Order Diff.];
                       ToolTipML=[DEU=Differenzliste nach dem Zählen anzeigen oder drucken.;
                                  ENU=View or print the list of differences after counting.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5005350;
                       Promoted=No;
-                      Image=PhysicalInventoryLedger;
                       PromotedCategory=Report }
       { 1905170706;1 ;Action    ;
                       CaptionML=[DEU=Inventurauftrag - Test;
                                  ENU=Phys. Invt. Order - Test];
                       ToolTipML=[DEU=Das Ergebnis der Buchung der Inventurmengen anzeigen, bevor die eigentliche Buchung durchgeführt wird.;
                                  ENU=View the result of posting the counted inventory quantities before you actually post.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5005352;
                       Promoted=No;
                       Image=Report;
@@ -71,36 +52,43 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt eine Nummer für den Inventurauftrag an.;
                            ENU=Specifies a number for the physical inventory order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt eine Kurzbeschreibung für den Inventurauftrag an.;
                            ENU=Specifies a short description of the physical inventory order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Inventurauftrag offen oder erledigt ist.;
                            ENU=Specifies if the physical inventory order is open or finished.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Status }
 
     { 1140007;2;Field     ;
                 ToolTipML=[DEU=Gibt das Bestelldatum für den Inventurauftrag an.;
                            ENU=Specifies the order date for the physical inventory order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Order Date" }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Inventurauftrags an.;
                            ENU=Specifies the posting date of the physical inventory order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Posting Date" }
 
     { 1140011;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung des Inventurauftrags verantwortlich ist.;
                            ENU=Specifies the code of the person who is responsible for performing this physical inventory order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Person Responsible" }
 
     { 1140013;2;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der eingegebenen Inventurerfassungsbelege an, deren Status "Erledigt" lautet.;
                            ENU=Specifies the number of entered physical inventory recording documents that have the status set to finished.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No. Finished Recordings" }
 
   }
@@ -108,9 +96,6 @@
   {
 
     BEGIN
-    {
-      Fashion INV
-    }
     END.
   }
 }

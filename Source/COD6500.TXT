@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -23,8 +23,6 @@
   CODE
   {
     VAR
-      Text001@1000 : TextConst 'DEU=Die zu %1de Menge entspricht nicht der in der Artikelverfolgung angegebenen Menge.;ENU=The quantity to %1 does not match the quantity defined in item tracking.';
-      Text002@1015 : TextConst 'DEU=Artikelverfolgung kann nicht angewendet werden.;ENU=Cannot match item tracking.';
       Text003@1002 : TextConst 'DEU=Für %1 %2 sind keine Informationen vorhanden.;ENU=No information exists for %1 %2.';
       Text005@1004 : TextConst 'DEU=Für %1 %2 wurde keine Artikelverfolgung in der Logistik aktiviert.;ENU=Warehouse item tracking is not enabled for %1 %2.';
       SourceSpecification@1005 : TEMPORARY Record 336;
@@ -36,11 +34,12 @@
       Text007@1001 : TextConst 'DEU=Es sind mehrere Ablaufdaten für Charge %1 erfasst.;ENU=There are multiple expiration dates registered for lot %1.';
       text008@1010 : TextConst 'DEU=%1 ist für %2 %3 bereits vorhanden. Möchten Sie die vorhandenen Informationen überschreiben?;ENU=%1 already exists for %2 %3. Do you want to overwrite the existing information?';
       IsConsume@1012 : Boolean;
-      Text010@1013 : TextConst 'DEU=fakturieren;ENU=invoice';
       Text011@1018 : TextConst 'DEU=%1 darf nicht %2 sein.;ENU=%1 must not be %2.';
       Text012@1016 : TextConst 'DEU=Pro Chargennummer ist nur ein Ablaufdatum zulässig.\%1 weist derzeit zwei unterschiedliche Ablaufdatumswerte auf: %2 und %3.;ENU=Only one expiration date is allowed per lot number.\%1 currently has two different expiration dates: %2 and %3.';
       IsPick@1017 : Boolean;
       DeleteReservationEntries@1021 : Boolean;
+      CannotMatchItemTrackingErr@1003 : TextConst 'DEU=Artikelverfolgung kann nicht angewendet werden.;ENU=Cannot match item tracking.';
+      QtyToInvoiceDoesNotMatchItemTrackingErr@1022 : TextConst 'DEU=Die zu fakturierende Menge entspricht nicht der in der Artikelverfolgung angegebenen Menge.;ENU=The quantity to invoice does not match the quantity defined in item tracking.';
 
     [External]
     PROCEDURE SetPointerFilter@21(VAR TrackingSpecification@1000 : Record 336);
@@ -52,7 +51,7 @@
     END;
 
     [External]
-    PROCEDURE LookupLotSerialNoInfo@23(ItemNo@1002 : Code[20];Variant@1003 : Code[20];LookupType@1004 : 'Serial No.,Lot No.';LookupNo@1005 : Code[20]);
+    PROCEDURE LookupLotSerialNoInfo@23(ItemNo@1002 : Code[20];Variant@1003 : Code[20];LookupType@1004 : 'Serial No.,Lot No.';LookupNo@1005 : Code[50]);
     VAR
       LotNoInfo@1000 : Record 6505;
       SerialNoInfo@1001 : Record 6504;
@@ -190,7 +189,9 @@
     PROCEDURE RetrieveInvoiceSpecification@35(SourceSpecification@1002 : Record 336;VAR TempInvoicingSpecification@1008 : TEMPORARY Record 336) OK@1003 : Boolean;
     VAR
       TrackingSpecification@1000 : Record 336;
+      ReservEntry@1001 : Record 337;
       TotalQtyToInvoiceBase@1005 : Decimal;
+      ItemTrackingLinesExist@1004 : Boolean;
     BEGIN
       OK := FALSE;
       TempInvoicingSpecification.RESET;
@@ -212,21 +213,32 @@
             TempInvoicingSpecification."Qty. to Invoice" :=
               ROUND(TempInvoicingSpecification."Qty. to Invoice (Base)" /
                 SourceSpecification."Qty. per Unit of Measure",0.00001);
+
             TotalQtyToInvoiceBase += TempInvoicingSpecification."Qty. to Invoice (Base)";
             TempInvoicingSpecification.INSERT;
           END;
         UNTIL TrackingSpecification.NEXT = 0;
 
-      IF SourceSpecification."Qty. to Invoice (Base)" <> 0 THEN
-        IF TempInvoicingSpecification.FINDFIRST THEN BEGIN
-          IF (ABS(TotalQtyToInvoiceBase) <
-              ABS(SourceSpecification."Qty. to Invoice (Base)") - ABS(SourceSpecification."Qty. to Handle (Base)")) AND
-             (TotalQtyToInvoiceBase <> 0) AND
-             NOT IsConsume
+      ReservEntry.SetSourceFilter(
+        SourceSpecification."Source Type",SourceSpecification."Source Subtype",SourceSpecification."Source ID",
+        SourceSpecification."Source Ref. No.",TRUE);
+      ReservEntry.SetSourceFilter2(SourceSpecification."Source Batch Name",SourceSpecification."Source Prod. Order Line");
+      ReservEntry.SETFILTER("Reservation Status",'<>%1',ReservEntry."Reservation Status"::Prospect);
+      ReservEntry.SETFILTER("Item Tracking",'<>%1',ReservEntry."Item Tracking"::None);
+
+      IF SourceSpecification."Qty. to Invoice (Base)" <> 0 THEN BEGIN
+        OK := NOT TempInvoicingSpecification.ISEMPTY;
+        ItemTrackingLinesExist := NOT ReservEntry.ISEMPTY;
+        IF ItemTrackingLinesExist THEN
+          ReservEntry.CALCSUMS("Qty. to Invoice (Base)");
+
+        IF (OK OR ItemTrackingLinesExist) AND NOT IsConsume THEN
+          IF ABS(SourceSpecification."Qty. to Invoice (Base)") <>
+             ABS(ReservEntry."Qty. to Invoice (Base)" + TotalQtyToInvoiceBase)
           THEN
-            ERROR(Text001,Text010);
-          OK := TRUE;
-        END;
+            ERROR(QtyToInvoiceDoesNotMatchItemTrackingErr);
+      END;
+
       TempInvoicingSpecification.SETFILTER("Qty. to Invoice (Base)",'<>0');
       IF NOT TempInvoicingSpecification.FINDFIRST THEN
         TempInvoicingSpecification.INIT;
@@ -258,7 +270,7 @@
       ReservEntry.SetSourceFilter2(ItemJnlLine."Journal Batch Name",0);
       OnAfterReserveEntryFilter(ItemJnlLine,ReservEntry);
       ReservEntry.SETFILTER("Qty. to Handle (Base)",'<>0');
-
+      OnRetrieveItemTrackingFromReservEntryFilter(ReservEntry,ItemJnlLine);
       IF SumUpItemTracking(ReservEntry,TempTrackingSpec,FALSE,TRUE) THEN BEGIN
         ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Prospect);
         IF NOT ReservEntry.ISEMPTY THEN
@@ -342,6 +354,7 @@
               IF ReservEntry."New Lot No." <> '' THEN
                 TempHandlingSpecification.SETRANGE("New Lot No.",ReservEntry."New Lot No.");
             END;
+            OnBeforeFindTempHandlingSpecification(TempHandlingSpecification,ReservEntry);
             IF TempHandlingSpecification.FINDFIRST THEN BEGIN
               TempHandlingSpecification."Quantity (Base)" += ReservEntry."Quantity (Base)";
               TempHandlingSpecification."Qty. to Handle (Base)" += ReservEntry."Qty. to Handle (Base)";
@@ -709,6 +722,8 @@
 
     [External]
     PROCEDURE IsOrderNetworkEntity@19(Type@1002 : Integer;Subtype@1000 : Integer) : Boolean;
+    VAR
+      IsNetworkEntity@1001 : Boolean;
     BEGIN
       CASE Type OF
         DATABASE::"Sales Line":
@@ -727,8 +742,10 @@
           EXIT(TRUE);
         DATABASE::"Service Line":
           EXIT(Subtype IN [1]);
-        ELSE
-          EXIT(FALSE);
+        ELSE BEGIN
+          OnIsOrderNetworkEntity(Type,Subtype,IsNetworkEntity);
+          EXIT(IsNetworkEntity);
+        END;
       END;
     END;
 
@@ -759,7 +776,7 @@
     END;
 
     [External]
-    PROCEDURE FindInInventory@24(ItemNo@1000 : Code[20];VariantCode@1001 : Code[20];SerialNo@1002 : Code[20]) : Boolean;
+    PROCEDURE FindInInventory@24(ItemNo@1000 : Code[20];VariantCode@1001 : Code[20];SerialNo@1002 : Code[50]) : Boolean;
     VAR
       ItemLedgerEntry@1004 : Record 32;
     BEGIN
@@ -791,6 +808,7 @@
       IF NOT (WhseSNRequired OR WhseLNRequired) THEN BEGIN
         TempWhseJnlLine2 := TempWhseJnlLine;
         TempWhseJnlLine2.INSERT;
+        OnAfterSplitWhseJnlLine(TempWhseJnlLine,TempWhseJnlLine2);
         EXIT;
       END;
 
@@ -858,13 +876,17 @@
               TempWhseJnlLine2.Cubage := NonDistrCubage;
               TempWhseJnlLine2.Weight := NonDistrWeight;
             END;
+            OnBeforeTempWhseJnlLine2Insert(TempWhseJnlLine2,TempWhseJnlLine,TempWhseSplitSpecification,ToTransfer);
             TempWhseJnlLine2.INSERT;
           UNTIL NEXT = 0
         ELSE BEGIN
           TempWhseJnlLine2 := TempWhseJnlLine;
+          OnBeforeTempWhseJnlLine2Insert(TempWhseJnlLine2,TempWhseJnlLine,TempWhseSplitSpecification,ToTransfer);
           TempWhseJnlLine2.INSERT;
         END;
       END;
+
+      OnAfterSplitWhseJnlLine(TempWhseJnlLine,TempWhseJnlLine2);
     END;
 
     [External]
@@ -885,6 +907,7 @@
       IF NOT (WhseSNRequired OR WhseLNRequired) THEN BEGIN
         TempPostedWhseRcptLine := PostedWhseRcptLine;
         TempPostedWhseRcptLine.INSERT;
+        OnAfterSplitPostedWhseReceiptLine(PostedWhseRcptLine,TempPostedWhseRcptLine);
         EXIT;
       END;
 
@@ -898,6 +921,7 @@
           TempPostedWhseRcptLine.SETRANGE("Lot No.",ItemLedgEntry."Lot No.");
           TempPostedWhseRcptLine.SETRANGE("Warranty Date",ItemLedgEntry."Warranty Date");
           TempPostedWhseRcptLine.SETRANGE("Expiration Date",ItemLedgEntry."Expiration Date");
+          OnTempPostedWhseRcptLineSetFilters(TempPostedWhseRcptLine,ItemLedgEntry,WhseItemEntryRelation);
           IF TempPostedWhseRcptLine.FINDFIRST THEN BEGIN
             TempPostedWhseRcptLine."Qty. (Base)" += ItemLedgEntry.Quantity;
             TempPostedWhseRcptLine.Quantity :=
@@ -917,6 +941,7 @@
             TempPostedWhseRcptLine."Qty. (Base)" := ItemLedgEntry.Quantity;
             TempPostedWhseRcptLine.Quantity :=
               ROUND(TempPostedWhseRcptLine."Qty. (Base)" / TempPostedWhseRcptLine."Qty. per Unit of Measure",0.00001);
+            OnBeforeInsertSplitPostedWhseRcptLine(TempPostedWhseRcptLine,PostedWhseRcptLine,WhseItemEntryRelation);
             TempPostedWhseRcptLine.INSERT;
           END;
 
@@ -953,7 +978,9 @@
       END ELSE BEGIN
         TempPostedWhseRcptLine := PostedWhseRcptLine;
         TempPostedWhseRcptLine.INSERT;
-      END
+      END;
+
+      OnAfterSplitPostedWhseReceiptLine(PostedWhseRcptLine,TempPostedWhseRcptLine);
     END;
 
     [External]
@@ -989,6 +1016,7 @@
           TempPostedWhseRcptLine."Qty. (Base)" := WhseItemTrackingLine."Qty. to Handle (Base)";
           TempPostedWhseRcptLine.Quantity :=
             ROUND(TempPostedWhseRcptLine."Qty. (Base)" / TempPostedWhseRcptLine."Qty. per Unit of Measure",0.00001);
+          OnBeforeInsertSplitInternalPutAwayLine(TempPostedWhseRcptLine,PostedWhseRcptLine,WhseItemTrackingLine);
           TempPostedWhseRcptLine.INSERT;
         UNTIL WhseItemTrackingLine.NEXT = 0
       ELSE BEGIN
@@ -1141,6 +1169,7 @@
               WhseItemTrackingLine."Qty. to Handle (Base)" := WhseItemTrackingLine."Quantity (Base)";
             WhseItemTrackingLine."Qty. to Handle" :=
               ROUND(WhseItemTrackingLine."Qty. to Handle (Base)" / WhseItemTrackingLine."Qty. per Unit of Measure",0.00001);
+            OnBeforeCreateWhseItemTrkgForReceipt(WhseItemTrackingLine,WhseWkshLine);
             WhseItemTrackingLine.INSERT;
           UNTIL WhseItemEntryRelation.NEXT = 0;
       END;
@@ -1229,6 +1258,7 @@
           WhseItemTrackingLine."Qty. to Handle (Base)" := WhseItemTrackingLine."Quantity (Base)";
           WhseItemTrackingLine."Qty. to Handle" := -SourceReservEntry.Quantity;
         END;
+      OnBeforeCreateWhseItemTrkgForResEntry(WhseItemTrackingLine,SourceReservEntry,WhseWkshLine);
       WhseItemTrackingLine.INSERT;
     END;
 
@@ -1345,8 +1375,10 @@
         IF WhseItemEntryRelation.FINDSET THEN BEGIN
           WhseItemTrkgLine.SetSourceFilter(SourceType,0,"No.","Line No.",FALSE);
           WhseItemTrkgLine.DELETEALL;
+          WhseItemTrkgLine.INIT;
           WhseItemTrkgLine.SETCURRENTKEY("Serial No.","Lot No.");
           REPEAT
+            OnBeforeInsertWhseItemTrkgLinesLoop(PostedWhseReceiptLine,WhseItemEntryRelation,WhseItemTrkgLine);
             WhseItemTrkgLine.SetTrackingFilterFromRelation(WhseItemEntryRelation);
             ItemLedgEntry.GET(WhseItemEntryRelation."Item Entry No.");
             IF (WhseItemEntryRelation."Lot No." <> WhseItemTrkgLine."Lot No.") OR
@@ -1378,11 +1410,13 @@
               WhseItemTrkgLine."Quantity Handled (Base)" := QtyHandledBase;
               WhseItemTrkgLine."Qty. Registered (Base)" := QtyHandledBase;
               WhseItemTrkgLine.VALIDATE("Quantity (Base)",ItemLedgEntry.Quantity);
+              OnBeforeInsertWhseItemTrkgLines(WhseItemTrkgLine,PostedWhseReceiptLine,WhseItemEntryRelation);
               WhseItemTrkgLine.INSERT;
             END ELSE BEGIN
               WhseItemTrkgLine."Quantity Handled (Base)" += QtyHandledBase;
               WhseItemTrkgLine."Qty. Registered (Base)" += QtyHandledBase;
               WhseItemTrkgLine.VALIDATE("Quantity (Base)",WhseItemTrkgLine."Quantity (Base)" + ItemLedgEntry.Quantity);
+              OnBeforeModifyWhseItemTrkgLines(WhseItemTrkgLine,PostedWhseReceiptLine,WhseItemEntryRelation);
               WhseItemTrkgLine.MODIFY;
             END;
           UNTIL WhseItemEntryRelation.NEXT = 0;
@@ -1681,10 +1715,8 @@
     [External]
     PROCEDURE SynchronizeWhseItemTracking@51(VAR TempTrackingSpecification@1002 : TEMPORARY Record 336;RegPickNo@1007 : Code[20];Deletion@1006 : Boolean);
     VAR
-      SourceSpec@1000 : Record 336;
       ReservEntry@1003 : Record 337;
       RegisteredWhseActLine@1004 : Record 5773;
-      ItemTrackingLines@1001 : Page 6510;
       Qty@1102601000 : Decimal;
       ZeroQtyToHandle@1005 : Boolean;
     BEGIN
@@ -1750,22 +1782,7 @@
           END;
         UNTIL TempTrackingSpecification.NEXT = 0;
 
-      IF TempTrackingSpecification.FINDSET THEN
-        REPEAT
-          TempTrackingSpecification.SetSourceFilter(
-            TempTrackingSpecification."Source Type",TempTrackingSpecification."Source Subtype",
-            TempTrackingSpecification."Source ID",TempTrackingSpecification."Source Ref. No.",FALSE);
-          TempTrackingSpecification.SETRANGE("Source Prod. Order Line",TempTrackingSpecification."Source Prod. Order Line");
-          SourceSpec := TempTrackingSpecification;
-          TempTrackingSpecification.CALCSUMS("Qty. to Handle (Base)");
-          SourceSpec."Quantity (Base)" :=
-            TempTrackingSpecification."Qty. to Handle (Base)" +
-            ABS(ItemTrkgQtyPostedOnSource(SourceSpec));
-          CLEAR(ItemTrackingLines);
-          ItemTrackingLines.SetCalledFromSynchWhseItemTrkg(TRUE);
-          ItemTrackingLines.RegisterItemTrackingLines(SourceSpec,SourceSpec."Creation Date",TempTrackingSpecification);
-          TempTrackingSpecification.ClearSourceFilter;
-        UNTIL TempTrackingSpecification.NEXT = 0;
+      RegisterNewItemTrackingLines(TempTrackingSpecification);
     END;
 
     LOCAL PROCEDURE CheckWhseItemTrkg@40(VAR TempWhseItemTrkgLine@1000 : Record 6550;WhseWkshLine@1002 : Record 7326);
@@ -1773,7 +1790,12 @@
       SourceReservEntry@1001 : Record 337;
       WhseItemTrackingLine@1003 : Record 6550;
       EntryNo@1004 : Integer;
+      Checked@1005 : Boolean;
     BEGIN
+      OnBeforeCheckWhseItemTrkg(TempWhseItemTrkgLine,WhseWkshLine,Checked);
+      IF Checked THEN
+        EXIT;
+
       WITH WhseWkshLine DO BEGIN
         IF WhseItemTrackingLine.FINDLAST THEN
           EntryNo := WhseItemTrackingLine."Entry No.";
@@ -1818,6 +1840,7 @@
                   WhseItemTrackingLine."Qty. to Handle (Base)" := WhseItemTrackingLine."Quantity (Base)";
                 WhseItemTrackingLine."Qty. to Handle" :=
                   ROUND(WhseItemTrackingLine."Qty. to Handle (Base)" / WhseItemTrackingLine."Qty. per Unit of Measure",0.00001);
+                OnBeforeWhseItemTrackingLineInsert(WhseItemTrackingLine);
                 WhseItemTrackingLine.INSERT;
               END;
             END;
@@ -1835,7 +1858,7 @@
     END;
 
     [External]
-    PROCEDURE CopyLotNoInformation@80(LotNoInfo@1000 : Record 6505;NewLotNo@1002 : Code[20]);
+    PROCEDURE CopyLotNoInformation@80(LotNoInfo@1000 : Record 6505;NewLotNo@1002 : Code[50]);
     VAR
       NewLotNoInfo@1001 : Record 6505;
       CommentType@1004 : ' ,Serial No.,Lot No.';
@@ -1860,7 +1883,7 @@
     END;
 
     [External]
-    PROCEDURE CopySerialNoInformation@52(SerialNoInfo@1000 : Record 6504;NewSerialNo@1002 : Code[20]);
+    PROCEDURE CopySerialNoInformation@52(SerialNoInfo@1000 : Record 6504;NewSerialNo@1002 : Code[50]);
     VAR
       NewSerialNoInfo@1001 : Record 6504;
       CommentType@1004 : ' ,Serial No.,Lot No.';
@@ -1884,7 +1907,7 @@
         NewSerialNo);
     END;
 
-    LOCAL PROCEDURE CopyInfoComment@57(InfoType@1000 : ' ,Serial No.,Lot No.';ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];SerialLotNo@1003 : Code[20];NewSerialLotNo@1004 : Code[20]);
+    LOCAL PROCEDURE CopyInfoComment@57(InfoType@1000 : ' ,Serial No.,Lot No.';ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];SerialLotNo@1003 : Code[50];NewSerialLotNo@1004 : Code[50]);
     VAR
       ItemTrackingComment@1005 : Record 6506;
       ItemTrackingComment1@1006 : Record 6506;
@@ -1917,7 +1940,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetLotSNDataSet@60(ItemNo@1000 : Code[20];Variant@1001 : Code[20];LotNo@1002 : Code[20];SerialNo@1006 : Code[20];VAR ItemLedgEntry@1003 : Record 32) : Boolean;
+    LOCAL PROCEDURE GetLotSNDataSet@60(ItemNo@1000 : Code[20];Variant@1001 : Code[20];LotNo@1002 : Code[50];SerialNo@1006 : Code[50];VAR ItemLedgEntry@1003 : Record 32) : Boolean;
     BEGIN
       ItemLedgEntry.RESET;
       ItemLedgEntry.SETCURRENTKEY("Item No.",Open,"Variant Code",Positive,"Lot No.","Serial No.");
@@ -1940,11 +1963,17 @@
     END;
 
     [External]
-    PROCEDURE ExistingExpirationDate@58(ItemNo@1002 : Code[20];Variant@1001 : Code[20];LotNo@1000 : Code[20];SerialNo@1005 : Code[20];TestMultiple@1004 : Boolean;VAR EntriesExist@1007 : Boolean) ExpDate : Date;
+    PROCEDURE ExistingExpirationDate@58(ItemNo@1002 : Code[20];Variant@1001 : Code[20];LotNo@1000 : Code[50];SerialNo@1005 : Code[50];TestMultiple@1004 : Boolean;VAR EntriesExist@1007 : Boolean) ExpDate : Date;
     VAR
       ItemLedgEntry@1003 : Record 32;
       ItemTracingMgt@1008 : Codeunit 6520;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeExistingExpirationDate(ItemNo,Variant,LotNo,SerialNo,TestMultiple,EntriesExist,ExpDate,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT GetLotSNDataSet(ItemNo,Variant,LotNo,SerialNo,ItemLedgEntry) THEN BEGIN
         EntriesExist := FALSE;
         EXIT;
@@ -1962,10 +1991,16 @@
     END;
 
     [External]
-    PROCEDURE ExistingExpirationDateAndQty@20(ItemNo@1002 : Code[20];Variant@1001 : Code[20];LotNo@1000 : Code[20];SerialNo@1005 : Code[20];VAR SumOfEntries@1007 : Decimal) ExpDate : Date;
+    PROCEDURE ExistingExpirationDateAndQty@20(ItemNo@1002 : Code[20];Variant@1001 : Code[20];LotNo@1000 : Code[50];SerialNo@1005 : Code[50];VAR SumOfEntries@1007 : Decimal) ExpDate : Date;
     VAR
       ItemLedgEntry@1003 : Record 32;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeExistingExpirationDateAndQty(ItemNo,Variant,LotNo,SerialNo,SumOfEntries,ExpDate,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SumOfEntries := 0;
       IF NOT GetLotSNDataSet(ItemNo,Variant,LotNo,SerialNo,ItemLedgEntry) THEN
         EXIT;
@@ -1978,7 +2013,7 @@
     END;
 
     [External]
-    PROCEDURE ExistingWarrantyDate@1002(ItemNo@1002 : Code[20];Variant@1001 : Code[20];LotNo@1000 : Code[20];SerialNo@1005 : Code[20];VAR EntriesExist@1007 : Boolean) WarDate : Date;
+    PROCEDURE ExistingWarrantyDate@1002(ItemNo@1002 : Code[20];Variant@1001 : Code[20];LotNo@1000 : Code[50];SerialNo@1005 : Code[50];VAR EntriesExist@1007 : Boolean) WarDate : Date;
     VAR
       ItemLedgEntry@1003 : Record 32;
     BEGIN
@@ -1990,11 +2025,17 @@
     END;
 
     [External]
-    PROCEDURE WhseExistingExpirationDate@56(ItemNo@1002 : Code[20];VariantCode@1001 : Code[20];Location@1006 : Record 14;LotNo@1000 : Code[20];SerialNo@1005 : Code[20];VAR EntriesExist@1007 : Boolean) ExpDate : Date;
+    PROCEDURE WhseExistingExpirationDate@56(ItemNo@1002 : Code[20];VariantCode@1001 : Code[20];Location@1006 : Record 14;LotNo@1000 : Code[50];SerialNo@1005 : Code[50];VAR EntriesExist@1007 : Boolean) ExpDate : Date;
     VAR
       WhseEntry@1003 : Record 7312;
       SumOfEntries@1009 : Decimal;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeWhseExistingExpirationDate(ItemNo,VariantCode,Location,LotNo,SerialNo,EntriesExist,ExpDate,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ExpDate := 0D;
       SumOfEntries := 0;
 
@@ -2027,7 +2068,7 @@
       EntriesExist := SumOfEntries < 0;
     END;
 
-    LOCAL PROCEDURE WhseExistingWarrantyDate@94(ItemNo@1000 : Code[20];VariantCode@1001 : Code[20];Location@1002 : Record 14;LotNo@1003 : Code[20];SerialNo@1004 : Code[20];VAR EntriesExist@1005 : Boolean) WarDate : Date;
+    LOCAL PROCEDURE WhseExistingWarrantyDate@94(ItemNo@1000 : Code[20];VariantCode@1001 : Code[20];Location@1002 : Record 14;LotNo@1003 : Code[50];SerialNo@1004 : Code[50];VAR EntriesExist@1005 : Boolean) WarDate : Date;
     VAR
       WhseEntry@1006 : Record 7312;
       SumOfEntries@1007 : Decimal;
@@ -2065,7 +2106,7 @@
     END;
 
     [External]
-    PROCEDURE GetWhseExpirationDate@73(ItemNo@1002 : Code[20];VariantCode@1001 : Code[20];Location@1006 : Record 14;LotNo@1000 : Code[20];SerialNo@1005 : Code[20];VAR ExpDate@1003 : Date) : Boolean;
+    PROCEDURE GetWhseExpirationDate@73(ItemNo@1002 : Code[20];VariantCode@1001 : Code[20];Location@1006 : Record 14;LotNo@1000 : Code[50];SerialNo@1005 : Code[50];VAR ExpDate@1003 : Date) : Boolean;
     VAR
       EntriesExist@1004 : Boolean;
     BEGIN
@@ -2082,7 +2123,7 @@
     END;
 
     [External]
-    PROCEDURE GetWhseWarrantyDate@97(ItemNo@1000 : Code[20];VariantCode@1001 : Code[20];Location@1002 : Record 14;LotNo@1003 : Code[20];SerialNo@1004 : Code[20];VAR Wardate@1005 : Date) : Boolean;
+    PROCEDURE GetWhseWarrantyDate@97(ItemNo@1000 : Code[20];VariantCode@1001 : Code[20];Location@1002 : Record 14;LotNo@1003 : Code[50];SerialNo@1004 : Code[50];VAR Wardate@1005 : Date) : Boolean;
     VAR
       EntriesExist@1006 : Boolean;
     BEGIN
@@ -2142,7 +2183,7 @@
     END;
 
     [External]
-    PROCEDURE ItemTrackingOption@66(LotNo@1000 : Code[20];SerialNo@1001 : Code[20]) OptionValue : Integer;
+    PROCEDURE ItemTrackingOption@66(LotNo@1000 : Code[50];SerialNo@1001 : Code[50]) OptionValue : Integer;
     BEGIN
       IF LotNo <> '' THEN
         OptionValue := 1;
@@ -2367,10 +2408,7 @@
           REPEAT
             IF TrackingExists THEN BEGIN
               TempReservEntry."Entry No." += 1;
-              IF SignFactor > 0 THEN
-                TempReservEntry.Positive := TRUE
-              ELSE
-                TempReservEntry.Positive := FALSE;
+              TempReservEntry.Positive := SignFactor > 0;
               TempReservEntry."Item No." := "Item No.";
               TempReservEntry."Location Code" := "Location Code";
               TempReservEntry.Description := Description;
@@ -2381,6 +2419,7 @@
               TempReservEntry."Qty. to Invoice (Base)" := "Qty. to Handle (Base)" * SignFactor;
               TempReservEntry."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
               TempReservEntry.CopyTrackingFromWhseActivLine(WhseActivLine);
+              OnSyncActivItemTrkgOnBeforeInsertTempReservEntry(TempReservEntry,WhseActivLine);
               TempReservEntry.INSERT;
 
               IF NOT IsBindingOrderToOrder THEN BEGIN
@@ -2397,57 +2436,87 @@
       END;
 
       SumUpItemTracking(TempReservEntry,TempTrackingSpec,FALSE,TRUE);
-      // Item Tracking cannot be changed on transfer receipt and on binding order-to-order
-      IF NOT IsTransferReceipt AND NOT IsBindingOrderToOrder THEN
-        SynchronizeItemTracking2(TempReservEntry,ToRowID,'');
-      ReservEntry.SetPointer(ToRowID);
-      ReservEntry.SetPointerFilter;
 
-      IF IsTransferReceipt THEN
-        ReservEntry.SETRANGE("Source Ref. No.");
-
-      IF ReservEntry.FINDSET THEN
+      IF TempTrackingSpec.FINDSET THEN
         REPEAT
-          TempTrackingSpec.SetTrackingFilterFromReservEntry(ReservEntry);
-          IF TempTrackingSpec.FINDFIRST THEN BEGIN
-            IF ABS(TempTrackingSpec."Qty. to Handle (Base)") > ABS(ReservEntry."Quantity (Base)") THEN
-              ReservEntry.VALIDATE("Qty. to Handle (Base)",ReservEntry."Quantity (Base)")
-            ELSE
-              ReservEntry.VALIDATE("Qty. to Handle (Base)",TempTrackingSpec."Qty. to Handle (Base)");
+          ReservEntry.SetSourceFilter(
+            TempTrackingSpec."Source Type",TempTrackingSpec."Source Subtype",
+            TempTrackingSpec."Source ID",TempTrackingSpec."Source Ref. No.",TRUE);
+          ReservEntry.SetSourceFilter2('',TempTrackingSpec."Source Prod. Order Line");
+          ReservEntry.SetTrackingFilterFromSpec(TempTrackingSpec);
+          IF IsTransferReceipt THEN
+            ReservEntry.SETRANGE("Source Ref. No.");
+          IF ReservEntry.FINDSET THEN BEGIN
+            REPEAT
+              IF ABS(TempTrackingSpec."Qty. to Handle (Base)") > ABS(ReservEntry."Quantity (Base)") THEN
+                ReservEntry.VALIDATE("Qty. to Handle (Base)",ReservEntry."Quantity (Base)")
+              ELSE
+                ReservEntry.VALIDATE("Qty. to Handle (Base)",TempTrackingSpec."Qty. to Handle (Base)");
 
-            IF ABS(TempTrackingSpec."Qty. to Invoice (Base)") > ABS(ReservEntry."Quantity (Base)") THEN
-              ReservEntry.VALIDATE("Qty. to Invoice (Base)",ReservEntry."Quantity (Base)")
-            ELSE
-              ReservEntry.VALIDATE("Qty. to Invoice (Base)",TempTrackingSpec."Qty. to Invoice (Base)");
+              IF ABS(TempTrackingSpec."Qty. to Invoice (Base)") > ABS(ReservEntry."Quantity (Base)") THEN
+                ReservEntry.VALIDATE("Qty. to Invoice (Base)",ReservEntry."Quantity (Base)")
+              ELSE
+                ReservEntry.VALIDATE("Qty. to Invoice (Base)",TempTrackingSpec."Qty. to Invoice (Base)");
 
-            TempTrackingSpec."Qty. to Handle (Base)" -= ReservEntry."Qty. to Handle (Base)";
-            TempTrackingSpec."Qty. to Invoice (Base)" -= ReservEntry."Qty. to Invoice (Base)";
-            TempTrackingSpec.MODIFY;
+              TempTrackingSpec."Qty. to Handle (Base)" -= ReservEntry."Qty. to Handle (Base)";
+              TempTrackingSpec."Qty. to Invoice (Base)" -= ReservEntry."Qty. to Invoice (Base)";
+              TempTrackingSpec.MODIFY;
 
-            WITH WhseActivLine DO BEGIN
-              RESET;
-              SetSourceFilter("Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",TRUE);
-              SetTrackingFilter(ReservEntry."Serial No.",ReservEntry."Lot No.");
-              IF FINDFIRST THEN
-                ReservEntry."Expiration Date" := "Expiration Date";
-            END;
+              WITH WhseActivLine DO BEGIN
+                RESET;
+                SetSourceFilter("Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",TRUE);
+                SetTrackingFilter(ReservEntry."Serial No.",ReservEntry."Lot No.");
+                IF FINDFIRST THEN
+                  ReservEntry."Expiration Date" := "Expiration Date";
+              END;
 
-            ReservEntry.MODIFY;
-
-            IF IsReservedFromTransferShipment(ReservEntry) THEN
-              UpdateItemTrackingInTransferReceipt(ReservEntry);
-          END ELSE
-            IF IsTransferReceipt THEN BEGIN
-              ReservEntry.VALIDATE("Qty. to Handle (Base)",0);
-              ReservEntry.VALIDATE("Qty. to Invoice (Base)",0);
               ReservEntry.MODIFY;
-            END;
-        UNTIL ReservEntry.NEXT = 0;
 
-      TempTrackingSpec.RESET;
-      TempTrackingSpec.CALCSUMS("Qty. to Handle (Base)","Qty. to Invoice (Base)");
-      IF (TempTrackingSpec."Qty. to Handle (Base)" <> 0) OR (TempTrackingSpec."Qty. to Invoice (Base)" <> 0) THEN
-        ERROR(Text002);
+              IF IsReservedFromTransferShipment(ReservEntry) THEN
+                UpdateItemTrackingInTransferReceipt(ReservEntry);
+            UNTIL ReservEntry.NEXT = 0;
+
+            IF (TempTrackingSpec."Qty. to Handle (Base)" = 0) AND (TempTrackingSpec."Qty. to Invoice (Base)" = 0) THEN
+              TempTrackingSpec.DELETE
+            ELSE
+              ERROR(CannotMatchItemTrackingErr);
+          END;
+        UNTIL TempTrackingSpec.NEXT = 0;
+
+      IF TempTrackingSpec.FINDSET THEN
+        REPEAT
+          TempTrackingSpec."Quantity (Base)" := ABS(TempTrackingSpec."Qty. to Handle (Base)");
+          TempTrackingSpec."Qty. to Handle (Base)" := ABS(TempTrackingSpec."Qty. to Handle (Base)");
+          TempTrackingSpec."Qty. to Invoice (Base)" := ABS(TempTrackingSpec."Qty. to Invoice (Base)");
+          TempTrackingSpec.MODIFY;
+        UNTIL TempTrackingSpec.NEXT = 0;
+
+      RegisterNewItemTrackingLines(TempTrackingSpec);
+    END;
+
+    LOCAL PROCEDURE RegisterNewItemTrackingLines@123(VAR TempTrackingSpec@1000 : TEMPORARY Record 336);
+    VAR
+      TrackingSpec@1001 : Record 336;
+      ItemTrackingLines@1002 : Page 6510;
+    BEGIN
+      IF TempTrackingSpec.FINDSET THEN
+        REPEAT
+          TempTrackingSpec.SetSourceFilter(
+            TempTrackingSpec."Source Type",TempTrackingSpec."Source Subtype",
+            TempTrackingSpec."Source ID",TempTrackingSpec."Source Ref. No.",FALSE);
+          TempTrackingSpec.SETRANGE("Source Prod. Order Line",TempTrackingSpec."Source Prod. Order Line");
+
+          TrackingSpec := TempTrackingSpec;
+          TempTrackingSpec.CALCSUMS("Qty. to Handle (Base)");
+
+          TrackingSpec."Quantity (Base)" :=
+            TempTrackingSpec."Qty. to Handle (Base)" + ABS(ItemTrkgQtyPostedOnSource(TrackingSpec));
+
+          CLEAR(ItemTrackingLines);
+          ItemTrackingLines.SetCalledFromSynchWhseItemTrkg(TRUE);
+          ItemTrackingLines.RegisterItemTrackingLines(TrackingSpec,TrackingSpec."Creation Date",TempTrackingSpec);
+          TempTrackingSpec.ClearSourceFilter;
+        UNTIL TempTrackingSpec.NEXT = 0;
     END;
 
     LOCAL PROCEDURE WhseActivitySignFactor@111(WhseActivityLine@1102601000 : Record 5767) : Integer;
@@ -2469,6 +2538,8 @@
       ItemLedgEntry@1002 : Record 32;
       ItemApplnEntry@1001 : Record 339;
     BEGIN
+      OnBeforeRetrieveAppliedExpirationDate(TempItemLedgEntry);
+
       WITH TempItemLedgEntry DO BEGIN
         IF Positive THEN
           EXIT;
@@ -2482,6 +2553,8 @@
           "Expiration Date" := ItemLedgEntry."Expiration Date";
         END;
       END;
+
+      OnAfterRetrieveAppliedExpirationDate(TempItemLedgEntry,ItemApplnEntry);
     END;
 
     LOCAL PROCEDURE ItemTrkgQtyPostedOnSource@78(SourceTrackingSpec@1001 : Record 336) Qty : Decimal;
@@ -2689,7 +2762,7 @@
     END;
 
     [External]
-    PROCEDURE WhseItemTrkgLineExists@109(SourceId@1000 : Code[20];SourceType@1001 : Integer;SourceSubtype@1002 : Integer;SourceBatchName@1003 : Code[10];SourceProdOrderLine@1004 : Integer;SourceRefNo@1005 : Integer;LocationCode@1006 : Code[10];SerialNo@1007 : Code[20];LotNo@1008 : Code[20]) : Boolean;
+    PROCEDURE WhseItemTrkgLineExists@109(SourceId@1000 : Code[20];SourceType@1001 : Integer;SourceSubtype@1002 : Integer;SourceBatchName@1003 : Code[10];SourceProdOrderLine@1004 : Integer;SourceRefNo@1005 : Integer;LocationCode@1006 : Code[10];SerialNo@1007 : Code[50];LotNo@1008 : Code[50]) : Boolean;
     VAR
       WhseItemTrkgLine@1009 : Record 6550;
     BEGIN
@@ -2705,7 +2778,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE SetWhseSerialLotNo@113(VAR DestNo@1000 : Code[20];SourceNo@1001 : Code[20];NoRequired@1002 : Boolean);
+    LOCAL PROCEDURE SetWhseSerialLotNo@113(VAR DestNo@1000 : Code[50];SourceNo@1001 : Code[50];NoRequired@1002 : Boolean);
     BEGIN
       IF NoRequired THEN
         DestNo := SourceNo;
@@ -2794,6 +2867,7 @@
         Description := SalesLine.Description;
         OnCopyItemLedgEntryTrkgToDocLine(ItemLedgEntryBuf,ReservEntry);
         UpdateItemTracking;
+        OnBeforeInsertReservEntryForSalesLine(ReservEntry,SalesLine);
         INSERT;
       END;
     END;
@@ -2816,6 +2890,7 @@
           "Appl.-to Item Entry" := ItemLedgEntryBuf."Entry No.";
         Description := PurchaseLine.Description;
         UpdateItemTracking;
+        OnBeforeInsertReservEntryForPurchLine(ReservEntry,PurchaseLine);
         INSERT;
       END;
     END;
@@ -2866,6 +2941,8 @@
         "Creation Date" := WORKDATE;
         "Created By" := USERID;
       END;
+
+      OnAfterInitReservEntry(ReservEntry,ItemLedgEntryBuf);
     END;
 
     [External]
@@ -2893,13 +2970,166 @@
       EXIT((ReservEntry."Source Type" = DATABASE::"Transfer Line") AND (ReservEntry."Source Subtype" = 0));
     END;
 
+    [External]
+    PROCEDURE ItemTrackingExistsOnDocumentLine@100(SourceType@1004 : Integer;SourceSubtype@1003 : Option;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer) : Boolean;
+    VAR
+      TrackingSpecification@1000 : Record 336;
+      ReservEntry@1005 : Record 337;
+    BEGIN
+      TrackingSpecification.SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
+      TrackingSpecification.SetSourceFilter2('',0);
+      TrackingSpecification.SETRANGE(Correction,FALSE);
+      ReservEntry.SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
+      ReservEntry.SetSourceFilter2('',0);
+      ReservEntry.SETFILTER("Item Tracking",'<>%1',ReservEntry."Item Tracking"::None);
+
+      EXIT(NOT TrackingSpecification.ISEMPTY OR NOT ReservEntry.ISEMPTY);
+    END;
+
+    [External]
+    PROCEDURE CalcQtyToHandleForTrackedQtyOnDocumentLine@102(SourceType@1003 : Integer;SourceSubtype@1002 : Option;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer) : Decimal;
+    VAR
+      ReservEntry@1004 : Record 337;
+    BEGIN
+      ReservEntry.SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
+      ReservEntry.SetSourceFilter2('',0);
+      ReservEntry.SETFILTER("Item Tracking",'<>%1',ReservEntry."Item Tracking"::None);
+      ReservEntry.CALCSUMS("Qty. to Handle (Base)");
+      EXIT(ReservEntry."Qty. to Handle (Base)");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRetrieveAppliedExpirationDate@122(VAR TempItemLedgEntry@1000 : TEMPORARY Record 32;ItemApplicationEntry@1001 : Record 339);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckWhseItemTrkg@63(VAR TempWhseItemTrkgLine@1001 : TEMPORARY Record 6550;WhseWkshLine@1000 : Record 7326;VAR Checked@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseItemTrkgForReceipt@84(VAR WhseItemTrackingLine@1001 : Record 6550;WhseWkshLine@1000 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseItemTrkgForResEntry@95(VAR WhseItemTrackingLine@1001 : Record 6550;SourceReservEntry@1002 : Record 337;WhseWkshLine@1000 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeExistingExpirationDate@85(ItemNo@1005 : Code[20];Variant@1004 : Code[20];LotNo@1003 : Code[50];SerialNo@1002 : Code[50];TestMultiple@1001 : Boolean;VAR EntriesExist@1000 : Boolean;VAR ExpDate@1006 : Date;VAR IsHandled@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeExistingExpirationDateAndQty@98(ItemNo@1005 : Code[20];Variant@1004 : Code[20];LotNo@1003 : Code[50];SerialNo@1002 : Code[50];SumOfEntries@1001 : Decimal;VAR ExpDate@1006 : Date;VAR IsHandled@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindTempHandlingSpecification@64(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;ReservEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertReservEntryForPurchLine@67(VAR ReservEntry@1000 : Record 337;PurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertReservEntryForSalesLine@72(VAR ReservEntry@1000 : Record 337;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSplitPostedWhseRcptLine@128(VAR TempPostedWhseRcptLine@1002 : TEMPORARY Record 7319;PostedWhseRcptLine@1001 : Record 7319;WhseItemEntryRelation@1000 : Record 6509);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSplitInternalPutAwayLine@125(VAR TempPostedWhseRcptLine@1000 : TEMPORARY Record 7319;PostedWhseRcptLine@1001 : Record 7319;WhseItemTrackingLine@1002 : Record 6550);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempWhseJnlLine2Insert@82(VAR TempWhseJnlLineTo@1000 : TEMPORARY Record 7311;TempWhseJnlLineFrom@1001 : TEMPORARY Record 7311;VAR TempSplitTrackingSpec@1002 : TEMPORARY Record 336;TransferTo@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseExistingExpirationDate@96(ItemNo@1005 : Code[20];Variant@1004 : Code[20];Location@1008 : Record 14;LotNo@1003 : Code[50];SerialNo@1002 : Code[50];VAR EntriesExist@1000 : Boolean;VAR ExpDate@1006 : Date;VAR IsHandled@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseItemTrackingLineInsert@129(VAR WhseItemTrackingLine@1000 : Record 6550);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSyncActivItemTrkgOnBeforeInsertTempReservEntry@131(VAR TempReservEntry@1000 : TEMPORARY Record 337;WhseActivLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertWhseItemTrkgLines@101(VAR WhseItemTrkgLine@1001 : Record 6550;PostedWhseReceiptLine@1002 : Record 7319;WhseItemEntryRelation@1000 : Record 6509);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyWhseItemTrkgLines@107(VAR WhseItemTrkgLine@1001 : Record 6550;PostedWhseReceiptLine@1002 : Record 7319;WhseItemEntryRelation@1000 : Record 6509);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRetrieveAppliedExpirationDate@120(VAR TempItemLedgEntry@1000 : TEMPORARY Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertWhseItemTrkgLinesLoop@126(VAR PostedWhseReceiptLine@1000 : Record 7319;VAR WhseItemEntryRelation@1001 : Record 6509;VAR WhseItemTrackingLine@1002 : Record 6550);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnCopyItemLedgEntryTrkgToDocLine@62(VAR ItemLedgerEntry@1000 : Record 32;VAR ReservationEntry@1001 : Record 337);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterReserveEntryFilter@63(ItemJournalLine@1000 : Record 83;VAR ReservationEntry@1001 : Record 337);
+    LOCAL PROCEDURE OnIsOrderNetworkEntity@65(Type@1000 : Integer;Subtype@1001 : Integer;VAR IsNetworkEntity@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitReservEntry@119(VAR ReservEntry@1000 : Record 337;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReserveEntryFilter@69(ItemJournalLine@1000 : Record 83;VAR ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRetrieveItemTrackingFromReservEntryFilter@68(VAR ReservEntry@1000 : Record 337;ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSplitWhseJnlLine@83(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311;VAR TempWhseJnlLine2@1001 : TEMPORARY Record 7311);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSplitPostedWhseReceiptLine@103(PostedWhseRcptLine@1001 : Record 7319;VAR TempPostedWhseRcptLine@1000 : TEMPORARY Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTempPostedWhseRcptLineSetFilters@118(VAR PostedWhseReceiptLine@1000 : Record 7319;ItemLedgerEntry@1001 : Record 32;WhseItemEntryRelation@1002 : Record 6509);
     BEGIN
     END;
 

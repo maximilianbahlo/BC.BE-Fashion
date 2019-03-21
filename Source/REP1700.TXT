@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sachkontenabgrenzung - Zusammenfassung;
                ENU=G/L Deferral Summary];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   PostedDeferralFilter := "Posted Deferral Header".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -184,7 +186,7 @@
                              ENU=New Page per G/L Acc.];
                   ToolTipML=[DEU=Gibt an, ob Sachkontoinformationen jeweils auf einer neuen Seite gedruckt werden, wenn Sie für den Bericht zwei oder mehr Sachkonten ausgewählt haben.;
                              ENU=Specifies if each G/L account information is printed on a new page if you have chosen two or more G/L accounts to be included in the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintOnlyOnePerPage }
 
       { 5   ;2   ;Field     ;
@@ -193,7 +195,7 @@
                              ENU=Balance as of:];
                   ToolTipML=[DEU=Gibt das Enddatum an, für das der Saldo berechnet wird.;
                              ENU=Specifies the end date that the balance is calculated on.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=BalanceAsOfDateFilter }
 
     }

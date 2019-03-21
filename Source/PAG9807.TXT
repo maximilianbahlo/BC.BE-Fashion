@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -158,6 +158,26 @@
                                  HasExchangeIdentifier := FALSE;
                                END;
                                 }
+      { 39      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Berechtigungen;
+                                 ENU=Permissions] }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=Effektive Berechtigungen;
+                                 ENU=Effective Permissions];
+                      ToolTipML=[DEU=Zeigen Sie die tatsächlichen Benutzerberechtigungen für alle Objekte pro zugewiesenem Berechtigungssatz an, und bearbeiten Sie die Berechtigungen in Berechtigungssätzen vom Typ "Benutzerdefiniert".;
+                                 ENU=View this user's actual permissions for all objects per assigned permission set, and edit the user's permissions in permission sets of type User-Defined.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Permission;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 EffectivePermissionsMgt@1000 : Codeunit 9852;
+                               BEGIN
+                                 EffectivePermissionsMgt.OpenPageForUser("User Security ID");
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -176,7 +196,7 @@
                            ENU=User Security ID];
                 ToolTipML=[DEU=Gibt eine ID an, mit der der Benutzer eindeutig identifiziert wird. Dieser Wert wird automatisch erzeugt und sollte nicht geändert werden.;
                            ENU=Specifies an ID that uniquely identifies the user. This value is generated automatically and should not be changed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User Security ID";
                 Visible=FALSE }
 
@@ -236,7 +256,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Windows-Sicherheitskennung des Benutzers an. Dies ist nur für die Windows-Authentifizierung relevant.;
                            ENU=Specifies the Windows Security ID of the user. This is only relevant for Windows authentication.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Windows Security ID";
                 Visible=FALSE }
 
@@ -272,7 +292,7 @@
                            END;
 
                 OnAssistEdit=VAR
-                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
+                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
                                result@1001 : Text;
                              BEGIN
                                DSOP := DSOP.DSObjectPickerWrapper;
@@ -312,8 +332,8 @@
 
     { 15  ;1   ;Group     ;
                 Name=NAV Password Authentication;
-                CaptionML=[DEU=Microsoft Dynamics NAV-Kennwortauthentifizierung;
-                           ENU=Microsoft Dynamics NAV Password Authentication];
+                CaptionML=[DEU=Business Central-Kennwortauthentifizierung;
+                           ENU=Business Central Password Authentication];
                 Visible=NOT SoftwareAsAService;
                 GroupType=Group }
 
@@ -351,8 +371,8 @@
                 AssistEdit=Yes;
                 CaptionML=[DEU=Webdienst-Zugriffsschlüssel;
                            ENU=Web Service Access Key];
-                ToolTipML=[DEU=Gibt einen generierten Schlüssel an, der von Dynamics NAV-Webdienstanwendungen zum Authentifizieren von Dynamics NAV-Diensten verwendet werden kann. Wählen Sie die Schaltfläche "AssistEdit", um einen Schlüssel zu generieren.;
-                           ENU=Specifies a generated key that Dynamics NAV web service applications can use to authenticate to Dynamics NAV services. Choose the AssistEdit button to generate a key.];
+                ToolTipML=[DEU=Gibt einen generierten Schlüssel an, der von Dynamics 365-Webdienstanwendungen zum Authentifizieren von Dynamics 365-Diensten verwendet werden kann. Wählen Sie die Schaltfläche "AssistEdit", um einen Schlüssel zu generieren.;
+                           ENU=Specifies a generated key that Dynamics 365 web service applications can use to authenticate to Dynamics 365 services. Choose the AssistEdit button to generate a key.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=WebServiceID;
                 Editable=FALSE;
@@ -395,15 +415,18 @@
                 Name=ApplicationID;
                 CaptionML=[DEU=Ausgleichs-ID;
                            ENU=Application ID];
-                ToolTipML=[DEU=Gibt die Client-ID der Microsoft Azure Active Directory-Anwendung an, wenn Webdienstaufrufe authentifiziert werden. Dieses Feld ist nur relevant, wenn der Dynamics NAV-Benutzer für Webdienste verwendet wird.;
-                           ENU=Specifies the client ID of the Microsoft Azure Active Directory application when authenticating web-service calls. This field is only relevant when the Dynamics NAV user is used for web services.];
+                ToolTipML=[DEU=Gibt die Client-ID der Microsoft Azure Active Directory-Anwendung an, wenn Webdienstaufrufe authentifiziert werden. Dieses Feld ist nur relevant, wenn der Business Central-Benutzer für Webdienste verwendet wird.;
+                           ENU=Specifies the client ID of the Microsoft Azure Active Directory application when authenticating web-service calls. This field is only relevant when the Business Central user is used for web services.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ApplicationID;
-                OnValidate=BEGIN
+                Visible=NOT SoftwareAsAService;
+                OnValidate=VAR
+                             ZeroGUID@1000 : GUID;
+                           BEGIN
                              IF ApplicationID = '' THEN
-                               CLEAR("Application ID")
+                               VALIDATE("Application ID",ZeroGUID)
                              ELSE
-                               "Application ID" := ApplicationID
+                               VALIDATE("Application ID",ApplicationID);
                            END;
                             }
 
@@ -411,8 +434,8 @@
                 Name=MappedToExchangeIdentifier;
                 CaptionML=[DEU=Zu Exchange-Bezeichner zugeordnet;
                            ENU=Mapped To Exchange Identifier];
-                ToolTipML=[DEU=Gibt an, ob der Benutzer einem Microsoft Exchange-Bezeichner zugeordnet ist, mit dem der Benutzer ohne Anmeldung aus Exchange-Anwendungen (z. B. Outlook) auf Dynamics NAV zugreifen kann.;
-                           ENU=Specifies whether the user is mapped to a Microsoft Exchange identifier, which enables the user to access Dynamics NAV from Exchange applications (such as Outlook) without having to sign-in.];
+                ToolTipML=[DEU=Gibt an, ob der Benutzer einem Microsoft Exchange-Bezeichner zugeordnet ist, mit dem der Benutzer ohne Anmeldung aus Exchange-Anwendungen (z. B. Outlook) auf Business Central zugreifen kann.;
+                           ENU=Specifies whether the user is mapped to a Microsoft Exchange identifier, which enables the user to access Business Central from Exchange applications (such as Outlook) without having to sign-in.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=HasExchangeIdentifier;
                 Editable=FALSE;

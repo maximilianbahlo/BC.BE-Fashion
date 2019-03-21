@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,10 +49,10 @@
                       ActionContainerType=NewDocumentItems }
       { 8       ;1   ;Action    ;
                       Name=CreateFromCRM;
-                      CaptionML=[DEU=Verkäufer in Dynamics NAV erstellen;
-                                 ENU=Create Salesperson in Dynamics NAV];
-                      ToolTipML=[DEU=Den Dynamics 365 for Sales-Benutzer als Verkäufer in Dynamics NAV erstellen.;
-                                 ENU=Create the Dynamics 365 for Sales user as a salesperson in Dynamics NAV.];
+                      CaptionML=[DEU=Verkäufer in Business Central erstellen;
+                                 ENU=Create Salesperson in Business Central];
+                      ToolTipML=[DEU=Den Dynamics 365 for Sales-Benutzer als Verkäufer in Business Central erstellen.;
+                                 ENU=Create the Dynamics 365 for Sales user as a salesperson in Business Central.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Visible=ShowCouplingControls;
@@ -72,8 +72,8 @@
                       Name=Couple;
                       CaptionML=[DEU=Koppeln;
                                  ENU=Couple];
-                      ToolTipML=[DEU=Verknüpfen Sie den Benutzer in Dynamics 365 for Sales mit einem Dynamics NAV-Benutzer.;
-                                 ENU=Link the user in Dynamics 365 for Sales to a user in Dynamics NAV.];
+                      ToolTipML=[DEU=Verknüpft den Benutzer in Dynamics 365 for Sales mit einem Business Edition-Benutzer.;
+                                 ENU=Link the user in Dynamics 365 for Sales to a user in Business Central.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Visible=ShowCouplingControls;
@@ -151,8 +151,8 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics 365 gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics 365.];
                 OptionCaptionML=[DEU=Ja,Nein,Aktuell;
                                  ENU=Yes,No,Current];
                 ApplicationArea=#Suite;

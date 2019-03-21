@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lagerplatzumlagerungsvorschlag;
-               ENU=Movement Worksheet];
+    CaptionML=[DEU=Lagerplatzumlag.-Vorschläge;
+               ENU=Movement Worksheets];
+    ApplicationArea=#Warehouse;
     SaveValues=Yes;
     SourceTable=Table7326;
     DelayedInsert=Yes;
     SourceTableView=SORTING(Worksheet Template Name,Name,Location Code,Sorting Sequence No.);
     DataCaptionFields=Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  WhseWkshSelected@1000 : Boolean;
@@ -91,7 +93,7 @@
                                  ENU=Card];
                       ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
                                  ENU=View or change detailed information about the record on the document or journal line.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
                       Image=EditLines }
@@ -115,7 +117,7 @@
                                  ENU=Ledger E&ntries];
                       ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
                                  ENU=View the history of transactions that have been posted for the selected record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 38;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -322,7 +324,7 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 

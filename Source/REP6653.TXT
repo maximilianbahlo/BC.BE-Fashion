@@ -2,15 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sammelgutschrift für Rekl.;
                ENU=Combine Return Receipts];
+    ApplicationArea=#SalesReturnOrder,#PurchReturnOrder;
     ProcessingOnly=Yes;
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -32,6 +34,8 @@
                                  Text003 +
                                  Text004 +
                                  Text005);
+
+                               OnAfterSalesOrderHeaderOnPreDataItem(SalesOrderHeader);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -79,10 +83,7 @@
                                     IF "Bill-to Customer No." <> Cust."No." THEN
                                       Cust.GET("Bill-to Customer No.");
                                     IF Cust.Blocked <> Cust.Blocked::All THEN BEGIN
-                                      IF (SalesOrderHeader."Bill-to Customer No." <> SalesHeader."Bill-to Customer No.") OR
-                                         (SalesOrderHeader."Currency Code" <> SalesHeader."Currency Code") OR
-                                         (SalesOrderHeader."Dimension Set ID" <> SalesHeader."Dimension Set ID")
-                                      THEN BEGIN
+                                      IF ShouldFinalizeSalesInvHeader(SalesOrderHeader,SalesHeader) THEN BEGIN
                                         IF SalesHeader."No." <> '' THEN
                                           FinalizeSalesInvHeader;
                                         InsertSalesInvHeader;
@@ -231,6 +232,7 @@
         "Shortcut Dimension 1 Code" := SalesOrderHeader."Shortcut Dimension 1 Code";
         "Shortcut Dimension 2 Code" := SalesOrderHeader."Shortcut Dimension 2 Code";
         "Dimension Set ID" := SalesOrderHeader."Dimension Set ID";
+        OnBeforeSalesCrMemoHeaderModify(SalesHeader,SalesOrderHeader);
         MODIFY;
         COMMIT;
       END;
@@ -242,6 +244,32 @@
       DocDateReq := NewDocumentDate;
       CalcInvDisc := NewCalcInvDisc;
       PostInv := NewPostCreditMemo;
+    END;
+
+    LOCAL PROCEDURE ShouldFinalizeSalesInvHeader@12(SalesOrderHeader@1000 : Record 36;SalesHeader@1001 : Record 36) Finalize : Boolean;
+    BEGIN
+      Finalize :=
+        (SalesOrderHeader."Bill-to Customer No." <> SalesHeader."Bill-to Customer No.") OR
+        (SalesOrderHeader."Currency Code" <> SalesHeader."Currency Code") OR
+        (SalesOrderHeader."Dimension Set ID" <> SalesHeader."Dimension Set ID");
+
+      OnAfterShouldFinalizeSalesInvHeader(SalesOrderHeader,SalesHeader,Finalize);
+      EXIT(Finalize);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesOrderHeaderOnPreDataItem@3(VAR SalesOrderHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterShouldFinalizeSalesInvHeader@11(VAR SalesOrderHeader@1000 : Record 36;SalesHeader@1001 : Record 36;Finalize@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesCrMemoHeaderModify@5(VAR SalesHeader@1000 : Record 36;SalesOrderHeader@1001 : Record 36);
+    BEGIN
     END;
 
     BEGIN

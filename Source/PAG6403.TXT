@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -933,7 +933,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=Variant Code;
                            ENU=Variant Code];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 117 ;2   ;Field     ;
@@ -1155,8 +1155,8 @@
     { 144 ;2   ;Field     ;
                 Name=nonstock;
                 CaptionML=[@@@={Locked};
-                           DEU=Nonstock;
-                           ENU=Nonstock];
+                           DEU=Catalog;
+                           ENU=Catalog];
                 ApplicationArea=#All;
                 SourceExpr=Nonstock }
 
@@ -1167,14 +1167,6 @@
                            ENU=Purchasing Code];
                 ApplicationArea=#All;
                 SourceExpr="Purchasing Code" }
-
-    { 146 ;2   ;Field     ;
-                Name=productGroupCode;
-                CaptionML=[@@@={Locked};
-                           DEU=Product Group Code;
-                           ENU=Product Group Code];
-                ApplicationArea=#All;
-                SourceExpr="Product Group Code" }
 
     { 147 ;2   ;Field     ;
                 Name=specialOrder;

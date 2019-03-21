@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -157,17 +157,17 @@
                 SourceExpr="Posting Date" }
 
     { 24  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 26  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 28  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
@@ -185,17 +185,17 @@
                 ShowCaption=No }
 
     { 25  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 27  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 29  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
@@ -210,6 +210,7 @@
       Vend@1004 : Record 23;
       BankAcc@1005 : Record 270;
       CompanyInfo@1006 : Record 79;
+      Employee@1015 : Record 5200;
       CheckReport@1007 : Report 1401;
       FormatAddr@1008 : Codeunit 365;
       CheckToAddr@1009 : ARRAY [8] OF Text[50];
@@ -287,6 +288,11 @@
           END;
         GenJnlLine."Account Type"::"Fixed Asset":
           GenJnlLine.FIELDERROR("Account Type");
+        GenJnlLine."Account Type"::Employee:
+          BEGIN
+            Employee.GET(GenJnlLine."Account No.");
+            FormatAddr.Employee(CheckToAddr,Employee);
+          END;
       END;
     END;
 

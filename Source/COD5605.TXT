@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
         EntryAmounts[3] := -"Acquisition Cost";
         EntryAmounts[4] := -Depreciation;
         EntryAmounts[9] := -"Salvage Value";
-
+        OnCalcGainLossOnAfterSetEntryAmounts(FANo,DeprBookCode,EntryAmounts);
         IF DeprBook."Disposal Calculation Method" = DeprBook."Disposal Calculation Method"::Gross THEN
           EntryAmounts[10] := "Book Value";
         GainLoss := "Book Value" + "Proceeds on Disposal";
@@ -126,7 +126,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE GetDisposalType@4(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];ErrorNo@1002 : Integer;VAR DisposalType@1003 : 'FirstDisposal,SecondDisposal,ErrorDisposal,LastErrorDisposal';VAR DisposalMethod@1004 : ' ,Net,Gross';VAR MaxDisposalNo@1005 : Integer;VAR SalesEntryNo@1006 : Integer);
     VAR
       FALedgEntry@1007 : Record 5601;
@@ -268,6 +267,11 @@
         END;
         EXIT("FA Posting Type");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcGainLossOnAfterSetEntryAmounts@9(FANo@1002 : Code[20];DeprBookCode@1001 : Code[10];VAR EntryAmounts@1000 : ARRAY [14] OF Decimal);
+    BEGIN
     END;
 
     BEGIN

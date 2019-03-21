@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
                                  ENU=Cancel Reservation];
                       ToolTipML=[DEU=Storniert den ausgewählten Reservierungsposten.;
                                  ENU=Cancel the selected reservation entry.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Cancel;
                       OnAction=VAR
                                  ReservEntry@1001 : Record 337;
@@ -69,21 +69,21 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Reservierung an.;
                            ENU=Specifies the status of the reservation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reservation Status";
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der in diesem Posten reserviert wurde.;
                            ENU=Specifies the number of the item that has been reserved in this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Item No.";
                 Editable=FALSE }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -91,7 +91,7 @@
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort der Artikel an, die in diesem Posten reserviert wurden.;
                            ENU=Specifies the Location of the items that have been reserved in the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Location Code";
                 Editable=FALSE }
 
@@ -114,7 +114,7 @@
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Lagerzugang der reservierten Artikel erwartet wird.;
                            ENU=Specifies the date on which the reserved items are expected to enter inventory.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Expected Receipt Date";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -122,7 +122,7 @@
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
                            ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Shipment Date";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -130,7 +130,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der im Posten reserviert wurde.;
                            ENU=Specifies the quantity of the item that has been reserved in the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Quantity (Base)";
                 OnValidate=BEGIN
                              ReservEngineMgt.ModifyReservEntry(xRec,"Quantity (Base)",Description,FALSE);
@@ -143,7 +143,7 @@
                            ENU=Reserved For];
                 ToolTipML=[DEU=Gibt an, für welche Zeile oder welchen Posten die Artikel reserviert sind.;
                            ENU=Specifies which line or entry the items are reserved for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservEngineMgt.CreateForText(Rec);
                 Editable=FALSE;
                 OnLookup=BEGIN
@@ -157,7 +157,7 @@
                            ENU=Reserved From];
                 ToolTipML=[DEU=Gibt an, von welcher Zeile oder welchem Posten die Artikel reserviert sind.;
                            ENU=Specifies which line or entry the items are reserved from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservEngineMgt.CreateFromText(Rec);
                 Editable=FALSE;
                 OnLookup=BEGIN
@@ -168,14 +168,14 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Reservierungspostens an.;
                            ENU=Specifies a description of the reservation entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=Description;
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, mit welcher Herkunftsart der Reservierungsposten verknüpft ist.;
                            ENU=Specifies for which source type the reservation entry is related to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Source Type";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -183,7 +183,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, mit welcher Herkunftsunterart der Reservierungsposten verknüpft ist.;
                            ENU=Specifies which source subtype the reservation entry is related to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Source Subtype";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -191,7 +191,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, mit welcher Herkunfts-ID der Reservierungsposten verknüpft ist.;
                            ENU=Specifies which source ID the reservation entry is related to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Source ID";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -199,7 +199,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Buch.-Blattnamen an, wenn der Reservierungsposten mit einer Buch.-Blattzeile oder Bestellvorschlagszeile verknüpft ist.;
                            ENU=Specifies the journal batch name if the reservation entry is related to a journal or requisition line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Source Batch Name";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -207,7 +207,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Referenznummer für die Zeile an, mit der der Reservierungsposten verknüpft ist.;
                            ENU=Specifies a reference number for the line, which the reservation entry is related to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Source Ref. No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -215,14 +215,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Entry No.";
                 Editable=FALSE }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Posten erstellt wurde.;
                            ENU=Specifies the date on which the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Creation Date";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -230,7 +230,7 @@
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, wenn der Bedarfsverursacherposten für die Menge steht, die in einer Belegzeile nach einer Teilbuchung verbleibt.;
                            ENU=Specifies a value when the order tracking entry is for the quantity that remains on a document line after a partial posting.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Transferred from Entry No.";
                 Editable=FALSE }
 
@@ -270,7 +270,8 @@
       LookupReserved(ReservEntry);
     END;
 
-    LOCAL PROCEDURE LookupReserved@1(ReservEntry@1000 : Record 337);
+    [External]
+    PROCEDURE LookupReserved@1(ReservEntry@1000 : Record 337);
     VAR
       SalesLine@1003 : Record 37;
       ReqLine@1004 : Record 246;
@@ -389,11 +390,18 @@
               PAGE.RUNMODAL(0,AssemblyLine);
             END;
         END;
+
+      OnAfterLookupReserved(ReservEntry);
     END;
 
-    LOCAL PROCEDURE QuantityBaseOnAfterValidate@19029188();
+    LOCAL PROCEDURE QuantityBaseOnAfterValidate@2995();
     BEGIN
       CurrPage.UPDATE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLookupReserved@4(VAR ReservEntry@1000 : Record 337);
+    BEGIN
     END;
 
     BEGIN

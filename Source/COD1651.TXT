@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
   {
     VAR
       TempOfficeAdminCredentials@1008 : TEMPORARY Record 1612;
-      PSRunner@1007 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerShellRunner";
+      PSRunner@1007 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerShellRunner";
       PSInitialized@1002 : Boolean;
       AppNotRemovedErr@1019 : TextConst '@@@=A GUID representing the Office add-in.;DEU=Die Anwendung %1 wurde nicht wie erwartet entfernt. Entfernen Sie die Anwendung manuell aus dem Exchange Admin Center.;ENU=The application %1 was not removed as expected. Please remove the application manually from the Exchange Admin Center.';
       AppDoesntExistMsg@1018 : TextConst 'DEU=Die Anwendung wurde nicht in Exchange bereitgestellt.;ENU=The application is not deployed to Exchange.';
@@ -24,7 +24,6 @@
       ConnectionFailureErr@1000 : TextConst '@@@=A URL for an Exchange endpoint that NAV is attempting to connect to.;DEU=Es konnte keine Verbindung mit dem Exchange-Endpunkt auf %1 hergestellt werden. Überprüfen Sie die Verbindungsdetails, und versuchen Sie es noch einmal.;ENU=A connection could not be established to the Exchange endpoint at %1. Please verify connection details and try again.';
 
     [TryFunction]
-    [Internal]
     PROCEDURE InitializePSRunner@3();
     BEGIN
       IF NOT PSInitialized THEN BEGIN
@@ -66,7 +65,6 @@
     END;
 
     [TryFunction]
-    [Internal]
     PROCEDURE ValidateCredentials@5();
     VAR
       ErrorMessage@1000 : Text;
@@ -150,7 +148,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE CreateExchangePSRunner@41(VAR PSRunnerObj@1005 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerShellRunner";VAR OfficeAdminCredentials@1003 : Record 1612;UseKerberos@1004 : Boolean);
+    LOCAL PROCEDURE CreateExchangePSRunner@41(VAR PSRunnerObj@1005 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerShellRunner";VAR OfficeAdminCredentials@1003 : Record 1612;UseKerberos@1004 : Boolean);
     VAR
       NetworkCredential@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.NetworkCredential";
       Uri@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
@@ -175,8 +173,7 @@
     END;
 
     [TryFunction]
-    [Internal]
-    PROCEDURE GetApp@31(AppID@1000 : Text;VAR ReturnObject@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter");
+    PROCEDURE GetApp@31(AppID@1000 : Text;VAR ReturnObject@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter");
     VAR
       Enum@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
     BEGIN
@@ -195,7 +192,6 @@
       END
     END;
 
-    [Internal]
     PROCEDURE RemoveApp@30(AppID@1000 : Text);
     BEGIN
       IF NOT PSInitialized THEN
@@ -210,8 +206,8 @@
     [TryFunction]
     LOCAL PROCEDURE TryRemoveApp@33(AppId@1000 : Text);
     VAR
-      AppObject@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
-      ValidationAppObject@1002 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
+      AppObject@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
+      ValidationAppObject@1002 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
     BEGIN
       // If, for any reason, we cannot connect, re-throw the error
       IF NOT GetApp(AppId,AppObject) THEN
@@ -238,7 +234,6 @@
         ERROR(AppNotRemovedErr,AppId);
     END;
 
-    [Internal]
     PROCEDURE NewApp@24(VAR ManifestBytes@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";DefaultEnabledState@1001 : Text;EnabledState@1002 : Text;ProvisionMode@1003 : Text) : Boolean;
     VAR
       Enum@1007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
@@ -276,7 +271,6 @@
       EXIT(FALSE);
     END;
 
-    [Internal]
     PROCEDURE AddCommand@14(Command@1000 : Text;LocalScope@1001 : Boolean);
     BEGIN
       IF NOT PSInitialized THEN
@@ -285,7 +279,6 @@
       PSRunner.AddCommand(Command,LocalScope);
     END;
 
-    [Internal]
     PROCEDURE AddParameter@15(Name@1000 : Text;Value@1001 : Variant);
     BEGIN
       IF NOT PSInitialized THEN
@@ -294,7 +287,6 @@
       PSRunner.AddParameter(Name,Value);
     END;
 
-    [Internal]
     PROCEDURE AddParameterFlag@28(Name@1000 : Text);
     BEGIN
       IF NOT PSInitialized THEN
@@ -303,7 +295,6 @@
       PSRunner.AddParameter(Name);
     END;
 
-    [Internal]
     PROCEDURE Invoke@17();
     BEGIN
       IF NOT PSInitialized THEN
@@ -312,7 +303,6 @@
       PSRunner.BeginInvoke;
     END;
 
-    [Internal]
     PROCEDURE AwaitCompletion@21();
     BEGIN
       IF NOT PSInitialized THEN
@@ -321,7 +311,6 @@
       PSRunner.Results;
     END;
 
-    [Internal]
     PROCEDURE GetResultEnumerator@26(VAR Enumerator@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator");
     BEGIN
       IF NOT PSInitialized THEN
@@ -330,7 +319,6 @@
       Enumerator := PSRunner.Results.GetEnumerator;
     END;
 
-    [Internal]
     PROCEDURE RemoveRemoteConnectionInformation@27();
     BEGIN
       IF PSInitialized THEN
@@ -355,7 +343,6 @@
         ERROR(GETLASTERRORTEXT);
     END;
 
-    [Internal]
     PROCEDURE ClearLog@10();
     BEGIN
       PSRunner.ClearLog;

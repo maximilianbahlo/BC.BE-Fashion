@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -15,11 +15,9 @@
     ActionList=ACTIONS
     {
       { 1       ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 4       ;1   ;ActionGroup;
-                      CaptionML=[DEU=Neu;
-                                 ENU=New] }
-      { 52      ;2   ;Action    ;
+                      ActionContainerType=NewDocumentItems }
+      { 52      ;1   ;Action    ;
+                      AccessByPermission=TableData 36=IMD;
                       CaptionML=[DEU=Verkaufsangebot;
                                  ENU=Sales Quote];
                       ToolTipML=[DEU=Bietet einem Debitor Artikel oder Dienste an.;
@@ -28,8 +26,9 @@
                       RunObject=Page 41;
                       Image=NewSalesQuote;
                       RunPageMode=Create }
-      { 85      ;2   ;Action    ;
-                      CaptionML=[DEU=Auftrag;
+      { 85      ;1   ;Action    ;
+                      AccessByPermission=TableData 36=IMD;
+                      CaptionML=[DEU=Verkaufsauftrag;
                                  ENU=Sales Order];
                       ToolTipML=[DEU=Einen neuen Auftrag für Artikel oder Dienstleistungen erstellen.;
                                  ENU=Create a new sales order for items or services.];
@@ -37,7 +36,8 @@
                       RunObject=Page 42;
                       Image=NewOrder;
                       RunPageMode=Create }
-      { 2       ;2   ;Action    ;
+      { 2       ;1   ;Action    ;
+                      AccessByPermission=TableData 36=IMD;
                       CaptionML=[DEU=Verkaufsrechnung;
                                  ENU=Sales Invoice];
                       ToolTipML=[DEU=Erstellt eine neue Rechnung für Verkäufe von Artikeln oder Diensten. Rechnungsmengen können nicht teilweise gebucht werden.;
@@ -46,9 +46,10 @@
                       RunObject=Page 43;
                       Image=NewSalesInvoice;
                       RunPageMode=Create }
-      { 5       ;2   ;Action    ;
+      { 5       ;1   ;Action    ;
                       Name=<Page Purchase Order>;
-                      CaptionML=[DEU=Bestellung;
+                      AccessByPermission=TableData 38=IMD;
+                      CaptionML=[DEU=Einkaufsbestellung;
                                  ENU=Purchase Order];
                       ToolTipML=[DEU=Erstellt eine neue Bestellung.;
                                  ENU=Create a new purchase order.];
@@ -56,7 +57,8 @@
                       RunObject=Page 50;
                       Image=NewOrder;
                       RunPageMode=Create }
-      { 32      ;2   ;Action    ;
+      { 32      ;1   ;Action    ;
+                      AccessByPermission=TableData 38=IMD;
                       CaptionML=[DEU=Einkaufsrechnung;
                                  ENU=Purchase Invoice];
                       ToolTipML=[DEU=Einkaufsrechnungen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Rechnungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Einkaufsrechnungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
@@ -65,7 +67,14 @@
                       RunObject=Page 51;
                       Image=NewPurchaseInvoice;
                       RunPageMode=Create }
+      { 140     ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 144     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      Image=New }
       { 100     ;2   ;Action    ;
+                      AccessByPermission=TableData 18=IMD;
                       CaptionML=[DEU=Debitor;
                                  ENU=Customer];
                       ToolTipML=[DEU=Registriert einen neuen Debitor.;
@@ -75,6 +84,7 @@
                       Image=Customer;
                       RunPageMode=Create }
       { 101     ;2   ;Action    ;
+                      AccessByPermission=TableData 23=IMD;
                       CaptionML=[DEU=Kreditor;
                                  ENU=Vendor];
                       ToolTipML=[DEU=Registriert einen neuen Kreditor.;
@@ -86,11 +96,7 @@
       { 89      ;1   ;ActionGroup;
                       CaptionML=[DEU=Zahlungen;
                                  ENU=Payments] }
-      { 88      ;2   ;ActionGroup;
-                      CaptionML=[DEU=Bearbeiten von Zahlungen;
-                                 ENU=Process Payments];
-                      Image=Reconcile }
-      { 87      ;3   ;Action    ;
+      { 87      ;2   ;Action    ;
                       Name=Payment Reconciliation Journals;
                       CaptionML=[DEU=Importierte Zahlungen abstimmen;
                                  ENU=Reconcile Imported Payments];
@@ -99,8 +105,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 9022;
                       Image=ApplyEntries }
-      { 90      ;3   ;Action    ;
+      { 90      ;2   ;Action    ;
                       Name=Import Bank Transactions;
+                      AccessByPermission=TableData 1200=IMD;
                       CaptionML=[DEU=Banktransaktionen importieren...;
                                  ENU=Import Bank Transactions...];
                       ToolTipML=[DEU=Importiert einen Bankenfeed oder eine elektronische Datei mit den zugehörigen Banktransaktionen, um den Prozess zum Abstimmen neuer Zahlungen zu starten.;
@@ -108,14 +115,26 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 9023;
                       Image=Import }
-      { 59      ;3   ;Action    ;
+      { 59      ;2   ;Action    ;
+                      AccessByPermission=TableData 980=IMD;
                       CaptionML=[DEU=Kundenzahlungen registrieren;
                                  ENU=Register Customer Payments];
                       ToolTipML=[DEU=Verarbeitet die Zahlungen Ihrer Debitoren, indem die auf Ihrem Konto eingegangenen Beträge den entsprechenden unbezahlten Verkaufsrechnungen zugeordnet und anschließend die Zahlungen gebucht werden.;
-                                 ENU=Process you customers' payments by matching amounts received on your bank account with the related unpaid sales invoices, and then post the payments.];
+                                 ENU=Process your customer payments by matching amounts received on your bank account with the related unpaid sales invoices, and then post the payments.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 981;
                       Image=Payment }
+      { 88      ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditorenzahlungen erstellen;
+                                 ENU=Create Vendor Payments];
+                      ToolTipML=[DEU=Öffnet Kreditorenposten für alle Kreditoren mit Rechnungen, die noch nicht bezahlt wurden.;
+                                 ENU=Opens vendor ledger entries for all vendors with invoices that have not been paid yet.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 29;
+                      RunPageView=WHERE(Document Type=FILTER(Invoice),
+                                        Remaining Amount=FILTER(<0),
+                                        Applies-to ID=FILTER(''));
+                      Image=SuggestVendorPayments }
       { 97      ;1   ;ActionGroup;
                       CaptionML=[DEU=Berichte;
                                  ENU=Reports] }
@@ -167,94 +186,6 @@
                       PromotedIsBig=Yes;
                       Image=Report;
                       PromotedCategory=Report }
-      { 122     ;2   ;ActionGroup;
-                      CaptionML=[DEU=Excel-Berichte;
-                                 ENU=Excel Reports];
-                      Image=Excel }
-      { 108     ;3   ;Action    ;
-                      Name=ExcelTemplatesBalanceSheet;
-                      CaptionML=[DEU=Bilanz;
-                                 ENU=Balance Sheet];
-                      ToolTipML=[DEU=Anlagen, Verbindlichkeiten und Eigenkapital Ihres Unternehmens anzeigen.;
-                                 ENU=View your company's assets, liabilities, and equity.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 576;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 116     ;3   ;Action    ;
-                      Name=ExcelTemplateIncomeStmt;
-                      CaptionML=[DEU=GuV;
-                                 ENU=Income Statement];
-                      ToolTipML=[DEU=Einnahmen und Ausgaben Ihres Unternehmens anzeigen.;
-                                 ENU=View your company's income and expenses.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 577;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 117     ;3   ;Action    ;
-                      Name=ExcelTemplateCashFlowStmt;
-                      CaptionML=[DEU=Cashflowauszug;
-                                 ENU=Cash Flow Statement];
-                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen in Bilanzkonten und Einnahmen mit Einfluss auf die Bargeldbestände des Unternehmens anzeigt.;
-                                 ENU=Open a spreadsheet that shows how changes in balance sheet accounts and income affect the company's cash holdings.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 578;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 118     ;3   ;Action    ;
-                      Name=ExcelTemplateRetainedEarn;
-                      CaptionML=[DEU=Auszug nicht ausgeschüttete Gewinne;
-                                 ENU=Retained Earnings Statement];
-                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen nicht ausgeschütteter Gewinne, basierend auf Nettoeinnahmen aus anderen Finanzberichten, anzeigt.;
-                                 ENU=Open a spreadsheet that shows changes in retained earnings based on net income from the other financial statements.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 579;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 119     ;3   ;Action    ;
-                      Name=ExcelTemplateTrialBalance;
-                      CaptionML=[DEU=Rohbilanz;
-                                 ENU=Trial Balance];
-                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das eine Rohbilanzzusammenfassung nach Unternehmen anzeigt.;
-                                 ENU=Open a spreadsheet that shows a summary trial balance by account.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 580;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 120     ;3   ;Action    ;
-                      Name=ExcelTemplateAgedAccPay;
-                      CaptionML=[DEU=Kreditor-Saldenrückblick;
-                                 ENU=Aged Accounts Payable];
-                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das eine Liste mit einem Restsaldenrückblick für jeden Kreditor nach Periode anzeigt.;
-                                 ENU=Open a spreadsheet that shows a list of aged remaining balances for each vendor by period.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 581;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 121     ;3   ;Action    ;
-                      Name=ExcelTemplateAgedAccRec;
-                      CaptionML=[DEU=Debitor-Saldenrückblick;
-                                 ENU=Aged Accounts Receivable];
-                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das nach Periode anzeigt, wann Debitorenzahlungen fällig oder überfällig sind.;
-                                 ENU=Open a spreadsheet that shows when customer payments are due or overdue by period.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 582;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
       { 21      ;1   ;ActionGroup;
                       CaptionML=[DEU=Einrichtung;
                                  ENU=Setup];
@@ -264,7 +195,7 @@
                                  ENU=Company Settings];
                       ToolTipML=[DEU=Gibt den Namen und die Adresse sowie die Bankverbindung des Unternehmens ein, die in Ihre Geschäftsbelege eingefügt werden.;
                                  ENU=Enter the company name, address, and bank information that will be inserted on your business documents.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 1;
                       Image=CompanyInformation }
       { 27      ;2   ;Action    ;
@@ -272,7 +203,7 @@
                                  ENU=Assisted Setup];
                       ToolTipML=[DEU=Richtet wichtige Funktionen wie Verkaufssteuer, Senden von Belegen als E-Mail und Genehmigungsworkflow mittels Durchlaufen einiger Seiten als Leitfaden zu den Informationen ein.;
                                  ENU=Set up core functionality such as sales tax, sending documents as email, and approval workflow by running through a few pages that guide you through the information.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 1801;
                       Image=QuestionaireSetup }
       { 49      ;2   ;ActionGroup;
@@ -284,7 +215,7 @@
                                  ENU=Extensions];
                       ToolTipML=[DEU=Installiert Erweiterungen für Funktionen des Systems.;
                                  ENU=Install Extensions for greater functionality of the system.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 2500;
                       Image=NonStockItemSetup }
       { 12      ;3   ;Action    ;
@@ -295,6 +226,96 @@
                       ApplicationArea=#Service;
                       RunObject=Page 1279;
                       Image=ServiceTasks }
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 122     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Excel-Berichte;
+                                 ENU=Excel Reports];
+                      Image=Excel }
+      { 108     ;2   ;Action    ;
+                      Name=ExcelTemplatesBalanceSheet;
+                      CaptionML=[DEU=Bilanz;
+                                 ENU=Balance Sheet];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Anlagen, Verbindlichkeiten und Eigenkapital Ihres Unternehmens auflistet.;
+                                 ENU=Open a spreadsheet that shows your company's assets, liabilities, and equity.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 576;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 116     ;2   ;Action    ;
+                      Name=ExcelTemplateIncomeStmt;
+                      CaptionML=[DEU=GuV;
+                                 ENU=Income Statement];
+                      ToolTipML=[DEU=Ein Arbeitsblatt mit den Einnahmen und Ausgaben Ihres Unternehmens öffnen.;
+                                 ENU=Open a spreadsheet that shows your company's income and expenses.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 577;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 117     ;2   ;Action    ;
+                      Name=ExcelTemplateCashFlowStmt;
+                      CaptionML=[DEU=Cashflowauszug;
+                                 ENU=Cash Flow Statement];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen in Bilanzkonten und Einnahmen mit Einfluss auf die Bargeldbestände des Unternehmens anzeigt.;
+                                 ENU=Open a spreadsheet that shows how changes in balance sheet accounts and income affect the company's cash holdings.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 578;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 118     ;2   ;Action    ;
+                      Name=ExcelTemplateRetainedEarn;
+                      CaptionML=[DEU=Auszug nicht ausgeschüttete Gewinne;
+                                 ENU=Retained Earnings Statement];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen Ihres Unternehmens bei nicht ausgeschütteten Gewinnen, basierend auf Nettoeinnahmen aus anderen Finanzberichten, anzeigt.;
+                                 ENU=Open a spreadsheet that shows your company's changes in retained earnings based on net income from the other financial statements.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 579;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 119     ;2   ;Action    ;
+                      Name=ExcelTemplateTrialBalance;
+                      CaptionML=[DEU=Rohbilanz;
+                                 ENU=Trial Balance];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das eine Rohbilanzzusammenfassung nach Unternehmen anzeigt.;
+                                 ENU=Open a spreadsheet that shows a summary trial balance by account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 580;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 120     ;2   ;Action    ;
+                      Name=ExcelTemplateAgedAccPay;
+                      CaptionML=[DEU=Kreditor-Saldenrückblick;
+                                 ENU=Aged Accounts Payable];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das eine Liste mit einem Restsaldenrückblick für jeden Kreditor nach Periode anzeigt.;
+                                 ENU=Open a spreadsheet that shows a list of aged remaining balances for each vendor by period.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 581;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 121     ;2   ;Action    ;
+                      Name=ExcelTemplateAgedAccRec;
+                      CaptionML=[DEU=Debitor-Saldenrückblick;
+                                 ENU=Aged Accounts Receivable];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das nach Periode anzeigt, wann Debitorenzahlungen fällig oder überfällig sind.;
+                                 ENU=Open a spreadsheet that shows when customer payments are due or overdue by period.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 582;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
       { 8       ;0   ;ActionContainer;
                       ToolTipML=[DEU=Verwaltet Ihr Unternehmen. Zeigt KPIs, Rohbilanzen und bevorzugte Debitoren an.;
                                  ENU=Manage your business. See KPIs, trial balance, and favorite customers.];
@@ -331,8 +352,8 @@
       { 114     ;1   ;Action    ;
                       CaptionML=[DEU=Kontenplan;
                                  ENU=Chart of Accounts];
-                      ToolTipML=[DEU=Sachkonten anzeigen oder organisieren, die Ihre Finanzdaten enthalten. Alle Werte aus Geschäftstransaktionen oder internen Korrekturen enden in bestimmten Sachkonten. Dynamics NAV enthält einen Standardkontenplan, der Unternehmen in Ihrem Land unterstützt. Sie können allerdings die Standardkonten ändern und neue hinzufügen.;
-                                 ENU=View or organize the general ledger accounts that store your financial data. All values from business transactions or internal adjustments end up in designated G/L accounts. Dynamics NAV includes a standard chart of accounts that is ready to support businesses in your country, but you can change the default accounts and add new ones.];
+                      ToolTipML=[DEU=Sachkonten anzeigen oder organisieren, die Ihre Finanzdaten enthalten. Alle Werte aus Geschäftstransaktionen oder internen Korrekturen enden in bestimmten Sachkonten. Business Central enthält einen Standardkontenplan, der Unternehmen in Ihrem Land unterstützt. Sie können allerdings die Standardkonten ändern und neue hinzufügen.;
+                                 ENU=View or organize the general ledger accounts that store your financial data. All values from business transactions or internal adjustments end up in designated G/L accounts. Business Central includes a standard chart of accounts that is ready to support businesses in your country, but you can change the default accounts and add new ones.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 16 }
       { 38      ;    ;ActionContainer;
@@ -353,28 +374,177 @@
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(General),
                                         Recurring=CONST(No));
-                      Image=Journal }
+                      Promoted=Yes;
+                      Image=Journal;
+                      PromotedCategory=Process }
       { 3       ;2   ;Action    ;
                       CaptionML=[DEU=Kontenplan;
                                  ENU=Chart of Accounts];
-                      ToolTipML=[DEU=Sachkonten anzeigen oder organisieren, die Ihre Finanzdaten enthalten. Alle Werte aus Geschäftstransaktionen oder internen Korrekturen enden in bestimmten Sachkonten. Dynamics NAV enthält einen Standardkontenplan, der Unternehmen in Ihrem Land unterstützt. Sie können allerdings die Standardkonten ändern und neue hinzufügen.;
-                                 ENU=View or organize the general ledger accounts that store your financial data. All values from business transactions or internal adjustments end up in designated G/L accounts. Dynamics NAV includes a standard chart of accounts that is ready to support businesses in your country, but you can change the default accounts and add new ones.];
+                      ToolTipML=[DEU=Sachkonten anzeigen oder organisieren, die Ihre Finanzdaten enthalten. Alle Werte aus Geschäftstransaktionen oder internen Korrekturen enden in bestimmten Sachkonten. Business Central enthält einen Standardkontenplan, der Unternehmen in Ihrem Land unterstützt. Sie können allerdings die Standardkonten ändern und neue hinzufügen.;
+                                 ENU=View or organize the general ledger accounts that store your financial data. All values from business transactions or internal adjustments end up in designated G/L accounts. Business Central includes a standard chart of accounts that is ready to support businesses in your country, but you can change the default accounts and add new ones.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 16 }
-      { 74      ;2   ;Action    ;
-                      CaptionML=[DEU=Kontenschemata;
-                                 ENU=Account Schedules];
-                      ToolTipML=[DEU=Einblicke in die in Ihrem Kontenplan gespeicherten Finanzdaten gewinnen. Mit Kontenschemata werden die Werte in Sachkonten analysiert und Sachposten mit Finanzbudgetposten verglichen. Sie können z. B. die Sachposten als prozentualen Anteil der Sachkonto-Budgetposten anzeigen. Kontenschemata stellen die Daten für wichtige Finanzberichte und Ansichten bereit, z. B. das Cashflowdiagramm.;
-                                 ENU=Get insight into the financial data stored in your chart of accounts. Account schedules analyze figures in G/L accounts, and compare general ledger entries with general ledger budget entries. For example, you can view the general ledger entries as percentages of the budget entries. Account schedules provide the data for core financial statements and views, such as the Cash Flow chart.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 103 }
+                      RunObject=Page 16;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 84      ;2   ;Action    ;
                       CaptionML=[DEU=Sachkontokategorien;
                                  ENU=G/L Account Categories];
                       ToolTipML=[DEU=Die Struktur Ihrer Finanzberichte personalisieren, indem Sie Ihre Sachkonten Kontokategorien zuordnen. Sie können Kategoriegruppen erstellen, indem Sie Unterkategorien darunter einrücken. Jede Gruppierung zeigt einen Gesamtsaldo. Wenn Sie die Aktion "Kontenschemata generieren" wählen, werden die Kontenschemata für die zugrunde liegenden Finanzberichte aktualisiert. Beim nächsten Erstellen eines dieser Berichte, wie etwa Saldoauszug, werden je nach Ihren Änderungen neue Summen und Unterposten hinzugefügt.;
                                  ENU=Personalize the structure of your financial statements by mapping general ledger accounts to account categories. You can create category groups by indenting subcategories under them. Each grouping shows a total balance. When you choose the Generate Account Schedules action, the account schedules for the underlying financial reports are updated. The next time you run one of these reports, such as the balance statement, new totals and subentries are added, based on your changes.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 790 }
+                      RunObject=Page 790;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 63      ;2   ;Action    ;
+                      CaptionML=[DEU=Fibu-Budgets;
+                                 ENU=G/L Budgets];
+                      ToolTipML=[DEU=Zeigt die zusammengefassten Informationen über den Betrag an, der für jedes Sachkonto in verschiedenen Zeitperioden geplant ist.;
+                                 ENU=View summary information about the amount budgeted for each general ledger account in different time periods.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 121;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 62      ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagen;
+                                 ENU=Fixed Assets];
+                      ToolTipML=[DEU=Verwaltet die periodischen Abschreibungen Ihrer Maschinen, erfasst Ihre Wartungskosten, verwaltet Versicherungspolicen im Zusammenhang mit Anlagen und überwacht Anlagenstatistiken.;
+                                 ENU=Manage periodic depreciation of your machinery or machines, keep track of your maintenance costs, manage insurance policies related to fixed assets, and monitor fixed asset statistics.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5601 }
+      { 74      ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenschemata;
+                                 ENU=Account Schedules];
+                      ToolTipML=[DEU=Einblicke in die in Ihrem Kontenplan gespeicherten Finanzdaten gewinnen. Mit Kontenschemata werden die Werte in Sachkonten analysiert und Sachposten mit Finanzbudgetposten verglichen. Sie können z. B. die Sachposten als prozentualen Anteil der Sachkonto-Budgetposten anzeigen. Kontenschemata stellen die Daten für wichtige Finanzberichte und Ansichten bereit, z. B. das Cashflowdiagramm.;
+                                 ENU=Get insight into the financial data stored in your chart of accounts. Account schedules analyze figures in G/L accounts, and compare general ledger entries with general ledger budget entries. For example, you can view the general ledger entries as percentages of the budget entries. Account schedules provide the data for core financial statements and views, such as the Cash Flow chart.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 103;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Intrastat Buch.-Blatt;
+                                 ENU=Intrastat Journals];
+                      ToolTipML=[DEU=Den Wert Ihrer Einkäufe und Verkäufe bei Geschäftspartnern in der EU zu Statistikzwecken zusammenfassen und für das Senden zur zuständigen Behörde vorbereiten.;
+                                 ENU=Summarize the value of your purchases and sales with business partners in the EU for statistical purposes and prepare to send it to the relevant authority.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 327;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 133     ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsbudgets;
+                                 ENU=Sales Budgets];
+                      ToolTipML=[DEU=Geben Sie Artikelverkaufswerte vom Typ Betrag, Menge oder Kosten für die erwarteten Artikelverkäufe in verschiedenen Zeitperioden ein. Sie können Verkaufsbudgets nach Artikeln, Debitoren, Debitorengruppen oder anderen Dimensionen in Ihrem Unternehmen erstellen. Die resultierenden Verkaufsbudgets können hier geprüft werden oder in Vergleichen mit tatsächlichen Verkaufszahlen in Verkaufsanalyseberichten verwendet werden.;
+                                 ENU=Enter item sales values of type amount, quantity, or cost for expected item sales in different time periods. You can create sales budgets by items, customers, customer groups, or other dimensions in your business. The resulting sales budgets can be reviewed here or they can be used in comparisons with actual sales data in sales analysis reports.];
+                      ApplicationArea=#SalesBudget;
+                      RunObject=Page 9374;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 134     ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsbudgets;
+                                 ENU=Purchase Budgets];
+                      ToolTipML=[DEU=Geben Sie Artikeleinkaufswerte vom Typ Betrag, Menge oder Kosten für die erwarteten Artikeleinkäufe in verschiedenen Zeitperioden ein. Sie können Einkaufsbudgets nach Artikeln, Kreditoren, Kreditorengruppen oder anderen Dimensionen in Ihrem Unternehmen erstellen. Die resultierenden Einkaufsbudgets können hier geprüft werden oder in Vergleichen mit tatsächlichen Einkaufszahlen in Einkaufsanalyseberichten verwendet werden.;
+                                 ENU=Enter item purchases values of type amount, quantity, or cost for expected item purchases in different time periods. You can create purchase budgets by items, vendors, vendor groups, or other dimensions in your business. The resulting purchase budgets can be reviewed here or they can be used in comparisons with actual purchases data in purchase analysis reports.];
+                      ApplicationArea=#PurchaseBudget;
+                      RunObject=Page 9373;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 73      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsanalyseberichte;
+                                 ENU=Sales Analysis Reports];
+                      ToolTipML=[DEU=Analysiert die Entwicklung der Verkäufe anhand der ausgewählten Schlüsselindikatoren für die Verkaufsperformance, beispielsweise den Verkaufsumsatz in Beträgen und Mengen, die Beitragsspanne oder den Status der aktuellen Verkäufe gegenüber dem Budget. Sie können den Bericht auch verwenden, um durchschnittliche VK-Preise zu analysieren und die Verkaufsperformance der Verkaufsabteilung zu bewerten.;
+                                 ENU=Analyze the dynamics of your sales according to key sales performance indicators that you select, for example, sales turnover in both amounts and quantities, contribution margin, or progress of actual sales against the budget. You can also use the report to analyze your average sales prices and evaluate the sales performance of your sales force.];
+                      ApplicationArea=#SalesAnalysis;
+                      RunObject=Page 9376 }
+      { 72      ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanalyseberichte;
+                                 ENU=Purchase Analysis Reports];
+                      ToolTipML=[DEU=Analysiert die Entwicklung Ihrer Einkaufsvolumina. Außerdem können Sie mit diesen Berichten die Performance von Kreditoren und die Einkaufspreise bewerten.;
+                                 ENU=Analyze the dynamics of your purchase volumes. You can also use the report to analyze your vendors' performance and purchase prices.];
+                      ApplicationArea=#PurchaseAnalysis;
+                      RunObject=Page 9375 }
+      { 71      ;2   ;Action    ;
+                      CaptionML=[DEU=Lageranalyseberichte;
+                                 ENU=Inventory Analysis Reports];
+                      ToolTipML=[DEU=Analysiert die Entwicklung Ihres Lagerbestands entsprechend den von Ihnen gewählten Schlüsselleistungsindikatoren, beispielsweise Lagerbestandsumsatz. Sie können mit Hilfe des Berichts aber auch Ihre Lagerbestandskosten in Bezug auf Kosten und Kosten in % sowie den Wert und die Mengen der unterschiedlichen Lagerbestandstypen analysieren.;
+                                 ENU=Analyze the dynamics of your inventory according to key performance indicators that you select, for example inventory turnover. You can also use the report to analyze your inventory costs, in terms of direct and indirect costs, as well as the value and quantities of your different types of inventory.];
+                      ApplicationArea=#InventoryAnalysis;
+                      RunObject=Page 9377 }
+      { 70      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Berichte;
+                                 ENU=VAT Reports];
+                      ToolTipML=[DEU=Zeigt MwSt.-Berichte an.;
+                                 ENU=View VAT Reports.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 744 }
+      { 26      ;2   ;Action    ;
+                      CaptionML=[DEU=Währungen;
+                                 ENU=Currencies];
+                      ToolTipML=[DEU=Die verschiedenen Währungen anzeigen, in denen Sie Handel treiben, oder die Wechselkurse aktualisieren, indem Sie die neuesten Kurse bei einem externen Dienstanbieter abrufen.;
+                                 ENU=View the different currencies that you trade in or update the exchange rates by getting the latest rates from an external service provider.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5;
+                      Promoted=Yes;
+                      Image=Currency;
+                      PromotedCategory=Process }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiter;
+                                 ENU=Employees];
+                      ToolTipML=[DEU=Mitarbeiterdetails und dazugehörende Informationen anzeigen oder ändern, wie etwa Qualifikationen und Bilder, oder Abwesenheiten der Mitarbeiter registrieren und analysieren. Sind die Mitarbeiterdatensätze auf dem neuesten Stand, vereinfacht dies personalbezogene Aufgaben. Ändert sich beispielsweise die Adresse eines Mitarbeiters, kann dies auf der Mitarbeiterkarte erfasst werden.;
+                                 ENU=View or modify employees' details and related information, such as qualifications and pictures, or register and analyze employee absence. Keeping up-to-date records about your employees simplifies personnel tasks. For example, if an employee's address changes, you register this on the employee card.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 5201;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung;
+                                 ENU=VAT Statements];
+                      ToolTipML=[DEU=Eine Aufstellung der gebuchten MwSt.-Beträge anzeigen, Ihren MwSt.-Abrechnungsbetrag für eine bestimmte Periode berechnen, wie etwa ein Quartal, und auf das Begleichen bei der Steuerbehörde vorbereiten.;
+                                 ENU=View a statement of posted VAT amounts, calculate your VAT settlement amount for a certain period, such as a quarter, and prepare to send the settlement to the tax authorities.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 320;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 138     ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, z. B. einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 536;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 42      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsmanagement;
+                                 ENU=Cash Management];
+                      ToolTipML=[DEU=Ein- und ausgehende Zahlungen verarbeiten. Bankkonten und Dienstverbindungen für das Onlinebanking einrichten.;
+                                 ENU=Process incoming and outgoing payments. Set up bank accounts and service connections for electronic banking.] }
+      { 68      ;2   ;Action    ;
+                      CaptionML=[DEU=Cashflowplanungen;
+                                 ENU=Cash Flow Forecasts];
+                      ToolTipML=[DEU=Verschiedene Finanzdatenquellen kombinieren, um zu ermitteln, wann u. U. ein Liquiditätsüberschuss oder Defizit auftritt oder ob Sie Schulden zurückzahlen oder ein Darlehen für anstehende Ausgaben aufnehmen sollten;
+                                 ENU=Combine various financial data sources to find out when a cash surplus or deficit might happen or whether you should pay down debt, or borrow to meet upcoming expenses.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 849 }
+      { 67      ;2   ;Action    ;
+                      CaptionML=[DEU=Cashflow-Kontenplan;
+                                 ENU=Chart of Cash Flow Accounts];
+                      ToolTipML=[DEU=Zeigt ein Diagramm mit einer grafischen Darstellung mindestens eines Cashflow-Kontenplans und mindestens einer Cashfloweinrichtung für die enthaltenen Sach-, Einkaufs-, Verkaufs-, Dienstleistungen oder Anlagenkonten an.;
+                                 ENU=View a chart contain a graphical representation of one or more cash flow accounts and one or more cash flow setups for the included general ledger, purchase, sales, services, or fixed assets accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 851 }
+      { 66      ;2   ;Action    ;
+                      CaptionML=[DEU=Neutrale Cashfloweinnahmen;
+                                 ENU=Cash Flow Manual Revenues];
+                      ToolTipML=[DEU=Erfasst neutrale Einnahmen, z. B. Mieteinnahmen, Zinsen aus Finanzanlagen oder neues Privatkapital, die in die Cashflowplanung eingehen sollen.;
+                                 ENU=Record manual revenues, such as rental income, interest from financial assets, or new private capital to be used in cash flow forecasting.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 857 }
+      { 64      ;2   ;Action    ;
+                      CaptionML=[DEU=Neutrale Cashflowausgaben;
+                                 ENU=Cash Flow Manual Expenses];
+                      ToolTipML=[DEU=Erfasst neutrale Ausgaben, z. B. Gehälter, Zinsen auf Kredite oder geplante Investitionen, die in die Cashflowplanung eingehen sollen.;
+                                 ENU=Record manual expenses, such as salaries, interest on credit, or planned investments to be used in cash flow forecasting.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 859 }
       { 18      ;2   ;Action    ;
                       Name=CashReceiptJournals;
                       CaptionML=[DEU=Zlg.-Eing. Buch.-Blätter;
@@ -385,7 +555,9 @@
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Cash Receipts),
                                         Recurring=CONST(No));
-                      Image=Journals }
+                      Promoted=Yes;
+                      Image=Journals;
+                      PromotedCategory=Process }
       { 17      ;2   ;Action    ;
                       Name=PaymentJournals;
                       CaptionML=[DEU=Zlg.-Ausg. Buch.-Blätter;
@@ -396,7 +568,9 @@
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Payments),
                                         Recurring=CONST(No));
-                      Image=Journals }
+                      Promoted=Yes;
+                      Image=Journals;
+                      PromotedCategory=Process }
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Bankkonten;
                                  ENU=Bank Accounts];
@@ -404,15 +578,9 @@
                                  ENU=View or set up detailed information about your bank account, such as which currency to use, the format of bank files that you import and export as electronic payments, and the numbering of checks.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 371;
-                      Image=BankAccount }
-      { 20      ;2   ;Action    ;
-                      CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
-                                 ENU=Payment Reconciliation Journals];
-                      ToolTipML=[DEU=Unbezahlte Belege automatisch mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei abstimmen. Im Zahlungsabstimmungsbuch.-Blatt werden bei eingehenden oder ausgehenden Zahlungen bei Ihrer Bank automatisch oder halbautomatisch die dazugehörenden offenen Debitorenposten oder Kreditorenposten ausgeglichen. Sämtliche offenen Bankposten, die zu den ausgeglichenen Debitoren- oder Kreditorenposten gehören, werden geschlossen, wenn Sie die Aktion "Zahlungen buchen und Bankkonto abstimmen" wählen. Das bedeutet, dass das Bankkonto bei Zahlungen, die Sie mit dem Buch.-Blatt buchen, automatisch abgestimmt wird.;
-                                 ENU=Reconcile unpaid documents automatically with their related bank transactions by importing a bank statement feed or file. In the payment reconciliation journal, incoming or outgoing payments on your bank are automatically, or semi-automatically, applied to their related open customer or vendor ledger entries. Any open bank account ledger entries related to the applied customer or vendor ledger entries will be closed when you choose the Post Payments and Reconcile Bank Account action. This means that the bank account is automatically reconciled for payments that you post with the journal.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 1294;
-                      Image=ApplyEntries }
+                      Promoted=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Process }
       { 19      ;2   ;Action    ;
                       CaptionML=[DEU=Bankkontoauszüge;
                                  ENU=Bank Acc. Statements];
@@ -420,48 +588,43 @@
                                  ENU=View statements for selected bank accounts. For each bank transaction, the report shows a description, an applied amount, a statement amount, and other information.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 389;
-                      Image=BankAccountStatement }
+                      Promoted=Yes;
+                      Image=BankAccountStatement;
+                      PromotedCategory=Process }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
+                                 ENU=Payment Recon. Journals];
+                      ToolTipML=[DEU=Unbezahlte Belege automatisch mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei abstimmen. Im Zahlungsabstimmungsbuch.-Blatt werden bei eingehenden oder ausgehenden Zahlungen bei Ihrer Bank automatisch oder halbautomatisch die dazugehörenden offenen Debitorenposten oder Kreditorenposten ausgeglichen. Sämtliche offenen Bankposten, die zu den ausgeglichenen Debitoren- oder Kreditorenposten gehören, werden geschlossen, wenn Sie die Aktion "Zahlungen buchen und Bankkonto abstimmen" wählen. Das bedeutet, dass das Bankkonto bei Zahlungen, die Sie mit dem Buch.-Blatt buchen, automatisch abgestimmt wird.;
+                                 ENU=Reconcile unpaid documents automatically with their related bank transactions by importing a bank statement feed or file. In the payment reconciliation journal, incoming or outgoing payments on your bank are automatically, or semi-automatically, applied to their related open customer or vendor ledger entries. Any open bank account ledger entries related to the applied customer or vendor ledger entries will be closed when you choose the Post Payments and Reconcile Bank Account action. This means that the bank account is automatically reconciled for payments that you post with the journal.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1294;
+                      Promoted=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process }
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Lastschriften;
                                  ENU=Direct Debit Collections];
                       ToolTipML=[DEU=Ihre Bank anweisen, Zahlungsbeträge vom Bankkonto des Debitors abzuziehen und sie an das Konto Ihres Unternehmens zu überweisen. Eine Lastschrift enthält Informationen über das Bankkonto des Debitors, die betroffenen Verkaufsrechnungen und die Debitorenvereinbarung, das sogenannte Lastschriftmandat. Aus dem resultierenden Lastschriftposten können Sie dann eine XML-Datei exportieren, die Sie zur Verarbeitung an Ihre Bank senden oder hochladen.;
-                                 ENU=Instruct your bank to withdraw payment amounts from your customer' s bank account and transfer them to your company' s account. A direct debit collection holds information about the customer' s bank account, the affected sales invoices, and the customer's agreement, the so-called direct-debit mandate. From the resulting direct-debit collection entry, you can then export an XML file that you send or upload to your bank for processing.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 1207 }
-      { 26      ;2   ;Action    ;
-                      CaptionML=[DEU=Währungen;
-                                 ENU=Currencies];
-                      ToolTipML=[DEU=Die verschiedenen Währungen anzeigen, in denen Sie Handel treiben, oder die Wechselkurse aktualisieren, indem Sie die neuesten Kurse bei einem externen Dienstanbieter abrufen.;
-                                 ENU=View the different currencies that you trade in or update the exchange rates by getting the latest rates from an external service provider.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 5;
-                      Image=Currency }
-      { 25      ;2   ;Action    ;
-                      CaptionML=[DEU=Mitarbeiter;
-                                 ENU=Employees];
-                      ToolTipML=[DEU=Mitarbeiterdetails und dazugehörende Informationen verwalten, z. B. Qualifikationen und Fotos, oder Abwesenheiten der Mitarbeiter erfassen und analysieren. Durch die Aktualisierung der Mitarbeiterdatensätze werden personalwirtschaftliche Aufgaben vereinfacht. Wenn sich beispielsweise die Adresse eines Mitarbeiters ändert, kann dies auf der Mitarbeiterkarte erfasst werden.;
-                                 ENU=Manage employees' details and related information, such as qualifications and pictures, or register and analyze employee absence. Keeping up-to-date records about your employees simplifies personnel tasks. For example, if an employee's address changes, you register this on the employee card.];
-                      ApplicationArea=#BasicHR;
-                      RunObject=Page 5201 }
-      { 28      ;2   ;Action    ;
-                      CaptionML=[DEU=MwSt.-Abrechnung;
-                                 ENU=VAT Statements];
-                      ToolTipML=[DEU=Eine Aufstellung der gebuchten MwSt.-Beträge anzeigen, Ihren MwSt.-Abrechnungsbetrag für eine bestimmte Periode berechnen, wie etwa ein Quartal, und auf das Begleichen bei der Steuerbehörde vorbereiten.;
-                                 ENU=View a statement of posted VAT amounts, calculate your VAT settlement amount for a certain period, such as a quarter, and prepare to send the settlement to the tax authorities.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 320 }
-      { 30      ;2   ;Action    ;
-                      CaptionML=[DEU=Intrastat Buch.-Blatt;
-                                 ENU=Intrastat Journals];
-                      ToolTipML=[DEU=Den Wert Ihrer Einkäufe und Verkäufe bei Geschäftspartnern in der EU zu Statistikzwecken zusammenfassen und für das Senden zur zuständigen Behörde vorbereiten.;
-                                 ENU=Summarize the value of your purchases and sales with business partners in the EU for statistical purposes and prepare to send it to the relevant authority.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 327 }
+                                 ENU=Instruct your bank to withdraw payment amounts from your customer's bank account and transfer them to your company's account. A direct debit collection holds information about the customer's bank account, the affected sales invoices, and the customer's agreement, the so-called direct-debit mandate. From the resulting direct-debit collection entry, you can then export an XML file that you send or upload to your bank for processing.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1207;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 135     ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsbedingungen;
+                                 ENU=Payment Terms];
+                      ToolTipML=[DEU=Richtet die Zahlungsbedingungen ein, die Sie auf Debitorenkarten auswählen, um die Zahlungsfrist für den Debitor (z. B. innerhalb von 14 Tagen) festzulegen.;
+                                 ENU=Set up the payment terms that you select from on customer cards to define when the customer must pay, such as within 14 days.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 4;
+                      Promoted=Yes;
+                      Image=Payment;
+                      PromotedCategory=Process }
       { 40      ;1   ;ActionGroup;
                       CaptionML=[DEU=Verkauf;
                                  ENU=Sales];
-                      ToolTipML=[DEU=Erstellt Anfragen, Aufträge und Gutschriften. Zeigt die Debitoren- und Transaktionshistorie an.;
-                                 ENU=Make quotes, orders, and credit memos. See customers and transaction history.];
+                      ToolTipML=[DEU=Anfragen, Aufträge und Gutschriften für Debitoren erstellen. Debitoren verwalten und Transaktionshistorie anzeigen.;
+                                 ENU=Make quotes, orders, and credit memos to customers. Manage customers and view transaction history.];
                       Image=Sales }
       { 33      ;2   ;Action    ;
                       Name=Sales_CustomerList;
@@ -470,58 +633,100 @@
                       ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
                                  ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 22 }
+                      RunObject=Page 22;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 129     ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Produkte, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und gibt damit an, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt.;
+                                 ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 31;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 130     ;2   ;Action    ;
+                      CaptionML=[DEU=Artikelzu-/abschläge;
+                                 ENU=Item Charges];
+                      ToolTipML=[DEU=Codes für Artikelzu-/abschläge anzeigen oder bearbeiten, die Sie Einkaufs- und Verkaufstransaktionen zuweisen können, um beliebige zusätzliche Kosten einzubeziehen, wie Fracht, physische Abwicklung und Versicherung an, die beim Kauf oder Verkauf von Artikeln anfallen Dies ist wichtig, um eine korrekte Lagerwertberechnung sicherzustellen. Bei Einkäufen bestehen die Bezugskosten eines eingekauften Artikels aus dem Einkaufspreis des Kreditors und allen zusätzlichen Artikelzu-/abschlägen, die einzelnen Wareneingängen oder Rücklieferungen zugewiesen werden können. Bei Verkäufen kann es für Ihr Unternehmen genauso wichtig sein, die Frachtkosten der verkauften Artikel zu kennen wie die Einkaufspreise der eingekauften Artikel zu kennen.;
+                                 ENU=View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5800 }
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsangebote;
                                  ENU=Sales Quotes];
                       ToolTipML=[DEU=Debitoren Angebote machen, bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Während der Verhandlung mit einem Debitor können Sie das Verkaufsangebot je nach Bedarf ändern und neu senden. Wenn der Debitor das Angebot akzeptiert, wandeln Sie das Verkaufsangebot in eine Verkaufsrechnung oder einen Verkaufsauftrag um, in der/dem Sie den Verkauf abwickeln.;
                                  ENU=Make offers to customers to sell certain products on certain delivery and payment terms. While you negotiate with a customer, you can change and resend the sales quote as much as needed. When the customer accepts the offer, you convert the sales quote to a sales invoice or a sales order in which you process the sale.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9300 }
+                      RunObject=Page 9300;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 86      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsaufträge;
                                  ENU=Sales Orders];
                       ToolTipML=[DEU=Dokumentieren Sie Ihre Vereinbarungen mit Debitoren, um bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Verkaufsaufträge ermöglichen Ihnen im Gegensatz zu Verkaufsrechnungen Teillieferungen, Direktlieferungen von Ihrem Kreditor an Ihren Debitor, das Starten des Lagerdurchlaufs und das Drucken verschiedener kundenrelevanter Belege. Die Fakturierung ist in den Verkaufsauftragsprozess integriert.;
                                  ENU=Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9305 }
+                      RunObject=Page 9305;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 136     ;2   ;Action    ;
+                      CaptionML=[DEU=Rahmenaufträge;
+                                 ENU=Blanket Sales Orders];
+                      ToolTipML=[DEU=Nutzen Sie Rahmenaufträge als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Debitoren, um größere Mengen zu verkaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenaufträge decken häufig nur einen bestimmten Artikel ab, für den bestimmte Liefertermine vorgegeben sind. Der Hauptgrund für die Verwendung eines Rahmenauftrags anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
+                                 ENU=Use blanket sales orders as a framework for a long-term agreement between you and your customers to sell large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a sales order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes..];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 9303;
+                      Promoted=Yes;
+                      Image=Reminder;
+                      PromotedCategory=Process }
       { 48      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsrechnungen;
                                  ENU=Sales Invoices];
                       ToolTipML=[DEU=Ihre Verkäufe bei Debitoren registrieren und sie gemäß den Liefer- und Zahlungsbedingungen durch Senden eines Verkaufsrechnungsbelegs zur Zahlung auffordern. Beim Buchen einer Verkaufsrechnung wird die Lieferung registriert und ein offener Posten im Debitorenkonto erfasst, der bei Zahlungseingang geschlossen wird. Zur Verwaltung des Lieferprozesses verwenden Sie Verkaufsaufträge mit integrierten Verkaufsrechnungen.;
                                  ENU=Register your sales to customers and invite them to pay according to the delivery and payment terms by sending them a sales invoice document. Posting a sales invoice registers shipment and records an open receivable entry on the customer's account, which will be closed when payment is received. To manage the shipment process, use sales orders, in which sales invoicing is integrated.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9301 }
+                      RunObject=Page 9301;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsgutschriften;
                                  ENU=Sales Credit Memos];
                       ToolTipML=[DEU=Die betroffenen Finanztransaktionen zurücksetzen, wenn Ihre Debitoren einen Einkauf oder eine Reklamation bzw. beschädigte Artikel stornieren möchten, die Sie an sie gesendet haben und eine Zahlung dafür erhalten haben. Um die richtigen Informationen einzubeziehen, können Sie die Verkaufsgutschrift aus der dazugehörenden gebuchten Verkaufsrechnung oder eine neue Verkaufsgutschrift mit kopierten Rechnungsinformationen erstellen. Falls Sie mehr Kontrolle über den Verkaufsreklamationsprozess benötigen, wie etwa Logistikbelege für die physische Abwicklung, verwenden Sie Verkaufsreklamationen mit integrierten Verkaufsgutschriften. Hinweis: Falls ein fehlerhafter Verkauf noch nicht bezahlt wurde, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
                                  ENU=Revert the financial transactions involved when your customers want to cancel a purchase or return incorrect or damaged items that you sent to them and received payment for. To include the correct information, you can create the sales credit memo from the related posted sales invoice or you can create a new sales credit memo with copied invoice information. If you need more control of the sales return process, such as warehouse documents for the physical handling, use sales return orders, in which sales credit memos are integrated. Note: If an erroneous sale has not been paid yet, you can simply cancel the posted sales invoice to automatically revert the financial transaction.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9302 }
+                      RunObject=Page 9302;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 123     ;2   ;Action    ;
-                      CaptionML=[DEU="Verkaufsreklamationen ";
-                                 ENU="Sales Return Orders "];
+                      CaptionML=[DEU=Verkaufsreklamationen;
+                                 ENU=Sales Return Orders];
                       ToolTipML=[DEU=Debitoren für fehlerhafte oder beschädigte Artikel entschädigen, die Sie an sie gesendet haben und für die Sie eine Zahlung erhalten haben. Verkaufsreklamationen unterstützen Logistikbelege für den Artikeldurchlauf, die Möglichkeit Artikel aus mehreren Verkaufsbelegen in einer Reklamation zurückzusenden und die automatische Erstellung dazugehörender Verkaufsgutschriften oder anderer reklamationsbezogener Belege, wie etwa ein Auftrag für eine Ersatzlieferung.;
                                  ENU=Compensate your customers for incorrect or damaged items that you sent to them and received payment for. Sales return orders support warehouse documents for the item handling, the ability to return items from multiple sales documents with one return, and automatic creation of related sales credit memos or other return-related documents, such as a replacement sales order.];
                       ApplicationArea=#SalesReturnOrder;
-                      RunObject=Page 9304 }
+                      RunObject=Page 9304;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=Mahnungen;
                                  ENU=Reminders];
                       ToolTipML=[DEU=Debitoren an überfällige Beträge auf Grundlage der Mahnmethoden und der dazugehörenden Mahnstufen erinnern. Jede Mahnstufe enthält Regeln darüber, wann die Mahnung in Verbindung mit dem Fälligkeitsdatum oder dem Datum der vorherigen Mahnung erstellt wird und ob Zinsen hinzugefügt werden. Mahnungen enthalten integrierte Zinsrechnungen, bei denen es sich um Belege handelt, die Debitoren über Zinsen oder andere Geldstrafen für Zahlungsverzug informieren.;
                                  ENU=Remind customers about overdue amounts based on reminder terms and the related reminder levels. Each reminder level includes rules about when the reminder will be issued in relation to the invoice due date or the date of the previous reminder and whether interests are added. Reminders are integrated with finance charge memos, which are documents informing customers of interests or other money penalties for payment delays.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 436;
-                      Image=Reminder }
+                      Promoted=Yes;
+                      Image=Reminder;
+                      PromotedCategory=Process }
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Zinsrechnungen;
                                  ENU=Finance Charge Memos];
                       ToolTipML=[DEU=Zinsrechnungen an Debitoren mit Zahlungsverzögerungen senden, in der Regel unter Einhaltung eines Mahnprozesses. Zinsen werden automatisch berechnet und gemäß den festgelegten Zinskonditionen und Straf-/Zinsbeträgen den überfälligen Beträgen im Konto des Debitors hinzugefügt.;
                                  ENU=Send finance charge memos to customers with delayed payments, typically following a reminder process. Finance charges are calculated automatically and added to the overdue amounts on the customer's account according to the specified finance charge terms and penalty/interest amounts.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 448;
-                      Image=FinChargeMemo }
+                      Promoted=Yes;
+                      Image=FinChargeMemo;
+                      PromotedCategory=Process }
       { 50      ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Verkaufsrechnungen;
                                  ENU=Posted Sales Invoices];
@@ -548,7 +753,7 @@
                                  ENU=Issued Reminders];
                       ToolTipML=[DEU=Zeigt die Liste der registrierte Mahnungen an.;
                                  ENU=View the list of issued reminders.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 440;
                       Image=OrderReminder }
       { 34      ;2   ;Action    ;
@@ -556,7 +761,7 @@
                                  ENU=Issued Finance Charge Memos];
                       ToolTipML=[DEU=Zeigt die Liste der registrierten Zinsrechnungen an.;
                                  ENU=View the list of issued finance charge memos.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 452;
                       Image=PostedMemo }
       { 41      ;1   ;ActionGroup;
@@ -572,7 +777,9 @@
                       ToolTipML=[DEU=Detaillierte Informationen für die Kreditoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Kreditorenkarte dazugehörende Informationen öffnen, wie etwa Einkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die der Kreditor gewährt, wenn bestimmte Bedingungen erfüllt werden.;
                                  ENU=View or edit detailed information for the vendors that you trade with. From each vendor card, you can open related information, such as purchase statistics and ongoing orders, and you can define special prices and line discounts that the vendor grants you if certain conditions are met.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 27 }
+                      RunObject=Page 27;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 79      ;2   ;Action    ;
                       CaptionML=[DEU=Eingehende Dokumente;
                                  ENU=Incoming Documents];
@@ -580,15 +787,46 @@
                                  ENU=Handle incoming documents, such as vendor invoices in PDF or as image files, that you can manually or automatically convert to document records, such as purchase invoices. The external files that represent incoming documents can be attached at any process stage, including to posted documents and to the resulting vendor, customer, and general ledger entries.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 190;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
                       Gesture=None }
+      { 131     ;2   ;Action    ;
+                      CaptionML=[DEU=Artikelzu-/abschläge;
+                                 ENU=Item Charges];
+                      ToolTipML=[DEU=Codes für Artikelzu-/abschläge anzeigen oder bearbeiten, die Sie Einkaufs- und Verkaufstransaktionen zuweisen können, um beliebige zusätzliche Kosten einzubeziehen, wie Fracht, physische Abwicklung und Versicherung an, die beim Kauf oder Verkauf von Artikeln anfallen Dies ist wichtig, um eine korrekte Lagerwertberechnung sicherzustellen. Bei Einkäufen bestehen die Bezugskosten eines eingekauften Artikels aus dem Einkaufspreis des Kreditors und allen zusätzlichen Artikelzu-/abschlägen, die einzelnen Wareneingängen oder Rücklieferungen zugewiesen werden können. Bei Verkäufen kann es für Ihr Unternehmen genauso wichtig sein, die Frachtkosten der verkauften Artikel zu kennen wie die Einkaufspreise der eingekauften Artikel zu kennen.;
+                                 ENU=View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5800;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 128     ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanfragen;
+                                 ENU=Purchase Quotes];
+                      ToolTipML=[DEU=Einkaufsangebote erstellen, die Ihre Angebotsanforderungen bei Kreditoren darstellen. Angebote können in Bestellungen konvertiert werden.;
+                                 ENU=Create purchase quotes to represent your request for quotes from vendors. Quotes can be converted to purchase orders.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 9306;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 22      ;2   ;Action    ;
                       Name=<Page Purchase Orders>;
-                      CaptionML=[DEU=Bestellungen;
+                      CaptionML=[DEU=Einkaufsbestellungen;
                                  ENU=Purchase Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
                       ApplicationArea=#Suite;
-                      RunObject=Page 9307 }
+                      RunObject=Page 9307;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 137     ;2   ;Action    ;
+                      CaptionML=[DEU=Rahmenbestellungen;
+                                 ENU=Blanket Purchase Orders];
+                      ToolTipML=[DEU=Nutzen Sie Rahmenbestellungen als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Kreditoren, um größere Mengen zu kaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenbestellungen decken häufig nur einen bestimmten Artikel mit vorgegebenen Lieferterminen ab. Der Hauptgrund für die Verwendung einer Rahmenbestellung anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
+                                 ENU=Use blanket purchase orders as a framework for a long-term agreement between you and your vendors to buy large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a purchase order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 9310;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 57      ;2   ;Action    ;
                       Name=<Page Purchase Invoices>;
                       CaptionML=[DEU=Einkaufsrechnungen;
@@ -596,7 +834,9 @@
                       ToolTipML=[DEU=Einkaufsrechnungen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Rechnungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Einkaufsrechnungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase invoices to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase invoices dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase invoices can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9308 }
+                      RunObject=Page 9308;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 56      ;2   ;Action    ;
                       Name=<Page Purchase Credit Memos>;
                       CaptionML=[DEU=Einkaufsgutschriften;
@@ -604,14 +844,18 @@
                       ToolTipML=[DEU=Gutschriften erstellen, um Verkaufsgutschriften widerzuspiegeln, die Kreditoren für fehlerhafte oder beschädigte Artikel an Sie senden, die Sie bezahlt und dann an den Kreditor zurückgesendet haben. Falls Sie mehr Kontrolle über den Einkaufsreklamationsprozess benötigen, wie etwa Logistikbelege für die physische Abwicklung, verwenden Sie Einkaufsreklamationen mit integrierten Einkaufsgutschriften. Einkaufsgutschriften können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden. Hinweis: Falls Sie einen fehlerhaften Einkauf noch nicht bezahlt haben, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
                                  ENU=Create purchase credit memos to mirror sales credit memos that vendors send to you for incorrect or damaged items that you have paid for and then returned to the vendor. If you need more control of the purchase return process, such as warehouse documents for the physical handling, use purchase return orders, in which purchase credit memos are integrated. Purchase credit memos can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature. Note: If you have not yet paid for an erroneous purchase, you can simply cancel the posted purchase invoice to automatically revert the financial transaction.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9309 }
+                      RunObject=Page 9309;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 126     ;2   ;Action    ;
                       CaptionML=[DEU=Einkaufsreklamationen;
                                  ENU=Purchase Return Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsreklamationsbelege widerzuspiegeln, die Kreditoren für fehlerhafte oder beschädigte Artikel an Sie senden, die Sie bezahlt und dann an den Kreditor zurückgesendet haben. Einkaufsreklamationen ermöglichen das Zurücksenden von Artikeln von mehreren Einkaufsbelegen mit einem Einkaufsreklamationsbeleg und das Unterstützen von Logistikbelegen für den Artikeldurchlauf. Einkaufsreklamationen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden. Hinweis: Falls Sie einen fehlerhaften Einkauf noch nicht bezahlt haben, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
                                  ENU=Create purchase return orders to mirror sales return documents that vendors send to you for incorrect or damaged items that you have paid for and then returned to the vendor. Purchase return orders enable you to ship back items from multiple purchase documents with one purchase return and support warehouse documents for the item handling. Purchase return orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature. Note: If you have not yet paid for an erroneous purchase, you can simply cancel the posted purchase invoice to automatically revert the financial transaction.];
                       ApplicationArea=#SalesReturnOrder;
-                      RunObject=Page 9311 }
+                      RunObject=Page 9311;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 53      ;2   ;Action    ;
                       Name=<Page Posted Purchase Invoices>;
                       CaptionML=[DEU=Geb. Einkaufsrechnungen;
@@ -637,7 +881,7 @@
                       ApplicationArea=#Suite;
                       RunObject=Page 145 }
       { 125     ;2   ;Action    ;
-                      CaptionML=[DEU=Gebuchte Rücklieferungen;
+                      CaptionML=[DEU=Gebuchte Einkaufsrücklieferungen;
                                  ENU=Posted Purchase Return Shipments];
                       ToolTipML=[DEU=Öffnet eine Liste gebuchter Einkaufsrücklieferungen.;
                                  ENU=Open the list of posted purchase return shipments.];
@@ -655,83 +899,18 @@
                                  ENU=Accept or reject other users' requests to create or change certain documents, cards, or journal lines that you must approve before they can proceed. The list is filtered to requests where you are set up as the approver.];
                       ApplicationArea=#Suite;
                       RunObject=Page 654;
-                      Image=Approvals }
-      { 42      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Erweiterte Finanzen;
-                                 ENU=Advanced Finance];
-                      ToolTipML=[DEU=Budgets und Anlagen verwalten.;
-                                 ENU=Manage budgets and fixed assets.];
-                      Image=AnalysisView }
-      { 63      ;2   ;Action    ;
-                      CaptionML=[DEU=Fibu-Budgets;
-                                 ENU=G/L Budgets];
-                      ToolTipML=[DEU=Zeigt die zusammengefassten Informationen über den Betrag an, der für jedes Sachkonto in verschiedenen Zeitperioden geplant ist.;
-                                 ENU=View summary information about the amount budgeted for each general ledger account in different time periods.];
+                      Promoted=Yes;
+                      Image=Approvals;
+                      PromotedCategory=Process }
+      { 132     ;2   ;Action    ;
+                      CaptionML=[DEU=Workflows;
+                                 ENU=Workflows];
+                      ToolTipML=[DEU=Workflows einrichten oder aktivieren, die Geschäftsprozessaufgaben verbinden, die von verschiedenen Benutzern durchgeführt werden. Systemaufgaben, wie etwa automatisches Buchen, können als Schritte entweder vor oder nach Benutzeraufgaben in Workflows eingefügt werden. Das Anfordern und Gewähren von Genehmigungen zum Erstellen neuer Datensätze sind typische Workflowschritte.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
                       ApplicationArea=#Suite;
-                      RunObject=Page 121 }
-      { 62      ;2   ;Action    ;
-                      CaptionML=[DEU=Anlagen;
-                                 ENU=Fixed Assets];
-                      ToolTipML=[DEU=Verwaltet die periodischen Abschreibungen Ihrer Maschinen, erfasst Ihre Wartungskosten, verwaltet Versicherungspolicen im Zusammenhang mit Anlagen und überwacht Anlagenstatistiken.;
-                                 ENU=Manage periodic depreciation of your machinery or machines, keep track of your maintenance costs, manage insurance policies related to fixed assets, and monitor fixed asset statistics.];
-                      ApplicationArea=#FixedAssets;
-                      RunObject=Page 5601 }
-      { 73      ;2   ;Action    ;
-                      CaptionML=[DEU=Verkaufsanalyseberichte;
-                                 ENU=Sales Analysis Reports];
-                      ToolTipML=[DEU=Analysiert die Entwicklung der Verkäufe anhand der ausgewählten Schlüsselindikatoren für die Verkaufsperformance, beispielsweise den Verkaufsumsatz in Beträgen und Mengen, die Beitragsspanne oder den Status der aktuellen Verkäufe gegenüber dem Budget. Sie können den Bericht auch verwenden, um durchschnittliche VK-Preise zu analysieren und die Verkaufsperformance der Verkaufsabteilung zu bewerten.;
-                                 ENU=Analyze the dynamics of your sales according to key sales performance indicators that you select, for example, sales turnover in both amounts and quantities, contribution margin, or progress of actual sales against the budget. You can also use the report to analyze your average sales prices and evaluate the sales performance of your sales force.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 9376 }
-      { 72      ;2   ;Action    ;
-                      CaptionML=[DEU=Einkaufsanalyseberichte;
-                                 ENU=Purchase Analysis Reports];
-                      ToolTipML=[DEU=Analysiert die Entwicklung Ihrer Einkaufsvolumina. Außerdem können Sie mit diesen Berichten die Performance von Kreditoren und die Einkaufspreise bewerten.;
-                                 ENU=Analyze the dynamics of your purchase volumes. You can also use the report to analyze your vendors' performance and purchase prices.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 9375 }
-      { 71      ;2   ;Action    ;
-                      CaptionML=[DEU=Lageranalyseberichte;
-                                 ENU=Inventory Analysis Reports];
-                      ToolTipML=[DEU=Analysiert die Entwicklung Ihres Lagerbestands entsprechend den von Ihnen gewählten Schlüsselleistungsindikatoren, beispielsweise Lagerbestandsumsatz. Sie können mit Hilfe des Berichts aber auch Ihre Lagerbestandskosten in Bezug auf Kosten und Kosten in % sowie den Wert und die Mengen der unterschiedlichen Lagerbestandstypen analysieren.;
-                                 ENU=Analyze the dynamics of your inventory according to key performance indicators that you select, for example inventory turnover. You can also use the report to analyze your inventory costs, in terms of direct and indirect costs, as well as the value and quantities of your different types of inventory.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 9377 }
-      { 70      ;2   ;Action    ;
-                      CaptionML=[DEU=MwSt.-Berichte;
-                                 ENU=VAT Reports];
-                      ToolTipML=[DEU=Zeigt MwSt.-Berichte an.;
-                                 ENU=View VAT Reports.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 744 }
-      { 68      ;2   ;Action    ;
-                      CaptionML=[DEU=Cashflowplanungen;
-                                 ENU=Cash Flow Forecasts];
-                      ToolTipML=[DEU=Verschiedene Finanzdatenquellen kombinieren, um zu ermitteln, wann u. U. ein Liquiditätsüberschuss oder Defizit auftritt oder ob Sie Schulden zurückzahlen oder ein Darlehen für anstehende Ausgaben aufnehmen sollten;
-                                 ENU=Combine various financial data sources to find out when a cash surplus or deficit might happen or whether you should pay down debt, or borrow to meet upcoming expenses.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 849 }
-      { 67      ;2   ;Action    ;
-                      CaptionML=[DEU=Cashflow-Kontenplan;
-                                 ENU=Chart of Cash Flow Accounts];
-                      ToolTipML=[DEU=Zeigt ein Diagramm mit einer grafischen Darstellung mindestens eines Cashflow-Kontenplans und mindestens einer Cashfloweinrichtung für die enthaltenen Sach-, Einkaufs-, Verkaufs-, Dienstleistungen oder Anlagenkonten an.;
-                                 ENU=View a chart contain a graphical representation of one or more cash flow accounts and one or more cash flow setups for the included general ledger, purchase, sales, services, or fixed assets accounts.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 851 }
-      { 66      ;2   ;Action    ;
-                      CaptionML=[DEU=Neutrale Cashfloweinnahmen;
-                                 ENU=Cash Flow Manual Revenues];
-                      ToolTipML=[DEU=Erfasst neutrale Einnahmen, z. B. Mieteinnahmen, Zinsen aus Finanzanlagen oder neues Privatkapital, die in die Cashflowplanung eingehen sollen.;
-                                 ENU=Record manual revenues, such as rental income, interest from financial assets, or new private capital to be used in cash flow forecasting.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 857 }
-      { 64      ;2   ;Action    ;
-                      CaptionML=[DEU=Neutrale Cashflowausgaben;
-                                 ENU=Cash Flow Manual Expenses];
-                      ToolTipML=[DEU=Erfasst neutrale Ausgaben, z. B. Gehälter, Zinsen auf Kredite oder geplante Investitionen, die in die Cashflowplanung eingehen sollen.;
-                                 ENU=Record manual expenses, such as salaries, interest on credit, or planned investments to be used in cash flow forecasting.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 859 }
+                      RunObject=Page 1500;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 61      ;1   ;ActionGroup;
                       CaptionML=[DEU=Self-Service;
                                  ENU=Self-Service];
@@ -781,6 +960,13 @@
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       RunPageView=WHERE(Approved Exists=CONST(Yes)) }
+      { 127     ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzeraufgaben;
+                                 ENU=User Tasks];
+                      ToolTipML=[DEU=Aufgaben erstellen, die Sie an die zu erledigende Arbeit erinnern. Sie können Aufgaben für sich selbst erstellen, aber Sie können auch Aufgaben anderen Benutzer zuweisen oder eine Aufgabe von jemand anderem in Ihrem Unternehmen zugewiesen bekommen.;
+                                 ENU=Create tasks to remind you of work to be done. You can create tasks for yourself, but you can also assign tasks to others or be assigned a task by someone else in your organization.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1170 }
       { 102     ;1   ;ActionGroup;
                       Name=SetupAndExtensions;
                       CaptionML=[DEU=Einrichtung und Erweiterungen;
@@ -947,6 +1133,11 @@
     { 13  ;0   ;Container ;
                 ContainerType=RoleCenterArea }
 
+    { 139 ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page1440;
+                PartType=Page }
+
     { 16  ;1   ;Part      ;
                 AccessByPermission=TableData 1313=I;
                 ApplicationArea=#Basic,#Suite;
@@ -982,6 +1173,7 @@
                 PartType=Page }
 
     { 96  ;1   ;Part      ;
+                AccessByPermission=TableData 477=IMD;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page681;
                 PartType=Page }

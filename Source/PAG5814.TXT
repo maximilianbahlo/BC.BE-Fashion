@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -91,7 +91,7 @@
                                  ENU=Get &Return Receipt Lines];
                       ToolTipML=[DEU=Wählen Sie einen gebuchten Einkaufsreklamationseingang für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Einkaufsreklamation gebucht haben.;
                                  ENU=Select a posted purchase return receipt for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original purchase return.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=ReturnReceipt;
                       OnAction=VAR
                                  ItemChargeAssgntSales@1001 : Record 5809;
@@ -390,6 +390,7 @@
     BEGIN
       SalesLine2.CALCFIELDS("Qty. to Assign","Qty. Assigned");
       AssignableQty := SalesLine2."Qty. to Invoice" + SalesLine2."Quantity Invoiced" - SalesLine2."Qty. Assigned";
+      OnUpdateQtyAssgntOnAfterAssignableQty(SalesLine2,AssignableQty);
 
       IF AssignableQty <> 0 THEN
         UnitCost := AssignableAmount / AssignableQty
@@ -467,6 +468,11 @@
     BEGIN
       CurrPage.UPDATE(FALSE);
       UpdateQtyAssgnt;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateQtyAssgntOnAfterAssignableQty@4(VAR SalesLine@1000 : Record 37;VAR AssignableQty@1001 : Decimal);
+    BEGIN
     END;
 
     BEGIN

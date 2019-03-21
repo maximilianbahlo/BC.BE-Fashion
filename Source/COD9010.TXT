@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -27,13 +27,22 @@
     VAR
       PermissionManager@1001 : Codeunit 9002;
       ClientTypeManagement@1006 : Codeunit 4;
-      Graph@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
+      Graph@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
       IsInitialized@1003 : Boolean;
       UserDoesNotObjectIdSetErr@1004 : TextConst '@@@="%1 =  The specified User Security ID";DEU=Der Benutzer mit der Sicherheits-ID %1 weist keine gültige Objekt-ID in Azure Active Directory auf.;ENU=The user with the security ID %1 does not have a valid object ID in Azure Active Directory.';
       CouldNotFindGraphUserErr@1005 : TextConst '@@@="%1 = The specified object id";DEU=Ein Azure Active Directory-Benutzer mit der Objekt-ID %1 wurde nicht gefunden.;ENU=An Azure Active Directory user with the object ID %1 was not found.';
       IsTest@1002 : Boolean;
+      MixedSKUsWithoutBasicErr@1010 : TextConst 'DEU=Pläne vom Typ "Essential" und "Premium" können nicht vermischt werden. Wenden Sie sich an den Systemadministrator oder Microsoft Partner, um Unterstützung zu erhalten.\\Sie werden abgemeldet, wenn Sie die Schaltfläche "OK" auswählen.;ENU=You cannot mix plans of type Essential and Premium. Contact your system administrator or Microsoft partner for assistance.\\You will be logged out when you choose the OK button.';
+      MixedSKUsWithBasicErr@1012 : TextConst 'DEU=Pläne vom Typ "Basic", "Essential" und "Premium" können nicht vermischt werden. Wenden Sie sich an den Systemadministrator oder Microsoft Partner, um Unterstützung zu erhalten.\\Sie werden abgemeldet, wenn Sie die Schaltfläche "OK" auswählen.;ENU=You cannot mix plans of type Basic, Essential, and Premium. Contact your system administrator or Microsoft partner for assistance.\\You will be logged out when you choose the OK button.';
+      ChangesInPlansDetectedMsg@1011 : TextConst 'DEU=Es wurden Benutzerplanänderungen erkannt. Wählen Sie im Fenster "Benutzer" die Aktion "Alle Benutzergruppen aktualisieren".;ENU=Changes in users plans were detected. Choose the Refresh all User Groups action in the Users window.';
+      ProgressDlgMsg@1007 : TextConst '@@@=%1 Integer number, %2 a user name;DEU=Anzahl der abgerufenen Benutzer: ''#1#################################\Name des aktuellen Benutzers: ''#2#################################\;ENU=No. of users retrieved: ''#1#################################\Current user name: ''#2#################################\';
+      NoOfUsersRetrievedMsg@1008 : TextConst '@@@="%1=integer number";DEU=Anzahl der abgerufenen Benutzer: %1.;ENU=No. of users retrieved: %1.';
+      UserCategoryTxt@1013 : TextConst '@@@={Locked};DEU=AL User;ENU=AL User';
+      CouldNotGetUserErr@1014 : TextConst '@@@={Locked};DEU=Could not get a user.;ENU=Could not get a user.';
+      UserTenantAdminMsg@1015 : TextConst '@@@={Locked};DEU=User is a tenant admin.;ENU=User is a tenant admin.';
+      UserNotTenantAdminMsg@1016 : TextConst '@@@={Locked};DEU=User is not a tenant admin.;ENU=User is not a tenant admin.';
+      CompanyAdminRoleTemplateIdTok@1009 : TextConst '@@@={Locked};DEU=62e90394-69f5-4237-9190-012177145e10;ENU=62e90394-69f5-4237-9190-012177145e10';
 
-    [Internal]
     PROCEDURE Run@3(ForUserSecurityId@1000 : GUID);
     VAR
       UserProperty@1002 : Record 2000000121;
@@ -55,11 +64,10 @@
       RefreshUserPlanAssignments(ForUserSecurityId);
     END;
 
-    [Internal]
     PROCEDURE RefreshUserPlanAssignments@8(ForUserSecurityId@1000 : GUID);
     VAR
       User@1002 : Record 2000000120;
-      GraphUser@1001 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User";
+      GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
     BEGIN
       IF NOT User.GET(ForUserSecurityId) THEN
         EXIT;
@@ -74,10 +82,9 @@
       UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
     END;
 
-    [Internal]
     PROCEDURE GetUserPlans@2(VAR TempPlan@1003 : TEMPORARY Record 9004;ForUserSecurityId@1000 : GUID;IncludePlansWithoutEntitlement@1001 : Boolean);
     VAR
-      GraphUser@1004 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User";
+      GraphUser@1004 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
     BEGIN
       IF NOT Initialize THEN
         EXIT;
@@ -86,37 +93,39 @@
         GetGraphUserPlans(TempPlan,GraphUser,IncludePlansWithoutEntitlement);
     END;
 
-    [Internal]
     PROCEDURE CreateNewUsersFromAzureAD@11();
     VAR
       User@1013 : Record 2000000120;
-      PagedUsers@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.PagedUserCollection";
-      GraphUser@1001 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.IUser";
-      IsFirstPage@1011 : Boolean;
+      GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
+      Window@1000 : Dialog;
+      i@1002 : Integer;
     BEGIN
       IF NOT Initialize THEN
         EXIT;
+      IF GUIALLOWED THEN
+        Window.OPEN(ProgressDlgMsg);
 
-      PagedUsers := Graph.GetUsersPage(50);
-
-      IsFirstPage := TRUE;
-      REPEAT
-        IF NOT IsFirstPage THEN
-          PagedUsers.GetNextPage
-        ELSE
-          IsFirstPage := FALSE;
-        FOREACH GraphUser IN PagedUsers.CurrentPage DO
-          IF GetUserFromAuthenticationObjectId(GraphUser.ObjectId,User) THEN BEGIN
-            UpdateUserFromAzureGraph(User,GraphUser);
-            UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
-          END ELSE
-            CreateNewUserFromGraphUser(GraphUser);
-      UNTIL (NOT PagedUsers.MorePagesAvailable);
+      FOREACH GraphUser IN Graph.GetUsers(5000) DO BEGIN
+        i += 1;
+        IF GUIALLOWED THEN BEGIN
+          Window.UPDATE(1,i);
+          Window.UPDATE(2,GraphUser.DisplayName);
+        END;
+        IF GetUserFromAuthenticationObjectId(GraphUser.ObjectId,User) THEN BEGIN
+          UpdateUserFromAzureGraph(User,GraphUser);
+          UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
+        END ELSE
+          CreateNewUserFromGraphUser(GraphUser);
+      END;
+      IF GUIALLOWED THEN BEGIN
+        Window.CLOSE;
+        MESSAGE(NoOfUsersRetrievedMsg,i);
+      END;
     END;
 
-    PROCEDURE CreateNewUserFromGraphUser@47(GraphUser@1003 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.IUser");
+    PROCEDURE CreateNewUserFromGraphUser@47(GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
     VAR
-      UserAccountHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+      UserAccountHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
       NewUserSecurityId@1002 : GUID;
     BEGIN
       IF IsGraphUserEntitledFromServicePlan(GraphUser) THEN BEGIN
@@ -166,6 +175,13 @@
         UNTIL TempNavUserPlan.NEXT = 0;
     END;
 
+    PROCEDURE GetCurrentUserTokenClaim@27(ClaimName@1001 : Text) : Text;
+    VAR
+      UserAccountHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+    BEGIN
+      EXIT(UserAccountHelper.GetCurrentUserTokenClaim(ClaimName));
+    END;
+
     LOCAL PROCEDURE AddNewlyAssignedUserPlans@46(VAR TempO365Plan@1006 : TEMPORARY Record 9004;ForUserSecurityId@1003 : GUID);
     VAR
       NavUserPlan@1002 : Record 9005;
@@ -194,26 +210,29 @@
         UNTIL TempO365Plan.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE GetGraphUserPlans@13(VAR TempPlan@1008 : TEMPORARY Record 9004;VAR GraphUser@1000 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User";IncludePlansWithoutEntitlement@1001 : Boolean);
+    LOCAL PROCEDURE GetGraphUserPlans@13(VAR TempPlan@1008 : TEMPORARY Record 9004;VAR GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";IncludePlansWithoutEntitlement@1001 : Boolean);
     VAR
-      AssignedPlan@1004 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.AssignedPlan";
-      DirectoryRole@1002 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.IDirectoryRole";
+      AssignedPlan@1004 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.ServicePlanInfo";
+      DirectoryRole@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.RoleInfo";
       ServicePlanIdValue@1009 : Variant;
       IsSystemRole@1005 : Boolean;
+      HaveAssignedPlans@1003 : Boolean;
     BEGIN
       TempPlan.RESET;
       TempPlan.DELETEALL;
 
       // Loop through assigned Azzure AD Plans
-      FOREACH AssignedPlan IN GraphUser.AssignedPlans DO
+      FOREACH AssignedPlan IN GraphUser.AssignedPlans DO BEGIN
+        HaveAssignedPlans := TRUE;
         IF AssignedPlan.CapabilityStatus = 'Enabled' THEN BEGIN
           ServicePlanIdValue := AssignedPlan.ServicePlanId;
-          IF IncludePlansWithoutEntitlement OR IsNavServicePlan(AssignedPlan.ServicePlanId) THEN
-            AddToTempPlan(ServicePlanIdValue,AssignedPlan.Service,TempPlan);
+          IF IncludePlansWithoutEntitlement OR IsNavServicePlan(ServicePlanIdValue) THEN
+            AddToTempPlan(ServicePlanIdValue,AssignedPlan.ServicePlanName,TempPlan);
         END;
+      END;
 
       // If there are no Azure AD Plans, loop through Azure AD Roles
-      IF GraphUser.AssignedPlans.Count = 0 THEN
+      IF NOT HaveAssignedPlans THEN
         FOREACH DirectoryRole IN Graph.GetUserRoles(GraphUser) DO BEGIN
           EVALUATE(IsSystemRole,FORMAT(DirectoryRole.IsSystem));
           IF IncludePlansWithoutEntitlement OR IsSystemRole THEN
@@ -222,7 +241,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE GetGraphUserFromObjectId@1(ForUserSecurityID@1000 : GUID;VAR GraphUser@1001 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User");
+    LOCAL PROCEDURE GetGraphUserFromObjectId@1(ForUserSecurityID@1000 : GUID;VAR GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
     VAR
       UserObjectID@1002 : Text;
     BEGIN
@@ -252,19 +271,21 @@
       END;
     END;
 
-    LOCAL PROCEDURE IsGraphUserEntitledFromServicePlan@18(VAR GraphUser@1000 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.IUser") : Boolean;
+    LOCAL PROCEDURE IsGraphUserEntitledFromServicePlan@18(VAR GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo") : Boolean;
     VAR
-      AssignedPlan@1010 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.AssignedPlan";
+      AssignedPlan@1010 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.ServicePlanInfo";
+      ServicePlanIdValue@1011 : Variant;
     BEGIN
       FOREACH AssignedPlan IN GraphUser.AssignedPlans DO BEGIN
-        IF IsNavServicePlan(AssignedPlan.ServicePlanId) THEN
+        ServicePlanIdValue := AssignedPlan.ServicePlanId;
+        IF IsNavServicePlan(ServicePlanIdValue) THEN
           EXIT(TRUE);
       END;
 
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE IsNavServicePlan@26(ServicePlanId@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Guid") : Boolean;
+    LOCAL PROCEDURE IsNavServicePlan@26(ServicePlanId@1001 : DotNet "'mscorlib, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Guid") : Boolean;
     VAR
       Plan@1000 : Record 9004;
     BEGIN
@@ -274,7 +295,7 @@
     PROCEDURE GetUserObjectId@20(ForUserSecurityId@1002 : GUID) : Text[250];
     VAR
       User@1001 : Record 2000000120;
-      GraphUser@1000 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User";
+      GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
     BEGIN
       IF NOT User.GET(ForUserSecurityId) THEN
         EXIT('');
@@ -305,12 +326,42 @@
       EXIT(FALSE)
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE IsUserTenantAdmin@34() : Boolean;
+    VAR
+      GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
+      GraphRoleInfo@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.RoleInfo";
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      IF NOT GetGraphUserFromObjectId(USERSECURITYID,GraphUser) THEN BEGIN
+        SENDTRACETAG('0000728',UserCategoryTxt,VERBOSITY::Error,CouldNotGetUserErr,DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+
+      IF ISNULL(GraphUser) THEN BEGIN
+        SENDTRACETAG('000071V',UserCategoryTxt,VERBOSITY::Error,CouldNotGetUserErr,DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+
+      FOREACH GraphRoleInfo IN GraphUser.Roles DO
+        IF NOT ISNULL(GraphRoleInfo) THEN
+          IF GraphRoleInfo.RoleTemplateId = CompanyAdminRoleTemplateIdTok THEN BEGIN
+            SENDTRACETAG('000071T',UserCategoryTxt,VERBOSITY::Normal,UserTenantAdminMsg,DATACLASSIFICATION::CustomerContent);
+            EXIT(TRUE);
+          END;
+
+      SENDTRACETAG('000071Y',UserCategoryTxt,VERBOSITY::Normal,UserNotTenantAdminMsg,DATACLASSIFICATION::CustomerContent);
+
+      EXIT(FALSE);
+    END;
+
     PROCEDURE GetAzureUserPlanRoleCenterId@1020(ForUserSecurityId@1003 : GUID) : Integer;
     VAR
       TempO365Plan@1001 : TEMPORARY Record 9004;
       User@1005 : Record 2000000120;
-      GraphUser@1006 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User";
+      GraphUser@1006 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
     BEGIN
       IF NOT User.GET(ForUserSecurityId) THEN
         EXIT(0);
@@ -337,11 +388,15 @@
       RoleCenterID := GetAzureUserPlanRoleCenterId(ForUserSecurityId);
     END;
 
-    LOCAL PROCEDURE UpdateUserFromAzureGraph@15(VAR User@1001 : Record 2000000120;VAR GraphUser@1002 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User") : Boolean;
+    LOCAL PROCEDURE UpdateUserFromAzureGraph@15(VAR User@1001 : Record 2000000120;VAR GraphUser@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo") : Boolean;
     VAR
       ModifyUser@1003 : Boolean;
       TempString@1004 : Text;
     BEGIN
+      User.LOCKTABLE;
+      IF NOT User.GET(User."User Security ID") THEN
+        EXIT;
+
       IF (UPPERCASE(FORMAT(GraphUser.AccountEnabled)) = 'TRUE') AND (User.State = User.State::Disabled) THEN BEGIN
         User.State := User.State::Enabled;
         ModifyUser := TRUE;
@@ -388,7 +443,7 @@
       EXIT(ModifyUser);
     END;
 
-    LOCAL PROCEDURE UpdateUserPlansFromAzureGraph@23(ForUserSecurityId@1003 : GUID;VAR GraphUser@1000 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User");
+    LOCAL PROCEDURE UpdateUserPlansFromAzureGraph@23(ForUserSecurityId@1003 : GUID;VAR GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
     VAR
       TempO365Plan@1001 : TEMPORARY Record 9004;
     BEGIN
@@ -401,11 +456,10 @@
       AddNewlyAssignedUserPlans(TempO365Plan,ForUserSecurityId);
     END;
 
-    [Internal]
     PROCEDURE UpdateUserPlansFromAzureGraphAllUsers@22();
     VAR
       User@1000 : Record 2000000120;
-      GraphUser@1002 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User";
+      GraphUser@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
     BEGIN
       IF NOT Initialize THEN
         EXIT;
@@ -444,7 +498,7 @@
     VAR
       User@1001 : Record 2000000120;
       ModifiedUser@1002 : Record 2000000120;
-      GraphUser@1003 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User";
+      GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
       UserSecurityId@1005 : GUID;
     BEGIN
       // Clear all duplicate authentication email.
@@ -466,9 +520,9 @@
       UNTIL NOT User.FINDFIRST;
     END;
 
-    LOCAL PROCEDURE UpdateAuthenticationEmail@38(VAR User@1000 : Record 2000000120;VAR GraphUser@1001 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.User");
+    LOCAL PROCEDURE UpdateAuthenticationEmail@38(VAR User@1000 : Record 2000000120;VAR GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
     VAR
-      NavUserAuthenticationHelper@1002 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+      NavUserAuthenticationHelper@1002 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
     BEGIN
       User."Authentication Email" := COPYSTR(GraphUser.UserPrincipalName,1,MAXSTRLEN(User."Authentication Email"));
       User.MODIFY;
@@ -479,7 +533,7 @@
     VAR
       Language@1002 : Record 8;
       UserPersonalization@1004 : Record 2000000073;
-      ApplicationManagement@1005 : Codeunit 1;
+      LanguageManagement@1005 : Codeunit 43;
       IdentityManagement@1006 : Codeunit 9801;
       LanguageCode@1003 : Code[10];
       LanguageId@1001 : Integer;
@@ -487,7 +541,7 @@
       IF NOT IdentityManagement.IsInvAppId THEN
         EXIT;
 
-      LanguageId := ApplicationManagement.ApplicationLanguage;
+      LanguageId := LanguageManagement.ApplicationLanguage;
 
       // We will use default application language if the PreferredLanguage is blank or en-us
       // (i.e. don't spend time trying to lookup the code)
@@ -510,19 +564,20 @@
       UserPersonalization.LOCKTABLE;
       UserPersonalization.GET(USERSECURITYID);
       UserPersonalization.VALIDATE("Language ID",LanguageId);
+      UserPersonalization.VALIDATE("Locale ID",LanguageId);
       UserPersonalization.MODIFY(TRUE);
     END;
 
     [TryFunction]
     LOCAL PROCEDURE TryGetLanguageCode@25(CultureName@1000 : Text;VAR CultureCode@1002 : Code[10]);
     VAR
-      CultureInfo@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+      CultureInfo@1001 : DotNet "'mscorlib, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
     BEGIN
       CultureInfo := CultureInfo.CultureInfo(CultureName);
       CultureCode := CultureInfo.ThreeLetterWindowsLanguageName;
     END;
 
-    LOCAL PROCEDURE InitializeAsNewUser@5(NewUserSecurityId@1000 : GUID;VAR GraphUser@1001 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.IUser");
+    LOCAL PROCEDURE InitializeAsNewUser@5(NewUserSecurityId@1000 : GUID;VAR GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
     VAR
       User@1003 : Record 2000000120;
     BEGIN
@@ -551,7 +606,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryCreateGraph@10(VAR GraphQuery@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery");
+    LOCAL PROCEDURE TryCreateGraph@10(VAR GraphQuery@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery");
     BEGIN
       GraphQuery := GraphQuery.GraphQuery
     END;
@@ -579,27 +634,125 @@
       UserGroupMember.SETRANGE("User Security ID",UserPlan."User Security ID");
       REPEAT
         UserGroupMember.SETRANGE("User Group Code",UserGroupPlan."User Group Code");
-        UserGroupMember.DELETEALL;
+        UserGroupMember.DELETEALL(TRUE);
       UNTIL UserGroupPlan.NEXT = 0;
     END;
 
     [Integration(DEFAULT,TRUE)]
-    [External]
-    LOCAL PROCEDURE OnInitialize@21(VAR GraphQuery@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery");
+    LOCAL PROCEDURE OnInitialize@21(VAR GraphQuery@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery");
     BEGIN
     END;
 
-    [External]
-    PROCEDURE GetTenantDetail@14(VAR TenantDetail@1000 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.TenantDetail") : Boolean;
+    PROCEDURE GetTenantDetail@14(VAR TenantDetail@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.TenantInfo") : Boolean;
     BEGIN
-      IF ISNULL(TenantDetail) THEN;
-      EXIT(FALSE);
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      TenantDetail := Graph.GetTenantDetail;
+      EXIT(NOT ISNULL(TenantDetail));
     END;
 
     [External]
     PROCEDURE SetTestability@140(EnableTestability@1000 : Boolean);
     BEGIN
       IsTest := EnableTestability;
+    END;
+
+    PROCEDURE CheckMixedPlans@28();
+    VAR
+      Plan@1000 : Record 9004;
+      UserPlan@1001 : Record 9005;
+      Company@1002 : Record 2000000006;
+      PermissionManager@1003 : Codeunit 9002;
+    BEGIN
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        EXIT;
+
+      IF NOT GUIALLOWED THEN
+        EXIT;
+
+      IF Company.GET(COMPANYNAME) THEN
+        IF Company."Evaluation Company" THEN
+          EXIT;
+
+      IF Plan.ISEMPTY THEN
+        EXIT;
+
+      IF UserPlan.ISEMPTY THEN
+        EXIT;
+
+      IF NOT MixedPlansExist THEN
+        EXIT;
+
+      IF NOT PermissionManager.CanCurrentUserManagePlansAndGroups THEN BEGIN
+        IF PlansExist(Plan.GetBasicPlanId) THEN
+          ERROR(MixedSKUsWithBasicErr);
+        ERROR(MixedSKUsWithoutBasicErr);
+      END;
+      MESSAGE(ChangesInPlansDetectedMsg);
+    END;
+
+    PROCEDURE MixedPlansExist@29() : Boolean;
+    VAR
+      Plan@1000 : Record 9004;
+      BasicPlanUserExists@1005 : Boolean;
+      EssentialPlanUserExists@1006 : Boolean;
+      PremiumPlanUserExists@1007 : Boolean;
+    BEGIN
+      BasicPlanUserExists := PlansExist(Plan.GetBasicPlanId);
+      EssentialPlanUserExists := PlansExist(Plan.GetEssentialPlanId);
+      PremiumPlanUserExists := PlansExist(Plan.GetPremiumPlanId);
+
+      IF (BasicPlanUserExists AND EssentialPlanUserExists) OR (BasicPlanUserExists AND PremiumPlanUserExists) OR
+         (EssentialPlanUserExists AND PremiumPlanUserExists)
+      THEN
+        EXIT(TRUE)
+    END;
+
+    PROCEDURE PlansExist@31(PlanId@1003 : GUID) : Boolean;
+    VAR
+      UsersInPlans@1002 : Query 774;
+    BEGIN
+      UsersInPlans.SETRANGE(User_State,UsersInPlans.User_State::Enabled);
+      UsersInPlans.SETRANGE(Plan_ID,PlanId);
+      IF UsersInPlans.OPEN THEN
+        EXIT(UsersInPlans.READ);
+    END;
+
+    [EventSubscriber(Codeunit,40,OnAfterCompanyOpen)]
+    LOCAL PROCEDURE CheckMixedPlansOnAfterCompanyOpen@30();
+    VAR
+      AzureADUserManagement@1000 : Codeunit 9010;
+    BEGIN
+      AzureADUserManagement.CheckMixedPlans;
+    END;
+
+    [External]
+    PROCEDURE SynchronizeLicensedUserFromDirectory@32(AuthenticationEmail@1002 : Text) : Boolean;
+    VAR
+      User@1001 : Record 2000000120;
+      GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      GraphUser := Graph.GetUser(AuthenticationEmail);
+      IF ISNULL(GraphUser) THEN
+        EXIT(FALSE);
+
+      IF GetUserFromAuthenticationObjectId(GraphUser.ObjectId,User) THEN BEGIN
+        UpdateUserFromAzureGraph(User,GraphUser);
+        UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
+      END ELSE
+        CreateNewUserFromGraphUser(GraphUser);
+
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SynchronizeAllLicensedUsersFromDirectory@33();
+    BEGIN
+      CreateNewUsersFromAzureAD
     END;
 
     BEGIN

@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.04.18;
+    Date=13.11.18;
     Time=12:00:00;
     Version List=;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Tenantprofilseiten-Metadaten;
                ENU=Tenant Profile Page Metadata];
   }
@@ -26,10 +27,15 @@
                                                               ENU=Page Metadata] }
     { 5   ;   ;Page AL             ;BLOB          ;CaptionML=[DEU=Seite AL;
                                                               ENU=Page AL] }
+    { 6   ;   ;Owner               ;Option        ;CaptionML=[DEU=Besitzer;
+                                                              ENU=Owner];
+                                                   OptionCaptionML=[DEU=System,Tenant;
+                                                                    ENU=System,Tenant];
+                                                   OptionString=System,Tenant }
   }
   KEYS
   {
-    {    ;Profile ID,Page ID,App ID               ;Clustered=Yes }
+    {    ;Profile ID,Page ID,App ID,Owner         ;Clustered=Yes }
   }
   FIELDGROUPS
   {

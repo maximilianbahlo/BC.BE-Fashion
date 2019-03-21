@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -92,8 +92,7 @@
       UNTIL CurrentMonth <> Month + 1;
     END;
 
-    [Internal]
-    PROCEDURE GenerateChart@1(Chart@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn";VAR TempNameValueBuffer@1001 : TEMPORARY Record 823;XCaption@1002 : Text;YCaption@1006 : Text);
+    PROCEDURE GenerateChart@1(Chart@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn";VAR TempNameValueBuffer@1001 : TEMPORARY Record 823;XCaption@1002 : Text;YCaption@1006 : Text);
     VAR
       TempBusinessChartBuffer@1000 : TEMPORARY Record 485;
       GLSetup@1007 : Record 98;
@@ -121,26 +120,35 @@
     [External]
     PROCEDURE GenerateMonthlyCustomers@4(Month@1000 : Integer;VAR ResultingCustomer@1001 : Record 18) : Boolean;
     VAR
-      CustLedgerEntry@1002 : Record 21;
       AccountingPeriod@1004 : Record 50;
+      SalesInvoiceEntityAggregate@1003 : Record 5475;
     BEGIN
       GetCurrentAccountingPeriod(AccountingPeriod);
 
       Month := GetNumberOfElapsedMonthsInFY(Month,AccountingPeriod) - 1;
-
-      CustLedgerEntry.SETRANGE("Posting Date",
+      SalesInvoiceEntityAggregate.SETFILTER(Status,'%1|%2|%3',
+        SalesInvoiceEntityAggregate.Status::Open,
+        SalesInvoiceEntityAggregate.Status::Paid,
+        SalesInvoiceEntityAggregate.Status::"In Review");
+      SalesInvoiceEntityAggregate.SETRANGE(Posted,TRUE);
+      SalesInvoiceEntityAggregate.SETRANGE("Document Date",
         CALCDATE(STRSUBSTNO('<%1M+1D>',Month - 1),CALCDATE('<CM>',AccountingPeriod."Starting Date")),
         CALCDATE(STRSUBSTNO('<%1M>',Month),CALCDATE('<CM>',AccountingPeriod."Starting Date")));
 
-      IF CustLedgerEntry.ISEMPTY THEN
-        EXIT(FALSE);
-
-      EXIT(GetCustomersFromCustLedgerEntries(CustLedgerEntry,ResultingCustomer));
+      EXIT(GetCustomersFromSalesInvoiceEntityAggregates(SalesInvoiceEntityAggregate,ResultingCustomer));
     END;
 
     [External]
     PROCEDURE GetCurrentAccountingPeriod@5(VAR AccountingPeriod@1000 : Record 50);
+    VAR
+      AccountingPeriodMgt@1001 : Codeunit 360;
     BEGIN
+      IF IsEmptyAccountingPeriod THEN BEGIN
+        AccountingPeriod.RESET;
+        AccountingPeriodMgt.InitStartYearAccountingPeriod(AccountingPeriod,WORKDATE);
+        EXIT;
+      END;
+
       AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
       AccountingPeriod.SETFILTER("Starting Date",'..%1',WORKDATE);
 
@@ -185,15 +193,19 @@
     END;
 
     [External]
-    PROCEDURE GetCustomersFromCustLedgerEntries@7(VAR CustLedgerEntry@1000 : Record 21;VAR ResultingCustomer@1001 : Record 18) : Boolean;
+    PROCEDURE GetCustomersFromSalesInvoiceEntityAggregates@7(VAR SalesInvoiceEntityAggregate@1000 : Record 5475;VAR ResultingCustomer@1001 : Record 18) : Boolean;
     BEGIN
-      IF NOT CustLedgerEntry.FINDSET THEN
+      IF SalesInvoiceEntityAggregate.ISEMPTY THEN
+        EXIT(FALSE);
+
+      SalesInvoiceEntityAggregate.SETFILTER("Sell-to Customer No.",'<>''''');
+      IF NOT SalesInvoiceEntityAggregate.FINDSET THEN
         EXIT(FALSE);
 
       REPEAT
-        IF ResultingCustomer.GET(CustLedgerEntry."Customer No.") THEN
+        IF ResultingCustomer.GET(SalesInvoiceEntityAggregate."Sell-to Customer No.") THEN
           ResultingCustomer.MARK(TRUE);
-      UNTIL CustLedgerEntry.NEXT = 0;
+      UNTIL SalesInvoiceEntityAggregate.NEXT = 0;
 
       EXIT(ResultingCustomer.MARKEDONLY(TRUE));
     END;
@@ -205,6 +217,13 @@
     BEGIN
       GetCurrentAccountingPeriod(AccountingPeriod);
       EXIT(GetNumberOfElapsedMonthsInFYByDate(WORKDATE,AccountingPeriod));
+    END;
+
+    LOCAL PROCEDURE IsEmptyAccountingPeriod@9() : Boolean;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      EXIT(AccountingPeriod.ISEMPTY);
     END;
 
     BEGIN

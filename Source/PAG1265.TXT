@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Setup;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  DataExchDef@1000 : Record 1222;
                                BEGIN
@@ -68,8 +69,8 @@
                 Name=CaptionField;
                 CaptionML=[DEU=Caption;
                            ENU=Caption];
-                ToolTipML=[DEU=Gibt die Beschriftung des Felds in Dynamics NAV an, dem der Knoten in der Wechselkursdatei zugeordnet werden muss.;
-                           ENU=Specifies the caption of the field in Dynamics NAV that the node in the currency exchange rate file must map to.];
+                ToolTipML=[DEU=Gibt die Beschriftung des Felds in Dynamics 365 an, dem der Knoten in der Wechselkursdatei zugeordnet werden muss.;
+                           ENU=Specifies the caption of the field in Dynamics 365 that the node in the currency exchange rate file must map to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Caption;
                 Enabled=IsRecordOfTypeField;
@@ -83,8 +84,8 @@
                 Name=SourceField;
                 CaptionML=[DEU=Herkunft;
                            ENU=Source];
-                ToolTipML=[DEU=Gibt den XPath zum XML-Knoten an, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden muss.;
-                           ENU=Specifies the XPath to the XML node that must be mapped to the specified field in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt den XPath zum XML-Knoten an, der dem angegebenen Feld in Microsoft Dynamics 365 zugeordnet werden muss.;
+                           ENU=Specifies the XPath to the XML node that must be mapped to the specified field in Microsoft Dynamics 365.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Source;
                 OnAssistEdit=BEGIN
@@ -101,8 +102,8 @@
                 Editable=IsRecordOfTypeField }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Regel für das Umwandeln von importiertem Text in einen unterstützten Wert an, bevor er einem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann. Wenn Sie in diesem Feld einen Wert auswählen, wird derselbe Wert im Feld "Transformationsregel" in der Tabelle "Datenaustausch-Feldzuordnungspuffer" eingegeben und umgekehrt.;
-                           ENU=Specifies a rule for transforming imported text to a supported value before it can be mapped to a specified field in Microsoft Dynamics NAV. When you choose a value in this field, the same value is entered in the Transformation Rule field in the Data Exch. Field Mapping table and vice versa.];
+                ToolTipML=[DEU=Gibt eine Regel für das Umwandeln von importiertem Text in einen unterstützten Wert an, bevor er einem angegebenen Feld in Microsoft Dynamics 365 zugeordnet werden kann. Wenn Sie in diesem Feld einen Wert auswählen, wird derselbe Wert im Feld "Transformationsregel" in der Tabelle "Datenaustausch-Feldzuordnungspuffer" eingegeben und umgekehrt.;
+                           ENU=Specifies a rule for transforming imported text to a supported value before it can be mapped to a specified field in Microsoft Dynamics 365. When you choose a value in this field, the same value is entered in the Transformation Rule field in the Data Exch. Field Mapping table and vice versa.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transformation Rule" }
 
@@ -140,7 +141,6 @@
       DataExchDefCode := NewDataExchDefCode;
     END;
 
-    [Internal]
     PROCEDURE SetSuggestedField@6(VAR TempNewSuggestedField@1000 : TEMPORARY Record 2000000041);
     BEGIN
       IF TempNewSuggestedField.FINDSET THEN BEGIN

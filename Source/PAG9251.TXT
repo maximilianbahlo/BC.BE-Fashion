@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -85,14 +85,14 @@
                 Name=Code;
                 ToolTipML=[DEU=Gibt den Code für die Dimension an.;
                            ENU=Specifies the code for the dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code }
 
     { 3   ;2   ;Field     ;
                 Name=Name;
                 ToolTipML=[DEU=Gibt den Dimensionscode an, den Sie im Feld "Code" eingeben.;
                            ENU=Specifies the dimension code you enter in the Code field.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name }
 
     { 1015;2   ;Field     ;

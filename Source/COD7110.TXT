@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       GLSetup@1025 : Record 98;
       InventorySetup@1024 : Record 313;
       SalesSetup@1023 : Record 311;
+      AccountingPeriodMgt@1012 : Codeunit 360;
       StartDate@1019 : Date;
       EndDate@1018 : Date;
       FiscalStartDate@1017 : Date;
@@ -292,7 +293,6 @@
       AnalysisLine.SETFILTER("Source No. Filter",CurrentSourceTypeNoFilter);
     END;
 
-    [Internal]
     PROCEDURE LookupSourceNo@8(VAR AnalysisLine@1000 : Record 7114;CurrentSourceTypeFilter@1002 : ' ,Customer,Vendor,Item';VAR CurrentSourceTypeNoFilter@1001 : Text);
     VAR
       CustList@1005 : Page 22;
@@ -324,39 +324,11 @@
       SetSourceNo(AnalysisLine,CurrentSourceTypeNoFilter);
     END;
 
-    [External]
-    PROCEDURE FindFiscalYear@67(BalanceDate@1000 : Date) : Date;
-    VAR
-      AccountingPeriod@1001 : Record 50;
-    BEGIN
-      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
-      AccountingPeriod.SETRANGE("Starting Date",0D,BalanceDate);
-      IF AccountingPeriod.FINDLAST THEN
-        EXIT(AccountingPeriod."Starting Date");
-      AccountingPeriod.RESET;
-      AccountingPeriod.FINDFIRST;
-      EXIT(AccountingPeriod."Starting Date");
-    END;
-
-    LOCAL PROCEDURE FindEndOfFiscalYear@66(BalanceDate@1000 : Date) : Date;
-    VAR
-      AccountingPeriod@1001 : Record 50;
-    BEGIN
-      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
-      AccountingPeriod.SETFILTER("Starting Date",'>%1',FindFiscalYear(BalanceDate));
-      IF AccountingPeriod.FINDFIRST THEN
-        EXIT(CALCDATE('<-1D>',AccountingPeriod."Starting Date"));
-      EXIT(DMY2DATE(31,12,9999));
-    END;
-
     LOCAL PROCEDURE AccPeriodStartEnd@65(Formula@1002 : Code[20];Date@1000 : Date;VAR StartDate@1013 : Date;VAR EndDate@1014 : Date);
     VAR
       AnalysisColumn@1006 : Record 7118;
-      AccountingPeriod@1001 : Record 50;
-      AccountingPeriodFY@1007 : Record 50;
       Steps@1005 : Integer;
       Type@1004 : ' ,Period,Fiscal Year,Fiscal Halfyear,Fiscal Quarter';
-      CurrentPeriodNo@1003 : Integer;
       RangeFromType@1012 : 'Int,CP,LP';
       RangeToType@1011 : 'Int,CP,LP';
       RangeFromInt@1010 : Integer;
@@ -368,94 +340,10 @@
       AnalysisColumn.ParsePeriodFormula(
         Formula,Steps,Type,RangeFromType,RangeToType,RangeFromInt,RangeToInt);
 
-      // Find current period
-      AccountingPeriod.SETFILTER("Starting Date",'<=%1',Date);
-      IF NOT AccountingPeriod.FIND('+') THEN BEGIN
-        AccountingPeriod.RESET;
-        IF Steps < 0 THEN
-          AccountingPeriod.FIND('-')
-        ELSE
-          AccountingPeriod.FIND('+')
-      END;
-      AccountingPeriod.RESET;
-
-      CASE Type OF
-        Type::Period:
-          BEGIN
-            IF AccountingPeriod.NEXT(Steps) <> Steps THEN
-              PeriodError := TRUE;
-            StartDate := AccountingPeriod."Starting Date";
-            EndDate := AccPeriodEndDate(StartDate);
-          END;
-        Type::"Fiscal Year":
-          BEGIN
-            AccountingPeriodFY := AccountingPeriod;
-            WHILE NOT AccountingPeriodFY."New Fiscal Year" DO
-              IF AccountingPeriodFY.FIND('<') THEN
-                CurrentPeriodNo += 1
-              ELSE
-                AccountingPeriodFY."New Fiscal Year" := TRUE;
-            AccountingPeriodFY.SETRANGE("New Fiscal Year",TRUE);
-            AccountingPeriodFY.NEXT(Steps);
-
-            AccPeriodStartOrEnd(AccountingPeriodFY,CurrentPeriodNo,RangeFromType,RangeFromInt,FALSE,StartDate);
-            AccPeriodStartOrEnd(AccountingPeriodFY,CurrentPeriodNo,RangeToType,RangeToInt,TRUE,EndDate);
-          END;
-      END;
+      AccountingPeriodMgt.AccPeriodStartEnd(
+        Date,StartDate,EndDate,PeriodError,Steps,Type,RangeFromType,RangeToType,RangeFromInt,RangeToInt);
     END;
 
-    LOCAL PROCEDURE AccPeriodEndDate@59(StartDate@1000 : Date) : Date;
-    VAR
-      AccountingPeriod@1001 : Record 50;
-    BEGIN
-      AccountingPeriod."Starting Date" := StartDate;
-      IF AccountingPeriod.FIND('>') THEN
-        EXIT(AccountingPeriod."Starting Date" - 1);
-      EXIT(DMY2DATE(31,12,9999));
-    END;
-
-    LOCAL PROCEDURE AccPeriodGetPeriod@35(VAR AccountingPeriod@1001 : Record 50;AccPeriodNo@1000 : Integer);
-    BEGIN
-      CASE TRUE OF
-        AccPeriodNo > 0:
-          BEGIN
-            AccountingPeriod.NEXT(AccPeriodNo);
-            EXIT;
-          END;
-        AccPeriodNo = 0:
-          EXIT;
-        AccPeriodNo < 0:
-          BEGIN
-            AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
-            IF NOT AccountingPeriod.FIND('>') THEN BEGIN
-              AccountingPeriod.RESET;
-              AccountingPeriod.FIND('+');
-              EXIT;
-            END;
-            AccountingPeriod.RESET;
-            AccountingPeriod.FIND('<');
-            EXIT;
-          END;
-      END;
-    END;
-
-    LOCAL PROCEDURE AccPeriodStartOrEnd@30(AccountingPeriod@1000 : Record 50;CurrentPeriodNo@1007 : Integer;RangeType@1006 : 'Int,CP,LP';RangeInt@1009 : Integer;EndDate@1003 : Boolean;VAR Date@1002 : Date);
-    BEGIN
-      CASE RangeType OF
-        RangeType::CP:
-          AccPeriodGetPeriod(AccountingPeriod,CurrentPeriodNo);
-        RangeType::LP:
-          AccPeriodGetPeriod(AccountingPeriod,-1);
-        RangeType::Int:
-          AccPeriodGetPeriod(AccountingPeriod,RangeInt - 1);
-      END;
-      IF EndDate THEN
-        Date := AccPeriodEndDate(AccountingPeriod."Starting Date")
-      ELSE
-        Date := AccountingPeriod."Starting Date";
-    END;
-
-    [Internal]
     PROCEDURE CalcCell@29(VAR AnalysisLine@1000 : Record 7114;VAR AnalysisColumn@1001 : Record 7118;DrillDown@1004 : Boolean) : Decimal;
     VAR
       ErrorText@1002 : Text;
@@ -481,7 +369,7 @@
       StartDate := AnalysisLine.GETRANGEMIN("Date Filter");
       IF EndDate <> AnalysisLine.GETRANGEMAX("Date Filter") THEN BEGIN
         EndDate := AnalysisLine.GETRANGEMAX("Date Filter");
-        FiscalStartDate := FindFiscalYear(EndDate);
+        FiscalStartDate := AccountingPeriodMgt.FindFiscalYear(EndDate);
       END;
       DivisionError := FALSE;
       PeriodError := FALSE;
@@ -764,11 +652,11 @@
             ToDate := CALCDATE('<CM>',CALCDATE("Comparison Date Formula",EndDate))
           ELSE
             ToDate := CALCDATE("Comparison Date Formula",EndDate);
-          FiscalStartDate2 := FindFiscalYear(ToDate);
+          FiscalStartDate2 := AccountingPeriodMgt.FindFiscalYear(ToDate);
         END ELSE
           IF "Comparison Period Formula" <> '' THEN BEGIN
             AccPeriodStartEnd("Comparison Period Formula",StartDate,FromDate,ToDate);
-            FiscalStartDate2 := FindFiscalYear(ToDate);
+            FiscalStartDate2 := AccountingPeriodMgt.FindFiscalYear(ToDate);
           END ELSE BEGIN
             FromDate := StartDate;
             ToDate := EndDate;
@@ -789,12 +677,12 @@
             ItemStatisticsBuf.SETRANGE(
               "Date Filter",
               CALCDATE('<+1D>',ToDate),
-              FindEndOfFiscalYear(FiscalStartDate2));
+              AccountingPeriodMgt.FindEndOfFiscalYear(FiscalStartDate2));
           "Column Type"::"Entire Fiscal Year":
             ItemStatisticsBuf.SETRANGE(
               "Date Filter",
               FiscalStartDate2,
-              FindEndOfFiscalYear(FiscalStartDate2));
+              AccountingPeriodMgt.FindEndOfFiscalYear(FiscalStartDate2));
         END;
       END;
     END;

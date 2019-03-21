@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -75,7 +75,7 @@
                            ENU=Show Items in Transit];
                 ToolTipML=[DEU=Gibt die Artikel in Transit zwischen Lagerorten an.;
                            ENU=Specifies the items in transit between locations.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=ShowInTransit;
                 OnValidate=BEGIN
                              ShowInTransitOnAfterValidate;
@@ -126,7 +126,6 @@
       MATRIX_CurrSetLength@1004 : Integer;
       UnspecifiedLocationCodeTxt@1005 : TextConst '@@@=Code for unspecified location;DEU=NICHT SPEZIFIZIERT;ENU=UNSPECIFIED';
 
-    [Internal]
     PROCEDURE SetColumns@6(SetWanted@1002 : 'Initial,Previous,Same,Next');
     VAR
       MatrixMgt@1000 : Codeunit 9200;
@@ -181,7 +180,7 @@
     BEGIN
       CurrPage.MatrixForm.PAGE.Load(MATRIX_CaptionSet,MatrixRecords,TempMatrixLocation,MATRIX_CurrSetLength);
       CurrPage.MatrixForm.PAGE.SETRECORD(Rec);
-      CurrPage.UPDATE;
+      CurrPage.UPDATE(FALSE);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -204,8 +204,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 17      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
@@ -303,11 +303,11 @@
                                END;
                                 }
       { 33      ;2   ;Action    ;
-                      Name=AssignSalesQuote;
-                      CaptionML=[DEU=Verkaufsangebot z&uweisen;
-                                 ENU=Assign Sales &Quote];
-                      ToolTipML=[DEU=Weist ein Verkaufsangebot einer Verkaufschance zu.;
-                                 ENU=Assign a sales quote to an opportunity.];
+                      Name=CreateSalesQuote;
+                      CaptionML=[DEU=&Verkaufsangebot erstellen;
+                                 ENU=Create Sales &Quote];
+                      ToolTipML=[DEU=Erstellt ein neues Verkaufsangebot und fügt die Verkaufschance als Debitor ein.;
+                                 ENU=Create a new sales quote with the opportunity inserted as the customer.];
                       ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Enabled=OppInProgress;
@@ -315,7 +315,7 @@
                       Image=Allocate;
                       PromotedCategory=Process;
                       OnAction=BEGIN
-                                 AssignQuote;
+                                 CreateQuote;
                                END;
                                 }
       { 48      ;2   ;Action    ;
@@ -408,14 +408,14 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des für die Verkaufschance verantwortlichen Verkäufers an.;
                            ENU=Specifies the code of the salesperson that is responsible for the opportunity.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Salesperson Code";
                 Editable=SalespersonCodeEditable }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Verkaufsbelegs an (Angebot, Auftrag, gebuchte Rechnung). Die Kombination aus Verkaufsbelegnr. und Verkaufsbelegart gibt an, welcher Verkaufsbeleg der Verkaufschance zugewiesen ist.;
                            ENU=Specifies the type of the sales document (Quote, Order, Posted Invoice). The combination of Sales Document No. and Sales Document Type specifies which sales document is assigned to the opportunity.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Document Type";
                 ValuesAllowed=[" ";Quote;Order];
                 Importance=Additional;
@@ -424,7 +424,7 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Verkaufsbelegs an, der für diese Verkaufschance erstellt wurde.;
                            ENU=Specifies the number of the sales document that has been created for this opportunity.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Document No.";
                 Importance=Additional;
                 Editable=SalesDocumentNoEditable }

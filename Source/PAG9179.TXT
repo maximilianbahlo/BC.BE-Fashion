@@ -2,23 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Anwendungsbereich;
                ENU=Application Area];
+    ApplicationArea=#All;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table9179;
     PageType=List;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
-    OnOpenPage=BEGIN
-                 ApplicationAreaSetup.GetApplicationAreaBuffer(Rec);
+    OnOpenPage=VAR
+                 ApplicationAreaMgmt@1000 : Codeunit 9178;
+               BEGIN
+                 ApplicationAreaMgmt.GetApplicationAreaBuffer(Rec);
                END;
 
     OnModifyRecord=BEGIN
@@ -64,13 +68,14 @@
   CODE
   {
     VAR
-      ApplicationAreaSetup@1000 : Record 9178;
-      ReSignInMsg@1001 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Dynamics NAV client.";DEU=Melden Sie sich ab und anschließend wieder an, um die Änderungen zu übernehmen.;ENU=You must sign out and then sign in again to have the changes take effect.';
+      ReSignInMsg@1001 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Business Central client.";DEU=Melden Sie sich ab und anschließend wieder an, um die Änderungen zu übernehmen.;ENU=You must sign out and then sign in again to have the changes take effect.';
       Modified@1002 : Boolean;
 
     LOCAL PROCEDURE TrySave@1() : Boolean;
+    VAR
+      ApplicationAreaMgmt@1000 : Codeunit 9178;
     BEGIN
-      EXIT(ApplicationAreaSetup.TrySaveApplicationAreaCurrentCompany(Rec));
+      EXIT(ApplicationAreaMgmt.TrySaveApplicationAreaCurrentCompany(Rec));
     END;
 
     BEGIN

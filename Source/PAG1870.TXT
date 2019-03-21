@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
                                  ENU=Finance Charge Memo];
                       ToolTipML=[DEU=Erstellt eine neue Zinsrechnung.;
                                  ENU=Create a new finance charge memo.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(No.);
                       Promoted=Yes;
@@ -69,7 +69,7 @@
                                  ENU=Customer - Balance to Date];
                       ToolTipML=[DEU=Zeigt eine Liste der Zahlungshistorie des Debitors bis zu einem bestimmten Datum an. Sie können den Bericht verwenden, um Ihre gesamten Einnahmen am Ende einer Buchhaltungsperiode oder eines Geschäftsjahres zu extrahieren.;
                                  ENU=View a list with customers' payment history up until a certain date. You can use the report to extract your total sales income at the close of an accounting period or fiscal year.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Report;
@@ -113,7 +113,7 @@
       Heading := Value;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InitializeFromNotificationVar@7(CreditLimitNotification@1000 : Notification);
     VAR
       Customer@1001 : Record 18;

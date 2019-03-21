@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
                                                    BlankZero=Yes }
     { 8   ;   ;Delivery Codeunit Caption;Text250  ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
-                                                                                                                Object ID=FIELD(Codeunit ID)));
+                                                                                                                Object ID=FIELD(Delivery Codeunit ID)));
                                                    CaptionML=[DEU=Versand-Codeunit-Beschriftung;
                                                               ENU=Delivery Codeunit Caption];
                                                    Editable=No }
@@ -71,7 +71,6 @@
       ElectronicFormatErr@1004 : TextConst '@@@="%1=Specified Electronic Format";DEU=Das elektronische Format %1 existiert nicht.;ENU=The electronic format %1 does not exist.';
       FileManagement@1005 : Codeunit 419;
 
-    [Internal]
     PROCEDURE SendElectronically@1(VAR ServerFilePath@1008 : Text[250];VAR ClientFileName@1009 : Text[250];DocumentVariant@1000 : Variant;ElectronicFormat@1003 : Code[20]);
     VAR
       RecordExportBuffer@1002 : Record 62;
@@ -86,7 +85,7 @@
       GetDocumentUsage(DocumentUsage,DocumentVariant);
 
       IF NOT GET(ElectronicFormat,DocumentUsage) THEN
-        ERROR(STRSUBSTNO(NonExistingDocumentFormatErr,ElectronicFormat,FORMAT(DocumentUsage)));
+        ERROR(NonExistingDocumentFormatErr,ElectronicFormat,FORMAT(DocumentUsage));
 
       RecRef.GETTABLE(DocumentVariant);
 
@@ -207,7 +206,7 @@
         DATABASE::Job:
           DocumentUsage := Usage::"Job Quote";
         ELSE
-          ERROR(STRSUBSTNO(UnSupportedTableTypeErr,DocumentRecordRef.CAPTION));
+          ERROR(UnSupportedTableTypeErr,DocumentRecordRef.CAPTION);
       END;
     END;
 
@@ -266,7 +265,7 @@
             EXIT(Job."No.");
           END;
         ELSE
-          ERROR(STRSUBSTNO(UnSupportedTableTypeErr,DocumentRecordRef.CAPTION));
+          ERROR(UnSupportedTableTypeErr,DocumentRecordRef.CAPTION);
       END;
     END;
 
@@ -280,7 +279,7 @@
         SalesHeader."Document Type"::"Credit Memo":
           DocumentUsage := Usage::"Sales Credit Memo";
         ELSE
-          ERROR(STRSUBSTNO(UnSupportedDocumentTypeErr,FORMAT(SalesHeader."Document Type")));
+          ERROR(UnSupportedDocumentTypeErr,FORMAT(SalesHeader."Document Type"));
       END;
     END;
 
@@ -292,7 +291,7 @@
         ServiceHeader."Document Type"::"Credit Memo":
           DocumentUsage := Usage::"Service Credit Memo";
         ELSE
-          ERROR(STRSUBSTNO(UnSupportedDocumentTypeErr,FORMAT(ServiceHeader."Document Type")));
+          ERROR(UnSupportedDocumentTypeErr,FORMAT(ServiceHeader."Document Type"));
       END;
     END;
 
@@ -355,7 +354,7 @@
     VAR
       ElectronicDocumentFormat@1003 : Record 61;
     BEGIN
-      IF ElectronicDocumentFormat.GET(InsertElectronicFormatCode,Usage) THEN
+      IF ElectronicDocumentFormat.GET(InsertElectronicFormatCode,InsertElectronicFormatUsage) THEN
         EXIT;
 
       ElectronicDocumentFormat.INIT;

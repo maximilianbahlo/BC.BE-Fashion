@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Anweisungen zur Einrichtung von O365-Geräten;
                ENU=O365 Device Setup Instructions];
   }
@@ -17,7 +18,7 @@
     { 1   ;   ;Key                 ;Code10        ;CaptionML=[DEU=Schlüssel;
                                                               ENU=Key] }
     { 10  ;   ;Setup URL           ;Text250       ;ExtendedDatatype=URL;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=This field is obsolete after refactoring.;
                                                    CaptionML=[DEU=URL einrichten;
                                                               ENU=Setup URL] }
@@ -37,7 +38,6 @@
     VAR
       ClientTypeManagement@1077 : Codeunit 4;
 
-    [Internal]
     PROCEDURE GetActivationCode@1() : Text;
     VAR
       Url@1000 : Text;

@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kreditoren & Einkauf Einr.;
                ENU=Purchases & Payables Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table312;
     DataCaptionExpr='';
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -78,7 +80,7 @@
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine gebuchte Lieferung und eine gebuchte Einkaufsgutschrift automatisch erstellt werden, wenn Sie eine Gutschrift buchen.;
                            ENU=Specifies that a posted return shipment and a posted purchase credit memo are automatically created when you post a credit memo.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Return Shipment on Credit Memo";
                 Importance=Additional }
 
@@ -121,35 +123,35 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Rahmenaufträgen in Bestellungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from blanket orders to purchase orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Copy Comments Blanket to Order";
                 Importance=Additional }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Bestellungen in Einkaufsrechnungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from purchase orders to purchase invoices.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Invoice";
                 Importance=Additional }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Bestellungen in Eingänge kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from purchase orders to receipts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Receipt";
                 Importance=Additional }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Einkaufsreklamationen in Verkaufsgutschriften kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from purchase return orders to sales credit memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Cmts Ret.Ord. to Cr. Memo";
                 Importance=Additional }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass Kommentare aus der Reklamation in die gebuchte Rücklieferung kopiert werden.;
                            ENU=Specifies that comments are copied from the return order to the posted return shipment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Cmts Ret.Ord. to Ret.Shpt";
                 Importance=Additional }
 
@@ -166,11 +168,11 @@
                 SourceExpr="Check Prepmt. when Posting";
                 Importance=Additional }
 
-    { 1140000;2;Field     ;
-                ToolTipML=[DEU=Gibt das Datumsfeld der Bestellzeile an, die der Erstellung von Lieferbenachrichtigungen entspricht.;
-                           ENU=Specifies the date field of the purchase order line corresponding to the creation of delivery reminders.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Default Del. Rem. Date Field" }
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie oft der Einzelvorgang ausgeführt werden muss, durch den automatisch der Status von Bestellungen aktualisiert wird, deren Vorauszahlung aussteht.;
+                           ENU=Specifies how often the job must run that automatically updates the status of orders that are pending prepayment.];
+                ApplicationArea=#Prepayments;
+                SourceExpr="Prepmt. Auto Update Frequency" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie das Feld "Buchungsdatum" auf Einkaufsbelegen verwendet wird.;
@@ -181,7 +183,7 @@
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Standardwert fest, der in Bestellzeilen in das Feld "Menge akt. Lieferung" und in Einkaufsreklamationszeilen in das Feld "Rücklieferungsmenge zu liefern" eingefügt wird.;
                            ENU=Specifies the default value inserted in the Qty. to Receive field in purchase order lines and in the Return Qty. to Ship field in purchase return order lines.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Default Qty. to Receive";
                 Importance=Additional }
 
@@ -191,6 +193,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Document Deletion Before";
                 Importance=Additional }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Adressänderungen auf den Einkaufsbelegen in die Kreditorenkarte kopiert werden. Standardmäßig werden die Änderungen in die Kreditorenkarte kopiert.;
+                           ENU=Specifies if changes to addresses made on purchase documents are copied to the vendor card. By default, changes are copied to the vendor card.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ignore Updated Addresses" }
 
     { 1904569201;1;Group  ;
                 CaptionML=[DEU=Nummernserie;
@@ -206,14 +214,14 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Einkaufsanfragen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to purchase quotes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Quote Nos.";
                 Importance=Additional }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Rahmenbestellungen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to blanket purchase orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Blanket Order Nos.";
                 Importance=Additional }
 
@@ -284,13 +292,13 @@
                 Importance=Additional }
 
     { 1140002;2;Field     ;
-                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lieferbenachrichtigungen verwendet wird.;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lieferanmahnungen verwendet wird.;
                            ENU=Specifies the number series code used to assign numbers to delivery reminders.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Delivery Reminder Nos." }
 
     { 1140004;2;Field     ;
-                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lieferbenachrichtigungen bei deren Erstellung verwendet wird.;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lieferanmahnungen bei deren Erstellung verwendet wird.;
                            ENU=Specifies the number series code used to assign numbers to delivery reminders when they are issued.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Issued Delivery Reminder Nos." }
@@ -300,52 +308,25 @@
                            ENU=Background Posting];
                 GroupType=Group }
 
-    { 23  ;2   ;Group     ;
-                CaptionML=[DEU=Buchen;
-                           ENU=Post];
-                GroupType=Group }
-
-    { 19  ;3   ;Field     ;
+    { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Ihr Geschäftsprozess Aufgabenwarteschlangen im Hintergrund verwendet, um Belege zu buchen, einschließlich Aufträgen, Rechnungen, Reklamationen und Gutschriften.;
                            ENU=Specifies if your business process uses job queues in the background to post documents, including orders, invoices, return orders, and credit memos.];
                 ApplicationArea=#Suite;
                 SourceExpr="Post with Job Queue" }
 
-    { 17  ;3   ;Field     ;
-                ToolTipML=[DEU=Legt die Priorität der Aufgabenwarteschlange fest, wenn Sie sie im Kontext der Hintergrundbuchung ausführen. Sie können verschiedene Prioritäten für die Buchung festlegen und die Einstellungen buchen und drucken. Die Standardeinstellung ist 1000.;
-                           ENU=Specifies the priority of the job queue when you run it in the context of background posting. You can set different priorities for the post and post and print settings. The default setting is 1000.];
-                ApplicationArea=#Suite;
-                SourceExpr="Job Queue Priority for Post" }
-
-    { 13  ;2   ;Group     ;
-                CaptionML=[DEU=Buchen & drucken;
-                           ENU=Post & Print];
-                GroupType=Group }
-
-    { 15  ;3   ;Field     ;
+    { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Ihr Geschäftsprozess Aufgabenwarteschlangen zum Buchen und Drucken von Einkaufsbelegen verwendet. Aktivieren Sie dieses Kontrollkästchen, um Buchen und Drucken im Hintergrund zu ermöglichen.;
                            ENU=Specifies whether your business process uses job queues to post and print purchase documents. Select this check box to enable background posting and printing.];
                 ApplicationArea=#Suite;
                 SourceExpr="Post & Print with Job Queue" }
 
-    { 11  ;3   ;Field     ;
-                ToolTipML=[DEU=Legt die Priorität der Aufgabenwarteschlange fest, wenn Sie sie im Kontext der Hintergrundbuchung ausführen. Sie können verschiedene Prioritäten für die Buchung festlegen und die Einstellungen buchen und drucken. Die Standardeinstellung ist 1000.;
-                           ENU=Specifies the priority of the job queue when you run it in the context of background posting. You can set different priorities for the post and post and print settings. The default setting is 1000.];
-                ApplicationArea=#Suite;
-                SourceExpr="Job Q. Prio. for Post & Print" }
-
-    { 9   ;2   ;Group     ;
-                CaptionML=[DEU=Allgemein;
-                           ENU=General];
-                GroupType=Group }
-
-    { 5   ;3   ;Field     ;
+    { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Kategorie der Aufgabenwarteschlange an, die Sie der Hintergrundbuchung zuordnen möchten.;
                            ENU=Specifies the code for the category of the job queue that you want to associate with background posting.];
                 ApplicationArea=#Suite;
                 SourceExpr="Job Queue Category Code" }
 
-    { 3   ;3   ;Field     ;
+    { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob eine Benachrichtigung gesendet werden soll, wenn Buchen und Drucken abgeschlossen sind.;
                            ENU=Specifies if a notification is sent when posting and printing is successfully completed.];
                 ApplicationArea=#Suite;
@@ -355,23 +336,27 @@
                 CaptionML=[DEU=Archivierung;
                            ENU=Archiving] }
 
-    { 1140008;2;Field     ;
+    { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Einkaufsangebote archiviert werden sollen, wenn sie gelöscht werden.;
                            ENU=Specifies if you want to archive purchase quotes, when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Archiving Purchase Quote" }
+                SourceExpr="Archive Quotes" }
 
-    { 1140010;2;Field     ;
+    { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Rahmenbestellungen gelöscht werden.;
                            ENU=Specifies that you want to archive the documents, when you delete blanket purchase orders.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Archiving Blanket Purch. Order" }
+                SourceExpr="Archive Orders" }
 
-    { 1140006;2;Field     ;
+    { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Bestellungen oder Reklamationen gelöscht werden.;
                            ENU=Specifies that you want to archive the documents, when you delete purchase orders or return orders.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Arch. Orders and Ret. Orders" }
+                SourceExpr="Archive Blanket Orders" }
+
+    { 37  ;2   ;Field     ;
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Archive Return Orders" }
 
     { 21  ;1   ;Group     ;
                 CaptionML=[DEU=Standardkonten;

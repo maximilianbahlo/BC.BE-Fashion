@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Änderungsprotokollposten;
                ENU=Change Log Entry];
     LookupPageID=Page595;
@@ -106,7 +107,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE GetPrimaryKeyFriendlyName@1() : Text[250];
     VAR
       RecRef@1000 : RecordRef;
@@ -134,13 +134,11 @@
       EXIT(FriendlyName);
     END;
 
-    [Internal]
     PROCEDURE GetLocalOldValue@3() : Text;
     BEGIN
       EXIT(GetLocalValue("Old Value"));
     END;
 
-    [Internal]
     PROCEDURE GetLocalNewValue@4() : Text;
     BEGIN
       EXIT(GetLocalValue("New Value"));

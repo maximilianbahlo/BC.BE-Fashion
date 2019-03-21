@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -87,6 +87,7 @@
             IF User.FINDFIRST THEN
               IF UserSetup.GET(EntityNo) THEN BEGIN
                 // Redirect to use the User Setup table
+                EntityTypeTableNo := DATABASE::"User Setup";
                 RecRef.GETTABLE(UserSetup);
                 CreateRelatedData(RecRef,EntityTypeTableNo,EntityNo,PackageCode,ActionType,GeneratePreview,DataSensitivityOption);
               END;
@@ -96,7 +97,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateRelatedData@5(VAR RecRef@1014 : RecordRef;EntityTypeTableNo@1002 : Integer;EntityNo@1006 : Code[50];VAR PackageCode@1015 : Code[20];ActionType@1016 : 'Export a data subject''s data,Create a data privacy configuration package';GeneratePreview@1019 : Boolean;DataSensitivityOption@1020 : 'Sensitive,Personal,Company Confidential,Normal,Unclassified');
+    [External]
+    PROCEDURE CreateRelatedData@5(VAR RecRef@1014 : RecordRef;EntityTypeTableNo@1002 : Integer;EntityNo@1006 : Code[50];VAR PackageCode@1015 : Code[20];ActionType@1016 : 'Export a data subject''s data,Create a data privacy configuration package';GeneratePreview@1019 : Boolean;DataSensitivityOption@1020 : 'Sensitive,Personal,Company Confidential,Normal,Unclassified');
     VAR
       ConfigPackage@1007 : Record 8623;
       TableRelationsMetadata@1017 : Record 2000000141;
@@ -128,25 +130,29 @@
       END;
 
       CreateEntities;
+      IF EntityTypeTableNo = DATABASE::"User Setup" THEN
+        EntityTypeTableNo := DATABASE::User;
+
       IF DataPrivacyEntities.GET(EntityTypeTableNo) THEN
-        IF EntityTypeTableNo = DATABASE::User THEN
-          EntityKeyField := 1
-        ELSE
+        IF EntityTypeTableNo = DATABASE::User THEN BEGIN
+          EntityKeyField := 1;
+          EntityTypeTableNo := DATABASE::"User Setup";
+        END ELSE
           EntityKeyField := DataPrivacyEntities."Key Field No.";
 
       CreatePackage(ConfigPackage,PackageCode,PackageName);
       CreatePackageTable(PackageCode,EntityTypeTableNo);
 
-      LocalRecRef.OPEN(EntityTypeTableNo);
-      FOR FieldIndex := 1 TO LocalRecRef.FIELDCOUNT DO BEGIN
-        FieldRef := LocalRecRef.FIELDINDEX(FieldIndex);
-        IF IsInPrimaryKey(FieldRef) THEN BEGIN
-          ProcessingOrder += 1;
-          CreatePackageField(ConfigPackage.Code,EntityTypeTableNo,FieldRef.NUMBER,ProcessingOrder);
-          CreatePackageFilter(ConfigPackage.Code,EntityTypeTableNo,EntityKeyField,FORMAT(EntityNo));
-        END;
+      IF OpenRecRef(LocalRecRef,EntityTypeTableNo) THEN BEGIN
+        FOR FieldIndex := 1 TO LocalRecRef.FIELDCOUNT DO
+          IF GetFieldRef(FieldRef,LocalRecRef,FieldIndex) THEN
+            IF IsInPrimaryKey(FieldRef) THEN BEGIN
+              ProcessingOrder += 1;
+              CreatePackageField(ConfigPackage.Code,EntityTypeTableNo,FieldRef.NUMBER,ProcessingOrder);
+              CreatePackageFilter(ConfigPackage.Code,EntityTypeTableNo,EntityKeyField,FORMAT(EntityNo));
+            END;
+        LocalRecRef.CLOSE;
       END;
-      LocalRecRef.CLOSE;
 
       // This will handle the fields on the master table.
       SetRangeDataSensitivity(DataSensitivity,RecRef.NUMBER,DataSensitivityOption);
@@ -295,7 +301,7 @@
             PackageCodeKeep := 'SPC' + TempEntityNumber;
             PackageCodeTemp := 'SP*' + TempEntityNumber;
           END;
-        DATABASE::User:
+        DATABASE::"User Setup":
           BEGIN
             PackageCodeKeep := 'USR' + TempEntityNumber;
             PackageCodeTemp := 'US*' + TempEntityNumber;
@@ -316,14 +322,15 @@
 
     LOCAL PROCEDURE CreatePackage@20(VAR ConfigPackage@1005 : Record 8623;PackageCode@1001 : Code[20];PackageName@1002 : Text[50]);
     VAR
-      ApplicationManagement@1004 : Codeunit 1;
+      LanguageManagement@1004 : Codeunit 43;
+      ApplicationSystemConstants@1000 : Codeunit 9015;
     BEGIN
       ConfigPackage.INIT;
       ConfigPackage.VALIDATE(Code,PackageCode);
       ConfigPackage.VALIDATE("Package Name",PackageName);
-      ConfigPackage."Language ID" := ApplicationManagement.ApplicationLanguage;
+      ConfigPackage."Language ID" := LanguageManagement.ApplicationLanguage;
       ConfigPackage."Product Version" :=
-        COPYSTR(ApplicationManagement.ApplicationVersion,1,STRLEN(ConfigPackage."Product Version"));
+        COPYSTR(ApplicationSystemConstants.ApplicationVersion,1,STRLEN(ConfigPackage."Product Version"));
       IF NOT ConfigPackage.INSERT(TRUE) THEN;
     END;
 
@@ -443,16 +450,14 @@
         ConfigProgressBar.Update(TableRelationsMetadata.TABLENAME);
 
         // Create the fields for the primary key fields first...
-        IF TableIDProcessed <> TableRelationsMetadata."Table ID" THEN BEGIN
-          RecRef.OPEN(TableRelationsMetadata."Table ID");
+        IF (TableIDProcessed <> TableRelationsMetadata."Table ID") AND OpenRecRef(RecRef,TableRelationsMetadata."Table ID") THEN BEGIN
           TableIDProcessed := TableRelationsMetadata."Table ID";
-          FOR FieldIndex := 1 TO RecRef.FIELDCOUNT DO BEGIN
-            FieldRef := RecRef.FIELDINDEX(FieldIndex);
-            IF IsInPrimaryKey(FieldRef) THEN BEGIN
-              ProcessingOrder += 1;
-              CreatePackageField(ConfigPackage.Code,TableRelationsMetadata."Table ID",FieldRef.NUMBER,ProcessingOrder);
-            END;
-          END;
+          FOR FieldIndex := 1 TO RecRef.FIELDCOUNT DO
+            IF GetFieldRef(FieldRef,RecRef,FieldIndex) THEN
+              IF IsInPrimaryKey(FieldRef) THEN BEGIN
+                ProcessingOrder += 1;
+                CreatePackageField(ConfigPackage.Code,TableRelationsMetadata."Table ID",FieldRef.NUMBER,ProcessingOrder);
+              END;
           RecRef.CLOSE;
         END;
 
@@ -482,6 +487,18 @@
           END;
 
       UNTIL TableRelationsMetadata.NEXT = 0;
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE OpenRecRef@6(VAR RecRef@1000 : RecordRef;TableNo@1001 : Integer);
+    BEGIN
+      RecRef.OPEN(TableNo);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE GetFieldRef@4(VAR FieldRef@1000 : FieldRef;VAR RecordRef@1001 : RecordRef;FieldIndex@1002 : Integer);
+    BEGIN
+      FieldRef := RecordRef.FIELDINDEX(FieldIndex);
     END;
 
     LOCAL PROCEDURE InitPackageField@28(VAR ConfigPackageField@1005 : Record 8616;VAR Field@1000 : Record 2000000041;PackageCode@1002 : Code[20];TableId@1001 : Integer;ProcessingOrder@1004 : Integer;FieldId@1006 : Integer);
@@ -529,8 +546,9 @@
         DATABASE::"Service Invoice Header",
         DATABASE::"Service Cr.Memo Header",
         DATABASE::"Return Shipment Header",
-        DATABASE::"Return Receipt Header":
-          IF ContactPerson.GET(FieldValue) THEN // FieldValue is the EntityNo for this method
+        DATABASE::"Return Receipt Header",
+        DATABASE::"Interaction Log Entry":
+          IF ContactPerson.GET(FORMAT(FieldValue,20)) THEN // FieldValue is the EntityNo for this method
             IF ContactCompany.GET(ContactPerson."Company No.") THEN
               FieldValue := FieldValue + ' | ' + ContactCompany."No.";
       END;
@@ -569,7 +587,7 @@
     END;
 
     [Integration]
-    PROCEDURE OnCreateData@9(EntityTypeTableNo@1003 : Integer;EntityNo@1002 : Code[50];PackageCode@1000 : Code[20];ActionType@1004 : 'Export a data subject''s data,Create a data privacy configuration package';GeneratePreview@1005 : Boolean;DataSensitivity@1006 : 'Sensitive,Personal,Company Confidential,Normal,Unclassified');
+    PROCEDURE OnCreateData@9(EntityTypeTableNo@1003 : Integer;EntityNo@1002 : Code[50];VAR PackageCode@1000 : Code[20];ActionType@1004 : 'Export a data subject''s data,Create a data privacy configuration package';GeneratePreview@1005 : Boolean;DataSensitivity@1006 : 'Sensitive,Personal,Company Confidential,Normal,Unclassified');
     BEGIN
     END;
 

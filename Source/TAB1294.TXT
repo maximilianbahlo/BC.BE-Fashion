@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -349,7 +349,6 @@
           LineRemAmtToApply));
     END;
 
-    [Internal]
     PROCEDURE SuggestDiscToApply@36(UseAppliedAmt@1000 : Boolean) : Decimal;
     VAR
       PmtDiscDueDate@1002 : Date;
@@ -898,7 +897,6 @@
       CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
     END;
 
-    [Internal]
     PROCEDURE CalcAmountToApply@48(PostingDate@1005 : Date) AmountToApply : Decimal;
     VAR
       BankAccount@1000 : Record 270;

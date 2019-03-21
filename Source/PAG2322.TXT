@@ -2,22 +2,29 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Eingehende Belegdateien;
                ENU=Incoming Document Files];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table133;
     PageType=ListPart;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     OnOpenPage=BEGIN
                  CameraAvailable := GetCameraAvailable;
                  IF CameraAvailable THEN
                    CameraProvider := CameraProvider.Create;
                END;
+
+    OnQueryClosePage=BEGIN
+                       O365SalesAttachmentMgt.AssertIncomingDocumentSizeBelowMax(Rec);
+                     END;
 
     ActionList=ACTIONS
     {
@@ -34,7 +41,9 @@
                                  ENU=View the attached file.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
+                      Enabled="Line No." <> 0;
                       Image=Picture;
+                      PromotedCategory=Category4;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  O365SalesAttachmentMgt.OpenAttachmentPreviewIfSupported(Rec);
@@ -49,8 +58,9 @@
                                  ENU=Delete the record.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
+                      Enabled="Line No." <> 0;
                       Image=Delete;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  DELETE;
@@ -105,7 +115,7 @@
   {
     VAR
       O365SalesAttachmentMgt@1004 : Codeunit 2112;
-      CameraProvider@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      CameraProvider@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       CameraAvailable@1002 : Boolean;
 
     [External]
@@ -115,11 +125,13 @@
         ImportFromCamera
       ELSE
         O365SalesAttachmentMgt.ImportAttachmentFromFileSystem(Rec);
+
+      O365SalesAttachmentMgt.WarnIfIncomingDocumentSizeAboveMax(Rec);
     END;
 
     LOCAL PROCEDURE ImportFromCamera@4();
     VAR
-      CameraOptions@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+      CameraOptions@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
     BEGIN
       IF NOT CameraAvailable THEN
         EXIT;
@@ -133,7 +145,7 @@
     [External]
     PROCEDURE TakeNewPicture@7();
     VAR
-      CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+      CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
     BEGIN
       IF NOT CameraAvailable THEN
         EXIT;

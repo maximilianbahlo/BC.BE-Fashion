@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -100,6 +100,21 @@
     PROCEDURE GetWorldPayServiceID@8() : Integer;
     BEGIN
       EXIT(PaymentServiceID::WorldPay);
+    END;
+
+    PROCEDURE GetPayPalLogoFile@4() : Text;
+    BEGIN
+      EXIT('Payment service - PayPal-logo.png');
+    END;
+
+    PROCEDURE GetMSWalletLogoFile@3() : Text;
+    BEGIN
+      EXIT('Payment service - Microsoft-logo.png');
+    END;
+
+    PROCEDURE GetWorldPayLogoFile@1() : Text;
+    BEGIN
+      EXIT('Payment service - WorldPay-logo.png');
     END;
 
     BEGIN

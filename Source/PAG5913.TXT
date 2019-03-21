@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Garantieposten;
                ENU=Warranty Ledger Entries];
+    ApplicationArea=#Service;
     SourceTable=Table5908;
     DataCaptionFields=Service Order No.,Service Item No. (Serviced),Service Contract No.;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;

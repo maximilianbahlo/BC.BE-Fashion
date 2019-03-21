@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,9 +21,9 @@
       CustCheckCreditLimit@1001 : Page 343;
       InstructionTypeTxt@1004 : TextConst 'DEU=Kreditlimit prüfen;ENU=Check Cr. Limit';
       GetDetailsTxt@1006 : TextConst 'DEU=Details anzeigen;ENU=Show details';
-      CreditLimitNotificationTxt@1012 : TextConst 'DEU=Der Debitor überschreitet das Kreditlimit.;ENU=Customer exceeds credit limit.';
+      CreditLimitNotificationMsg@1012 : TextConst 'DEU=Das maximale Kreditlimit des Debitors wurde überschritten.;ENU=The customer''s credit limit has been exceeded.';
       CreditLimitNotificationDescriptionTxt@1011 : TextConst 'DEU=Warnung anzeigen, wenn ein Verkaufsbeleg das Kreditlimit des Debitors überschreitet.;ENU=Show warning when a sales document will exceed the customer''s credit limit.';
-      OverdueBalanceNotificationTxt@1010 : TextConst 'DEU=Der Debitor hat einen überfälligen Saldo.;ENU=Customer has overdue balance.';
+      OverdueBalanceNotificationMsg@1010 : TextConst 'DEU=Dieser Debitor hat einen überfälligen Saldo.;ENU=This customer has an overdue balance.';
       OverdueBalanceNotificationDescriptionTxt@1009 : TextConst 'DEU=Warnung anzeigen, wenn ein Verkaufsbeleg für einen Debitor mit einem überfälligen Saldo gilt.;ENU=Show warning when a sales document is for a customer with an overdue balance.';
 
     [External]
@@ -44,7 +44,7 @@
     END;
 
     [External]
-    PROCEDURE SalesHeaderCheck@2(SalesHeader@1000 : Record 36) CreditLimitExceeded : Boolean;
+    PROCEDURE SalesHeaderCheck@2(VAR SalesHeader@1000 : Record 36) CreditLimitExceeded : Boolean;
     VAR
       AdditionalContextId@1001 : GUID;
     BEGIN
@@ -62,9 +62,6 @@
           CreateAndSendNotification(SalesHeader.RECORDID,AdditionalContextId,'');
           SalesHeader.OnCustomerCreditLimitExceeded;
         END;
-      // gbedv EXT ------------------------------------------------- BEGIN
-      OnCustomerCreditLimitCheckHead(SalesHeader);
-      // gbedv EXT ------------------------------------------------- END
     END;
 
     [External]
@@ -87,9 +84,6 @@
           CreateAndSendNotification(SalesHeader.RECORDID,AdditionalContextId,'');
           SalesHeader.OnCustomerCreditLimitExceeded;
         END;
-      // gbedv EXT ------------------------------------------------- BEGIN
-      OnCustomerCreditLimitCheckLine(SalesLine);
-      // gbedv EXT ------------------------------------------------- END
     END;
 
     [External]
@@ -177,11 +171,19 @@
         EXIT;
       END;
 
-      NotificationToSend.ID(CREATEGUID);
       IF Heading = '' THEN
-        NotificationToSend.MESSAGE(CustCheckCreditLimit.GetHeading)
-      ELSE
-        NotificationToSend.MESSAGE(Heading);
+        Heading := CustCheckCreditLimit.GetHeading;
+
+      CASE Heading OF
+        CreditLimitNotificationMsg:
+          NotificationToSend.ID(GetCreditLimitNotificationId);
+        OverdueBalanceNotificationMsg:
+          NotificationToSend.ID(GetOverdueBalanceNotificationId);
+        ELSE
+          NotificationToSend.ID(CREATEGUID);
+      END;
+
+      NotificationToSend.MESSAGE(Heading);
       NotificationToSend.SCOPE(NOTIFICATIONSCOPE::LocalScope);
       NotificationToSend.ADDACTION(GetDetailsTxt,CODEUNIT::"Cust-Check Cr. Limit",'ShowNotificationDetails');
       CustCheckCreditLimit.PopulateDataOnNotification(NotificationToSend);
@@ -228,11 +230,11 @@
       MyNotifications@1000 : Record 1518;
     BEGIN
       MyNotifications.InsertDefaultWithTableNum(GetCreditLimitNotificationId,
-        CreditLimitNotificationTxt,
+        CreditLimitNotificationMsg,
         CreditLimitNotificationDescriptionTxt,
         DATABASE::Customer);
       MyNotifications.InsertDefaultWithTableNum(GetOverdueBalanceNotificationId,
-        OverdueBalanceNotificationTxt,
+        OverdueBalanceNotificationMsg,
         OverdueBalanceNotificationDescriptionTxt,
         DATABASE::Customer);
     END;
@@ -243,30 +245,19 @@
     BEGIN
     END;
 
-    LOCAL PROCEDURE "++++OPplus++++"@5157802();
+    [External]
+    PROCEDURE GetCreditLimitNotificationMsg@18() : Text;
     BEGIN
+      EXIT(CreditLimitNotificationMsg);
     END;
 
-    [Integration(TRUE)]
-    LOCAL PROCEDURE OnCustomerCreditLimitCheckLine@5157803(SalesLine@5157802 : Record 37);
+    [External]
+    PROCEDURE GetOverdueBalanceNotificationMsg@19() : Text;
     BEGIN
-    END;
-
-    [Integration(TRUE)]
-    LOCAL PROCEDURE OnCustomerCreditLimitCheckHead@5157804(SalesHeader@5157802 : Record 36);
-    BEGIN
+      EXIT(OverdueBalanceNotificationMsg);
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  24.11.17   Extended Application (Extension)
-      -----------------------------------------------------
-    }
     END.
   }
 }

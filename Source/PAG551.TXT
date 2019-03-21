@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Konvertierung für MwSt.-Produktbuchungsgruppe;
                ENU=VAT Prod. Posting Group Conv.];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table551;
     DelayedInsert=Yes;
     SourceTableView=WHERE(Type=CONST(VAT Prod. Posting Group));
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {

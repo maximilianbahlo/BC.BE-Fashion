@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -92,9 +92,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
-                             ApplicationManagement@1000 : Codeunit 1;
+                             TextManagement@1000 : Codeunit 41;
                            BEGIN
-                             IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                             TextManagement.MakeDateFilter(DateFilter);
                              SETFILTER("Date Filter",DateFilter);
                              CurrPage.UPDATE;
                            END;
@@ -191,15 +191,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance Module
-      -----------------------------------------------------
-    }
     END.
   }
 }

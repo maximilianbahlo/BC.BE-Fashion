@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kreditor - Summen Saldenliste;
                ENU=Vendor Total-Balance];
+    ApplicationArea=#Basic,#Suite;
     OnInitReport=BEGIN
                    AdjustAmounts := TRUE;
                  END;
@@ -40,6 +41,7 @@
                     AdjustText := Text1140023;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

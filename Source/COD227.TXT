@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,INS;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -47,14 +47,14 @@
       PreviewMode@1005 : Boolean;
 
     [External]
-    PROCEDURE Apply@17(VendLedgEntry@1000 : Record 25;DocumentNo@1001 : Code[20];ApplicationDate@1002 : Date);
+    PROCEDURE Apply@17(VendLedgEntry@1000 : Record 25;DocumentNo@1001 : Code[20];ApplicationDate@1002 : Date) : Boolean;
     VAR
       PaymentToleranceMgt@1011 : Codeunit 426;
     BEGIN
       WITH VendLedgEntry DO BEGIN
         IF NOT PreviewMode THEN
           IF NOT PaymentToleranceMgt.PmtTolVend(VendLedgEntry) THEN
-            EXIT;
+            EXIT(FALSE);
         GET("Entry No.");
 
         IF ApplicationDate = 0D THEN
@@ -67,6 +67,7 @@
           DocumentNo := "Document No.";
 
         VendPostApplyVendLedgEntry(VendLedgEntry,DocumentNo,ApplicationDate);
+        EXIT(TRUE);
       END;
     END;
 
@@ -129,10 +130,11 @@
 
         OnBeforePostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
         GenJnlPostLine.VendPostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
+        OnAfterPostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
 
         EntryNoAfterApplication := FindLastApplDtldVendLedgEntry;
         IF EntryNoAfterApplication = EntryNoBeforeApplication THEN
-          ERROR(STRSUBSTNO(NoEntriesAppliedErr,GenJnlLine.FIELDCAPTION("Applies-to ID")));
+          ERROR(NoEntriesAppliedErr,GenJnlLine.FIELDCAPTION("Applies-to ID"));
 
         IF PreviewMode THEN
           GenJnlPostPreview.ThrowError;
@@ -214,14 +216,7 @@
     VAR
       DtldVendLedgEntry@1002 : Record 380;
       ApplicationEntryNo@1001 : Integer;
-      "+++OPplus+++"@5157802 : Integer;
-      OPPLicInfo@5157804 : Codeunit 5158000;
-      InstallmentTools@5157803 : Codeunit 5483207;
     BEGIN
-      // gbedv INS -------------------------------------------------- BEGIN
-      IF OPPLicInfo.IsINS THEN
-        InstallmentTools.CheckUnapplyVendEntry(VendLedgEntryNo);
-      // gbedv INS -------------------------------------------------- END
       CheckReversal(VendLedgEntryNo);
       ApplicationEntryNo := FindLastApplEntry(VendLedgEntryNo);
       IF ApplicationEntryNo = 0 THEN
@@ -321,6 +316,7 @@
         Window.OPEN(UnapplyingMsg);
         OnBeforePostUnapplyVendLedgEntry(GenJnlLine,VendLedgEntry,DtldVendLedgEntry2);
         GenJnlPostLine.UnapplyVendLedgEntry(GenJnlLine,DtldVendLedgEntry2);
+        OnAfterPostUnapplyVendLedgEntry(GenJnlLine,VendLedgEntry,DtldVendLedgEntry2);
 
         IF PreviewMode THEN
           GenJnlPostPreview.ThrowError;
@@ -427,7 +423,11 @@
     VAR
       GenJnlPostPreview@1004 : Codeunit 19;
       VendEntryApplyPostedEntries@1000 : Codeunit 227;
+      PaymentToleranceMgt@1005 : Codeunit 426;
     BEGIN
+      IF NOT PaymentToleranceMgt.PmtTolVend(VendorLedgerEntry) THEN
+        EXIT;
+
       BINDSUBSCRIPTION(VendEntryApplyPostedEntries);
       VendEntryApplyPostedEntries.SetApplyContext(ApplicationDate,DocumentNo);
       GenJnlPostPreview.Preview(VendEntryApplyPostedEntries,VendorLedgerEntry);
@@ -473,6 +473,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPostApplyVendLedgEntry@25(GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostUnapplyVendLedgEntry@24(GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25;DetailedVendorLedgEntry@1002 : Record 380);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostApplyVendLedgEntry@20(VAR GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25);
     BEGIN
     END;
@@ -483,15 +493,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

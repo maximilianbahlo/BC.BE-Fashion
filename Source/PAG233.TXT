@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -107,7 +107,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -157,7 +157,7 @@
                                  IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
                                    ERROR(CannotSetAppliesToIDErr);
 
-                                 SetVendApplId;
+                                 SetVendApplId(FALSE);
                                END;
                                 }
       { 11      ;2   ;Action    ;
@@ -311,7 +311,12 @@
                 SourceExpr="Applies-to ID";
                 Visible=AppliesToIDVisible;
                 OnValidate=BEGIN
-                             CurrPage.UPDATE(TRUE);
+                             IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
+                               ERROR(CannotSetAppliesToIDErr);
+
+                             SetVendApplId(TRUE);
+
+                             CurrPage.UPDATE(FALSE);
                            END;
                             }
 
@@ -367,7 +372,7 @@
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des ursprünglichen Postens an.;
                            ENU=Specifies the amount of the original entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Original Amount";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -375,7 +380,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des Postens an.;
                            ENU=Specifies the amount of the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -422,19 +427,20 @@
                              IF (xRec."Amount to Apply" = 0) OR ("Amount to Apply" = 0) AND
                                 ((ApplnType = ApplnType::"Applies-to ID") OR (CalcType = CalcType::Direct))
                              THEN
-                               SetVendApplId;
+                               SetVendApplId(FALSE);
                              GET("Entry No.");
-                             AmounttoApplyOnAfterValidate;
+                             AmountToApplyOnAfterValidate;
                            END;
                             }
 
     { 92  ;2   ;Field     ;
+                Name=ApplnAmountToApply;
                 CaptionML=[DEU=Ausgl. Ausgleichsbetrag;
                            ENU=Appln. Amount to Apply];
                 ToolTipML=[DEU=Gibt den auszugleichenden Betrag an.;
                            ENU=Specifies the amount to apply.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=CalcApplnAmounttoApply("Amount to Apply");
+                SourceExpr=CalcApplnAmountToApply("Amount to Apply");
                 AutoFormatType=1;
                 AutoFormatExpr=ApplnCurrencyCode }
 
@@ -470,7 +476,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Skonto an, den Sie erhalten können, sofern der Posten vor dem Skontodatum ausgeglichen wird.;
                            ENU=Specifies the discount that you can obtain if the entry is applied to before the payment discount date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Original Pmt. Disc. Possible";
                 Visible=FALSE }
 
@@ -517,13 +523,13 @@
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 41  ;1   ;Group      }
@@ -691,7 +697,7 @@
       Text019@1045 : TextConst 'DEU=Der Buchungsvorgang für den Ausgleich wurde abgebrochen.;ENU=Post application process has been canceled.';
       IsOfficeAddin@1041 : Boolean;
 
-    [Internal]
+    [External]
     PROCEDURE SetGenJnlLine@1(NewGenJnlLine@1000 : Record 81;ApplnTypeSelect@1001 : Integer);
     BEGIN
       GenJnlLine := NewGenJnlLine;
@@ -715,7 +721,6 @@
       SetApplyingVendLedgEntry;
     END;
 
-    [Internal]
     PROCEDURE SetPurch@2(NewPurchHeader@1000 : Record 38;VAR NewVendLedgEntry@1001 : Record 25;ApplnTypeSelect@1002 : Integer);
     BEGIN
       PurchHeader := NewPurchHeader;
@@ -753,7 +758,6 @@
       Rec := NewVendLedgEntry;
     END;
 
-    [Internal]
     PROCEDURE SetApplyingVendLedgEntry@9();
     VAR
       Vendor@1001 : Record 23;
@@ -786,13 +790,13 @@
                 VendLedgEntry := ApplyingVendLedgEntry;
               CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",Rec);
               IF "Applies-to ID" = '' THEN
-                SetVendApplId;
+                SetVendApplId(FALSE);
               CALCFIELDS(Amount);
               ApplyingVendLedgEntry := Rec;
               IF VendLedgEntry."Entry No." <> 0 THEN BEGIN
                 Rec := VendLedgEntry;
                 "Applying Entry" := FALSE;
-                SetVendApplId;
+                SetVendApplId(FALSE);
               END;
               SETFILTER("Entry No.",'<> %1',ApplyingVendLedgEntry."Entry No.");
               ApplyingAmount := ApplyingVendLedgEntry."Remaining Amount";
@@ -822,8 +826,7 @@
       END;
     END;
 
-    [Internal]
-    PROCEDURE SetVendApplId@10();
+    PROCEDURE SetVendApplId@10(CurrentRec@1000 : Boolean);
     BEGIN
       IF (CalcType = CalcType::GenJnlLine) AND (ApplyingVendLedgEntry."Posting Date" < "Posting Date") THEN
         ERROR(
@@ -835,7 +838,10 @@
           ApplnCurrencyCode,"Currency Code",GenJnlLine."Account Type"::Vendor,TRUE);
 
       VendLedgEntry.COPY(Rec);
-      CurrPage.SETSELECTIONFILTER(VendLedgEntry);
+      IF CurrentRec THEN
+        VendLedgEntry.SETRECFILTER
+      ELSE
+        CurrPage.SETSELECTIONFILTER(VendLedgEntry);
       IF GenJnlLineApply THEN
         VendEntrySetApplID.SetApplId(VendLedgEntry,ApplyingVendLedgEntry,GenJnlLine."Applies-to ID")
       ELSE
@@ -874,10 +880,7 @@
               AppliedVendLedgEntry.SETFILTER("Entry No.",'<>%1',VendLedgEntry."Entry No.");
             END;
 
-            HandlChosenEntries(0,
-              VendLedgEntry."Remaining Amount",
-              VendLedgEntry."Currency Code",
-              VendLedgEntry."Posting Date");
+            HandleChosenEntries(0,VendLedgEntry."Remaining Amount",VendLedgEntry."Currency Code",VendLedgEntry."Posting Date");
           END;
         CalcType::GenJnlLine:
           BEGIN
@@ -929,10 +932,7 @@
                   AppliedVendLedgEntry.SETRANGE(Open,TRUE);
                   AppliedVendLedgEntry.SETRANGE("Applies-to ID",GenJnlLine."Applies-to ID");
 
-                  HandlChosenEntries(1,
-                    GenJnlLine2.Amount,
-                    GenJnlLine2."Currency Code",
-                    GenJnlLine2."Posting Date");
+                  HandleChosenEntries(1,GenJnlLine2.Amount,GenJnlLine2."Currency Code",GenJnlLine2."Posting Date");
                 END;
             END;
           END;
@@ -966,10 +966,7 @@
                   AppliedVendLedgEntry.SETRANGE(Open,TRUE);
                   AppliedVendLedgEntry.SETRANGE("Applies-to ID",PurchHeader."Applies-to ID");
 
-                  HandlChosenEntries(2,
-                    ApplyingAmount,
-                    ApplnCurrencyCode,
-                    ApplnDate);
+                  HandleChosenEntries(2,ApplyingAmount,ApplnCurrencyCode,ApplnDate);
                 END;
             END;
           END;
@@ -992,20 +989,20 @@
       EXIT(ApplnRemainingAmount);
     END;
 
-    LOCAL PROCEDURE CalcApplnAmounttoApply@11(AmounttoApply@1000 : Decimal) : Decimal;
+    LOCAL PROCEDURE CalcApplnAmountToApply@11(AmountToApply@1000 : Decimal) : Decimal;
     VAR
       ApplnAmountToApply@1001 : Decimal;
     BEGIN
       ValidExchRate := TRUE;
 
       IF ApplnCurrencyCode = "Currency Code" THEN
-        EXIT(AmounttoApply);
+        EXIT(AmountToApply);
 
       IF ApplnDate = 0D THEN
         ApplnDate := "Posting Date";
       ApplnAmountToApply :=
         CurrExchRate.ApplnExchangeAmtFCYToFCY(
-          ApplnDate,"Currency Code",ApplnCurrencyCode,AmounttoApply,ValidExchRate);
+          ApplnDate,"Currency Code",ApplnCurrencyCode,AmountToApply,ValidExchRate);
       EXIT(ApplnAmountToApply);
     END;
 
@@ -1022,7 +1019,8 @@
       AmountRoundingPrecision := Currency."Amount Rounding Precision";
     END;
 
-    LOCAL PROCEDURE CheckRounding@3();
+    [External]
+    PROCEDURE CheckRounding@3();
     BEGIN
       ApplnRounding := 0;
 
@@ -1081,109 +1079,115 @@
       END;
     END;
 
-    LOCAL PROCEDURE HandlChosenEntries@8(Type@1000 : 'Direct,GenJnlLine,PurchHeader';CurrentAmount@1001 : Decimal;CurrencyCode@1002 : Code[10];PostingDate@1003 : Date);
+    LOCAL PROCEDURE HandleChosenEntries@8(Type@1000 : 'Direct,GenJnlLine,PurchHeader';CurrentAmount@1001 : Decimal;CurrencyCode@1002 : Code[10];PostingDate@1003 : Date);
     VAR
-      AppliedVendLedgEntryTemp@1004 : TEMPORARY Record 25;
+      TempAppliedVendLedgEntry@1004 : TEMPORARY Record 25;
       PossiblePmtdisc@1007 : Decimal;
       OldPmtdisc@1008 : Decimal;
       CorrectionAmount@1009 : Decimal;
       RemainingAmountExclDiscounts@1012 : Decimal;
       CanUseDisc@1005 : Boolean;
       FromZeroGenJnl@1010 : Boolean;
+      IsHandled@1006 : Boolean;
     BEGIN
-      IF AppliedVendLedgEntry.FINDSET(FALSE,FALSE) THEN BEGIN
-        REPEAT
-          AppliedVendLedgEntryTemp := AppliedVendLedgEntry;
-          AppliedVendLedgEntryTemp.INSERT;
-        UNTIL AppliedVendLedgEntry.NEXT = 0;
-      END ELSE
+      IsHandled := FALSE;
+      OnBeforeHandledChosenEntries(Type,CurrentAmount,CurrencyCode,PostingDate,AppliedVendLedgEntry,IsHandled);
+      IF IsHandled THEN
         EXIT;
+
+      IF NOT AppliedVendLedgEntry.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        TempAppliedVendLedgEntry := AppliedVendLedgEntry;
+        TempAppliedVendLedgEntry.INSERT;
+      UNTIL AppliedVendLedgEntry.NEXT = 0;
 
       FromZeroGenJnl := (CurrentAmount = 0) AND (Type = Type::GenJnlLine);
 
       REPEAT
         IF NOT FromZeroGenJnl THEN
-          AppliedVendLedgEntryTemp.SETRANGE(Positive,CurrentAmount < 0);
-        IF AppliedVendLedgEntryTemp.FINDFIRST THEN BEGIN
-          ExchangeAmountsOnLedgerEntry(Type,CurrencyCode,AppliedVendLedgEntryTemp,PostingDate);
+          TempAppliedVendLedgEntry.SETRANGE(Positive,CurrentAmount < 0);
+        IF TempAppliedVendLedgEntry.FINDFIRST THEN BEGIN
+          ExchangeAmountsOnLedgerEntry(Type,CurrencyCode,TempAppliedVendLedgEntry,PostingDate);
 
           CASE Type OF
             Type::Direct:
-              CanUseDisc := PaymentToleranceMgt.CheckCalcPmtDiscVend(VendLedgEntry,AppliedVendLedgEntryTemp,0,FALSE,FALSE);
+              CanUseDisc := PaymentToleranceMgt.CheckCalcPmtDiscVend(VendLedgEntry,TempAppliedVendLedgEntry,0,FALSE,FALSE);
             Type::GenJnlLine:
-              CanUseDisc := PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(GenJnlLine2,AppliedVendLedgEntryTemp,0,FALSE)
+              CanUseDisc := PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(GenJnlLine2,TempAppliedVendLedgEntry,0,FALSE)
             ELSE
               CanUseDisc := FALSE;
           END;
 
           IF CanUseDisc AND
-             (ABS(AppliedVendLedgEntryTemp."Amount to Apply") >= ABS(AppliedVendLedgEntryTemp."Remaining Amount" -
-                AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible"))
-          THEN BEGIN
-            IF (ABS(CurrentAmount) > ABS(AppliedVendLedgEntryTemp."Remaining Amount" -
-                  AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible"))
+             (ABS(TempAppliedVendLedgEntry."Amount to Apply") >=
+              ABS(TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible"))
+          THEN
+            IF ABS(CurrentAmount) >
+               ABS(TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible")
             THEN BEGIN
-              PmtDiscAmount := PmtDiscAmount + AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
-              CurrentAmount := CurrentAmount + AppliedVendLedgEntryTemp."Remaining Amount" -
-                AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
+              PmtDiscAmount += TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible";
+              CurrentAmount += TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible";
             END ELSE
-              IF (ABS(CurrentAmount) = ABS(AppliedVendLedgEntryTemp."Remaining Amount" -
-                    AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible"))
+              IF ABS(CurrentAmount) =
+                 ABS(TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible")
               THEN BEGIN
-                PmtDiscAmount := PmtDiscAmount + AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible" ;
-                CurrentAmount := CurrentAmount + AppliedVendLedgEntryTemp."Remaining Amount" -
-                  AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
-                AppliedAmount := AppliedAmount + CorrectionAmount;
+                PmtDiscAmount += TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible" ;
+                CurrentAmount +=
+                  TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible";
+                AppliedAmount += CorrectionAmount;
               END ELSE
                 IF FromZeroGenJnl THEN BEGIN
-                  PmtDiscAmount := PmtDiscAmount + AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
-                  CurrentAmount := CurrentAmount +
-                    AppliedVendLedgEntryTemp."Remaining Amount" - AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
+                  PmtDiscAmount += TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible";
+                  CurrentAmount +=
+                    TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible";
                 END ELSE BEGIN
-                  PossiblePmtdisc := AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
-                  RemainingAmountExclDiscounts := AppliedVendLedgEntryTemp."Remaining Amount" - PossiblePmtdisc -
-                    AppliedVendLedgEntryTemp."Max. Payment Tolerance";
-                  IF ABS(CurrentAmount) + ABS(CalcOppositeEntriesAmount(AppliedVendLedgEntryTemp)) >= ABS(RemainingAmountExclDiscounts)
+                  PossiblePmtdisc := TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible";
+                  RemainingAmountExclDiscounts :=
+                    TempAppliedVendLedgEntry."Remaining Amount" - PossiblePmtdisc - TempAppliedVendLedgEntry."Max. Payment Tolerance";
+                  IF ABS(CurrentAmount) + ABS(CalcOppositeEntriesAmount(TempAppliedVendLedgEntry)) >=
+                     ABS(RemainingAmountExclDiscounts)
                   THEN BEGIN
-                    PmtDiscAmount := PmtDiscAmount + PossiblePmtdisc;
-                    AppliedAmount := AppliedAmount + CorrectionAmount;
+                    PmtDiscAmount += PossiblePmtdisc;
+                    AppliedAmount += CorrectionAmount;
                   END;
-                  CurrentAmount := CurrentAmount + AppliedVendLedgEntryTemp."Remaining Amount" -
-                    AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
-                END;
-          END ELSE BEGIN
-            IF ((CurrentAmount + AppliedVendLedgEntryTemp."Amount to Apply") * CurrentAmount) >= 0 THEN
-              AppliedAmount := AppliedAmount + CorrectionAmount;
-            CurrentAmount := CurrentAmount + AppliedVendLedgEntryTemp."Amount to Apply";
+                  CurrentAmount +=
+                    TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Remaining Pmt. Disc. Possible";
+                END
+          ELSE BEGIN
+            IF ((CurrentAmount + TempAppliedVendLedgEntry."Amount to Apply") * CurrentAmount) >= 0 THEN
+              AppliedAmount += CorrectionAmount;
+            CurrentAmount += TempAppliedVendLedgEntry."Amount to Apply";
           END;
         END ELSE BEGIN
-          AppliedVendLedgEntryTemp.SETRANGE(Positive);
-          AppliedVendLedgEntryTemp.FINDFIRST;
-          ExchangeAmountsOnLedgerEntry(Type,CurrencyCode,AppliedVendLedgEntryTemp,PostingDate);
+          TempAppliedVendLedgEntry.SETRANGE(Positive);
+          TempAppliedVendLedgEntry.FINDFIRST;
+          ExchangeAmountsOnLedgerEntry(Type,CurrencyCode,TempAppliedVendLedgEntry,PostingDate);
         END;
 
         IF OldPmtdisc <> PmtDiscAmount THEN
-          AppliedAmount := AppliedAmount + AppliedVendLedgEntryTemp."Remaining Amount"
+          AppliedAmount += TempAppliedVendLedgEntry."Remaining Amount"
         ELSE
-          AppliedAmount := AppliedAmount + AppliedVendLedgEntryTemp."Amount to Apply";
+          AppliedAmount += TempAppliedVendLedgEntry."Amount to Apply";
         OldPmtdisc := PmtDiscAmount;
 
         IF PossiblePmtdisc <> 0 THEN
-          CorrectionAmount := AppliedVendLedgEntryTemp."Remaining Amount" - AppliedVendLedgEntryTemp."Amount to Apply"
+          CorrectionAmount := TempAppliedVendLedgEntry."Remaining Amount" - TempAppliedVendLedgEntry."Amount to Apply"
         ELSE
           CorrectionAmount := 0;
 
         IF NOT DifferentCurrenciesInAppln THEN
-          DifferentCurrenciesInAppln := ApplnCurrencyCode <> AppliedVendLedgEntryTemp."Currency Code";
+          DifferentCurrenciesInAppln := ApplnCurrencyCode <> TempAppliedVendLedgEntry."Currency Code";
 
-        AppliedVendLedgEntryTemp.DELETE;
-        AppliedVendLedgEntryTemp.SETRANGE(Positive);
+        TempAppliedVendLedgEntry.DELETE;
+        TempAppliedVendLedgEntry.SETRANGE(Positive);
 
-      UNTIL NOT AppliedVendLedgEntryTemp.FINDFIRST;
+      UNTIL NOT TempAppliedVendLedgEntry.FINDFIRST;
       CheckRounding;
     END;
 
-    LOCAL PROCEDURE AmounttoApplyOnAfterValidate@19038179();
+    LOCAL PROCEDURE AmountToApplyOnAfterValidate@19038179();
     BEGIN
       IF ApplnType <> ApplnType::"Applies-to Doc. No." THEN BEGIN
         CalcApplnAmount;
@@ -1206,6 +1210,7 @@
     VAR
       VendEntryApplyPostedEntries@1000 : Codeunit 227;
       PostApplication@1002 : Page 579;
+      Applied@1006 : Boolean;
       ApplicationDate@1001 : Date;
       NewApplicationDate@1003 : Date;
       NewDocumentNo@1004 : Code[20];
@@ -1226,9 +1231,9 @@
           IF PreviewMode THEN
             VendEntryApplyPostedEntries.PreviewApply(Rec,NewDocumentNo,NewApplicationDate)
           ELSE
-            VendEntryApplyPostedEntries.Apply(Rec,NewDocumentNo,NewApplicationDate);
+            Applied := VendEntryApplyPostedEntries.Apply(Rec,NewDocumentNo,NewApplicationDate);
 
-          IF NOT PreviewMode THEN BEGIN
+          IF (NOT PreviewMode) AND Applied THEN BEGIN
             MESSAGE(Text012);
             PostingDone := TRUE;
             CurrPage.CLOSE;
@@ -1247,7 +1252,7 @@
          (ApplnType = ApplnType::"Applies-to Doc. No.")
       THEN
         EXIT(FALSE);
-      EXIT(CalcType = CalcType::Direct);
+      EXIT((CalcType = CalcType::Direct) AND NOT OK AND NOT PostingDone);
     END;
 
     [External]
@@ -1256,7 +1261,8 @@
       AppliesToID := AppliesToID2;
     END;
 
-    LOCAL PROCEDURE ExchangeAmountsOnLedgerEntry@14(Type@1000 : 'Direct,GenJnlLine,PurchHeader';CurrencyCode@1001 : Code[10];VAR CalcVendLedgEntry@1002 : Record 25;PostingDate@1004 : Date);
+    [External]
+    PROCEDURE ExchangeAmountsOnLedgerEntry@14(Type@1000 : 'Direct,GenJnlLine,PurchHeader';CurrencyCode@1001 : Code[10];VAR CalcVendLedgEntry@1002 : Record 25;PostingDate@1004 : Date);
     VAR
       CalculateCurrency@1003 : Boolean;
     BEGIN
@@ -1270,23 +1276,18 @@
       IF (CurrencyCode <> CalcVendLedgEntry."Currency Code") AND CalculateCurrency THEN BEGIN
         CalcVendLedgEntry."Remaining Amount" :=
           CurrExchRate.ExchangeAmount(
-            CalcVendLedgEntry."Remaining Amount",
-            CalcVendLedgEntry."Currency Code",
-            CurrencyCode,PostingDate);
+            CalcVendLedgEntry."Remaining Amount",CalcVendLedgEntry."Currency Code",CurrencyCode,PostingDate);
         CalcVendLedgEntry."Remaining Pmt. Disc. Possible" :=
           CurrExchRate.ExchangeAmount(
-            CalcVendLedgEntry."Remaining Pmt. Disc. Possible",
-            CalcVendLedgEntry."Currency Code",
-            CurrencyCode,PostingDate);
+            CalcVendLedgEntry."Remaining Pmt. Disc. Possible",CalcVendLedgEntry."Currency Code",CurrencyCode,PostingDate);
         CalcVendLedgEntry."Amount to Apply" :=
           CurrExchRate.ExchangeAmount(
-            CalcVendLedgEntry."Amount to Apply",
-            CalcVendLedgEntry."Currency Code",
-            CurrencyCode,PostingDate);
+            CalcVendLedgEntry."Amount to Apply",CalcVendLedgEntry."Currency Code",CurrencyCode,PostingDate);
       END;
     END;
 
-    LOCAL PROCEDURE CalcOppositeEntriesAmount@17(VAR TempAppliedVendorLedgerEntry@1000 : TEMPORARY Record 25) Result : Decimal;
+    [External]
+    PROCEDURE CalcOppositeEntriesAmount@17(VAR TempAppliedVendorLedgerEntry@1000 : TEMPORARY Record 25) Result : Decimal;
     VAR
       SavedAppliedVendorLedgerEntry@1002 : Record 25;
       CurrPosFilter@1001 : Text;
@@ -1305,6 +1306,11 @@
           TempAppliedVendorLedgerEntry := SavedAppliedVendorLedgerEntry;
         END;
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforeHandledChosenEntries@23(Type@1003 : 'Direct,GenJnlLine,PurchHeader';CurrentAmount@1002 : Decimal;CurrencyCode@1001 : Code[10];PostingDate@1000 : Date;VAR AppliedVendLedgEntry@1004 : Record 25;VAR IsHandled@1005 : Boolean);
+    BEGIN
     END;
 
     BEGIN

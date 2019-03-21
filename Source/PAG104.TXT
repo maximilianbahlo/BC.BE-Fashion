@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,8 +15,13 @@
     DataCaptionFields=Schedule Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 OriginalSchedName@1000 : Code[10];
+               BEGIN
+                 OriginalSchedName := CurrentSchedName;
                  AccSchedManagement.OpenAndCheckSchedule(CurrentSchedName,Rec);
+                 IF CurrentSchedName <> OriginalSchedName THEN
+                   CurrentSchedNameOnAfterValidate;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -125,7 +130,7 @@
                                  ENU=Insert CF Accounts];
                       ToolTipML=[DEU=Markiert die Cashflowkonten aus dem Cashflow-Kontenplan und kopiert diese in die Kontenschemazeilen.;
                                  ENU=Mark the cash flow accounts from the chart of cash flow accounts and copy them to account schedule lines.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Image=InsertAccount;
                       OnAction=VAR
                                  AccSchedLine@1001 : Record 85;
@@ -202,7 +207,7 @@
                 SourceExpr=CurrentSchedName;
                 OnValidate=BEGIN
                              AccSchedManagement.CheckName(CurrentSchedName);
-                             CurrentSchedNameOnAfterValidat;
+                             CurrentSchedNameOnAfterValidate;
                            END;
 
                 OnLookup=BEGIN
@@ -262,7 +267,7 @@
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
                            ENU=Specifies which dimension value amounts will be totaled on this line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 1 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -273,7 +278,7 @@
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
                            ENU=Specifies which dimension value amounts will be totaled on this line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 2 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -284,7 +289,7 @@
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
                            ENU=Specifies which dimension value amounts will be totaled on this line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 3 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -295,7 +300,7 @@
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
                            ENU=Specifies which dimension value amounts will be totaled on this line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 4 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -367,7 +372,7 @@
       CurrentSchedName := NewAccSchedName;
     END;
 
-    LOCAL PROCEDURE CurrentSchedNameOnAfterValidat@19053875();
+    LOCAL PROCEDURE CurrentSchedNameOnAfterValidate@2();
     BEGIN
       CurrPage.SAVERECORD;
       AccSchedManagement.SetName(CurrentSchedName,Rec);

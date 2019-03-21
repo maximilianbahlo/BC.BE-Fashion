@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -167,6 +167,7 @@
         ToProdOrder."Capacity No. Filter" := FromProdOrder."Capacity No. Filter";
         ToProdOrder."Date Filter" := FromProdOrder."Date Filter";
         ToProdOrder.Comment := FromProdOrder.Comment;
+        OnBeforeToProdOrderModify(ToProdOrder,FromProdOrder);
         ToProdOrder.MODIFY;
       END;
     END;
@@ -229,9 +230,27 @@
           ToProdOrderLine."Capacity No. Filter" := FromProdOrderLine."Capacity No. Filter";
           ToProdOrderLine."Scrap %" := FromProdOrderLine."Scrap %";
           ToProdOrderLine."Date Filter" := FromProdOrderLine."Date Filter";
+          OnBeforeToProdOrderLineInsert(ToProdOrderLine,FromProdOrderLine);
           ToProdOrderLine.INSERT;
           LineNo := LineNo + 10000;
-        UNTIL FromProdOrderLine.NEXT = 0
+        UNTIL FromProdOrderLine.NEXT = 0;
+
+      OnAfterCopyProdLines(ToProdOrderLine,FromProdOrderLine,IncludeHeader);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyProdLines@5(VAR ToProdOrderLine@1000 : Record 5406;FromProdOrderLine@1001 : Record 5406;IncludeHeader@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToProdOrderModify@1(VAR ToProdOrder@1000 : Record 5405;FromProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToProdOrderLineInsert@6(VAR ToProdOrderLine@1000 : Record 5406;FromProdOrderLine@1001 : Record 5406);
+    BEGIN
     END;
 
     BEGIN

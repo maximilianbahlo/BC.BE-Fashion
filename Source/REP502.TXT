@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01,NAVDE13.01;
   }
   PROPERTIES
   {
@@ -85,12 +85,13 @@
                                   THEN
                                     CurrReport.SKIP;
 
-                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Tariff No."),ErrorMessage."Message Type"::Error);
-                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Country/Region Code"),ErrorMessage."Message Type"::Error);
-                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Transaction Type"),ErrorMessage."Message Type"::Error);
-                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Total Weight"),ErrorMessage."Message Type"::Error);
-                                  IF "Supplementary Units" THEN
-                                    ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO(Quantity),ErrorMessage."Message Type"::Error);
+                                  IF IntrastatChecklistSetup.FINDSET THEN
+                                    REPEAT
+                                      ErrorMessage.LogIfEmpty(
+                                        "Intrastat Jnl. Line",
+                                        IntrastatChecklistSetup."Field No.",
+                                        ErrorMessage."Message Type"::Error);
+                                    UNTIL IntrastatChecklistSetup.NEXT = 0;
 
                                   IF Country.GET("Country/Region Code") THEN;
                                   IntrastatJnlLineTemp.RESET;
@@ -262,7 +263,7 @@
                              ENU=Show Intrastat Journal Lines];
                   ToolTipML=[DEU=Gibt an, ob der Bericht detaillierte Informationen aus den Buchungsblattzeilen anzeigt. Wenn Sie dieses Feld nicht aktivieren, werden nur die Informationen angezeigt, die für die Steuerbehörden benötigt werden, nicht aber die Zeilen im Buch.-Blatt.;
                              ENU=Specifies if the report will show detailed information from the journal lines. If you do not select this field, it shows only the information that must be reported to the tax authorities and not the lines in the journal.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintJnlLines;
                   MultiLine=Yes }
 
@@ -285,6 +286,7 @@
       IntrastatJnlLineTemp@1012 : TEMPORARY Record 263;
       PrevIntrastatJnlLine@1013 : Record 263;
       ErrorMessage@1008 : Record 700;
+      IntrastatChecklistSetup@1017 : Record 8451;
       NoOfRecords@1006 : Integer;
       NoOfRecordsRTC@1011 : Integer;
       PrintJnlLines@1007 : Boolean;

@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Datenexporte;
                ENU=Data Exports];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table11002;
     PageType=List;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Exportieren;
                                 ENU=New,Process,Report,Export];
     ActionList=ACTIONS

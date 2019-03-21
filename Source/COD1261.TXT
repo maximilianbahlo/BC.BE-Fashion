@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
     VAR
       StatementIDTxt@1000 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Id;ENU=/Document/BkToCstmrStmt/Stmt/Id';
       IBANTxt@1001 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Acct/Id/IBAN;ENU=/Document/BkToCstmrStmt/Stmt/Acct/Id/IBAN';
+      BankIDTxt@1007 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Acct/Id/Othr/Id;ENU=/Document/BkToCstmrStmt/Stmt/Acct/Id/Othr/Id';
       CurrencyTxt@1002 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Bal/Amt[@Ccy];ENU=/Document/BkToCstmrStmt/Stmt/Bal/Amt[@Ccy]';
       BalTypeTxt@1006 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Bal/Tp/CdOrPrtry/Cd;ENU=/Document/BkToCstmrStmt/Stmt/Bal/Tp/CdOrPrtry/Cd';
       ClosingBalTxt@1005 : TextConst '@@@={Locked};DEU=/Document/BkToCstmrStmt/Stmt/Bal/Amt;ENU=/Document/BkToCstmrStmt/Stmt/Bal/Amt';
@@ -40,7 +41,8 @@
     BEGIN
       DataExch.GET(BankAccReconciliationLine."Data Exch. Entry No.");
       PrePostProcessXMLImport.PreProcessFile(DataExch,StatementIDTxt);
-      PrePostProcessXMLImport.PreProcessBankAccount(DataExch,BankAccReconciliationLine."Bank Account No.",IBANTxt,CurrencyTxt);
+      PrePostProcessXMLImport.PreProcessBankAccount(
+        DataExch,BankAccReconciliationLine."Bank Account No.",IBANTxt,BankIDTxt,CurrencyTxt);
     END;
 
     LOCAL PROCEDURE PostProcess@2(BankAccReconciliationLine@1000 : Record 274);

@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Datenmigrationsparameter;
                ENU=Data Migration Parameters];
   }
@@ -19,6 +20,7 @@
     { 2   ;   ;Migration Type      ;Text250       ;CaptionML=[DEU=Migrationstyp;
                                                               ENU=Migration Type] }
     { 3   ;   ;Staging Table Migr. Codeunit;Integer;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Migr.-Codeunit der Bereitstellungstabelle;
                                                               ENU=Staging Table Migr. Codeunit] }
     { 4   ;   ;Staging Table RecId To Process;RecordID;

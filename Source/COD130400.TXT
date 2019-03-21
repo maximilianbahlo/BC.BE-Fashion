@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
       CALTestLine@1106000008 : Record 130401;
       CALTestLineFunction@1000 : Record 130401;
       CALTestMgt@1106000005 : Codeunit 130401;
-      LibraryRandom@1030 : Codeunit 130440;
+      CALTestRunnerPublisher@1030 : Codeunit 130403;
       Window@1002 : Dialog;
       CompanyWorkDate@1029 : Date;
       TestRunNo@1027 : Integer;
@@ -104,7 +104,7 @@
     [External]
     PROCEDURE OnBeforeTestRun@1102601000(CodeunitID@1102601000 : Integer;CodeunitName@1102601001 : Text[30];FunctionName@1102601002 : Text[128];FunctionTestPermissions@1102601003 : TestPermissions) : Boolean;
     BEGIN
-      LibraryRandom.SetSeed(1);
+      CALTestRunnerPublisher.SetSeed(1);
       APPLICATIONAREA('');
       WORKDATE := CompanyWorkDate;
       UpDateWindow(
@@ -143,7 +143,6 @@
       EXIT(CALTestMgt.ISTESTMODE);
     END;
 
-    [Internal]
     PROCEDURE OnAfterTestRun@1102601001(CodeunitID@1102601002 : Integer;CodeunitName@1102601001 : Text[30];FunctionName@1102601000 : Text[128];FunctionTestPermissions@1102601004 : TestPermissions;IsSuccess@1102601003 : Boolean);
     BEGIN
       IF (FunctionName <> '') AND (FunctionName <> 'OnRun') THEN
@@ -199,7 +198,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateCodeunitLine@5(IsSuccess@1001 : Boolean);
     BEGIN
       WITH CALTestLine DO BEGIN
@@ -229,7 +227,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateTestFunctionLine@6(IsSuccess@1001 : Boolean);
     VAR
       CALTestResult@1000 : Record 130405;

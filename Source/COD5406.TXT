@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -86,6 +86,7 @@
                       ProdOrderRtngLine."Fixed Scrap Qty. (Accum.)") -
                     CostCalcMgt.CalcActOutputQtyBase(ProdOrderLine,ProdOrderRtngLine);
                   IF BaseQtyToPost > 0 THEN BEGIN
+                    OnBeforeInsertOutputJnlLineWithRtngLine(Rec,ProdOrderLine);
                     InsertOutputJnlLine(
                       Rec,NextLineNo,LineSpacing,
                       ProdOrderLine."Line No.",
@@ -104,6 +105,7 @@
                 UNTIL ProdOrderRtngLine.NEXT = 0;
               END ELSE
                 IF ProdOrderLine."Remaining Quantity" > 0 THEN BEGIN
+                  OnBeforeInsertOutputJnlLineWithoutRtngLine(Rec,ProdOrderLine);
                   InsertOutputJnlLine(
                     Rec,NextLineNo,LineSpacing,
                     ProdOrderLine."Line No.",
@@ -177,6 +179,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeleteItemJnlLine@1002(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertOutputJnlLineWithRtngLine@1(ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertOutputJnlLineWithoutRtngLine@3(ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406);
     BEGIN
     END;
 

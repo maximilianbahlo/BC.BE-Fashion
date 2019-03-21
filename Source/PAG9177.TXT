@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,10 @@
                          NameStyleExpr := '';
                      END;
 
+    OnAfterGetCurrRecord=BEGIN
+                           CompanyDisplayName := GetCompanyDisplayNameDefaulted(Rec);
+                         END;
+
     ActionList=ACTIONS
     {
       { 4       ;    ;ActionContainer;
@@ -47,6 +51,7 @@
                       Visible=SoftwareAsAService;
                       PromotedIsBig=Yes;
                       Image=Company;
+                      PromotedCategory=New;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  // Action invoked through event subscriber to avoid hard coupling to other objects,
@@ -76,6 +81,8 @@
                 StyleExpr=NameStyleExpr }
 
     { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Testfirma;
+                           ENU=Evaluation Company];
                 ToolTipML=[DEU=Gibt an, dass das Unternehmen nur Testzwecken dient und dass kein Abonnement eingekauft wurde.;
                            ENU=Specifies that the company is for trial purposes only, and that a subscription has not been purchased.];
                 ApplicationArea=#All;
@@ -111,20 +118,9 @@
     [External]
     PROCEDURE Initialize@1();
     VAR
-      Company@1001 : Record 2000000006;
-      Language@1000 : Record 8;
+      AssistedCompanySetup@1000 : Codeunit 1800;
     BEGIN
-      DELETEALL;
-      Language.INIT;
-
-      IF Company.FINDSET THEN
-        REPEAT
-          // Use a table that all users can access, and check whether users have permissions to open the company.
-          IF Language.CHANGECOMPANY(Company.Name) THEN BEGIN
-            Rec := Company;
-            INSERT;
-          END;
-        UNTIL Company.NEXT = 0;
+      AssistedCompanySetup.GetAllowedCompaniesForCurrnetUser(Rec);
     END;
 
     [External]

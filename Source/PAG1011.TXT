@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,11 @@
                 ToolTipML=[DEU=Gibt die Ressource oder Ressourcengruppe an, für die dieser Preis gelten soll. Die Nummer muss der Auswahl im Feld "Art" entsprechen.;
                            ENU=Specifies the resource or resource group that this price applies to. The No. must correspond to your selection in the Type field.];
                 ApplicationArea=#Jobs;
-                SourceExpr=Code }
+                SourceExpr=Code;
+                OnLookup=BEGIN
+                           OnAfterLookupCode(Rec);
+                         END;
+                          }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, zu welchem Arbeitstyp die Ressource gehört. Die Preise werden auf Grundlage dieses Postens aktualisiert.;
@@ -111,6 +115,11 @@
   }
   CODE
   {
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterLookupCode@1(VAR JobResourcePrice@1000 : Record 1012);
+    BEGIN
+    END;
 
     BEGIN
     END.

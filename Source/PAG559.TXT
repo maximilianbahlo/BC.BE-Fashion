@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Analyseansichtsbudgetposten;
                ENU=Analysis View Budget Entries];
+    ApplicationArea=#Dimensions;
     SourceTable=Table366;
     PageType=List;
+    UsageCategory=History;
     OnAfterGetCurrRecord=BEGIN
                            IF "Analysis View Code" <> xRec."Analysis View Code" THEN;
                          END;
@@ -53,25 +55,25 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 1 definiert wurde.;
                            ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 1 on the analysis view card.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 1 Value Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 2 definiert wurde.;
                            ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 2 on the analysis view card.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 2 Value Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 3 definiert wurde.;
                            ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 3 on the analysis view card.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 3 Value Code" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 4 definiert wurde.;
                            ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 4 on the analysis view card.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 4 Value Code" }
 
     { 18  ;2   ;Field     ;

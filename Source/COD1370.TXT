@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,16 +42,19 @@
       EXIT(Parameter::"Calculate Invoice Discount");
     END;
 
+    [External]
     PROCEDURE ReplaceDocumentDate@3() : Integer;
     BEGIN
       EXIT(Parameter::"Replace Document Date");
     END;
 
+    [External]
     PROCEDURE ReplacePostingDate@1() : Integer;
     BEGIN
       EXIT(Parameter::"Replace Posting Date");
     END;
 
+    [External]
     PROCEDURE PostingDate@5() : Integer;
     BEGIN
       EXIT(Parameter::"Posting Date");

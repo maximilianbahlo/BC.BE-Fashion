@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -80,10 +80,16 @@
         CFForecastEntry."User ID" := USERID;
         CFForecastEntry."Entry No." := NextEntryNo;
 
+        OnAfterCreateForecastEntry(CFForecastEntry,CFWkshLine);
         CFForecastEntry.INSERT;
 
         NextEntryNo := NextEntryNo + 1;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateForecastEntry@1(VAR CashFlowForecastEntry@1000 : Record 847;CashFlowWorksheetLine@1001 : Record 846);
+    BEGIN
     END;
 
     BEGIN

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kreditübertragungsjournale;
+    CaptionML=[DEU=Überweisungsjournale;
                ENU=Credit Transfer Registers];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table1205;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 11      ;    ;ActionContainer;
@@ -22,7 +24,7 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Posten;
                                  ENU=Entries];
-                      ToolTipML=[DEU=Geben Sie die Kreditübertragungsposten an, die sich auf den Zahlungsdateiexport für eine ausgewählte Kreditübertragung beziehen.;
+                      ToolTipML=[DEU=Geben Sie die Überweisungsposten an, die sich auf den Zahlungsdateiexport für eine ausgewählte Überweisung beziehen.;
                                  ENU=Specify the credit transfer entries that are related to the payment file export for a selected credit transfer.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 1206;
@@ -47,7 +49,7 @@
       { 16      ;1   ;Action    ;
                       CaptionML=[DEU=Zahlungen erneut in Datei exportieren;
                                  ENU=Reexport Payments to File];
-                      ToolTipML=[DEU=Exportieren Sie Zahlungen für die ausgewählten Kreditübertragungen in eine Bankdatei. Die Zahlungen wurden ursprünglich aus dem Fenster "Zahlungsausgangs Buch.-Blatt" exportiert.;
+                      ToolTipML=[DEU=Exportieren Sie Zahlungen für die ausgewählten Überweisungen in eine Bankdatei. Die Zahlungen wurden ursprünglich aus dem Fenster "Zahlungsausgangs Buch.-Blatt" exportiert.;
                                  ENU=Export payments for the selected credit transfers to a bank file. The payments were originally exported from the Payment Journal window.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -77,7 +79,7 @@
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Seriennummer für eine erfolgreiche Kreditübertragung an. Fehlgeschlagene Dateiexporte werden aus der Reihenfolge der Seriennummern ausgeschlossen. Weitere Informationen finden Sie im Feld "Status".;
+                ToolTipML=[DEU=Gibt die Seriennummer für eine erfolgreiche Überweisung an. Fehlgeschlagene Dateiexporte werden aus der Reihenfolge der Seriennummern ausgeschlossen. Weitere Informationen finden Sie im Feld "Status".;
                            ENU=Specifies a serial number for a successful credit transfer. Failed file exports are excluded from the sequence of serial numbers. For more information, see the Status field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Identifier;
@@ -86,41 +88,41 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Datum/Uhrzeit der Erstellung;
                            ENU=Created Date-Time];
-                ToolTipML=[DEU=Gibt an, wann die Kreditübertragung erfolgte.;
+                ToolTipML=[DEU=Gibt an, wann die Überweisung erfolgte.;
                            ENU=Specifies when the credit transfer was made.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=FORMAT("Created Date-Time");
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welcher Benutzer die Kreditübertragung ausgeführt hat.;
+                ToolTipML=[DEU=Gibt an, welcher Benutzer die Überweisung ausgeführt hat.;
                            ENU=Specifies which user made the credit transfer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Created by User";
                 Editable=FALSE }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Status des Zahlungsdateiexports für diese Kreditübertragung an. Das Feld ist schreibgeschützt.;
+                ToolTipML=[DEU=Gibt den Status des Zahlungsdateiexports für diese Überweisung an. Das Feld ist schreibgeschützt.;
                            ENU=Specifies the status of the payment file export for this credit transfer. The field is read-only.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie viele Kreditübertragungen die exportierte Datei abdeckt.;
+                ToolTipML=[DEU=Gibt an, wie viele Überweisungen die exportierte Datei abdeckt.;
                            ENU=Specifies how many credit transfers the exported file covers.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Transfers";
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer Ihres Bankkontos an, von dem aus die Kreditübertragung erfolgte.;
+                ToolTipML=[DEU=Gibt die Nummer Ihres Bankkontos an, von dem aus die Überweisung erfolgte.;
                            ENU=Specifies the number of your bank account from which the credit transfer was made.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="From Bank Account No.";
                 Editable=FALSE }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen Ihres Bankkontos an, von dem aus die Kreditübertragung erfolgte.;
+                ToolTipML=[DEU=Gibt den Namen Ihres Bankkontos an, von dem aus die Überweisung erfolgte.;
                            ENU=Specifies the name of your bank account from which the credit transfer was made.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="From Bank Account Name";

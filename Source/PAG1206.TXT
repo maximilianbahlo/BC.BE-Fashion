@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Posten im Kreditübertragungsjournal;
+    CaptionML=[DEU=Posten im Überweisungsjournal;
                ENU=Credit Transfer Reg. Entries];
     SourceTable=Table1206;
     PageType=List;
@@ -30,49 +30,49 @@
                 SourceExpr="Entry No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das mit der Kreditübertragung eine Zahlung eingegangen ist. Wenn die Art "Debitor" lautet, war die Kreditübertragung eine Erstattung.;
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das mit der Überweisung eine Zahlung eingegangen ist. Wenn die Art "Debitor" lautet, war die Überweisung eine Erstattung.;
                            ENU=Specifies the type of account that received payment with the credit transfer. If the type is Debitor, then the credit transfer was a refund.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Account Type" }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kreditors oder Debitors an, der mit der Kreditübertragung eine Zahlung erhalten hat. Wenn das Feld "Kontoart" den Eintrag "Debitor" enthält, war die Kreditübertragung eine Erstattung.;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors oder Debitors an, der mit der Überweisung eine Zahlung erhalten hat. Wenn das Feld "Kontoart" den Eintrag "Debitor" enthält, war die Überweisung eine Erstattung.;
                            ENU=Specifies the number of the vendor, or debitor, who received payment with the credit transfer. If the Account Type field contains Debitor, then the credit transfer was a refund.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Account No." }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer der Einkaufsrechnung an, mit der der Kreditorenposten hinter dieser Kreditübertragung ausgeglichen wurde.;
+                ToolTipML=[DEU=Gibt die Postennummer der Einkaufsrechnung an, mit der der Kreditorenposten hinter dieser Überweisung ausgeglichen wurde.;
                            ENU=Specifies the entry number of the purchase invoice that the vendor ledger entry behind this credit transfer was applied to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to Entry No." }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wann die SEPA-Kreditübertragung erfolgte. Der Wert wird aus dem Feld "Buchungsdatum" in der Zahlungszeile für die Einkaufsrechnung übernommen.;
+                ToolTipML=[DEU=Gibt an, wann die SEPA-Überweisung erfolgte. Der Wert wird aus dem Feld "Buchungsdatum" in der Zahlungszeile für die Einkaufsrechnung übernommen.;
                            ENU=Specifies when the SEPA credit transfer is made. The value is copied from the Posting Date field on the payment line for the purchase invoice.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transfer Date" }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Währung an, in der die SEPA-Kreditübertragung erfolgte. Zum Bearbeiten von Zahlungen mit der SEPA-Kreditübertragung muss die Währung auf der Einkaufsrechnung EURO sein.;
+                ToolTipML=[DEU=Gibt die Währung an, in der die SEPA-Überweisung erfolgte. Zum Bearbeiten von Zahlungen mit der SEPA-Überweisung muss die Währung auf der Einkaufsrechnung EURO sein.;
                            ENU=Specifies the currency that the SEPA credit transfer was made in. To process payments using SEPA Credit Transfer, the currency on the purchase invoice must be EURO.];
                 ApplicationArea=#Suite;
                 SourceExpr="Currency Code" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag an, der mit der SEPA-Kreditübertragung bezahlt wird.;
+                ToolTipML=[DEU=Gibt den Betrag an, der mit der SEPA-Überweisung bezahlt wird.;
                            ENU=Specifies the amount that is paid with the SEPA credit transfer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transfer Amount" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die exportierte Zahlungsdatei für diesen Kreditübertragungsjournalposten storniert wurde.;
+                ToolTipML=[DEU=Gibt an, ob die exportierte Zahlungsdatei für diesen Überweisungsjournalposten storniert wurde.;
                            ENU=Specifies if the exported payment file for this credit transfer register entry has been canceled.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Canceled }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID der Kreditübertragung an. Die ID wird aus dem Wert im Feld "Kreditübertragungsjournal" und dem Wert im Feld "Lfd. Nr.", getrennt durch einen Schrägstrich, gebildet, z. B. DABA00113/3.;
+                ToolTipML=[DEU=Gibt die ID der Überweisung an. Die ID wird aus dem Wert im Feld "Überweisungsjournal" und dem Wert im Feld "Lfd. Nr.", getrennt durch einen Schrägstrich, gebildet, z. B. DABA00113/3.;
                            ENU=Specifies the ID of the credit transfer. The ID is defined from the value in the Identifier field in the Credit Transfer Register field plus the value in the Entry No. field, divided by a slash. For example, DABA00113/3.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transaction ID" }
@@ -80,7 +80,7 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Name des Empfängers;
                            ENU=Recipient Name];
-                ToolTipML=[DEU=Gibt den Empfänger der exportierten Kreditübertragung an, in der Regel ein Kreditor.;
+                ToolTipML=[DEU=Gibt den Empfänger der exportierten Überweisung an, in der Regel ein Kreditor.;
                            ENU=Specifies the recipient of the exported credit transfer, typically a vendor.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CreditorName }
@@ -89,7 +89,7 @@
                 Name=RecipientIBAN;
                 CaptionML=[DEU=Empfänger-IBAN;
                            ENU=Recipient IBAN];
-                ToolTipML=[DEU=Gibt die IBAN des Kreditorenbankkontos an, das in der Zahlungs-Buch.-Blattzeile verwendet wurde, aus der diese Kreditübertragungsdatei exportiert wurde.;
+                ToolTipML=[DEU=Gibt die IBAN des Kreditorenbankkontos an, das in der Zahlungs-Buch.-Blattzeile verwendet wurde, aus der diese Überweisungsdatei exportiert wurde.;
                            ENU=Specifies the IBAN of the creditor bank account that was used on the payment journal line that this credit transfer file was exported from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetRecipientIBANOrBankAccNo(TRUE) }
@@ -97,7 +97,7 @@
     { 13  ;2   ;Field     ;
                 CaptionML=[DEU=Bankkontonr. Empfänger;
                            ENU=Recipient Bank Acc. No.];
-                ToolTipML=[DEU=Gibt die Nummer des Kreditorenbankkontos an, das in der Zahlungs-Buch.-Blattzeile verwendet wurde, aus der diese Kreditübertragungsdatei exportiert wurde.;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditorenbankkontos an, das in der Zahlungs-Buch.-Blattzeile verwendet wurde, aus der diese Überweisungsdatei exportiert wurde.;
                            ENU=Specifies the number of the creditor bank account that was used on the payment journal line that this credit transfer file was exported from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetRecipientIBANOrBankAccNo(FALSE) }
@@ -105,7 +105,7 @@
     { 11  ;2   ;Field     ;
                 CaptionML=[DEU=Nachricht an Empfänger;
                            ENU=Message to Recipient];
-                ToolTipML=[DEU=Gibt den Text an, der im Feld "Nachricht an Empfänger" in der Zahlungs-Buch.-Blattzeile eingegeben wurde, aus der diese Kreditübertragungsdatei exportiert wurde.;
+                ToolTipML=[DEU=Gibt den Text an, der im Feld "Nachricht an Empfänger" in der Zahlungs-Buch.-Blattzeile eingegeben wurde, aus der diese Überweisungsdatei exportiert wurde.;
                            ENU=Specifies the text that was entered in the Message to Recipient field on the payment journal line that this credit transfer file was exported from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Message to Recipient" }
@@ -113,7 +113,7 @@
     { 15  ;2   ;Field     ;
                 CaptionML=[DEU=Ausgleich mit Belegnummer des Postens;
                            ENU=Applies-to Entry Document No.];
-                ToolTipML=[DEU=Gibt die Postennummer der Einkaufsrechnung an, mit der der Kreditorenposten hinter dieser Kreditübertragung ausgeglichen wurde.;
+                ToolTipML=[DEU=Gibt die Postennummer der Einkaufsrechnung an, mit der der Kreditorenposten hinter dieser Überweisung ausgeglichen wurde.;
                            ENU=Specifies the entry number of the purchase invoice that the vendor ledger entry behind this credit transfer was applied to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppliesToEntryDocumentNo }
@@ -121,7 +121,7 @@
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Ausgleich mit Buchungsdatum des Postens;
                            ENU=Applies-to Entry Posting Date];
-                ToolTipML=[DEU=Gibt an, wann die Einkaufsrechnung, mit der der Kreditorenposten hinter diesem Kreditübertragungsposten ausgeglichen wird, gebucht wurde.;
+                ToolTipML=[DEU=Gibt an, wann die Einkaufsrechnung, mit der der Kreditorenposten hinter diesem Überweisungsposten ausgeglichen wird, gebucht wurde.;
                            ENU=Specifies when the purchase invoice that the vendor ledger entry behind this credit transfer entry applies to was posted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppliesToEntryPostingDate }
@@ -129,7 +129,7 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Ausgleich mit Postenbeschreibung;
                            ENU=Applies-to Entry Description];
-                ToolTipML=[DEU=Gibt die Beschreibung der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Kreditübertragungsposten ausgeglichen wird.;
+                ToolTipML=[DEU=Gibt die Beschreibung der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Überweisungsposten ausgeglichen wird.;
                            ENU=Specifies the description of the purchase invoice that the vendor ledger entry behind this credit transfer entry applies to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppliesToEntryDescription }
@@ -137,7 +137,7 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Ausgleich mit Währungscode des Postens;
                            ENU=Applies-to Entry Currency Code];
-                ToolTipML=[DEU=Gibt die Währung der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Kreditübertragungsposten ausgeglichen wird.;
+                ToolTipML=[DEU=Gibt die Währung der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Überweisungsposten ausgeglichen wird.;
                            ENU=Specifies the currency of the purchase invoice that the vendor ledger entry behind this credit transfer entry applies to.];
                 ApplicationArea=#Suite;
                 SourceExpr=AppliesToEntryCurrencyCode }
@@ -145,7 +145,7 @@
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Ausgleich mit Postenbetrag;
                            ENU=Applies-to Entry Amount];
-                ToolTipML=[DEU=Gibt den Zahlungsbetrag auf der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Kreditübertragungsposten ausgeglichen wird.;
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag auf der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Überweisungsposten ausgeglichen wird.;
                            ENU=Specifies the payment amount on the purchase invoice that the vendor ledger entry behind this credit transfer entry applies to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppliesToEntryAmount }
@@ -153,15 +153,15 @@
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Ausgleich mit Restbetrag des Posten;
                            ENU=Applies-to Entry Remaining Amount];
-                ToolTipML=[DEU=Gibt den noch zu zahlenden Betrag auf der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Kreditübertragungsposten ausgeglichen wird.;
+                ToolTipML=[DEU=Gibt den noch zu zahlenden Betrag auf der Einkaufsrechnung an, mit der der Kreditorenposten hinter diesem Überweisungsposten ausgeglichen wird.;
                            ENU=Specifies the amount that remains to be paid on the purchase invoice that the vendor ledger entry behind this credit transfer entry applies to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppliesToEntryRemainingAmount }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kreditübertragungsjournalpostens im Fenster "Kreditübertragungsjournale" an, auf den sich der Kreditübertragungsposten bezieht.;
+                ToolTipML=[DEU=Gibt die Nummer des Überweisungsjournalpostens im Fenster "Überweisungsjournale" an, auf den sich der Überweisungsposten bezieht.;
                            ENU=Specifies the number of the credit-transfer register entry in the Credit Transfer Registers window that the credit transfer entry relates to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Credit Transfer Register No.";
                 Visible=FALSE }
 

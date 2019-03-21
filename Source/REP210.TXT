@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN7.00;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -12,13 +12,36 @@
                ENU=Blanket Sales Order];
     OnInitReport=BEGIN
                    GLSetup.GET;
+                   CompanyInfo.GET;
                    SalesSetup.GET;
+                   FormatDocument.SetLogoPosition(SalesSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
                  END;
 
     OnPreReport=BEGIN
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Sales Header".FINDSET THEN
+                       REPEAT
+                         "Sales Header".CALCFIELDS("No. of Archived Versions");
+                         IF "Sales Header"."Bill-to Contact No." <> '' THEN
+                           SegManagement.LogDocument(
+                             2,"Sales Header"."No.","Sales Header"."Doc. No. Occurrence",
+                             "Sales Header"."No. of Archived Versions",DATABASE::Contact,"Sales Header"."Bill-to Contact No.",
+                             "Sales Header"."Salesperson Code","Sales Header"."Campaign No.","Sales Header"."Posting Description",
+                             "Sales Header"."Opportunity No.")
+                         ELSE
+                           SegManagement.LogDocument(
+                             2,"Sales Header"."No.","Sales Header"."Doc. No. Occurrence",
+                             "Sales Header"."No. of Archived Versions",DATABASE::Customer,"Sales Header"."Bill-to Customer No.",
+                             "Sales Header"."Salesperson Code","Sales Header"."Campaign No.","Sales Header"."Posting Description",
+                             "Sales Header"."Opportunity No.");
+
+                       UNTIL "Sales Header".NEXT = 0;
+                 END;
 
     PreviewMode=PrintLayout;
   }
@@ -38,24 +61,9 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
 
-                                  IF NOT CurrReport.PREVIEW THEN BEGIN
+                                  IF NOT IsReportInPreviewMode THEN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last Parameter "FALSE" added
-
-                                    IF LogInteraction THEN BEGIN
-                                      CALCFIELDS("No. of Archived Versions");
-                                      IF "Bill-to Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          2,"No.","Doc. No. Occurrence",
-                                          "No. of Archived Versions",DATABASE::Contact,"Bill-to Contact No.",
-                                          "Salesperson Code","Campaign No.","Posting Description","Opportunity No.")
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          2,"No.","Doc. No. Occurrence",
-                                          "No. of Archived Versions",DATABASE::Customer,"Bill-to Customer No.",
-                                          "Salesperson Code","Campaign No.","Posting Description","Opportunity No.");
-                                    END;
-                                  END;
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
                                 END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -63,7 +71,7 @@
     { 177 ;1   ;Column  ;Sales_Header_Document_Type;
                SourceExpr="Document Type" }
 
-    { 178 ;1   ;Column  ;Sales_Header_No_    ;
+    { 178 ;1   ;Column  ;No_SalesHeader      ;
                SourceExpr="No." }
 
     { 5701;1   ;DataItem;CopyLoop            ;
@@ -101,7 +109,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Sales-Printed","Sales Header");
                               END;
                                }
@@ -263,7 +271,7 @@
 
                OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN BEGIN
-                                    IF NOT DimSetEntry1.FINDFIRST THEN
+                                    IF NOT DimSetEntry1.FINDSET THEN
                                       CurrReport.BREAK;
                                   END ELSE
                                     IF NOT Continue THEN
@@ -274,8 +282,7 @@
                                   REPEAT
                                     OldDimText := DimText;
                                     IF DimText = '' THEN
-                                      DimText := STRSUBSTNO(
-                                        '%1 %2',DimSetEntry1."Dimension Code",DimSetEntry1."Dimension Value Code")
+                                      DimText := STRSUBSTNO('%1 %2',DimSetEntry1."Dimension Code",DimSetEntry1."Dimension Value Code")
                                     ELSE
                                       DimText :=
                                         STRSUBSTNO(
@@ -286,7 +293,7 @@
                                       Continue := TRUE;
                                       EXIT;
                                     END;
-                                  UNTIL (DimSetEntry1.NEXT = 0);
+                                  UNTIL DimSetEntry1.NEXT = 0;
                                 END;
 
                DataItemLinkReference=Sales Header }
@@ -319,11 +326,11 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                MoreLines := SalesLine.FIND('+');
-                               WHILE MoreLines AND (SalesLine.Description = '') AND (SalesLine."Description 2"= '') AND
+                               WHILE MoreLines AND (SalesLine.Description = '') AND (SalesLine."Description 2" = '') AND
                                      (SalesLine."No." = '') AND (SalesLine.Quantity = 0) AND
                                      (SalesLine.Amount = 0)
                                DO
-                                 MoreLines :=SalesLine.NEXT(-1) <> 0;
+                                 MoreLines := SalesLine.NEXT(-1) <> 0;
                                IF NOT MoreLines THEN
                                  CurrReport.BREAK;
                                SalesLine.SETRANGE("Line No.",0,SalesLine."Line No.");
@@ -746,8 +753,9 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                IF (NOT GLSetup."Print VAT specification in LCY") OR
-                                  ("Sales Header"."Currency Code"  = '') OR
-                                  (VATAmountLine.GetTotalVATAmount = 0) THEN
+                                  ("Sales Header"."Currency Code" = '') OR
+                                  (VATAmountLine.GetTotalVATAmount = 0)
+                               THEN
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
@@ -916,7 +924,7 @@
       SaveValues=Yes;
       OnInit=BEGIN
                LogInteractionEnable := TRUE;
-               ArchiveDocument := SalesSetup."Archiving Blanket Sales Order";
+               ArchiveDocument := SalesSetup."Archive Blanket Orders";
              END;
 
       OnOpenPage=BEGIN
@@ -927,10 +935,10 @@
     }
     CONTROLS
     {
-      { 1900000001;0;Container;
+      { 5   ;0   ;Container ;
                   ContainerType=ContentArea }
 
-      { 1900000002;1;Group  ;
+      { 3   ;1   ;Group     ;
                   CaptionML=[DEU=Optionen;
                              ENU=Options] }
 
@@ -940,7 +948,7 @@
                              ENU=No. of Copies];
                   ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
                              ENU=Specifies how many copies of the document to print.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
@@ -949,15 +957,16 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
                              ENU=Specifies if you want the printed report to show information that is only for internal use.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ShowInternalInfo }
 
-      { 1140000;2;Field     ;
+      { 6   ;2   ;Field     ;
                   Name=ArchiveDocument;
                   CaptionML=[DEU=Beleg archivieren;
                              ENU=Archive Document];
                   ToolTipML=[DEU=Gibt an, ob der Auftrag archiviert werden soll.;
                              ENU=Specifies whether to archive the order.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ArchiveDocument;
                   OnValidate=BEGIN
                                IF NOT ArchiveDocument THEN
@@ -971,7 +980,7 @@
                              ENU=Log Interaction];
                   ToolTipML=[DEU=Gibt an, ob das Programm diese Aktivität protokollieren soll.;
                              ENU=Specifies if you want the program to log this interaction.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -989,6 +998,10 @@
       ShipmentMethod@1008 : Record 10;
       PaymentTerms@1009 : Record 3;
       SalesPurchPerson@1010 : Record 13;
+      CompanyInfo3@1061 : Record 79;
+      CompanyInfo2@1060 : Record 79;
+      CompanyInfo1@1059 : Record 79;
+      SalesSetup@1053 : Record 311;
       CompanyInfo@1011 : Record 79;
       VATAmountLine@1012 : TEMPORARY Record 290;
       SalesLine@1013 : TEMPORARY Record 37;
@@ -1000,6 +1013,7 @@
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1058 : Codeunit 368;
       SegManagement@1020 : Codeunit 5051;
+      ArchiveManagement@1081 : Codeunit 5063;
       CustAddr@1021 : ARRAY [8] OF Text[50];
       ShipToAddr@1022 : ARRAY [8] OF Text[50];
       CompanyAddr@1023 : ARRAY [8] OF Text[50];
@@ -1034,9 +1048,7 @@
       Text007@1051 : TextConst 'DEU="MwSt.-Betrag Spezifikation in ";ENU="VAT Amount Specification in "';
       Text008@1050 : TextConst 'DEU=Landeswährung;ENU=Local Currency';
       Text009@1049 : TextConst 'DEU=Wechselkurs: %1/%2;ENU=Exchange rate: %1/%2';
-      SalesSetup@1140003 : Record 311;
-      ArchiveManagement@1140000 : Codeunit 5063;
-      ArchiveDocument@1140001 : Boolean;
+      ArchiveDocument@1082 : Boolean;
       LogInteractionEnable@19003940 : Boolean INDATASET;
       CompanyInfo__Phone_No__CaptionLbl@2240 : TextConst 'DEU=Telefonnr.;ENU=Phone No.';
       CompanyInfo__Fax_No__CaptionLbl@9851 : TextConst 'DEU=Faxnr.;ENU=Fax No.';
@@ -1084,6 +1096,13 @@
       ShowInternalInfo := NewShowInternalInfo;
       ArchiveDocument := NewArchiveDocument;
       LogInteraction := NewLogInteraction;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE InitLogInteraction@6();
@@ -1141,8 +1160,8 @@
         <Field Name="Sales_Header_Document_Type">
           <DataField>Sales_Header_Document_Type</DataField>
         </Field>
-        <Field Name="Sales_Header_No_">
-          <DataField>Sales_Header_No_</DataField>
+        <Field Name="No_SalesHeader">
+          <DataField>No_SalesHeader</DataField>
         </Field>
         <Field Name="STRSUBSTNO_Text004_CopyText_">
           <DataField>STRSUBSTNO_Text004_CopyText_</DataField>

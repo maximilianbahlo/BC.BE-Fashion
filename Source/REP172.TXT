@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Wiederkehrende Verkaufsrechn. erstellen;
-               ENU=Create Recurring Sales Inv.];
+    CaptionML=[DEU=Wiederkehrende Verkaufsrechnungen erstellen;
+               ENU=Create Recurring Sales Invoices];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   IF (OrderDate = 0D) OR (PostingDate = 0D) THEN
@@ -21,6 +22,7 @@
                    MESSAGE(NoOfInvoicesMsg,TotalCount);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -62,7 +64,7 @@
                              ENU=Order Date];
                   ToolTipML=[DEU=Gibt das Datum an, das in den von der Stapelverarbeitung erstellten Verkaufsrechnungen im Feld "Belegdatum" eingegeben wird.;
                              ENU=Specifies the date that will be entered in the Document Date field on the sales invoices that are created by using the batch job.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=OrderDate }
 
       { 3   ;1   ;Field     ;
@@ -71,7 +73,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Datum an, das in das Feld "Buchungsdatum" in den Verkaufsrechnungen eingegeben wird, die mithilfe der Stapelverarbeitung erstellt werden.;
                              ENU=Specifies the date that will be entered in the Posting Date field on the sales invoices that are created by using the batch job.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostingDate }
 
     }

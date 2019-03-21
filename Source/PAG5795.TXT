@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -78,7 +78,7 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerortes an, in dem die registrierte Lageraktivität erfolgt ist.;
                            ENU=Specifies the code of the location in which the registered warehouse activity occurred.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Editable=FALSE }
 

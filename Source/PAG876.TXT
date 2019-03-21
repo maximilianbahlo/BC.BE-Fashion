@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Infobox zur Einrichtung von Social Media-Analysen;
-               ENU=Social Media Insights Setup FactBox];
+    CaptionML=[DEU=Einrichtung von Social Media-Analysen;
+               ENU=Social Media Insights Setup];
     SourceTable=Table871;
     PageType=CardPart;
     RefreshOnActivate=Yes;
@@ -28,7 +28,7 @@
                            ENU=Search Topic];
                 ToolTipML=[DEU=Gibt das Suchthema für Social Media-Analysen an.;
                            ENU=Specifies the search topic for social media insights.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=InfoText;
                 OnDrillDown=VAR
                               TempSocialListeningSearchTopic@1000 : TEMPORARY Record 871;

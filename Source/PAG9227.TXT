@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -136,8 +136,7 @@
                                    ItemAnalysisViewEntry,DateFilter,ItemFilter,Dim1Filter,Dim2Filter,Dim3Filter,LocationFilter);
                                  ItemAnalysisViewEntry.FINDFIRST;
                                  ItemAnalysisViewToExcel.ExportData(
-                                   ItemAnalysisViewEntry,LineDimCode,ColumnDimCode,ValueType,
-                                   PeriodType,ShowColumnName,DateFilter,ItemFilter,BudgetFilter,
+                                   ItemAnalysisViewEntry,ShowColumnName,DateFilter,ItemFilter,BudgetFilter,
                                    Dim1Filter,Dim2Filter,Dim3Filter,ShowActualBudget,LocationFilter,ShowOppositeSign);
                                END;
                                 }
@@ -742,8 +741,6 @@
       ValueType@1003 : 'Sales Amount,COGS Amount,Sales Quantity';
       LineDimOption@1002 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';
       ColumnDimOption@1001 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';
-      LineDimCode@1036 : Text[30];
-      ColumnDimCode@1035 : Text[30];
       PeriodType@1008 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       ShowActualBudget@1015 : 'Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%';
       CurrentAnalysisArea@1018 : 'Sales,Purchase,Inventory';
@@ -804,7 +801,7 @@
       Emphasize@1037 : Boolean;
 
     [External]
-    PROCEDURE LoadVariables@1(ItemAnalysisView1@1000 : Record 7152;CurrentItemAnalysisViewCode1@1005 : Code[10];CurrentAnalysisArea1@1003 : 'Sales,Purchase,Inventory';LineDimOption1@1010 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';ColumnDimOption1@1002 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';LineDimCode1@1016 : Text[30];ColumnDimCode1@1015 : Text[30];PeriodType1@1007 : 'Day,Week,Month,Quarter,Year,Accounting Period';ValueType1@1009 : 'Sales Amount,Inventory Value,Sales Quantity';RoundingFactor1@1011 : 'None,1,1000,1000000';ShowActualBudget1@1012 : 'Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%';MatrixColumnCaptions1@1001 : ARRAY [32] OF Text[1024];ShowOppositeSign1@1006 : Boolean;PeriodInitialized1@1008 : Boolean;ShowColumnName1@1017 : Boolean;NoOfRecordsLocal@1018 : Integer);
+    PROCEDURE LoadVariables@1(ItemAnalysisView1@1000 : Record 7152;CurrentItemAnalysisViewCode1@1005 : Code[10];CurrentAnalysisArea1@1003 : 'Sales,Purchase,Inventory';LineDimOption1@1010 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';ColumnDimOption1@1002 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';PeriodType1@1007 : 'Day,Week,Month,Quarter,Year,Accounting Period';ValueType1@1009 : 'Sales Amount,COGS Amount,Sales Quantity';RoundingFactor1@1011 : 'None,1,1000,1000000';ShowActualBudget1@1012 : 'Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%';MatrixColumnCaptions1@1001 : ARRAY [32] OF Text[1024];ShowOppositeSign1@1006 : Boolean;PeriodInitialized1@1008 : Boolean;ShowColumnName1@1017 : Boolean;NoOfRecordsLocal@1018 : Integer);
     BEGIN
       CLEAR(MatrixColumnCaptions);
       ItemAnalysisView.COPY(ItemAnalysisView1);
@@ -814,9 +811,6 @@
 
       LineDimOption := LineDimOption1;
       ColumnDimOption := ColumnDimOption1;
-
-      LineDimCode := LineDimCode1;
-      ColumnDimCode := ColumnDimCode1;
 
       PeriodType := PeriodType1;
       ShowOppositeSign := ShowOppositeSign1;

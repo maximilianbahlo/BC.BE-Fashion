@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
                                  CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
-                                 ERROR(STRSUBSTNO(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date")));
+                                 ERROR(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date"));
 
                                Window.OPEN(
                                  Text004 +
@@ -230,7 +230,7 @@
                              ENU=Retain Dimensions];
                   ToolTipML=[DEU=Legt fest, welche Dimensionsdaten bei der Komprimierung der Posten erhalten bleiben sollen. Je mehr Dimensionsinformationen Sie beibehalten, desto detaillierter werden die komprimierten Posten sein.;
                              ENU=Specifies which dimension information you want to retain when the entries are compressed. The more dimension information that you choose to retain, the more detailed the compressed entries are.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=RetainDimText;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
       GLAcc@1001 : Record 15;
       Item@1002 : Record 27;
       Res@1003 : Record 156;
-      TmpExtTextLine@1004 : TEMPORARY Record 280;
+      TempExtTextLine@1004 : TEMPORARY Record 280;
       NextLineNo@1005 : Integer;
       LineSpacing@1006 : Integer;
       MakeUpdateRequired@1007 : Boolean;
@@ -223,11 +223,11 @@
           ExtTextHeader.SETRANGE("Prepmt. Purchase Credit Memo",TRUE);
       END;
       IF ReadLines(ExtTextHeader,DocumentDate,LanguageCode) THEN BEGIN
-        TmpExtTextLine.FIND('-');
+        TempExtTextLine.FIND('-');
         REPEAT
-          ExtTextLine := TmpExtTextLine;
+          ExtTextLine := TempExtTextLine;
           ExtTextLine.INSERT;
-        UNTIL TmpExtTextLine.NEXT = 0;
+        UNTIL TempExtTextLine.NEXT = 0;
       END;
     END;
 
@@ -243,7 +243,7 @@
       IF ToSalesLine.FIND('>') THEN BEGIN
         LineSpacing :=
           (ToSalesLine."Line No." - SalesLine."Line No.") DIV
-          (1 + TmpExtTextLine.COUNT);
+          (1 + TempExtTextLine.COUNT);
         IF LineSpacing = 0 THEN
           ERROR(Text000);
       END ELSE
@@ -251,21 +251,22 @@
 
       NextLineNo := SalesLine."Line No." + LineSpacing;
 
-      TmpExtTextLine.RESET;
-      IF TmpExtTextLine.FIND('-') THEN BEGIN
+      TempExtTextLine.RESET;
+      IF TempExtTextLine.FIND('-') THEN BEGIN
         REPEAT
           ToSalesLine.INIT;
           ToSalesLine."Document Type" := SalesLine."Document Type";
           ToSalesLine."Document No." := SalesLine."Document No.";
           ToSalesLine."Line No." := NextLineNo;
           NextLineNo := NextLineNo + LineSpacing;
-          ToSalesLine.Description := TmpExtTextLine.Text;
+          ToSalesLine.Description := TempExtTextLine.Text;
           ToSalesLine."Attached to Line No." := SalesLine."Line No.";
+          OnBeforeToSalesLineInsert(ToSalesLine,SalesLine,TempExtTextLine,NextLineNo,LineSpacing);
           ToSalesLine.INSERT;
-        UNTIL TmpExtTextLine.NEXT = 0;
+        UNTIL TempExtTextLine.NEXT = 0;
         MakeUpdateRequired := TRUE;
       END;
-      TmpExtTextLine.DELETEALL;
+      TempExtTextLine.DELETEALL;
     END;
 
     [External]
@@ -273,14 +274,13 @@
     VAR
       ToReminderLine@1001 : Record 296;
     BEGIN
-      COMMIT;
       ToReminderLine.RESET;
       ToReminderLine.SETRANGE("Reminder No.",ReminderLine."Reminder No.");
       ToReminderLine := ReminderLine;
       IF ToReminderLine.FIND('>') THEN BEGIN
         LineSpacing :=
           (ToReminderLine."Line No." - ReminderLine."Line No.") DIV
-          (1 + TmpExtTextLine.COUNT);
+          (1 + TempExtTextLine.COUNT);
         IF LineSpacing = 0 THEN
           ERROR(Text000);
       END ELSE
@@ -288,21 +288,21 @@
 
       NextLineNo := ReminderLine."Line No." + LineSpacing;
 
-      TmpExtTextLine.RESET;
-      IF TmpExtTextLine.FIND('-') THEN BEGIN
+      TempExtTextLine.RESET;
+      IF TempExtTextLine.FIND('-') THEN BEGIN
         REPEAT
           ToReminderLine.INIT;
           ToReminderLine."Reminder No." := ReminderLine."Reminder No.";
           ToReminderLine."Line No." := NextLineNo;
           NextLineNo := NextLineNo + LineSpacing;
-          ToReminderLine.Description := TmpExtTextLine.Text;
+          ToReminderLine.Description := TempExtTextLine.Text;
           ToReminderLine."Attached to Line No." := ReminderLine."Line No.";
           ToReminderLine."Line Type" := ReminderLine."Line Type";
           ToReminderLine.INSERT;
-        UNTIL TmpExtTextLine.NEXT = 0;
+        UNTIL TempExtTextLine.NEXT = 0;
         MakeUpdateRequired := TRUE;
       END;
-      TmpExtTextLine.DELETEALL;
+      TempExtTextLine.DELETEALL;
     END;
 
     [External]
@@ -310,14 +310,13 @@
     VAR
       ToFinChrgMemoLine@1001 : Record 303;
     BEGIN
-      COMMIT;
       ToFinChrgMemoLine.RESET;
       ToFinChrgMemoLine.SETRANGE("Finance Charge Memo No.",FinChrgMemoLine."Finance Charge Memo No.");
       ToFinChrgMemoLine := FinChrgMemoLine;
       IF ToFinChrgMemoLine.FIND('>') THEN BEGIN
         LineSpacing :=
           (ToFinChrgMemoLine."Line No." - FinChrgMemoLine."Line No.") DIV
-          (1 + TmpExtTextLine.COUNT);
+          (1 + TempExtTextLine.COUNT);
         IF LineSpacing = 0 THEN
           ERROR(Text000);
       END ELSE
@@ -325,20 +324,20 @@
 
       NextLineNo := FinChrgMemoLine."Line No." + LineSpacing;
 
-      TmpExtTextLine.RESET;
-      IF TmpExtTextLine.FIND('-') THEN BEGIN
+      TempExtTextLine.RESET;
+      IF TempExtTextLine.FIND('-') THEN BEGIN
         REPEAT
           ToFinChrgMemoLine.INIT;
           ToFinChrgMemoLine."Finance Charge Memo No." := FinChrgMemoLine."Finance Charge Memo No.";
           ToFinChrgMemoLine."Line No." := NextLineNo;
           NextLineNo := NextLineNo + LineSpacing;
-          ToFinChrgMemoLine.Description := TmpExtTextLine.Text;
+          ToFinChrgMemoLine.Description := TempExtTextLine.Text;
           ToFinChrgMemoLine."Attached to Line No." := FinChrgMemoLine."Line No.";
           ToFinChrgMemoLine.INSERT;
-        UNTIL TmpExtTextLine.NEXT = 0;
+        UNTIL TempExtTextLine.NEXT = 0;
         MakeUpdateRequired := TRUE;
       END;
-      TmpExtTextLine.DELETEALL;
+      TempExtTextLine.DELETEALL;
     END;
 
     [External]
@@ -346,7 +345,6 @@
     VAR
       ToPurchLine@1001 : Record 39;
     BEGIN
-      COMMIT;
       ToPurchLine.RESET;
       ToPurchLine.SETRANGE("Document Type",PurchLine."Document Type");
       ToPurchLine.SETRANGE("Document No.",PurchLine."Document No.");
@@ -354,7 +352,7 @@
       IF ToPurchLine.FIND('>') THEN BEGIN
         LineSpacing :=
           (ToPurchLine."Line No." - PurchLine."Line No.") DIV
-          (1 + TmpExtTextLine.COUNT);
+          (1 + TempExtTextLine.COUNT);
         IF LineSpacing = 0 THEN
           ERROR(Text000);
       END ELSE
@@ -362,21 +360,22 @@
 
       NextLineNo := PurchLine."Line No." + LineSpacing;
 
-      TmpExtTextLine.RESET;
-      IF TmpExtTextLine.FIND('-') THEN BEGIN
+      TempExtTextLine.RESET;
+      IF TempExtTextLine.FIND('-') THEN BEGIN
         REPEAT
           ToPurchLine.INIT;
           ToPurchLine."Document Type" := PurchLine."Document Type";
           ToPurchLine."Document No." := PurchLine."Document No.";
           ToPurchLine."Line No." := NextLineNo;
           NextLineNo := NextLineNo + LineSpacing;
-          ToPurchLine.Description := TmpExtTextLine.Text;
+          ToPurchLine.Description := TempExtTextLine.Text;
           ToPurchLine."Attached to Line No." := PurchLine."Line No.";
+          OnBeforeToPurchLineInsert(ToPurchLine,PurchLine,TempExtTextLine,NextLineNo,LineSpacing);
           ToPurchLine.INSERT;
-        UNTIL TmpExtTextLine.NEXT = 0;
+        UNTIL TempExtTextLine.NEXT = 0;
         MakeUpdateRequired := TRUE;
       END;
-      TmpExtTextLine.DELETEALL;
+      TempExtTextLine.DELETEALL;
     END;
 
     LOCAL PROCEDURE DeleteSalesLines@4(VAR SalesLine@1000 : Record 37) : Boolean;
@@ -468,7 +467,7 @@
             EXIT;
         END;
       END;
-      TmpExtTextLine.DELETEALL;
+      TempExtTextLine.DELETEALL;
       REPEAT
         ExtTextLine.SETRANGE("Table Name",ExtTextHeader."Table Name");
         ExtTextLine.SETRANGE("No.",ExtTextHeader."No.");
@@ -476,8 +475,8 @@
         ExtTextLine.SETRANGE("Text No.",ExtTextHeader."Text No.");
         IF ExtTextLine.FINDSET THEN BEGIN
           REPEAT
-            TmpExtTextLine := ExtTextLine;
-            TmpExtTextLine.INSERT;
+            TempExtTextLine := ExtTextLine;
+            TempExtTextLine.INSERT;
           UNTIL ExtTextLine.NEXT = 0;
           Result := TRUE;
         END;
@@ -591,7 +590,6 @@
     VAR
       ToServiceLine@1001 : Record 5902;
     BEGIN
-      COMMIT;
       ToServiceLine.RESET;
       ToServiceLine.SETRANGE("Document Type",ServiceLine."Document Type");
       ToServiceLine.SETRANGE("Document No.",ServiceLine."Document No.");
@@ -599,7 +597,7 @@
       IF ToServiceLine.FIND('>') THEN BEGIN
         LineSpacing :=
           (ToServiceLine."Line No." - ServiceLine."Line No.") DIV
-          (1 + TmpExtTextLine.COUNT);
+          (1 + TempExtTextLine.COUNT);
         IF LineSpacing = 0 THEN
           ERROR(Text000);
       END ELSE
@@ -607,8 +605,8 @@
 
       NextLineNo := ServiceLine."Line No." + LineSpacing;
 
-      TmpExtTextLine.RESET;
-      IF TmpExtTextLine.FIND('-') THEN BEGIN
+      TempExtTextLine.RESET;
+      IF TempExtTextLine.FIND('-') THEN BEGIN
         REPEAT
           ToServiceLine.INIT;
           ToServiceLine."Document Type" := ServiceLine."Document Type";
@@ -616,19 +614,35 @@
           ToServiceLine."Service Item Line No." := ServiceLine."Service Item Line No.";
           ToServiceLine."Line No." := NextLineNo;
           NextLineNo := NextLineNo + LineSpacing;
-          ToServiceLine.Description := TmpExtTextLine.Text;
+          ToServiceLine.Description := TempExtTextLine.Text;
           ToServiceLine."Attached to Line No." := ServiceLine."Line No.";
           ToServiceLine."Service Item No." := ServiceLine."Service Item No.";
+          OnBeforeToServiceLineInsert(ServiceLine,ToServiceLine,TempExtTextLine,NextLineNo,LineSpacing);
           ToServiceLine.INSERT(TRUE);
-        UNTIL TmpExtTextLine.NEXT = 0;
+        UNTIL TempExtTextLine.NEXT = 0;
         MakeUpdateRequired := TRUE;
       END;
-      TmpExtTextLine.DELETEALL;
+      TempExtTextLine.DELETEALL;
     END;
 
     LOCAL PROCEDURE IsDeleteAttachedLines@19(LineNo@1000 : Integer;No@1002 : Code[20];AttachedToLineNo@1001 : Integer) : Boolean;
     BEGIN
       EXIT((LineNo <> 0) AND (AttachedToLineNo = 0) AND (No <> ''));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToPurchLineInsert@20(VAR ToPurchLine@1000 : Record 39;PurchLine@1001 : Record 39;TempExtTextLine@1002 : TEMPORARY Record 280;VAR NextLineNo@1003 : Integer;LineSpacing@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToSalesLineInsert@22(VAR ToSalesLine@1000 : Record 37;SalesLine@1001 : Record 37;TempExtTextLine@1002 : TEMPORARY Record 280;VAR NextLineNo@1003 : Integer;LineSpacing@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToServiceLineInsert@23(VAR ToServLine@1000 : Record 5902;ServLine@1001 : Record 5902;TempExtTextLine@1002 : TEMPORARY Record 280;VAR NextLineNo@1003 : Integer;LineSpacing@1004 : Integer);
+    BEGIN
     END;
 
     BEGIN

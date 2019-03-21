@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN10.03;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -107,9 +107,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=StartingDateFilter;
                 OnValidate=VAR
-                             ApplicationMgt@1030 : Codeunit 1;
+                             TextManagement@1030 : Codeunit 41;
                            BEGIN
-                             IF ApplicationMgt.MakeDateFilter(StartingDateFilter) = 0 THEN;
+                             TextManagement.MakeDateFilter(StartingDateFilter);
                              StartingDateFilterOnAfterValid;
                            END;
                             }
@@ -132,15 +132,16 @@
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode des Einkaufspreises an.;
                            ENU=Specifies the currency code of the purchase price.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Currency Code" }
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
@@ -171,18 +172,6 @@
                            ENU=Specifies the date to which the purchase price is valid.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Date" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Colour Desription" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -218,7 +207,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE SetRecFilters@1();
     BEGIN
       IF VendNoFilter <> '' THEN
@@ -282,7 +270,6 @@
       SetRecFilters;
     END;
 
-    [Internal]
     PROCEDURE CheckFilters@4(TableNo@1000 : Integer;FilterTxt@1001 : Text);
     VAR
       FilterRecordRef@1002 : RecordRef;
@@ -327,13 +314,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 01.06.16 - ItemVariant_GT ausgebaut
-                         - Feld "Colour Description" eingebaut
-      BEDAV USC 28.12.16 - "Currency Code" Visibile auf <TRUE> geändert
-    }
     END.
   }
 }

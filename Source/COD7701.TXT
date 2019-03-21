@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,6 @@
       Text006@1002 : TextConst 'DEU=Es muss eine auf ''%1'' festgelegte Miniform vorhanden sein.;ENU=There must be one miniform that is set to %1.';
       Text007@1013 : TextConst 'DEU=<%1> wird nicht verwendet.;ENU=<%1> not used.';
 
-    [Internal]
     PROCEDURE EncodeMiniForm@9(MiniFormHdr@1002 : Record 7700;StackCode@1013 : Code[250];VAR XMLDOMin@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";ActiveInputField@1005 : Integer;cMessage@1011 : Text[250];ADCSUserId@1012 : Text[250]);
     VAR
       CurrNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -318,7 +317,6 @@
       EXIT('');
     END;
 
-    [Internal]
     PROCEDURE FieldSetvalue@37(VAR NewRecRef@1000 : RecordRef;FldNo@1001 : Integer;Text@1002 : Text[80]) : Boolean;
     VAR
       FldRef@1003 : FieldRef;
@@ -549,7 +547,6 @@
       MiniformHeader2.GET(MiniformLine."Call Miniform");
     END;
 
-    [External]
     PROCEDURE RunPreviousMiniform@17(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       MiniformHeader2@1003 : Record 7700;
@@ -561,7 +558,6 @@
       CODEUNIT.RUN(MiniformHeader2."Handling Codeunit",MiniformHeader2);
     END;
 
-    [External]
     PROCEDURE IncreaseStack@42(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";NextElement@1001 : Text[250]);
     VAR
       ReturnedNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -581,7 +577,6 @@
       SetNodeAttribute(ReturnedNode,'RunReturn','0');
     END;
 
-    [External]
     PROCEDURE DecreaseStack@43(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR PreviousElement@1001 : Text[250]);
     VAR
       ReturnedNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";

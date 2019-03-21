@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -14,6 +14,7 @@
                 TableData 5804=rimd;
     CaptionML=[DEU=Lagerreg. fakt. Einst. Preise;
                ENU=Adjust Cost - Item Entries];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPreReport=VAR
                   ItemLedgEntry@1000 : Record 32;
@@ -23,6 +24,8 @@
                   Item@1006 : Record 27;
                   UpdateItemAnalysisView@1004 : Codeunit 7150;
                 BEGIN
+                  OnBeforePreReport;
+
                   ItemApplnEntry.LOCKTABLE;
                   IF NOT ItemApplnEntry.FINDLAST THEN
                     EXIT;
@@ -48,8 +51,11 @@
                   InvtAdjmt.MakeMultiLevelAdjmt;
 
                   UpdateItemAnalysisView.UpdateAll(0,TRUE);
+
+                  OnAfterPreReport;
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -146,6 +152,16 @@
     BEGIN
       ItemNoFilter := NewItemNoFilter;
       ItemCategoryFilter := NewItemCategoryFilter;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPreReport@3();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforePreReport@1();
+    BEGIN
     END;
 
     BEGIN

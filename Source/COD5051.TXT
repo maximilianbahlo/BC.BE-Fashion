@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,23 +23,18 @@
       Text003@1004 : TextConst 'DEU=Der Aktivitätenvorlage %1 ist die Aktivitätenvorlagensprache %2 zugeordnet.\Es ist nicht erlaubt, Sprachen für Vorlagen zuzuordnen, die für die Protokollierung der Systembelege verwendet werden.;ENU=Interaction Template %1 has assigned Interaction Template Language %2.\It is not allowed to have languages assigned to templates used for system document logging.';
       Text004@1006 : TextConst 'DEU=Aktivitäten;ENU=Interactions';
       InterTemplateSalesInvoicesNotSpecifiedErr@1007 : TextConst 'DEU=Im Fenster "Aktivitätenvorlage Einrichtung" muss im Inforegister "Verkauf" das Feld "Rechnungen" ausgefüllt werden.;ENU=The Invoices field on the Sales FastTab in the Interaction Template Setup window must be filled in.';
-      InteractionMgt@1005 : Codeunit 5067;
 
-    [Internal]
     PROCEDURE LogSegment@3(SegHeader@1000 : Record 5076;Deliver@1001 : Boolean;Followup@1002 : Boolean);
     VAR
       SegLine@1003 : Record 5077;
       LoggedSeg@1006 : Record 5075;
       InteractLogEntry@1007 : Record 5065;
-      CampaignEntry@1008 : Record 5072;
       Attachment@1009 : Record 5062;
       InteractTemplate@1017 : Record 5064;
       DeliverySorterTemp@1010 : TEMPORARY Record 5074;
       AttachmentManagement@1011 : Codeunit 5052;
       SegmentNo@1012 : Code[20];
       CampaignNo@1016 : Code[20];
-      NextRegisterNo@1013 : Integer;
-      NextCampaignEntryNo@1014 : Integer;
       NextInteractLogEntryNo@1015 : Integer;
     BEGIN
       LoggedSeg.LOCKTABLE;
@@ -51,13 +46,8 @@
       SegHeader.TESTFIELD(Description);
 
       LoggedSeg.RESET;
-      IF LoggedSeg.FINDLAST THEN
-        NextRegisterNo := LoggedSeg."Entry No." + 1
-      ELSE
-        NextRegisterNo := 1;
-
       LoggedSeg.INIT;
-      LoggedSeg."Entry No." := NextRegisterNo;
+      LoggedSeg."Entry No." := GetNextLoggedSegmentEntryNo;
       LoggedSeg."Segment No." := SegHeader."No.";
       LoggedSeg.Description := SegHeader.Description;
       LoggedSeg."Creation Date" := TODAY;
@@ -69,32 +59,11 @@
       SegLine.SETRANGE("Segment No.",SegHeader."No.");
       SegLine.SETFILTER("Campaign No.",'<>%1','');
       SegLine.SETFILTER("Contact No.",'<>%1','');
-      IF SegLine.FINDSET THEN BEGIN
-        CampaignEntry.LOCKTABLE;
+      IF SegLine.FINDSET THEN
         REPEAT
-          CampaignEntry.SETCURRENTKEY("Campaign No.",Date,"Document Type");
-          CampaignEntry.SETRANGE("Document Type",SegLine."Document Type");
-          CampaignEntry.SETRANGE("Campaign No.",SegLine."Campaign No.");
-          CampaignEntry.SETFILTER("Segment No.",'=%1',SegLine."Segment No.");
-          IF CampaignEntry.FINDFIRST THEN BEGIN
-            SegLine."Campaign Entry No." := CampaignEntry."Entry No.";
-            SegLine.MODIFY;
-          END ELSE BEGIN
-            CampaignEntry.RESET;
-            IF CampaignEntry.FINDLAST THEN
-              NextCampaignEntryNo := CampaignEntry."Entry No." + 1
-            ELSE
-              NextCampaignEntryNo := 1;
-            CampaignEntry.INIT;
-            CampaignEntry."Entry No." := NextCampaignEntryNo;
-            CampaignEntry."Register No." := LoggedSeg."Entry No.";
-            CopyFieldsToCampaignEntry(CampaignEntry,SegLine);
-            CampaignEntry.INSERT;
-            SegLine."Campaign Entry No." := CampaignEntry."Entry No.";
-            SegLine.MODIFY;
-          END;
+          SegLine."Campaign Entry No." := GetCampaignEntryNo(SegLine,LoggedSeg."Entry No.");
+          SegLine.MODIFY;
         UNTIL SegLine.NEXT = 0;
-      END;
 
       SegLine.RESET;
       SegLine.SETRANGE("Segment No.",SegHeader."No.");
@@ -102,11 +71,8 @@
 
       IF SegLine.FINDSET THEN BEGIN
         IF InteractTemplate.GET(SegHeader."Interaction Template Code") THEN;
-        InteractLogEntry.LOCKTABLE;
-        IF InteractLogEntry.FINDLAST THEN
-          NextInteractLogEntryNo := InteractLogEntry."Entry No.";
+        NextInteractLogEntryNo := GetNextInteractionLogEntryNo;
         REPEAT
-          NextInteractLogEntryNo := NextInteractLogEntryNo + 1;
           TestFields(SegLine);
           InteractLogEntry.INIT;
           InteractLogEntry."Entry No." := NextInteractLogEntryNo;
@@ -129,6 +95,7 @@
             Attachment."Read Only" := TRUE;
             Attachment.MODIFY(TRUE);
           END;
+          NextInteractLogEntryNo += 1;
         UNTIL SegLine.NEXT = 0;
       END ELSE
         ERROR(Text001,SegHeader."No.");
@@ -149,10 +116,9 @@
         AttachmentManagement.Send(DeliverySorterTemp);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE LogInteraction@4(SegLine@1000 : Record 5077;VAR AttachmentTemp@1001 : Record 5062;VAR InterLogEntryCommentLineTmp@1010 : Record 5123;Deliver@1002 : Boolean;Postponed@1012 : Boolean) NextInteractLogEntryNo : Integer;
     VAR
-      CampaignEntry@1003 : Record 5072;
       InteractLogEntry@1004 : Record 5065;
       Attachment@1005 : Record 5062;
       MarketingSetup@1014 : Record 5079;
@@ -160,32 +126,12 @@
       InterLogEntryCommentLine@1011 : Record 5123;
       AttachmentManagement@1007 : Codeunit 5052;
       FileMgt@1009 : Codeunit 419;
-      NextCampaignEntryNo@1008 : Integer;
       FileName@1015 : Text;
     BEGIN
       IF NOT Postponed THEN
         TestFields(SegLine);
-      IF (SegLine."Campaign No." <> '') AND (NOT Postponed) THEN BEGIN
-        CampaignEntry.LOCKTABLE;
-        CampaignEntry.SETCURRENTKEY("Campaign No.",Date,"Document Type");
-        CampaignEntry.SETRANGE("Document Type",SegLine."Document Type");
-        CampaignEntry.SETRANGE("Campaign No.",SegLine."Campaign No.");
-        CampaignEntry.SETRANGE("Segment No.",SegLine."Segment No.");
-        IF CampaignEntry.FINDFIRST THEN
-          SegLine."Campaign Entry No." := CampaignEntry."Entry No."
-        ELSE BEGIN
-          CampaignEntry.RESET;
-          IF CampaignEntry.FINDLAST THEN
-            NextCampaignEntryNo := CampaignEntry."Entry No." + 1
-          ELSE
-            NextCampaignEntryNo := 1;
-          CampaignEntry.INIT;
-          CampaignEntry."Entry No." := NextCampaignEntryNo;
-          CopyFieldsToCampaignEntry(CampaignEntry,SegLine);
-          CampaignEntry.INSERT;
-          SegLine."Campaign Entry No." := CampaignEntry."Entry No.";
-        END;
-      END;
+      IF (SegLine."Campaign No." <> '') AND (NOT Postponed) THEN
+        SegLine."Campaign Entry No." := GetCampaignEntryNo(SegLine,0);
 
       IF AttachmentTemp."Attachment File".HASVALUE THEN BEGIN
         WITH Attachment DO BEGIN
@@ -214,12 +160,7 @@
       END;
 
       IF SegLine."Line No." = 0 THEN BEGIN
-        InteractLogEntry.RESET;
-        InteractLogEntry.LOCKTABLE;
-        IF InteractLogEntry.FINDLAST THEN
-          NextInteractLogEntryNo := InteractLogEntry."Entry No." + 1
-        ELSE
-          NextInteractLogEntryNo := 1;
+        NextInteractLogEntryNo := GetNextInteractionLogEntryNo;
 
         InteractLogEntry.INIT;
         InteractLogEntry."Entry No." := NextInteractLogEntryNo;
@@ -328,6 +269,8 @@
     [External]
     PROCEDURE FindInteractTmplCode@7(DocumentType@1000 : Integer) InteractTmplCode@1001 : Code[10];
     BEGIN
+      IF NOT InteractionTmplSetup.READPERMISSION THEN
+        EXIT('');
       IF InteractionTmplSetup.GET THEN
         CASE DocumentType OF
           1:
@@ -381,15 +324,7 @@
           25:
             InteractTmplCode := InteractionTmplSetup."Service Quote";
         END;
-      IF EmailDraftLogging THEN
-        InteractTmplCode := FindEmailDraftInteractTmplCode;
       EXIT(InteractTmplCode);
-    END;
-
-    LOCAL PROCEDURE FindEmailDraftInteractTmplCode@14() : Code[10];
-    BEGIN
-      InteractionTmplSetup.GET;
-      EXIT(InteractionTmplSetup."E-Mail Draft");
     END;
 
     LOCAL PROCEDURE TestFields@5(VAR SegLine@1000 : Record 5077);
@@ -521,6 +456,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateCampaignEntryOnSalesInvoicePosting@9(SalesInvHeader@1000 : Record 112);
     VAR
       Campaign@1004 : Record 5071;
@@ -573,9 +509,58 @@
       EXIT(4);
     END;
 
-    LOCAL PROCEDURE EmailDraftLogging@12() : Boolean;
+    LOCAL PROCEDURE GetNextInteractionLogEntryNo@12() : Integer;
+    VAR
+      InteractionLogEntry@1000 : Record 5065 SECURITYFILTERING(Ignored);
     BEGIN
-      EXIT(InteractionMgt.GetEmailDraftLogging);
+      WITH InteractionLogEntry DO BEGIN
+        LOCKTABLE;
+        IF FINDLAST THEN;
+        EXIT("Entry No." + 1);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNextLoggedSegmentEntryNo@20() : Integer;
+    VAR
+      LoggedSegment@1000 : Record 5075 SECURITYFILTERING(Ignored);
+    BEGIN
+      WITH LoggedSegment DO BEGIN
+        LOCKTABLE;
+        IF FINDLAST THEN;
+        EXIT("Entry No." + 1);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNextCampaignEntryNo@21() : Integer;
+    VAR
+      CampaignEntry@1000 : Record 5072 SECURITYFILTERING(Ignored);
+    BEGIN
+      WITH CampaignEntry DO BEGIN
+        LOCKTABLE;
+        IF FINDLAST THEN;
+        EXIT("Entry No." + 1);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetCampaignEntryNo@18(SegmentLine@1002 : Record 5077;LoggedSegmentEntryNo@1001 : Integer) : Integer;
+    VAR
+      CampaignEntry@1000 : Record 5072;
+    BEGIN
+      CampaignEntry.SETCURRENTKEY("Campaign No.",Date,"Document Type");
+      CampaignEntry.SETRANGE("Document Type",SegmentLine."Document Type");
+      CampaignEntry.SETRANGE("Campaign No.",SegmentLine."Campaign No.");
+      CampaignEntry.SETRANGE("Segment No.",SegmentLine."Segment No.");
+      IF CampaignEntry.FINDFIRST THEN
+        EXIT(CampaignEntry."Entry No.");
+
+      CampaignEntry.RESET;
+      CampaignEntry.INIT;
+      CampaignEntry."Entry No." := GetNextCampaignEntryNo;
+      IF LoggedSegmentEntryNo <> 0 THEN
+        CampaignEntry."Register No." := LoggedSegmentEntryNo;
+      CopyFieldsToCampaignEntry(CampaignEntry,SegmentLine);
+      CampaignEntry.INSERT;
+      EXIT(CampaignEntry."Entry No.");
     END;
 
     BEGIN

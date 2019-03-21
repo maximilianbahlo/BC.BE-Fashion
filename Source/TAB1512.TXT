@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
                  NotificationSchedule.DELETE(TRUE);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Benachrichtigungseinrichtung;
                ENU=Notification Setup];
     LookupPageID=Page1512;
@@ -71,6 +72,14 @@
         EXIT;
       NotificationManagement.CreateDefaultNotificationSetup(NotificationType);
       GET('',NotificationType)
+    END;
+
+    [External]
+    PROCEDURE GetNotificationSetupForUser@2(NotificationType@1000 : 'New Record,Approval,Overdue';RecipientUserID@1001 : Code[50]);
+    BEGIN
+      IF GET(RecipientUserID,NotificationType) THEN
+        EXIT;
+      GetNotificationSetup(NotificationType);
     END;
 
     BEGIN

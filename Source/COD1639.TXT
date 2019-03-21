@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -91,7 +91,7 @@
           STRLEN(EmailBody),
           TempOfficeSuggestedLineItem.COUNT,
           SingleMatches,
-          TotalMatches));
+          TotalMatches),DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Codeunit,1637,OnGenerateLinesFromText)]
@@ -139,7 +139,7 @@
           STRLEN(EmailBody),
           TempOfficeSuggestedLineItem.COUNT,
           SingleMatches,
-          TotalMatches));
+          TotalMatches),DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Codeunit,1637,OnCloseSuggestedLineItemsPage)]
@@ -161,7 +161,7 @@
       SENDTRACETAG('00001KJ',OfficeMgt.TraceCategory,VERBOSITY::Verbose,STRSUBSTNO(TelemetryClosedPageTxt,NewLine,
           PageCloseAction,
           TempOfficeSuggestedLineItem.COUNT,
-          AddedCount));
+          AddedCount),DATACLASSIFICATION::SystemMetadata);
     END;
 
     LOCAL PROCEDURE CalculateMatchStrength@16(ItemNo@1000 : Text[50];Matches@1001 : Integer;SearchText@1002 : Text;AlreadyFound@1004 : Boolean) Strength : Decimal;

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Marketing  Vertrieb Einr.;
                ENU=Marketing Setup];
+    ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5079;
     PageType=Card;
+    UsageCategory=Administration;
     OnInit=VAR
              PermissionManager@1000 : Codeunit 9002;
            BEGIN
@@ -46,7 +48,7 @@
                                  ENU=Social Engagement Setup];
                       ToolTipML=[DEU=Richtet die Server-URL für Microsoft Social Engagement ein, stimmt den Lizenzbedingungen zu und aktiviert Social Listening für Debitoren, Kreditoren und/oder Artikel.;
                                  ENU=Set up the Microsoft Social Engagement server URL, agree to the license terms, and enable the Social Listening for Customers, Vendors, and/or Items.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 870;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -99,8 +101,8 @@
       { 52      ;2   ;Action    ;
                       CaptionML=[DEU=Integrations-IDs für Connector for Microsoft Dynamics generieren;
                                  ENU=Generate Integration IDs for Connector for Microsoft Dynamics];
-                      ToolTipML=[DEU=Erstellt Bezeichner (GUID) für Datensätze, die von Dynamics 365 for Sales und in Dynamics NAV verwendet werden können.;
-                                 ENU=Generate identifiers (GUID) for records that can be used by Dynamics 365 for Sales and in Dynamics NAV.];
+                      ToolTipML=[DEU=Erstellt Bezeichner (GUID) für Datensätze, die von Dynamics 365 for Sales und in Dynamics 365 verwendet werden können.;
+                                 ENU=Generate identifiers (GUID) for records that can be used by Dynamics 365 for Sales and in Dynamics 365.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=CreateSerialNo;
                       OnAction=VAR
@@ -128,7 +130,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Sie Dateianhänge speichern möchten. Die folgenden Optionen sind verfügbar:;
                            ENU=Specifies how you want to store attachments. The following options exist:];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Attachment Storage Type";
                 OnValidate=BEGIN
                              AttachmentStorageTypeOnAfterVa;
@@ -138,7 +140,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Laufwerk und den Pfad des Speicherorts für Dateianhänge an, wenn Sie "Extern" im Feld "Dateianhang-Speicherungsart" ausgewählt haben.;
                            ENU=Specifies the drive and path to the location where you want attachments stored if you selected Disk File in the Attachment Storage Type field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Attachment Storage Location";
                 Enabled=AttachmentStorageLocationEnabl;
                 OnValidate=BEGIN
@@ -277,8 +279,8 @@
     { 124 ;3   ;Field     ;
                 CaptionML=[DEU=Aufgabenfälligkeitsformel;
                            ENU=Task Date Calculation];
-                ToolTipML=[DEU=Gibt die Berechnungsformel für das Datum von Aufgaben an, das bei der Berechnung des Enddatums von Aufgaben in Dynamics NAV verwendet werden soll, wenn Sie in den Outlook-Aufgaben kein Fälligkeitsdatum eingegeben haben. Wenn Sie dieses Feld leer lassen, wird das heutige Datum verwendet.;
-                           ENU=Specifies the task date calculation formula to use to calculate the ending date for tasks in Dynamics NAV if you haven't entered any due date in the Outlook task. If you leave the field blank, today's date is applied.];
+                ToolTipML=[DEU=Gibt die Berechnungsformel für das Datum von Aufgaben an, das bei der Berechnung des Enddatums von Aufgaben in Business Central verwendet werden soll, wenn Sie in den Outlook-Aufgaben kein Fälligkeitsdatum eingegeben haben. Wenn Sie dieses Feld leer lassen, wird das heutige Datum verwendet.;
+                           ENU=Specifies the task date calculation formula to use to calculate the ending date for tasks in Business Central if you haven't entered any due date in the Outlook task. If you leave the field blank, today's date is applied.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Default To-do Date Calculation" }
 
@@ -472,13 +474,11 @@
                               }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#All;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#All;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -538,7 +538,6 @@
       SetAttachmentStorageLocation;
     END;
 
-    [Internal]
     PROCEDURE InitExchangeService@2();
     VAR
       Credentials@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.NetworkCredential";
@@ -574,7 +573,6 @@
       EXIT(FALSE);
     END;
 
-    [Internal]
     PROCEDURE ClearEmailLoggingSetup@5(VAR MarketingSetup@1000 : Record 5079);
     VAR
       ServicePassword@1001 : Record 1261;

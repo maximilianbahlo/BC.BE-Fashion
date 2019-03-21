@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
       OSynchNAVMgt@1003 : Codeunit 5301;
       OSynchTypeConversion@1006 : Codeunit 5302;
       OSynchProcessLine@1025 : Codeunit 5305;
-      ErrorLogXMLWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
+      ErrorLogXMLWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
       Text001@1010 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten aus Microsoft Outlook nicht verarbeitet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization has failed because the synchronization data from Microsoft Outlook cannot be processed. Try again later and if the problem persists contact your system administrator.';
       Encoding@1009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
       EntityRecID@1007 : RecordID;
@@ -31,13 +31,12 @@
       StartDateTime@1016 : DateTime;
       RootIterator@1011 : Text[38];
 
-    [Internal]
-    PROCEDURE ProcessOutlookChanges@1(UserID@1002 : Code[50];XMLMessage@1014 : Text;VAR XMLTextWriterIn@1015 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";SkipCheckForConflicts@1006 : Boolean) StartSynchTime : DateTime;
+    PROCEDURE ProcessOutlookChanges@1(UserID@1002 : Code[50];XMLMessage@1014 : Text;VAR XMLTextWriterIn@1015 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";SkipCheckForConflicts@1006 : Boolean) StartSynchTime : DateTime;
     VAR
       OSynchEntity@1000 : Record 5300;
       OSynchLink@1010 : Record 5302;
       AllObjWithCaption@1003 : Record 2000000058;
-      XMLTextReader@1008 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      XMLTextReader@1008 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
       Container@1005 : Text;
       SynchEntityCode@1001 : Code[10];
       TagName@1004 : Text[80];
@@ -183,8 +182,7 @@
       CLEAR(XMLTextReader);
     END;
 
-    [Internal]
-    PROCEDURE GetEntryIDHash@15(VAR Container@1004 : Text;VAR XMLTextReaderIn@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";RootIteratorIn@1003 : Text[38]) EntryIDHash : Text[32];
+    PROCEDURE GetEntryIDHash@15(VAR Container@1004 : Text;VAR XMLTextReaderIn@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";RootIteratorIn@1003 : Text[38]) EntryIDHash : Text[32];
     VAR
       TmpIterator@1001 : Text[38];
     BEGIN
@@ -196,8 +194,7 @@
         END;
     END;
 
-    [Internal]
-    PROCEDURE WriteErrorLog@3(UserID@1005 : Code[50];ErrorRecordID@1000 : RecordID;KindOfProblem@1001 : Text[80];SynchEntityCode@1002 : Code[10];Description@1003 : Text[1024];VAR ErrorLogXMLWriter1@1004 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";Container@1006 : Text);
+    PROCEDURE WriteErrorLog@3(UserID@1005 : Code[50];ErrorRecordID@1000 : RecordID;KindOfProblem@1001 : Text[80];SynchEntityCode@1002 : Code[10];Description@1003 : Text[1024];VAR ErrorLogXMLWriter1@1004 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";Container@1006 : Text);
     BEGIN
       ErrorLogXMLWriter1.WriteStartElement(KindOfProblem);
       ErrorLogXMLWriter1.WriteAttribute('SynchEntityCode',SynchEntityCode);
@@ -250,7 +247,6 @@
         LastModificationTime := ChangeLogEntry."Date and Time";
     END;
 
-    [Internal]
     PROCEDURE ComputeHash@2(stringToHash@1000 : Text) hashValue : Text[32];
     VAR
       HashAlgorithm@1001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Security.Cryptography.HashAlgorithm";
@@ -265,7 +261,6 @@
       EXIT(hashValue);
     END;
 
-    [Internal]
     PROCEDURE ConvertValueFromBase64@9(base64Value@1001 : Text) : Text;
     VAR
       TypeHelper@1000 : Codeunit 10;
@@ -273,7 +268,6 @@
       EXIT(TypeHelper.ConvertValueFromBase64(base64Value));
     END;
 
-    [Internal]
     PROCEDURE ConvertValueToBase64@4(stringValue@1001 : Text) : Text;
     VAR
       TypeHelper@1000 : Codeunit 10;

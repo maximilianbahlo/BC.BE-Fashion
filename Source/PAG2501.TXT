@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -203,6 +203,13 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Publisher }
 
+    { 34  ;3   ;Field     ;
+                Name=In_Id;
+                CaptionML=[DEU=App-ID;
+                           ENU=App ID];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AppIdDisplay }
+
     { 14  ;3   ;Field     ;
                 Name=In_Url;
                 ApplicationArea=#Basic,#Suite;
@@ -271,6 +278,13 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Publisher }
 
+    { 35  ;3   ;Field     ;
+                Name=Un_Id;
+                CaptionML=[DEU=App-ID;
+                           ENU=App ID];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AppIdDisplay }
+
     { 32  ;3   ;Field     ;
                 Name=Un_Terms;
                 ApplicationArea=#Basic,#Suite;
@@ -280,9 +294,9 @@
                 OnDrillDown=VAR
                               PermissionManager@1000 : Codeunit 9002;
                             BEGIN
-                              IF NOT PermissionManager.SoftwareAsAService THEN
+                              IF PermissionManager.SoftwareAsAService THEN
                                 IF EULA = OnPremEULALbl THEN
-                                  EULA := NewOnPremEULALbl;
+                                  EULA := SaaSEULALbl;
                               HYPERLINK(EULA);
                             END;
 
@@ -297,9 +311,9 @@
                 OnDrillDown=VAR
                               PermissionManager@1000 : Codeunit 9002;
                             BEGIN
-                              IF NOT PermissionManager.SoftwareAsAService THEN
+                              IF PermissionManager.SoftwareAsAService THEN
                                 IF "Privacy Statement" = OnPremPrivacyLbl THEN
-                                  "Privacy Statement" := NewOnPremPrivacyLbl;
+                                  "Privacy Statement" := SaaSPrivacyLbl;
                               HYPERLINK("Privacy Statement");
                             END;
 
@@ -357,7 +371,7 @@
                 Name=Language;
                 CaptionML=[DEU=Sprache;
                            ENU=Language];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=LanguageName;
                 OnValidate=VAR
                              WinLanguagesTable@1000 : Record 2000000045;
@@ -423,6 +437,7 @@
       NavAppTable@1018 : Record 2000000160;
       NavExtensionInstallationMgmt@1000 : Codeunit 2500;
       AppDescription@1001 : BigText;
+      AppIdDisplay@1030 : Text;
       VersionDisplay@1015 : Text;
       LanguageName@1022 : Text;
       BackEnabled@1002 : Boolean;
@@ -446,10 +461,10 @@
       UrlLbl@1026 : TextConst 'DEU=Website;ENU=Website';
       HelpLbl@1021 : TextConst 'DEU=Hilfe;ENU=Help';
       LanguageID@1023 : Integer;
+      SaaSEULALbl@1024 : TextConst '@@@={Locked};DEU=" https://go.microsoft.com/fwlink/?linkid=834880";ENU=" https://go.microsoft.com/fwlink/?linkid=834880"';
+      SaaSPrivacyLbl@1027 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=834881";ENU="https://go.microsoft.com/fwlink/?linkid=834881"';
       OnPremEULALbl@1029 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?LinkId=724010";ENU="https://go.microsoft.com/fwlink/?LinkId=724010"';
       OnPremPrivacyLbl@1028 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?LinkId=724009";ENU="https://go.microsoft.com/fwlink/?LinkId=724009"';
-      NewOnPremEULALbl@1030 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=862604";ENU="https://go.microsoft.com/fwlink/?linkid=862604"';
-      NewOnPremPrivacyLbl@1031 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=862605";ENU="https://go.microsoft.com/fwlink/?linkid=862605"';
 
     LOCAL PROCEDURE SetNavAppRecord@1();
     VAR
@@ -457,6 +472,7 @@
     BEGIN
       "Package ID" := NavAppTable."Package ID";
       ID := NavAppTable.ID;
+      AppIdDisplay := LOWERCASE(DELCHR(FORMAT(ID),'=','{}'));
       Name := NavAppTable.Name;
       Publisher := NavAppTable.Publisher;
       VersionDisplay :=

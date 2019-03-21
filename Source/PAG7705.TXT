@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Miniform an, der eine Funktion zugeordnet wurde.;
                            ENU=Specifies the miniform that has a function assigned to it.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Miniform Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -32,7 +32,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Funktion an, die der Miniform zugeordnet wurde.;
                            ENU=Specifies the code of the function that is assigned to the miniform.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Function Code" }
 
     { 1900000007;0;Container;

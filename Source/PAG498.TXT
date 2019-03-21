@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                  ENU=&Available to Reserve];
                       ToolTipML=[DEU=Alle Mengen auf Belegen oder im Lager anzeigen, die für den Artikel zur Reservierung in der Zeile verfügbar sind. Durch die beiden Aktionen "Autom. reservieren" und "Von aktueller Zeile reservieren" wird die Reservierung aus den Mengen in dieser Ansicht vorgenommen.;
                                  ENU=View all the quantities on documents or in inventory that are available to reserve for the item on the line. The two actions, Auto Reserve and Reserve from Current Line make reservations from the quantities in this view.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ItemReservation;
@@ -49,7 +49,7 @@
                                  ENU=&Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für alle manuell oder automatisch durchgeführten Reservierungen an.;
                                  ENU=View all reservations that are made for the item, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ReservationLedger;
@@ -70,7 +70,7 @@
                                  ENU=&Auto Reserve];
                       ToolTipML=[DEU="Reserviert die zuerst verfügbare Menge für den Artikel in der Zeile automatisch. ";
                                  ENU="Automatically reserve the first available quantity for the item on the line. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=AutoReserve;
@@ -85,7 +85,7 @@
                                  ENU=&Reserve from Current Line];
                       ToolTipML=[DEU=Öffnet die Ansicht der zur Reservierung verfügbaren Mengen und wählt aus, welche reserviert werden sollen.;
                                  ENU=Open the view of quantities available to reserve and select which to reserve.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=LineReserve;
@@ -117,7 +117,7 @@
                                  ENU=&Cancel Reservation from Current Line];
                       ToolTipML=[DEU=Storniert den ausgewählten Reservierungsposten.;
                                  ENU=Cancel the selected reservation entry.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Cancel;
@@ -165,7 +165,7 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt die Artikelnummer des Artikels an, für den die Reservierung erfolgt.;
                            ENU=Specifies the item number of the item that the reservation is for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservEntry."Item No.";
                 Editable=FALSE }
 
@@ -174,7 +174,7 @@
                            ENU=Shipment Date];
                 ToolTipML=[DEU=Gibt das Warenausgangsdatum, das erwartete Wareneingangsdatum oder das Buchungsdatum für die Reservierung an.;
                            ENU=Specifies the shipment date, expected receipt date, or posting date for the reservation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservEntry."Shipment Date";
                 Editable=FALSE }
 
@@ -183,7 +183,7 @@
                            ENU=Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Reservierung im Fenster an.;
                            ENU=Specifies a description of the reservation in the window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservEntry.Description }
 
     { 25  ;2   ;Field     ;
@@ -191,7 +191,7 @@
                            ENU=Quantity to Reserve];
                 ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels an, der für die Zeile reserviert werden muss.;
                            ENU=Specifies the total quantity of the item that must be reserved for the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase;
                 Editable=FALSE }
@@ -201,7 +201,7 @@
                            ENU=Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des für die Zeile reservierten Artikels an.;
                            ENU=Specifies the quantity of the item reserved for the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyReservedBase;
                 Editable=FALSE }
@@ -212,7 +212,7 @@
                            ENU=Unreserved Quantity];
                 ToolTipML=[DEU=Gibt die Differenz zwischen den Feldern "Menge zu reservieren" und "Reservierte Menge" an.;
                            ENU=Specifies the difference between the Quantity to Reserve field and the Reserved Quantity field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase - QtyReservedBase;
                 Editable=FALSE }
@@ -224,7 +224,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Art von Zeile oder Posten im Summenposten zusammengefasst wird.;
                            ENU=Specifies which type of line or entry is summarized in the entry summary.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Summary Type";
                 Editable=FALSE }
 
@@ -234,7 +234,7 @@
                            ENU=Total Quantity];
                 ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels im Lager an.;
                            ENU=Specifies the total quantity of the item in inventory.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Total Quantity");
@@ -250,7 +250,7 @@
                            ENU=Total Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels an, die in Belegen oder Posten reserviert ist.;
                            ENU=Specifies the total quantity of the item that is reserved on documents or entries.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Total Reserved Quantity");
@@ -290,7 +290,7 @@
                            ENU=Total Available Quantity];
                 ToolTipML=[DEU=Gibt die Menge an, die dem Benutzer zur Reservierung aus Posten der Art zur Verfügung steht.;
                            ENU=Specifies the quantity that is available for the user to reserve from entries of the type.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Total Available Quantity");
@@ -299,7 +299,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die reserviert ist, in deren Reservierung aber keine speziellen Artikelnachverfolgungsnummern vorhanden sind.;
                            ENU=Specifies the quantity of the item that is reserved but does not have specific item tracking numbers in the reservation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr="Non-specific Reserved Qty.";
                 Visible=FALSE }
@@ -310,7 +310,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt an, wie viele Artikel im Posten für die im Fenster "Reservierung" geöffnete Zeile reserviert sind.;
                            ENU=Specifies how many items in the entry are reserved for the line opened in the Reservation window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty(ReservedThisLine(Rec));
@@ -321,7 +321,7 @@
 
     { 38  ;1   ;Field     ;
                 Name=NoteText;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 CaptionClass=FORMAT(STRSUBSTNO(Text009,NonSpecificQty,FIELDCAPTION("Total Reserved Quantity")));
                 Visible=NoteTextVisible;
                 Editable=FALSE;
@@ -336,7 +336,7 @@
                            ENU=Variant Code];
                 ToolTipML=[DEU=Gibt den Variantencode für die Reservierung an.;
                            ENU=Specifies the variant code for the reservation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservEntry."Variant Code";
                 Editable=FALSE }
 
@@ -345,7 +345,7 @@
                            ENU=Location Code];
                 ToolTipML=[DEU=Gibt den Lagerortcode für die Reservierung an.;
                            ENU=Specifies the location code for the reservation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservEntry."Location Code";
                 Editable=FALSE }
 
@@ -453,6 +453,8 @@
 
       CaptionText := ReserveSalesLine.Caption(SalesLine);
       UpdateReservFrom;
+
+      OnAfterSetSalesLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -474,6 +476,8 @@
 
       CaptionText := ReserveReqLine.Caption(ReqLine);
       UpdateReservFrom;
+
+      OnAfterSetReqLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -494,6 +498,8 @@
 
       CaptionText := ReservePurchLine.Caption(PurchLine);
       UpdateReservFrom;
+
+      OnAfterSetPurchLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -513,6 +519,8 @@
 
       CaptionText := ReserveItemJnlLine.Caption(ItemJnlLine);
       UpdateReservFrom;
+
+      OnAfterSetItemJnlLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -530,6 +538,8 @@
 
       CaptionText := ReserveProdOrderLine.Caption(ProdOrderLine);
       UpdateReservFrom;
+
+      OnAfterSetProdOrderLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -548,6 +558,8 @@
 
       CaptionText := ReserveProdOrderComp.Caption(ProdOrderComp);
       UpdateReservFrom;
+
+      OnAfterSetProdOrderComponent(Rec,ReservEntry);
     END;
 
     [External]
@@ -564,6 +576,8 @@
 
       CaptionText := AssemblyHeaderReserve.Caption(AssemblyHeader);
       UpdateReservFrom;
+
+      OnAfterSetAssemblyHeader(Rec,ReservEntry);
     END;
 
     [External]
@@ -582,6 +596,8 @@
 
       CaptionText := AssemblyLineReserve.Caption(AssemblyLine);
       UpdateReservFrom;
+
+      OnAfterSetAssemblyLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -600,6 +616,8 @@
 
       CaptionText := ReservePlanningComponent.Caption(PlanningComponent);
       UpdateReservFrom;
+
+      OnAfterSetPlanningComponent(Rec,ReservEntry);
     END;
 
     [External]
@@ -630,6 +648,8 @@
 
       CaptionText := ReserveTransLine.Caption(TransLine);
       UpdateReservFrom;
+
+      OnAfterSetTransLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -648,6 +668,8 @@
 
       CaptionText := ReserveServiceLine.Caption(ServiceLine);
       UpdateReservFrom;
+
+      OnAfterSetServiceLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -667,6 +689,8 @@
 
       CaptionText := JobPlanningLineReserve.Caption(JobPlanningLine);
       UpdateReservFrom;
+
+      OnAfterSetJobPlanningLine(Rec,ReservEntry);
     END;
 
     [External]
@@ -749,6 +773,8 @@
           END;
       END;
 
+      OnFilterReservEntryOnAfterFilterSource(FilterReservEntry,FromReservSummEntry,ReservEntry);
+
       FilterReservEntry.SETRANGE(
         "Reservation Status",FilterReservEntry."Reservation Status"::Reservation);
       FilterReservEntry.SETRANGE("Location Code",ReservEntry."Location Code");
@@ -761,6 +787,8 @@
     END;
 
     LOCAL PROCEDURE RelatesToSummEntry@5(VAR FilterReservEntry@1000 : Record 337;FromReservSummEntry@1001 : Record 338) : Boolean;
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE FromReservSummEntry."Entry No." OF
         1: // Item Ledger Entry
@@ -803,6 +831,10 @@
           EXIT((FilterReservEntry."Source Type" = DATABASE::"Assembly Line") AND
             (FilterReservEntry."Source Subtype" = FromReservSummEntry."Entry No." - 151));
       END;
+
+      IsHandled := FALSE;
+      OnAfterRelatesToSummEntry(FromReservSummEntry,FilterReservEntry,IsHandled);
+      EXIT(IsHandled);
     END;
 
     LOCAL PROCEDURE UpdateReservFrom@12();
@@ -837,6 +869,8 @@
       END;
 
       UpdateNonSpecific; // Late Binding
+
+      OnAfterUpdateReservFrom;
 
       IF FormIsOpen THEN
         CurrPage.UPDATE;
@@ -1785,8 +1819,7 @@
       ItemTrackingMgt.SumUpItemTracking(ReservEntry2,TempTrackingSpecification,TRUE,TRUE);
 
       IF TempTrackingSpecification.FIND('-') THEN BEGIN
-        IF NOT CONFIRM(STRSUBSTNO(Text006))
-        THEN
+        IF NOT CONFIRM(STRSUBSTNO(Text006)) THEN
           EXIT;
         REPEAT
           TempReservEntry.TRANSFERFIELDS(TempTrackingSpecification);
@@ -2008,6 +2041,81 @@
       QtyToReserve := JobPlanningLine."Remaining Qty.";
       QtyToReserveBase := JobPlanningLine."Remaining Qty. (Base)";
       EXIT(JobPlanningLine."Qty. per Unit of Measure");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRelatesToSummEntry@52(FromEntrySummary@1000 : Record 338;VAR FilterReservEntry@1001 : Record 337;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterUpdateReservFrom@37();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetSalesLine@39(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetReqLine@40(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetPurchLine@41(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTransLine@42(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetServiceLine@43(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetProdOrderLine@44(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetProdOrderComponent@45(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetItemJnlLine@46(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetJobPlanningLine@48(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetAssemblyHeader@49(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetAssemblyLine@50(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetPlanningComponent@51(VAR EntrySummary@1001 : Record 338;ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFilterReservEntryOnAfterFilterSource@38(VAR ReservationEntry@1000 : Record 337;FromEntrySummary@1001 : Record 338;ReservEntry@1002 : Record 337);
+    BEGIN
     END;
 
     BEGIN

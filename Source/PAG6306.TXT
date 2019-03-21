@@ -2,28 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Power BI-Berichts-Infobox;
-               ENU=Power BI Report FactBox];
+    CaptionML=[DEU=Power BI-Bericht;
+               ENU=Power BI Report];
     PageType=CardPart;
+    OnInit=BEGIN
+             // Variables used by PingPong timer when deploying default PBI reports.
+             TimerDelay := 30000; // 30 seconds
+             MaxTimerCount := (60000 / TimerDelay) * 5; // 5 minutes
+             IsVisible := FALSE;
+           END;
+
     OnOpenPage=BEGIN
-                 IsErrorMessageVisible := FALSE;
-                 IsUrlFieldVisible := FALSE;
-                 UpdateContext;
-
-                 // create a new Power BI User Configuration table entry or read one if it exist
-                 SetPowerBIUserConfig.CreateOrReadUserConfigEntry(PowerBIUserConfiguration,LastOpenedReportID,Context);
-
-                 IF NOT TryLoadPart THEN
-                   ShowErrorMessage(GETLASTERRORTEXT);
-
-                 PowerBiServiceMgt.LogException(ExceptionMessage,ExceptionDetails);
-                 CurrPage.UPDATE;
+                 IF IsVisible THEN
+                   LoadFactBox
                END;
 
     ActionList=ACTIONS
@@ -77,7 +74,8 @@
                                  IF TempPowerBiReportBuffer.NEXT(-1) = 0 THEN
                                    TempPowerBiReportBuffer.FINDLAST;
 
-                                 CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
+                                 IF AddInReady THEN
+                                   CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
                                END;
                                 }
       { 13      ;1   ;Action    ;
@@ -96,7 +94,8 @@
                                  IF TempPowerBiReportBuffer.NEXT = 0 THEN
                                    TempPowerBiReportBuffer.FINDFIRST;
 
-                                 CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
+                                 IF AddInReady THEN
+                                   CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
                                END;
                                 }
       { 18      ;1   ;Action    ;
@@ -109,6 +108,25 @@
                       Enabled=NOT IsGettingStartedVisible;
                       Image=Refresh;
                       OnAction=BEGIN
+                                 RefreshPart;
+                               END;
+                                }
+      { 20      ;1   ;Action    ;
+                      Name=Manage Report;
+                      CaptionML=[DEU=Bericht verwalten;
+                                 ENU=Manage Report];
+                      ToolTipML=[DEU=Öffnet den derzeit ausgewählten Bericht zur Bearbeitung.;
+                                 ENU=Opens current selected report for edits.];
+                      ApplicationArea=#All;
+                      Visible=IsSaaSUser;
+                      Enabled=HasReports AND NOT IsErrorMessageVisible;
+                      Image=PowerBI;
+                      OnAction=VAR
+                                 PowerBIManagement@1000 : Page 6319;
+                               BEGIN
+                                 PowerBIManagement.SetTargetReport(LastOpenedReportID,GetEmbedUrl);
+                                 PowerBIManagement.LOOKUPMODE(TRUE);
+                                 PowerBIManagement.RUN;
                                  RefreshPart;
                                END;
                                 }
@@ -130,7 +148,7 @@
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.WebPageViewer;PublicKeyToken=31bf3856ad364e35] }
 
     { 12  ;1   ;Group     ;
-                GroupType=GridLayout;
+                GroupType=Group;
                 Layout=Columns }
 
     { 11  ;2   ;Group     ;
@@ -152,11 +170,9 @@
                 OnDrillDown=BEGIN
                               IF NOT TryAzureAdMgtGetAccessToken THEN
                                 ShowErrorMessage(GETLASTERRORTEXT);
-                              IF NOT TryLoadPart THEN
-                                ShowErrorMessage(GETLASTERRORTEXT);
 
-                              PowerBiServiceMgt.LogException(ExceptionMessage,ExceptionDetails);
-                              CurrPage.UPDATE;
+                              PowerBiServiceMgt.SelectDefaultReports;
+                              LoadContent;
                             END;
 
                 ShowCaption=No }
@@ -200,7 +216,7 @@
                 ShowCaption=No }
 
     { 6   ;3   ;Group     ;
-                Visible=NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND NOT HasReports;
+                Visible=NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND NOT HasReports AND NOT IsDeployingReports;
                 GroupType=Group }
 
     { 5   ;4   ;Field     ;
@@ -210,8 +226,44 @@
                 ToolTipML=[DEU=Gibt an, dass der Benutzer Power BI-Berichte auswählen muss.;
                            ENU=Specifies that the user needs to select Power BI reports.];
                 ApplicationArea=#Basic,#Suite;
+                Visible=NOT IsDeployingReports;
                 Editable=FALSE;
                 ShowCaption=No }
+
+    { 22  ;3   ;Group     ;
+                Visible=NOT IsDeploymentUnavailable AND IsDeployingReports AND NOT HasReports;
+                GroupType=Group }
+
+    { 24  ;4   ;Field     ;
+                Name=InProgressMessage;
+                CaptionML=[DEU=Die Power BI-Berichtsbereitstellung wird ausgeführt.;
+                           ENU=Power BI report deployment is in progress.];
+                ToolTipML=[DEU=Gibt an, dass die Seite Berichte in Power BI bereitstellt.;
+                           ENU=Specifies that the page is deploying reports to Power BI.];
+                ApplicationArea=#All }
+
+    { 26  ;3   ;Group     ;
+                Visible=IsDeploymentUnavailable AND NOT IsDeployingReports AND NOT HasReports;
+                GroupType=Group }
+
+    { 25  ;4   ;Field     ;
+                Name=ServiceUnavailableMessage;
+                CaptionML=[DEU=Die Power BI-Berichtsbereitstellung ist derzeit nicht verfügbar.;
+                           ENU=Power BI report deployment is currently unavailable.];
+                ToolTipML=[DEU=Gibt an, dass die Seite derzeit keine Berichte in Power BI bereitstellen kann.;
+                           ENU=Specifies that the page cannot currently deploy reports to Power BI.];
+                ApplicationArea=#All }
+
+    { 21  ;3   ;Group      }
+
+    { 23  ;4   ;Field     ;
+                Name=DeployTimer;
+                OptionCaptionML=[@@@={Locked};
+                                 DEU="Height=1; Width=1;";
+                                 ENU="Height=1; Width=1;"];
+                ApplicationArea=#All;
+                Visible=TRUE;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PowerBIManagement;PublicKeyToken=31bf3856ad364e35] }
 
   }
   CODE
@@ -227,27 +279,39 @@
       ClientTypeManagement@1077 : Codeunit 4;
       JObject@1019 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       JObjecttemp@1020 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
-      LastOpenedReportID@1016 : GUID;
-      Context@1010 : Text[30];
-      NameFilter@1009 : Text;
-      IsGettingStartedVisible@1008 : Boolean;
-      HasReports@1007 : Boolean;
-      AddInReady@1006 : Boolean;
-      IsErrorMessageVisible@1005 : Boolean;
-      ErrorMessageText@1004 : Text;
-      IsUrlFieldVisible@1002 : Boolean;
-      IsGetReportsVisible@1026 : Boolean;
-      ErrorUrlText@1001 : Text;
-      CurrentListSelection@1000 : Text;
+      LastOpenedReportID@1034 : GUID;
+      Context@1033 : Text[30];
+      NameFilter@1032 : Text;
+      IsGettingStartedVisible@1031 : Boolean;
+      HasReports@1030 : Boolean;
+      AddInReady@1029 : Boolean;
+      IsErrorMessageVisible@1028 : Boolean;
+      ErrorMessageText@1027 : Text;
+      IsUrlFieldVisible@1026 : Boolean;
+      IsGetReportsVisible@1025 : Boolean;
+      ErrorUrlText@1024 : Text;
+      CurrentListSelection@1023 : Text;
       reportLoadData@1022 : Text;
       IsValueInt@1021 : Boolean;
-      ExceptionMessage@1003 : Text;
-      ExceptionDetails@1023 : Text;
-      messagefilter@1024 : Text;
-      reportfirstpage@1025 : Text;
+      ExceptionMessage@1016 : Text;
+      ExceptionDetails@1010 : Text;
+      messagefilter@1009 : Text;
+      reportfirstpage@1008 : Text;
+      TimerDelay@1007 : Integer;
+      MaxTimerCount@1006 : Integer;
+      CurrentTimerCount@1005 : Integer;
+      IsDeployingReports@1004 : Boolean;
+      IsDeploymentUnavailable@1003 : Boolean;
+      IsTimerReady@1002 : Boolean;
+      IsTimerActive@1001 : Boolean;
+      IsSaaSUser@1000 : Boolean;
+      IsLoaded@1035 : Boolean;
+      IsVisible@1036 : Boolean;
 
-    PROCEDURE SetCurrentListSelection@1(CurrentSelection@1000 : Text;IsValueIntInput@1001 : Boolean);
+    PROCEDURE SetCurrentListSelection@1(CurrentSelection@1000 : Text;IsValueIntInput@1001 : Boolean;PowerBIVisible@1002 : Boolean);
     BEGIN
+      IF NOT PowerBIVisible THEN
+        EXIT;
       // get the name of the selected element from the corresponding list of the parent page and filter the report
       CurrentListSelection := CurrentSelection;
       IsValueInt := IsValueIntInput;
@@ -278,6 +342,24 @@
       END;
     END;
 
+    LOCAL PROCEDURE LoadContent@17();
+    BEGIN
+      // The end to end process for loading reports onscreen, or defaulting to an error state if that fails,
+      // including deploying default reports in case they haven't been loaded yet. Called when first logging
+      // into Power BI or any time the part has reloaded from scratch.
+      IF NOT TryLoadPart THEN
+        ShowErrorMessage(GETLASTERRORTEXT);
+
+      // Always call this after TryLoadPart. Since we can't modify record from TryFunction.
+      PowerBiServiceMgt.UpdateEmbedUrlCache(TempPowerBiReportBuffer,Context);
+
+      // Always call this function after calling TryLoadPart to log exceptions to ActivityLog table
+      PowerBiServiceMgt.LogException(ExceptionMessage,ExceptionDetails);
+      CurrPage.UPDATE;
+
+      DeployDefaultReports;
+    END;
+
     LOCAL PROCEDURE LoadPart@5();
     BEGIN
       IsGettingStartedVisible := NOT PowerBiServiceMgt.IsUserReadyForPowerBI;
@@ -290,11 +372,9 @@
 
         TempPowerBiReportBuffer.INSERT // Hack to display Get Started link.
       END ELSE BEGIN
-        PowerBiServiceMgt.GetReports(TempPowerBiReportBuffer,ExceptionMessage,ExceptionDetails,Context);
-
-        IF TempPowerBiReportBuffer.ISEMPTY THEN
-          ERROR(NoReportsAvailableErr);
-
+        PowerBiServiceMgt.GetReportsForUserContext(TempPowerBiReportBuffer,ExceptionMessage,ExceptionDetails,Context);
+        IF NOT TempPowerBiReportBuffer.FINDFIRST THEN
+          PowerBiServiceMgt.CheckForPowerBILicense(ExceptionMessage,ExceptionDetails);
         RefreshAvailableReports;
       END;
     END;
@@ -330,12 +410,16 @@
       IsUrlFieldVisible := FALSE;
       IsGetReportsVisible := FALSE;
 
-      IF NOT TryLoadPart THEN
-        ShowErrorMessage(GETLASTERRORTEXT);
+      IsDeployingReports := PowerBiServiceMgt.GetIsDeployingReports;
+      IsDeploymentUnavailable := NOT PowerBiServiceMgt.IsPBIServiceAvailable;
 
-      // Always call this function after calling TryLoadPart to log exceptions to ActivityLog table
-      PowerBiServiceMgt.LogException(ExceptionMessage,ExceptionDetails);
-      CurrPage.UPDATE;
+      PowerBiServiceMgt.SelectDefaultReports;
+
+      SetPowerBIUserConfig.CreateOrReadUserConfigEntry(PowerBIUserConfiguration,LastOpenedReportID,Context);
+      LoadContent;
+
+      IF AddInReady THEN
+        CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
     END;
 
     PROCEDURE SetContext@6(ParentContext@1000 : Text[30]);
@@ -424,16 +508,23 @@
       END;
     END;
 
-    PROCEDURE SetFactBoxVisibility@13(VisibilityInput@1000 : Boolean);
+    PROCEDURE SetFactBoxVisibility@13(VAR VisibilityInput@1000 : Boolean);
     BEGIN
+      IF VisibilityInput THEN
+        VisibilityInput := FALSE
+      ELSE
+        VisibilityInput := TRUE;
+
       PowerBIUserConfiguration.RESET;
       PowerBIUserConfiguration.SETFILTER("Page ID",'%1',Context);
       PowerBIUserConfiguration.SETFILTER("User Security ID",'%1',USERSECURITYID);
       PowerBIUserConfiguration.SETFILTER("Profile ID",'%1',ConfPersonalizationMgt.GetCurrentProfileIDNoError);
-      IF NOT PowerBIUserConfiguration.ISEMPTY THEN BEGIN
+      IF PowerBIUserConfiguration.FINDFIRST THEN BEGIN
         PowerBIUserConfiguration."Report Visibility" := VisibilityInput;
         PowerBIUserConfiguration.MODIFY;
       END;
+      IF VisibilityInput AND NOT IsLoaded THEN
+        LoadFactBox
     END;
 
     PROCEDURE GetAndSetReportFilter@64(VAR data@1000 : Text);
@@ -512,10 +603,18 @@
     LOCAL PROCEDURE SelectReports@16();
     VAR
       PowerBIReportSelection@1000 : Page 6304;
+      EmbedUrl@1001 : Text;
+      PrevNameFilter@1002 : Text;
     BEGIN
       // Opens the report selection page, then updates the onscreen report depending on the user's
       // subsequent selection and enabled/disabled settings.
       PowerBIReportSelection.SetContext(Context);
+      PrevNameFilter := NameFilter;
+      IF Context <> '' THEN BEGIN
+        NameFilter := PowerBiServiceMgt.GetFactboxFilterFromID(Context);
+        IF NameFilter = '' THEN
+          NameFilter := PrevNameFilter;
+      END;
       PowerBIReportSelection.SetNameFilter(NameFilter);
       PowerBIReportSelection.LOOKUPMODE(TRUE);
 
@@ -523,15 +622,92 @@
       IF PowerBIReportSelection.IsPageClosedOkay THEN BEGIN
         PowerBIReportSelection.GETRECORD(TempPowerBiReportBuffer);
 
-        IF TempPowerBiReportBuffer.Enabled THEN
+        IF TempPowerBiReportBuffer.Enabled THEN BEGIN
           LastOpenedReportID := TempPowerBiReportBuffer.ReportID; // RefreshAvailableReports handles fallback logic on invalid selection.
+          SetLastOpenedReportID(LastOpenedReportID); // Resolves bug to set last selected report
+        END;
 
         RefreshPart;
-
-        IF AddInReady THEN
+        EmbedUrl := GetEmbedUrl;
+        IF AddInReady AND (EmbedUrl <> '') THEN
           CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
-        // at this point, NAV will load the web page viewer since HasReports should be true. WebReportViewer::ControlAddInReady will then fire, calling Navigate()
+        // At this point, NAV will load the web page viewer since HasReports should be true. WebReportViewer::ControlAddInReady will then fire, calling Navigate()
       END;
+    END;
+
+    LOCAL PROCEDURE DeployDefaultReports@26();
+    BEGIN
+      IF NOT PowerBiServiceMgt.IsPowerBIDeploymentEnabled THEN
+        EXIT;
+
+      // Checks if there are any default reports the user needs to upload/select, and automatically begins
+      // those processes. The page will refresh when the PingPong control runs later.
+      DeleteMarkedReports;
+      FinishPartialUploads;
+      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+         PowerBiServiceMgt.UserNeedsToDeployReports AND NOT PowerBiServiceMgt.IsUserDeployingReports
+      THEN BEGIN
+        IsDeployingReports := TRUE;
+        PowerBiServiceMgt.UploadDefaultReportsInBackground;
+        StartDeploymentTimer;
+      END;
+    END;
+
+    LOCAL PROCEDURE FinishPartialUploads@18();
+    BEGIN
+      // Checks if there are any default reports whose uploads only partially completed, and begins a
+      // background process for those reports. The page will refresh when the PingPong control runs later.
+      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+         PowerBiServiceMgt.UserNeedsToRetryUploads AND NOT PowerBiServiceMgt.IsUserRetryingUploads
+      THEN BEGIN
+        IsDeployingReports := TRUE;
+        PowerBiServiceMgt.RetryUnfinishedReportsInBackground;
+        StartDeploymentTimer;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteMarkedReports@19();
+    BEGIN
+      // Checks if there are any default reports that have been marked to be deleted on page 6321, and begins
+      // a background process for those reports. The page will refresh when the timer control runs later.
+      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+         PowerBiServiceMgt.UserNeedsToDeleteReports AND NOT PowerBiServiceMgt.IsUserDeletingReports
+      THEN BEGIN
+        IsDeployingReports := TRUE;
+        PowerBiServiceMgt.DeleteDefaultReportsInBackground;
+        StartDeploymentTimer;
+      END;
+    END;
+
+    LOCAL PROCEDURE StartDeploymentTimer@25();
+    BEGIN
+      // Resets the timer for refreshing the page during OOB report deployment, if the add-in is
+      // ready to go and the timer isn't already going. (This page doesn't deploy reports itself,
+      // but it may be opened while another page is deploying reports that would show up here.)
+      IF IsTimerReady AND NOT IsTimerActive THEN BEGIN
+        CurrentTimerCount := 0;
+        IsTimerActive := TRUE;
+        CurrPage.DeployTimer.Ping(TimerDelay);
+      END;
+    END;
+
+    PROCEDURE InitFactBox@3(PageId@1000 : Text[30];PageCaption@1001 : Text;VAR PowerBIVisible@1004 : Boolean);
+    VAR
+      PowerBIUserConfiguration@1003 : Record 6304;
+      SetPowerBIUserConfig@1002 : Codeunit 6305;
+    BEGIN
+      SetNameFilter(PageCaption);
+      SetContext(PageId);
+      PowerBIVisible := SetPowerBIUserConfig.SetUserConfig(PowerBIUserConfiguration,PageId);
+      IsVisible := PowerBIVisible;
+    END;
+
+    LOCAL PROCEDURE LoadFactBox@28();
+    BEGIN
+      UpdateContext;
+      RefreshPart;
+      IsSaaSUser := AzureAdMgt.IsSaaS;
+      IsLoaded := TRUE;
     END;
 
     EVENT WebReportViewer@-4::ControlAddInReady@9(callbackUrl@1000 : Text);
@@ -576,6 +752,35 @@
 
     EVENT JObject@1019::CollectionChanged@121(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NotifyCollectionChangedEventArgs");
     BEGIN
+    END;
+
+    EVENT DeployTimer@-23::AddInReady@5();
+    BEGIN
+      // Timer for refreshing the page during OOB report deployment started by another page.
+      IsTimerReady := TRUE;
+      IF IsDeployingReports AND NOT IsErrorMessageVisible THEN
+        StartDeploymentTimer;
+    END;
+
+    EVENT DeployTimer@-23::Pong@6();
+    BEGIN
+      // Select default reports and refresh the page, or possibly wait and check again later
+      // if it looks like uploading hasn't finished yet.
+      PowerBiServiceMgt.SelectDefaultReports;
+      DeployDefaultReports;
+
+      IsDeployingReports := PowerBiServiceMgt.GetIsDeployingReports;
+
+      CurrentTimerCount := CurrentTimerCount + 1;
+      IsTimerActive := IsDeployingReports AND (CurrentTimerCount < MaxTimerCount) AND NOT IsErrorMessageVisible;
+      IF IsTimerActive THEN
+        CurrPage.DeployTimer.Ping(TimerDelay);
+
+      IF NOT HasReports THEN
+        RefreshPart;
+
+      IF NOT IsDeployingReports THEN
+        CurrPage.DeployTimer.Stop;
     END;
 
     EVENT JObjecttemp@1020::PropertyChanged@117(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangedEventArgs");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH8.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -45,15 +45,8 @@
                                                    NotBlank=Yes }
     { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 4   ;   ;Export Path         ;Text250       ;OnValidate=BEGIN
-                                                                IF ISCLEAR(FileSysObject) THEN
-                                                                  CREATE(FileSysObject,FALSE,TRUE);
-
-                                                                IF ("Export Path" <> '') AND NOT FileSysObject.FolderExists("Export Path") THEN
-                                                                  IF CONFIRM(CreateFolderQst,TRUE,"Export Path") THEN
-                                                                    FileSysObject.CreateFolder("Export Path")
-                                                              END;
-
+    { 4   ;   ;Export Path         ;Text250       ;ObsoleteState=Removed;
+                                                   ObsoleteReason=This field is obsolete after refactoring.;
                                                    CaptionML=[DEU=Exportpfad;
                                                               ENU=Export Path] }
     { 5   ;   ;DTD File Name       ;Text50        ;CaptionML=[DEU=DTD Dateiname;
@@ -74,8 +67,6 @@
   {
     VAR
       MustRenameErr@1140000 : TextConst 'DEU=Sie dürfen eine %1 nicht umbenennen.;ENU=You must not rename a %1.';
-      CreateFolderQst@1140001 : TextConst 'DEU=Möchten Sie das Verzeichnis %1 anlegen?;ENU=Do you want to create the folder %1?';
-      FileSysObject@1140002 : Automation "{420B2830-E718-11CF-893D-00A0C9054228} 1.0:{0D43FE01-F093-11CF-8940-00A0C9054228}:'Microsoft Scripting Runtime'.FileSystemObject";
       NotFirstFieldMsg@1140003 : TextConst 'DEU=Das Feld %1 ist nicht das erste Feld, das für die Tabelle %2 angegeben ist. Ändern Sie die Datenexporteinrichtung, um das primäre Schlüsselfeld zuerst aufzuführen.;ENU=The %1 field is not the first field that is specified for the %2 table. You must change the data export setup to list the primary key field first.';
       CannotIncludePeriodFieldMsg@1140004 : TextConst 'DEU=Sie können das Periodenfeld %1 nicht in den Tabellenfilterausdruck für die Tabelle %2 aufnehmen.;ENU=You cannot include the period field %1 in the table filter expression for the %2 table.';
       ValidatedCorrectlyMsg@1140005 : TextConst 'DEU=Die Datensatzquelle für den Datenexport wurde ordnungsgemäß geprüft.;ENU=The data export record source validated correctly.';
@@ -203,7 +194,6 @@
       WITH DataExportRecordDefinition DO BEGIN
         "DTD File Name" := COPYSTR(FileName,1,MAXSTRLEN("DTD File Name"));
         "DTD File" := TempBlob.Blob;
-        CALCFIELDS("DTD File");
         MODIFY;
       END;
     END;

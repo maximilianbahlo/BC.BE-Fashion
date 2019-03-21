@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -241,7 +241,6 @@
       EXIT(0D);
     END;
 
-    [Internal]
     PROCEDURE PublishWebService@8();
     VAR
       WebService@1000 : Record 2000000076;
@@ -255,7 +254,6 @@
         QUERY::"Dimension Sets",'',TRUE);
     END;
 
-    [Internal]
     PROCEDURE DeleteWebService@12();
     VAR
       WebService@1000 : Record 2000000076;

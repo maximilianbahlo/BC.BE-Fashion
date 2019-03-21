@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Einrichtung und Hilferessourcen;
                ENU=Setup and Help Resources];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
@@ -18,6 +19,7 @@
     SourceTableView=SORTING(Order,Visible)
                     WHERE(Visible=CONST(Yes));
     PageType=List;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Details;
                                 ENU=New,Process,Report,Details];
     OnOpenPage=BEGIN

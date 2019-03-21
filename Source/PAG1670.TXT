@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,6 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                Name=Type;
                 ToolTipML=[DEU=Gibt den Typ der zu erstellenden Transaktion an. Der Wert in diesem Feld bestimmt, was Sie im Feld 'Nr.' auswählen können.;
                            ENU=Specifies the type of transaction you want to make. The value in this field determines what you can select in the No. field.];
                 ApplicationArea=#Basic,#Suite;

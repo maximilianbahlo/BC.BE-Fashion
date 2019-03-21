@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -90,7 +90,7 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt die mit dem Auftrag verbundene Artikelnummer an.;
                            ENU=Specifies the number of the item related to the order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=CurrItemNo;
                 Editable=FALSE }
 
@@ -99,7 +99,7 @@
                            ENU=Starting Date];
                 ToolTipML=[DEU=Gibt das Startdatum der Periode an, für die Sie den Auftrag verfolgen möchten.;
                            ENU=Specifies the starting date for the time period for which you want to track the order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=StartingDate;
                 Editable=FALSE }
@@ -109,7 +109,7 @@
                            ENU=Ending Date];
                 ToolTipML=[DEU=Gibt das Enddatum an.;
                            ENU=Specifies the end date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=EndingDate;
                 Editable=FALSE }
@@ -120,7 +120,7 @@
                            ENU=Quantity];
                 ToolTipML=[DEU=Gibt die ausstehende Menge in der Zeile an, von der aus Sie das Fenster geöffnet haben.;
                            ENU=Specifies the outstanding quantity on the line from which you opened the window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=CurrQuantity + DerivedTrackingQty;
                 Editable=FALSE }
@@ -131,7 +131,7 @@
                            ENU=Untracked Quantity];
                 ToolTipML=[DEU=Gibt die Menge an, die nicht direkt durch Bedarfsverursacher oder Reservierung mit Bedarf oder Zugang verbunden ist.;
                            ENU=Specifies the amount of the quantity not directly related to a countering demand or supply by order tracking or reservations.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=CurrUntrackedQuantity + DerivedTrackingQty;
                 Editable=FALSE;
@@ -152,14 +152,14 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Zeile an, durch die der Bedarf erzeugt wurde.;
                            ENU=Specifies the name of the line that the items are tracked from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Name;
                 OnLookup=BEGIN
                            LookupName;
@@ -169,7 +169,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Herkunft des Bedarfs an, durch die das Angebot erzeugt wird.;
                            ENU=Specifies the source of the demand that the supply is tracked from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Demanded by";
                 Visible=DemandedByVisible;
                 OnLookup=BEGIN
@@ -180,7 +180,7 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Herkunft der Lieferung an, die den Bedarf deckt, den Sie zurückverfolgen, wie etwa eine Fertigungsauftragszeile.;
                            ENU=Specifies the source of the supply that fills the demand you track from, such as, a production order line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Supplied by";
                 Visible=SuppliedByVisible;
                 OnLookup=BEGIN
@@ -191,46 +191,46 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Bedarfsverursacherposten für diese Zeile einen Datumskonflikt aufweisen.;
                            ENU=Specifies there is a date conflict in the order tracking entries for this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Warning;
                 Visible=FALSE }
 
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum der Zeile an, durch die der Bedarf erzeugt wurde.;
                            ENU=Specifies the starting date of the line that the items are tracked from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Starting Date" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Enddatum der Zeile an, durch die der Bedarf erzeugt wurde.;
                            ENU=Specifies the ending date of the line that the items are tracked from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Ending Date" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge im Basiseinheitencode des Artikels an, dessen Bedarfsversursacher gesucht wird.;
                            ENU=Specifies the quantity, in the base unit of measure, of the item that has been tracked in this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Quantity }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
                            ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Lagerzugang der Artikel erwartet wird.;
                            ENU=Specifies the date when the tracked items are expected to enter the inventory.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Expected Receipt Date";
                 Visible=FALSE }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der in diesem Posten verfolgt wurde.;
                            ENU=Specifies the number of the item that has been tracked in this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Item No." }
 
     { 1900000007;0;Container;

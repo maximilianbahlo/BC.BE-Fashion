@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -133,7 +133,13 @@
     LOCAL PROCEDURE PrintDocument@7(ReportUsage@1000 : Option;RecVar@1001 : Variant);
     VAR
       ReportSelections@1002 : Record 77;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintDocument(ReportUsage,RecVar,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ReportSelections.RESET;
       ReportSelections.SETRANGE(Usage,ReportUsage);
       ReportSelections.FINDSET;
@@ -141,6 +147,11 @@
         ReportSelections.TESTFIELD("Report ID");
         REPORT.RUN(ReportSelections."Report ID",FALSE,FALSE,RecVar);
       UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintDocument@1(ReportUsage@1001 : Option;RecVar@1000 : Variant;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

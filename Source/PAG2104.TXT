@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Image=Delete;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(DeleteQst) THEN

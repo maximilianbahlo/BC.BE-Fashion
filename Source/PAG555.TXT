@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -55,7 +55,7 @@
                                  ENU=Enable Update on Posting];
                       ToolTipML=[DEU=Stellen Sie sicher, dass die Analyseansicht aktualisiert wird, wenn neue Posten gebucht werden.;
                                  ENU=Ensure that the analysis view is updated when new ledger entries are posted.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Apply;
                       OnAction=BEGIN
                                  SetUpdateOnPosting(TRUE);
@@ -66,7 +66,7 @@
                                  ENU=Disable Update on Posting];
                       ToolTipML=[DEU=Stellen Sie sicher, dass die Analyseansicht nicht aktualisiert wird, wenn neue Posten gebucht werden.;
                                  ENU=Ensure that the analysis view is not updated when new ledger entries are posted.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=UnApply;
                       OnAction=BEGIN
                                  SetUpdateOnPosting(FALSE);
@@ -98,7 +98,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt ein Konto an, das Sie zum Filtern der Anzeige im Fenster ""Analyse nach Dimensionen"" verwenden können. ";
                            ENU="Specifies an account that you can use as a filter to define what is displayed in the Analysis by Dimensions window. "];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Account Source";
                 OnValidate=BEGIN
                              SetGLAccountSource;
@@ -191,25 +191,25 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
                            ENU=Specifies one of the four dimensions that you can include in an analysis view.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 1 Code" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
                            ENU=Specifies one of the four dimensions that you can include in an analysis view.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 2 Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
                            ENU=Specifies one of the four dimensions that you can include in an analysis view.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 3 Code" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
                            ENU=Specifies one of the four dimensions that you can include in an analysis view.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 4 Code" }
 
     { 1900000007;0;Container;

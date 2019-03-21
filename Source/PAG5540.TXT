@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikelverfügbarkeit nach Zeitachse;
                ENU=Item Availability by Timeline];
+    ApplicationArea=#Advanced;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
@@ -18,6 +19,7 @@
     SourceTableView=SORTING(Due Date)
                     ORDER(Ascending);
     PageType=Worksheet;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
     OnInit=BEGIN
              BlockCurrRecNotifications := FALSE;
@@ -149,7 +151,7 @@
                            ENU=Variant Filter];
                 ToolTipML=[DEU=Gibt einen Variantencode an, um nur den Verfügbarkeitssaldo für diese Variante des Artikels anzuzeigen.;
                            ENU=Specifies a variant code to view only the projected available balance for that variant of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=VariantFilter;
                 Importance=Promoted;
                 OnValidate=VAR
@@ -189,7 +191,7 @@
                            ENU=Location Filter];
                 ToolTipML=[DEU=Gibt einen Lagerortcode an, um nur den Verfügbarkeitssaldo für den Artikel an diesem Lagerort anzuzeigen.;
                            ENU=Specifies a location code to view only the projected available balance for the item at that location.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=LocationFilter;
                 Importance=Promoted;
                 OnValidate=VAR
@@ -239,7 +241,7 @@
                            ENU=Forecast Name];
                 ToolTipML=[DEU=Gibt eine Absatzplanung an, die Sie als voraussichtlichen Bedarf in die grafische Ansicht des Verfügbarkeitssaldos aufnehmen können.;
                            ENU=Specifies a production forecast you want to include as anticipated demand in the graphical view of projected available balance.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ForecastName;
                 TableRelation="Production Forecast Name";
                 Importance=Promoted;
@@ -258,7 +260,7 @@
                            ENU=Include Blanket Sales Orders];
                 ToolTipML=[DEU=Gibt an, ob voraussichtlicher Bedarf aus Rahmenaufträgen in die grafische Ansicht des Verfügbarkeitssaldos aufgenommen werden soll.;
                            ENU=Specifies if you want to include anticipated demand from blanket sales orders in the graphical view of projected available balance.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=IncludeBlanketOrders;
                 Importance=Promoted;
                 OnValidate=VAR
@@ -361,7 +363,7 @@
     { 18  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Referenznummer für den Artikel in der Tabelle "Zeitachsenereignis - Änderung" an.;
                            ENU=Specifies the reference number for the item in the timeline event change table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reference No.";
                 Visible=false }
 
@@ -397,7 +399,6 @@
       Text008@1010 : TextConst 'DEU=Neue Lieferung %1;ENU=New Supply %1';
       Text009@1011 : TextConst 'DEU=Möchten Sie dieses Objekt löschen?;ENU=Do you want to delete?';
 
-    [Internal]
     PROCEDURE InitAndCreateTimelineEvents@14();
     BEGIN
       InitTimeline;
@@ -457,8 +458,8 @@
 
     LOCAL PROCEDURE ExportDataToTimeline@19(VAR TimelineEvent@1003 : Record 5540);
     VAR
-      transactionTable@1002 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionDataTable";
-      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
+      transactionTable@1002 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionDataTable";
+      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
       WithForecast@1001 : Integer;
       WithForecastAndAdjustments@1004 : Integer;
     BEGIN
@@ -472,7 +473,7 @@
 
     LOCAL PROCEDURE ImportChangesFromTimeline@18();
     VAR
-      changeTable@1003 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionChangesDataTable";
+      changeTable@1003 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionChangesDataTable";
     BEGIN
       BlockCurrRecNotifications := TRUE;
 
@@ -552,7 +553,7 @@
 
     LOCAL PROCEDURE SetScenarioTitles@6();
     VAR
-      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
+      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
     BEGIN
       CurrPage.Visualization.SetScenarioTitle(visualizationScenarios.CoreTransactionsWithForecast,Text004);
       CurrPage.Visualization.SetScenarioTitle(visualizationScenarios.CoreTransactionsWithForecastAndAdjustments,Text005);

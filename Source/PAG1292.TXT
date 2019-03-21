@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -336,7 +336,7 @@
     { 44  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, der noch für den offenen Posten gezahlt werden muss.;
                            ENU=Specifies the amount that remains to be paid for the open entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Amount";
                 Visible=FALSE;
                 Enabled=FALSE;
@@ -365,7 +365,7 @@
     { 45  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das letzte Datum an, an dem der Betrag im Posten gezahlt werden muss, damit die Skontotoleranz gewährt wird.;
                            ENU=Specifies the latest date the amount in the entry must be paid in order for payment discount tolerance to be granted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pmt. Disc. Tolerance Date";
                 Visible=FALSE }
 
@@ -416,7 +416,7 @@
     { 25  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des offenen Postens an.;
                            ENU=Specifies the posting date of the open entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -432,7 +432,7 @@
                            ENU=Entry Currency Code];
                 ToolTipML=[DEU=Gibt den Währungscode des offenen Postens an.;
                            ENU=Specifies the currency code of the open entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 

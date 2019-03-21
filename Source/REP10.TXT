@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Rohbilanz abschließen;
                ENU=Closing Trial Balance];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLFilter := "G/L Account".GETFILTERS;
 
@@ -25,6 +26,7 @@
                   PeriodText := "G/L Account".GETFILTER("Date Filter");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

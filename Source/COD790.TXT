@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,9 +20,11 @@
   }
   CODE
   {
+    VAR
+      ICOutboxExport@1000 : Codeunit 431;
 
     [EventSubscriber(Report,513,OnICInboxTransactionCreated)]
-    PROCEDURE AcceptOnAfterInsertICInboxTransaction@3(VAR Sender@1000 : Report 513;VAR ICInboxTransaction@1001 : Record 418;PartnerCompanyName@1006 : Text);
+    LOCAL PROCEDURE AcceptOnAfterInsertICInboxTransaction@3(VAR Sender@1000 : Report 513;VAR ICInboxTransaction@1001 : Record 418;PartnerCompanyName@1006 : Text);
     VAR
       CompanyInformation@1002 : Record 79;
       ICPartner@1005 : Record 413;
@@ -38,18 +40,28 @@
           TRUE,PartnerCompanyName,0DT,ICInboxTransaction.RECORDID);
     END;
 
-    [EventSubscriber(Codeunit,427,ICOutboxTransactionCreated)]
-    PROCEDURE AcceptOnAfterInsertICOutboxTransaction@6(ICOutboxTransaction@1003 : Record 414);
-    VAR
-      CompanyInformation@1001 : Record 79;
-      ICOutboxExport@1002 : Codeunit 431;
+    [EventSubscriber(Codeunit,427,OnInsertICOutboxPurchDocTransaction)]
+    LOCAL PROCEDURE AutoSendOnInsertICOutboxPurchDocTransaction@2(VAR ICOutboxTransaction@1000 : Record 414);
     BEGIN
-      CompanyInformation.GET;
-      IF CompanyInformation."Auto. Send Transactions" THEN BEGIN
-        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
-        ICOutboxTransaction.MODIFY;
-        ICOutboxExport.RunOutboxTransactions(ICOutboxTransaction);
-      END;
+      ICOutboxExport.ProcessAutoSendOutboxTransactionNo(ICOutboxTransaction."Transaction No.");
+    END;
+
+    [EventSubscriber(Codeunit,427,OnInsertICOutboxSalesDocTransaction)]
+    LOCAL PROCEDURE AutoSendOnInsertICOutboxSalesDocTransaction@4(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+      ICOutboxExport.ProcessAutoSendOutboxTransactionNo(ICOutboxTransaction."Transaction No.");
+    END;
+
+    [EventSubscriber(Codeunit,427,OnInsertICOutboxSalesInvTransaction)]
+    LOCAL PROCEDURE AutoSendOnInsertICOutboxSalesInvTransaction@5(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+      ICOutboxExport.ProcessAutoSendOutboxTransactionNo(ICOutboxTransaction."Transaction No.");
+    END;
+
+    [EventSubscriber(Codeunit,427,OnInsertICOutboxSalesCrMemoTransaction)]
+    LOCAL PROCEDURE AutoSendOnInsertICOutboxSalesCrMemoTransaction@6(VAR ICOutboxTransaction@1000 : Record 414);
+    BEGIN
+      ICOutboxExport.ProcessAutoSendOutboxTransactionNo(ICOutboxTransaction."Transaction No.");
     END;
 
     BEGIN

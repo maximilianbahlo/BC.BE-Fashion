@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Angebote - Microsoft Dynamics 365 for Sales;
                ENU=Quotes - Microsoft Dynamics 365 for Sales];
+    ApplicationArea=#Suite;
     InsertAllowed=No;
     LinksAllowed=No;
     SourceTable=Table5351;
     SourceTableView=SORTING(Name);
     PageType=List;
+    UsageCategory=Lists;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dynamics 365 for Sales;
                                 ENU=New,Process,Report,Dynamics 365 for Sales];
     OnInit=BEGIN

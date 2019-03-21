@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -116,7 +116,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Attribute des Artikels an oder bearbeitet sie. Anstatt für jede Farbe einen separaten Artikel anzulegen, können Sie einen Artikel und die verschiedenen Farben als Varianten zu dem Artikel einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=ItemVariant;
                       PromotedCategory=Category4;
@@ -162,7 +162,7 @@
                                  ENU=Timeline];
                       ToolTipML=[DEU=Erhalten Sie eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
                                  ENU=Get a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Timeline;
                       PromotedCategory=Category4;

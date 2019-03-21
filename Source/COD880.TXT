@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,6 @@
       SendMsg@1000 : TextConst 'DEU=Senden an OCR-Dienst @1@@@@@@@@@@@@@@@@@@@.;ENU=Sending to the OCR Service @1@@@@@@@@@@@@@@@@@@@.';
       SendDoneMsg@1001 : TextConst '@@@=%1 is a number, e.g. 1;DEU=%1 Belege wurden an den OCR-Dienst gesendet.;ENU=%1 documents have been sent to the OCR service.';
 
-    [Internal]
     PROCEDURE SendAllReadyToOcr@1();
     VAR
       IncomingDocument@1001 : Record 130;
@@ -35,7 +34,8 @@
       IF NOT IncDocAttsReadyforOCR.OPEN THEN
         EXIT;  // empty
 
-      Window.OPEN(SendMsg);
+      IF GUIALLOWED THEN
+        Window.OPEN(SendMsg);
 
       // Find Document Count and lock records
       IncomingDocument.LOCKTABLE;
@@ -58,15 +58,20 @@
 
       TempIncomingDocumentAttachment.FINDSET;
       REPEAT
-        i += 1;
-        Window.UPDATE(1,10000 * i DIV NoOfDocuments);
+        IF GUIALLOWED THEN BEGIN
+          i += 1;
+          Window.UPDATE(1,10000 * i DIV NoOfDocuments);
+        END;
         IncomingDocument.GET(TempIncomingDocumentAttachment."Incoming Document Entry No.");
         IncomingDocument.SendToOCR(FALSE);
       UNTIL TempIncomingDocumentAttachment.NEXT = 0;
 
       COMMIT;
-      Window.CLOSE;
-      MESSAGE(SendDoneMsg,NoOfDocuments);
+
+      IF GUIALLOWED THEN BEGIN
+        Window.CLOSE;
+        MESSAGE(SendDoneMsg,NoOfDocuments);
+      END;
     END;
 
     BEGIN

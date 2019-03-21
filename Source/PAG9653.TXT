@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,8 +38,8 @@
 
     { 3   ;2   ;Field     ;
                 Width=10;
-                ToolTipML=[DEU=Gibt das Dynamics NAV-Unternehmen an, für das das Berichtslayout gilt. Dies ermöglicht Ihnen die Erstellung von Berichtslayouts, die nur in Berichten, die für ein bestimmtes Unternehmen ausgeführt werden, verwendet werden können. Wenn das Feld leer ist, ist das Layout zur Verwendung in allen Unternehmen verfügbar.;
-                           ENU=Specifies the Dynamics NAV company that the report layout applies to. You to create report layouts that can only be used on reports when they are run for a specific to a company. If the field is blank, then the layout will be available for use in all companies.];
+                ToolTipML=[DEU=Gibt das Business Central-Unternehmen an, für das das Berichtslayout gilt. Dies ermöglicht Ihnen die Erstellung von Berichtslayouts, die nur in Berichten, die für ein bestimmtes Unternehmen ausgeführt werden, verwendet werden können. Wenn das Feld leer ist, ist das Layout zur Verwendung in allen Unternehmen verfügbar.;
+                           ENU=Specifies the Business Central company that the report layout applies to. You to create report layouts that can only be used on reports when they are run for a specific to a company. If the field is blank, then the layout will be available for use in all companies.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Company Name" }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -76,7 +76,6 @@
       SetNextGroupFilter(FilterRecordRef,FilterRecordKeyFieldRef,Filter)
     END;
 
-    [Internal]
     PROCEDURE ProcessReport@43();
     VAR
       RequestPageParamsView@1000 : Text;
@@ -163,7 +162,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ProcessReportForData@27(ReportSelectionUsage@1005 : Integer;VAR DataRecordRef@1004 : RecordRef;SourceJoinFieldName@1003 : Text;DataRecordJoinTable@1002 : Integer;IteratorTableFieldName@1001 : Text;DataItemTableSameAsIterator@1000 : Boolean);
     BEGIN
       // Provides a single function to run initialization code, check for issues, and start report processing
@@ -341,7 +339,6 @@
       OutputType := OutputOption;
     END;
 
-    [Internal]
     PROCEDURE GetOutputOption@1(ReportID@1002 : Integer) : Integer;
     VAR
       OptionText@1001 : Text;
@@ -701,7 +698,7 @@
             Path := TEMPORARYPATH;
 
           // If email is chosen, ensure that SMTP is set up
-          IF (OutputType = OutputType::Email) AND NOT SMTPMailSetup.FINDFIRST AND NOT SupressOutput THEN
+          IF (OutputType = OutputType::Email) AND NOT SMTPMailSetup.GetSetup AND NOT SupressOutput THEN
             ERROR(SMTPNotSetupErr);
         UNTIL ReportSelections.NEXT = 0;
 
@@ -775,10 +772,10 @@
     LOCAL PROCEDURE AddFileToClientZip@82(TempFileName@1000 : Text;ClientFileName@1001 : Text);
     BEGIN
       IF STRLEN(TempFileName) > 250 THEN
-        ERROR(STRSUBSTNO(PathLengthErr,TempFileName));
+        ERROR(PathLengthErr,TempFileName);
 
       IF STRLEN(ClientFileName) > 250 THEN
-        ERROR(STRSUBSTNO(PathLengthErr,ClientFileName));
+        ERROR(PathLengthErr,ClientFileName);
 
       // Ensure we have a zip file object
       IF ZipFileName = '' THEN
@@ -807,21 +804,19 @@
 
     LOCAL PROCEDURE SetReportDataItem@1051(VAR DataRecordRef@1065 : RecordRef;SourceJoinFieldName@1066 : Text;DataRecordJoinTable@1067 : Integer;IteratorTableFieldName@1069 : Text;DataItemTableSameAsIterator@1068 : Boolean);
     VAR
+      Field@1000 : Record 2000000041;
+      TypeHelper@1001 : Codeunit 10;
       ConfigValidateManagement@1076 : Codeunit 8617;
       RelationTable@1077 : Integer;
       RelationField@1079 : Integer;
-      i@1078 : Integer;
     BEGIN
       // Copy the RecordRef so as to not disturb the original
       ReportDataRecordRef := DataRecordRef.DUPLICATE;
 
       // Find the fields that relate the iterator to the data record - based on caption:
-      FOR i := 1 TO ReportDataRecordRef.FIELDCOUNT DO
-        IF ReportDataRecordRef.FIELDEXIST(i) THEN
-          IF ReportDataRecordRef.FIELD(i).NAME = SourceJoinFieldName THEN BEGIN
-            ReportDataIteratorFieldRef := ReportDataRecordRef.FIELD(i);
-            BREAK;
-          END;
+      Field.SETRANGE(FieldName,SourceJoinFieldName);
+      IF TypeHelper.FindFields(ReportDataRecordRef.NUMBER,Field) THEN
+        ReportDataIteratorFieldRef := ReportDataRecordRef.FIELD(Field."No.");
       // If the tables are different, 'join' using the filter of the data item passed in.
       IF DataItemTableSameAsIterator THEN BEGIN
         IteratorRecordRef.OPEN(ReportDataRecordRef.NUMBER);
@@ -832,11 +827,10 @@
         ConfigValidateManagement.GetRelationInfoByIDs(
           ReportDataRecordRef.NUMBER,ReportDataIteratorFieldRef.NUMBER,RelationTable,RelationField);
         IteratorRecordRef.OPEN(DataRecordJoinTable);
-        FOR i := 1 TO IteratorRecordRef.FIELDCOUNT DO
-          IF IteratorRecordRef.FIELD(i).NAME = IteratorTableFieldName THEN BEGIN
-            IteratorJoinFieldRef := IteratorRecordRef.FIELD(i);
-            BREAK;
-          END;
+        Field.RESET;
+        Field.SETRANGE(FieldName,IteratorTableFieldName);
+        IF TypeHelper.FindFields(IteratorRecordRef.NUMBER,Field) THEN
+          IteratorJoinFieldRef := IteratorRecordRef.FIELD(Field."No.");
         ReportDataAndIteratorDiffer := TRUE;
       END;
 
@@ -873,7 +867,6 @@
     END;
 
     [Normal]
-    [Internal]
     PROCEDURE SetTestMode@35(TestMode@1000 : Boolean);
     VAR
       TempBlob@1002 : Record 99008535;
@@ -942,7 +935,6 @@
       EXIT(''); // We haven't found any custom report layouts
     END;
 
-    [Internal]
     PROCEDURE InitializeData@49(ReportSelectionUsage@1005 : Integer;VAR DataRecordRef@1004 : RecordRef;SourceJoinFieldName@1003 : Text;DataRecordJoinTable@1002 : Integer;IteratorTableFieldName@1001 : Text;DataItemTableSameAsIterator@1000 : Boolean);
     BEGIN
       // Initialize parameters and request pages, but do not run the reports yet
@@ -1118,7 +1110,7 @@
             EXIT('');
           END;
         ELSE
-          ERROR(STRSUBSTNO(ReportFormatNotSupportedErr,ReportFormatType));
+          ERROR(ReportFormatNotSupportedErr,ReportFormatType);
       END;
     END;
 
@@ -1195,7 +1187,7 @@
         IF GET(LastUsedTxt,ReportID,"Object Type"::Report,USERID,COMPANYNAME) THEN
           DELETE;
         INIT;
-        "Parameter Name" := 'Last used options and filters';
+        "Parameter Name" := LastUsedTxt;
         "Object Type" := "Object Type"::Report;
         "Object ID" := ReportID;
         "User Name" := USERID;

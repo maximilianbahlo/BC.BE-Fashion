@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,NAVDE11.00.00.20783;
+    Version List=NAVW113.01,NAVDACH13.01,NAVDE13.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,23 @@
                     InitLogInteraction;
                 END;
 
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Sales Cr.Memo Header".FINDSET THEN
+                       REPEAT
+                         IF "Sales Cr.Memo Header"."Bill-to Contact No." <> '' THEN
+                           SegManagement.LogDocument(
+                             6,"Sales Cr.Memo Header"."No.",0,0,DATABASE::Contact,"Sales Cr.Memo Header"."Bill-to Contact No.",
+                             "Sales Cr.Memo Header"."Salesperson Code","Sales Cr.Memo Header"."Campaign No.",
+                             "Sales Cr.Memo Header"."Posting Description",'')
+                         ELSE
+                           SegManagement.LogDocument(
+                             6,"Sales Cr.Memo Header"."No.",0,0,DATABASE::Customer,"Sales Cr.Memo Header"."Sell-to Customer No.",
+                             "Sales Cr.Memo Header"."Salesperson Code","Sales Cr.Memo Header"."Campaign No.",
+                             "Sales Cr.Memo Header"."Posting Description",'');
+                       UNTIL "Sales Cr.Memo Header".NEXT = 0;
+                 END;
+
     PreviewMode=PrintLayout;
   }
   DATASET
@@ -40,16 +57,7 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
 
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      IF "Bill-to Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          6,"No.",0,0,DATABASE::Contact,"Bill-to Contact No.","Salesperson Code",
-                                          "Campaign No.","Posting Description",'')
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          6,"No.",0,0,DATABASE::Customer,"Sell-to Customer No.","Salesperson Code",
-                                          "Campaign No.","Posting Description",'');
+                                  OnAfterGetRecordSalesCrMemoHeader("Sales Cr.Memo Header");
                                 END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -90,7 +98,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Sales Cr. Memo-Printed","Sales Cr.Memo Header");
                               END;
                                }
@@ -928,6 +936,13 @@
       LogInteraction := NewLogInteraction;
     END;
 
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
+
     LOCAL PROCEDURE FormatAddressFields@11(VAR SalesCrMemoHeader@1000 : Record 114);
     BEGIN
       FormatAddr.GetCompanyAddr(SalesCrMemoHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -955,6 +970,11 @@
       IF CompanyInfo."Country/Region Code" = 'DE' THEN
         EXIT(DESalesHeaderNoLbl);
       EXIT(SalesHeaderNoLbl);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetRecordSalesCrMemoHeader@2(VAR SalesCrMemoHeader@1000 : Record 114);
+    BEGIN
     END;
 
     BEGIN

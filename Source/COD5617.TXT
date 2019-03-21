@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,8 @@
         END;
       END;
       WITH AccountingPeriod DO BEGIN
+        IF ISEMPTY THEN
+          EXIT(CALCDATE('<-CY>',EndingDate));
         SETRANGE("New Fiscal Year",TRUE);
         SETRANGE("Starting Date",0D,EndingDate);
         IF FINDLAST THEN

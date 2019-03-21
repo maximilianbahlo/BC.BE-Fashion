@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,6 @@
     VAR
       FieldNotMappedErr@1000 : TextConst '@@@=%1 - Field Caption;DEU=Das Pflichtfeld %1 wurde nicht zugewiesen. Ordnen Sie das Feld zu, indem Sie die Feldzuordnung im Konfigurationsfenster der Währungswechselkurssynchronisierung auswählen.;ENU=Mandatory field %1 is not mapped. Map the field by choosing Field Mapping in the Currency Exchange Rate Sync. Setup window.';
 
-    [Internal]
     PROCEDURE MapCurrencyExchangeRates@10(DataExch@1001 : Record 1220;VAR CurrencyExchangeRate@1003 : Record 330);
     VAR
       DataExchField@1002 : Record 1221;
@@ -189,14 +188,12 @@
       UNTIL TempField.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE GetSuggestedFields@9(VAR TempField@1000 : TEMPORARY Record 2000000041);
     BEGIN
       GetMandatoryFields(TempField);
       GetCommonlyUsedFields(TempField);
     END;
 
-    [Internal]
     PROCEDURE GetMandatoryFields@4(VAR TempField@1000 : TEMPORARY Record 2000000041);
     VAR
       CurrencyExchangeRate@1002 : Record 330;
@@ -223,7 +220,6 @@
     END;
 
     [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
-    [Internal]
     PROCEDURE HandleCurrencyExchangeRateRegisterServiceConnection@7(VAR ServiceConnection@1005 : Record 1400);
     VAR
       CurrExchRateUpdateSetup@1001 : Record 1650;
@@ -231,8 +227,7 @@
       InStream@1004 : InStream;
       ServiceURL@1000 : Text;
     BEGIN
-      IF CurrExchRateUpdateSetup.ISEMPTY THEN
-        CODEUNIT.RUN(CODEUNIT::"Set Up Curr Exch Rate Service");
+      CurrExchRateUpdateSetup.SetupService;
 
       IF CurrExchRateUpdateSetup.FINDSET THEN
         REPEAT

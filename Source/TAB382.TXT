@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP10.00,INS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Deb.-/Kred.-Postenpuffer;
                ENU=CV Ledger Entry Buffer];
   }
@@ -292,9 +293,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5483207;;Installment         ;Boolean       ;CaptionML=[DEU=Ratenzahlung;
-                                                              ENU=Installment];
-                                                   Description=INS }
   }
   KEYS
   {
@@ -434,7 +432,6 @@
       OnAfterCopyFromEmplLedgerEntry(Rec,EmplLedgEntry);
     END;
 
-    [Internal]
     PROCEDURE RecalculateAmounts@41(FromCurrencyCode@1002 : Code[10];ToCurrencyCode@1001 : Code[10];PostingDate@1000 : Date);
     VAR
       CurrExchRate@1004 : Record 330;
@@ -462,34 +459,21 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCopyFromCustLedgerEntry@8(VAR CVLedgerEntryBuffer@1000 : Record 382;CustLedgerEntry@1001 : Record 21);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCopyFromVendLedgerEntry@9(VAR CVLedgerEntryBuffer@1000 : Record 382;VendorLedgerEntry@1001 : Record 25);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCopyFromEmplLedgerEntry@3(VAR CVLedgerEntryBuffer@1000 : Record 382;EmployeeLedgerEntry@1001 : Record 5222);
     BEGIN
     END;
 
     BEGIN
-    {
-
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  01.11.08   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

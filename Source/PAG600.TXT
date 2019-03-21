@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Intercompanydimensionen;
                ENU=Intercompany Dimensions];
+    ApplicationArea=#Dimensions;
     SourceTable=Table411;
     PageType=List;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dimensionen,Import/Export;
                                 ENU=New,Process,Report,Dimensions,Import/Export];
     ActionList=ACTIONS
@@ -26,7 +28,7 @@
                                  ENU=IC Dimension &Values];
                       ToolTipML=[DEU=Anzeigen oder bearbeiten, wie die Dimensionswerte Ihres Unternehmens mit den Dimensionswerten Ihrer Intercompanypartner abgeglichen werden.;
                                  ENU=View or edit how your company's dimension values correspond to the dimension values of your intercompany partners.];
-                      ApplicationArea=#Intercompany;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 601;
                       RunPageLink=Dimension Code=FIELD(Code);
                       Promoted=Yes;
@@ -44,7 +46,7 @@
                                  ENU=Map to Dim. with Same Code];
                       ToolTipML=[DEU=Zuordnen der ausgewählten Intercompanydimensionen zu Dimensionen mit demselben Code.;
                                  ENU=Map the selected intercompany dimensions to dimensions with the same code.];
-                      ApplicationArea=#Intercompany;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=MapDimensions;
                       PromotedCategory=Category4;
@@ -61,11 +63,12 @@
                                END;
                                 }
       { 13      ;2   ;Action    ;
+                      Name=CopyFromDimensions;
                       CaptionML=[DEU=Aus Dimensionen kopieren;
                                  ENU=Copy from Dimensions];
                       ToolTipML=[DEU=Erstellt Intercompanydimensionen für vorhandene Dimensionen.;
                                  ENU=Creates intercompany dimensions for existing dimensions.];
-                      ApplicationArea=#Intercompany;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=CopyDimensions;
                       PromotedCategory=Category4;
@@ -81,7 +84,7 @@
                                  ENU=Import];
                       ToolTipML=[DEU=Importiert Intercompanydimensionen aus einer Datei.;
                                  ENU=Import intercompany dimensions from a file.];
-                      ApplicationArea=#Intercompany;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Import;
                       PromotedCategory=Category5;
@@ -96,7 +99,7 @@
                                  ENU=E&xport];
                       ToolTipML=[DEU=Exportiert Intercompanydimensionen in eine Datei.;
                                  ENU=Export intercompany dimensions to a file.];
-                      ApplicationArea=#Intercompany;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Export;
                       PromotedCategory=Category5;
@@ -118,25 +121,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Intercompanydimensionscode an.;
                            ENU=Specifies the intercompany dimension code.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Intercompanydimensionsnamen an.;
                            ENU=Specifies the intercompany dimension name];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
                            ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Blocked }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionscode in Ihrem Unternehmen an, dem diese Intercompanydimension entspricht.;
                            ENU=Specifies the code of the dimension in your company that this intercompany dimension corresponds to.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Map-to Dimension Code" }
 
     { 1900000007;0;Container;
@@ -207,7 +210,7 @@
                 ICDimVal.Indentation := PrevIndentation;
                 ICDimVal.INSERT;
               END;
-              PrevIndentation := DimVal.Indentation;
+              PrevIndentation := ICDimVal.Indentation;
               IF DimVal."Dimension Value Type" = DimVal."Dimension Value Type"::"Begin-Total" THEN
                 PrevIndentation := PrevIndentation + 1;
             UNTIL DimVal.NEXT = 0;

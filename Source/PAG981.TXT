@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Zahlungsregistrierung;
-               ENU=Payment Registration];
+    CaptionML=[DEU=Debitorenzahlungen registrieren;
+               ENU=Register Customer Payments];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table981;
     DataCaptionExpr=BalAccCaption;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Buchen,Navigate,Suchen,Einrichtung;
                                 ENU=New,Process,Report,Post,Navigate,Search,Setup];
@@ -182,6 +184,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=GLRegisters;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  PaymentRegistrationMgt.OpenGenJnl
                                END;
@@ -192,12 +195,13 @@
                                  ENU=Finance Charge Memo];
                       ToolTipML=[DEU=Erstellen Sie eine Zinsrechnung für den Debitor in der ausgewählten Zeile, z. B. zum Ausstellen einer Zinsrechnung aufgrund einer verspäteten Zahlung.;
                                  ENU=Create a finance charge memo for the customer on the selected line, for example, to issue a finance charge for late payment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(Source No.);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=FinChargeMemo;
+                      PromotedCategory=Process;
                       RunPageMode=Create;
                       Scope=Repeater }
       { 36      ;1   ;ActionGroup;
@@ -233,7 +237,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
                            ENU=Specifies the number of the source document that the entry originates from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Source No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -256,7 +260,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Belegs an, auf den sich die Zahlung bezieht.;
                            ENU=Specifies the number of the document that the payment relates to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
                 Visible=FALSE;
                 Editable=FALSE;
@@ -268,7 +272,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich die Zahlung bezieht.;
                            ENU=Specifies the type of document that the payment relates to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Type";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -330,7 +334,7 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag in dem Posten gezahlt werden muss, damit ein Skonto gewährt wird.;
                            ENU=Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pmt. Discount Date";
                 AutoFormatType=1;
                 Visible=FALSE;
@@ -345,10 +349,19 @@
                            ENU=Rem Amount Incl. Discount];
                 ToolTipML=[DEU=Gibt den Restbetrag nach Abzug des Skontos an.;
                            ENU=Specifies the remaining amount after the payment discount is deducted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Rem. Amt. after Discount";
                 Visible=FALSE;
                 Editable=FALSE }
+
+    { 40  ;2   ;Field     ;
+                Name=ExternalDocumentNo;
+                CaptionML=[DEU=Externe Belegnummer;
+                           ENU=External Document No.];
+                ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
+                           ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="External Document No." }
 
     { 32  ;1   ;Group     ;
                 CaptionML=[DEU=Gegenkontodetails;

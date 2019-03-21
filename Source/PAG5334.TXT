@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=CRM-Optionszuordnung;
-               ENU=CRM Option Mapping];
+    CaptionML=[DEU=Dynamics 365 for Sales-Optionszuordnung;
+               ENU=Dynamics 365 for Sales Option Mapping];
     SourceTable=Table5334;
     SourceTableView=SORTING(Integration Table ID,Integration Field ID,Option Value);
     PageType=List;
@@ -33,8 +33,8 @@
                 Name=Record;
                 CaptionML=[DEU=Datensatz;
                            ENU=Record];
-                ToolTipML=[DEU=Gibt den Datensatz in Dynamics NAV an, der dem Optionswert in Dynamics 365 for Sales zugeordnet ist.;
-                           ENU=Specifies the record in Dynamics NAV that is mapped to the option value in Dynamics 365 for Sales.];
+                ToolTipML=[DEU=Gibt den Datensatz in Dynamics 365 an, der dem Optionswert in Dynamics 365 for Sales zugeordnet ist.;
+                           ENU=Specifies the record in Dynamics 365 that is mapped to the option value in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 SourceExpr=RecordIDText }
 

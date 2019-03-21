@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -911,6 +911,7 @@
       RoundingFactor := _RoundingFactor;
       PeriodType := _PeriodType;
       RoundingFactorFormatString := MatrixMgt.GetFormatString(RoundingFactor,FALSE);
+      InternalDateFilter := '';
     END;
 
     LOCAL PROCEDURE MATRIX_OnDrillDown@1187(MATRIX_ColumnOrdinal@1008 : Integer);
@@ -996,6 +997,13 @@
         IncomeBalanceGLAccFilter::"Income Statement":
           GLAccount.SETRANGE("Income/Balance",GLAccount."Income/Balance"::"Income Statement");
       END;
+
+      OnAfterSetIncomeBalanceGLAccFilterOnGLAcc(GLAccount);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetIncomeBalanceGLAccFilterOnGLAcc@1(VAR GLAccount@1000 : Record 15);
+    BEGIN
     END;
 
     BEGIN

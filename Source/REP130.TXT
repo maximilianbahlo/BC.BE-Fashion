@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=EU-Verkaufsübersicht;
                ENU=EC Sales List];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   CompanyInfo.GET;
                   FormatAddr.Company(CompanyAddr,CompanyInfo);
@@ -19,6 +20,7 @@
                   GLSetup.GET;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -248,7 +250,7 @@
                              ENU=Specifies if you want the report to show third party trade as a separate line for each customer or as an additional column.];
                   OptionCaptionML=[DEU=Einzelne Zeilen,Spalte mit Betrag;
                                    ENU=Separate Lines,Column with Amount];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReportLayout }
 
     }

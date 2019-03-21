@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
         IF GenJnlTemplate.Recurring AND (GETFILTER("Posting Date") <> '') THEN
           FIELDERROR("Posting Date",Text000);
 
-        IF NOT PreviewMode THEN
+        IF (NOT PreviewMode) AND GUIALLOWED THEN
           IF NOT CONFIRM(Text001,FALSE) THEN
             EXIT;
 
@@ -92,7 +92,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE Preview@2(VAR GenJournalLineSource@1003 : Record 81);
     VAR
       GenJnlPostPreview@1002 : Codeunit 19;

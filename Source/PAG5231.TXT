@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the data overview according to the selected filters and options.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#BasicHR;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -49,7 +49,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#BasicHR;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -63,7 +63,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#BasicHR;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -88,7 +88,7 @@
                            ENU=Employee No. Filter];
                 ToolTipML=[DEU=Gibt die Mitarbeiter an, die in der Übersicht berücksichtigt werden sollen.;
                            ENU=Specifies the employees that will be included in the overview.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=EmployeeNoFilter;
                 TableRelation=Employee }
 
@@ -103,7 +103,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              MATRIX_GenerateColumnCaptions(SetWanted::Initial);
@@ -117,7 +117,7 @@
                            ENU=Specifies the amount type of the absence.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=AbsenceAmountType }
 
     { 10  ;2   ;Field     ;
@@ -125,7 +125,7 @@
                            ENU=Column Set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
 

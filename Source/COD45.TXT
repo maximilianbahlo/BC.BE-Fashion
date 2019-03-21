@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    SingleInstance=Yes;
     OnRun=BEGIN
           END;
 
@@ -98,6 +99,8 @@
                 EXIT('<Custom,' + AutoFormatExpr + '>');
             END;
           END;
+        11:
+          EXIT(AutoFormatExpr);
       END;
     END;
 
@@ -125,6 +128,24 @@
         EXIT(TRUE);
       END;
       EXIT(Currency.GET(CurrencyCode));
+    END;
+
+    [EventSubscriber(Codeunit,2000000004,AutoFormatTranslate)]
+    LOCAL PROCEDURE DoAutoFormatTranslate@2(AutoFormatType@1000 : Integer;AutoFormatExpr@1001 : Text[80];VAR Translation@1002 : Text[80]);
+    BEGIN
+      Translation := AutoFormatTranslate(AutoFormatType,AutoFormatExpr);
+      OnAfterAutoFormatTranslate(AutoFormatType,AutoFormatExpr,Translation);
+    END;
+
+    [EventSubscriber(Codeunit,2000000004,GetDefaultRoundingPrecision)]
+    LOCAL PROCEDURE GetDefaultRoundingPrecision@1(VAR AmountRoundingPrecision@1000 : Decimal);
+    BEGIN
+      AmountRoundingPrecision := ReadRounding;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAutoFormatTranslate@1056(AutoFormatType@1001 : Integer;AutoFormatExpression@1000 : Text[80];VAR AutoFormatTranslation@1002 : Text[80]);
+    BEGIN
     END;
 
     BEGIN

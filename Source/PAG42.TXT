@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,OPP10.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
            END;
 
     OnOpenPage=VAR
+                 PaymentServiceSetup@1003 : Record 1060;
                  CRMIntegrationManagement@1000 : Codeunit 5330;
                  OfficeMgt@1001 : Codeunit 1630;
                  PermissionManager@1002 : Codeunit 9002;
@@ -33,6 +34,8 @@
                    SETRANGE("Responsibility Center",UserMgt.GetSalesFilter);
                    FILTERGROUP(0);
                  END;
+
+                 ActivateFields;
 
                  SETRANGE("Date Filter",0D,WORKDATE - 1);
 
@@ -46,6 +49,7 @@
                    ShowQuoteNo := TRUE;
                  IF ("No." <> '') AND ("Sell-to Customer No." = '') THEN
                    DocumentIsPosted := (NOT GET("Document Type","No."));
+                 PaymentServiceVisible := PaymentServiceSetup.IsPaymentServiceVisible;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -79,7 +83,12 @@
                      EXIT(ConfirmDeletion);
                    END;
 
-    OnQueryClosePage=BEGIN
+    OnQueryClosePage=VAR
+                       InstructionMgt@1001 : Codeunit 1330;
+                     BEGIN
+                       IF ShowReleaseNotification THEN
+                         IF NOT InstructionMgt.ShowConfirmUnreleased THEN
+                           EXIT(FALSE);
                        IF NOT DocumentIsPosted THEN
                          EXIT(ConfirmCloseUnposted);
                      END;
@@ -113,25 +122,6 @@
                       CaptionML=[DEU=Auf&trag;
                                  ENU=O&rder];
                       Image=Order }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 61      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -173,7 +163,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Enabled="No." <> '';
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -204,7 +194,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 67;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -232,7 +222,7 @@
                       Visible=CRMIntegrationEnabled }
       { 71      ;2   ;Action    ;
                       Name=CRMGoToSalesOrder;
-                      CaptionML=[DEU=Auftrag;
+                      CaptionML=[DEU=Verkaufsauftrag;
                                  ENU=Sales Order];
                       ToolTipML=[DEU=Zeigen Sie den ausgewählten Auftrag an.;
                                  ENU=View the selected sales order.];
@@ -286,7 +276,7 @@
                       Image=PickLines }
       { 168     ;2   ;Action    ;
                       CaptionML=[DEU=Warenausgangszeilen;
-                                 ENU=Whse. Shipment Lines];
+                                 ENU=Warehouse Shipment Lines];
                       ToolTipML=[DEU=Zeigt laufende Lagerausgänge für den Beleg in erweiterten Lagerkonfigurationen an.;
                                  ENU=View ongoing warehouse shipments for the document, in advanced warehouse configurations.];
                       ApplicationArea=#Warehouse;
@@ -453,6 +443,25 @@
                                  ReleaseSalesDoc.PerformManualReopen(Rec);
                                END;
                                 }
+      { 106     ;2   ;Action    ;
+                      Name=DocAttach;
+                      CaptionML=[DEU=Anhänge;
+                                 ENU=Attachments];
+                      ToolTipML=[DEU=Fügen Sie eine Datei als Anhang an. Sie können Bilder sowie Belege anhängen.;
+                                 ENU=Add a file as an attachment. You can attach images as well as documents.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Attach;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DocumentAttachmentDetails@1000 : Page 1173;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 DocumentAttachmentDetails.OpenForRecRef(RecRef);
+                                 DocumentAttachmentDetails.RUNMODAL;
+                               END;
+                                }
       { 66      ;1   ;ActionGroup;
                       CaptionML=[DEU=F&unktion;
                                  ENU=F&unctions];
@@ -536,6 +545,7 @@
                       ToolTipML=[DEU=Kopiert Belegzeilen und Kopfinformationen aus einem anderen Verkaufsbeleg in diesen Beleg. Sie können eine gebuchte Verkaufsrechnung in eine neue Verkaufsrechnung kopieren, um schnell einen ähnlichen Beleg zu erstellen.;
                                  ENU=Copy document lines and header information from another sales document to this document. You can copy a posted sales invoice into a new sales invoice to quickly create a similar document.];
                       ApplicationArea=#Suite;
+                      Enabled="No." <> '';
                       Image=CopyDocument;
                       OnAction=BEGIN
                                  CopySalesDoc.SetSalesHeader(Rec);
@@ -551,7 +561,7 @@
                                  ENU=Move Negative Lines];
                       ToolTipML=[DEU=Bereitet das Erstellen eines Wiederbeschaffungsauftrags in einem Verkaufsreklamationsvorgang vor.;
                                  ENU=Prepare to create a replacement sales order in a sales return process.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=MoveNegativeLines;
                       OnAction=BEGIN
                                  CLEAR(MoveNegSalesLines);
@@ -566,7 +576,7 @@
                                  ENU=Archi&ve Document];
                       ToolTipML=[DEU=Sendet den Beleg an das Archiv, beispielsweise, weil es zu früh ist, ihn zu löschen. Später löschen Sie den archivierten Beleg, oder verarbeiten ihn erneut.;
                                  ENU=Send the document to the archive, for example because it is too soon to delete it. Later, you delete or reprocess the archived document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Image=Archive;
                       OnAction=BEGIN
                                  ArchiveManagement.ArchiveSalesDocument(Rec);
@@ -670,7 +680,7 @@
                                  ENU=Order &Promising];
                       ToolTipML=[DEU=Berechnet das Warenausgangs- und Lieferdatum auf Grundlage der bekannten und erwarteten Verfügbarkeitsdaten und sagt dem Debitor die Daten anschließend zu.;
                                  ENU=Calculate the shipment and delivery dates based on the item's known and expected availability dates, and then promise the dates to the customer.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#OrderPromising;
                       Image=OrderPromising;
                       OnAction=VAR
                                  OrderPromisingLine@1000 : TEMPORARY Record 99000880;
@@ -685,7 +695,7 @@
                                  ENU=Demand Overview];
                       ToolTipML=[DEU=Ruft einen Überblick über den Bedarf für Ihre Artikel ab, wenn Vertrieb, Fertigung, Projekte oder die Serviceverwaltung geplant werden und wenn die Artikel verfügbar sind.;
                                  ENU=Get an overview of demand for your items when planning sales, production, jobs, or service management and when they will be available.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Forecast;
                       OnAction=VAR
                                  DemandOverview@1000 : Page 5830;
@@ -814,7 +824,7 @@
       { 149     ;2   ;Action    ;
                       AccessByPermission=TableData 7320=R;
                       CaptionML=[DEU=&Warenausgang erstellen;
-                                 ENU=Create &Whse. Shipment];
+                                 ENU=Create &Warehouse Shipment];
                       ToolTipML=[DEU=Erstellt einen Warenausgang, um einen Entnahme- und Versendungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.;
                                  ENU=Create a warehouse shipment to start a pick a ship process according to an advanced warehouse configuration.];
                       ApplicationArea=#Warehouse;
@@ -858,7 +868,7 @@
                                  ENU=Post and New];
                       ToolTipML=[DEU=Bucht den Verkaufsbeleg und erstellt einen neuen, leeren Beleg.;
                                  ENU=Post the sales document and create a new, empty one.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=PostOrder;
                       PromotedCategory=Category6;
@@ -888,7 +898,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=TestReport;
                       OnAction=BEGIN
                                  ReportPrint.PrintSalesHeader(Rec);
@@ -925,6 +935,7 @@
                                  ENU=Pro Forma Invoice];
                       ToolTipML=[DEU=Anzeigen oder drucken der Proforma VK-Rechnung.;
                                  ENU=View or print the pro forma sales invoice.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=ViewPostedOrder;
                       PromotedCategory=Category5;
                       OnAction=BEGIN
@@ -1122,7 +1133,7 @@
                 OnValidate=BEGIN
                              SelltoCustomerNoOnAfterValidate(Rec,xRec);
 
-                             IF ApplicationAreaSetup.IsFoundationEnabled THEN
+                             IF ApplicationAreaMgmtFacade.IsFoundationEnabled THEN
                                SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,Rec);
 
                              CurrPage.UPDATE;
@@ -1139,6 +1150,13 @@
                            ENU=Specifies the number of the sales quote that the sales order was created from. You can track the number to sales quote documents that you have printed, saved, or emailed.];
                 ApplicationArea=#All;
                 SourceExpr="Quote No." }
+
+    { 100 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt zusätzliche Buchungsinformationen für den Beleg an. Wenn Sie den Beleg buchen, kann die Beschreibung als Detail zu den Kreditoren- und Debitorenposten hinzugefügt werden.;
+                           ENU=Specifies additional posting information for the document. After you post the document, the description can add detail to vendor and customer ledger entries.];
+                ApplicationArea=#Suite;
+                SourceExpr="Posting Description";
+                Visible=FALSE }
 
     { 190 ;2   ;Group     ;
                 CaptionML=[DEU=Verkauf an;
@@ -1163,15 +1181,6 @@
                 SourceExpr="Sell-to Address 2";
                 Importance=Additional }
 
-    { 72  ;3   ;Field     ;
-                CaptionML=[DEU=PLZ;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl an.;
-                           ENU=Specifies the postal code.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Post Code";
-                Importance=Additional }
-
     { 86  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
@@ -1181,12 +1190,66 @@
                 SourceExpr="Sell-to City";
                 Importance=Additional }
 
+    { 123 ;3   ;Group     ;
+                Visible=IsSellToCountyVisible;
+                GroupType=Group }
+
+    { 125 ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion der Adresse an.;
+                           ENU=Specifies the state, province or county of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to County";
+                CaptionClass='5,1,' + "Sell-to Country/Region Code";
+                Importance=Additional }
+
+    { 115 ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to Post Code";
+                Importance=Additional }
+
+    { 72  ;3   ;Field     ;
+                CaptionML=[DEU=Länder-/Regionscode;
+                           ENU=Country/Region Code];
+                ToolTipML=[DEU=Gibt das Land oder die Region der Adresse an.;
+                           ENU=Specifies the country or region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to Country/Region Code";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             IsSellToCountyVisible := FormatAddress.UseCounty("Sell-to Country/Region Code");
+                           END;
+                            }
+
+    { 136 ;3   ;Field     ;
+                CaptionML=[DEU=Telefonnummer;
+                           ENU=Phone No.];
+                ToolTipML=[DEU=Gibt die Telefonnummer des Kontakts an, an den der Verkaufsbeleg gesendet wird.;
+                           ENU=Specifies the phone number of the contact that the sales document will be sent to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to Phone No.";
+                Importance=Additional }
+
+    { 128 ;3   ;Field     ;
+                CaptionML=[DEU=E-Mail;
+                           ENU=Email];
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Kontakts an, an den der Verkaufsbeleg gesendet wird.;
+                           ENU=Specifies the email address of the contact that the sales document will be sent to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to E-Mail";
+                Importance=Additional }
+
     { 157 ;3   ;Field     ;
                 CaptionML=[DEU=Kontaktnr.;
                            ENU=Contact No.];
                 ToolTipML=[DEU=Gibt die Nummer des Kontakts an, an den der Verkaufsbeleg gesendet wird.;
                            ENU=Specifies the number of the contact that the sales document will be sent to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Contact No.";
                 Importance=Additional;
                 OnValidate=BEGIN
@@ -1208,7 +1271,7 @@
     { 198 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl archivierter Versionen für dieses Dokument an.;
                            ENU=Specifies the number of archived versions for this document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Archived Versions";
                 Importance=Additional }
 
@@ -1250,7 +1313,7 @@
     { 137 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Lieferung der Bestellung aufgrund des Ergebnisses der Funktion "Lieferterminzusagen" zugesagt haben.;
                            ENU=Specifies the date that you have promised to deliver the order, as a result of the Order Promising function.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#OrderPromising;
                 SourceExpr="Promised Delivery Date";
                 Importance=Additional }
 
@@ -1292,14 +1355,14 @@
                 AccessByPermission=TableData 5714=R;
                 ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
                            ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Responsibility Center";
                 Importance=Additional }
 
     { 241 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Assigned User ID";
                 Importance=Additional }
 
@@ -1362,7 +1425,9 @@
                              SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,Rec);
                            END;
 
-                OnAssistEdit=BEGIN
+                OnAssistEdit=VAR
+                               DocumentTotals@1000 : Codeunit 57;
+                             BEGIN
                                CLEAR(ChangeExchangeRate);
                                IF "Posting Date" <> 0D THEN
                                  ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date")
@@ -1370,7 +1435,9 @@
                                  ChangeExchangeRate.SetParameter("Currency Code","Currency Factor",WORKDATE);
                                IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
                                  VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
-                                 CurrPage.UPDATE;
+                                 CurrPage.SAVERECORD;
+                                 DocumentTotals.SalesRedistributeInvoiceDiscountAmountsOnDocument(Rec);
+                                 CurrPage.UPDATE(FALSE);
                                END;
                                CLEAR(ChangeExchangeRate);
                              END;
@@ -1392,7 +1459,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group";
                 OnValidate=BEGIN
-                             IF ApplicationAreaSetup.IsFoundationEnabled THEN
+                             IF ApplicationAreaMgmtFacade.IsFoundationEnabled THEN
                                SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,Rec);
 
                              CurrPage.UPDATE;
@@ -1408,7 +1475,7 @@
 
     { 105 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
-                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                           ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Method Code";
                 Importance=Additional;
@@ -1472,7 +1539,7 @@
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt.;
                            ENU=Specifies the payment discount percentage granted if the customer pays on or before the date entered in the Pmt. Discount Date field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Discount %" }
 
     { 34  ;2   ;Field     ;
@@ -1485,7 +1552,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Lastschrift-Mandat an, das der Debitor unterschrieben hat, um Lastschriften von Zahlungen zu ermöglichen.;
                            ENU=Specifies the direct-debit mandate that the customer has signed to allow direct debit collection of payments.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Mandate ID" }
 
     { 1906801201;1;Group  ;
@@ -1583,15 +1650,6 @@
                 SourceExpr="Ship-to Address 2";
                 Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
-    { 97  ;5   ;Field     ;
-                CaptionML=[DEU=PLZ-Code;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl an.;
-                           ENU=Specifies the postal code.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to Post Code";
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
-
     { 44  ;5   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
@@ -1599,6 +1657,28 @@
                            ENU=Specifies the city of the customer on the sales document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to City";
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+
+    { 297 ;5   ;Group     ;
+                Visible=IsShipToCountyVisible;
+                GroupType=Group }
+
+    { 127 ;6   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion der Adresse an.;
+                           ENU=Specifies the state, province or county of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ship-to County";
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+
+    { 97  ;5   ;Field     ;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ship-to Post Code";
                 Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
     { 95  ;5   ;Field     ;
@@ -1609,7 +1689,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to Country/Region Code";
                 Importance=Additional;
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                OnValidate=BEGIN
+                             IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+                           END;
+                            }
 
     { 46  ;4   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -1697,7 +1781,7 @@
                                IF "Bill-to Customer No." <> xRec."Bill-to Customer No." THEN
                                  SETRANGE("Bill-to Customer No.");
 
-                             IF ApplicationAreaSetup.IsFoundationEnabled THEN
+                             IF ApplicationAreaMgmtFacade.IsFoundationEnabled THEN
                                SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,Rec);
 
                              CurrPage.UPDATE;
@@ -1726,17 +1810,6 @@
                 Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
                 Editable="Bill-to Customer No." <> "Sell-to Customer No." }
 
-    { 89  ;4   ;Field     ;
-                CaptionML=[DEU=PLZ;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl an.;
-                           ENU=Specifies the postal code.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Bill-to Post Code";
-                Importance=Additional;
-                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
-
     { 24  ;4   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
@@ -1748,12 +1821,53 @@
                 Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
                 Editable="Bill-to Customer No." <> "Sell-to Customer No." }
 
+    { 130 ;4   ;Group     ;
+                Visible=IsBillToCountyVisible;
+                GroupType=Group }
+
+    { 132 ;5   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion der Adresse an.;
+                           ENU=Specifies the state, province or county of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bill-to County";
+                Importance=Additional;
+                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
+                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+
+    { 89  ;4   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bill-to Post Code";
+                Importance=Additional;
+                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
+                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+
+    { 126 ;4   ;Field     ;
+                CaptionML=[DEU=Länder-/Regionscode;
+                           ENU=Country/Region Code];
+                ToolTipML=[DEU=Gibt das Land oder die Region der Adresse an.;
+                           ENU=Specifies the country or region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bill-to Country/Region Code";
+                Importance=Additional;
+                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
+                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                OnValidate=BEGIN
+                             IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+                           END;
+                            }
+
     { 159 ;4   ;Field     ;
                 CaptionML=[DEU=Kontaktnr.;
                            ENU=Contact No.];
                 ToolTipML=[DEU=Gibt die Nummer des Kontakts an, an den die Rechnung gesendet wird.;
                            ENU=Specifies the number of the contact the invoice will be sent to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bill-to Contact No.";
                 Importance=Additional;
                 Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
@@ -1785,7 +1899,7 @@
     { 119 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Debitor Teillieferungen von Aufträgen akzeptiert.;
                            ENU=Specifies if the customer accepts partial shipment of orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipping Advice";
                 Importance=Additional;
                 OnValidate=BEGIN
@@ -1805,14 +1919,14 @@
     { 143 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeit zwischen der Warenlieferung aus dem Lager bis zur Auslieferung an.;
                            ENU=Specifies how long it takes from when the items are shipped from the warehouse to when they are delivered.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipping Time";
                 Importance=Additional }
 
     { 145 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Lieferung einer oder mehrerer Zeilen verzögert ist oder dass das Warenausgangsdatum vor dem Arbeitsdatum liegt.;
                            ENU=Specifies that the shipment of one or more lines has been delayed, or that the shipment date is before the work date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Late Order Shipping";
                 Importance=Additional }
 
@@ -1823,25 +1937,25 @@
     { 103 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Spezifikation für die Transaktion des Belegs für INTRASTAT-Berichte an.;
                            ENU=Specifies a specification of the document's transaction, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Transaction Specification" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verkehrszweig für INTRASTAT-Berichte an.;
                            ENU=Specifies the transport method, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Transport Method" }
 
     { 99  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einladehafen, über den Sie die Artikel aus Ihrem Land/Ihrer Region ausliefern. für Intrastat-Berichte an.;
                            ENU=Specifies the point of exit through which you ship the items out of your country/region, for reporting to Intrastat.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Exit Point" }
 
     { 101 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Gebiet der Debitor- oder Kreditoradresse für INTRASTAT-Berichte an.;
                            ENU=Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Area }
 
     { 1900201301;1;Group  ;
@@ -1862,7 +1976,7 @@
     { 229 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Vorauszahlungen im Verkaufsauftrag kombiniert werden, wenn sie dasselbe Sachkonto für Vorauszahlungen oder dieselben Dimensionen aufweisen.;
                            ENU=Specifies that prepayments on the sales order are combined if they have the same general ledger account for prepayments or the same dimensions.];
-                ApplicationArea=#Prepayments;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Compress Prepayment" }
 
     { 162 ;2   ;Field     ;
@@ -1893,6 +2007,17 @@
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
+    { 1901275107;1;Part   ;
+                Name=Attached Documents;
+                CaptionML=[DEU=Anhänge;
+                           ENU=Attachments];
+                ApplicationArea=#All;
+                SubPageLink=Table ID=CONST(36),
+                            No.=FIELD(No.),
+                            Document Type=FIELD(Document Type);
+                PagePartID=Page1174;
+                PartType=Page }
+
     { 35  ;1   ;Part      ;
                 ApplicationArea=#All;
                 SubPageLink=Table ID=CONST(36),
@@ -1903,20 +2028,20 @@
                 PartType=Page }
 
     { 1903720907;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(Sell-to Customer No.);
                 PagePartID=Page9080;
                 PartType=Page }
 
     { 1902018507;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(Bill-to Customer No.);
                 PagePartID=Page9082;
                 Visible=FALSE;
                 PartType=Page }
 
     { 1900316107;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(Sell-to Customer No.);
                 PagePartID=Page9084;
                 PartType=Page }
@@ -1931,7 +2056,7 @@
                 PartType=Page }
 
     { 1901314507;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page9089;
                 ProviderID=58;
@@ -1939,21 +2064,21 @@
 
     { 1906354007;1;Part   ;
                 Name=ApprovalFactBox;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9092;
                 Visible=FALSE;
                 PartType=Page }
 
     { 49  ;1   ;Part      ;
                 Name=IncomingDocAttachFactBox;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page193;
                 Visible=FALSE;
                 PartType=Page;
                 ShowFilter=No }
 
     { 1907012907;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page9108;
                 ProviderID=58;
@@ -1961,7 +2086,7 @@
                 PartType=Page }
 
     { 1901796907;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page9109;
                 ProviderID=58;
@@ -1969,7 +2094,7 @@
                 PartType=Page }
 
     { 1907234507;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=No.=FIELD(Bill-to Customer No.);
                 PagePartID=Page9081;
                 Visible=FALSE;
@@ -1998,9 +2123,9 @@
   CODE
   {
     VAR
-      ApplicationAreaSetup@1022 : Record 9178;
       CopySalesDoc@1001 : Report 292;
       MoveNegSalesLines@1007 : Report 6699;
+      ApplicationAreaMgmtFacade@1022 : Codeunit 9179;
       ApprovalsMgmt@1012 : Codeunit 1535;
       ReportPrint@1002 : Codeunit 228;
       DocPrint@1003 : Codeunit 229;
@@ -2008,6 +2133,7 @@
       SalesCalcDiscountByType@1014 : Codeunit 56;
       UserMgt@1006 : Codeunit 5700;
       CustomerMgt@1047 : Codeunit 1302;
+      FormatAddress@1044 : Codeunit 365;
       ChangeExchangeRate@1005 : Page 511;
       Usage@1010 : 'Order Confirmation,Work Order,Pick Instruction';
       NavigateAfterPost@1029 : 'Posted Document,New Document,Nowhere';
@@ -2028,7 +2154,7 @@
       JobQueuesUsed@1026 : Boolean;
       ShowQuoteNo@1025 : Boolean;
       DocumentIsPosted@1027 : Boolean;
-      OpenPostedSalesOrderQst@1028 : TextConst 'DEU=Der Auftrag wurde gebucht und in das Fenster "Gebuchte Verkaufsrechnungen" verschoben.\\Möchten Sie die gebuchte Rechnung öffnen?;ENU=The order has been posted and moved to the Posted Sales Invoices window.\\Do you want to open the posted invoice?';
+      OpenPostedSalesOrderQst@1028 : TextConst '@@@="%1 = posted document number";DEU=Der Auftrag wurde unter der Nummer %1 gebucht und in das Fenster "Gebuchte Verkaufsrechnungen" verschoben.\\Möchten Sie die gebuchte Rechnung öffnen?;ENU=The order is posted as number %1 and moved to the Posted Sales Invoices window.\\Do you want to open the posted invoice?';
       PaymentServiceVisible@1030 : Boolean;
       PaymentServiceEnabled@1031 : Boolean;
       CallNotificationCheck@1037 : Boolean;
@@ -2040,6 +2166,16 @@
       IsCustomerOrContactNotEmpty@1039 : Boolean;
       WorkDescription@1038 : Text;
       IsSaas@1041 : Boolean;
+      IsBillToCountyVisible@1043 : Boolean;
+      IsSellToCountyVisible@1042 : Boolean;
+      IsShipToCountyVisible@1040 : Boolean;
+
+    LOCAL PROCEDURE ActivateFields@11();
+    BEGIN
+      IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+      IsSellToCountyVisible := FormatAddress.UseCounty("Sell-to Country/Region Code");
+      IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+    END;
 
     LOCAL PROCEDURE Post@4(PostingCodeunitID@1000 : Integer;Navigate@1004 : Option);
     VAR
@@ -2048,7 +2184,7 @@
       InstructionMgt@1003 : Codeunit 1330;
       IsScheduledPosting@1005 : Boolean;
     BEGIN
-      IF ApplicationAreaSetup.IsFoundationEnabled THEN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled THEN
         LinesInstructionMgt.SalesCheckAllLinesHaveQuantityAssigned(Rec);
 
       SendToPosting(PostingCodeunitID);
@@ -2082,27 +2218,27 @@
       CurrPage.SalesLines.PAGE.ApproveCalcInvDisc;
     END;
 
-    LOCAL PROCEDURE SalespersonCodeOnAfterValidate@19011896();
+    LOCAL PROCEDURE SalespersonCodeOnAfterValidate@5699();
     BEGIN
       CurrPage.SalesLines.PAGE.UpdateForm(TRUE);
     END;
 
-    LOCAL PROCEDURE ShortcutDimension1CodeOnAfterV@19029405();
+    LOCAL PROCEDURE ShortcutDimension1CodeOnAfterV@3212();
     BEGIN
       CurrPage.UPDATE;
     END;
 
-    LOCAL PROCEDURE ShortcutDimension2CodeOnAfterV@19008725();
+    LOCAL PROCEDURE ShortcutDimension2CodeOnAfterV@2528();
     BEGIN
       CurrPage.UPDATE;
     END;
 
-    LOCAL PROCEDURE PricesIncludingVATOnAfterValid@19009096();
+    LOCAL PROCEDURE PricesIncludingVATOnAfterValid@2899();
     BEGIN
       CurrPage.UPDATE;
     END;
 
-    LOCAL PROCEDURE Prepayment37OnAfterValidate@19040510();
+    LOCAL PROCEDURE Prepayment37OnAfterValidate@4319();
     BEGIN
       CurrPage.UPDATE;
     END;
@@ -2156,7 +2292,9 @@
       IF NOT OrderSalesHeader.GET("Document Type","No.") THEN BEGIN
         SalesInvoiceHeader.SETRANGE("No.","Last Posting No.");
         IF SalesInvoiceHeader.FINDFIRST THEN
-          IF InstructionMgt.ShowConfirm(OpenPostedSalesOrderQst,InstructionMgt.ShowPostedConfirmationMessageCode) THEN
+          IF InstructionMgt.ShowConfirm(STRSUBSTNO(OpenPostedSalesOrderQst,SalesInvoiceHeader."No."),
+               InstructionMgt.ShowPostedConfirmationMessageCode)
+          THEN
             PAGE.RUN(PAGE::"Posted Sales Invoice",SalesInvoiceHeader);
       END;
     END;
@@ -2175,27 +2313,35 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnBeforeStatisticsAction@8(VAR SalesHeader@1000 : Record 36;VAR Handled@1001 : Boolean);
     BEGIN
     END;
 
+    [External]
     PROCEDURE CheckNotificationsOnce@10();
     BEGIN
       CallNotificationCheck := TRUE;
     END;
 
+    LOCAL PROCEDURE ShowReleaseNotification@12() : Boolean;
+    VAR
+      LocationsQuery@1001 : Query 5001;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF Status <> Status::Released THEN BEGIN
+        LocationsQuery.SETRANGE(Document_No,"No.");
+        LocationsQuery.SETRANGE(Require_Pick,TRUE);
+        LocationsQuery.OPEN;
+        IF LocationsQuery.READ THEN
+          EXIT(TRUE);
+        LocationsQuery.SETRANGE(Require_Pick);
+        LocationsQuery.SETRANGE(Require_Shipment,TRUE);
+        LocationsQuery.OPEN;
+        EXIT(LocationsQuery.READ);
+      END;
+      EXIT(FALSE);
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -79,8 +79,8 @@
     BEGIN
       EXIT(
         STRSUBSTNO(
-          '%1/widgetapi/%2/?locale=%3#widgets:analytics_summary&nodeIds=%4&date=P1W/%5',
-          GetMSL_URL,GetMSLSubscriptionID,GetLanguage,SearchTopic,GetTodayDate));
+          '%1/widgetapi/%2/?locale=%3#analytics:overview?date=today&nodeId=%4',
+          GetMSL_URL,GetMSLSubscriptionID,GetLanguage,SearchTopic));
     END;
 
     LOCAL PROCEDURE GetAuthenticationLink@6() : Text;
@@ -111,11 +111,6 @@
     BEGIN
       CultureInfo := CultureInfo.CultureInfo(GLOBALLANGUAGE);
       EXIT(CultureInfo.TwoLetterISOLanguageName);
-    END;
-
-    LOCAL PROCEDURE GetTodayDate@22() : Text;
-    BEGIN
-      EXIT(FORMAT(TODAY,0,9));
     END;
 
     [External]

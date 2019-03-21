@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Intercompanydimensionscode an.;
                            ENU=Specifies the intercompany dimension code.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 Style=Strong;
                 StyleExpr=Emphasize }
@@ -40,7 +40,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Intercompanydimensionsnamen an.;
                            ENU=Specifies the intercompany dimension name.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name;
                 Style=Strong;
                 StyleExpr=Emphasize }

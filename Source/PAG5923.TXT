@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Leihgeräteübersicht;
-               ENU=Loaner List];
+    CaptionML=[DEU=Leihgeräte;
+               ENU=Loaners];
+    ApplicationArea=#Service;
     SourceTable=Table5913;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Loaner Card;
     ActionList=ACTIONS
     {
@@ -27,7 +29,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Service;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Loaner),
                                   Table Subtype=CONST(0),

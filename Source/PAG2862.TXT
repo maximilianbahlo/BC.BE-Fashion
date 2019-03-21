@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,13 @@
     SourceTable=Table289;
     DelayedInsert=Yes;
     PageType=List;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 IdentityManagement@1000 : Codeunit 9801;
+               BEGIN
                  BINDSUBSCRIPTION(NativeAPILanguageHandler);
+
+                 IF IdentityManagement.IsInvAppId THEN
+                   SETRANGE("Use for Invoicing",TRUE);
                END;
 
     OnAfterGetRecord=VAR
@@ -27,7 +32,6 @@
 
     OnInsertRecord=VAR
                      PaymentMethod@1002 : Record 289;
-                     O365SalesInitialSetup@1004 : Record 2110;
                      GraphMgtGeneralTools@1001 : Codeunit 5465;
                      RecRef@1000 : RecordRef;
                    BEGIN
@@ -43,36 +47,14 @@
 
                      MODIFY(TRUE);
 
-                     IF IsDefaultSet THEN BEGIN
-                       O365SalesInitialSetup.UpdateDefaultPaymentMethod(Code);
-                       FIND;
-                     END;
-
                      EXIT(FALSE);
                    END;
 
     OnModifyRecord=VAR
-                     PaymentMethod@1001 : Record 289;
-                     O365SalesInitialSetup@1002 : Record 2110;
                      GraphMgtGeneralTools@1000 : Codeunit 5465;
                    BEGIN
                      IF xRec.Id <> Id THEN
                        GraphMgtGeneralTools.ErrorIdImmutable;
-                     PaymentMethod.SETRANGE(Id,Id);
-                     PaymentMethod.FINDFIRST;
-
-                     IF Code = PaymentMethod.Code THEN
-                       MODIFY(TRUE)
-                     ELSE BEGIN
-                       PaymentMethod.TRANSFERFIELDS(Rec,FALSE);
-                       PaymentMethod.RENAME(Code);
-                       TRANSFERFIELDS(PaymentMethod);
-                     END;
-
-                     IF IsDefaultSet THEN BEGIN
-                       O365SalesInitialSetup.UpdateDefaultPaymentMethod(Code);
-                       FIND;
-                     END;
                    END;
 
     ODataKeyFields=Id;
@@ -101,8 +83,13 @@
                            ENU=Code];
                 ApplicationArea=#All;
                 SourceExpr=Code;
-                OnValidate=BEGIN
+                OnValidate=VAR
+                             O365SalesInitialSetup@1000 : Record 2110;
+                           BEGIN
                              RegisterFieldSet(FIELDNO(Code));
+
+                             IF Default THEN
+                               O365SalesInitialSetup.UpdateDefaultPaymentMethod(Code);
                            END;
                             }
 
@@ -117,6 +104,8 @@
                 SourceExpr=DescriptionInCurrentLanguage;
                 OnValidate=BEGIN
                              IF DescriptionInCurrentLanguage <> GetDescriptionInCurrentLanguage THEN BEGIN
+                               IF STRLEN(DescriptionInCurrentLanguage) > MAXSTRLEN(Description) THEN
+                                 ERROR(STRSUBSTNO(DisplayNameTooLongErr,MAXSTRLEN(Description)));
                                VALIDATE(Description,COPYSTR(DescriptionInCurrentLanguage,1,MAXSTRLEN(Description)));
                                RegisterFieldSet(FIELDNO(Description));
                              END;
@@ -131,11 +120,13 @@
                            ENU=Specifies that the payment methods are the default.];
                 ApplicationArea=#All;
                 SourceExpr=Default;
-                OnValidate=BEGIN
+                OnValidate=VAR
+                             O365SalesInitialSetup@1000 : Record 2110;
+                           BEGIN
                              IF NOT Default THEN
                                ERROR(CannotSetDefaultToFalseErr);
 
-                             IsDefaultSet := TRUE;
+                             O365SalesInitialSetup.UpdateDefaultPaymentMethod(Code);
                            END;
                             }
 
@@ -156,7 +147,7 @@
       DescriptionInCurrentLanguage@1004 : Text;
       Default@1001 : Boolean;
       CannotSetDefaultToFalseErr@1002 : TextConst 'DEU=Es ist nicht möglich, den Standardwert auf "Falsch" festzulegen. Wählen Sie andere Zahlungsmethode als Standard aus.;ENU=It is not possible to set the default to false. Select a different Payment Method as a default.';
-      IsDefaultSet@1003 : Boolean;
+      DisplayNameTooLongErr@1003 : TextConst '@@@=%1 - Max length of display name;DEU=Der Anzeigename kann höchstens %1Zeichen lang sein.;ENU=The display name can be at most %1 characters long.';
 
     LOCAL PROCEDURE RegisterFieldSet@11(FieldNo@1000 : Integer);
     BEGIN

@@ -2,21 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
-
                "Last Modified Date Time" := CURRENTDATETIME;
              END;
 
     OnModify=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
-
                "Last Date Modified" := TODAY;
                "Last Modified Date Time" := CURRENTDATETIME;
              END;
@@ -50,9 +46,14 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;OnValidate=BEGIN
+    { 1   ;   ;Code                ;Code10        ;OnValidate=VAR
+                                                                UpdateCurrencyExchangeRates@1001 : Codeunit 1281;
+                                                              BEGIN
                                                                 IF Symbol = '' THEN
                                                                   Symbol := ResolveCurrencySymbol(Code);
+
+                                                                IF (Code <> '') AND (xRec.Code = '') THEN
+                                                                  UpdateCurrencyExchangeRates.ShowMissingExchangeRatesNotification(Code);
                                                               END;
 
                                                    CaptionML=[DEU=Code;
@@ -373,35 +374,10 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                                Currency_LT@5079201 : Record 4;
-                                                              BEGIN
-                                                                // Fashion ...
-                                                                IF "ISO Code" <> '' THEN BEGIN
-                                                                  Currency_LT.RESET;
-                                                                  Currency_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  Currency_LT.SETRANGE("ISO Code","ISO Code");
-                                                                  IF Currency_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Currency_LT.Code);
-                                                                END;
-                                                                // ... Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=ISO Code;
-                                                              ENU=ISO Code];
-                                                   Description=FN }
-    { 5157802;;ECB Import          ;Option        ;CaptionML=[DEU=EZB Import;
-                                                              ENU=ECB Import];
-                                                   OptionCaptionML=[DEU=Deaktiviert,Einfügen,Aktualisieren,Einfügen+Aktualisieren;
-                                                                    ENU=Deactivated,Insert,Update,Insert+Update];
-                                                   OptionString=Deactivated,Insert,Update,Insert+Update;
-                                                   Description=OPP }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
-    {    ;ISO Code                                 }
   }
   FIELDGROUPS
   {
@@ -485,6 +461,8 @@
     [External]
     PROCEDURE GetGainLossAccount@6(DtldCVLedgEntryBuf@1000 : Record 383) : Code[20];
     BEGIN
+      OnBeforeGetGainLossAccount(Rec,DtldCVLedgEntryBuf);
+
       CASE DtldCVLedgEntryBuf."Entry Type" OF
         DtldCVLedgEntryBuf."Entry Type"::"Unrealized Loss":
           EXIT(GetUnrealizedLossesAccount);
@@ -654,19 +632,6 @@
         InitRoundingPrecision;
     END;
 
-    LOCAL PROCEDURE CheckCurrency_FN@5079200(Currency_PT@5079200 : Record 4);
-    VAR
-      GeneralLedgerSetup_LT@5079201 : Record 98;
-      Text001_L@5079202 : TextConst 'DEU=%1 ist bereits Mandantenwährung und darf nicht als Währung eingetragen werden.;ENU=%1 is company currency.';
-    BEGIN
-      // Fashion BEDAV LT 20.04.15...
-      GeneralLedgerSetup_LT.GET;
-      GeneralLedgerSetup_LT.TESTFIELD("LCY Code");
-      IF GeneralLedgerSetup_LT."LCY Code" = Currency_PT.Code THEN
-        ERROR(Text001_L,Currency_PT.Code);
-      // ...Fashion BEDAV LT 20.04.15
-    END;
-
     [External]
     PROCEDURE SuggestSetupAccounts@26();
     VAR
@@ -729,20 +694,12 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetGainLossAccount@17(VAR Currency@1000 : Record 4;DtldCVLedgEntryBuffer@1001 : Record 383);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   OPplus Basic
-                      - New Field
-      -----------------------------------------------------
-
-      Fashion Key: ISO Code
-      BEDAV LT 20.04.15 CheckCurrency_FN
-    }
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,9 @@
                 TableData 5802=rm;
     CaptionML=[DEU=Projektartikelpreise aktualisieren;
                ENU=Update Job Item Cost];
+    ApplicationArea=#Jobs;
     ProcessingOnly=Yes;
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -214,9 +216,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE AddJobCostValue@4(VAR JobLedgerEntryCostValue@1001 : Decimal;VAR JobLedgerEntryCostValueACY@1002 : Decimal;ValueEntry@1003 : Record 5802;IsInventoriable@1000 : Boolean);
+    LOCAL PROCEDURE AddJobCostValue@4(VAR JobLedgerEntryCostValue@1001 : Decimal;VAR JobLedgerEntryCostValueACY@1002 : Decimal;ValueEntry@1003 : Record 5802;IsInventoriableItem@1000 : Boolean);
     BEGIN
-      IF IsInventoriable THEN BEGIN
+      IF IsInventoriableItem THEN BEGIN
         JobLedgerEntryCostValue += ValueEntry."Cost Amount (Actual)";
         JobLedgerEntryCostValueACY += ValueEntry."Cost Amount (Actual) (ACY)";
       END ELSE BEGIN

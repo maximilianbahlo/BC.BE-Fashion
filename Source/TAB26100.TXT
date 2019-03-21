@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -15,13 +15,13 @@
   {
     { 1   ;   ;Usage               ;Option        ;CaptionML=[DEU=Verwendung;
                                                               ENU=Usage];
-                                                   OptionCaptionML=[DEU=Intrastat-Prüfung,Intrastat-Formular,Intrastat-Diskette,Intrastat-Diskettenetikett,,,,,,MwSt.-Abrechnung,UVA Kontennachweis,MwSt.-Abrechnungsschema,,,,,,Inventurauftrag - Test,Inventurauftrag,Geb. Inventurauftrag,Inventurerfassung,Geb. Inventurerfassung,,,,,,Lieferbenachrichtigung - Test,Registrierte Lieferbenachrichtigung,,,,,,Arch. Rahmenauftrag,Arch. Rahmenbestellung;
+                                                   OptionCaptionML=[DEU=Intrastat-Prüfung,Intrastat-Formular,Intrastat-Diskette,Intrastat-Diskettenetikett,,,,,,MwSt.-Abrechnung,UVA Kontennachweis,MwSt.-Abrechnungsschema,,,,,,Inventurauftrag - Test,Inventurauftrag,Geb. Inventurauftrag,Inventurerfassung,Geb. Inventurerfassung,,,,,,Lieferanmahnung - Test,Registrierte Lieferanmahnung,,,,,,Arch. Rahmenauftrag,Arch. Rahmenbestellung;
                                                                     ENU=Intrastat Checklist,Intrastat Form,Intrastat Disk,Intrastat Disklabel,,,,,,VAT Statement,Sales VAT Acc. Proof,VAT Statement Schedule,,,,,,Phys. Invt. Order Test,Phys. Invt. Order,Posted Phys. Invt. Order,Phys. Invt. Recording,Posted Phys. Invt. Recording,,,,,,Delivery Reminder Test,Issued Delivery Reminder,,,,,,S.Arch. Blanket Order,P.Arch. Blanket Order];
                                                    OptionString=Intrastat Checklist,Intrastat Form,Intrastat Disk,Intrastat Disklabel,,,,,,VAT Statement,Sales VAT Acc. Proof,VAT Statement Schedule,,,,,,Phys. Invt. Order Test,Phys. Invt. Order,Posted Phys. Invt. Order,Phys. Invt. Recording,Posted Phys. Invt. Recording,,,,,,Delivery Reminder Test,Issued Delivery Reminder,,,,,,S.Arch. Blanket Order,P.Arch. Blanket Order }
     { 2   ;   ;Sequence            ;Code10        ;CaptionML=[DEU=Reihenfolge;
                                                               ENU=Sequence];
                                                    Numeric=Yes }
-    { 3   ;   ;Report ID           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Report));
+    { 3   ;   ;Report ID           ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Report));
                                                    OnValidate=BEGIN
                                                                 CALCFIELDS("Report Name");
                                                               END;

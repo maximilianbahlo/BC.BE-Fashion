@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
   }
   CODE
   {
+    VAR
+      TempGlobalCueSetup@1000 : TEMPORARY Record 9701;
 
     [External]
     PROCEDURE GetCustomizedCueStyle@2(TableId@1001 : Integer;FieldId@1002 : Integer;CueValue@1004 : Decimal) : Text;
@@ -86,6 +88,7 @@
 
         // Clear last filter
         TempCueSetupPageSourceRec.SETRANGE("Field No.");
+        IF TempCueSetupPageSourceRec.FINDFIRST THEN;
       END;
     END;
 
@@ -114,6 +117,7 @@
           END;
         UNTIL TempCueSetupPageSourceRec.NEXT = 0;
       END;
+      ClearCachedValues;
     END;
 
     [External]
@@ -143,27 +147,40 @@
     VAR
       CueSetup@1002 : Record 9701;
     BEGIN
-      IF FindCueSetup(CueSetup,TableId,FieldNo) THEN
-        EXIT(CueSetup.GetStyleForValue(CueValue));
-
-      EXIT(CueSetup."Low Range Style"::None);
+      FindCueSetup(CueSetup,TableId,FieldNo);
+      EXIT(CueSetup.GetStyleForValue(CueValue));
     END;
 
-    LOCAL PROCEDURE FindCueSetup@4(VAR CueSetup@1000 : Record 9701;TableId@1001 : Integer;FieldNo@1002 : Integer) : Boolean;
+    LOCAL PROCEDURE FindCueSetup@4(VAR CueSetup@1000 : Record 9701;TableId@1001 : Integer;FieldNo@1002 : Integer);
+    VAR
+      Found@1003 : Boolean;
     BEGIN
-      CueSetup.SETRANGE("Table ID",TableId);
-      CueSetup.SETRANGE("Field No.",FieldNo);
-
-      // First see if we have a record for the current user
-      CueSetup.SETRANGE("User Name",USERID);
-      IF NOT CueSetup.FINDFIRST THEN BEGIN
-        // We didn't, so see if we have a record for all users
-        CueSetup.SETRANGE("User Name",'');
-        IF NOT CueSetup.FINDFIRST THEN
-          EXIT(FALSE)
+      IF NOT TempGlobalCueSetup.GET(USERID,TableId,FieldNo) THEN BEGIN
+        Found := CueSetup.GET(USERID,TableId,FieldNo);
+        IF NOT Found THEN
+          Found := CueSetup.GET('',TableId,FieldNo);
+        IF Found THEN
+          TempGlobalCueSetup := CueSetup
+        ELSE BEGIN // add default to cache
+          TempGlobalCueSetup.INIT;
+          TempGlobalCueSetup."Table ID" := TableId;
+          TempGlobalCueSetup."Field No." := FieldNo;
+        END;
+        TempGlobalCueSetup."User Name" := USERID;
+        TempGlobalCueSetup.INSERT;
       END;
+      CueSetup := TempGlobalCueSetup;
+    END;
 
-      EXIT(TRUE);
+    PROCEDURE ClearCachedValues@7();
+    BEGIN
+      TempGlobalCueSetup.DELETEALL;
+    END;
+
+    [EventSubscriber(Codeunit,2000000004,GetCueStyle)]
+    LOCAL PROCEDURE GetCueStyle@8(TableId@1000 : Integer;FieldNo@1001 : Integer;CueValue@1002 : Decimal;VAR StyleText@1003 : Text);
+    BEGIN
+      StyleText := GetCustomizedCueStyle(TableId,FieldNo,CueValue)
     END;
 
     BEGIN

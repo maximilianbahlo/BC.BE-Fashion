@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -95,7 +95,6 @@
                SourceExpr=x }
 
     { 22  ;1   ;Column  ;TransactionDescription;
-               OptionString=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output;
                SourceExpr=TransactionDescription }
 
     { 3   ;1   ;Column  ;BodyText1           ;

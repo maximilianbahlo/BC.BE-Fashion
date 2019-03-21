@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,23 +30,29 @@
     VAR
       TempDocumentSendingProfile@1004 : TEMPORARY Record 60;
       SalesPost@1002 : Codeunit 80;
+      SalesPostYesNo@1001 : Codeunit 81;
+      HideDialog@1000 : Boolean;
     BEGIN
-      WITH SalesHeader DO
-        CASE "Document Type" OF
-          "Document Type"::Invoice,
-          "Document Type"::"Credit Memo",
-          "Document Type"::Order:
-            IF NOT ConfirmPostAndSend(SalesHeader,TempDocumentSendingProfile) THEN
-              EXIT;
-          ELSE
-            ERROR(STRSUBSTNO(NotSupportedDocumentTypeErr,"Document Type"));
-        END;
+      HideDialog := FALSE;
+
+      OnBeforePostAndSend(SalesHeader,HideDialog);
+      IF NOT HideDialog THEN
+        WITH SalesHeader DO
+          CASE "Document Type" OF
+            "Document Type"::Invoice,
+            "Document Type"::"Credit Memo",
+            "Document Type"::Order:
+              IF NOT ConfirmPostAndSend(SalesHeader,TempDocumentSendingProfile) THEN
+                EXIT;
+            ELSE
+              ERROR(NotSupportedDocumentTypeErr,"Document Type");
+          END;
 
       TempDocumentSendingProfile.CheckElectronicSendingEnabled;
       ValidateElectronicFormats(TempDocumentSendingProfile);
 
       IF SalesHeader."Document Type" = SalesHeader."Document Type"::Order THEN BEGIN
-        CODEUNIT.RUN(CODEUNIT::"Sales-Post (Yes/No)",SalesHeader);
+        SalesPostYesNo.PostAndSend(SalesHeader);
         IF NOT (SalesHeader.Ship OR SalesHeader.Invoice) THEN
           EXIT;
       END ELSE
@@ -103,6 +109,11 @@
         ElectronicDocumentFormat.ValidateElectronicFormat(DocumentSendingProfile."Electronic Format");
         ElectronicDocumentFormat.ValidateElectronicSalesDocument(SalesHeader,DocumentSendingProfile."Electronic Format");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostAndSend@1(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

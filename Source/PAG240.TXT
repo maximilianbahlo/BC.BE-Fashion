@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Konzernmandantenübersicht;
-               ENU=Business Unit List];
+    CaptionML=[DEU=Unternehmenseinheiten;
+               ENU=Business Units];
+    ApplicationArea=#Suite;
     SourceTable=Table220;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Business Unit Card;
     ActionList=ACTIONS
     {
@@ -45,7 +47,7 @@
                       CaptionML=[DEU=Ultimokurs;
                                  ENU=Closing Rate];
                       ToolTipML=[DEU=Der Währungswechselkurs, der zu dem Datum gilt, an dem die Bilanz oder die GuV vorbereitet wird.;
-                                 ENU=The currency exchange rate that that is valid on the date that the balance sheet or income statement is prepared.];
+                                 ENU=The currency exchange rate that is valid on the date that the balance sheet or income statement is prepared.];
                       ApplicationArea=#Suite;
                       Image=Close;
                       OnAction=BEGIN
@@ -271,13 +273,11 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -291,7 +291,7 @@
       Text002@1002 : TextConst 'DEU=Letzter Ultimokurs;ENU=Last Closing Rate';
       ChangeExchangeRate@1003 : Page 511;
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@2() : Text;
     VAR
       BusUnit@1001 : Record 220;

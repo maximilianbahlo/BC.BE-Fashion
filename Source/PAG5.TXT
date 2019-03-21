@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00,FN7.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Währungen;
                ENU=Currencies];
+    ApplicationArea=#Suite;
     SourceTable=Table4;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Currency Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Wechselkurs-Dienst;
                                 ENU=New,Process,Report,Exchange Rate Service];
@@ -194,8 +196,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 14      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
@@ -264,9 +266,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
 
-    { 1117300000;2;Field  ;
-                SourceExpr="ISO Code" }
-
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Datum des Wechselkurses;
                            ENU=Exchange Rate Date];
@@ -327,28 +326,28 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, auf das Wechselkursgewinne aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
                            ENU=Specifies the general ledger account to post exchange rate gains to for currency adjustments between LCY and the additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Realized G/L Gains Account";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, auf das Wechselkursgewinne aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
                            ENU=Specifies the general ledger account to post exchange rate gains to for currency adjustments between LCY and the additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Realized G/L Losses Account";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, auf das Rundungsgewinne gebucht werden, wenn Sie im Anwendungsbereich "Finanzbuchhaltung" sowohl in einer Mandantenwährung als auch in einer Berichtswährung buchen.;
                            ENU=Specifies the general ledger account to post residual amount gains to, if you post in the general ledger application area in both LCY and an additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Residual Gains Account";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, auf das Rundungsverluste gebucht werden, wenn Sie im Anwendungsbereich "Finanzbuchhaltung" sowohl in einer Mandantenwährung als auch in einer Berichtswährung buchen.;
                            ENU=Specifies the general ledger account to post residual amount losses to, if you post in the general ledger application area in both LCY and an additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Residual Losses Account";
                 Visible=FALSE }
 
@@ -409,14 +408,14 @@
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die maximale erlaubte MwSt.-Korrektur für die Währung an.;
                            ENU=Specifies the maximum VAT correction amount allowed for the currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Max. VAT Difference Allowed";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Anwendung die MwSt. bei der Berechnung für diese Währung rundet.;
                            ENU=Specifies how the program will round VAT when calculated for this currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="VAT Rounding Type";
                 Visible=FALSE }
 
@@ -458,9 +457,6 @@
                              CurrencyExchangeRate.SetCurrentCurrencyFactor(Code,CurrencyFactor);
                            END;
                             }
-
-    { 5157802;2;Field     ;
-                SourceExpr="ECB Import" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -511,15 +507,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   New Field (ECB Import)
-      -----------------------------------------------------
-    }
     END.
   }
 }

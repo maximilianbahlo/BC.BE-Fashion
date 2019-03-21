@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Teams;
                ENU=Teams];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table5083;
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -25,7 +27,7 @@
                                  ENU=Tasks];
                       ToolTipML=[DEU=Zeigt die Liste der vorhandenen Marketingaufgaben an.;
                                  ENU=View the list of marketing tasks that exist.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5096;
                       RunPageView=SORTING(Team Code);
                       RunPageLink=Team Code=FIELD(Code),
@@ -36,7 +38,7 @@
                                  ENU=Salespeople];
                       ToolTipML=[DEU=Zeigt eine Übersicht der Verkäufer im Team an.;
                                  ENU=View a list of salespeople within the team.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5106;
                       RunPageLink=Team Code=FIELD(Code);
                       Promoted=Yes;
@@ -49,7 +51,7 @@
                                  ENU=Team - Tasks];
                       ToolTipML=[DEU=Zeigt die Liste der für das Team vorhandenen Marketingaufgaben an.;
                                  ENU=View the list of marketing tasks that exist for the team.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 5059;
                       Promoted=Yes;
                       Image=Report;
@@ -59,7 +61,7 @@
                                  ENU=Salesperson - Tasks];
                       ToolTipML=[DEU=Zeigt die Liste der für den Verkäufer vorhandenen Marketingaufgaben an.;
                                  ENU=View the list of marketing tasks that exist for the salesperson.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Report 5057;
                       Promoted=Yes;
                       Image=Report;
@@ -69,7 +71,7 @@
                                  ENU=Salesperson - Opportunities];
                       ToolTipML=[DEU=Zeigt Informationen über die Verkaufschancen an, die von einem oder mehreren Verkäufern bearbeitet werden.;
                                  ENU=View information about the opportunities handled by one or several salespeople.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Report 5058;
                       Promoted=No;
                       Image=Report;
@@ -87,19 +89,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das Team an.;
                            ENU=Specifies the code for the team.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Teams an.;
                            ENU=Specifies the name of the team.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum der nächsten Aufgabe mit dem Team an.;
                            ENU=Specifies the date of the next task involving the team.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Next Task Date";
                 OnDrillDown=VAR
                               Task@1000 : Record 5080;

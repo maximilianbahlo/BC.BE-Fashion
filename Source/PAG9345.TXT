@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.00,MDE;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Regist. Lag.-Pl.-Umlag.-Übers.;
-               ENU=Registered Whse. Movement List];
+    CaptionML=[DEU=Registrierte Lagerplatzumlagerungsübersicht;
+               ENU=Registered Warehouse Movement List];
+    ApplicationArea=#Warehouse;
     SourceTable=Table5772;
     SourceTableView=WHERE(Type=CONST(Movement));
     PageType=List;
+    UsageCategory=History;
     CardPageID=Registered Movement;
     OnFindRecord=BEGIN
                    IF FIND(Which) THEN BEGIN
@@ -75,6 +77,24 @@
                                   Type=FIELD(Type),
                                   No.=FIELD(No.);
                       Image=ViewComments }
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=Delete Registered Movements;
+                      CaptionML=[DEU=Registrierte Lagerplatzumlagerungen löschen;
+                                 ENU=Delete Registered Movements];
+                      ToolTipML=[DEU=Registrierte Lagerplatzumlagerungen löschen.;
+                                 ENU=Delete registered warehouse movements.];
+                      ApplicationArea=#All;
+                      Image=Delete;
+                      OnAction=VAR
+                                 DeleteRegisteredWhseDocs@1000 : Report 5755;
+                                 XmlParameters@1001 : Text;
+                               BEGIN
+                                 XmlParameters := DeleteRegisteredWhseDocs.RUNREQUESTPAGE(ReportParametersTxt);
+                                 REPORT.EXECUTE(REPORT::"Delete Registered Whse. Docs.",XmlParameters);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -128,26 +148,6 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="No. Series" }
 
-    { 1102601004;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the date when the user was assigned the activity.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Assignment Date";
-                Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Transport Medium" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Transport Medium Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Whse. Status";
-                Editable=false }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Registering by User" }
-
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
                            ENU=Specifies the date the line is registered.];
@@ -155,8 +155,12 @@
                 SourceExpr="Registering Date";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="No. of Whse. Activity Requests" }
+    { 1102601004;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Assignment Date";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -177,11 +181,9 @@
     VAR
       RegisteredWhseActivHeader@1001 : Record 5772;
       WMSManagement@1000 : Codeunit 7302;
+      ReportParametersTxt@1002 : TextConst '@@@={Locked};DEU="<?xml version=""1.0"" standalone=""yes""?><ReportParameters name=""Delete Registered Whse. Docs."" id=""5755""><DataItems><DataItem name=""Registered Whse. Activity Hdr."">VERSION(1) SORTING(Field1,Field2) WHERE(Field1=1(3))</DataItem></DataItems></ReportParameters>";ENU="<?xml version=""1.0"" standalone=""yes""?><ReportParameters name=""Delete Registered Whse. Docs."" id=""5755""><DataItems><DataItem name=""Registered Whse. Activity Hdr."">VERSION(1) SORTING(Field1,Field2) WHERE(Field1=1(3))</DataItem></DataItems></ReportParameters>"';
 
     BEGIN
-    {
-      Fashion MDE Felder 5232654f
-    }
     END.
   }
 }

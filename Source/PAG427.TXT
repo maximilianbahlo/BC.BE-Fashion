@@ -2,39 +2,33 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00,FN9.02,SAL;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zahlungsformen;
                ENU=Payment Methods];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table289;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
-      { 5157802 ;    ;ActionContainer;
-                      ActionContainerType=RelatedInformation }
-      { 5157803 ;1   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
+      { 11      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 12      ;1   ;Action    ;
+                      CaptionML=[DEU=Übe&rsetzung;
+                                 ENU=T&ranslation];
+                      ToolTipML=[DEU=Zeigen Sie Beschreibungen jeder Zahlungsmethode in verschiedenen Sprachen an, oder bearbeiten Sie diese.;
+                                 ENU=View or edit descriptions for each payment method in different languages.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 758;
+                      RunPageLink=Payment Method Code=FIELD(Code);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=New;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
+                      Image=Translation;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -68,12 +62,6 @@
                            ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Is COD" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="COD Bank Account" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Zahlungsform für Lastschriften verwendet wird.;
@@ -123,27 +111,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-      Fashion SAL
-
-      BEDAV FL 01.04.16 Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

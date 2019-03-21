@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,6 @@
     VAR
       ItemUOMDescriptionTxt@1000 : TextConst '@@@={Locked};DEU=Graph CDM - Unit of Measure complex type on Item Entity page;ENU=Graph CDM - Unit of Measure complex type on Item Entity page';
       ItemUOMConversionsDescriptionTxt@1002 : TextConst '@@@={Locked};DEU=Graph CDM - Unit of Measure Conversions complex type on Item Entity page;ENU=Graph CDM - Unit of Measure Conversions complex type on Item Entity page';
-      ItemCategoryDescriptionTxt@1006 : TextConst '@@@={Locked};DEU=Graph CDM - Item Category complex type on Item Enity page;ENU=Graph CDM - Item Category complex type on Item Enity page';
       ValueMustBeEqualErr@1003 : TextConst '@@@={Locked};DEU=Conversions must be specified with %1 with value %2.;ENU=Conversions must be specified with %1 with value %2.';
       BaseUnitOfMeasureCannotHaveConversionsErr@1008 : TextConst '@@@={Locked};DEU=Base Unit Of Measure must be specified on the item first.;ENU=Base Unit Of Measure must be specified on the item first.';
       TypeHelper@1001 : Codeunit 10;
@@ -39,7 +38,7 @@
       Item.MODIFY(TRUE);
     END;
 
-    PROCEDURE InsertItem@10(VAR Item@1000 : Record 27;VAR TempFieldSet@1004 : TEMPORARY Record 2000000041;BaseUnitOfMeasureJSON@1001 : Text;ItemCategoryJSON@1002 : Text);
+    PROCEDURE InsertItem@10(VAR Item@1000 : Record 27;VAR TempFieldSet@1004 : TEMPORARY Record 2000000041;BaseUnitOfMeasureJSON@1001 : Text);
     VAR
       GraphMgtGeneralTools@1005 : Codeunit 5465;
       RecRef@1003 : RecordRef;
@@ -48,8 +47,7 @@
 
       ProcessComplexTypes(
         Item,
-        BaseUnitOfMeasureJSON,
-        ItemCategoryJSON
+        BaseUnitOfMeasureJSON
         );
 
       RecRef.GETTABLE(Item);
@@ -59,31 +57,9 @@
       Item.MODIFY(TRUE);
     END;
 
-    PROCEDURE ProcessComplexTypes@8(VAR Item@1000 : Record 27;BaseUOMJSON@1003 : Text;ItemCategoryJSON@1005 : Text);
+    PROCEDURE ProcessComplexTypes@8(VAR Item@1000 : Record 27;BaseUOMJSON@1001 : Text);
     BEGIN
       UpdateUnitOfMeasure(BaseUOMJSON,Item.FIELDNO("Base Unit of Measure"),Item);
-      UpdateItemCategory(ItemCategoryJSON,Item);
-    END;
-
-    [External]
-    PROCEDURE ItemCategoryToJSON@1(ItemCategoryCode@1000 : Code[20]) : Text;
-    VAR
-      ItemCategory@1001 : Record 5722;
-      JSONManagement@1002 : Codeunit 5459;
-      JsonObject@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
-    BEGIN
-      IF ItemCategoryCode = '' THEN
-        EXIT('');
-
-      IF NOT ItemCategory.GET(ItemCategoryCode) THEN
-        EXIT('');
-
-      JSONManagement.InitializeEmptyObject;
-      JSONManagement.GetJSONObject(JsonObject);
-      JSONManagement.AddJPropertyToJObject(JsonObject,ItemCategoryComplexTypeCategoryId,ItemCategory.Code);
-      JSONManagement.AddJPropertyToJObject(JsonObject,ItemCategoryComplexTypeDescription,ItemCategory.Description);
-
-      EXIT(JSONManagement.WriteObjectToString);
     END;
 
     PROCEDURE ItemUnitOfMeasureToJSON@7(VAR Item@1000 : Record 27;UnitOfMeasureCode@1001 : Code[10]) : Text;
@@ -320,75 +296,12 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE UpdateItemCategory@29(ItemCategoryJSONString@1001 : Text;VAR Item@1002 : Record 27);
-    VAR
-      ItemCategory@1008 : Record 5722;
-      PreviousItemCategoryJSONString@1000 : Text;
-    BEGIN
-      IF ItemCategoryJSONString = '' THEN
-        EXIT;
-
-      IF ItemCategoryJSONString = 'null' THEN BEGIN
-        Item.VALIDATE("Item Category Code",'');
-        EXIT;
-      END;
-
-      PreviousItemCategoryJSONString := ItemCategoryToJSON(Item."Item Category Code");
-      IF ItemCategoryJSONString = PreviousItemCategoryJSONString THEN
-        EXIT;
-
-      UpdateOrCreateItemCategory(ItemCategoryJSONString,ItemCategory);
-
-      IF Item."Item Category Code" <> ItemCategory.Code THEN
-        Item.VALIDATE("Item Category Code",ItemCategory.Code);
-    END;
-
-    LOCAL PROCEDURE UpdateOrCreateItemCategory@31(ItemCategoryJSONString@1001 : Text;VAR ItemCategory@1002 : Record 5722);
-    VAR
-      TempItemCategory@1009 : TEMPORARY Record 5722;
-    BEGIN
-      ParseJSONToItemCategory(ItemCategoryJSONString,TempItemCategory);
-
-      IF TempItemCategory.Code = '' THEN
-        EXIT;
-
-      IF NOT ItemCategory.GET(TempItemCategory.Code) THEN BEGIN
-        ItemCategory.TRANSFERFIELDS(TempItemCategory,TRUE);
-        ItemCategory.INSERT(TRUE);
-        EXIT;
-      END;
-
-      IF ItemCategory.Description = TempItemCategory.Description THEN
-        EXIT;
-
-      ItemCategory.VALIDATE(Description,TempItemCategory.Description);
-      ItemCategory.MODIFY(TRUE);
-    END;
-
-    LOCAL PROCEDURE ParseJSONToItemCategory@44(ItemCategoryJSONString@1006 : Text;VAR TempItemCategory@1005 : TEMPORARY Record 5722);
-    VAR
-      GraphMgtGeneralTools@1000 : Codeunit 5465;
-      JSONManagement@1004 : Codeunit 5459;
-      JsonObject@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
-      CategoryCode@1002 : Text;
-    BEGIN
-      JSONManagement.InitializeObject(ItemCategoryJSONString);
-      JSONManagement.GetJSONObject(JsonObject);
-      TempItemCategory.INIT;
-      GraphMgtGeneralTools.GetMandatoryStringPropertyFromJObject(JsonObject,ItemCategoryComplexTypeCategoryId,CategoryCode);
-      TempItemCategory.Code := COPYSTR(CategoryCode,1,MAXSTRLEN(TempItemCategory.Code));
-      JSONManagement.GetStringPropertyValueFromJObjectByName(
-        JsonObject,ItemCategoryComplexTypeDescription,TempItemCategory.Description);
-    END;
-
-    [Internal]
     PROCEDURE WriteItemEDMComplexTypes@3();
     VAR
       GraphMgtGeneralTools@1000 : Codeunit 5465;
     BEGIN
       GraphMgtGeneralTools.InsertOrUpdateODataType('ITEM-UOM',ItemUOMDescriptionTxt,GetItemUOMEDM('ITEM-UOM-CONVERSION'));
       GraphMgtGeneralTools.InsertOrUpdateODataType('ITEM-UOM-CONVERSION',ItemUOMConversionsDescriptionTxt,GetItemUOMConversionEDM);
-      GraphMgtGeneralTools.InsertOrUpdateODataType('ITEM-CATEGORY',ItemCategoryDescriptionTxt,GetItemCategoryEDM);
     END;
 
     LOCAL PROCEDURE GetItemUOMEDM@4(UOMConversionDefinitionCode@1000 : Code[50]) : Text;
@@ -396,7 +309,7 @@
       DummyUnitOfMeasure@1001 : Record 204;
     BEGIN
       EXIT(
-        '<ComplexType Name="UnitOfMeasure">' +
+        '<ComplexType Name="unitOfMeasureType">' +
         STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2" />',
           UOMComplexTypeUnitCode,MAXSTRLEN(DummyUnitOfMeasure.Code)) +
         STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2" />',
@@ -413,26 +326,12 @@
       DummyItem@1000 : Record 27;
     BEGIN
       EXIT(
-        '<ComplexType Name="ItemUnitOfMeasureConversion">' +
+        '<ComplexType Name="itemUnitOfMeasureConversionType">' +
         STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2" />',
           UOMConversionComplexTypeToUnitOfMeasure,MAXSTRLEN(DummyItem."Base Unit of Measure")) +
         STRSUBSTNO('<Property Name="%1" Type="Edm.Decimal" Nullable="true" />',
           UOMConversionComplexTypeFromToConversionRate) +
         '</ComplexType>');
-    END;
-
-    LOCAL PROCEDURE GetItemCategoryEDM@20() : Text;
-    VAR
-      DummyItemCategory@1000 : Record 5722;
-    BEGIN
-      EXIT(
-        '<ComplexType Name="ItemCategory">' +
-        STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2" />',
-          ItemCategoryComplexTypeCategoryId,MAXSTRLEN(DummyItemCategory.Code)) +
-        STRSUBSTNO('<Property Name="%1" Type="Edm.String" Nullable="true" MaxLength="%2" />',
-          ItemCategoryComplexTypeDescription,MAXSTRLEN(DummyItemCategory.Description)) +
-        '</ComplexType>'
-        );
     END;
 
     LOCAL PROCEDURE EnableItemODataWebService@34();
@@ -456,17 +355,6 @@
         Item."Last DateTime Modified" := DateFilterCalc.ConvertToUtcDateTime(CombinedDateTime);
         Item.MODIFY;
       UNTIL Item.NEXT = 0;
-    END;
-
-    PROCEDURE ItemCategoryComplexTypeCategoryId@39() : Text;
-    BEGIN
-      EXIT('categoryId');
-    END;
-
-    [External]
-    PROCEDURE ItemCategoryComplexTypeDescription@40() : Text;
-    BEGIN
-      EXIT('description');
     END;
 
     LOCAL PROCEDURE RegisterFieldSet@12(VAR TempFieldSet@1001 : TEMPORARY Record 2000000041;FieldNo@1000 : Integer);
@@ -548,18 +436,39 @@
       UpdateIds;
     END;
 
+    [EventSubscriber(Codeunit,5150,OnUpdateRelatedRecordIdFields)]
+    LOCAL PROCEDURE HandleUpdateRelatedRecordIdFields@17(VAR RecRef@1000 : RecordRef);
+    VAR
+      Item@1001 : Record 27;
+      TempField@1004 : TEMPORARY Record 2000000041;
+      GraphMgtGeneralTools@1002 : Codeunit 5465;
+      UpdatedRecRef@1003 : RecordRef;
+    BEGIN
+      IF NOT (RecRef.NUMBER = DATABASE::Item) THEN
+        EXIT;
+
+      IF RecRef.ISTEMPORARY THEN
+        EXIT;
+
+      RecRef.SETTABLE(Item);
+      Item.UpdateReferencedIds;
+
+      UpdatedRecRef.GETTABLE(Item);
+      Item.GetReferencedIds(TempField);
+      GraphMgtGeneralTools.TransferRelatedRecordIntegrationIDs(RecRef,UpdatedRecRef,TempField);
+    END;
+
     PROCEDURE UpdateIds@24();
     VAR
       Item@1000 : Record 27;
     BEGIN
-      WITH Item DO BEGIN
-        IF FINDSET THEN
-          REPEAT
-            UpdateUnitOfMeasureId;
-            UpdateTaxGroupId;
-            MODIFY(FALSE);
-          UNTIL NEXT = 0;
-      END;
+      IF NOT Item.FINDSET(TRUE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        Item.UpdateReferencedIds;
+        Item.MODIFY(FALSE);
+      UNTIL Item.NEXT = 0;
     END;
 
     BEGIN

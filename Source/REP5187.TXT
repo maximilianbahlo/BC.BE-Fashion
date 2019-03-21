@@ -2,15 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Dublettensuchtexte erstellen;
-               ENU=Generate Dupl. Search String];
+    CaptionML=[DEU=Duplikatsuchzeichenfolge generieren;
+               ENU=Generate Duplicate Search String];
+    ApplicationArea=#RelationshipMgmt;
     ProcessingOnly=Yes;
+    UsageCategory=Tasks;
   }
   DATASET
   {

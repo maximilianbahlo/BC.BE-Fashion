@@ -2,13 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     TableNo=5520;
+    Permissions=TableData 5405=r,
+                TableData 5407=r,
+                TableData 5410=r,
+                TableData 5900=r;
     OnRun=BEGIN
             DELETEALL;
             SalesLine.SETFILTER("Document Type",'%1|%2',SalesLine."Document Type"::Order,SalesLine."Document Type"::"Return Order");
@@ -166,7 +170,9 @@
     LOCAL PROCEDURE GetSalesLineNeededQty@1(SalesLine@1000 : Record 37) : Decimal;
     BEGIN
       WITH SalesLine DO BEGIN
-        IF Planned OR ("No." = '') OR (Type <> Type::Item) OR "Drop Shipment" OR "Special Order" OR IsServiceItem THEN
+        IF Planned OR ("No." = '') OR (Type <> Type::Item) OR "Drop Shipment" OR "Special Order" OR
+           IsNonInventoriableItem
+        THEN
           EXIT(0);
 
         CALCFIELDS("Reserved Qty. (Base)");
@@ -210,7 +216,7 @@
     LOCAL PROCEDURE GetJobPlanningLineNeededQty@22(JobPlanningLine@1000 : Record 1003) : Decimal;
     BEGIN
       WITH JobPlanningLine DO BEGIN
-        IF Planned OR ("No." = '') OR (Type <> Type::Item) OR IsServiceItem THEN
+        IF Planned OR ("No." = '') OR (Type <> Type::Item) OR IsNonInventoriableItem THEN
           EXIT(0);
 
         CALCFIELDS("Reserved Qty. (Base)");

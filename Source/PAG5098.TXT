@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -32,8 +32,6 @@
            END;
 
     OnAfterGetRecord=BEGIN
-                       ContactCompanyNameHideValue := FALSE;
-                       ContactNameHideValue := FALSE;
                        SwitchCardControls;
                        IF "No." <> "Organizer To-do No." THEN
                          CurrPage.EDITABLE := FALSE
@@ -42,8 +40,6 @@
                        SetRecurringEditable;
                        EnableFields;
                        ContactNoOnFormat(FORMAT("Contact No."));
-                       ContactNameOnFormat;
-                       ContactCompanyNameOnFormat;
                      END;
 
     OnModifyRecord=BEGIN
@@ -72,7 +68,7 @@
                                  ENU=Co&mment];
                       ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
                                  ENU=View or add comments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(To-do),
                                   No.=FIELD(Organizer To-do No.),
@@ -84,7 +80,7 @@
                                  ENU=Interaction Log E&ntries];
                       ToolTipML=[DEU=Zeigt Aktivitätenprotokollposten für die Aufgabe an.;
                                  ENU=View interaction log entries for the task.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5076;
                       RunPageView=SORTING(To-do No.);
                       RunPageLink=To-do No.=FIELD(Organizer To-do No.);
@@ -94,7 +90,7 @@
                                  ENU=Postponed &Interactions];
                       ToolTipML=[DEU=Zeigt zurückgestellte Aktivitäten für die Aufgabe an.;
                                  ENU=View postponed interactions for the task.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5082;
                       RunPageView=SORTING(To-do No.);
                       RunPageLink=To-do No.=FIELD(Organizer To-do No.);
@@ -104,7 +100,7 @@
                                  ENU=A&ttendee Scheduling];
                       ToolTipML=[DEU=Zeigt den Status einer geplanten Besprechung an.;
                                  ENU=View the status of a scheduled meeting.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       Image=ProfileCalender;
                       OnAction=BEGIN
                                  IF Type <> Type::Meeting THEN
@@ -138,7 +134,7 @@
                                  ENU=Make &Phone Call];
                       ToolTipML=[DEU=Ruft den ausgewählten Kontakt an.;
                                  ENU=Call the selected contact.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       Image=Calls;
                       OnAction=VAR
                                  TempSegmentLine@1001 : TEMPORARY Record 5077;
@@ -273,16 +269,14 @@
                            ENU=Specifies the name of the contact to which this task has been assigned.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Contact Name";
-                Editable=FALSE;
-                HideValue=ContactNameHideValue }
+                Editable=FALSE }
 
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Unternehmens an, für das der Kontakt arbeitet, auf den sich die Aufgabe bezieht.;
                            ENU=Specifies the name of the company for which the contact involved in the task works.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Contact Company Name";
-                Editable=FALSE;
-                HideValue=ContactCompanyNameHideValue }
+                Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Teams an, dem die Aufgabe zugewiesen ist.;
@@ -504,8 +498,6 @@
       MakePhoneCallIsNotAvailableErr@1007 : TextConst 'DEU=Für diese Aufgabe kann nur innerhalb des Teilnehmerplanungsfensters eine Telefonverbindung hergestellt werden.;ENU=The Make Phone Call function for this task is available only in the Attendee Scheduling window.';
       MustAssignContactErr@1008 : TextConst 'DEU=Sie müssen dieser Aufgabe einen Kontakt zuweisen, bevor Sie eine Telefonverbindung herstellen können.;ENU=You must assign a contact to this task before you can use the Make Phone Call function.';
       MultipleTxt@1009 : TextConst 'DEU=(Mehrere);ENU=(Multiple)';
-      ContactNameHideValue@19061599 : Boolean INDATASET;
-      ContactCompanyNameHideValue@19040407 : Boolean INDATASET;
       ContactNoEditable@19030566 : Boolean INDATASET;
       RecurringDateIntervalEditable@19051941 : Boolean INDATASET;
       CalcDueDateFromEditable@19052355 : Boolean INDATASET;
@@ -634,18 +626,6 @@
     BEGIN
       IF Type = Type::Meeting THEN
         Text := MultipleTxt;
-    END;
-
-    LOCAL PROCEDURE ContactNameOnFormat@19032823();
-    BEGIN
-      IF Type = Type::Meeting THEN
-        ContactNameHideValue := TRUE;
-    END;
-
-    LOCAL PROCEDURE ContactCompanyNameOnFormat@19053256();
-    BEGIN
-      IF Type = Type::Meeting THEN
-        ContactCompanyNameHideValue := TRUE;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -127,6 +127,7 @@
       ContBusRel@1008 : Record 5054;
       ValueEntry@1009 : Record 5802;
       ProfileQuestionnaireLine@1010 : Record 5088;
+      Filters@1011 : Text[250];
     BEGIN
       CASE TableNo OF
         DATABASE::Contact:
@@ -178,6 +179,14 @@
             EXIT(ValueEntry.GETFILTERS);
           END;
       END;
+
+      OnAfterSegCriteriaFilter(TableNo,View,Filters);
+      EXIT(Filters);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSegCriteriaFilter@7(TableNo@1001 : Integer;View@1000 : Text[250];VAR Filters@1002 : Text[250]);
+    BEGIN
     END;
 
     BEGIN

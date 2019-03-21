@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,23 @@
   }
   CODE
   {
+
+    PROCEDURE RefreshRecords@1();
+    VAR
+      PaymentMethod@1000 : Record 289;
+      PreviousPaymentMethodCode@1001 : Code[10];
+    BEGIN
+      PreviousPaymentMethodCode := Code;
+      DELETEALL;
+      PaymentMethod.SETRANGE("Use for Invoicing",TRUE);
+      IF PaymentMethod.FINDSET THEN
+        REPEAT
+          Code := PaymentMethod.Code;
+          Description := PaymentMethod.GetDescriptionInCurrentLanguage;
+          IF INSERT THEN;
+        UNTIL PaymentMethod.NEXT = 0;
+      IF GET(PreviousPaymentMethodCode) THEN;
+    END;
 
     BEGIN
     END.

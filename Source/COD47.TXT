@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -249,6 +249,16 @@
       StringToRemove := DELCHR(StringToModify,'=','0123456789');
       FinalString := GetPaddedString(DELCHR(StringToModify,'=',StringToRemove),PadLength,PadCharacter,Justification);
       EXIT(FinalString);
+    END;
+
+    [External]
+    PROCEDURE RemoveNonAlphaNumericCharacters@19(InputString@1000 : Text) : Text;
+    VAR
+      TextManagement@1001 : Codeunit 41;
+      OutputString@1002 : Text;
+    BEGIN
+      IF TextManagement.ReplaceRegex(InputString,'\W|_','',OutputString) THEN
+        EXIT(OutputString);
     END;
 
     BEGIN

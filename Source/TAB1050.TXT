@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                                                    MaxValue=100 }
     { 8   ;   ;Min. Additional Fee Amount;Decimal ;OnValidate=BEGIN
                                                                 IF ("Max. Additional Fee Amount" > 0) AND ("Min. Additional Fee Amount" > "Max. Additional Fee Amount") THEN
-                                                                  ERROR(STRSUBSTNO(InvalidMaxAddFeeErr,FIELDCAPTION("Min. Additional Fee Amount"),FIELDCAPTION("Max. Additional Fee Amount")));
+                                                                  ERROR(InvalidMaxAddFeeErr,FIELDCAPTION("Min. Additional Fee Amount"),FIELDCAPTION("Max. Additional Fee Amount"));
                                                               END;
 
                                                    CaptionML=[DEU=Betrag minimale zusätzliche Gebühr;
@@ -48,7 +48,7 @@
                                                    MinValue=0 }
     { 9   ;   ;Max. Additional Fee Amount;Decimal ;OnValidate=BEGIN
                                                                 IF ("Max. Additional Fee Amount" > 0) AND ("Min. Additional Fee Amount" > "Max. Additional Fee Amount") THEN
-                                                                  ERROR(STRSUBSTNO(InvalidMaxAddFeeErr,FIELDCAPTION("Min. Additional Fee Amount"),FIELDCAPTION("Max. Additional Fee Amount")));
+                                                                  ERROR(InvalidMaxAddFeeErr,FIELDCAPTION("Min. Additional Fee Amount"),FIELDCAPTION("Max. Additional Fee Amount"));
                                                               END;
 
                                                    CaptionML=[DEU=Betrag maximale zusätzliche Gebühr;
@@ -129,7 +129,6 @@
       EXIT(AdditionalFee);
     END;
 
-    [Internal]
     PROCEDURE GetAdditionalFeeFromSetup@5(ReminderLevel@1001 : Record 293;RemAmount@1002 : Decimal;CurrencyCode@1003 : Code[10];ChargePerLine@1004 : Boolean;AddFeeCalcType@1000 : Option;PostingDate@1008 : Date) : Decimal;
     VAR
       AdditionalFeeSetup@1010 : Record 1050;

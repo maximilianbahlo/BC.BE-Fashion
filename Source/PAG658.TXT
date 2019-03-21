@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Genehmigungsposten;
                ENU=Approval Entries];
+    ApplicationArea=#Suite;
     SourceTable=Table454;
     SourceTableView=SORTING(Record ID to Approve,Workflow Step Instance ID,Sequence No.)
                     ORDER(Ascending);
     PageType=List;
+    UsageCategory=Lists;
     OnOpenPage=BEGIN
                  IF Usersetup.GET(USERID) THEN
                    SETCURRENTKEY("Table ID","Document Type","Document No.");
@@ -149,7 +151,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Tabelle an, in der der zu genehmigende Datensatz gespeichert ist.;
                            ENU=Specifies the ID of the table where the record that is subject to approval is stored.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 
@@ -168,14 +170,14 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt ist die Art des Belegs an, für den ein Genehmigungsposten erstellt wurde. Genehmigungsposten können für die folgenden sechs unterschiedlichen Arten von Verkaufs- oder Einkaufsbelegen erstellt werden:;
                            ENU=Specifies the type of document that an approval entry has been created for. Approval entries can be created for six different types of sales or purchase documents:];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Document Type";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Belegnummer fest, die aus dem entsprechenden Verkaufs- oder Einkaufsbeleg (zum Beispiel eine Bestellung oder ein Verkaufsangebot) kopiert wird.;
                            ENU=Specifies the document number copied from the relevant sales or purchase document, such as a purchase order or a sales quote.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Dimensionen - Total;
                ENU=Dimensions - Total];
+    ApplicationArea=#Dimensions;
     OnPreReport=VAR
                   AccSchedName@1000 : Record 84;
                   SelectedDim@1001 : Record 369;
@@ -69,6 +70,7 @@
                   InitAccSchedLine;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -760,7 +762,7 @@
                              ENU=Include Dimensions];
                   ToolTipML=[DEU=Gibt ein Feld an, das automatisch ausgefüllt wird, wenn Sie das Feld "Analyseansichtscode" auswählen.;
                              ENU=Specifies a field that is automatically filled in, when you select the Analysis View Code field.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -803,9 +805,9 @@
                   ApplicationArea=#Suite;
                   SourceExpr=DateFilter;
                   OnValidate=VAR
-                               ApplicationManagement@1001 : Codeunit 1;
+                               TextManagement@1000 : Codeunit 41;
                              BEGIN
-                               IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                               TextManagement.MakeDateFilter(DateFilter);
                                TempGLAcc.SETFILTER("Date Filter",DateFilter);
                                DateFilter := TempGLAcc.GETFILTER("Date Filter");
                              END;
@@ -828,7 +830,7 @@
                              ENU=Cash Flow Forecast No.];
                   ToolTipML=[DEU="Gibt die Cashflowplanungsanzahl an, auf der der Bericht basiert, wenn Sie den Analyseansichtscode für Cashflow eingegeben haben. ";
                              ENU="Specifies the cash flow forecast number that the report is based on, when you have entered the Analysis View Code for cash flow. "];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=CashFlowForecastNo;
                   TableRelation="Cash Flow Forecast";
                   Editable=CashFlowEditable }
@@ -839,7 +841,7 @@
                              ENU=Print Empty Lines];
                   ToolTipML=[DEU=Gibt an, ob Dimensionen oder Dimensionswerte mit einem Nullsaldo in den Bericht einbezogen werden sollen.;
                              ENU=Specifies if you want the report to include dimensions and dimension values that have a balance equal to zero.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=PrintEmptyLines;
                   MultiLine=Yes }
 
@@ -849,7 +851,7 @@
                              ENU=Show Amounts in Add. Reporting Currency];
                   ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
                              ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
 

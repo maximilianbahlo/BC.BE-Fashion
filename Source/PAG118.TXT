@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Finanzbuchhaltung Einrichtung;
                ENU=General Ledger Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table98;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Allgemein,Buchung,MwSt.,Bank,Buch.-Blattvorlagen;
                                 ENU=New,Process,Report,General,Posting,VAT,Bank,Journal Templates];
     OnOpenPage=BEGIN
@@ -40,7 +42,7 @@
                                  ENU=Change Global Dimensions];
                       ToolTipML=[DEU=Ändern Sie eine oder beide der globalen Dimensionen.;
                                  ENU=Change one or both of the global dimensions.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 577;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -80,7 +82,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Richtet Dimensionen ein, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=Set up dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 536;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -102,7 +104,7 @@
                                  ENU=Cash Flow Setup];
                       ToolTipML=[DEU=Richten Sie die Konten ein, in denen Cashflow-Zahlen für Verkäufe, Einkäufe und Anlagenbuchungen gespeichert werden.;
                                  ENU=Set up the accounts where cash flow figures for sales, purchase, and fixed-asset transactions are stored.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 846;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -246,7 +248,7 @@
                                  ENU=Intrastat Templates];
                       ToolTipML=[DEU=Legen Sie fest, wie Buch.-Blätter für Intrastat-Berichte eingerichtet und nachverfolgt werden sollen.;
                                  ENU=Define how you want to set up and keep track of journals to report Intrastat.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 325;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -417,6 +419,12 @@
                 SourceExpr="Max. VAT Difference Allowed";
                 Importance=Additional }
 
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Name eines Belegs geändert wird, sodass das Wort "Steuerrechnung" enthalten ist, wenn der Betrag auf einer Verkaufsrechnung oder einer Servicerechnung den Grenzwert überschreitet, da dies von den Steuerbehörden so gefordert wird.;
+                           ENU=Specifies that if the amount on a sales invoice or a service invoice exceeds the threshold, then the name of the document is changed to include the words "Tax Invoice", as required by the tax authorities.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tax Invoice Renaming Threshold" }
+
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Anwendung die MwSt. bei der Berechnung für die Landeswährung rundet.;
                            ENU=Specifies how the program will round VAT when calculated for the local currency.];
@@ -470,68 +478,68 @@
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Importance=Additional }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Importance=Additional }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 3 an.;
                            ENU=Specifies the code for Shortcut Dimension 3.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 3 Code";
                 Importance=Additional }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 4 an.;
                            ENU=Specifies the code for Shortcut Dimension 4.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 4 Code";
                 Importance=Additional }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 5 an.;
                            ENU=Specifies the code for Shortcut Dimension 5.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 5 Code";
                 Importance=Additional }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 6 an.;
                            ENU=Specifies the code for Shortcut Dimension 6.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 6 Code";
                 Importance=Additional }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 7 an.;
                            ENU=Specifies the code for Shortcut Dimension 7.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 7 Code";
                 Importance=Additional }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 8 an.;
                            ENU=Specifies the code for Shortcut Dimension 8.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 8 Code";
                 Importance=Additional }
 
@@ -554,7 +562,7 @@
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Kontenschemaname zum Generieren des Berichts "Cashflowauszug" verwendet wird.;
                            ENU=Specifies which account schedule name is used to generate the Cash Flow Statement report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Acc. Sched. for Cash Flow Stmt" }
 
     { 54  ;2   ;Field     ;
@@ -566,7 +574,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Währung an, die im Anwendungsbereich "Finanzbuchhaltung" als zusätzliche Berichtswährung verwendet wird.;
                            ENU=Specifies the currency that will be used as an additional reporting currency in the general ledger application area.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Additional Reporting Currency";
                 OnValidate=VAR
                              Confirmed@1001 : Boolean;
@@ -585,7 +593,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Konten für MwSt.-Buchung in der Tabelle "MwSt.-Buchungsmatrix Einr." bei Kursschwankungen angepasst werden.;
                            ENU=Specifies how the accounts set up for VAT posting in the VAT Posting Setup table will be adjusted for exchange rate fluctuations.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="VAT Exchange Rate Adjustment" }
 
     { 1904409301;1;Group  ;
@@ -656,7 +664,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Format der Lohntransaktionsdatei an, die in das Fenster "Fibu Buch.-Blatt" importiert werden kann.;
                            ENU=Specifies the format of the payroll transaction file that can be imported into the General Journal window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Payroll Trans. Import Format";
                 Visible=FALSE }
 

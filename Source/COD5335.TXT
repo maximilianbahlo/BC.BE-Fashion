@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -75,7 +75,6 @@
         JobState := JobState::Created;
     END;
 
-    [Internal]
     PROCEDURE Synchronize@41(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1005 : RecordRef;ForceModify@1004 : Boolean;IgnoreSynchOnlyCoupledRecords@1001 : Boolean) : Boolean;
     VAR
       IntegrationRecordSynch@1006 : Codeunit 5336;
@@ -320,6 +319,7 @@
       WITH IntegrationFieldMapping DO BEGIN
         SETRANGE("Integration Table Mapping Name",IntegrationTableMapping.Name);
         SETFILTER(Direction,'%1|%2',SynchDirection,Direction::Bidirectional);
+        SETFILTER(Status,'<>%1',Status::Disabled);
         IF ISEMPTY THEN
           ERROR(
             IntegrationTableMappingHasNoMappedFieldsErr,TABLECAPTION,
@@ -332,6 +332,7 @@
           TempIntegrationFieldMapping."No." := "No.";
           TempIntegrationFieldMapping."Integration Table Mapping Name" := "Integration Table Mapping Name";
           TempIntegrationFieldMapping."Constant Value" := "Constant Value";
+          TempIntegrationFieldMapping."Not Null" := "Not Null";
           IF SynchDirection = IntegrationTableMapping.Direction::ToIntegrationTable THEN BEGIN
             TempIntegrationFieldMapping."Source Field No." := "Field No.";
             TempIntegrationFieldMapping."Destination Field No." := "Integration Table Field No.";
@@ -346,22 +347,21 @@
       END;
     END;
 
-    PROCEDURE LogSynchError@30(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;ErrorMessage@1002 : Text);
+    PROCEDURE LogSynchError@30(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;ErrorMessage@1002 : Text) : GUID;
     VAR
       IntegrationSynchJobErrors@1003 : Record 5339;
-      DummyEmptyRecordID@1004 : RecordID;
+      SourceRecordID@1005 : RecordID;
+      DestinationRecordID@1006 : RecordID;
     BEGIN
       IncrementSynchJobCounters(SynchActionType::Fail);
-      IF DestinationRecordRef.NUMBER = 0 THEN
-        IntegrationSynchJobErrors.LogSynchError(
-          CurrentIntegrationSynchJob.ID,SourceRecordRef.RECORDID,DummyEmptyRecordID,ErrorMessage)
-      ELSE BEGIN
-        IntegrationSynchJobErrors.LogSynchError(
-          CurrentIntegrationSynchJob.ID,SourceRecordRef.RECORDID,DestinationRecordRef.RECORDID,ErrorMessage);
+      IF DestinationRecordRef.NUMBER <> 0 THEN
+        DestinationRecordID := DestinationRecordRef.RECORDID;
+      IF SourceRecordRef.NUMBER <> 0 THEN
+        SourceRecordID := SourceRecordRef.RECORDID;
 
-        // Close destination - it is in error state and can no longer be used.
-        DestinationRecordRef.CLOSE;
-      END;
+      IntegrationSynchJobErrors.LogSynchError(
+        CurrentIntegrationSynchJob.ID,SourceRecordID,DestinationRecordID,ErrorMessage);
+      EXIT(CurrentIntegrationSynchJob.ID);
     END;
 
     PROCEDURE IncrementSynchJobCounters@23(SynchAction@1000 : Option);

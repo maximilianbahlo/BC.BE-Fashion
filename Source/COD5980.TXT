@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,6 @@
       PreviewMode@1019 : Boolean;
       NotSupportedDocumentTypeErr@1026 : TextConst '@@@="%1=Document Type e.g. Invoice";DEU=Der Belegtyp %1 wird nicht unterstützt.;ENU=Document type %1 is not supported.';
 
-    [Internal]
     PROCEDURE PostWithLines@9(VAR PassedServHeader@1003 : Record 5900;VAR PassedServLine@1011 : Record 5902;VAR PassedShip@1002 : Boolean;VAR PassedConsume@1001 : Boolean;VAR PassedInvoice@1000 : Boolean);
     VAR
       ServiceHeader@1012 : Record 5900;
@@ -78,6 +77,9 @@
       GenJnlPostPreview@1019 : Codeunit 19;
       ServDocNo@1015 : Code[20];
       ServDocType@1014 : Integer;
+      ServInvoiceNo@1020 : Code[20];
+      ServCrMemoNo@1021 : Code[20];
+      ServShipmentNo@1022 : Code[20];
     BEGIN
       OnBeforePostWithLines(PassedServHeader,PassedServLine,PassedShip,PassedConsume,PassedInvoice);
 
@@ -85,7 +87,7 @@
 
       CLEAR(ServDocumentsMgt);
       IF PostingDateExists AND (ReplacePostingDate OR (ServiceHeader."Posting Date" = 0D)) THEN BEGIN
-        ServiceHeader."Posting Date" := PostingDate;
+        ServiceHeader.VALIDATE("Posting Date",PostingDate);
         ServiceHeader.VALIDATE("Currency Code");
       END;
       IF PostingDateExists AND (ReplaceDocumentDate OR (ServiceHeader."Document Date" = 0D)) THEN
@@ -119,14 +121,14 @@
         // create posted documents (both header and lines).
         WhseShip := FALSE;
         IF Ship THEN BEGIN
-          ServDocumentsMgt.PrepareShipmentHeader;
+          ServShipmentNo := ServDocumentsMgt.PrepareShipmentHeader;
           WhseShip := NOT TempWarehouseShipmentHeader.ISEMPTY;
         END;
         IF Invoice THEN
           IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN
-            ServDocumentsMgt.PrepareInvoiceHeader(Window)
+            ServInvoiceNo := ServDocumentsMgt.PrepareInvoiceHeader(Window)
           ELSE
-            ServDocumentsMgt.PrepareCrMemoHeader(Window);
+            ServCrMemoNo := ServDocumentsMgt.PrepareCrMemoHeader(Window);
 
         IF WhseShip THEN BEGIN
           WarehouseShipmentHeader.GET(TempWarehouseShipmentHeader."No.");
@@ -168,6 +170,9 @@
       IF WhseShip THEN
         WhseServiceRelease.Release(ServiceHeader);
       COMMIT;
+
+      OnAfterPostServiceDoc(ServiceHeader,ServShipmentNo,ServInvoiceNo,ServCrMemoNo);
+
       Window.CLOSE;
       UpdateAnalysisView.UpdateAll(0,TRUE);
       UpdateItemAnalysisView.UpdateAll(0,TRUE);
@@ -474,11 +479,10 @@
               PostedServiceDocumentVariant := ServiceCrMemoHeader;
             END;
           ELSE
-            ERROR(STRSUBSTNO(NotSupportedDocumentTypeErr,"Document Type"));
+            ERROR(NotSupportedDocumentTypeErr,"Document Type");
         END;
     END;
 
-    [Internal]
     PROCEDURE SendPostedDocumentRecord@223(ServiceHeader@1000 : Record 5900;VAR DocumentSendingProfile@1001 : Record 60);
     VAR
       ServiceInvHeader@1007 : Record 5992;
@@ -512,8 +516,13 @@
               ServiceCrMemoHeader.SendProfile(DocumentSendingProfile);
             END;
           ELSE
-            ERROR(STRSUBSTNO(NotSupportedDocumentTypeErr,"Document Type"));
+            ERROR(NotSupportedDocumentTypeErr,"Document Type");
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostServiceDoc@13(VAR ServiceHeader@1000 : Record 5900;ServShipmentNo@1001 : Code[20];ServInvoiceNo@1002 : Code[20];ServCrMemoNo@1003 : Code[20]);
+    BEGIN
     END;
 
     [Integration]

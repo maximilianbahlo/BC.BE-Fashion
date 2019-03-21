@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Lagerhaltungsdatenübersicht;
-               ENU=Stockkeeping Unit List];
+    CaptionML=[DEU=Lagerhaltungsdaten;
+               ENU=Stockkeeping Units];
+    ApplicationArea=#Warehouse;
     SourceTable=Table5700;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Stockkeeping Unit Card;
     ActionList=ACTIONS
     {
@@ -54,7 +56,7 @@
                                  ENU=&Units of Measure];
                       ToolTipML=[DEU=Richtet die verschiedenen Einheiten ein, in denen der Artikel gehandelt werden kann, wie Stück, Karton oder Stunde.;
                                  ENU=Set up the different units that the item can be traded in, such as piece, box, or hour.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 5404;
                       RunPageLink=Item No.=FIELD(Item No.);
                       Image=UnitOfMeasure }
@@ -63,7 +65,7 @@
                                  ENU=Va&riants];
                       ToolTipML=[DEU=Zeigt an, wie sich die Lagerebene eines Artikels im Zeitverlauf je nach ausgewählter Variante entwickelt.;
                                  ENU=View how the inventory level of an item will develop over time according to the variant that you select.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 5401;
                       RunPageLink=Item No.=FIELD(Item No.);
                       Image=ItemVariant }
@@ -73,7 +75,7 @@
                                  ENU=Translations];
                       ToolTipML=[DEU=Zeigt übersetzte Artikelbeschreibungen an oder bearbeitet sie. Übersetzte Artikelbeschreibungen werden automatisch gemäß dem Sprachcode in Belege eingefügt.;
                                  ENU=View or edit translated item descriptions. Translated item descriptions are automatically inserted on documents according to the language code.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 35;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(FILTER(Variant Code));
@@ -83,7 +85,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Item),
                                   No.=FIELD(Item No.);
@@ -93,7 +95,7 @@
                                  ENU=E&xtended Texts];
                       ToolTipML=[DEU=Wählt einen zusätzlichen Text für die Beschreibung des Artikels aus oder verfasst diesen. Erweiterter Text kann unter dem Feld "Beschreibung" in Belegzeilen für den Artikel eingefügt werden.;
                                  ENU=Select or set up additional text for the description of the item. Extended text can be inserted under the Description field on document lines for the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 391;
                       RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
                       RunPageLink=Table Name=CONST(Item),
@@ -112,7 +114,7 @@
                                  ENU=Entry Statistics];
                       ToolTipML=[DEU=Zeigt Postenstatistiken für den Datensatz an.;
                                  ENU=View entry statistics for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 304;
                       RunPageLink=No.=FIELD(Item No.),
                                   Date Filter=FIELD(Date Filter),
@@ -127,7 +129,7 @@
                                  ENU=T&urnover];
                       ToolTipML=[DEU=Zeigt eine detaillierte Aufstellung des Artikelumsatzes nach Perioden an, nachdem Sie die gewünschten Filter für Lagerort und Variante festgelegt haben.;
                                  ENU=View a detailed account of item turnover by periods after you have set the relevant filters for location and variant.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 158;
                       RunPageLink=No.=FIELD(Item No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -146,7 +148,7 @@
                                  ENU=Event];
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=Event;
                       OnAction=VAR
                                  Item@1001 : Record 27;
@@ -166,7 +168,7 @@
                                  ENU=Period];
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 157;
                       RunPageLink=No.=FIELD(Item No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -180,7 +182,7 @@
                                  ENU=Bill of Material];
                       ToolTipML=[DEU=Zeigen Sie an, wie viele Einheiten eines übergeordneten Elements sich auf Basis der Verfügbarkeit der untergeordneten Elemente in den zugrunde liegenden Zeilen herstellen lassen. Verwenden Sie das Fenster, um festzustellen, ob Sie einen Verkaufsauftrag für einen Artikel an einem bestimmten Datum anhand seiner aktuellen Verfügbarkeit und der Menge, die von den Komponenten geliefert werden kann, erfüllen können. Sie können das Fenster auch verwenden, um Engpässe in verknüpften Stücklisten zu identifizieren.;
                                  ENU=View how many units of a parent you can make based on the availability of child items on underlying lines. Use the window to find out whether you can fulfill a sales order for an item on a specified date by looking at its current availability and the quantities that can be supplied by its components. You can also use the window to identify bottlenecks in related BOMs.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=BOM;
                       OnAction=VAR
                                  Item@1001 : Record 27;
@@ -196,7 +198,7 @@
                                  ENU=Timeline];
                       ToolTipML=[DEU=Ruft eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge ab. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
                                  ENU=Get a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=Timeline;
                       OnAction=BEGIN
                                  ShowTimeline(Rec);
@@ -207,7 +209,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5704;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -243,7 +245,7 @@
                                  ENU=Ledger E&ntries];
                       ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
                                  ENU=View the history of transactions that have been posted for the selected record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 38;
                       RunPageView=SORTING(Item No.,Open,Variant Code);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -255,7 +257,7 @@
                                  ENU=&Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für alle manuell oder automatisch durchgeführten Reservierungen an.;
                                  ENU=View all reservations that are made for the item, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       RunObject=Page 497;
                       RunPageView=SORTING(Item No.,Variant Code,Location Code,Reservation Status);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -280,7 +282,7 @@
                                  ENU=&Value Entries];
                       ToolTipML=[DEU=Zeigt die Historie der gebuchten Beträge an, die den Wert des Artikels beeinflussen. Wertposten werden für jede Transaktionen des Artikels erstellt.;
                                  ENU=View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 5802;
                       RunPageView=SORTING(Item No.,Valuation Date,Location Code,Variant Code);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -311,7 +313,7 @@
                                  ENU=Inventory - List];
                       ToolTipML=[DEU=Zeigt eine Reihe von Informationen zum Artikel an, wie Name, Einheit, Buchungsgruppe, Regalnummer, Kred.-Artikelnummer, Beschaffungszeit, Minimalbestand und alternative Artikelnummer. Sie können zudem sehen, ob ein Artikel gesperrt ist.;
                                  ENU=View various information about the item, such as name, unit of measure, posting group, shelf number, vendor's item number, lead time calculation, minimum inventory, and alternate item number. You can also see if the item is blocked.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Report 701;
                       Promoted=Yes;
                       Image=Report;
@@ -321,7 +323,7 @@
                                  ENU=Inventory Availability];
                       ToolTipML=[DEU=Zeigt eine Zusammenfassung der historischen Lagertransaktionen mit ausgewählten Artikeln an, druckt oder speichert sie, um beispielsweise zu entscheiden, wann die Artikel gekauft werden sollen. Der Bericht gibt Folgendes an: Menge in Verkaufsaufträgen, Menge in Einkaufsbestellungen, Bestellrückstand bei Kreditoren, Minimalbestand und ob eine Wiederbestellung vorliegt.;
                                  ENU=View, print, or save a summary of historical inventory transactions with selected items, for example, to decide when to purchase the items. The report specifies quantity on sales order, quantity on purchase order, back orders from vendors, minimum inventory, and whether there are reorders.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Report 705;
                       Promoted=Yes;
                       Image=Report;
@@ -331,7 +333,7 @@
                                  ENU=Inventory - Availability Plan];
                       ToolTipML=[DEU=Zeigt eine Liste mit der Menge eines jeden Artikels in Debitorenaufträgen, Bestellungen und Umlagerungsaufträgen sowie die verfügbare Menge im Lagerbestand an. Die Liste ist in Spalten unterteilt, die sechs Perioden mit dem jeweiligen Start- und Enddatum sowie die Zeiträume vor und nach diesen Perioden abdecken. Es empfiehlt sich, diese Liste bei der Lagereinkaufsplanung zu verwenden.;
                                  ENU=View a list of the quantity of each item in customer, purchase, and transfer orders and the quantity available in inventory. The list is divided into columns that cover six periods with starting and ending dates as well as the periods before and after those periods. The list is useful when you are planning your inventory purchases.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Report 707;
                       Promoted=Yes;
                       Image=ItemAvailability;
@@ -341,7 +343,7 @@
                                  ENU=Item/Vendor Catalog];
                       ToolTipML=[DEU=Zeigt eine Liste der Kreditoren für die ausgewählten Artikel an: Für jede Kombination von Artikel und Kreditor zeigt sie den EK-Preis, die Beschaffungszeit und die Artikelnummer des Kreditors an.;
                                  ENU=View a list of the vendors for the selected items. For each combination of item and vendor, it shows direct unit cost, lead time calculation and the vendor's item number.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Report 720;
                       Promoted=Yes;
                       Image=Report;
@@ -357,7 +359,7 @@
                                  ENU=New Item];
                       ToolTipML=[DEU=Erstellen Sie eine neue Artikelkarte basierend auf den Lagerhaltungsdaten.;
                                  ENU=Create an item card based on the stockkeeping unit.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 30;
                       Promoted=Yes;
                       Image=NewItem;
@@ -395,57 +397,57 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Artikelnummer fest, für die die Lagerhaltungsdaten gelten.;
                            ENU=Specifies the item number to which the SKU applies.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Item No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode (z. B. Lagerhaus oder Verteilungszentrum) an, für den die Lagerhaltungsdaten gelten.;
                            ENU=Specifies the location code (for example, the warehouse or distribution center) to which the SKU applies.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Location Code" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Beschaffungsauftrags an, der vom Planungssystem erstellt wird, wenn die Lagerhaltungsdaten aufgefüllt werden müssen.;
                            ENU=Specifies the type of supply order that is created by the planning system when the SKU needs to be replenished.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Replenishment System" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung aus der Artikelkarte an.;
                            ENU=Specifies the description from the Item Card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt für die Lagerhaltungsdaten das gleiche an wie das Feld auf der Artikelkarte.;
                            ENU=Specifies for the SKU, the same as the field does on the item card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Inventory }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt für die Lagerhaltungsdaten das gleiche an wie das Feld auf der Artikelkarte.;
                            ENU=Specifies for the SKU, the same as the field does on the item card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Reorder Point";
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt für die Lagerhaltungsdaten das gleiche an wie das Feld auf der Artikelkarte.;
                            ENU=Specifies for the SKU, the same as the field does on the item card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Reorder Quantity";
                 Visible=FALSE }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt für die Lagerhaltungsdaten das gleiche an wie das Feld auf der Artikelkarte.;
                            ENU=Specifies for the SKU, the same as the field does on the item card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Maximum Inventory";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -329,7 +329,15 @@
 
     [EventSubscriber(Codeunit,2,OnCompanyInitialize)]
     LOCAL PROCEDURE OnInitializeCompany@4();
+    VAR
+      GLAccount@1000 : Record 15;
+      GLAccountCategory@1001 : Record 570;
     BEGIN
+      GLAccount.SETFILTER("Account Subcategory Entry No.",'<>0');
+      IF NOT GLAccount.ISEMPTY THEN
+        IF NOT GLAccountCategory.ISEMPTY THEN
+          EXIT;
+
       InitializeAccountCategories;
       CODEUNIT.RUN(CODEUNIT::"Categ. Generate Acc. Schedules");
     END;

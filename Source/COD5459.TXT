@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,18 @@
       JArray := JsonArray;
     END;
 
+    [External]
+    PROCEDURE GetObjectFromCollectionByIndex@43(VAR Object@1001 : Text;Index@1002 : Integer) : Boolean;
+    VAR
+      JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+    BEGIN
+      IF NOT GetJObjectFromCollectionByIndex(JObject,Index) THEN
+        EXIT(FALSE);
+
+      Object := JObject.ToString();
+      EXIT(TRUE);
+    END;
+
     PROCEDURE GetJObjectFromCollectionByIndex@13(VAR JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";Index@1002 : Integer) : Boolean;
     BEGIN
       IF (GetCollectionCount = 0) OR (GetCollectionCount <= Index) THEN
@@ -117,8 +129,14 @@
       END;
     END;
 
+    PROCEDURE GetPropertyValueByName@45(propertyName@1000 : Text;VAR value@1003 : Variant) : Boolean;
+    BEGIN
+      EXIT(GetPropertyValueFromJObjectByName(JsonObject,propertyName,value));
+    END;
+
     PROCEDURE GetPropertyValueFromJObjectByPathSetToFieldRef@28(JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";propertyPath@1001 : Text;VAR FieldRef@1000 : FieldRef) : Boolean;
     VAR
+      TempBlob@1015 : Record 99008535;
       OutlookSynchTypeConv@1011 : Codeunit 5302;
       JProperty@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JProperty";
       Value@1005 : Variant;
@@ -135,7 +153,7 @@
       IF ISNULL(JProperty) THEN
         EXIT(FALSE);
 
-      Value := FORMAT(JProperty.Value);
+      Value := FORMAT(JProperty.Value,0,9);
 
       CASE FORMAT(FieldRef.TYPE) OF
         'Integer',
@@ -174,6 +192,11 @@
               Success := TRUE;
             END;
           END;
+        'BLOB':
+          IF TryReadAsBase64(TempBlob,Value) THEN BEGIN
+            FieldRef.VALUE := TempBlob.Blob;
+            Success := TRUE;
+          END;
       END;
 
       EXIT(Success);
@@ -202,6 +225,12 @@
         EXIT(TRUE);
       END;
       EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE GetStringPropertyValueByName@42(propertyName@1000 : Text;VAR value@1003 : Text) : Boolean;
+    BEGIN
+      EXIT(GetStringPropertyValueFromJObjectByName(JsonObject,propertyName,value));
     END;
 
     PROCEDURE GetStringPropertyValueFromJObjectByPath@10(JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";fullyQualifiedPropertyName@1000 : Text;VAR value@1003 : Text) : Boolean;
@@ -247,6 +276,18 @@
         EXIT(TRUE);
       END;
       EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE GetArrayPropertyValueAsStringByName@46(propertyName@1001 : Text;VAR value@1005 : Text) : Boolean;
+    VAR
+      JArray@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
+    BEGIN
+      IF NOT GetArrayPropertyValueFromJObjectByName(JsonObject,propertyName,JArray) THEN
+        EXIT(FALSE);
+
+      value := JArray.ToString();
+      EXIT(TRUE);
     END;
 
     PROCEDURE GetObjectPropertyValueFromJObjectByName@30(JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";propertyName@1001 : Text;VAR JSubObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Boolean;
@@ -336,11 +377,14 @@
       JProperty@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JProperty";
       ValueText@1004 : Text;
     BEGIN
-      IF value.ISINTEGER THEN
-        JProperty := JProperty.JProperty(propertyName,value)
-      ELSE BEGIN
-        ValueText := FORMAT(value,0,9);
-        JProperty := JProperty.JProperty(propertyName,ValueText);
+      CASE TRUE OF
+        value.ISINTEGER,
+        value.ISDECIMAL:
+          JProperty := JProperty.JProperty(propertyName,value);
+        ELSE BEGIN
+          ValueText := FORMAT(value,0,9);
+          JProperty := JProperty.JProperty(propertyName,ValueText);
+        END;
       END;
 
       JObject.Add(JProperty);
@@ -415,6 +459,15 @@
       EXIT(JsonObject.ToString);
     END;
 
+    [External]
+    PROCEDURE FormatDecimalToJSONProperty@40(Value@1000 : Decimal;PropertyName@1001 : Text) : Text;
+    VAR
+      JProperty@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JProperty";
+    BEGIN
+      JProperty := JProperty.JProperty(PropertyName,Value);
+      EXIT(JProperty.ToString);
+    END;
+
     LOCAL PROCEDURE GetLastIndexOfPeriod@31(String@1000 : Text) LastIndex : Integer;
     VAR
       Index@1001 : Integer;
@@ -484,6 +537,12 @@
     PROCEDURE TryParseJObjectFromString@39(VAR JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";StringToParse@1000 : Variant);
     BEGIN
       JObject := JObject.Parse(FORMAT(StringToParse));
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryReadAsBase64@48(VAR TempBlob@1000 : Record 99008535;Value@1001 : Text);
+    BEGIN
+      TempBlob.FromBase64String(Value);
     END;
 
     BEGIN

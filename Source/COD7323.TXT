@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
       HideDialog@1000 : Boolean;
     BEGIN
       HideDialog := FALSE;
-      OnBeforeConfirmPost(WhseActivLine,HideDialog);
+      OnBeforeConfirmPost(WhseActivLine,HideDialog,Selection);
 
       WITH WhseActivLine DO BEGIN
         IF NOT HideDialog THEN
@@ -94,7 +94,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmPost@7(VAR WhseActivLine@1000 : Record 5767;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmPost@7(VAR WhseActivLine@1000 : Record 5767;VAR HideDialog@1001 : Boolean;VAR Selection@1002 : Integer);
     BEGIN
     END;
 

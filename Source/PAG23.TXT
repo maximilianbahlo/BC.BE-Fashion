@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds "Rechnungsrabattcode" auf der Debitorenkarte an.;
                            ENU=Specifies the contents of the Invoice Disc. Code field on the customer card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code;
                 Visible=FALSE }
 

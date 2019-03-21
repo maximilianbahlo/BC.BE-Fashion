@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -164,7 +164,7 @@
                                IF NOT READPERMISSION THEN
                                  CurrReport.BREAK;
 
-                               IF NOT ApplicationAreaSetup.IsSuiteEnabled AND NOT ApplicationAreaSetup.IsAllDisabled THEN
+                               IF NOT ApplicationAreaMgmtFacade.IsSuiteEnabled AND NOT ApplicationAreaMgmtFacade.IsAllDisabled THEN
                                  CurrReport.BREAK;
                              END;
 
@@ -373,7 +373,7 @@
                                IF NOT READPERMISSION THEN
                                  CurrReport.BREAK;
 
-                               IF NOT ApplicationAreaSetup.IsJobsEnabled AND NOT ApplicationAreaSetup.IsAllDisabled THEN
+                               IF NOT ApplicationAreaMgmtFacade.IsJobsEnabled AND NOT ApplicationAreaMgmtFacade.IsAllDisabled THEN
                                  CurrReport.BREAK;
                              END;
 
@@ -399,7 +399,7 @@
                                IF NOT READPERMISSION THEN
                                  CurrReport.BREAK;
 
-                               IF NOT ApplicationAreaSetup.IsSuiteEnabled AND NOT ApplicationAreaSetup.IsAllDisabled THEN
+                               IF NOT ApplicationAreaMgmtFacade.IsSuiteEnabled AND NOT ApplicationAreaMgmtFacade.IsAllDisabled THEN
                                  CurrReport.BREAK;
 
                                CashFlowManagement.SetViewOnPurchaseHeaderForTaxCalc("Purchase Header",DummyDate);
@@ -580,7 +580,7 @@
                              ENU=Service Orders];
                   ToolTipML=[DEU=Gibt an, ob Serviceaufträge in die Cashflowplanung einbezogen werden sollen.;
                              ENU=Specifies if you want to include service orders in the cash flow forecast.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Service;
                   SourceExpr=ConsiderSource[SourceType::"Service Orders"] }
 
       { 13  ;3   ;Field     ;
@@ -608,11 +608,11 @@
                   SourceExpr=ConsiderSource[SourceType::Payables] }
 
       { 7   ;3   ;Field     ;
-                  CaptionML=[DEU=Bestellungen;
+                  CaptionML=[DEU=Einkaufsbestellungen;
                              ENU=Purchase Orders];
                   ToolTipML=[DEU=Gibt an, ob Einkaufsbestellungen in die Cashflowplanung einbezogen werden sollen.;
                              ENU=Specifies if you want to include purchase orders in the cash flow forecast.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ConsiderSource[SourceType::"Purchase Order"] }
 
       { 10  ;3   ;Field     ;
@@ -695,7 +695,7 @@
       Text004@1004 : TextConst 'DEU=Liquide Mittel;ENU=Liquid Funds';
       Text005@1005 : TextConst 'DEU=Forderungen;ENU=Receivables';
       Text006@1006 : TextConst 'DEU=Verbindlichkeiten;ENU=Payables';
-      Text007@1007 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      Text007@1007 : TextConst 'DEU=Einkaufsbestellungen;ENU=Purchase Orders';
       Text008@1008 : TextConst 'DEU=Verkaufsaufträge;ENU=Sales Orders';
       Text009@1009 : TextConst 'DEU=Anlagenbudget;ENU=Fixed Assets Budget';
       Text010@1010 : TextConst 'DEU=Anlagenabgang;ENU=Fixed Assets Disposal';
@@ -711,7 +711,6 @@
       Text032@1032 : TextConst 'DEU=Serviceaufträge;ENU=Service Orders';
       Text033@1033 : TextConst 'DEU=Suchen nach              #2####################\;ENU=Search for          #2####################\';
       Text034@1034 : TextConst 'DEU=Datensatz gefunden       #3####################;ENU=Record found        #3####################';
-      ApplicationAreaSetup@1099 : Record 9178;
       CFSetup@1041 : Record 843;
       SelectionCashFlowForecast@1042 : Record 840;
       TempCFWorksheetLine@1016 : TEMPORARY Record 846;
@@ -727,6 +726,7 @@
       GLSetup@1063 : Record 98;
       Currency@1100 : Record 4;
       CurrExchRate@1102 : Record 330;
+      ApplicationAreaMgmtFacade@1099 : Codeunit 9179;
       CashFlowManagement@1035 : Codeunit 841;
       Window@1066 : Dialog;
       ConsiderSource@1014 : ARRAY [16] OF Boolean;
@@ -762,7 +762,7 @@
       XPAYABLESCORRECTIONTxt@1055 : TextConst 'DEU=Verbindlichkeitenkorrektur;ENU=Payables Correction';
       XRECEIVABLESCORRECTIONTxt@1057 : TextConst 'DEU=Forderungenkorrektur;ENU=Receivables Correction';
       XSALESORDERSTxt@1060 : TextConst 'DEU=Verkaufsaufträge;ENU=Sales Orders';
-      XPURCHORDERSTxt@1062 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      XPURCHORDERSTxt@1062 : TextConst 'DEU=Einkaufsbestellungen;ENU=Purchase Orders';
       XTAXPAYABLESTxt@1069 : TextConst '@@@={locked};DEU=TAX TO RETURN;ENU=TAX TO RETURN';
       XTAXRECEIVABLESTxt@1068 : TextConst '@@@={locked};DEU=TAX TO PAY;ENU=TAX TO PAY';
       XTAXPAYABLESCORRECTIONTxt@1067 : TextConst 'DEU=Steuer aus Einkaufsposten;ENU=Tax from Purchase entries';
@@ -1466,6 +1466,7 @@
               SubGLAccount.SETFILTER("No.",GLAccount.Totaling);
               SubGLAccount.FILTERGROUP := 2;
               SubGLAccount.SETFILTER("No.",'<>%1',GLAccount."No.");
+              SubGLAccount.FILTERGROUP := 0;
               GetSubPostingGLAccounts(SubGLAccount,TempGLAccount);
             END;
         END;

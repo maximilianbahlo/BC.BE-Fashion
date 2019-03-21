@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -64,7 +64,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufsreklamationen an, die im Rollencenter im Finanzstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of sales return orders that are displayed in the Finance Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sales Return Orders - All";
                 DrillDownPageID=Sales Return Order List }
 

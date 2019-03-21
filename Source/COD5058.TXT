@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
       SalespersonCode := Cont."Salesperson Code";
       Cont.VALIDATE("E-Mail",BankAcc."E-Mail");
       Cont.TRANSFERFIELDS(BankAcc);
+      OnAfterTransferFieldsFromBankAccToCont(Cont,BankAcc);
       Cont."No." := ContNo ;
       Cont."No. Series" := NoSeries;
       Cont."Salesperson Code" := SalespersonCode;
@@ -110,6 +111,27 @@
         "No." := BankAcc."No.";
         INSERT(TRUE);
       END;
+    END;
+
+    PROCEDURE ContactNameIsBlank@7(BankAccountNo@1000 : Code[20]) : Boolean;
+    VAR
+      Contact@1001 : Record 5050;
+      ContactBusinessRelation@1002 : Record 5054;
+    BEGIN
+      WITH ContactBusinessRelation DO BEGIN
+        SETCURRENTKEY("Link to Table","No.");
+        SETRANGE("Link to Table","Link to Table"::"Bank Account");
+        SETRANGE("No.",BankAccountNo);
+        IF NOT FINDFIRST THEN
+          EXIT(FALSE);
+        Contact.GET("Contact No.");
+        EXIT(Contact.Name = '');
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFieldsFromBankAccToCont@8(VAR Contact@1000 : Record 5050;BankAccount@1001 : Record 270);
+    BEGIN
     END;
 
     BEGIN

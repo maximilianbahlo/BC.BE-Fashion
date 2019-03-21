@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -152,7 +152,6 @@
       PAGE.RUN(0,CFForecastEntry);
     END;
 
-    [Internal]
     PROCEDURE ShowSource@3(ShowDocument@1001 : Boolean);
     VAR
       CFManagement@1000 : Codeunit 841;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -98,6 +98,7 @@
     { 1140002;4;Field     ;
                 CaptionML=[DEU=Alle Zeilen;
                            ENU=All Lines];
+                ApplicationArea=#Warehouse;
                 SourceExpr=NoAllLines }
 
     { 1140004;4;Field     ;
@@ -105,6 +106,7 @@
                            ENU=Lines Without Difference];
                 ToolTipML=[DEU=Gibt die Anzahl der Zeilen an, in denen der tatsächliche Lagerbestand dem berechneten Lagerbestand entspricht.;
                            ENU=Specifies the number of lines with no difference between actual and calculated inventory.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=NoCorrectLines;
                 OnDrillDown=BEGIN
                               PhysInvtOrderLine2.RESET;
@@ -121,6 +123,7 @@
                            ENU=Lines Pos. Difference];
                 ToolTipML=[DEU=Gibt die Anzahl der Zeilen an, in denen eine positive Differenz zwischen dem tatsächlichen Lagerbestand dem berechneten Lagerbestand besteht.;
                            ENU=Specifies the number of lines with a positive difference between actual and calculated inventory.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=NoPosDiffLines;
                 OnDrillDown=BEGIN
                               PhysInvtOrderLine2.RESET;
@@ -137,6 +140,7 @@
                            ENU=Lines Neg. Difference];
                 ToolTipML=[DEU=Gibt die Anzahl der Zeilen an, in denen eine Negative Differenz zwischen dem tatsächlichen Lagerbestand dem berechneten Lagerbestand besteht.;
                            ENU=Specifies the number of lines with a negative difference between actual and calculated inventory.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=NoNegDiffLines;
                 OnDrillDown=BEGIN
                               PhysInvtOrderLine2.RESET;
@@ -152,15 +156,19 @@
                            ENU=Recorded  Amount] }
 
     { 1140019;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=RecAmountAllLines }
 
     { 1140020;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=RecAmountCorrectLines }
 
     { 1140021;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=RecAmountPosDiffLines }
 
     { 1140022;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=RecAmountNegDiffLines }
 
     { 1902594501;3;Group  ;
@@ -168,15 +176,19 @@
                            ENU=Expected Amount] }
 
     { 1140011;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ExpAmountAllLines }
 
     { 1140012;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ExpAmountCorrectLines }
 
     { 1140013;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ExpAmountPosDiffLines }
 
     { 1140014;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ExpAmountNegDiffLines }
 
     { 1907835401;3;Group  ;
@@ -184,16 +196,20 @@
                            ENU=Difference Amount] }
 
     { 1140023;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=DiffAmountAllLines }
 
     { 1140025;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=Text1140001;
                 Visible=FALSE }
 
     { 1140015;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=DiffAmountPosDiffLines }
 
     { 1140016;4;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=DiffAmountNegDiffLines }
 
   }

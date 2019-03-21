@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN10.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -73,36 +73,25 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
-    { 5079227;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079225;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079224;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079223;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079222;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079221;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
                            ENU=Specifies a description of the item on the line.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Description }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies a description of the item on the line.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Description 2";
+                Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer an, die bearbeitet wurde.;
@@ -123,8 +112,7 @@
                            ENU=Specifies the expiration date of the serial number that was handled.];
                 ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Date";
-                Visible=FALSE;
-                Editable=FALSE }
+                Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz dieser Zeile befindet.;
@@ -138,41 +126,17 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code" }
 
-    { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der erforderlichen Ausstattung zur Ausführung der Aktion in dieser Zeile an.;
-                           ENU=Specifies the code of the equipment required when you perform the action on the line.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Special Equipment Code";
-                Visible=FALSE }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die eingelagert, kommissioniert oder zwischen Lagerplätzen umgelagert wurde.;
                            ENU=Specifies the quantity of the item that was put-away, picked or moved.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Quantity }
 
-    { 5079212;2;Field     ;
-                SourceExpr="Qty. (Base)";
-                Visible=FALSE }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Due Date" }
-
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Qty. per Unit of Measure" }
-
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
-                           ENU=Specifies the weight of one item unit when measured in the specified unit of measure.];
-                ApplicationArea=#Warehouse;
-                SourceExpr=Weight;
-                Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel in der Zeile an, berechnet auf Grundlage des Felds "Menge".;
@@ -181,11 +145,18 @@
                 SourceExpr=Cubage;
                 Visible=FALSE }
 
-    { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
-                           ENU=Specifies a description of the item on the line.];
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the weight of one item unit when measured in the specified unit of measure.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Description 2";
+                SourceExpr=Weight;
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der erforderlichen Ausstattung zur Ausführung der Aktion in dieser Zeile an.;
+                           ENU=Specifies the code of the equipment required when you perform the action on the line.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Special Equipment Code";
                 Visible=FALSE }
 
   }
@@ -208,9 +179,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

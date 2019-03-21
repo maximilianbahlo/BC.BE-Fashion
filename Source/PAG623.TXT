@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -43,9 +43,6 @@
                                  IF NOT CONFIRM(Text011,FALSE) THEN
                                    EXIT;
 
-                                 // gbedv EA -------------------------------------------------- BEGIN
-                                 CustEntryApplyPostedEntries.SetUnApplySpecificPayment(UnapplySpecificPayment);
-                                 // gbedv EA -------------------------------------------------- END
                                  CustEntryApplyPostedEntries.PostUnApplyCustomer(DtldCustLedgEntry2,DocNo,PostingDate);
                                  PostingDate := 0D;
                                  DocNo := '';
@@ -222,28 +219,28 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postennummer des Debitorenpostens an, zu dem dieser detaillierte Debitorenposten erzeugt wurde.;
                            ENU=Specifies the entry number of the customer ledger entry that the detailed customer ledger entry line was created for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cust. Ledger Entry No.";
                 Visible=FALSE }
 
@@ -265,8 +262,6 @@
       Text009@1008 : TextConst 'DEU=Der Ausgleich für diese Posten wurde erfolgreich aufgehoben.;ENU=The entries were successfully unapplied.';
       Text010@1003 : TextConst 'DEU=Es ist kein Ausgleich zum Aufheben vorhanden.;ENU=There is nothing to unapply.';
       Text011@1006 : TextConst 'DEU=Zum Aufheben des Ausgleichs für diese Posten werden Korrekturposten gebucht.\Möchten Sie den Ausgleich der Posten aufheben?;ENU=To unapply these entries, correcting entries will be posted.\Do you want to unapply the entries?';
-      "+++OPplus+++"@5157803 : Integer;
-      UnapplySpecificPayment@5157802 : Boolean;
 
     [External]
     PROCEDURE SetDtldCustLedgEntry@4(EntryNo@1001 : Integer);
@@ -290,11 +285,6 @@
         DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
       END;
       DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
-      // gbedv EA -------------------------------------------------- BEGIN
-      DtldCustLedgEntry.SETRANGE("Unapply this Block");
-      IF UnapplySpecificPayment THEN
-        DtldCustLedgEntry.SETRANGE("Unapply this Block",UnapplySpecificPayment);
-      // gbedv EA -------------------------------------------------- END
       DELETEALL;
       IF DtldCustLedgEntry.FINDSET THEN
         REPEAT
@@ -302,6 +292,7 @@
              NOT DtldCustLedgEntry.Unapplied
           THEN BEGIN
             Rec := DtldCustLedgEntry;
+            OnBeforeRecInsert(Rec,DtldCustLedgEntry,DtldCustLedgEntry2);
             INSERT;
           END;
         UNTIL DtldCustLedgEntry.NEXT = 0;
@@ -327,28 +318,12 @@
           CustLedgEntryNo));
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRecInsert@2(VAR RecDtldCustLedgEntry@1000 : Record 379;VAR DtldCustLedgEntry@1001 : Record 379;DtldCustLedgEntry2@1002 : Record 379);
     BEGIN
     END;
 
-    PROCEDURE SetUnapplySpecificPayment@5157803(NewSpecificPayment@5157802 : Boolean);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      UnapplySpecificPayment := NewSpecificPayment;
-      // gbedv EA -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   14.01.15   Extended Application
-                      - New Function
-      -----------------------------------------------------
-    }
     END.
   }
 }

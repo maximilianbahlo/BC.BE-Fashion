@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -47,10 +47,6 @@
     OnInsertRecord=VAR
                      FileManagement@1003 : Codeunit 419;
                    BEGIN
-                     // Do checks of the inserted record and populate default data.
-                     IF Base64Content = '' THEN
-                       ERROR(Base64ContentNotIncludedErr);
-
                      IF NOT FileManagement.IsValidFileName("File Name") THEN
                        VALIDATE("File Name",'filename.txt');
 
@@ -139,7 +135,18 @@
                            DEU=content;
                            ENU=content];
                 ApplicationArea=#All;
-                SourceExpr=Content }
+                SourceExpr=Content;
+                OnValidate=BEGIN
+                             IF ContentChanged THEN
+                               ERROR(ContentChangedErr);
+
+                             IF AttachmentsLoaded THEN
+                               MODIFY;
+                             GraphMgtAttachmentBuffer.RegisterFieldSet(FIELDNO(Content),TempFieldBuffer);
+
+                             ContentChanged := TRUE;
+                           END;
+                            }
 
     { 5   ;2   ;Field     ;
                 Name=base64Content;
@@ -151,10 +158,15 @@
                 ApplicationArea=#All;
                 SourceExpr=Base64Content;
                 OnValidate=BEGIN
+                             IF ContentChanged THEN
+                               ERROR(ContentChangedErr);
+
                              ContentFromBase64String;
                              IF AttachmentsLoaded THEN
                                MODIFY;
                              GraphMgtAttachmentBuffer.RegisterFieldSet(FIELDNO(Content),TempFieldBuffer);
+
+                             ContentChanged := TRUE;
                            END;
                             }
 
@@ -175,8 +187,9 @@
       GraphMgtAttachmentBuffer@1004 : Codeunit 5503;
       AttachmentsLoaded@1003 : Boolean;
       AttachmentsFound@1001 : Boolean;
+      ContentChanged@1002 : Boolean;
       Base64Content@1007 : Text;
-      Base64ContentNotIncludedErr@1000 : TextConst 'DEU=Base64Content muss angegeben werden.;ENU=Base64Content must be provided.';
+      ContentChangedErr@1006 : TextConst 'DEU=Es konnte nur "content" oder "base64Content" angegeben werden.;ENU=Only one either content or base64Content could be specified.';
 
     PROCEDURE ContentFromBase64String@23();
     VAR
@@ -202,7 +215,7 @@
       "Byte Size" := GraphMgtAttachmentBuffer.GetContentLength(TempBlob);
     END;
 
-    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR UnlinkedAttachment@1000 : Record 138);
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR UnlinkedAttachment@1000 : Record 138);
     VAR
       ODataActionManagement@1003 : Codeunit 6711;
     BEGIN
@@ -212,7 +225,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Copy@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Copy@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       UnlinkedAttachment@1005 : Record 138;
     BEGIN

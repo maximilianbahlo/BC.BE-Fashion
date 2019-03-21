@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -236,6 +236,8 @@
       END ELSE
         IF ContProfileAnswer.GET(Cont."No.",CurrentQuestionsChecklistCode,"Line No.") THEN
           ContProfileAnswer.DELETE(TRUE);
+
+      OnAfterUpdateProfileAnswer(Rec,xRec,Cont);
     END;
 
     [External]
@@ -253,6 +255,11 @@
       CurrPage.SAVERECORD;
       ProfileManagement.SetName(CurrentQuestionsChecklistCode,Rec,0);
       CurrPage.UPDATE(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateProfileAnswer@3(VAR ProfileQuestionnaireLine@1000 : Record 5088;VAR xProfileQuestionnaireLine@1001 : Record 5088;Contact@1002 : Record 5050);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -106,6 +106,39 @@
                 ApplicationArea=#Service;
                 SourceExpr="Outstanding Serv.Invoices(LCY)" }
 
+    { 9   ;1   ;Group     ;
+                Name=Payments;
+                CaptionML=[DEU=Zahlungen;
+                           ENU=Payments];
+                GroupType=Group }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe erhaltener Zahlungen vom Debitor an.;
+                           ENU=Specifies the sum of payments received from the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payments (LCY)" }
+
+    { 17  ;2   ;Field     ;
+                Name=LastPaymentReceiptDate;
+                CaptionML=[DEU=Letztes Zahlungsempfangsdatum;
+                           ENU=Last Payment Receipt Date];
+                ToolTipML=[DEU=Gibt das Buchungsdatum der letzten Zahlung an, die vom Debitor empfangen wurde.;
+                           ENU=Specifies the posting date of the last payment received from the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CalcLastPaymentDate;
+                OnDrillDown=VAR
+                              CustLedgerEntry@1000 : Record 21;
+                              CustomerLedgerEntries@1001 : Page 25;
+                            BEGIN
+                              CLEAR(CustomerLedgerEntries);
+                              SetFilterLastPaymentDateEntry(CustLedgerEntry);
+                              IF CustLedgerEntry.FINDLAST THEN
+                                CustomerLedgerEntries.SETRECORD(CustLedgerEntry);
+                              CustomerLedgerEntries.SETTABLEVIEW(CustLedgerEntry);
+                              CustomerLedgerEntries.RUN;
+                            END;
+                             }
+
     { 10  ;1   ;Field     ;
                 Name=Total (LCY);
                 AccessByPermission=TableData 37=R;
@@ -128,7 +161,7 @@
 
     { 12  ;1   ;Field     ;
                 Name=Balance Due (LCY);
-                CaptionML=[DEU=Balance Due (LCY);
+                CaptionML=[DEU=Fälliger Saldo (MW);
                            ENU=Balance Due (LCY)];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CalcOverdueBalance;
@@ -190,6 +223,23 @@
     PROCEDURE SetCustomerNoVisibility@1(Visible@1000 : Boolean);
     BEGIN
       ShowCustomerNo := Visible;
+    END;
+
+    LOCAL PROCEDURE SetFilterLastPaymentDateEntry@3(VAR CustLedgerEntry@1000 : Record 21);
+    BEGIN
+      CustLedgerEntry.SETCURRENTKEY("Document Type","Customer No.","Posting Date","Currency Code");
+      CustLedgerEntry.SETRANGE("Customer No.","No.");
+      CustLedgerEntry.SETRANGE("Document Type",CustLedgerEntry."Document Type"::Payment);
+      CustLedgerEntry.SETRANGE(Reversed,FALSE);
+    END;
+
+    LOCAL PROCEDURE CalcLastPaymentDate@4() : Date;
+    VAR
+      CustLedgerEntry@1000 : Record 21;
+    BEGIN
+      SetFilterLastPaymentDateEntry(CustLedgerEntry);
+      IF CustLedgerEntry.FINDLAST THEN;
+      EXIT(CustLedgerEntry."Posting Date");
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -53,7 +53,7 @@
                                  ENU=Event];
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Rec,ItemAvailFormsMgt.ByEvent);
@@ -64,7 +64,7 @@
                                  ENU=Period];
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=Show the projected quantity of the item over time according to time periods, such as day, week, or month.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 157;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -78,7 +78,7 @@
                                  ENU=Location];
                       ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
                                  ENU=View the actual and projected quantity of the item per location.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       RunObject=Page 492;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -92,7 +92,7 @@
                                  ENU=BOM Level];
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Rec,ItemAvailFormsMgt.ByBOM);
@@ -106,7 +106,7 @@
                                  ENU=Previous Period];
                       ToolTipML=[DEU=Zeigt die Informationen auf Grundlage der vorherigen Periode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=PreviousRecord;
                       PromotedCategory=Process;
@@ -122,7 +122,7 @@
                                  ENU=Next Period];
                       ToolTipML=[DEU=Zeigen Sie die Informationen auf Grundlage der Folgeperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the next period. If you set the View by field to Day, the date filter changes to the day before.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=NextRecord;
                       PromotedCategory=Process;
@@ -150,7 +150,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -165,7 +165,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=AmountType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -179,13 +179,13 @@
                            ENU=Date Filter];
                 ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
                            ENU=Specifies the dates that will be used to filter the amounts in the window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=DateFilter;
                 Editable=FALSE }
 
     { 1   ;1   ;Part      ;
                 Name=ItemAvailLocLines;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SubPageLink=Item No.=FIELD(No.);
                 PagePartID=Page5415;
                 Editable=FALSE }

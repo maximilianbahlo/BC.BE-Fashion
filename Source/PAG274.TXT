@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Ressourcenjournale;
                ENU=Resource Registers];
+    ApplicationArea=#Jobs;
     SourceTable=Table240;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -32,6 +34,17 @@
                       PromotedIsBig=Yes;
                       Image=ResourceLedger;
                       PromotedCategory=Process }
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=Delete Empty Resource Registers;
+                      CaptionML=[DEU=Leere Ressourcenjournale löschen;
+                                 ENU=Delete Empty Resource Registers];
+                      ToolTipML=[DEU=Leere Ressourcenjournale suchen und löschen.;
+                                 ENU=Find and delete empty resource registers.];
+                      ApplicationArea=#All;
+                      RunObject=Report 1199;
+                      Image=Delete }
     }
   }
   CONTROLS

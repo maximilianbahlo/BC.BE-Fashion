@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,OPP11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     TableNo=81;
     Permissions=TableData 252=rimd;
     OnRun=BEGIN
-            GLSetup.GET;
             RunCheck(Rec);
           END;
 
@@ -33,13 +32,10 @@
       Text011@1011 : TextConst 'DEU=Die Kombination der im %1 %2, %3, %4 verwendeten Dimensionen ist gesperrt. %5;ENU=The combination of dimensions used in %1 %2, %3, %4 is blocked. %5';
       Text012@1012 : TextConst 'DEU=Eine im %1 %2, %3, %4 verwendete Dimension hat einen Fehler hervorgerufen. %5;ENU=A dimension used in %1 %2, %3, %4 has caused an error. %5';
       GLSetup@1014 : Record 98;
-      UserSetup@1015 : Record 91;
       GenJnlTemplate@1020 : Record 80;
       CostAccSetup@1024 : Record 1108;
       DimMgt@1017 : Codeunit 408;
       CostAccMgt@1023 : Codeunit 1100;
-      AllowPostingFrom@1018 : Date;
-      AllowPostingTo@1019 : Date;
       GenJnlTemplateFound@1021 : Boolean;
       OverrideDimErr@1022 : Boolean;
       SalesDocAlreadyExistsErr@1026 : TextConst '@@@="%1 = Document Type; %2 = Document No.";DEU=Verkauf %1 %2 existiert bereits.;ENU=Sales %1 %2 already exists.';
@@ -47,19 +43,13 @@
       IsBatchMode@1016 : Boolean;
       EmployeeBalancingDocTypeErr@1013 : TextConst 'DEU=muss leer sein oder auf "Zahlung" festgelegt sein, wenn das Feld "Gegenkontoart" auf "Mitarbeiter" festgelegt ist;ENU=must be empty or set to Payment when Balancing Account Type field is set to Employee';
       EmployeeAccountDocTypeErr@1027 : TextConst 'DEU=muss leer sein oder auf "Zahlung" festgelegt sein, wenn das Feld "Kontoart" Feld auf "Mitarbeiter" festgelegt ist;ENU=must be empty or set to Payment when Account Type field is set to Employee';
-      "+++OPplus+++"@5157802 : Integer;
-      OPPLicenseInfo@5157807 : Codeunit 5158000;
-      OPPTriggerMgt@5157812 : Codeunit 5158001;
-      AmountsMustBeEqual@5157803 : TextConst 'DEU=%1 bei %2 %3 in %4 %5 muss mit %6 identisch sein.;ENU=%1 in %2 %3 in %4 %5 must be identical with %6.';
-      InvoiceEntranceDateErr@5157810 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Belegzeitraums;ENU=is not within your range of allowed document dates';
-      FinanceTools@5157804 : Codeunit 5157802;
-      OPPDimTools@5157805 : Codeunit 5157812;
 
     [External]
     PROCEDURE RunCheck@4(VAR GenJnlLine@1000 : Record 81);
     VAR
       ICGLAcount@1008 : Record 410;
     BEGIN
+      GLSetup.GET;
       WITH GenJnlLine DO BEGIN
         IF EmptyLine THEN
           EXIT;
@@ -93,15 +83,6 @@
           TESTFIELD("Account No.");
 
         IF NeedCheckZeroAmount AND NOT (IsRecurring AND IsBatchMode) THEN
-        // gbedv EA -------------------------------------------------- BEGIN
-        // Wenn es sich nicht um einen Op-Ausgleich mit Skontoausbuchung handelt, muß ein Betrag erfaßt sein!
-        IF OPPLicenseInfo.IsBasics THEN BEGIN
-          IF NOT ((("ID Applied-Entry" > 0) AND ("Posting Payment Discount Amt." <> 0)) OR
-                  ("Applies-to ID" = OPPLicenseInfo.GetExtendedText))
-          THEN
-            TESTFIELD(Amount);
-        END ELSE
-        // gbedv EA -------------------------------------------------- END
           TESTFIELD(Amount);
 
         IF ((Amount < 0) XOR ("Amount (LCY)" < 0)) AND (Amount <> 0) AND ("Amount (LCY)" <> 0) THEN
@@ -110,9 +91,6 @@
         IF ("Account Type" = "Account Type"::"G/L Account") AND
            ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")
         THEN
-          // gbedv GLOE -------------------------------------------------- BEGIN
-          IF "Applied Account No." = '' THEN
-          // gbedv GLOE -------------------------------------------------- END
           TESTFIELD("Applies-to Doc. No.",'');
 
         IF ("Recurring Method" IN
@@ -148,9 +126,6 @@
             ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")) OR
            ("Applies-to Doc. No." <> '')
         THEN
-          // gbedv GLOE -------------------------------------------------- BEGIN
-          IF "Applied Account No." = '' THEN
-          // gbedv GLOE -------------------------------------------------- END
           TESTFIELD("Applies-to ID",'');
 
         IF ("Account Type" <> "Account Type"::"Bank Account") AND
@@ -191,48 +166,32 @@
     END;
 
     [External]
-    PROCEDURE DateNotAllowed@1(PostingDate@1000 : Date) : Boolean;
+    PROCEDURE DateNotAllowed@1(PostingDate@1000 : Date) DateIsNotAllowed : Boolean;
+    VAR
+      UserSetupManagement@1001 : Codeunit 5700;
     BEGIN
-      IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-        IF USERID <> '' THEN
-          IF UserSetup.GET(USERID) THEN BEGIN
-            AllowPostingFrom := UserSetup."Allow Posting From";
-            AllowPostingTo := UserSetup."Allow Posting To";
-          END;
-        IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-          GLSetup.GET;
-          AllowPostingFrom := GLSetup."Allow Posting From";
-          AllowPostingTo := GLSetup."Allow Posting To";
-        END;
-        IF AllowPostingTo = 0D THEN
-          AllowPostingTo := DMY2DATE(31,12,9999);
-      END;
-      EXIT((PostingDate < AllowPostingFrom) OR (PostingDate > AllowPostingTo));
+      DateIsNotAllowed := NOT UserSetupManagement.IsPostingDateValid(PostingDate);
+      OnAfterDateNoAllowed(PostingDate,DateIsNotAllowed);
+      EXIT(DateIsNotAllowed);
     END;
 
     LOCAL PROCEDURE ErrorIfPositiveAmt@2(GenJnlLine@1000 : Record 81);
+    VAR
+      RaiseError@1001 : Boolean;
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
-      IF GenJnlLine.Amount > 0 THEN
+      RaiseError := GenJnlLine.Amount > 0;
+      OnBeforeErrorIfPositiveAmt(GenJnlLine,RaiseError);
+      IF RaiseError THEN
         GenJnlLine.FIELDERROR(Amount,Text008);
     END;
 
     LOCAL PROCEDURE ErrorIfNegativeAmt@3(GenJnlLine@1000 : Record 81);
+    VAR
+      RaiseError@1001 : Boolean;
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
-      IF GenJnlLine.Amount < 0 THEN
+      RaiseError := GenJnlLine.Amount < 0;
+      OnBeforeErrorIfNegativeAmt(GenJnlLine,RaiseError);
+      IF RaiseError THEN
         GenJnlLine.FIELDERROR(Amount,Text007);
     END;
 
@@ -244,7 +203,7 @@
 
     LOCAL PROCEDURE CheckDates@14(GenJnlLine@1000 : Record 81);
     VAR
-      AccountingPeriod@1001 : Record 50;
+      AccountingPeriodMgt@1001 : Codeunit 360;
       DateCheckDone@1002 : Boolean;
     BEGIN
       WITH GenJnlLine DO BEGIN
@@ -254,9 +213,7 @@
              ("Bal. Account Type" <> "Bal. Account Type"::"G/L Account")
           THEN
             FIELDERROR("Posting Date",Text000);
-          AccountingPeriod.GET(NORMALDATE("Posting Date") + 1);
-          AccountingPeriod.TESTFIELD("New Fiscal Year",TRUE);
-          AccountingPeriod.TESTFIELD("Date Locked",TRUE);
+          AccountingPeriodMgt.CheckPostingDateInFiscalYear("Posting Date");
         END;
 
         OnBeforeDateNotAllowed(GenJnlLine,DateCheckDone);
@@ -318,10 +275,9 @@
                   ("Bal. Gen. Posting Type" = "Bal. Gen. Posting Type"::Sale))
               THEN
                 ERROR(
-                  STRSUBSTNO(
-                    Text010,
-                    FIELDCAPTION("Account Type"),"Account Type",
-                    FIELDCAPTION("Bal. Gen. Posting Type"),"Bal. Gen. Posting Type"));
+                  Text010,
+                  FIELDCAPTION("Account Type"),"Account Type",
+                  FIELDCAPTION("Bal. Gen. Posting Type"),"Bal. Gen. Posting Type");
 
               CheckDocType(GenJnlLine);
 
@@ -406,10 +362,9 @@
                   ("Gen. Posting Type" = "Gen. Posting Type"::Sale))
               THEN
                 ERROR(
-                  STRSUBSTNO(
-                    Text010,
-                    FIELDCAPTION("Bal. Account Type"),"Bal. Account Type",
-                    FIELDCAPTION("Gen. Posting Type"),"Gen. Posting Type"));
+                  Text010,
+                  FIELDCAPTION("Bal. Account Type"),"Bal. Account Type",
+                  FIELDCAPTION("Gen. Posting Type"),"Gen. Posting Type");
 
               CheckBalDocType(GenJnlLine);
 
@@ -470,7 +425,13 @@
     LOCAL PROCEDURE CheckDocType@7(GenJnlLine@1001 : Record 81);
     VAR
       IsPayment@1000 : Boolean;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckDocType(GenJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH GenJnlLine DO
         IF "Document Type" <> 0 THEN BEGIN
           IF ("Account Type" = "Account Type"::Employee) AND NOT
@@ -489,7 +450,13 @@
     LOCAL PROCEDURE CheckBalDocType@19(GenJnlLine@1000 : Record 81);
     VAR
       IsPayment@1001 : Boolean;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckBalDocType(GenJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH GenJnlLine DO
         IF "Document Type" <> 0 THEN BEGIN
           IF ("Bal. Account Type" = "Bal. Account Type"::Employee) AND NOT
@@ -553,12 +520,6 @@
       WITH GenJnlLine DO BEGIN
         IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
           ThrowGenJnlLineError(GenJnlLine,Text011,DimMgt.GetDimCombErr);
-        // gbedv EA -------------------------------------------------- BEGIN
-        IF OPPLicenseInfo.IsBasics THEN
-          OPPDimTools.ExtApplyCheckDimValuePosting(GenJnlLine);
-        IF OPPLicenseInfo.IsSkipDimCheck THEN
-          EXIT;
-        // gbedv EA -------------------------------------------------- END
 
         TableID[1] := DimMgt.TypeToTableID1("Account Type");
         No[1] := "Account No.";
@@ -616,6 +577,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterDateNoAllowed@21(PostingDate@1000 : Date;VAR DateIsNotAllowed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeDateNotAllowed@15(GenJnlLine@1000 : Record 81;VAR DateCheckDone@1001 : Boolean);
     BEGIN
     END;
@@ -636,21 +602,31 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckDocType@23(GenJournalLine@1000 : Record 81;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckBalDocType@24(GenJournalLine@1000 : Record 81;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCheckICPartner@22(AccountType@1003 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner';AccountNo@1002 : Code[20];DocumentType@1001 : Option;VAR CheckDone@1000 : Boolean);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeErrorIfNegativeAmt@25(GenJnlLine@1000 : Record 81;VAR RaiseError@1001 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      GLOE 01.11.08   Gen. Ledger Open Entries
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeErrorIfPositiveAmt@16(GenJnlLine@1000 : Record 81;VAR RaiseError@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

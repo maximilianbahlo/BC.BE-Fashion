@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                END;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Anwendungsbereichspuffer;
                ENU=Application Area Buffer];
   }
@@ -32,10 +33,12 @@
   {
     { 1   ;   ;Field No.           ;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Feldnr.;
-                                                              ENU=Field No.] }
+                                                              ENU=Field No.];
+                                                   Editable=No }
     { 2   ;   ;Application Area    ;Text30        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Anwendungsbereich;
-                                                              ENU=Application Area] }
+                                                              ENU=Application Area];
+                                                   Editable=No }
     { 3   ;   ;Selected            ;Boolean       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ausgewählt;
                                                               ENU=Selected] }

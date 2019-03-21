@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -100,7 +100,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode an, für den der Vorschlag verwendet werden soll.;
                            ENU=Specifies the location code of the warehouse the worksheet should be used for.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 6   ;2   ;Field     ;

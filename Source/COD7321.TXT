@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -215,7 +215,7 @@
                 NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Order"
               ELSE
                 NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Return Order";
-
+              OnBeforeNewWhseActivLineInsertFromPurchase(NewWhseActivLine,PurchLine);
               IF NOT ReservationFound AND SNRequired THEN
                 REPEAT
                   NewWhseActivLine."Line No." := NextLineNo;
@@ -244,6 +244,7 @@
           SETFILTER("Qty. to Receive",'>%1',0)
         ELSE
           SETFILTER("Return Qty. to Ship",'<%1',0);
+        OnBeforeFindPurchLine(PurchLine);
         EXIT(FIND('-'));
       END;
     END;
@@ -299,7 +300,7 @@
                 NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Order"
               ELSE
                 NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Return Order";
-
+              OnBeforeNewWhseActivLineInsertFromSales(NewWhseActivLine,SalesLine);
               IF NOT ReservationFound AND SNRequired THEN
                 REPEAT
                   NewWhseActivLine."Line No." := NextLineNo;
@@ -328,6 +329,7 @@
           SETFILTER("Qty. to Ship",'<%1',0)
         ELSE
           SETFILTER("Return Qty. to Receive",'>%1',0);
+        OnBeforeFindSalesLine(SalesLine);
         EXIT(FIND('-'));
       END;
     END;
@@ -377,6 +379,7 @@
               NewWhseActivLine.Description := Description;
               NewWhseActivLine."Description 2" := "Description 2";
               NewWhseActivLine."Due Date" := "Receipt Date";
+              OnBeforeNewWhseActivLineInsertFromTransfer(NewWhseActivLine,TransferLine);
               IF NOT ReservationFound AND SNRequired THEN
                 REPEAT
                   NewWhseActivLine."Line No." := NextLineNo;
@@ -399,6 +402,7 @@
         IF NOT CheckLineExist THEN
           SETRANGE("Transfer-to Code",WhseActivHeader."Location Code");
         SETFILTER("Qty. to Receive",'>%1',0);
+        OnBeforeFindTransLine(TransferLine);
         EXIT(FIND('-'));
       END;
     END;
@@ -448,7 +452,7 @@
               NewWhseActivLine."Description 2" := "Description 2";
               NewWhseActivLine."Due Date" := "Due Date";
               NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Output";
-
+              OnBeforeNewWhseActivLineInsertFromProd(NewWhseActivLine,ProdOrderLine);
               IF NOT ReservationFound AND SNRequired THEN
                 REPEAT
                   NewWhseActivLine."Line No." := NextLineNo;
@@ -471,6 +475,7 @@
         IF NOT CheckLineExist THEN
           SETRANGE("Location Code",WhseActivHeader."Location Code");
         SETFILTER("Remaining Quantity",'>%1',0);
+        OnBeforeFindProdOrderLine(ProdOrderLine);
         EXIT(FIND('-'));
       END;
     END;
@@ -521,7 +526,7 @@
               NewWhseActivLine.Description := Description;
               NewWhseActivLine."Due Date" := "Due Date";
               NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Consumption";
-
+              OnBeforeNewWhseActivLineInsertFromComp(NewWhseActivLine,ProdOrderComp);
               IF NOT ReservationFound AND SNRequired THEN
                 REPEAT
                   NewWhseActivLine."Line No." := NextLineNo;
@@ -545,6 +550,7 @@
         SETRANGE("Flushing Method","Flushing Method"::Manual);
         SETRANGE("Planning Level Code",0);
         SETFILTER("Remaining Quantity",'<0');
+        OnBeforeFindProdOrderComp(ProdOrderComp);
         EXIT(FIND('-'));
       END;
     END;
@@ -615,6 +621,7 @@
       NewWhseActivLine."No." := WhseActivHeader."No.";
       NewWhseActivLine."Line No." := NextLineNo;
       NewWhseActivLine.INSERT;
+      OnAfterInsertWhseActivLine(NewWhseActivLine,SNRequired,LNRequired);
 
       LineCreated := TRUE;
       NextLineNo := NextLineNo + 10000;
@@ -724,6 +731,61 @@
         WhseActivHeader.MODIFY;
         WhseActivHeaderNew := WhseActivHeader;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertWhseActivLine@26(VAR WarehouseActivityLine@1000 : Record 5767;SNRequired@1001 : Boolean;LNRequired@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromPurchase@23(VAR WarehouseActivityLine@1000 : Record 5767;PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromSales@27(VAR WarehouseActivityLine@1000 : Record 5767;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromTransfer@28(VAR WarehouseActivityLine@1000 : Record 5767;TransferLine@1001 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromProd@29(VAR WarehouseActivityLine@1000 : Record 5767;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromComp@30(VAR WarehouseActivityLine@1000 : Record 5767;ProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindPurchLine@31(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindSalesLine@32(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindTransLine@33(VAR TransferLine@1000 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindProdOrderLine@34(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindProdOrderComp@35(VAR ProdOrderComp@1000 : Record 5407);
+    BEGIN
     END;
 
     BEGIN

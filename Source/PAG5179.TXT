@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,20 +25,20 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Versionsnummer des archivierten Belegs an.;
                            ENU=Specifies the version number of the archived document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Date }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegzeilennummer des Angebots oder Auftrags an, auf den sich die Bemerkung bezieht.;
                            ENU=Specifies the document line number of the quote or order to which the comment applies.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Code;
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer für die Bemerkung an.;
                            ENU=Specifies the line number for the comment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
   }

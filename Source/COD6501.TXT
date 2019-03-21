@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -328,9 +328,13 @@
       PartialGlobalDataSetExists := TRUE;
       FullGlobalDataSetExists := FullDataSet;
       AdjustForDoubleEntries;
+
+      OnAfterRetrieveLookupData(TrackingSpecification,FullDataSet,TempGlobalReservEntry,TempGlobalEntrySummary);
     END;
 
     LOCAL PROCEDURE TransferItemLedgToTempRec@67(VAR ItemLedgEntry@1000 : Record 32;VAR TrackingSpecification@1001 : TEMPORARY Record 336);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
       IF ItemLedgEntry.FINDSET THEN
         REPEAT
@@ -355,8 +359,11 @@
             END ELSE
               TempGlobalReservEntry."Shipment Date" := DMY2DATE(31,12,9999);
 
-            IF TempGlobalReservEntry.INSERT THEN
-              CreateEntrySummary(TrackingSpecification,TempGlobalReservEntry);
+            IsHandled := FALSE;
+            OnTransferItemLedgToTempRecOnBeforeInsert(TempGlobalReservEntry,ItemLedgEntry,TrackingSpecification,IsHandled);
+            IF NOT IsHandled THEN
+              IF TempGlobalReservEntry.INSERT THEN
+                CreateEntrySummary(TrackingSpecification,TempGlobalReservEntry);
           END;
         UNTIL ItemLedgEntry.NEXT = 0;
     END;
@@ -367,6 +374,7 @@
         REPEAT
           TempGlobalReservEntry := TempReservEntry;
           TempGlobalReservEntry."Transferred from Entry No." := 0;
+          OnAfterTransferReservEntryToTempRec(TempGlobalReservEntry,TempReservEntry);
           IF TempGlobalReservEntry.INSERT THEN
             CreateEntrySummary(TrackingSpecification,TempGlobalReservEntry);
         UNTIL TempReservEntry.NEXT = 0;
@@ -378,6 +386,8 @@
     BEGIN
       CreateEntrySummary2(TrackingSpecification,LookupMode::"Serial No.",TempReservEntry);
       CreateEntrySummary2(TrackingSpecification,LookupMode::"Lot No.",TempReservEntry);
+
+      OnAfterCreateEntrySummary(TrackingSpecification,TempGlobalEntrySummary);
     END;
 
     LOCAL PROCEDURE CreateEntrySummary2@68(TrackingSpecification@1005 : TEMPORARY Record 336;LookupMode@1003 : 'Serial No.,Lot No.';TempReservEntry@1002 : TEMPORARY Record 337);
@@ -421,6 +431,7 @@
           TempGlobalEntrySummary."Serial No." := '';
         TempGlobalEntrySummary."Lot No." := TempReservEntry."Lot No.";
         TempGlobalEntrySummary."Bin Active" := CurrBinCode <> '';
+        OnBeforeUpdateBinContent(TempGlobalEntrySummary,TempReservEntry);
         UpdateBinContent(TempGlobalEntrySummary);
 
         // If consumption/output fill in double entry value here:
@@ -454,6 +465,8 @@
         TempGlobalEntrySummary.INSERT
       ELSE
         TempGlobalEntrySummary.MODIFY;
+
+      OnAfterCreateEntrySummary2(TempGlobalEntrySummary,TempReservEntry);
     END;
 
     LOCAL PROCEDURE MinValueAbs@20(Value1@1000 : Decimal;Value2@1001 : Decimal) : Decimal;
@@ -464,7 +477,8 @@
       EXIT(Value2);
     END;
 
-    LOCAL PROCEDURE AddSelectedTrackingToDataSet@53(VAR TempEntrySummary@1000 : TEMPORARY Record 338;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;CurrentSignFactor@1005 : Integer);
+    [External]
+    PROCEDURE AddSelectedTrackingToDataSet@53(VAR TempEntrySummary@1000 : TEMPORARY Record 338;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;CurrentSignFactor@1005 : Integer);
     VAR
       TrackingSpecification2@1002 : Record 336;
       LastEntryNo@1003 : Integer;
@@ -516,6 +530,7 @@
             TempTrackingSpecification."New Lot No." := TempTrackingSpecification."Lot No.";
           END;
           TempTrackingSpecification.VALIDATE("Quantity (Base)",TempEntrySummary."Selected Quantity");
+          OnBeforeTempTrackingSpecificationInsert(TempTrackingSpecification,TempEntrySummary);
           TempTrackingSpecification.INSERT;
           UpdateTrackingDataSetWithChange(TempTrackingSpecification,TRUE,CurrentSignFactor,ChangeType::Insert);
         END;
@@ -603,6 +618,7 @@
         TempGlobalChangedEntrySummary."Current Pending Quantity" := NewQuantity;
         IF TempTrackingSpecificationChanged."Serial No." <> '' THEN
           TempGlobalChangedEntrySummary."Table ID" := DATABASE::"Tracking Specification"; // Not a summary line
+        OnBeforeTempGlobalChangedEntrySummaryInsert(TempGlobalChangedEntrySummary,TempTrackingSpecificationChanged);
         TempGlobalChangedEntrySummary.INSERT;
         PartialGlobalDataSetExists := FALSE; // The partial data set does not cover the new line
       END ELSE
@@ -707,7 +723,7 @@
     VAR
       TrackingSpecification2@1002 : Record 336;
       LookupMode@1000 : 'Serial No.,Lot No.';
-      PreviousLotNo@1004 : Code[20];
+      PreviousLotNo@1004 : Code[50];
     BEGIN
       AvailabilityOK := TRUE;
       IF TempTrackingSpecification.Positive THEN
@@ -819,6 +835,8 @@
         TrackingSpecification."Expiration Date" := 0D;
         TrackingSpecification."New Expiration Date" := 0D;
       END;
+
+      OnAfterTransferExpDateFromSummary(TrackingSpecification,TempEntrySummary);
     END;
 
     LOCAL PROCEDURE AdjustForDoubleEntries@34();
@@ -942,7 +960,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE FindRelatedParentTrkgSpec@40(ItemJnlLine@1001 : Record 83;VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;SerialNo@1002 : Code[20];LotNo@1003 : Code[20]) : Boolean;
+    LOCAL PROCEDURE FindRelatedParentTrkgSpec@40(ItemJnlLine@1001 : Record 83;VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;SerialNo@1002 : Code[50];LotNo@1003 : Code[50]) : Boolean;
     BEGIN
       ItemJnlLine.TESTFIELD("Order Type",ItemJnlLine."Order Type"::Production);
       TempTrackingSpecification.RESET;
@@ -1055,7 +1073,7 @@
     END;
 
     [External]
-    PROCEDURE FindLotNoBySNSilent@4(VAR LotNo@1001 : Code[20];TrackingSpecification@1000 : Record 336) : Boolean;
+    PROCEDURE FindLotNoBySNSilent@4(VAR LotNo@1001 : Code[50];TrackingSpecification@1000 : Record 336) : Boolean;
     BEGIN
       IF NOT (PartialGlobalDataSetExists OR FullGlobalDataSetExists) THEN
         RetrieveLookupData(TrackingSpecification,TRUE);
@@ -1068,6 +1086,22 @@
 
       LotNo := TempGlobalEntrySummary."Lot No.";
       EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE GetAvailableLotQty@21(TrackingSpecification@1000 : Record 336) : Decimal;
+    BEGIN
+      IF TrackingSpecification."Lot No." = '' THEN
+        EXIT(0);
+
+      IF NOT (PartialGlobalDataSetExists OR FullGlobalDataSetExists) THEN
+        RetrieveLookupData(TrackingSpecification,TRUE);
+
+      TempGlobalEntrySummary.RESET;
+      TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
+      TempGlobalEntrySummary.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+      TempGlobalEntrySummary.CALCSUMS("Total Available Quantity");
+      EXIT(TempGlobalEntrySummary."Total Available Quantity");
     END;
 
     [External]
@@ -1112,6 +1146,51 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterAssistEditTrackingNo@24(VAR TrackingSpecification@1000 : Record 336;VAR TempGlobalEntrySummary@1001 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateEntrySummary@13(TrackingSpecification@1000 : Record 336;VAR TempGlobalEntrySummary@1001 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateEntrySummary2@10(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338;VAR TempGlobalReservEntry@1001 : TEMPORARY Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRetrieveLookupData@12(VAR TrackingSpecification@1000 : Record 336;FullDataSet@1001 : Boolean;VAR TempGlobalReservEntry@1002 : TEMPORARY Record 337;VAR TempGlobalEntrySummary@1003 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferExpDateFromSummary@17(VAR TrackingSpecification@1000 : Record 336;VAR TempEntrySummary@1001 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferReservEntryToTempRec@18(VAR GlobalReservEntry@1000 : Record 337;ReservEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempTrackingSpecificationInsert@6(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;VAR TempEntrySummary@1001 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempGlobalChangedEntrySummaryInsert@19(VAR TempGlobalChangedEntrySummary@1000 : TEMPORARY Record 338;VAR TempTrackingSpecificationChanged@1001 : TEMPORARY Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateBinContent@15(VAR TempEntrySummary@1000 : TEMPORARY Record 338;VAR TempReservationEntry@1001 : TEMPORARY Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferItemLedgToTempRecOnBeforeInsert@5(VAR TempGlobalReservEntry@1000 : TEMPORARY Record 337;ItemLedgerEntry@1001 : Record 32;TrackingSpecification@1002 : Record 336;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

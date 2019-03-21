@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,8 @@
                                                    CaptionML=[DEU=Letzte Aktualisierung Rechnungspostennummer;
                                                               ENU=Last Update Invoice Entry No.];
                                                    Editable=No }
+    { 59  ;   ;Restore Connection  ;Boolean       ;CaptionML=[DEU=Verbindung wiederherstellen;
+                                                              ENU=Restore Connection] }
     { 60  ;   ;Is Enabled          ;Boolean       ;OnValidate=BEGIN
                                                                 EnableCRMConnection;
                                                                 UpdateIsEnabledState;
@@ -59,8 +61,8 @@
                                                                 UpdateIsEnabledState;
                                                               END;
 
-                                                   CaptionML=[DEU=Dynamics NAV-Benutzer müssen Dynamics 365 for Sales-Benutzern zugeordnet werden;
-                                                              ENU=Dynamics NAV Users Must Map to Dynamics 365 for Sales Users] }
+                                                   CaptionML=[DEU=Business Central-Nutzer müssen Dynamics 365 for Sales-Nutzern zugeordnet sein;
+                                                              ENU=Business Central Users Must Map to Dynamics 365 for Sales Users] }
     { 62  ;   ;Is User Mapped To CRM User;Boolean ;CaptionML=[DEU=Ist Benutzer dem CRM-Benutzer zugeordnet;
                                                               ENU=Is User Mapped To CRM User] }
     { 63  ;   ;CRM Version         ;Text30        ;CaptionML=[DEU=CRM-Version;
@@ -128,6 +130,13 @@
                                                               ENU=Dynamics NAV OData Accesskey] }
     { 75  ;   ;Default CRM Price List ID;GUID     ;CaptionML=[DEU=Standard-CRM-Preislisten-ID;
                                                               ENU=Default CRM Price List ID] }
+    { 76  ;   ;Proxy Version       ;Integer       ;OnValidate=BEGIN
+                                                                UpdateConnectionString;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Proxyversion;
+                                                              ENU=Proxy Version] }
     { 80  ;   ;Auto Create Sales Orders;Boolean   ;OnValidate=VAR
                                                                 CRMSetupDefaults@1000 : Codeunit 5334;
                                                               BEGIN
@@ -182,6 +191,8 @@
                                                    Editable=No }
     { 138 ;   ;Server Connection String;BLOB      ;CaptionML=[DEU=Server-Verbindungszeichenfolge;
                                                               ENU=Server Connection String] }
+    { 139 ;   ;Disable Reason      ;Text250       ;CaptionML=[DEU=Grund für Deaktivierung;
+                                                              ENU=Disable Reason] }
   }
   KEYS
   {
@@ -196,17 +207,16 @@
       CRMIntegrationManagement@1055 : Codeunit 5330;
       CantRegisterDisabledConnectionErr@1001 : TextConst 'DEU=Eine deaktivierte Verbindung kann nicht registriert werden.;ENU=A disabled connection cannot be registered.';
       ConnectionErr@1009 : TextConst '@@@=%1 Error message from the provider (.NET exception message);DEU=Die Verbindungseinrichtung kann nicht überprüft werden. Überprüfen Sie die Einstellungen, und versuchen Sie es noch einmal.\Detaillierte Fehlerbeschreibung: %1.;ENU=The connection setup cannot be validated. Verify the settings and try again.\Detailed error description: %1.';
-      ConnectionStringFormatTok@1000 : TextConst '@@@={Locked};DEU="Url=%1; UserName=%2; Password=%3; %4";ENU="Url=%1; UserName=%2; Password=%3; %4"';
+      ConnectionStringFormatTok@1000 : TextConst '@@@={Locked};DEU="Url=%1; UserName=%2; Password=%3; ProxyVersion=%4; %5";ENU="Url=%1; UserName=%2; Password=%3; ProxyVersion=%4; %5"';
       ConnectionSuccessMsg@1008 : TextConst 'DEU=Der Verbindungstest war erfolgreich. Die Einstellungen sind gültig.;ENU=The connection test was successful. The settings are valid.';
       ConnectionSuccessNotEnabledForCurrentUserMsg@1007 : TextConst '@@@="%1 = Current User ID, %2 - product name, %3 = CRM product name";DEU=Der Verbindungstest war erfolgreich. Die Einstellungen sind gültig.\\Da jetzt jedoch das Feld "%2-Benutzer müssen zu %3-Benutzern zugeordnet werden" aktiviert ist, ist die %3-Dynamics CRM-Integration für %1 nicht aktiviert.;ENU=The connection test was successful. The settings are valid.\\However, because the %2 Users Must Map to %3 Users field is set, %3 integration is not enabled for %1.';
       CannotResolveUserFromConnectionSetupErr@1013 : TextConst '@@@="%1 = CRM product name";DEU=Der in der CRM-Verbindungseinrichtung angegebene %1-Benutzer existiert nicht.;ENU=The %1 user that is specified in the CRM connection setup does not exist.';
       DetailsMissingErr@1006 : TextConst '@@@="%1 = CRM product name";DEU=Eine %1-URL, ein Benutzername und Kennwort sind für eine Verbindung erforderlich.;ENU=A %1 URL, user name and password are required to enable a connection.';
-      UnableToRetrieveCrmVersionErr@1004 : TextConst '@@@="%1 = CRM product name";DEU=Die %1-Version kann nicht abgerufen werden.;ENU=Unable to retrieve the %1 version.';
       MissingUsernameTok@1003 : TextConst '@@@={Locked};DEU={USER};ENU={USER}';
       MissingPasswordTok@1005 : TextConst '@@@={Locked};DEU={PASSWORD};ENU={PASSWORD}';
       ProcessDialogMapTitleMsg@1011 : TextConst '@@@=@1 Progress dialog map no.;DEU=Synchronisieren von @1;ENU=Synchronizing @1';
       UserCRMSetupTxt@1015 : TextConst 'DEU=CRM-Benutzereinrichtung;ENU=User CRM Setup';
-      CannotConnectCRMErr@1014 : TextConst '@@@=%1 - email of the user;DEU=Das System kann keine Verbindung mit Microsoft Dynamics 365 herstellen. Überprüfen Sie die Anmeldeinformationen der Verbindung für den Benutzernamen %1.;ENU=The system is unable to connect to Microsoft Dynamics 365. Verify credentials of the connection for the user name %1.';
+      CannotConnectCRMErr@1014 : TextConst '@@@="%1 - email of the user, %2 = CRM product name";DEU=Das System kann keine Verbindung mit %2 herstellen, und die Verbindung wurde deaktiviert. Überprüfen Sie die Anmeldeinformationen des Benutzerkontos %1, und aktivieren Sie die Verbindung im Fenster "Microsoft Dynamics 365-Verbindungseinrichtung" erneut.;ENU=The system is unable to connect to %2, and the connection has been disabled. Verify the credentials of the user account %1, and then enable the connection again in the Microsoft Dynamics 365 Connection Setup window.';
       LCYMustMatchBaseCurrencyErr@1016 : TextConst '@@@=%1,%2 - ISO currency codes;DEU=Mandantenwährungscode %1 entspricht nicht dem ISO-Währungscode %2 der CRM-Basiswährung.;ENU=LCY Code %1 does not match ISO Currency Code %2 of the CRM base currency.';
       UserNameMustIncludeDomainErr@1020 : TextConst 'DEU=Der Benutzername muss die Domäne enthalten, wenn der Authentifizierungstyp auf "Active Directory" gesetzt ist.;ENU=The user name must include the domain when the authentication type is set to Active Directory.';
       UserNameMustBeEmailErr@1021 : TextConst 'DEU=Der Benutzername muss eine gültige E-Mail-Adresse sein, wenn der Authentifizierungstyp auf "Office 365" gesetzt ist.;ENU=The user name must be a valid email address when the authentication type is set to Office 365.';
@@ -258,7 +268,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateAllConnectionRegistrations@4();
     BEGIN
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM));
@@ -320,7 +329,7 @@
       EXIT(GetConnectionStringWithPassword + 'CallerID=' + CallerID);
     END;
 
-    LOCAL PROCEDURE GetConnectionStringWithPassword@53() ConnectionString : Text;
+    PROCEDURE GetConnectionStringWithPassword@53() ConnectionString : Text;
     VAR
       PasswordPlaceHolderPos@1000 : Integer;
     BEGIN
@@ -335,7 +344,6 @@
         COPYSTR(ConnectionString,PasswordPlaceHolderPos + STRLEN(MissingPasswordTok));
     END;
 
-    [Internal]
     PROCEDURE RegisterUserConnection@6() ConnectionName : Text;
     VAR
       SyncUser@1000 : Record 2000000120;
@@ -349,7 +357,7 @@
         VALIDATE("Is Enabled",FALSE);
         VALIDATE("Is User Mapping Required",FALSE);
         MODIFY;
-        ShowError(UserCRMSetupTxt,STRSUBSTNO(CannotConnectCRMErr,"User Name"));
+        ShowError(UserCRMSetupTxt,STRSUBSTNO(CannotConnectCRMErr,"User Name",CRMProductName.SHORT));
       END ELSE
         ConnectionName := RegisterAuthUserConnection;
     END;
@@ -433,7 +441,6 @@
           CODEUNIT::"Auto Create Sales Orders"));
     END;
 
-    [Internal]
     PROCEDURE PerformTestConnection@19();
     BEGIN
       VerifyTestConnection;
@@ -447,7 +454,6 @@
       MESSAGE(ConnectionSuccessMsg);
     END;
 
-    [Internal]
     PROCEDURE VerifyTestConnection@21() : Boolean;
     BEGIN
       IF ("Server Address" = '') OR ("User Name" = '') OR NOT HasPassword THEN
@@ -477,48 +483,29 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryReadSystemUsers@14();
+    PROCEDURE TryReadSystemUsers@14();
     VAR
       CRMSystemuser@1000 : Record 5340;
     BEGIN
       CRMSystemuser.FINDFIRST;
     END;
 
-    LOCAL PROCEDURE CreateOrganizationService@10(VAR service@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.IOrganizationService");
-    VAR
-      crmConnection@1002 : DotNet "'Microsoft.Xrm.Tooling.Connector, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Tooling.Connector.CrmServiceClient";
+    LOCAL PROCEDURE CreateOrganizationService@10(VAR CRMHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
     BEGIN
-      crmConnection := crmConnection.CrmServiceClient(GetConnectionStringWithPassword);
-      IF crmConnection.IsReady THEN BEGIN
-        IF NOT ISNULL(crmConnection.OrganizationWebProxyClient) THEN
-          service := crmConnection.OrganizationWebProxyClient
-        ELSE
-          service := crmConnection.OrganizationServiceProxy;
-        EXIT;
-      END;
-
-      IF NOT ISNULL(crmConnection.LastCrmException) THEN
-        ERROR(crmConnection.LastCrmException.Message);
-      ERROR(crmConnection.LastCrmError);
+      CRMHelper := CRMHelper.CrmHelper(GetConnectionStringWithPassword);
     END;
 
     [TryFunction]
     LOCAL PROCEDURE GetCrmVersion@15(VAR Version@1003 : Text);
     VAR
-      service@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.IOrganizationService";
-      request@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.OrganizationRequest";
-      response@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.OrganizationResponse";
+      CRMHelper@1004 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
     BEGIN
       IF NOT DoReadCRMData THEN
         EXIT;
 
       Version := '';
-      CreateOrganizationService(service);
-      request := request.OrganizationRequest;
-      request.RequestName := 'RetrieveVersion';
-      response := service.Execute(request);
-      IF NOT response.Results.TryGetValue('Version',Version) THEN
-        ERROR(UnableToRetrieveCrmVersionErr,CRMProductName.SHORT);
+      CreateOrganizationService(CRMHelper);
+      Version := CRMHelper.GetConnectedCrmVersion;
     END;
 
     [External]
@@ -532,7 +519,6 @@
       EXIT(FALSE);
     END;
 
-    [Internal]
     PROCEDURE IsCurrentUserMappedToCrmSystemUser@13() : Boolean;
     VAR
       User@1000 : Record 2000000120;
@@ -577,6 +563,7 @@
       VALIDATE("Authentication Type","Authentication Type"::Office365);
       VALIDATE("User Name",SourceCRMConnectionSetup."User Name");
       SetPassword(PasswordText);
+      VALIDATE("Proxy Version",SourceCRMConnectionSetup."Proxy Version");
       MODIFY(TRUE);
     END;
 
@@ -593,6 +580,8 @@
         RegisterUserConnection;
         VerifyBaseCurrencyMatchesLCY;
         EnableIntegrationTables;
+        IF "Disable Reason" <> '' THEN
+          CRMIntegrationManagement.ClearConnectionDisableReason(Rec);
       END ELSE BEGIN
         "CRM Version" := '';
         "Is S.Order Integration Enabled" := FALSE;
@@ -602,6 +591,7 @@
         BaseCurrencyPrecision := 0;
         BaseCurrencySymbol := '';
         UpdateCRMJobQueueEntriesStatus;
+        CRMIntegrationManagement.ClearState;
       END;
     END;
 
@@ -641,6 +631,19 @@
         CRMSystemuser.InviteStatusCode := CRMSystemuser.InviteStatusCode::InvitationAccepted;
         CRMSystemuser.IsIntegrationUser := TRUE;
         CRMSystemuser.MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE RestoreConnection@59();
+    BEGIN
+      // This function should be called from OnAfterUpgradeComplete trigger (when introduced)
+      IF "Restore Connection" THEN BEGIN
+        "Restore Connection" := FALSE;
+        MODIFY;
+        COMMIT;
+        IF TestConnection THEN
+          VALIDATE("Is Enabled",TRUE);
+        MODIFY;
       END;
     END;
 
@@ -733,7 +736,6 @@
       CRMConnectionSetup."Is User Mapping Required" := FALSE;
     END;
 
-    [Internal]
     PROCEDURE RefreshDataFromCRM@31();
     VAR
       TempCRMConnectionSetup@1000 : TEMPORARY Record 5330;
@@ -797,10 +799,9 @@
       CRMTransactioncurrency.GET(CRMOrganization.BaseCurrencyId);
       GLSetup.GET;
       IF DELCHR(CRMTransactioncurrency.ISOCurrencyCode) <> DELCHR(GLSetup."LCY Code") THEN
-        ERROR(STRSUBSTNO(LCYMustMatchBaseCurrencyErr,GLSetup."LCY Code",CRMTransactioncurrency.ISOCurrencyCode));
+        ERROR(LCYMustMatchBaseCurrencyErr,GLSetup."LCY Code",CRMTransactioncurrency.ISOCurrencyCode);
     END;
 
-    [Internal]
     PROCEDURE PerformWebClientUrlReset@32();
     VAR
       TempCRMConnectionSetup@1000 : TEMPORARY Record 5330;
@@ -875,7 +876,6 @@
     BEGIN
     END;
 
-    [Internal]
     PROCEDURE GetDefaultCRMConnection@46(ConnectionName@1000 : Text) : Text;
     BEGIN
       OnGetDefaultCRMConnection(ConnectionName);
@@ -903,8 +903,9 @@
 
     PROCEDURE UpdateConnectionString@50() ConnectionString : Text;
     BEGIN
-      ConnectionString := STRSUBSTNO(
-          ConnectionStringFormatTok,"Server Address",GetUserName,MissingPasswordTok,CrmAuthenticationType);
+      ConnectionString :=
+        STRSUBSTNO(
+          ConnectionStringFormatTok,"Server Address",GetUserName,MissingPasswordTok,"Proxy Version",CrmAuthenticationType);
       SetConnectionString(ConnectionString);
     END;
 

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kostenrechnungsanalyse;
                ENU=Cost Acctg. Analysis];
+    ApplicationArea=#CostAccounting;
     OnInitReport=BEGIN
                    FOR i := 1 TO 10 DO BEGIN
                      CostCenter[i].INIT;
@@ -22,6 +23,7 @@
                     FilterTxt := Text000 + ' ' + "Cost Type".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

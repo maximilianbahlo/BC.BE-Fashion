@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CheckAndUpdateDocExchCrMemoStatus@18(SalesCrMemoHeader@1002 : Record 114);
     VAR
       NewStatus@1000 : Option;
@@ -53,7 +52,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CheckAndUpdateDocExchInvoiceStatus@1(SalesInvoiceHeader@1001 : Record 112);
     VAR
       NewStatus@1000 : Option;
@@ -68,7 +66,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CheckAndUpdateDocExchServiceInvoiceStatus@2(ServiceInvoiceHeader@1001 : Record 5992);
     VAR
       NewStatus@1000 : Option;
@@ -83,7 +80,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CheckAndUpdateDocExchServiceCrMemoStatus@4(ServiceCrMemoHeader@1002 : Record 5994);
     VAR
       NewStatus@1000 : Option;

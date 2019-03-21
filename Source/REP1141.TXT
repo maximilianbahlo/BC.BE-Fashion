@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                              ENU=Year Ending Date];
                   ToolTipML=[DEU=Gibt an, dass alle Kostenposten bis einschließlich des von Ihnen im Bericht eingegebenen Datums gelöscht werden sollen.;
                              ENU=Specifies that you want to delete all cost entries up to and including the date that you enter in the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=YearEndDate;
                   OnValidate=BEGIN
                                IF YearEndDate <> CALCDATE('<CY>',YearEndDate) THEN

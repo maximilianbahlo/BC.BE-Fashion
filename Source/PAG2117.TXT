@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,26 +15,37 @@
     SourceTable=Table981;
     PageType=StandardDialog;
     SourceTableTemporary=Yes;
-    RefreshOnActivate=Yes;
     ShowFilter=No;
     OnOpenPage=BEGIN
                  SetDefaultDate;
                END;
 
-    OnQueryClosePage=BEGIN
+    OnQueryClosePage=VAR
+                       O365SalesInitialSetup@1001 : Record 2110;
+                       PaymentMethod@1002 : Record 289;
+                     BEGIN
                        IF CloseAction <> ACTION::OK THEN
                          EXIT;
+
+                       IF NOT PaymentMethod.GET(PaymentMethodCode) THEN
+                         ERROR(PaymentMethodDoesNotExistErr);
+
                        TempPaymentRegistrationBuffer.VALIDATE("Payment Method Code",PaymentMethodCode);
                        TempPaymentRegistrationBuffer.MODIFY(TRUE);
                        IF TempPaymentRegistrationBuffer."Amount Received" = 0 THEN
                          ERROR(MustSpecifyAmountErr);
+
+                       O365SalesInitialSetup.UpdateDefaultPaymentMethod(PaymentMethodCode);
                      END;
 
-    OnAfterGetCurrRecord=BEGIN
+    OnAfterGetCurrRecord=VAR
+                           O365SalesInitialSetup@1000 : Record 2110;
+                         BEGIN
                            RefreshPaymentRegistrationBuffer(TempPaymentRegistrationBuffer);
 
                            SetPaymentRegistrationBuffer(TempPaymentRegistrationBuffer);
-                           PaymentMethodCode := TempPaymentRegistrationBuffer."Payment Method Code";
+                           IF O365SalesInitialSetup.GET THEN
+                             PaymentMethodCode := O365SalesInitialSetup."Default Payment Method Code";
                          END;
 
   }
@@ -77,19 +88,20 @@
                            ENU=Specifies how payment was made.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=PaymentMethodCode;
-                TableRelation="Payment Method" WHERE (Use for Invoicing=CONST(Yes));
-                OnLookup=VAR
-                           O365PaymentMethod@1000 : Record 2154;
-                           CloseAction@1001 : Action;
-                         BEGIN
-                           CloseAction := PAGE.RUNMODAL(PAGE::"O365 Payment Method List",O365PaymentMethod);
-                           IF CloseAction <> ACTION::LookupOK THEN
-                             EXIT;
-
-                           TempPaymentRegistrationBuffer.VALIDATE("Payment Method Code",O365PaymentMethod.Code);
-                         END;
-
-                QuickEntry=False }
+                TableRelation="Payment Method";
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               TempO365PaymentMethod@1000 : TEMPORARY Record 2154;
+                               PaymentMethod@1001 : Record 289;
+                             BEGIN
+                               TempO365PaymentMethod.RefreshRecords;
+                               IF TempO365PaymentMethod.GET(PaymentMethodCode) THEN;
+                               IF PAGE.RUNMODAL(PAGE::"O365 Payment Method List",TempO365PaymentMethod) = ACTION::LookupOK THEN
+                                 PaymentMethodCode := TempO365PaymentMethod.Code;
+                               IF NOT PaymentMethod.GET(PaymentMethodCode) THEN
+                                 ERROR(PaymentMethodDoesNotExistErr);
+                             END;
+                              }
 
     { 9   ;1   ;Group     ;
                 CaptionML=[DEU=Zahlungsdatum;
@@ -167,8 +179,8 @@
       DateReceivedHasBeenSetToPostingDateMsg@1003 : TextConst 'DEU=Das Empfangsdatum liegt vor dem Datum, an dem die Rechnung gesendet wurde. Wir legen das Datum daher auf das Sendedatum fest.;ENU=The received date is earlier than the date the invoice was sent, so we set the date to when it was sent.';
       AmountModified@1006 : Boolean;
       PaymentMethodCode@1007 : Code[10];
+      PaymentMethodDoesNotExistErr@1005 : TextConst 'DEU=Die angegebene Zahlungsmethode ist nicht vorhanden. Bitte wählen Sie eine andere Zahlungsmethode.;ENU=The specified payment method does not exist, please select another payment method.';
 
-    [Internal]
     PROCEDURE SetPaymentRegistrationBuffer@1(VAR NewTempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
     BEGIN
       TempPaymentRegistrationBuffer.COPY(NewTempPaymentRegistrationBuffer,TRUE);

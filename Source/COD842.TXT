@@ -2,17 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     OnRun=VAR
             CashFlowSetup@1002 : Record 843;
+            CashFlowWorksheetLine@1004 : Record 846;
+            CashFlowForecast@1003 : Record 840;
             CashFlowManagement@1000 : Codeunit 841;
             OriginalWorkDate@1001 : Date;
           BEGIN
+            IF (NOT CashFlowForecast.WRITEPERMISSION) OR
+               (NOT CashFlowWorksheetLine.WRITEPERMISSION)
+            THEN
+              EXIT;
+
             RemoveScheduledTaskIfUserInactive;
 
             OriginalWorkDate := WORKDATE;
@@ -34,7 +41,7 @@
       JobQueueManagement@1000 : Codeunit 456;
       PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period';
     BEGIN
-      IF NOT LogInManagement.UserLogonExistsWithinPeriod(PeriodType::Week,2) THEN
+      IF NOT LogInManagement.AnyUserLoginExistsWithinPeriod(PeriodType::Week,2) THEN
         JobQueueManagement.DeleteJobQueueEntries(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"Cash Flow Forecast Update");
     END;
 

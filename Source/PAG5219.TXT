@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5222;
                       RunPageLink=Table Name=CONST(Misc. Article Information),
                                   No.=FIELD(Employee No.),
@@ -46,20 +46,20 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Nummer für den Mitarbeiter an.;
                            ENU=Specifies a number for the employee.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Employee No.";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zum Definieren der Art der Personalausstattung an.;
                            ENU=Specifies a code to define the type of miscellaneous article.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Misc. Article Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Personalausstattung an.;
                            ENU=Specifies a description of the miscellaneous article.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=Description }
 
     { 19  ;2   ;Field     ;
@@ -71,25 +71,25 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Mitarbeiter die Personalausstattung zum ersten Mal erhalten hat.;
                            ENU=Specifies the date when the employee first received the miscellaneous article.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="From Date" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, ab dem der Mitarbeiter die Personalausstattung nicht mehr besitzt.;
                            ENU=Specifies the date when the employee no longer possesses the miscellaneous article.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="To Date" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Personalausstattung verwendet wird.;
                            ENU=Specifies that the miscellaneous article is in use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="In Use" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob eine Bemerkung diesem Posten zugeordnet ist.;
                            ENU=Specifies if a comment is associated with this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

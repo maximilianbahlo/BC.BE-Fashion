@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -163,9 +163,9 @@
           ELSE
             QtyAvailBase := BinContent.CalcQtyAvailToTake(0);
           IF QtyAvailBase < QtyChangeBase THEN
-            ERROR(STRSUBSTNO(Text001,FIELDCAPTION("Qty. (Base)"),QtyChangeBase,BinContent.TABLECAPTION,FIELDCAPTION("Bin Code")))
+            ERROR(Text001,FIELDCAPTION("Qty. (Base)"),QtyChangeBase,BinContent.TABLECAPTION,FIELDCAPTION("Bin Code"))
         END ELSE
-          ERROR(STRSUBSTNO(Text001,FIELDCAPTION("Qty. (Base)"),QtyChangeBase,BinContent.TABLECAPTION,FIELDCAPTION("Bin Code")));
+          ERROR(Text001,FIELDCAPTION("Qty. (Base)"),QtyChangeBase,BinContent.TABLECAPTION,FIELDCAPTION("Bin Code"));
       END;
 
       IF BinContent."Qty. per Unit of Measure" = WarehouseActivityLine."Qty. per Unit of Measure" THEN BEGIN

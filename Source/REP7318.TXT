@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                    WhseActivHeader@1000 : Record 5766;
                    TempWhseItemTrkgLine@1001 : TEMPORARY Record 6550;
                    ItemTrackingMgt@1002 : Codeunit 6500;
+                   IsHandled@1003 : Boolean;
                  BEGIN
                    CreatePick.CreateWhseDocument(FirstActivityNo,LastActivityNo,TRUE);
 
@@ -34,8 +35,12 @@
                          WhseActivHeader.SortWhseDoc;
                      UNTIL WhseActivHeader.NEXT = 0;
 
-                     IF PrintDoc THEN
-                       REPORT.RUN(REPORT::"Picking List",FALSE,FALSE,WhseActivHeader);
+                     IF PrintDoc THEN BEGIN
+                       IsHandled := FALSE;
+                       OnBeforePrintPickingList(WhseActivHeader,IsHandled);
+                       IF NOT IsHandled THEN
+                         REPORT.RUN(REPORT::"Picking List",FALSE,FALSE,WhseActivHeader);
+                     END;
                    END ELSE
                      ERROR(NothingToHandleErr);
                  END;
@@ -285,9 +290,9 @@
     PROCEDURE GetResultMessage@3() : Boolean;
     VAR
       WhseActivHeader@1000 : Record 5766;
-      ExpiredItemMessageText@1001 : Text[100];
+      CannotBeHandledReason@1001 : Text;
     BEGIN
-      ExpiredItemMessageText := CreatePick.GetExpiredItemMessage;
+      CannotBeHandledReason := CreatePick.GetCannotBeHandledReason;
       IF FirstActivityNo = '' THEN
         EXIT(FALSE);
 
@@ -298,20 +303,20 @@
             MESSAGE(
               STRSUBSTNO(
                 SingleActivAndWhseShptCreatedMsg,FORMAT(WhseActivHeader.Type),FirstActivityNo,
-                FORMAT(WhseActivHeader.Type),ExpiredItemMessageText))
+                FORMAT(WhseActivHeader.Type),CannotBeHandledReason))
           ELSE
             MESSAGE(
               STRSUBSTNO(
                 MultipleActivAndWhseShptCreatedMsg,FORMAT(WhseActivHeader.Type),FirstActivityNo,LastActivityNo,
-                FORMAT(WhseActivHeader.Type),ExpiredItemMessageText));
+                FORMAT(WhseActivHeader.Type),CannotBeHandledReason));
         END ELSE BEGIN
           IF FirstActivityNo = LastActivityNo THEN
             MESSAGE(
-              STRSUBSTNO(SingleActivCreatedMsg,FORMAT(WhseActivHeader.Type),FirstActivityNo,ExpiredItemMessageText))
+              STRSUBSTNO(SingleActivCreatedMsg,FORMAT(WhseActivHeader.Type),FirstActivityNo,CannotBeHandledReason))
           ELSE
             MESSAGE(
               STRSUBSTNO(MultipleActivCreatedMsg,FORMAT(WhseActivHeader.Type),
-                FirstActivityNo,LastActivityNo,ExpiredItemMessageText));
+                FirstActivityNo,LastActivityNo,CannotBeHandledReason));
         END;
       END;
       EXIT(EverythingHandled);
@@ -341,6 +346,11 @@
       PrintDoc := PrintDoc2;
       DoNotFillQtytoHandle := DoNotFillQtytoHandle2;
       BreakbulkFilter := BreakbulkFilter2;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintPickingList@2(VAR WarehouseActivityHeader@1000 : Record 5766;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

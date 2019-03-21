@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Projektaufgabe - Kontoblatt;
                ENU=Job Task - Transaction Detail];
+    ApplicationArea=#Jobs;
     OnPreReport=BEGIN
                   JobFilter := Job.GETFILTERS;
                   JobLedgEntryFilter := "Job Ledger Entry".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

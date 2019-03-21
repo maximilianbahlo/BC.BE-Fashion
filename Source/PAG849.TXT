@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Cashflowplanungsübersicht;
-               ENU=Cash Flow Forecast List];
+    CaptionML=[DEU=Cashflowplanungen;
+               ENU=Cash Flow Forecasts];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table840;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Cash Flow Forecast Card;
     RefreshOnActivate=Yes;
     ActionList=ACTIONS
@@ -247,7 +249,7 @@
       CurrPage.SETSELECTIONFILTER(CashFlowAcc);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@4() : Text;
     VAR
       CashFlowForecast@1001 : Record 840;

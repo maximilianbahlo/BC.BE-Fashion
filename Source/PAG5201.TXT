@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Mitarbeiterübersicht;
-               ENU=Employee List];
+    CaptionML=[DEU=Mitarbeiter;
+               ENU=Employees];
+    ApplicationArea=#BasicHR;
     SourceTable=Table5200;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Employee Card;
     ActionList=ACTIONS
     {
@@ -27,7 +29,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5222;
                       RunPageLink=Table Name=CONST(Employee),
                                   No.=FIELD(No.);
@@ -42,7 +44,7 @@
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5200),
                                   No.=FIELD(No.);
@@ -53,7 +55,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  Employee@1001 : Record 5200;
@@ -79,7 +81,7 @@
                                  ENU=&Alternate Addresses];
                       ToolTipML=[DEU=Öffnen Sie die Liste der Adressen, die für den Mitarbeiter registriert sind.;
                                  ENU=Open the list of addresses that are registered for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5204;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Addresses }
@@ -88,7 +90,7 @@
                                  ENU=&Relatives];
                       ToolTipML=[DEU=Öffnen Sie die Liste der Verwandten, die für den Mitarbeiter registriert sind.;
                                  ENU=Open the list of relatives that are registered for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5209;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Relatives }
@@ -97,7 +99,7 @@
                                  ENU=Mi&sc. Article Information];
                       ToolTipML=[DEU=Öffnen Sie die Liste der Personalausstattung, die für den Mitarbeiter registriert ist.;
                                  ENU=Open the list of miscellaneous articles that are registered for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5219;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Filed }
@@ -106,7 +108,7 @@
                                  ENU=Co&nfidential Information];
                       ToolTipML=[DEU=Öffnen Sie die Liste der vertraulichen Informationen, die für den Mitarbeiter registriert sind.;
                                  ENU=Open the list of any confidential information that is registered for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5221;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Lock }
@@ -115,7 +117,7 @@
                                  ENU=Q&ualifications];
                       ToolTipML=[DEU=Öffnen Sie die Liste der Qualifikationen, die für den Mitarbeiter registriert sind.;
                                  ENU=Open the list of qualifications that are registered for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5206;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Certificate }
@@ -124,7 +126,7 @@
                                  ENU=A&bsences];
                       ToolTipML=[DEU=Abwesenheitsinformationen für den Mitarbeiter anzeigen.;
                                  ENU=View absence information for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5211;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Absence }
@@ -134,7 +136,7 @@
                                  ENU=Absences by Ca&tegories];
                       ToolTipML=[DEU=Kategorisierte Abwesenheitsinformationen für den Mitarbeiter anzeigen.;
                                  ENU=View categorized absence information for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5226;
                       RunPageLink=No.=FIELD(No.),
                                   Employee No. Filter=FIELD(No.);
@@ -144,7 +146,7 @@
                                  ENU=Misc. Articles &Overview];
                       ToolTipML=[DEU=Personalausstattung anzeigen, die für den Mitarbeiter registriert ist.;
                                  ENU=View miscellaneous articles that are registered for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5228;
                       Image=FiledOverview }
       { 56      ;2   ;Action    ;
@@ -152,7 +154,7 @@
                                  ENU=Con&fidential Info. Overview];
                       ToolTipML=[DEU=Vertrauliche Informationen anzeigen, die für den Mitarbeiter registriert sind.;
                                  ENU=View confidential information that is registered for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5229;
                       Image=ConfidentialOverview }
       { 57      ;    ;ActionContainer;
@@ -162,7 +164,7 @@
                                  ENU=Absence Registration];
                       ToolTipML=[DEU=Abwesenheit für den Mitarbeiter registrieren.;
                                  ENU=Register absence for the employee.];
-                      ApplicationArea=#BasicHR;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5212;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -181,6 +183,21 @@
                       RunPageLink=Employee No.=FIELD(No.);
                       Promoted=Yes;
                       Image=VendorLedger;
+                      PromotedCategory=Process }
+      { 5       ;1   ;Action    ;
+                      Name=PayEmployee;
+                      CaptionML=[DEU=Mitarbeiter bezahlen;
+                                 ENU=Pay Employee];
+                      ToolTipML=[DEU=Die Mitarbeiterposten für den ausgewählten Datensatz mit Restbetrag anzeigen, die noch nicht bezahlt wurden.;
+                                 ENU=View employee ledger entries for the selected record with remaining amount that have not been paid yet.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 5237;
+                      RunPageLink=Employee No.=FIELD(No.),
+                                  Remaining Amount=FILTER(<0),
+                                  Applies-to ID=FILTER('');
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SuggestVendorPayments;
                       PromotedCategory=Process }
     }
   }
@@ -232,7 +249,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Initialen des Mitarbeiters an.;
                            ENU=Specifies the employee's initials.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Initials;
                 Visible=FALSE }
 
@@ -292,7 +309,7 @@
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Statistikgruppencode an, der dem Mitarbeiter zu Statistikzwecken zugewiesen wird.;
                            ENU=Specifies a statistics group code to assign to the employee for statistical purposes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Statistics Group Code";
                 Visible=FALSE }
 
@@ -304,7 +321,7 @@
                 Visible=FALSE }
 
     { 95  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
                            ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
                 ApplicationArea=#BasicHR;
                 SourceExpr="Privacy Blocked";
@@ -313,26 +330,24 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
                            ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Search Name" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob eine Bemerkung für diesen Posten eingegeben wurde.;
                            ENU=Specifies if a comment has been entered for this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#BasicHR;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#BasicHR;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

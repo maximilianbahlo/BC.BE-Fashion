@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -268,9 +268,9 @@
                 ApplicationArea=#Dimensions;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
-                             ApplicationManagement@1002 : Codeunit 1;
+                             TextManagement@1000 : Codeunit 41;
                            BEGIN
-                             IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                             TextManagement.MakeDateFilter(DateFilter);
                              ItemStatisticsBuffer.SETFILTER("Date Filter",DateFilter);
                              DateFilter := ItemStatisticsBuffer.GETFILTER("Date Filter");
                              InternalDateFilter := DateFilter;
@@ -701,7 +701,7 @@
 
       SalesAnalysisByDimMatrix.LoadVariables(ItemAnalysisView,
         CurrentItemAnalysisViewCode,CurrentAnalysisArea,
-        LineDimOption,ColumnDimOption,LineDimCode,ColumnDimCode,PeriodType,ValueType,
+        LineDimOption,ColumnDimOption,PeriodType,ValueType,
         RoundingFactor,ShowActualBudget,MatrixColumnCaptions,
         ShowOppositeSign,PeriodInitialized,ShowColumnName,MATRIX_CurrSetLength);
       SalesAnalysisByDimMatrix.LoadFilters(CurItemFilter,CurLocationFilter,CurDim1Filter,CurDim2Filter,CurDim3Filter,

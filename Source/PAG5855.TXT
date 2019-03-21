@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -69,7 +69,7 @@
                                    CopyDocMgt.IsPurchFillExactCostRevLink(
                                      ToPurchHeader,CurrentMenuType,ToPurchHeader."Currency Code"),TRUE);
                              END;
-                             ShowRevLinesOnlyOnAfterValidat;
+                             CurrPage.UPDATE(TRUE);
                            END;
                             }
 
@@ -94,13 +94,13 @@
                 CaptionClass=OptionCaptionServiceTier;
                 OnValidate=BEGIN
                              IF CurrentMenuTypeOpt = CurrentMenuTypeOpt::x3 THEN
-                               x3CurrentMenuTypeOptOnValidate;
+                               ChangeSubMenu(3);
                              IF CurrentMenuTypeOpt = CurrentMenuTypeOpt::x2 THEN
-                               x2CurrentMenuTypeOptOnValidate;
+                               ChangeSubMenu(2);
                              IF CurrentMenuTypeOpt = CurrentMenuTypeOpt::x1 THEN
-                               x1CurrentMenuTypeOptOnValidate;
+                               ChangeSubMenu(1);
                              IF CurrentMenuTypeOpt = CurrentMenuTypeOpt::x0 THEN
-                               x0CurrentMenuTypeOptOnValidate;
+                               ChangeSubMenu(0);
                            END;
                             }
 
@@ -203,7 +203,6 @@
       ShowRevLineEnable@19075015 : Boolean INDATASET;
       CurrentMenuTypeOpt@19019278 : 'x0,x1,x2,x3';
 
-    [Internal]
     PROCEDURE CopyLineToDoc@5();
     VAR
       FromPurchRcptLine@1001 : Record 121;
@@ -212,6 +211,7 @@
       FromReturnShptLine@1004 : Record 6651;
       PurchDocType@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Receipt,Posted Invoice,Posted Return Shipment,Posted Credit Memo';
     BEGIN
+      OnBeforeCopyLineToDoc(CopyDocMgt);
       ToPurchHeader.TESTFIELD(Status,ToPurchHeader.Status::Open);
       LinesNotCopied := 0;
       CASE CurrentMenuType OF
@@ -305,51 +305,6 @@
       EXIT(Text002);
     END;
 
-    LOCAL PROCEDURE ShowRevLinesOnlyOnAfterValidat@19064108();
-    BEGIN
-      CurrPage.UPDATE(TRUE);
-    END;
-
-    LOCAL PROCEDURE x0CurrentMenuTypeOptOnPush@19052720();
-    BEGIN
-      ChangeSubMenu(0);
-    END;
-
-    LOCAL PROCEDURE x0CurrentMenuTypeOptOnValidate@19061499();
-    BEGIN
-      x0CurrentMenuTypeOptOnPush;
-    END;
-
-    LOCAL PROCEDURE x1CurrentMenuTypeOptOnPush@19049100();
-    BEGIN
-      ChangeSubMenu(1);
-    END;
-
-    LOCAL PROCEDURE x1CurrentMenuTypeOptOnValidate@19066842();
-    BEGIN
-      x1CurrentMenuTypeOptOnPush;
-    END;
-
-    LOCAL PROCEDURE x2CurrentMenuTypeOptOnPush@19056045();
-    BEGIN
-      ChangeSubMenu(2);
-    END;
-
-    LOCAL PROCEDURE x2CurrentMenuTypeOptOnValidate@19009894();
-    BEGIN
-      x2CurrentMenuTypeOptOnPush;
-    END;
-
-    LOCAL PROCEDURE x3CurrentMenuTypeOptOnPush@19036287();
-    BEGIN
-      ChangeSubMenu(3);
-    END;
-
-    LOCAL PROCEDURE x3CurrentMenuTypeOptOnValidate@19044768();
-    BEGIN
-      x3CurrentMenuTypeOptOnPush;
-    END;
-
     LOCAL PROCEDURE NoOfPostedPrepmtInvoices@3() : Integer;
     VAR
       PurchInvHeader@1000 : Record 122;
@@ -366,6 +321,11 @@
       PurchCrMemoHdr.SETRANGE("Buy-from Vendor No.","No.");
       PurchCrMemoHdr.SETRANGE("Prepayment Credit Memo",TRUE);
       EXIT(PurchCrMemoHdr.COUNT);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyLineToDoc@7(VAR CopyDocumentMgt@1000 : Codeunit 6620);
+    BEGIN
     END;
 
     BEGIN

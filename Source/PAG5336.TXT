@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=CRM-Kopplungsdatensatz;
-               ENU=CRM Coupling Record];
+    CaptionML=[DEU=Dynamics 365 for Sales-Kopplungsdatensatz;
+               ENU=Dynamics 365 for Sales Coupling Record];
     SourceTable=Table5332;
     PageType=StandardDialog;
     SourceTableTemporary=Yes;
@@ -33,16 +33,16 @@
                 Layout=Columns }
 
     { 3   ;3   ;Group     ;
-                CaptionML=[DEU=Dynamics NAV;
-                           ENU=Dynamics NAV];
+                CaptionML=[DEU=Business Central;
+                           ENU=Business Central];
                 GroupType=Group }
 
     { 4   ;4   ;Field     ;
                 Name=NAVName;
-                CaptionML=[DEU=Dynamics NAV-Name;
-                           ENU=Dynamics NAV Name];
-                ToolTipML=[DEU=Gibt den Namen des Datensatzes in Dynamics NAV zur Kopplung mit einem vorhandenen Dynamics 365 for Sales-Datensatz an.;
-                           ENU=Specifies the name of the record in Dynamics NAV to couple to an existing Dynamics 365 for Sales record.];
+                CaptionML=[DEU=Business Central-Name;
+                           ENU=Business Central Name];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes in Business Central zur Kopplung mit einem vorhandenen Dynamics 365 for Sales-Datensatz an.;
+                           ENU=Specifies the name of the record in Business Central to couple to an existing Dynamics 365 for Sales record.];
                 ApplicationArea=#Suite;
                 SourceExpr="NAV Name";
                 Editable=FALSE;
@@ -55,10 +55,10 @@
                 Name=SyncActionControl;
                 CaptionML=[DEU=Nach Kopplung synchronisieren;
                            ENU=Synchronize After Coupling];
-                ToolTipML=[DEU=Gibt an, ob Daten im Datensatz in Dynamics NAV und im Datensatz in Dynamics 365 for Sales synchronisiert werden.;
-                           ENU=Specifies whether to synchronize the data in the record in Dynamics NAV and the record in Dynamics 365 for Sales.];
-                OptionCaptionML=[DEU=Nein,Ja - Dynamics NAV-Daten verwenden,Ja - Dynamics 365 for Sales-Daten verwenden;
-                                 ENU=No,Yes - Use the Dynamics NAV data,Yes - Use the Dynamics 365 for Sales data];
+                ToolTipML=[DEU=Gibt an, ob Daten im Datensatz in Business Central und im Datensatz in Dynamics 365 for Sales synchronisiert werden.;
+                           ENU=Specifies whether to synchronize the data in the record in Business Central and the record in Dynamics 365 for Sales.];
+                OptionCaptionML=[DEU=Nein,Ja - Business Central-Daten verwenden,Ja - Dynamics 365 for Sales-Daten verwenden;
+                                 ENU=No,Yes - Use the Business Central data,Yes - Use the Dynamics 365 for Sales data];
                 ApplicationArea=#Suite;
                 SourceExpr="Sync Action";
                 Enabled=NOT "Create New" }
@@ -72,14 +72,19 @@
                 Name=CRMName;
                 CaptionML=[DEU=Dynamics 365 for Sales-Name;
                            ENU=Dynamics 365 for Sales Name];
-                ToolTipML=[DEU=Gibt den Namen des Datensatzes in Dynamics 365 for Sales an, der mit dem Datensatz in Dynamics NAV gekoppelt wird.;
-                           ENU=Specifies the name of the record in Dynamics 365 for Sales that is coupled to the record in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes in Dynamics 365 for Sales an, der mit dem Datensatz in Business Central gekoppelt wird.;
+                           ENU=Specifies the name of the record in Dynamics 365 for Sales that is coupled to the record in Business Central.];
                 ApplicationArea=#Suite;
                 SourceExpr="CRM Name";
                 Enabled=NOT "Create New";
                 OnValidate=BEGIN
                              RefreshFields
                            END;
+
+                OnLookup=BEGIN
+                           LookUpCRMName;
+                           RefreshFields;
+                         END;
 
                 ShowCaption=No }
 
@@ -90,8 +95,8 @@
                 Name=CreateNewControl;
                 CaptionML=[DEU=Neu erstellen;
                            ENU=Create New];
-                ToolTipML=[DEU=Gibt an, ob ein neuer Datensatz in Dynamics 365 for Sales automatisch erstellt und mit dem dazugehörigen Datensatz in Dynamics NAV gekoppelt wird.;
-                           ENU=Specifies if a new record in Dynamics 365 for Sales is automatically created and coupled to the related record in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob ein neuer Datensatz in Dynamics 365 for Sales automatisch erstellt und mit dem dazugehörigen Datensatz in Business Central gekoppelt wird.;
+                           ENU=Specifies if a new record in Dynamics 365 for Sales is automatically created and coupled to the related record in Business Central.];
                 ApplicationArea=#Suite;
                 SourceExpr="Create New";
                 Enabled=EnableCreateNew }

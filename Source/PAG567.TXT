@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,33 +27,33 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass diese Dimension enthalten sein wird.;
                            ENU=Specifies that this dimension will be included.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Selected }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Dimension an.;
                            ENU=Specifies the code for the dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Dimension an.;
                            ENU=Specifies a description of the dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Description;
                 Editable=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswert an, auf dem die Analyseansicht basiert.;
                            ENU=Specifies the dimension value that the analysis view is based on.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Filter" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den neuen Dimensionswert an, in den geändert wird.;
                            ENU=Specifies the new dimension value to that you are changing to.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="New Dimension Value Code" }
 
   }

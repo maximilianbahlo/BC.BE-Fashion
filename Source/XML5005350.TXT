@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                ENU=Export Phys. Invt. Rec. Lines];
     Direction=Export;
     Format=Variable Text;
+    UseRequestPage=No;
   }
   ELEMENTS
   {

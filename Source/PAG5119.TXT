@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkaufsprozesse;
                ENU=Sales Cycles];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table5090;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;  ;ActionContainer;
@@ -37,7 +39,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Sales Cycle),
                                   No.=FIELD(Code),
@@ -91,7 +93,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, dass Sie dem Verkaufsprozess Bemerkungen zugeordnet haben.;
                            ENU=Specifies that you have assigned comments to the sales cycle.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

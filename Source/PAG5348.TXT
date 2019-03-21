@@ -2,21 +2,31 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Produkte - Microsoft Dynamics 365 for Sales;
                ENU=Products - Microsoft Dynamics 365 for Sales];
+    ApplicationArea=#Suite;
     SourceTable=Table5348;
     SourceTableView=SORTING(ProductNumber);
     PageType=List;
+    UsageCategory=Lists;
     OnInit=BEGIN
              CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
            END;
+
+    OnOpenPage=VAR
+                 LookupCRMTables@1000 : Codeunit 5332;
+               BEGIN
+                 FILTERGROUP(4);
+                 SETVIEW(LookupCRMTables.GetIntegrationTableMappingView(DATABASE::"CRM Product"));
+                 FILTERGROUP(0);
+               END;
 
     OnAfterGetRecord=VAR
                        CRMIntegrationRecord@1000 : Record 5331;
@@ -92,8 +102,8 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Business Central gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Business Central.];
                 ApplicationArea=#Suite;
                 SourceExpr=Coupled }
 

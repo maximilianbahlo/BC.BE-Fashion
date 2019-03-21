@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
                                  ENU=&Show];
                       ToolTipML=[DEU=Zeigt Protokolldetails an.;
                                  ENU=View the log details.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=View;
                       PromotedCategory=Process;
@@ -44,20 +44,20 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Warnung an, die mit dem Posten verknüpft ist.;
                            ENU=Specifies the description of the warning associated with the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Warning Description" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Tabellen-ID an, die mit dem Posten verknüpft ist.;
                            ENU=Specifies the table ID associated with the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Tabellenposition an, die mit dem Posten verknüpft ist.;
                            ENU=Specifies the table position associated with the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Position";
                 Visible=FALSE }
 

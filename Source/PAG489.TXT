@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Spaltenlayout;
-               ENU=Column Layout];
+    CaptionML=[DEU=Spaltenlayouts;
+               ENU=Column Layouts];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table334;
     DataCaptionFields=Column Layout Name;
     PageType=Worksheet;
+    UsageCategory=Administration;
     AutoSplitKey=Yes;
     OnOpenPage=BEGIN
                  AccSchedManagement.OpenColumns(CurrentColumnName,Rec);
@@ -55,7 +57,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer für die Kontenschemaspalte an.;
                            ENU=Specifies the line number for the account schedule column.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
@@ -69,19 +71,7 @@
                 ToolTipML=[DEU=Legt einen Kopf für die Spalte fest.;
                            ENU=Specifies a header for the column.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Column Header";
-                OnAssistEdit=VAR
-                               "+++OPplus+++"@5157803 : Integer;
-                               OPplusAnalysisSetup@5157802 : Record 5157882;
-                             BEGIN
-                               // gbedv TAX -------------------------------------------------- BEGIN
-                               IF OPPLicenseInfo.IsAnalysis THEN
-                                 OPplusAnalysisSetup.ShowColumnLayoutText
-                               ELSE
-                                 ERROR(Text5157850);
-                               // gbedv TAX -------------------------------------------------- END
-                             END;
-                              }
+                SourceExpr="Column Header" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Analysespaltenart an, die bestimmt, wie die Beträge in der Spalte berechnet werden.;
@@ -148,14 +138,14 @@
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Konzernmandantenbeträge in dieser Spalte summiert werden.;
                            ENU=Specifies which business unit amounts will be totaled in this column.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Business Unit Totaling";
                 Visible=FALSE }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Dimensionswertbeträge in dieser Spalte summiert werden. Wenn es sich um eine Spalte vom Typ "Formel" handelt, müssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die Beträge in der Zeile nicht nach Dimension gefiltert werden sollen.;
                            ENU=Specifies which dimension value amounts will be totaled in this column. If the column type of the column is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 1 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -166,7 +156,7 @@
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Dimensionswertbeträge in dieser Spalte summiert werden. Wenn es sich um eine Spalte vom Typ "Formel" handelt, müssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die Beträge in der Zeile nicht nach Dimension gefiltert werden sollen.;
                            ENU=Specifies which dimension value amounts will be totaled in this column. If the column type of the column is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 2 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -177,7 +167,7 @@
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Dimensionswertbeträge in dieser Spalte summiert werden. Wenn es sich um den Typ "Formel" handelt, müssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die Beträge in der Zeile nicht nach Dimension gefiltert werden sollen.;
                            ENU=Specifies which dimension value amounts will be totaled in this column. If the column type is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 3 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -188,7 +178,7 @@
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Dimensionswertbeträge in dieser Spalte summiert werden. Wenn es sich um den Typ "Formel" handelt, müssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die Beträge in der Zeile nicht nach Dimension gefiltert werden sollen.;
                            ENU=Specifies which dimension value amounts will be totaled in this column. If the column type is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension 4 Totaling";
                 Visible=FALSE;
                 OnLookup=BEGIN
@@ -242,9 +232,6 @@
       AccSchedManagement@1000 : Codeunit 8;
       CurrentColumnName@1001 : Code[10];
       DimCaptionsInitialized@1005 : Boolean;
-      Text5157850@5157802 : TextConst 'DEU=Das OPplus Modul Bilanz und Umsatzsteuer ist nicht lizenziert.;ENU=The OPplus Granule Trial Balance and VAT is not licensed.';
-      "+++OPplus+++"@5157804 : Integer;
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
 
     LOCAL PROCEDURE CurrentColumnNameOnAfterValida@19064415();
     BEGIN
@@ -260,15 +247,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      BM   01.11.08   Balance Module
-      -----------------------------------------------------
-    }
     END.
   }
 }

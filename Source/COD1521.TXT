@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -241,18 +241,15 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAddWorkflowResponsesToLibrary@1();
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAddWorkflowResponsePredecessorsToLibrary@49(ResponseFunctionName@1000 : Code[128]);
     BEGIN
     END;
 
-    [Internal]
     PROCEDURE ExecuteResponse@2(VAR Variant@1000 : Variant;ResponseWorkflowStepInstance@1001 : Record 1504;xVariant@1004 : Variant);
     VAR
       WorkflowResponse@1002 : Record 1521;
@@ -336,7 +333,6 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnExecuteWorkflowResponse@47(VAR ResponseExecuted@1000 : Boolean;Variant@1002 : Variant;xVariant@1003 : Variant;ResponseWorkflowStepInstance@1001 : Record 1504);
     BEGIN
     END;
@@ -563,6 +559,7 @@
       ReleaseIncomingDocument@1009 : Codeunit 132;
       RecRef@1004 : RecordRef;
       TargetRecRef@1008 : RecordRef;
+      Handled@1002 : Boolean;
     BEGIN
       RecRef.GETTABLE(Variant);
 
@@ -587,8 +584,11 @@
           ReleaseSalesDocument.PerformManualCheckAndRelease(Variant);
         DATABASE::"Incoming Document":
           ReleaseIncomingDocument.PerformManualRelease(Variant);
-        ELSE
-          ERROR(UnsupportedRecordTypeErr,RecRef.CAPTION);
+        ELSE BEGIN
+          OnReleaseDocument(RecRef,Handled);
+          IF NOT Handled THEN
+            ERROR(UnsupportedRecordTypeErr,RecRef.CAPTION);
+        END;
       END;
     END;
 
@@ -601,6 +601,7 @@
       ReleaseIncomingDocument@1008 : Codeunit 132;
       RecRef@1002 : RecordRef;
       TargetRecRef@1007 : RecordRef;
+      Handled@1003 : Boolean;
     BEGIN
       RecRef.GETTABLE(Variant);
 
@@ -625,8 +626,11 @@
           ReleaseSalesDocument.Reopen(Variant);
         DATABASE::"Incoming Document":
           ReleaseIncomingDocument.Reopen(Variant);
-        ELSE
-          ERROR(UnsupportedRecordTypeErr,RecRef.CAPTION);
+        ELSE BEGIN
+          OnOpenDocument(RecRef,Handled);
+          IF NOT Handled THEN
+            ERROR(UnsupportedRecordTypeErr,RecRef.CAPTION);
+        END;
       END;
     END;
 
@@ -1010,6 +1014,8 @@
 
     [External]
     PROCEDURE IsArgumentMandatory@10(ResponseFunctionName@1000 : Code[128]) : Boolean;
+    VAR
+      ArgumentMandatory@1001 : Boolean;
     BEGIN
       IF ResponseFunctionName IN
          [CreateNotificationEntryCode,CreatePmtLineForPostedPurchaseDocAsyncCode,CreateApprovalRequestsCode,
@@ -1017,13 +1023,16 @@
       THEN
         EXIT(TRUE);
 
-      EXIT(FALSE);
+      ArgumentMandatory := FALSE;
+      OnCheckIsArgumentMandatory(ResponseFunctionName,ArgumentMandatory);
+      EXIT(ArgumentMandatory);
     END;
 
     [External]
     PROCEDURE HasRequiredArguments@19(WorkflowStep@1001 : Record 1502) : Boolean;
     VAR
       WorkflowStepArgument@1000 : Record 1523;
+      HasRequiredArgument@1002 : Boolean;
     BEGIN
       IF NOT IsArgumentMandatory(WorkflowStep."Function Name") THEN
         EXIT(TRUE);
@@ -1056,7 +1065,9 @@
             EXIT(FALSE);
       END;
 
-      EXIT(TRUE);
+      HasRequiredArgument := TRUE;
+      OnCheckHasRequiredArguments(WorkflowStep,WorkflowStepArgument,HasRequiredArgument);
+      EXIT(HasRequiredArgument);
     END;
 
     LOCAL PROCEDURE CreateOverdueNotifications@7(WorkflowStepInstance@1001 : Record 1504);
@@ -1138,6 +1149,26 @@
     BEGIN
       IncomingDocument := Variant;
       IncomingDocument.TryCreateGeneralJournalLineWithDataExchange;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnOpenDocument@73(RecRef@1000 : RecordRef;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReleaseDocument@75(RecRef@1001 : RecordRef;VAR Handled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckIsArgumentMandatory@74(ResponseFunctionName@1000 : Code[128];VAR ArgumentMandatory@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckHasRequiredArguments@77(WorkflowStep@1000 : Record 1502;WorkflowStepArgument@1002 : Record 1523;VAR HasRequiredArgument@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

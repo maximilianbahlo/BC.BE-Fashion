@@ -2,15 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sprache;
                ENU=Language];
+    InsertAllowed=No;
     DeleteAllowed=No;
+    ModifyAllowed=No;
+    PageType=CardPart;
     OnOpenPage=VAR
                  UserPersonalization@1000 : Record 2000000073;
                BEGIN
@@ -68,7 +71,7 @@
   {
     VAR
       LanguageID@1008 : Integer;
-      ReSignInMsg@1000 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Dynamics NAV client.";DEU=Melden Sie sich ab und anschließend wieder an, damit die Änderung übernommen wird.;ENU=You must sign out and then sign in again for the change to take effect.';
+      ReSignInMsg@1000 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Business Central client.";DEU=Melden Sie sich ab und anschließend wieder an, damit die Änderung übernommen wird.;ENU=You must sign out and then sign in again for the change to take effect.';
       Language@1002 : Text;
 
     LOCAL PROCEDURE GetLanguage@20() : Text;

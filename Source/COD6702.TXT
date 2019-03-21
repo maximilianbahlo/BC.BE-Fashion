@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,6 @@
       CreateNavContactTxt@1001 : TextConst '@@@="%1 = The contact";DEU=Erstellt einen Kontakt - %1;ENU=Create contact. - %1';
       UniqueCompanyNameErr@1006 : TextConst 'DEU=Der Exchange-Unternehmensname ist in Ihrem Unternehmen nicht eindeutig.;ENU=The Exchange Company Name is not unique in your company.';
 
-    [Internal]
     PROCEDURE GetO365Contacts@6(ExchangeSync@1002 : Record 6700;VAR TempContact@1003 : TEMPORARY Record 5050);
     VAR
       ExchangeContact@1001 : Record 6701;
@@ -59,21 +58,23 @@
       Success := TRUE;
     END;
 
-    [Internal]
     PROCEDURE TransferExchangeContactToNavContact@13(VAR ExchangeContact@1000 : Record 5050;VAR NavContact@1001 : Record 5050;ExchangeSync@1003 : Record 6700);
     BEGIN
       NavContact.Type := NavContact.Type::Person;
 
       // Map the ExchangeContact.CompanyName to NavContact.CompanyNo if possible
-      IF NOT ValidateCompanyName(ExchangeContact,NavContact) THEN
-        LogFailure(ExchangeSync,NavContact.FIELDCAPTION("Company Name"),ExchangeContact."E-Mail");
+      IF ExchangeContact."Company Name" <> '' THEN
+        IF IsCompanyNameUnique(ExchangeContact."Company Name") THEN BEGIN
+          ValidateCompanyName(NavContact,ExchangeContact."Company Name");
+          NavContact.MODIFY;
+        END ELSE
+          LogFailure(ExchangeSync,NavContact.FIELDCAPTION("Company Name"),ExchangeContact."E-Mail");
 
       TransferContactNameInfo(ExchangeContact,NavContact,ExchangeSync);
 
       TransferCommonContactInfo(ExchangeContact,NavContact,ExchangeSync);
     END;
 
-    [Internal]
     PROCEDURE TransferBookingContactToNavContact@2(VAR ExchangeContact@1000 : Record 5050;VAR NavContact@1001 : Record 5050);
     VAR
       ExchangeSync@1004 : Record 6700;
@@ -81,16 +82,18 @@
       ExchangeSync.GET(USERID);
 
       // Map the ExchangeContact.CompanyName to NavContact.CompanyNo if possible
-      IF ExchangeContact."Company Name" <> '' THEN BEGIN
-        IF NOT ValidateCompanyName(ExchangeContact,NavContact) THEN
-          LogFailure(ExchangeSync,NavContact.FIELDCAPTION("Company Name"),ExchangeContact."E-Mail");
-      END ELSE
+      IF ExchangeContact."Company Name" <> '' THEN
+        IF IsCompanyNameUnique(ExchangeContact."Company Name") THEN BEGIN
+          ValidateCompanyName(NavContact,ExchangeContact."Company Name");
+          NavContact.MODIFY;
+        END ELSE
+          LogFailure(ExchangeSync,NavContact.FIELDCAPTION("Company Name"),ExchangeContact."E-Mail")
+      ELSE
         TransferContactNameInfo(ExchangeContact,NavContact,ExchangeSync);
 
       TransferCommonContactInfo(ExchangeContact,NavContact,ExchangeSync);
     END;
 
-    [Internal]
     PROCEDURE ProcessNavContactRecordSet@24(VAR Contact@1000 : Record 5050;VAR TempContact@1005 : TEMPORARY Record 5050;VAR ExchangeSync@1002 : Record 6700);
     VAR
       ExchangeContact@1003 : Record 6701;
@@ -352,21 +355,25 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE ValidateCompanyName@27(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE IsCompanyNameUnique@3(ExchangeContactCompanyName@1001 : Text[50]);
     VAR
-      LocalContact@1001 : Record 5050;
+      LocalContact@1000 : Record 5050;
     BEGIN
-      // Map Exchange.CompanyName to NavContact.Company.No
-      IF ExchangeContact."Company Name" <> '' THEN BEGIN
-        LocalContact.SETRANGE("Company Name",ExchangeContact."Company Name");
-        LocalContact.SETRANGE(Type,LocalContact.Type::Company);
-        IF LocalContact.COUNT <> 1 THEN
-          ERROR(UniqueCompanyNameErr);
+      LocalContact.SETRANGE("Company Name",ExchangeContactCompanyName);
+      LocalContact.SETRANGE(Type,LocalContact.Type::Company);
+      IF LocalContact.COUNT <> 1 THEN
+        ERROR(UniqueCompanyNameErr);
+    END;
 
-        IF LocalContact.FINDFIRST THEN
-          IF LocalContact."Company Name" <> NavContact."Company Name" THEN
-            NavContact.VALIDATE("Company No.",LocalContact."No.");
-      END;
+    LOCAL PROCEDURE ValidateCompanyName@27(VAR NavContact@1001 : Record 5050;ExchangeContactCompanyName@1002 : Text[50]);
+    VAR
+      LocalContact@1000 : Record 5050;
+    BEGIN
+      LocalContact.SETRANGE("Company Name",ExchangeContactCompanyName);
+      LocalContact.SETRANGE(Type,LocalContact.Type::Company);
+      IF LocalContact.FINDFIRST THEN
+        IF LocalContact."Company Name" <> NavContact."Company Name" THEN
+          NavContact.VALIDATE("Company No.",LocalContact."No.");
     END;
 
     [TryFunction]

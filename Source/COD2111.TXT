@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
       AzureADUserManagement@1003 : Codeunit 9010;
       WebhookManagement@1001 : Codeunit 5377;
       GraphSyncRunner@1005 : Codeunit 5452;
-      TenantDetail@1004 : DotNet "'Microsoft.Azure.ActiveDirectory.GraphClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Azure.ActiveDirectory.GraphClient.TenantDetail";
+      TenantDetail@1004 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.TenantInfo";
     BEGIN
       MarketingSetup.LOCKTABLE;
       IF NOT MarketingSetup.GET THEN
@@ -83,7 +83,7 @@
     LOCAL PROCEDURE LogGraphSyncSubscriber@1(NewGraphSyncValue@1000 : Boolean;TriggerDeltaSync@1001 : Boolean);
     BEGIN
       SENDTRACETAG('00001IJ',GraphSyncCategoryTxt,VERBOSITY::Normal,
-        STRSUBSTNO(GraphSyncModifiedTelemetryTxt,NewGraphSyncValue,TriggerDeltaSync));
+        STRSUBSTNO(GraphSyncModifiedTelemetryTxt,NewGraphSyncValue,TriggerDeltaSync),DATACLASSIFICATION::SystemMetadata);
     END;
 
     BEGIN

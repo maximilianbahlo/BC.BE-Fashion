@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=VK-Analysespaltenvorl. ausf.;
-               ENU=Run Sales Analysis Col. Temp.];
+    CaptionML=[DEU=Vertriebsanalysespalten-Vorlagen;
+               ENU=Sales Analysis Column Templates];
+    ApplicationArea=#SalesAnalysis;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   AnalysisColumnTemplate.FILTERGROUP := 2;
@@ -19,6 +20,7 @@
                 END;
 
     UseRequestPage=No;
+    UsageCategory=Administration;
   }
   DATASET
   {

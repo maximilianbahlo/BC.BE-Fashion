@@ -2,15 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zahlungsvorschlag;
                ENU=Suggest Vendor Payments];
     ProcessingOnly=Yes;
+    OnInitReport=VAR
+                   PermissionManager@1000 : Codeunit 9002;
+                 BEGIN
+                   IF PermissionManager.SoftwareAsAService THEN
+                     CheckOtherJournalBatches := TRUE;
+                 END;
+
     OnPreReport=BEGIN
                   CompanyInformation.GET;
                   VendorLedgEntryTemp.DELETEALL;
@@ -22,6 +29,10 @@
                    IF NOT VendorLedgEntryTemp.ISEMPTY THEN
                      IF CONFIRM(Text024) THEN
                        PAGE.RUNMODAL(0,VendorLedgEntryTemp);
+
+                   IF NOT TempErrorMessage.ISEMPTY THEN
+                     IF CONFIRM(ReviewNotSuggestedLinesQst) THEN
+                       TempErrorMessage.ShowErrorMessages(FALSE);
                  END;
 
   }
@@ -44,17 +55,17 @@
                                SeveralCurrencies := FALSE;
                                MessageText := '';
 
-                               IF ((BankPmtType = BankPmtType::" ") OR
+                               IF ((BankPmtType = GenJnlLine2."Bank Payment Type"::" ") OR
                                    SummarizePerVend) AND
                                   (NextDocNo = '')
                                THEN
                                  ERROR(Text002);
 
-                               IF ((BankPmtType = BankPmtType::"Manual Check") AND
+                               IF ((BankPmtType = GenJnlLine2."Bank Payment Type"::"Manual Check") AND
                                    NOT SummarizePerVend AND
                                    NOT DocNoPerLine)
                                THEN
-                                 ERROR(Text017,GenJnlLine2.FIELDCAPTION("Bank Payment Type"),SELECTSTR(BankPmtType + 1,Text023));
+                                 ERROR(Text017,GenJnlLine2.FIELDCAPTION("Bank Payment Type"),FORMAT(GenJnlLine2."Bank Payment Type"::"Manual Check"));
 
                                IF UsePaymentDisc AND (LastDueDateToPayReq < WORKDATE) THEN
                                  IF NOT CONFIRM(Text003,FALSE,WORKDATE) THEN
@@ -270,6 +281,15 @@
                   SourceExpr=SkipExportedPayments;
                   Importance=Additional }
 
+      { 19  ;3   ;Field     ;
+                  Name=CheckOtherJournalBatches;
+                  CaptionML=[DEU=Andere Buch.-Blattnamen prüfen;
+                             ENU=Check Other Journal Batches];
+                  ToolTipML=[DEU=Gibt an, ob Zahlungen ausgeschlossen werden sollen, die bereits in einem anderen Buch.-Blattnamen aus neuen Zahlungsvorschlägen enthalten sind. Dadurch werden doppelte Zahlungen vermieden.;
+                             ENU=Specifies whether to exclude payments that are already included in another journal batch from new suggested payments. This helps avoid duplicate payments.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=CheckOtherJournalBatches }
+
       { 7   ;2   ;Group     ;
                   CaptionML=[DEU=Ergebnisse zusammenfassen;
                              ENU=Summarize Results];
@@ -295,7 +315,7 @@
                              ENU=By Dimension];
                   ToolTipML=[DEU=Legt die Dimensionen fest, die die Stapelverarbeitung berücksichtigen soll.;
                              ENU=Specifies the dimensions that you want the batch job to consider.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=SummarizePerDimText;
                   Importance=Additional;
                   Enabled=SummarizePerDimTextEnable;
@@ -444,8 +464,6 @@
                              ENU=Bank Payment Type];
                   ToolTipML=[DEU=Legt die zu verwendende Scheckart fest, falls Sie die Gegenkontoart "Bankkonto" als Ausgleichskonto verwenden.;
                              ENU=Specifies the check type to be used, if you use Bank Account as the balancing account type.];
-                  OptionCaptionML=[DEU=" ,Computer Scheck,Manueller Scheck";
-                                   ENU=" ,Computer Check,Manual Check"];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=GenJnlLine2."Bank Payment Type";
                   Importance=Additional;
@@ -499,6 +517,7 @@
       OldTempPaymentBuffer@1034 : TEMPORARY Record 372;
       SelectedDim@1035 : Record 369;
       VendorLedgEntryTemp@1102601000 : TEMPORARY Record 25;
+      TempErrorMessage@1037 : TEMPORARY Record 700;
       NoSeriesMgt@1036 : Codeunit 396;
       DimMgt@1038 : Codeunit 408;
       DimBufMgt@1018 : Codeunit 411;
@@ -520,13 +539,12 @@
       UseDueDateAsPostingDate@1066 : Boolean;
       StopPayments@1053 : Boolean;
       DocNoPerLine@1054 : Boolean;
-      BankPmtType@1055 : ' ,Computer Check,Manual Check';
+      BankPmtType@1055 : Option;
       BalAccType@1056 : 'G/L Account,Customer,Vendor,Bank Account';
       BalAccNo@1057 : Code[20];
       MessageText@1058 : Text;
       GenJnlLineInserted@1059 : Boolean;
       SeveralCurrencies@1060 : Boolean;
-      Text023@1061 : TextConst 'DEU=" ,Computer Scheck,Manueller Scheck";ENU=" ,Computer Check,Manual Check"';
       Text024@1102601001 : TextConst 'DEU=Es ist mindestens ein Eintrag vorhanden, für den keine Zahlungsvorschläge gemacht wurden, weil das Buchungsdatum der Einträge hinter dem angeforderten Buchungsdatum liegt. Möchten Sie die betreffenden Einträge anzeigen?;ENU=There are one or more entries for which no payment suggestions have been made because the posting dates of the entries are later than the requested posting date. Do you want to see the entries?';
       SummarizePerDimTextEnable@19039578 : Boolean INDATASET;
       Text025@1063 : TextConst 'DEU=Das Element ''%1'' mit der Nummer %2 besitzt Folgendes: %3 (Nummer: %4).;ENU=The %1 with the number %2 has a %3 with the number %4.';
@@ -537,7 +555,11 @@
       SkipExportedPayments@1019 : Boolean;
       MessageToRecipientMsg@1068 : TextConst '@@@=%1 document type, %2 Document No.;DEU=Zahlung von %1 %2;ENU="Payment of %1 %2 "';
       StartingDocumentNoErr@1012 : TextConst 'DEU=Start von Belegnr.;ENU=Starting Document No.';
+      CheckOtherJournalBatches@1014 : Boolean;
+      ReviewNotSuggestedLinesQst@1050 : TextConst 'DEU=Es sind Zahlungen in anderen Buch.-Blattnamen vorhanden, die hier nicht vorgeschlagen werden. Dadurch werden doppelte Zahlungen vermieden. Um sie dieser Stapelverarbeitung hinzuzufügen, entfernen Sie die Zahlung aus dem anderen Stapel, und wiederholen Sie die Zahlungsvorschläge.\\Möchten Sie die Zahlungen aus den anderen Buch.-Blattnamen jetzt überprüfen?;ENU=There are payments in other journal batches that are not suggested here. This helps avoid duplicate payments. To add them to this batch, remove the payment from the other batch, and then suggest payments again.\\Do you want to review the payments from the other journal batches now?';
+      NotSuggestedPaymentInfoTxt@1061 : TextConst '@@@=There are payments in Journal Template Name PAYMENT, Journal Batch Name GENERAL, Applies-to Doc. No. 101321;DEU=Es sind Zahlungen in %1 %2, %3 %4, %5 %6 vorhanden.;ENU=There are payments in %1 %2, %3 %4, %5 %6';
 
+    [External]
     PROCEDURE SetGenJnlLine@1(NewGenJnlLine@1000 : Record 81);
     BEGIN
       GenJnlLine := NewGenJnlLine;
@@ -554,7 +576,7 @@
       END;
     END;
 
-    PROCEDURE InitializeRequest@3(LastPmtDate@1000 : Date;FindPmtDisc@1001 : Boolean;NewAvailableAmount@1002 : Decimal;NewSkipExportedPayments@1009 : Boolean;NewPostingDate@1003 : Date;NewStartDocNo@1004 : Code[20];NewSummarizePerVend@1005 : Boolean;BalAccType@1006 : 'G/L Account,Customer,Vendor,Bank Account';BalAccNo@1007 : Code[20];BankPmtType@1008 : ' ,Computer Check,Manual Check');
+    PROCEDURE InitializeRequest@3(LastPmtDate@1000 : Date;FindPmtDisc@1001 : Boolean;NewAvailableAmount@1002 : Decimal;NewSkipExportedPayments@1009 : Boolean;NewPostingDate@1003 : Date;NewStartDocNo@1004 : Code[20];NewSummarizePerVend@1005 : Boolean;BalAccType@1006 : 'G/L Account,Customer,Vendor,Bank Account';BalAccNo@1007 : Code[20];BankPmtType@1008 : Option);
     BEGIN
       LastDueDateToPayReq := LastPmtDate;
       UsePaymentDisc := FindPmtDisc;
@@ -716,6 +738,7 @@
               TempPaymentBuffer."Exported to Payment File" := VendLedgEntry."Exported to Payment File";
               TempPaymentBuffer."Applies-to Ext. Doc. No." := VendLedgEntry."External Document No.";
               OnUpdateTempBufferFromVendorLedgerEntry(TempPaymentBuffer,VendLedgEntry);
+
               SetTempPaymentBufferDims(DimBuf);
 
               VendLedgEntry.CALCFIELDS("Remaining Amount");
@@ -769,6 +792,9 @@
       TempPaymentBuffer.SETFILTER(
         "Vendor Ledg. Entry Doc. Type",'<>%1&<>%2',TempPaymentBuffer."Vendor Ledg. Entry Doc. Type"::Refund,
         TempPaymentBuffer."Vendor Ledg. Entry Doc. Type"::Payment);
+
+      CollectExistingPaymentLines;
+
       IF TempPaymentBuffer.FIND('-') THEN
         REPEAT
           WITH GenJnlLine DO BEGIN
@@ -1110,6 +1136,46 @@
         GenJnlLine2."Bal. Account Type" := GenJnlBatch."Bal. Account Type";
         GenJnlLine2."Bal. Account No." := GenJnlBatch."Bal. Account No.";
       END;
+    END;
+
+    LOCAL PROCEDURE CollectExistingPaymentLines@20();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      LineFound@1001 : Boolean;
+    BEGIN
+      IF NOT CheckOtherJournalBatches THEN
+        EXIT;
+
+      IF TempPaymentBuffer.FINDSET THEN
+        REPEAT
+          LineFound := FALSE;
+          GenJournalLine.SETRANGE("Document Type",GenJournalLine."Document Type"::Payment);
+          GenJournalLine.SETRANGE("Account Type",GenJournalLine."Account Type"::Vendor);
+          GenJournalLine.SETRANGE("Account No.",TempPaymentBuffer."Vendor No.");
+          GenJournalLine.SETRANGE("Applies-to Doc. Type",TempPaymentBuffer."Vendor Ledg. Entry Doc. Type");
+          GenJournalLine.SETRANGE("Applies-to Doc. No.",TempPaymentBuffer."Vendor Ledg. Entry Doc. No.");
+          IF GenJournalLine.FINDSET THEN
+            REPEAT
+              IF (GenJournalLine."Journal Batch Name" <> GenJnlLine."Journal Batch Name") OR
+                 (GenJournalLine."Journal Template Name" <> GenJnlLine."Journal Template Name")
+              THEN BEGIN
+                TempErrorMessage.LogMessage(
+                  GenJournalLine,GenJournalLine.FIELDNO("Applies-to ID"),
+                  TempErrorMessage."Message Type"::Warning,
+                  STRSUBSTNO(
+                    NotSuggestedPaymentInfoTxt,
+                    GenJournalLine.FIELDCAPTION("Journal Template Name"),
+                    GenJournalLine."Journal Template Name",
+                    GenJournalLine.FIELDCAPTION("Journal Batch Name"),
+                    GenJournalLine."Journal Batch Name",
+                    GenJournalLine.FIELDCAPTION("Applies-to Doc. No."),
+                    GenJournalLine."Applies-to Doc. No."));
+                LineFound := TRUE;
+              END;
+            UNTIL GenJournalLine.NEXT = 0;
+          IF LineFound THEN
+            TempPaymentBuffer.DELETE;
+        UNTIL TempPaymentBuffer.NEXT = 0;
     END;
 
     [Integration]

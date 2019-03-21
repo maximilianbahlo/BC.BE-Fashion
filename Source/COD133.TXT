@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,6 @@
       DoYouWantToSetupOCRQst@1009 : TextConst 'DEU=Der OCR-Dienst ist nicht aktiviert.\\Möchten Sie das Fenster "OCR-Dienst einrichten" öffnen?;ENU=The OCR service is not enabled.\\Do you want to open the OCR Service Setup window?';
       OCRServiceNotEnabledErr@1010 : TextConst 'DEU=Der OCR-Dienst ist nicht aktiviert.;ENU=The OCR service is not enabled.';
 
-    [Internal]
     PROCEDURE SendToJobQueue@55(VAR IncomingDocument@1002 : Record 130);
     BEGIN
       IF NOT VerifySendToOCR(IncomingDocument,CannotScheduleDocumentTxt) THEN
@@ -62,7 +61,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE SendDocToOCR@31(VAR IncomingDocument@1001 : Record 130);
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -117,7 +115,6 @@
       OCRServiceSetup.ScheduleJobQueueReceive;
     END;
 
-    [Internal]
     PROCEDURE RetrieveDocFromOCR@37(VAR IncomingDocument@1002 : Record 130);
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -269,19 +266,16 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterIncomingDocReadyForOCR@4(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterIncomingDocSentToOCR@1(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterIncomingDocReceivedFromOCR@2(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;

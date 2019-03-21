@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.03,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
                                  ENU=&Change Unit Of Measure];
                       ToolTipML=[DEU=Geben Sie die Maßeinheit an, die Sie während der Lageraktivität ändern möchten, wenn Sie beispielsweise einen Artikel in Schachteln versenden möchten, der auf Paletten gelagert wird.;
                                  ENU=Specify which unit of measure you want to change during the warehouse activity, for example, because you want to ship an item in boxes although you store it in pallets.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Image=UnitConversions;
                       OnAction=BEGIN
                                  ChangeUOM;
@@ -91,30 +91,12 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5232651;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232654;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232655;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
@@ -255,21 +237,6 @@
                 SourceExpr=Cubage;
                 Visible=FALSE }
 
-    { 5232656;2;Field     ;
-                SourceExpr="Create from user";
-                Visible=false;
-                Editable=false }
-
-    { 5232657;2;Field     ;
-                SourceExpr="Create Date";
-                Visible=false;
-                Editable=false }
-
-    { 5232658;2;Field     ;
-                SourceExpr="Create Time";
-                Visible=false;
-                Editable=false }
-
   }
   CODE
   {
@@ -385,9 +352,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

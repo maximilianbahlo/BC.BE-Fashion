@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -119,7 +119,7 @@
                                                                     ENU=Resource,Item,G/L Account,Text];
                                                    OptionString=Resource,Item,G/L Account,Text }
     { 7   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
-                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(Item)) Item WHERE (Blocked=CONST(No))
                                                                  ELSE IF (Type=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Type=CONST(Text)) "Standard Text";
                                                    OnValidate=BEGIN
@@ -153,6 +153,7 @@
                                                                       Res.GET("No.");
                                                                       Res.CheckResourcePrivacyBlocked(FALSE);
                                                                       Res.TESTFIELD(Blocked,FALSE);
+                                                                      Res.TESTFIELD("Gen. Prod. Posting Group");
                                                                       IF Description = '' THEN
                                                                         Description := Res.Name;
                                                                       IF "Description 2" = '' THEN
@@ -165,6 +166,7 @@
                                                                     BEGIN
                                                                       GetItem;
                                                                       Item.TESTFIELD(Blocked,FALSE);
+                                                                      Item.TESTFIELD("Gen. Prod. Posting Group");
                                                                       Description := Item.Description;
                                                                       "Description 2" := Item."Description 2";
                                                                       IF Job."Language Code" <> '' THEN
@@ -182,6 +184,7 @@
                                                                       GLAcc.GET("No.");
                                                                       GLAcc.CheckGLAcc;
                                                                       GLAcc.TESTFIELD("Direct Posting",TRUE);
+                                                                      GLAcc.TESTFIELD("Gen. Prod. Posting Group");
                                                                       Description := GLAcc.Name;
                                                                       "Gen. Bus. Posting Group" := GLAcc."Gen. Bus. Posting Group";
                                                                       "Gen. Prod. Posting Group" := GLAcc."Gen. Prod. Posting Group";
@@ -530,10 +533,10 @@
                                                    CaptionML=[DEU=Kostenfaktor;
                                                               ENU=Cost Factor];
                                                    Editable=No }
-    { 1019;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 1019;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.];
                                                    Editable=No }
-    { 1020;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 1020;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.];
                                                    Editable=No }
     { 1021;   ;Line Discount %     ;Decimal       ;OnValidate=BEGIN
@@ -646,7 +649,7 @@
                                                                     ENU=Planning,Quote,Order,Completed];
                                                    OptionString=Planning,Quote,Order,Completed;
                                                    Editable=No }
-    { 1050;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Postenart;
+    { 1050;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Art des Postens;
                                                               ENU=Ledger Entry Type];
                                                    OptionCaptionML=[DEU=" ,Ressource,Artikel,Sachkonto";
                                                                     ENU=" ,Resource,Item,G/L Account"];
@@ -912,9 +915,9 @@
   {
     {    ;Job No.,Job Task No.,Line No.           ;Clustered=Yes }
     {    ;Job No.,Job Task No.,Schedule Line,Planning Date;
-                                                   SumIndexFields=Total Price (LCY),Total Cost (LCY),Line Amount (LCY),Remaining Total Cost (LCY),Remaining Line Amount (LCY) }
+                                                   SumIndexFields=Total Price (LCY),Total Cost (LCY),Line Amount (LCY),Remaining Total Cost (LCY),Remaining Line Amount (LCY),Total Cost,Line Amount }
     {    ;Job No.,Job Task No.,Contract Line,Planning Date;
-                                                   SumIndexFields=Line Amount (LCY),Total Price (LCY),Total Cost (LCY) }
+                                                   SumIndexFields=Total Price (LCY),Total Cost (LCY),Line Amount (LCY),Remaining Total Cost (LCY),Remaining Line Amount (LCY),Total Cost,Line Amount }
     {    ;Job No.,Job Task No.,Schedule Line,Currency Date }
     {    ;Job No.,Job Task No.,Contract Line,Currency Date }
     {    ;Job No.,Schedule Line,Type,No.,Planning Date;
@@ -1018,7 +1021,7 @@
         Job.GET("Job No.");
     END;
 
-    [Internal]
+    [External]
     PROCEDURE UpdateCurrencyFactor@17();
     BEGIN
       IF "Currency Code" <> '' THEN BEGIN
@@ -1104,7 +1107,7 @@
           JobTask.Description));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SetUpNewLine@9(LastJobPlanningLine@1000 : Record 1003);
     BEGIN
       "Document Date" := LastJobPlanningLine."Planning Date";
@@ -1118,7 +1121,7 @@
         VALIDATE("Planning Date",LastJobPlanningLine."Planning Date");
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InitJobPlanningLine@4();
     VAR
       JobJnlManagement@1000 : Codeunit 1020;
@@ -1418,7 +1421,6 @@
           AmountRoundingPrecision);
     END;
 
-    [Internal]
     PROCEDURE Use@30(PostedQty@1001 : Decimal;PostedTotalCost@1000 : Decimal;PostedLineAmount@1002 : Decimal);
     BEGIN
       IF "Usage Link" THEN BEGIN
@@ -1519,6 +1521,8 @@
         CALCFIELDS("Qty. Transferred to Invoice");
         TESTFIELD("Qty. Transferred to Invoice",0);
       END;
+
+      OnAfterValidateModification(Rec,FieldChanged);
     END;
 
     LOCAL PROCEDURE CheckUsageLinkRelations@7();
@@ -1793,6 +1797,7 @@
       "Posted Line Amount (LCY)" := 0;
     END;
 
+    [External]
     PROCEDURE InitFromJobPlanningLine@39(FromJobPlanningLine@1000 : Record 1003;NewQuantity@1001 : Decimal);
     VAR
       ToJobPlanningLine@1003 : Record 1003;
@@ -1828,14 +1833,19 @@
       EXIT(JobPlanningLine."Line No." + 10000);
     END;
 
-    PROCEDURE IsServiceItem@69() : Boolean;
+    PROCEDURE IsNonInventoriableItem@69() : Boolean;
     BEGIN
       IF Type <> Type::Item THEN
         EXIT(FALSE);
       IF "No." = '' THEN
         EXIT(FALSE);
       GetItem;
-      EXIT(Item.Type = Item.Type::Service);
+      EXIT(Item.IsNonInventoriableType);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateModification@40(VAR JobPlanningLine@1000 : Record 1003;FieldChanged@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

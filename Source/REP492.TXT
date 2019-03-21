@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
                   CopyDocMgt.SetProperties(
                     IncludeHeader,RecalculateLines,FALSE,FALSE,FALSE,PurchSetup."Exact Cost Reversing Mandatory",FALSE);
                   CopyDocMgt.SetArchDocVal(DocNoOccurrence,DocVersionNo);
-                  CopyDocMgt.CopyPurchDoc(DocType,DocNo,PurchHeader)
+                  CopyDocMgt.CopyPurchDoc(DocType,DocNo,PurchHeader);
                 END;
 
   }
@@ -56,17 +56,17 @@
                          IF FromPurchCrMemoHeader.GET(DocNo) THEN
                            FromPurchHeader.TRANSFERFIELDS(FromPurchCrMemoHeader);
                        DocType::"Arch. Order":
-                         IF FromArchPurchHeader.GET(FromArchPurchHeader."Document Type"::Order,DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromPurchHeader.TRANSFERFIELDS(FromArchPurchHeader);
+                         IF FromPurchHeaderArchive.GET(FromPurchHeaderArchive."Document Type"::Order,DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromPurchHeader.TRANSFERFIELDS(FromPurchHeaderArchive);
                        DocType::"Arch. Quote":
-                         IF FromArchPurchHeader.GET(FromArchPurchHeader."Document Type"::Quote,DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromPurchHeader.TRANSFERFIELDS(FromArchPurchHeader);
+                         IF FromPurchHeaderArchive.GET(FromPurchHeaderArchive."Document Type"::Quote,DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromPurchHeader.TRANSFERFIELDS(FromPurchHeaderArchive);
                        DocType::"Arch. Blanket Order":
-                         IF FromArchPurchHeader.GET(FromArchPurchHeader."Document Type"::"Blanket Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromPurchHeader.TRANSFERFIELDS(FromArchPurchHeader);
+                         IF FromPurchHeaderArchive.GET(FromPurchHeaderArchive."Document Type"::"Blanket Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromPurchHeader.TRANSFERFIELDS(FromPurchHeaderArchive);
                        DocType::"Arch. Return Order":
-                         IF FromArchPurchHeader.GET(FromArchPurchHeader."Document Type"::"Return Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromPurchHeader.TRANSFERFIELDS(FromArchPurchHeader);
+                         IF FromPurchHeaderArchive.GET(FromPurchHeaderArchive."Document Type"::"Return Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromPurchHeader.TRANSFERFIELDS(FromPurchHeaderArchive);
                      END;
                      IF FromPurchHeader."No." = '' THEN
                        DocNo := '';
@@ -117,7 +117,7 @@
                            END;
                             }
 
-      { 1140000;2;Field     ;
+      { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.-Häufigkeit;
                              ENU=Doc. No. Occurrence];
                   ToolTipML=[DEU=Gibt an, wie häufig das Feld "Nr." in der Nummernserie verwendet wurde.;
@@ -127,7 +127,7 @@
                   SourceExpr=DocNoOccurrence;
                   Editable=FALSE }
 
-      { 1140002;2;Field     ;
+      { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Versionsnr.;
                              ENU=Version No.];
                   ToolTipML=[DEU=Gibt die Versionsnummer des zu kopierenden Belegs an.;
@@ -198,6 +198,7 @@
       FromPurchInvHeader@1014 : Record 122;
       FromReturnShptHeader@1008 : Record 6650;
       FromPurchCrMemoHeader@1016 : Record 124;
+      FromPurchHeaderArchive@1028 : Record 5109;
       PurchSetup@1003 : Record 312;
       CopyDocMgt@1033 : Codeunit 6620;
       DocType@1024 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Receipt,Posted Invoice,Posted Return Shipment,Posted Credit Memo,Arch. Quote,Arch. Order,Arch. Blanket Order,Arch. Return Order';
@@ -208,9 +209,8 @@
       Text001@1001 : TextConst 'DEU=Wareneingang stornieren;ENU=Undo Receipt';
       Text002@1000 : TextConst 'DEU=Rücklieferung stornieren;ENU=Undo Return Shipment';
       Text003@1004 : TextConst 'DEU=Anfrage,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Geb. Lieferung,Geb. Rechnung,Geb. Rücklieferung,Geb. Gutschrift;ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Receipt,Posted Invoice,Posted Return Shipment,Posted Credit Memo';
-      FromArchPurchHeader@1140000 : Record 5109;
-      DocNoOccurrence@1140001 : Integer;
-      DocVersionNo@1140002 : Integer;
+      DocNoOccurrence@1031 : Integer;
+      DocVersionNo@1032 : Integer;
 
     [External]
     PROCEDURE SetPurchHeader@2(VAR NewPurchHeader@1000 : Record 38);
@@ -270,18 +270,21 @@
                 FromPurchCrMemoHeader.GET(DocNo);
                 FromPurchHeader.TRANSFERFIELDS(FromPurchCrMemoHeader);
               END;
-            DocType::"Arch. Quote",DocType::"Arch. Order",DocType::"Arch. Blanket Order",DocType::"Arch. Return Order":
+            DocType::"Arch. Quote",
+            DocType::"Arch. Order",
+            DocType::"Arch. Blanket Order",
+            DocType::"Arch. Return Order":
               BEGIN
-                IF NOT FromArchPurchHeader.GET(
-                         CopyDocMgt.ArchPurchHeaderDocType(DocType),DocNo,DocNoOccurrence,DocVersionNo)
+                IF NOT FromPurchHeaderArchive.GET(
+                     CopyDocMgt.ArchPurchHeaderDocType(DocType),DocNo,DocNoOccurrence,DocVersionNo)
                 THEN BEGIN
-                  FromArchPurchHeader.SETRANGE("No.",DocNo);
-                  IF FromArchPurchHeader.FINDLAST THEN BEGIN
-                    DocNoOccurrence := FromArchPurchHeader."Doc. No. Occurrence";
-                    DocVersionNo := FromArchPurchHeader."Version No.";
+                  FromPurchHeaderArchive.SETRANGE("No.",DocNo);
+                  IF FromPurchHeaderArchive.FINDLAST THEN BEGIN
+                    DocNoOccurrence := FromPurchHeaderArchive."Doc. No. Occurrence";
+                    DocVersionNo := FromPurchHeaderArchive."Version No.";
                   END;
                 END;
-                FromPurchHeader.TRANSFERFIELDS(FromArchPurchHeader);
+                FromPurchHeader.TRANSFERFIELDS(FromPurchHeaderArchive);
               END;
           END;
         END;
@@ -299,8 +302,124 @@
 
     LOCAL PROCEDURE LookupDocNo@3();
     BEGIN
-      PageLookupDocNo;
-      EXIT;
+      CASE DocType OF
+        DocType::Quote,
+        DocType::"Blanket Order",
+        DocType::Order,
+        DocType::Invoice,
+        DocType::"Return Order",
+        DocType::"Credit Memo":
+          LookupPurchDoc;
+        DocType::"Posted Receipt":
+          LookupPostedReceipt;
+        DocType::"Posted Invoice":
+          LookupPostedInvoice;
+        DocType::"Posted Return Shipment":
+          LookupPostedReturn;
+        DocType::"Posted Credit Memo":
+          LookupPostedCrMemo;
+        DocType::"Arch. Quote",
+        DocType::"Arch. Order",
+        DocType::"Arch. Blanket Order",
+        DocType::"Arch. Return Order":
+          LookupPurchArchive;
+      END;
+      ValidateDocNo;
+    END;
+
+    LOCAL PROCEDURE LookupPurchDoc@6();
+    BEGIN
+      FromPurchHeader.FILTERGROUP := 0;
+      FromPurchHeader.SETRANGE("Document Type",CopyDocMgt.PurchHeaderDocType(DocType));
+      IF PurchHeader."Document Type" = CopyDocMgt.PurchHeaderDocType(DocType) THEN
+        FromPurchHeader.SETFILTER("No.",'<>%1',PurchHeader."No.");
+      FromPurchHeader.FILTERGROUP := 2;
+      FromPurchHeader."Document Type" := CopyDocMgt.PurchHeaderDocType(DocType);
+      FromPurchHeader."No." := DocNo;
+      IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
+        IF FromPurchHeader.SETCURRENTKEY("Document Type","Buy-from Vendor No.") THEN BEGIN
+          FromPurchHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
+          IF FromPurchHeader.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromPurchHeader) = ACTION::LookupOK THEN
+        DocNo := FromPurchHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupPurchArchive@7();
+    BEGIN
+      FromPurchHeaderArchive.RESET;
+      FromPurchHeaderArchive.FILTERGROUP := 0;
+      FromPurchHeaderArchive.SETRANGE("Document Type",CopyDocMgt.ArchPurchHeaderDocType(DocType));
+      FromPurchHeaderArchive.FILTERGROUP := 2;
+      FromPurchHeaderArchive."Document Type" := CopyDocMgt.ArchPurchHeaderDocType(DocType);
+      FromPurchHeaderArchive."No." := DocNo;
+      FromPurchHeaderArchive."Doc. No. Occurrence" := DocNoOccurrence;
+      FromPurchHeaderArchive."Version No." := DocVersionNo;
+      IF (DocNo = '') AND (PurchHeader."Sell-to Customer No." <> '') THEN
+        IF FromPurchHeaderArchive.SETCURRENTKEY("Document Type","Sell-to Customer No.") THEN BEGIN
+          FromPurchHeaderArchive."Sell-to Customer No." := PurchHeader."Sell-to Customer No.";
+          IF FromPurchHeaderArchive.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromPurchHeaderArchive) = ACTION::LookupOK THEN BEGIN
+        DocNo := FromPurchHeaderArchive."No.";
+        DocNoOccurrence := FromPurchHeaderArchive."Doc. No. Occurrence";
+        DocVersionNo := FromPurchHeaderArchive."Version No.";
+        RequestOptionsPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE LookupPostedReceipt@8();
+    BEGIN
+      FromPurchRcptHeader."No." := DocNo;
+      IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
+        IF FromPurchRcptHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
+          FromPurchRcptHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
+          IF FromPurchRcptHeader.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromPurchRcptHeader) = ACTION::LookupOK THEN
+        DocNo := FromPurchRcptHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupPostedInvoice@9();
+    BEGIN
+      FromPurchInvHeader."No." := DocNo;
+      IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
+        IF FromPurchInvHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
+          FromPurchInvHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
+          IF FromPurchInvHeader.FIND('=><') THEN;
+        END;
+      FromPurchInvHeader.FILTERGROUP(2);
+      FromPurchInvHeader.SETRANGE("Prepayment Invoice",FALSE);
+      FromPurchInvHeader.FILTERGROUP(0);
+      IF PAGE.RUNMODAL(0,FromPurchInvHeader) = ACTION::LookupOK THEN
+        DocNo := FromPurchInvHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupPostedCrMemo@10();
+    BEGIN
+      FromPurchCrMemoHeader."No." := DocNo;
+      IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
+        IF FromPurchCrMemoHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
+          FromPurchCrMemoHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
+          IF FromPurchCrMemoHeader.FIND('=><') THEN;
+        END;
+      FromPurchCrMemoHeader.FILTERGROUP(2);
+      FromPurchCrMemoHeader.SETRANGE("Prepayment Credit Memo",FALSE);
+      FromPurchCrMemoHeader.FILTERGROUP(0);
+      IF PAGE.RUNMODAL(0,FromPurchCrMemoHeader) = ACTION::LookupOK THEN
+        DocNo := FromPurchCrMemoHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupPostedReturn@11();
+    BEGIN
+      FromReturnShptHeader."No." := DocNo;
+      IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
+        IF FromReturnShptHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
+          FromReturnShptHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
+          IF FromReturnShptHeader.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromReturnShptHeader) = ACTION::LookupOK THEN
+        DocNo := FromReturnShptHeader."No.";
     END;
 
     LOCAL PROCEDURE ValidateIncludeHeader@4();
@@ -315,108 +434,6 @@
       DocNo := NewDocNo;
       IncludeHeader := NewIncludeHeader;
       RecalculateLines := NewRecalcLines;
-    END;
-
-    LOCAL PROCEDURE PageLookupDocNo@19053290();
-    BEGIN
-      CASE DocType OF
-        DocType::Quote,
-        DocType::"Blanket Order",
-        DocType::Order,
-        DocType::Invoice,
-        DocType::"Return Order",
-        DocType::"Credit Memo":
-          BEGIN
-            FromPurchHeader.FILTERGROUP := 0;
-            FromPurchHeader.SETRANGE("Document Type",CopyDocMgt.PurchHeaderDocType(DocType));
-            IF PurchHeader."Document Type" = CopyDocMgt.PurchHeaderDocType(DocType) THEN
-              FromPurchHeader.SETFILTER("No.",'<>%1',PurchHeader."No.");
-            FromPurchHeader.FILTERGROUP := 2;
-            FromPurchHeader."Document Type" := CopyDocMgt.PurchHeaderDocType(DocType);
-            FromPurchHeader."No." := DocNo;
-            IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
-              IF FromPurchHeader.SETCURRENTKEY("Document Type","Buy-from Vendor No.") THEN BEGIN
-                FromPurchHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
-                IF FromPurchHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromPurchHeader) = ACTION::LookupOK THEN
-              DocNo := FromPurchHeader."No.";
-          END;
-        DocType::"Posted Receipt":
-          BEGIN
-            FromPurchRcptHeader."No." := DocNo;
-            IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
-              IF FromPurchRcptHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
-                FromPurchRcptHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
-                IF FromPurchRcptHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromPurchRcptHeader) = ACTION::LookupOK THEN
-              DocNo := FromPurchRcptHeader."No.";
-          END;
-        DocType::"Posted Invoice":
-          BEGIN
-            FromPurchInvHeader."No." := DocNo;
-            IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
-              IF FromPurchInvHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
-                FromPurchInvHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
-                IF FromPurchInvHeader.FIND('=><') THEN;
-              END;
-            FromPurchInvHeader.FILTERGROUP(2);
-            FromPurchInvHeader.SETRANGE("Prepayment Invoice",FALSE);
-            FromPurchInvHeader.FILTERGROUP(0);
-            IF PAGE.RUNMODAL(0,FromPurchInvHeader) = ACTION::LookupOK THEN
-              DocNo := FromPurchInvHeader."No.";
-          END;
-        DocType::"Posted Return Shipment":
-          BEGIN
-            FromReturnShptHeader."No." := DocNo;
-            IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
-              IF FromReturnShptHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
-                FromReturnShptHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
-                IF FromReturnShptHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromReturnShptHeader) = ACTION::LookupOK THEN
-              DocNo := FromReturnShptHeader."No.";
-          END;
-        DocType::"Posted Credit Memo":
-          BEGIN
-            FromPurchCrMemoHeader."No." := DocNo;
-            IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
-              IF FromPurchCrMemoHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
-                FromPurchCrMemoHeader."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
-                IF FromPurchCrMemoHeader.FIND('=><') THEN;
-              END;
-            FromPurchCrMemoHeader.FILTERGROUP(2);
-            FromPurchCrMemoHeader.SETRANGE("Prepayment Credit Memo",FALSE);
-            FromPurchCrMemoHeader.FILTERGROUP(0);
-            IF PAGE.RUNMODAL(0,FromPurchCrMemoHeader) = ACTION::LookupOK THEN
-              DocNo := FromPurchCrMemoHeader."No.";
-          END;
-        DocType::"Arch. Quote",DocType::"Arch. Order",DocType::"Arch. Blanket Order",DocType::"Arch. Return Order":
-          BEGIN
-            FromArchPurchHeader.RESET;
-            FromArchPurchHeader.FILTERGROUP := 0;
-            FromArchPurchHeader.SETRANGE("Document Type", CopyDocMgt.ArchPurchHeaderDocType(DocType));
-            FromArchPurchHeader.FILTERGROUP := 2;
-            FromArchPurchHeader."Document Type" := CopyDocMgt.ArchPurchHeaderDocType(DocType);
-            FromArchPurchHeader."No." := DocNo;
-            FromArchPurchHeader."Doc. No. Occurrence" := DocNoOccurrence;
-            FromArchPurchHeader."Version No." := DocVersionNo;
-            IF (DocNo = '') AND (PurchHeader."Sell-to Customer No." <> '') THEN
-              IF FromArchPurchHeader.SETCURRENTKEY("Document Type","Sell-to Customer No.") THEN BEGIN
-                FromArchPurchHeader."Sell-to Customer No." := PurchHeader."Sell-to Customer No.";
-                IF FromArchPurchHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromArchPurchHeader) = ACTION::LookupOK THEN
-              BEGIN
-                DocNo := FromArchPurchHeader."No.";
-                DocNoOccurrence := FromArchPurchHeader."Doc. No. Occurrence";
-                DocVersionNo := FromArchPurchHeader."Version No.";
-                RequestOptionsPage.UPDATE(FALSE);
-              END;
-          END;
-      END;
-      ValidateDocNo;
     END;
 
     [Integration]

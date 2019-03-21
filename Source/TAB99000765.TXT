@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,8 @@
                                                               ENU=Normal Starting Time] }
     { 8   ;   ;Normal Ending Time  ;Time          ;CaptionML=[DEU=Arbeitszeitende;
                                                               ENU=Normal Ending Time] }
-    { 9   ;   ;Doc. No. Is Prod. Order No.;Boolean;CaptionML=[DEU=Belegnr. ist FA-Nr.;
+    { 9   ;   ;Doc. No. Is Prod. Order No.;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=Belegnr. ist FA-Nr.;
                                                               ENU=Doc. No. Is Prod. Order No.] }
     { 11  ;   ;Cost Incl. Setup    ;Boolean       ;CaptionML=[DEU=Kosten inkl. Rüsten;
                                                               ENU=Cost Incl. Setup] }

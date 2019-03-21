@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Lieferbenachrichtigungsmethodenübers.;
+    CaptionML=[DEU=Lieferanmahnungsmethodenübers.;
                ENU=Delivery Reminder Terms List];
     SourceTable=Table5005276;
     PageType=List;
@@ -23,19 +23,19 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Gibt einen Code zur Identifizierung der Lieferbenachrichtigungsmethoden an.;
+                ToolTipML=[DEU=Gibt einen Code zur Identifizierung der Lieferanmahnungsmethoden an.;
                            ENU=Specifies a code to identify this set of delivery reminder terms.];
                 ApplicationArea=#All;
                 SourceExpr=Code }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung für die Lieferbenachrichtigungsmethoden an.;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Lieferanmahnungsmethoden an.;
                            ENU=Specifies a description of the delivery reminder terms.];
                 ApplicationArea=#All;
                 SourceExpr=Description }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt die maximale Anzahl von Lieferbenachrichtigungen an, die für eine Bestellung erstellt werden kann.;
+                ToolTipML=[DEU=Gibt die maximale Anzahl von Lieferanmahnungen an, die für eine Bestellung erstellt werden kann.;
                            ENU=Specifies the maximum number of delivery reminders that can be created for an order.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Max. No. of Delivery Reminders" }

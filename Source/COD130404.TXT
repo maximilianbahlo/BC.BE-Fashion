@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,6 @@
       FileDialogFilterTxt@1001 : TextConst '@@@={Locked};DEU=Test Project file (*.xml)|*.xml|All Files (*.*)|*.*;ENU=Test Project file (*.xml)|*.xml|All Files (*.*)|*.*';
       XMLDOMMgt@1002 : Codeunit 6224;
 
-    [Internal]
     PROCEDURE Export@10(CALTestSuiteName@1007 : Code[10]) : Boolean;
     VAR
       CALTestSuite@1006 : Record 130400;
@@ -51,6 +50,7 @@
         UNTIL CALTestLine.NEXT = 0;
 
       XMLDataFile := FileMgt.ServerTempFileName('');
+      FileMgt.IsAllowedPath(XMLDataFile,FALSE);
       FileFilter := GetFileDialogFilter;
       ToFile := 'PROJECT.xml';
       ProjectXML.Save(XMLDataFile);
@@ -60,7 +60,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE Import@1();
     VAR
       CALTestSuite@1004 : Record 130400;
@@ -75,6 +74,7 @@
       TestID@1008 : Integer;
     BEGIN
       ServerFileName := FileMgt.ServerTempFileName('.xml');
+      FileMgt.IsAllowedPath(ServerFileName,FALSE);
       IF UploadXMLPackage(ServerFileName) THEN BEGIN
         XMLDOMMgt.LoadXMLDocumentFromFile(ServerFileName,ProjectXML);
         DocumentElement := ProjectXML.DocumentElement;
@@ -117,7 +117,8 @@
     LOCAL PROCEDURE GetElementName@22(NameIn@1000 : Text) : Text;
     BEGIN
       NameIn := DELCHR(NameIn,'=','├»''`');
-      NameIn := DELCHR(CONVERTSTR(NameIn,'<>,./\+-&()%:','             '),'=',' ');
+      NameIn := CONVERTSTR(NameIn,'<>,./\+&()%:','            ');
+      NameIn := CONVERTSTR(NameIn,'-','_');
       NameIn := DELCHR(NameIn,'=',' ');
       IF NameIn[1] IN ['0','1','2','3','4','5','6','7','8','9'] THEN
         NameIn := '_' + NameIn;

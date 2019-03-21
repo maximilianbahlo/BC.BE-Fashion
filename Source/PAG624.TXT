@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -218,28 +218,28 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postennummer des Kreditorenpostens an, zu dem dieser detaillierte Kreditorenposten erzeugt wurde.;
                            ENU=Specifies the entry number of the vendor ledger entry that the detailed vendor ledger entry line was created for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Ledger Entry No.";
                 Visible=FALSE }
 
@@ -291,6 +291,7 @@
              NOT DtldVendLedgEntry.Unapplied
           THEN BEGIN
             Rec := DtldVendLedgEntry;
+            OnBeforeRecInsert(Rec,DtldVendLedgEntry,DtldVendLedgEntry2);
             INSERT;
           END;
         UNTIL DtldVendLedgEntry.NEXT = 0;
@@ -314,6 +315,11 @@
           Vend.Name,
           VendLedgEntry.FIELDCAPTION("Entry No."),
           VendLedgEntryNo));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRecInsert@2(VAR RecDtldVendLedgEntry@1000 : Record 380;VAR DtldVendLedgEntry@1001 : Record 380;DtldVendLedgEntry2@1002 : Record 380);
+    BEGIN
     END;
 
     BEGIN

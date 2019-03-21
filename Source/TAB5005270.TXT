@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
                DeliveryReminderCommentLine.DELETEALL;
              END;
 
-    CaptionML=[DEU=Lieferbenachrichtigungskopf;
+    CaptionML=[DEU=Lieferanmahnungskopf;
                ENU=Delivery Reminder Header];
     LookupPageID=Page5005272;
     DrillDownPageID=Page5005272;
@@ -119,7 +119,7 @@
                                                    Editable=No }
     { 13  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
-    { 14  ;   ;Your Reference      ;Text30        ;CaptionML=[DEU=Ihre Referenz;
+    { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
     { 21  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }

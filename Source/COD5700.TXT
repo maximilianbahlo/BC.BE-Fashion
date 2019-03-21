@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,11 @@
       HasGotSalesUserSetup@1009 : Boolean;
       HasGotPurchUserSetup@1010 : Boolean;
       HasGotServUserSetup@1011 : Boolean;
+      AllowedPostingDateErr@1015 : TextConst 'DEU=Das Datum im Feld "Buchungen zugel. ab" darf nicht nach dem Datum im Feld "Buchungen zugel. bis" liegen.;ENU=The date in the Allow Posting From field must not be after the date in the Allow Posting To field.';
+      AllowedPostingDateMsg@1016 : TextConst 'DEU=Die zugelassenen Buchungsdaten sind falsch eingerichtet. Das Datum im Feld "Buchungen zugel. ab" darf nicht nach dem Datum im Feld "Buchungen zugel. bis" liegen.;ENU=The setup of allowed posting dates is incorrect.The date in the Allow Posting From field must not be after the date in the Allow Posting To field.';
+      OpenGLSetupActionTxt@1017 : TextConst 'DEU=Fenster zur Einrichtung der Finanzbuchhaltung öffnen;ENU=Open the General Ledger Setup window';
+      OpenUserSetupActionTxt@1019 : TextConst 'DEU=Fenster zur Benutzereinrichtung öffnen;ENU=Open the User Setup window';
+      PostingDateRangeErr@1018 : TextConst 'DEU=Das Buchungsdatum liegt nicht in Ihrem zugelassenen Buchungszeitraum.;ENU=The Posting Date is not within your range of allowed posting dates.';
 
     [External]
     PROCEDURE GetSalesFilter@1() : Code[10];
@@ -53,20 +58,10 @@
 
     [External]
     PROCEDURE GetSalesFilter2@6(UserCode@1000 : Code[50]) : Code[10];
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       IF NOT HasGotSalesUserSetup THEN BEGIN
         CompanyInfo.GET;
         SalesUserRespCenter := CompanyInfo."Responsibility Center";
-
-        // Fashion...
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Central Warehouse Whole Sale" <>'' THEN
-          UserLocation := FashionSetup_LT."Central Warehouse Whole Sale"
-        ELSE
-        // ...Fashion
-
         UserLocation := CompanyInfo."Location Code";
         IF UserSetup.GET(UserCode) AND (UserCode <> '') THEN
           IF UserSetup."Sales Resp. Ctr. Filter" <> '' THEN
@@ -187,6 +182,72 @@
         EXIT(AccLocation);
 
       EXIT(UserLocation);
+    END;
+
+    [External]
+    PROCEDURE CheckAllowedPostingDate@9(PostingDate@1000 : Date);
+    BEGIN
+      IF NOT IsPostingDateValid(PostingDate) THEN
+        ERROR(PostingDateRangeErr);
+    END;
+
+    [External]
+    PROCEDURE CheckAllowedPostingDatesRange@8(AllowPostingFrom@1000 : Date;AllowPostingTo@1001 : Date;NotificationType@1003 : 'Error,Notification';InvokedBy@1004 : Integer);
+    VAR
+      AllowedPostingDatesNotification@1002 : Notification;
+    BEGIN
+      IF AllowPostingFrom <= AllowPostingTo THEN
+        EXIT;
+
+      IF (AllowPostingFrom = 0D) OR (AllowPostingTo = 0D) THEN
+        EXIT;
+
+      CASE NotificationType OF
+        NotificationType::Notification:
+          BEGIN
+            AllowedPostingDatesNotification.MESSAGE := AllowedPostingDateMsg;
+            CASE InvokedBy OF
+              DATABASE::"General Ledger Setup":
+                AllowedPostingDatesNotification.ADDACTION(OpenGLSetupActionTxt,
+                  CODEUNIT::"Document Notifications",'ShowGLSetup');
+              DATABASE::"User Setup":
+                AllowedPostingDatesNotification.ADDACTION(OpenUserSetupActionTxt,
+                  CODEUNIT::"Document Notifications",'ShowUserSetup');
+            END;
+            AllowedPostingDatesNotification.SEND;
+            ERROR('');
+          END;
+        NotificationType::Error:
+          ERROR(AllowedPostingDateErr);
+      END;
+    END;
+
+    [External]
+    PROCEDURE IsPostingDateValid@10(PostingDate@1000 : Date) : Boolean;
+    VAR
+      GLSetup@1004 : Record 98;
+      UserSetup@1003 : Record 91;
+      AllowPostingFrom@1002 : Date;
+      AllowPostingTo@1001 : Date;
+    BEGIN
+      IF USERID <> '' THEN
+        IF UserSetup.GET(USERID) THEN BEGIN
+          UserSetup.CheckAllowedPostingDates(1);
+          AllowPostingFrom := UserSetup."Allow Posting From";
+          AllowPostingTo := UserSetup."Allow Posting To";
+        END;
+      IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
+        GLSetup.GET;
+        GLSetup.CheckAllowedPostingDates(1);
+        AllowPostingFrom := GLSetup."Allow Posting From";
+        AllowPostingTo := GLSetup."Allow Posting To";
+      END;
+      IF AllowPostingTo = 0D THEN
+        AllowPostingTo := DMY2DATE(31,12,9999);
+      IF (PostingDate < AllowPostingFrom) OR (PostingDate > AllowPostingTo) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
     END;
 
     BEGIN

@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.21836;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     OnRename=BEGIN
                IF "User ID" <> xRec."User ID" THEN
-                 ERROR(STRSUBSTNO(RenameNotAllowedErr,FIELDCAPTION("User ID")));
+                 ERROR(RenameNotAllowedErr,FIELDCAPTION("User ID"));
              END;
 
     CaptionML=[DEU=Zertifikat;
@@ -45,11 +45,9 @@
                                                               ENU=Elster Certificate] }
     { 6   ;   ;PFX File Password   ;BLOB          ;CaptionML=[DEU=Kennwort der PFX-Datei;
                                                               ENU=PFX File Password] }
-    { 7   ;   ;Client Certificate  ;BLOB          ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Clientzertifikat;
+    { 7   ;   ;Client Certificate  ;BLOB          ;CaptionML=[DEU=Clientzertifikat;
                                                               ENU=Client Certificate] }
-    { 8   ;   ;Client Certificate Password;BLOB   ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Kennwort für Clientzertifikat;
+    { 8   ;   ;Client Certificate Password;BLOB   ;CaptionML=[DEU=Kennwort für Clientzertifikat;
                                                               ENU=Client Certificate Password] }
   }
   KEYS

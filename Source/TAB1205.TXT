@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Identifier,Created Date-Time;
-    CaptionML=[DEU=Kreditübertragungsjournal;
+    CaptionML=[DEU=Überweisungsjournal;
                ENU=Credit Transfer Register];
     LookupPageID=Page1205;
     DrillDownPageID=Page1205;
@@ -83,7 +83,6 @@
       MODIFY;
     END;
 
-    [Internal]
     PROCEDURE Reexport@2();
     VAR
       CreditTransReExportHistory@1000 : Record 1209;

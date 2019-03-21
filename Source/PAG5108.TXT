@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                       Image=Camera;
                       PromotedCategory=Process;
                       OnAction=VAR
-                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                BEGIN
                                  TESTFIELD(Code);
                                  TESTFIELD(Name);
@@ -97,8 +97,6 @@
                       Enabled=DeleteExportEnabled;
                       Image=Export;
                       OnAction=VAR
-                                 NameValueBuffer@1002 : Record 823;
-                                 TempNameValueBuffer@1004 : TEMPORARY Record 823;
                                  FileManagement@1001 : Codeunit 419;
                                  ToFile@1003 : Text;
                                  ExportPath@1005 : Text;
@@ -106,15 +104,11 @@
                                  TESTFIELD(Code);
                                  TESTFIELD(Name);
 
-                                 NameValueBuffer.DELETEALL;
+                                 ToFile := STRSUBSTNO('%1 %2.jpg',Code,Name);
                                  ExportPath := TEMPORARYPATH + Code + FORMAT(Image.MEDIAID);
                                  Image.EXPORTFILE(ExportPath);
-                                 FileManagement.GetServerDirectoryFilesList(TempNameValueBuffer,TEMPORARYPATH);
-                                 TempNameValueBuffer.SETFILTER(Name,STRSUBSTNO('%1*',ExportPath));
-                                 TempNameValueBuffer.FINDFIRST;
-                                 ToFile := STRSUBSTNO('%1 %2.jpg',Code,Name);
-                                 DOWNLOAD(TempNameValueBuffer.Name,DownloadImageTxt,'','',ToFile);
-                                 IF FileManagement.DeleteServerFile(TempNameValueBuffer.Name) THEN;
+
+                                 FileManagement.ExportImage(ExportPath,ToFile);
                                END;
                                 }
       { 7       ;1   ;Action    ;
@@ -154,13 +148,12 @@
   CODE
   {
     VAR
-      CameraProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      CameraProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       CameraAvailable@1002 : Boolean;
       OverrideImageQst@1007 : TextConst 'DEU=Das vorhandene Bild wird ersetzt. Möchten Sie fortfahren?;ENU=The existing picture will be replaced. Do you want to continue?';
       DeleteImageQst@1003 : TextConst 'DEU=Möchten Sie das Bild wirklich löschen?;ENU=Are you sure you want to delete the picture?';
       SelectPictureTxt@1001 : TextConst 'DEU=Ein Bild zum Hochladen auswählen;ENU=Select a picture to upload';
       DeleteExportEnabled@1005 : Boolean;
-      DownloadImageTxt@1006 : TextConst 'DEU=Bild herunterladen;ENU=Download image';
 
     LOCAL PROCEDURE SetEditableOnPictureActions@1();
     BEGIN

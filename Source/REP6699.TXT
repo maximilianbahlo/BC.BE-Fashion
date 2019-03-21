@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                ENU=Move Negative Sales Lines];
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
+                  OnBeforePreReport(CopyDocMgt);
                   CopyDocMgt.SetProperties(TRUE,FALSE,TRUE,TRUE,TRUE,FALSE,FALSE);
                   IF (FromDocType = FromDocType::"Return Order") OR (FromDocType = FromDocType::"Credit Memo") THEN
                     ToDocType := ToDocType2;
@@ -109,7 +110,7 @@
                   Editable=DropDownForRetOrderAndCrMemoEd }
 
       { 4   ;2   ;Field     ;
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   CaptionClass=Text19037468;
                   MultiLine=Yes }
 
@@ -150,6 +151,11 @@
       FromDocType := NewFromDocType;
       ToDocType := NewToDocType;
       ToDocType2 := NewToDocType2;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePreReport@4(VAR CopyDocumentMgt@1000 : Codeunit 6620);
+    BEGIN
     END;
 
     BEGIN

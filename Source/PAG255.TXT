@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Zahlungseingangs Buch.-Blatt;
-               ENU=Cash Receipt Journal];
+    CaptionML=[DEU=Zlg.-Eing. Buch.-Blätter;
+               ENU=Cash Receipt Journals];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table81;
     DataCaptionExpr=DataCaption;
     DelayedInsert=Yes;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Seite;
                                 ENU=New,Process,Report,Approve,Page];
@@ -34,6 +36,7 @@
                  IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
                    EXIT;
 
+                 SetConrolVisibility;
                  BalAccName := '';
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
@@ -46,8 +49,6 @@
                    ERROR('');
                  GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
                  SetControlAppearanceFromBatch;
-
-                 ShowAmounts;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -97,7 +98,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Dimensions;
                       PromotedCategory=Process;
@@ -627,35 +628,35 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ der Transaktion an.;
                            ENU=Specifies the type of transaction.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Posting Type";
                 Visible=FALSE }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 75  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE }
 
@@ -739,49 +740,49 @@
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die mit dem Gegenkonto verknüpfte Buchungsart an, die beim Buchen des Postens in der Buch.-Blattzeile verwendet wird.;
                            ENU=Specifies the general posting type associated with the balancing account that will be used when you post the entry on the journal line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Gen. Posting Type";
                 Visible=FALSE }
 
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den mit dem Gegenkonto verknüpften Code der Geschäftsbuchungsgruppe an, der beim Buchen des Postens verwendet wird.;
                            ENU=Specifies the general business posting group code associated with the balancing account that will be used when you post the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bal. Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 73  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den mit dem Gegenkonto verknüpften Code der Produktbuchungsgruppe an, der beim Buchen des Postens verwendet wird.;
                            ENU=Specifies the general product posting group code associated with the balancing account that will be used when you post the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bal. Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 79  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der MwSt.-Geschäftsbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
                            ENU=Specifies the code of the VAT business posting group that will be used when you post the entry on the journal line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 81  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
                            ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. VAT Prod. Posting Group";
                 Visible=FALSE }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
@@ -907,14 +908,14 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Bemerkung an, die sich auf die Registrierung einer Zahlung bezieht.;
                            ENU=Specifies a comment related to registering a payment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment;
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Lastschrift-Mandats an, das in den Buch.-Blattzeilen verwendet wird, um eine Lastschrift zu verarbeiten.;
                            ENU=Specifies the identification of the direct-debit mandate that is being used on the journal lines to process a direct debit collection.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Mandate ID";
                 Visible=FALSE }
 
@@ -991,7 +992,7 @@
                 ShowFilter=No }
 
     { 1900919607;1;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=Dimension Set ID=FIELD(Dimension Set ID);
                 PagePartID=Page699;
                 Visible=FALSE;
@@ -1313,7 +1314,7 @@
       CanRequestFlowApprovalForBatchAndCurrentLine := CanRequestFlowApprovalForBatch AND CanRequestFlowApprovalForLine;
     END;
 
-    LOCAL PROCEDURE ShowAmounts@8();
+    LOCAL PROCEDURE SetConrolVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN

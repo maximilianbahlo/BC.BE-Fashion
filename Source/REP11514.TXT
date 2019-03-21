@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Fibu Einr.-Informationen;
                ENU=G/L Setup Information];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   LayoutInt := Layout;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

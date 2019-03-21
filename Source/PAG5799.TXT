@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -48,8 +48,8 @@
                                END;
                                 }
       { 1900295904;2 ;Action    ;
-                      CaptionML=[DEU=Geb. Warenausgangszeile;
-                                 ENU=Posted Whse. Shipment Line];
+                      CaptionML=[DEU=Gebuchte Warenausgangszeile;
+                                 ENU=Posted Warehouse Shipment Line];
                       ToolTipML=[DEU=Zeigt die zugehörige Zeile im gebuchten Warenausgang an.;
                                  ENU=View the related line on the posted warehouse shipment.];
                       ApplicationArea=#Warehouse;
@@ -173,7 +173,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -199,7 +199,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code" }
 
   }

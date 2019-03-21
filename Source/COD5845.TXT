@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -1515,6 +1515,9 @@
                 ("Direct Cost Applied" = 0) AND
                 ("Overhead Applied" = 0))
         THEN BEGIN
+          IF AccountingPeriod.ISEMPTY THEN
+            EXIT(FALSE);
+
           AccountingPeriod.SETFILTER("Starting Date",InvtReportHeader.GETFILTER("Posting Date Filter"));
           IF InvtReportHeader.GETFILTER("Posting Date Filter") <> '' THEN
             MinDate := InvtReportHeader.GETRANGEMIN("Posting Date Filter")

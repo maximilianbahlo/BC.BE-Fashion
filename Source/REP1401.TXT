@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
                DataItemTable=Table81;
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Posting Date,Document No.);
                OnPreDataItem=BEGIN
-                               GenJnlLine.COPY(VoidGenJnlLine);
+                               COPY(VoidGenJnlLine);
                                CompanyInfo.GET;
                                IF NOT TestPrint THEN BEGIN
                                  FormatAddr.Company(CompanyAddr,CompanyInfo);
@@ -67,17 +67,17 @@
                                END;
                                ChecksPrinted := 0;
 
-                               SETRANGE("Account Type",GenJnlLine."Account Type"::"Fixed Asset");
+                               SETRANGE("Account Type","Account Type"::"Fixed Asset");
                                IF FIND('-') THEN
-                                 GenJnlLine.FIELDERROR("Account Type");
+                                 FIELDERROR("Account Type");
                                SETRANGE("Account Type");
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  IF OneCheckPrVendor AND (GenJnlLine."Currency Code" <> '') AND
-                                     (GenJnlLine."Currency Code" <> Currency.Code)
+                                  IF OneCheckPrVendor AND ("Currency Code" <> '') AND
+                                     ("Currency Code" <> Currency.Code)
                                   THEN BEGIN
-                                    Currency.GET(GenJnlLine."Currency Code");
+                                    Currency.GET("Currency Code");
                                     Currency.TESTFIELD("Conv. LCY Rndg. Debit Acc.");
                                     Currency.TESTFIELD("Conv. LCY Rndg. Credit Acc.");
                                   END;
@@ -132,9 +132,7 @@
                                     CLEAR(SalesPurchPerson);
                                     CASE BalancingType OF
                                       BalancingType::"G/L Account":
-                                        BEGIN
-                                          CheckToAddr[1] := GenJnlLine.Description;
-                                        END;
+                                        CheckToAddr[1] := Description;
                                       BalancingType::Customer:
                                         BEGIN
                                           Cust.GET(BalancingNo);
@@ -176,6 +174,17 @@
                                           IF BankAcc."Our Contact Code" <> '' THEN
                                             SalesPurchPerson.GET(BankAcc."Our Contact Code");
                                         END;
+                                      BalancingType::Employee:
+                                        BEGIN
+                                          Employee.GET(BalancingNo);
+                                          IF Employee."Privacy Blocked" THEN
+                                            ERROR(BlockedEmplForCheckErr,Employee."No.");
+                                          FormatAddr.Employee(CheckToAddr,Employee);
+                                          IF BankAcc2."Currency Code" <> "Currency Code" THEN
+                                            ERROR(Text005);
+                                          IF Employee."Salespers./Purch. Code" <> '' THEN
+                                            SalesPurchPerson.GET(Employee."Salespers./Purch. Code");
+                                        END
                                     END;
 
                                     CheckDateText := FORMAT("Posting Date",0,4);
@@ -373,8 +382,8 @@
                                        FoundLast := FALSE;
                                    END;
                                  END
-                               ELSE
-                                 FoundLast := FALSE;
+                                 ELSE
+                                   FoundLast := FALSE;
 
                                IF DocNo = '' THEN
                                  CurrencyCode2 := GenJnlLine."Currency Code";
@@ -406,31 +415,17 @@
                                         RemainingAmount := 0;
                                       END ELSE
                                         CurrReport.BREAK;
-                                    END ELSE BEGIN
+                                    END ELSE
                                       CASE ApplyMethod OF
                                         ApplyMethod::OneLineOneEntry:
                                           BEGIN
                                             CASE BalancingType OF
                                               BalancingType::Customer:
-                                                BEGIN
-                                                  CustLedgEntry.RESET;
-                                                  CustLedgEntry.SETCURRENTKEY("Document No.");
-                                                  CustLedgEntry.SETRANGE("Document Type",GenJnlLine."Applies-to Doc. Type");
-                                                  CustLedgEntry.SETRANGE("Document No.",GenJnlLine."Applies-to Doc. No.");
-                                                  CustLedgEntry.SETRANGE("Customer No.",BalancingNo);
-                                                  CustLedgEntry.FIND('-');
-                                                  CustUpdateAmounts(CustLedgEntry,RemainingAmount);
-                                                END;
+                                                PrintOneLineOneEntryOnAfterGetRecordForCustomer(CustLedgEntry);
                                               BalancingType::Vendor:
-                                                BEGIN
-                                                  VendLedgEntry.RESET;
-                                                  VendLedgEntry.SETCURRENTKEY("Document No.");
-                                                  VendLedgEntry.SETRANGE("Document Type",GenJnlLine."Applies-to Doc. Type");
-                                                  VendLedgEntry.SETRANGE("Document No.",GenJnlLine."Applies-to Doc. No.");
-                                                  VendLedgEntry.SETRANGE("Vendor No.",BalancingNo);
-                                                  VendLedgEntry.FIND('-');
-                                                  VendUpdateAmounts(VendLedgEntry,RemainingAmount);
-                                                END;
+                                                PrintOneLineOneEntryOnAfterGetRecordForVendor(VendLedgEntry);
+                                              BalancingType::Employee:
+                                                PrintOneLineOneEntryOnAfterGetRecordForEmployee(EmployeeLedgerEntry);
                                             END;
                                             RemainingAmount := RemainingAmount - LineAmount2;
                                             CurrentLineAmount := LineAmount2;
@@ -480,7 +475,7 @@
                                               DocDate := 0D;
                                               LineAmount := CurrentLineAmount;
                                               LineDiscount := 0;
-                                            END ELSE BEGIN
+                                            END ELSE
                                               CASE BalancingType OF
                                                 BalancingType::"G/L Account":
                                                   BEGIN
@@ -522,12 +517,25 @@
                                                     LineAmount := CurrentLineAmount;
                                                     LineDiscount := 0;
                                                   END;
+                                                BalancingType::Employee:
+                                                  BEGIN
+                                                    EmployeeLedgerEntry.RESET;
+                                                    IF GenJnlLine2."Source Line No." <> 0 THEN
+                                                      EmployeeLedgerEntry.SETRANGE("Entry No.",GenJnlLine2."Source Line No.")
+                                                    ELSE BEGIN
+                                                      EmployeeLedgerEntry.SETCURRENTKEY("Document No.");
+                                                      EmployeeLedgerEntry.SETRANGE("Document Type",GenJnlLine2."Applies-to Doc. Type");
+                                                      EmployeeLedgerEntry.SETRANGE("Document No.",GenJnlLine2."Applies-to Doc. No.");
+                                                      EmployeeLedgerEntry.SETRANGE("Employee No.",BalancingNo);
+                                                    END;
+                                                    EmployeeLedgerEntry.FINDFIRST;
+                                                    EmployeeUpdateAmounts(EmployeeLedgerEntry,CurrentLineAmount);
+                                                    LineAmount := CurrentLineAmount;
+                                                  END;
                                               END;
-                                            END;
                                             FoundLast := GenJnlLine2.NEXT = 0;
                                           END;
                                       END;
-                                    END;
 
                                     TotalLineAmount := TotalLineAmount + CurrentLineAmount;
                                     TotalLineDiscount := TotalLineDiscount + LineDiscount;
@@ -629,7 +637,7 @@
                                   Decimals@1000 : Decimal;
                                   CheckLedgEntryAmount@1001 : Decimal;
                                 BEGIN
-                                  IF NOT TestPrint THEN BEGIN
+                                  IF NOT TestPrint THEN
                                     WITH GenJnlLine DO BEGIN
                                       CheckLedgEntry.INIT;
                                       CheckLedgEntry."Bank Account No." := BankAcc2."No.";
@@ -666,7 +674,7 @@
                                           IF Decimals = 0 THEN
                                             CheckAmountText := FORMAT(CheckLedgEntryAmount,0,0) +
                                               COPYSTR(FORMAT(0.01),2,1) +
-                                              PADSTR('',STRLEN(FORMAT(Currency."Amount Rounding Precision"))-2,'0')
+                                              PADSTR('',STRLEN(FORMAT(Currency."Amount Rounding Precision")) - 2,'0')
                                           ELSE
                                             CheckAmountText := FORMAT(CheckLedgEntryAmount,0,0) +
                                               PADSTR('',STRLEN(FORMAT(Currency."Amount Rounding Precision")) - STRLEN(FORMAT(Decimals)),'0')
@@ -682,8 +690,8 @@
                                         DescriptionLine[2] := DescriptionLine[1];
                                         VoidText := Text022;
                                       END;
-                                    END;
-                                  END ELSE BEGIN
+                                    END
+                                  ELSE
                                     WITH GenJnlLine DO BEGIN
                                       CheckLedgEntry.INIT;
                                       CheckLedgEntry."Bank Account No." := BankAcc2."No.";
@@ -701,7 +709,6 @@
                                       DescriptionLine[2] := DescriptionLine[1];
                                       VoidText := Text022;
                                     END;
-                                  END;
 
                                   ChecksPrinted := ChecksPrinted + 1;
                                   FirstPage := FALSE;
@@ -780,14 +787,13 @@
     {
       SaveValues=Yes;
       OnOpenPage=BEGIN
-                   IF BankAcc2."No." <> '' THEN BEGIN
+                   IF BankAcc2."No." <> '' THEN
                      IF BankAcc2.GET(BankAcc2."No.") THEN
                        UseCheckNo := BankAcc2."Last Check No."
                      ELSE BEGIN
                        BankAcc2."No." := '';
                        UseCheckNo := '';
                      END;
-                   END;
                  END;
 
     }
@@ -888,8 +894,6 @@
       Text024@1024 : TextConst 'DEU=XXXX.XX;ENU=XXXX.XX';
       Text025@1025 : TextConst 'DEU=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX;ENU=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX';
       Text026@1026 : TextConst 'DEU=NULL;ENU=ZERO';
-      Text027@1027 : TextConst 'DEU=HUNDERT;ENU=HUNDRED';
-      Text028@1028 : TextConst 'DEU=UND;ENU=AND';
       Text029@1029 : TextConst 'DEU=%1 ist das Ergebnis einer zu langen Nummer.;ENU=%1 results in a written number that is too long.';
       Text030@1030 : TextConst 'DEU=" Ist bereits ausgeglichen mit %1 %2 für Debitor %3.";ENU=" is already applied to %1 %2 for customer %3."';
       Text031@1031 : TextConst 'DEU=" ist bereits mit %1 %2 für den Kreditor %3 ausgeglichen.";ENU=" is already applied to %1 %2 for vendor %3."';
@@ -937,6 +941,8 @@
       CheckLedgEntry@1072 : Record 272;
       Currency@1073 : Record 4;
       GLSetup@1007 : Record 98;
+      Employee@1015 : Record 5200;
+      EmployeeLedgerEntry@1017 : Record 5222;
       FormatAddr@1074 : Codeunit 365;
       CheckManagement@1075 : Codeunit 367;
       CompanyAddr@1076 : ARRAY [8] OF Text[50];
@@ -944,7 +950,7 @@
       OnesText@1078 : ARRAY [20] OF Text[30];
       TensText@1079 : ARRAY [10] OF Text[30];
       ExponentText@1080 : ARRAY [5] OF Text[30];
-      BalancingType@1081 : 'G/L Account,Customer,Vendor,Bank Account';
+      BalancingType@1081 : 'G/L Account,Customer,Vendor,Bank Account,,,Employee';
       BalancingNo@1082 : Code[20];
       CheckNoText@1084 : Text[30];
       CheckDateText@1085 : Text[30];
@@ -974,7 +980,7 @@
       DocDate@1109 : Date;
       JournalPostingDate@1009 : Date;
       i@1110 : Integer;
-      Text062@1111 : TextConst 'DEU=Sachkonto,Debitor,Kreditor,Bankkonto;ENU=G/L Account,Customer,Vendor,Bank Account';
+      Text062@1111 : TextConst 'DEU=Sachkonto,Debitor,Kreditor,Bankkonto,,,Mitarbeiter;ENU=G/L Account,Customer,Vendor,Bank Account,,,Employee';
       CurrencyCode2@1112 : Code[10];
       NetAmount@1114 : Text[30];
       LineAmount2@1116 : Decimal;
@@ -990,14 +996,14 @@
       CurrencyCodeCaptionLbl@2455 : TextConst 'DEU=Währungscode;ENU=Currency Code';
       YourDocNoCaptionLbl@4226 : TextConst 'DEU=Ihre Belegnr.;ENU=Your Doc. No.';
       TransportCaptionLbl@2440 : TextConst 'DEU=Transport;ENU=Transport';
+      BlockedEmplForCheckErr@1915 : TextConst '@@@=%1 - Employee no.;DEU=Sie können den Scheck nicht drucken, weil der Mitarbeiter %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot print check because employee %1 is blocked due to privacy.';
+      AlreadyAppliedToEmployeeErr@1018 : TextConst '@@@="%1 = Document type, %2 = Document No., %3 = Employee No.";DEU=" ist bereits ausgeglichen mit %1 %2 für Mitarbeiter %3.";ENU=" is already applied to %1 %2 for employee %3."';
 
     [External]
     PROCEDURE FormatNoText@1(VAR NoText@1000 : ARRAY [2] OF Text[80];No@1001 : Decimal;CurrencyCode@1002 : Code[10]);
     VAR
       PrintExponent@1003 : Boolean;
       Ones@1004 : Integer;
-      Tens@1005 : Integer;
-      Hundreds@1006 : Integer;
       Exponent@1007 : Integer;
       NoTextIndex@1008 : Integer;
       DecimalPosition@1010 : Decimal;
@@ -1013,11 +1019,11 @@
       ELSE BEGIN
         NoToText := FORMAT(ROUND(No,1,'<'),0,2);
         FOR Exponent := 1 TO STRLEN(NoToText) DO BEGIN
-         EVALUATE(Ones,COPYSTR(NoToText,Exponent,1));
-         IF Ones = 0 THEN
-           AddToNoText(NoText,NoTextIndex,PrintExponent,Text026)
-         ELSE
-           AddToNoText(NoText,NoTextIndex,PrintExponent,OnesText[Ones]);
+          EVALUATE(Ones,COPYSTR(NoToText,Exponent,1));
+          IF Ones = 0 THEN
+            AddToNoText(NoText,NoTextIndex,PrintExponent,Text026)
+          ELSE
+            AddToNoText(NoText,NoTextIndex,PrintExponent,OnesText[Ones]);
         END;
       END;
 
@@ -1043,7 +1049,6 @@
       NoText[NoTextIndex] := DELCHR(NoText[NoTextIndex] + '*' + AddText,'<');
     END;
 
-    [Internal]
     LOCAL PROCEDURE CustUpdateAmounts@3(VAR CustLedgEntry2@1000 : Record 21;RemainingAmount2@1001 : Decimal);
     VAR
       AmountToApply@1002 : Decimal;
@@ -1052,24 +1057,8 @@
          (ApplyMethod = ApplyMethod::MoreLinesOneEntry)
       THEN BEGIN
         GenJnlLine3.RESET;
-        GenJnlLine3.SETCURRENTKEY(
-          "Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
-        GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::Customer);
-        GenJnlLine3.SETRANGE("Account No.",CustLedgEntry2."Customer No.");
-        GenJnlLine3.SETRANGE("Applies-to Doc. Type",CustLedgEntry2."Document Type");
-        GenJnlLine3.SETRANGE("Applies-to Doc. No.",CustLedgEntry2."Document No.");
-        IF ApplyMethod = ApplyMethod::OneLineOneEntry THEN
-          GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine."Line No.")
-        ELSE
-          GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine2."Line No.");
-        IF CustLedgEntry2."Document Type" <> CustLedgEntry2."Document Type"::" " THEN
-          IF GenJnlLine3.FIND('-') THEN
-            GenJnlLine3.FIELDERROR(
-              "Applies-to Doc. No.",
-              STRSUBSTNO(
-                Text030,
-                CustLedgEntry2."Document Type",CustLedgEntry2."Document No.",
-                CustLedgEntry2."Customer No."));
+        GenJnlLine3.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+        CheckGLEntriesForCustomers(CustLedgEntry2);
       END;
 
       DocNo := CustLedgEntry2."Document No.";
@@ -1111,7 +1100,6 @@
       END;
     END;
 
-    [Internal]
     LOCAL PROCEDURE VendUpdateAmounts@4(VAR VendLedgEntry2@1000 : Record 25;RemainingAmount2@1001 : Decimal);
     VAR
       AmountToApply@1002 : Decimal;
@@ -1120,24 +1108,8 @@
          (ApplyMethod = ApplyMethod::MoreLinesOneEntry)
       THEN BEGIN
         GenJnlLine3.RESET;
-        GenJnlLine3.SETCURRENTKEY(
-          "Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
-        GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::Vendor);
-        GenJnlLine3.SETRANGE("Account No.",VendLedgEntry2."Vendor No.");
-        GenJnlLine3.SETRANGE("Applies-to Doc. Type",VendLedgEntry2."Document Type");
-        GenJnlLine3.SETRANGE("Applies-to Doc. No.",VendLedgEntry2."Document No.");
-        IF ApplyMethod = ApplyMethod::OneLineOneEntry THEN
-          GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine."Line No.")
-        ELSE
-          GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine2."Line No.");
-        IF VendLedgEntry2."Document Type" <> VendLedgEntry2."Document Type"::" " THEN
-          IF GenJnlLine3.FIND('-') THEN
-            GenJnlLine3.FIELDERROR(
-              "Applies-to Doc. No.",
-              STRSUBSTNO(
-                Text031,
-                VendLedgEntry2."Document Type",VendLedgEntry2."Document No.",
-                VendLedgEntry2."Vendor No."));
+        GenJnlLine3.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+        CheckGLEntiresForVendors(VendLedgEntry2);
       END;
 
       DocNo := VendLedgEntry2."Document No.";
@@ -1180,6 +1152,41 @@
         END;
         LineDiscount := 0;
       END;
+    END;
+
+    LOCAL PROCEDURE EmployeeUpdateAmounts@56(VAR EmployeeLedgerEntry2@1000 : Record 5222;RemainingAmount2@1001 : Decimal);
+    VAR
+      AmountToApply@1002 : Decimal;
+    BEGIN
+      IF (ApplyMethod = ApplyMethod::OneLineOneEntry) OR
+         (ApplyMethod = ApplyMethod::MoreLinesOneEntry)
+      THEN BEGIN
+        GenJnlLine3.RESET;
+        GenJnlLine3.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+        CheckGLEntriesForEmployee(EmployeeLedgerEntry2);
+      END;
+
+      DocNo := EmployeeLedgerEntry2."Document No.";
+      DocDate := EmployeeLedgerEntry2."Posting Date";
+
+      CurrencyCode2 := EmployeeLedgerEntry2."Currency Code";
+      EmployeeLedgerEntry2.CALCFIELDS("Remaining Amount");
+
+      LineAmount := -EmployeeLedgerEntry2."Remaining Amount";
+
+      LineAmount2 :=
+        ROUND(ExchangeAmt(GenJnlLine."Currency Code",CurrencyCode2,LineAmount),Currency."Amount Rounding Precision");
+      AmountToApply :=
+        ROUND(-ExchangeAmt(
+            GenJnlLine."Currency Code",CurrencyCode2,EmployeeLedgerEntry2."Amount to Apply"),Currency."Amount Rounding Precision");
+      IF (RemainingAmount2 >= AmountToApply) AND (RemainingAmount2 > 0) THEN
+        LineAmount2 := AmountToApply
+      ELSE
+        LineAmount2 := RemainingAmount2;
+      LineAmount :=
+        ROUND(
+          ExchangeAmt(CurrencyCode2,GenJnlLine."Currency Code",LineAmount2),Currency."Amount Rounding Precision");
+      LineDiscount := 0;
     END;
 
     [External]
@@ -1234,10 +1241,9 @@
         END;
     END;
 
-    [Internal]
     LOCAL PROCEDURE ExchangeAmt@7(CurrencyCode@1001 : Code[10];CurrencyCode2@1003 : Code[10];Amount@1002 : Decimal) Amount2 : Decimal;
     BEGIN
-      IF (CurrencyCode <> '')  AND (CurrencyCode2 = '') THEN
+      IF (CurrencyCode <> '') AND (CurrencyCode2 = '') THEN
         Amount2 :=
           CurrencyExchangeRate.ExchangeAmtLCYToFCY(
             JournalPostingDate,CurrencyCode,Amount,CurrencyExchangeRate.ExchangeRate(JournalPostingDate,CurrencyCode))
@@ -1305,6 +1311,98 @@
       IF ApprovalEntry.ISEMPTY THEN
         EXIT(FALSE);
       EXIT(NOT ApprovalsMgmt.HasOpenOrPendingApprovalEntries(RecordId));
+    END;
+
+    LOCAL PROCEDURE PrintOneLineOneEntryOnAfterGetRecordForCustomer@9(CustLedgEntry1@1000 : Record 21);
+    BEGIN
+      CustLedgEntry1.RESET;
+      CustLedgEntry1.SETCURRENTKEY("Document No.");
+      CustLedgEntry1.SETRANGE("Document Type",GenJnlLine."Applies-to Doc. Type");
+      CustLedgEntry1.SETRANGE("Document No.",GenJnlLine."Applies-to Doc. No.");
+      CustLedgEntry1.SETRANGE("Customer No.",BalancingNo);
+      CustLedgEntry1.FINDFIRST;
+      CustUpdateAmounts(CustLedgEntry1,RemainingAmount);
+    END;
+
+    LOCAL PROCEDURE PrintOneLineOneEntryOnAfterGetRecordForVendor@10(VendLedgEntry1@1000 : Record 25);
+    BEGIN
+      VendLedgEntry1.RESET;
+      VendLedgEntry1.SETCURRENTKEY("Document No.");
+      VendLedgEntry1.SETRANGE("Document Type",GenJnlLine."Applies-to Doc. Type");
+      VendLedgEntry1.SETRANGE("Document No.",GenJnlLine."Applies-to Doc. No.");
+      VendLedgEntry1.SETRANGE("Vendor No.",BalancingNo);
+      VendLedgEntry1.FINDFIRST;
+      VendUpdateAmounts(VendLedgEntry1,RemainingAmount);
+    END;
+
+    LOCAL PROCEDURE PrintOneLineOneEntryOnAfterGetRecordForEmployee@11(EmployeeLedgerEntry1@1000 : Record 5222);
+    BEGIN
+      EmployeeLedgerEntry1.RESET;
+      EmployeeLedgerEntry1.SETCURRENTKEY("Document No.");
+      EmployeeLedgerEntry1.SETRANGE("Document Type",GenJnlLine."Applies-to Doc. Type");
+      EmployeeLedgerEntry1.SETRANGE("Document No.",GenJnlLine."Applies-to Doc. No.");
+      EmployeeLedgerEntry1.SETRANGE("Employee No.",BalancingNo);
+      EmployeeLedgerEntry1.FINDFIRST;
+      EmployeeUpdateAmounts(EmployeeLedgerEntry1,RemainingAmount);
+    END;
+
+    LOCAL PROCEDURE CheckGLEntriesForEmployee@103(VAR EmployeeLedgerEntry3@1000 : Record 5222);
+    BEGIN
+      GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::Employee);
+      GenJnlLine3.SETRANGE("Account No.",EmployeeLedgerEntry3."Employee No.");
+      GenJnlLine3.SETRANGE("Applies-to Doc. Type",EmployeeLedgerEntry3."Document Type");
+      GenJnlLine3.SETRANGE("Applies-to Doc. No.",EmployeeLedgerEntry3."Document No.");
+      IF ApplyMethod = ApplyMethod::OneLineOneEntry THEN
+        GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine."Line No.")
+      ELSE
+        GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine2."Line No.");
+      IF EmployeeLedgerEntry3."Document Type" <> EmployeeLedgerEntry3."Document Type"::" " THEN
+        IF GenJnlLine3.FIND('-') THEN
+          GenJnlLine3.FIELDERROR(
+            "Applies-to Doc. No.",
+            STRSUBSTNO(
+              AlreadyAppliedToEmployeeErr,EmployeeLedgerEntry3."Document Type",EmployeeLedgerEntry3."Document No.",
+              EmployeeLedgerEntry3."Employee No."));
+    END;
+
+    LOCAL PROCEDURE CheckGLEntriesForCustomers@102(VAR CustLedgEntry3@1000 : Record 21);
+    BEGIN
+      GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::Customer);
+      GenJnlLine3.SETRANGE("Account No.",CustLedgEntry3."Customer No.");
+      GenJnlLine3.SETRANGE("Applies-to Doc. Type",CustLedgEntry3."Document Type");
+      GenJnlLine3.SETRANGE("Applies-to Doc. No.",CustLedgEntry3."Document No.");
+      IF ApplyMethod = ApplyMethod::OneLineOneEntry THEN
+        GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine."Line No.")
+      ELSE
+        GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine2."Line No.");
+      IF CustLedgEntry3."Document Type" <> CustLedgEntry3."Document Type"::" " THEN
+        IF GenJnlLine3.FIND('-') THEN
+          GenJnlLine3.FIELDERROR(
+            "Applies-to Doc. No.",
+            STRSUBSTNO(
+              Text030,
+              CustLedgEntry3."Document Type",CustLedgEntry3."Document No.",
+              CustLedgEntry3."Customer No."));
+    END;
+
+    LOCAL PROCEDURE CheckGLEntiresForVendors@104(VAR VendLedgEntry3@1000 : Record 25);
+    BEGIN
+      GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::Vendor);
+      GenJnlLine3.SETRANGE("Account No.",VendLedgEntry3."Vendor No.");
+      GenJnlLine3.SETRANGE("Applies-to Doc. Type",VendLedgEntry3."Document Type");
+      GenJnlLine3.SETRANGE("Applies-to Doc. No.",VendLedgEntry3."Document No.");
+      IF ApplyMethod = ApplyMethod::OneLineOneEntry THEN
+        GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine."Line No.")
+      ELSE
+        GenJnlLine3.SETFILTER("Line No.",'<>%1',GenJnlLine2."Line No.");
+      IF VendLedgEntry3."Document Type" <> VendLedgEntry3."Document Type"::" " THEN
+        IF GenJnlLine3.FIND('-') THEN
+          GenJnlLine3.FIELDERROR(
+            "Applies-to Doc. No.",
+            STRSUBSTNO(
+              Text031,
+              VendLedgEntry3."Document Type",VendLedgEntry3."Document No.",
+              VendLedgEntry3."Vendor No."));
     END;
 
     BEGIN

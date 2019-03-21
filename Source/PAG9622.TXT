@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,6 @@
     VAR
       FieldType@1000 : Text;
 
-    [Internal]
     PROCEDURE GetSelectedRecord@1(VAR TableFieldTypes@1000 : Record 2000000172);
     BEGIN
       CurrPage.SETSELECTIONFILTER(TableFieldTypes);

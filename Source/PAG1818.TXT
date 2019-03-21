@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -173,8 +173,8 @@
 
     { 32  ;3   ;Group     ;
                 Name=CortanaIntelligenceForecastsDescription;
-                CaptionML=[DEU=Cortana Intelligence-Planungen können Ihnen dabei helfen, anstehenden Cashflow-Bedarf vorherzusehen und sich proaktiv damit zu befassen. Wenn Sie Dynamics 365 for Finance and Operations, Business edition, verwenden, werden die Azure Machine Learning-Anmeldedaten automatisch eingerichtet.;
-                           ENU=Cortana Intelligence forecasts can help you anticipate and proactively address upcoming cash flow needs. If you are using Dynamics 365 for Finance and Operations, Business edition, Azure Machine Learning credentials are set automatically.];
+                CaptionML=[DEU=Cortana Intelligence-Planungen können Ihnen dabei helfen, anstehenden Cashflow-Bedarf vorherzusehen und sich proaktiv damit zu befassen. Wenn Sie Dynamics 365 Business Central verwenden, werden die Azure Machine Learning-Anmeldedaten automatisch eingerichtet.;
+                           ENU=Cortana Intelligence forecasts can help you anticipate and proactively address upcoming cash flow needs. If you are using Dynamics 365 Business Central, Azure Machine Learning credentials are set automatically.];
                 GroupType=Group }
 
     { 33  ;4   ;Field     ;

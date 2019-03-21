@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -115,7 +115,7 @@
                                  ENU=Event];
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByEvent);
@@ -126,7 +126,7 @@
                                  ENU=Period];
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByPeriod);
@@ -137,7 +137,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByVariant);
@@ -160,7 +160,7 @@
                                  ENU=BOM Level];
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByBOM);
@@ -184,7 +184,7 @@
                                  ENU=Select Item &Substitution];
                       ToolTipML=[DEU=Wählt einen anderen Artikel aus, der anstelle des ursprünglichen Artikels verkauft werden soll, falls dieser nicht verfügbar ist.;
                                  ENU=Select another item that has been set up to be sold instead of the original item if it is unavailable.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Image=SelectItemSubstitution;
                       OnAction=BEGIN
                                  ShowItemSub;
@@ -280,8 +280,8 @@
                                 }
       { 17      ;2   ;Action    ;
                       AccessByPermission=TableData 5718=R;
-                      CaptionML=[DEU=&Katalogartikel;
-                                 ENU=Nonstoc&k Items];
+                      CaptionML=[DEU=Ka&talogartikel;
+                                 ENU=Ca&talog Items];
                       ToolTipML=[DEU="Zeigt die Liste der Artikel an, die Sie nicht im Lager führen. ";
                                  ENU="View the list of items that you do not carry in inventory. "];
                       ApplicationArea=#Service;
@@ -366,7 +366,7 @@
     { 93  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -378,7 +378,7 @@
 
     { 112 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel ein Katalogartikel ist.;
-                           ENU=Specifies that the item is a nonstock item.];
+                           ENU=Specifies that the item is a catalog item.];
                 ApplicationArea=#Service;
                 SourceExpr=Nonstock }
 
@@ -770,6 +770,7 @@
     VAR
       TransferExtendedText@1001 : Codeunit 378;
     BEGIN
+      OnBeforeInsertExtendedText(Rec);
       IF TransferExtendedText.ServCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
         CurrPage.SAVERECORD;
         TransferExtendedText.InsertServExtText(Rec);
@@ -827,6 +828,11 @@
     BEGIN
       CurrPage.UPDATE;
       SetSelectionFilter;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertExtendedText@1(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

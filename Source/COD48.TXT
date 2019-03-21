@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
       SetupMissingAccountTxt@1004 : TextConst 'DEU=Fehlendes Konto einrichten;ENU=Set up missing account';
       MissingAccountNotificationTxt@1006 : TextConst 'DEU=Sachkonto ist nicht in der Buchungsgruppe oder Einrichtung vorhanden.;ENU=G/L Account is missing in posting group or setup.';
       MissingAccountNotificationDescriptionTxt@1002 : TextConst 'DEU=Warnung anzeigen, wenn erforderliches Sachkonto in der Buchungsgruppe oder Einrichtung fehlt.;ENU=Show a warning when required G/L Account is missing in posting group or setup.';
-      NotAllowedToPostAfterCurrentFiscalYearErr@1001 : TextConst 'DEU=Cannot post because one or more transactions have dates after the current fiscal year.;ENU=Cannot post because one or more transactions have dates after the current fiscal year.';
+      NotAllowedToPostAfterCurrentFiscalYearErr@1001 : TextConst 'DEU=Buchung nicht möglich, da die Datumsangaben mindestens einer Transaktion nach dem aktuellen Geschäftsjahr liegen.;ENU=Cannot post because one or more transactions have dates after the current fiscal year.';
 
     [External]
     PROCEDURE CheckCustPostingGroupReceivablesAccount@26(PostingGroup@1000 : Code[20]);
@@ -149,7 +149,13 @@
     END;
 
     LOCAL PROCEDURE FindNextFYStartingDate@11(VAR AccountingPeriod@1000 : Record 50);
+    VAR
+      AccountingPeriodMgt@1001 : Codeunit 360;
     BEGIN
+      IF AccountingPeriod.ISEMPTY THEN BEGIN
+        AccountingPeriodMgt.InitStartYearAccountingPeriod(AccountingPeriod,WORKDATE);
+        EXIT;
+      END;
       AccountingPeriod.SETRANGE(Closed,FALSE);
       AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
       AccountingPeriod.FINDSET;
@@ -173,6 +179,8 @@
       AccountingPeriod@1002 : Record 50;
       InstructionMgt@1000 : Codeunit 1330;
     BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT(TRUE);
       IF GUIALLOWED AND
          InstructionMgt.IsMyNotificationEnabled(InstructionMgt.GetPostingAfterCurrentFiscalYeartNotificationId)
       THEN BEGIN

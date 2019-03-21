@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -103,6 +103,9 @@
           SalesCrMemoLine.INSERT;
         END;
       END;
+
+      OnAfterDeleteHeader(
+        SalesHeader,SalesShptHeader,SalesInvHeader,SalesCrMemoHeader,ReturnRcptHeader,SalesInvHeaderPrePmt,SalesCrMemoHeaderPrePmt);
     END;
 
     [External]
@@ -167,6 +170,10 @@
     VAR
       SalesSetup@1007 : Record 311;
     BEGIN
+      OnBeforeInitDeleteHeader(
+        SalesHeader,SalesShptHeader,SalesInvHeader,SalesCrMemoHeader,ReturnRcptHeader,SalesInvHeaderPrePmt,SalesCrMemoHeaderPrePmt,
+        SourceCode);
+
       WITH SalesHeader DO BEGIN
         CLEAR(SalesShptHeader);
         CLEAR(SalesInvHeader);
@@ -255,6 +262,9 @@
           SalesCrMemoHeaderPrePmt."Prepayment Credit Memo" := TRUE;
         END;
       END;
+
+      OnAfterInitDeleteHeader(
+        SalesHeader,SalesShptHeader,SalesInvHeader,SalesCrMemoHeader,ReturnRcptHeader,SalesInvHeaderPrePmt,SalesCrMemoHeaderPrePmt);
     END;
 
     [External]
@@ -263,9 +273,24 @@
       SalesSetup@1000 : Record 311;
     BEGIN
       SalesSetup.GET;
-      IF SalesSetup."Allow Document Deletion Before" <> 0D THEN
-        IF PostingDate >= SalesSetup."Allow Document Deletion Before" THEN
-          ERROR(STRSUBSTNO(DocumentDeletionErr,SalesSetup."Allow Document Deletion Before"));
+      SalesSetup.TESTFIELD("Allow Document Deletion Before");
+      IF PostingDate >= SalesSetup."Allow Document Deletion Before" THEN
+        ERROR(DocumentDeletionErr,SalesSetup."Allow Document Deletion Before");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitDeleteHeader@5(SalesHeader@1000 : Record 36;VAR SalesShipmentHeader@1001 : Record 110;VAR SalesInvoiceHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnReceiptHeader@1004 : Record 6660;VAR SalesInvoiceHeaderPrepmt@1005 : Record 112;VAR SalesCrMemoHeaderPrepmt@1006 : Record 114);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteHeader@9(VAR SalesHeader@1000 : Record 36;VAR SalesShipmentHeader@1001 : Record 110;VAR SalesInvoiceHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnReceiptHeader@1004 : Record 6660;VAR SalesInvoiceHeaderPrepmt@1005 : Record 112;VAR SalesCrMemoHeaderPrepmt@1006 : Record 114);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitDeleteHeader@6(VAR SalesHeader@1007 : Record 36;VAR SalesShptHeader@1006 : Record 110;VAR SalesInvHeader@1005 : Record 112;VAR SalesCrMemoHeader@1004 : Record 114;VAR ReturnRcptHeader@1003 : Record 6660;VAR SalesInvHeaderPrePmt@1002 : Record 112;VAR SalesCrMemoHeaderPrePmt@1001 : Record 114;VAR SourceCode@1000 : Code[10]);
+    BEGIN
     END;
 
     BEGIN

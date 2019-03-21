@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -75,7 +75,13 @@
       "Document No." := NewDocumentNo;
       "Line No." := NewLineNo;
       "Deferral Account" := DeferralAccount;
-      INSERT;
+      OnBeforeInitFromDeferralLine(Rec,DeferralLine);
+      INSERT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitFromDeferralLine@1(VAR PostedDeferralLine@1000 : Record 1705;DeferralLine@1001 : Record 1702);
+    BEGIN
     END;
 
     BEGIN

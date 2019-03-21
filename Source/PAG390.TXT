@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Inventurposten;
-               ENU=Phys. Inventory Ledger Entries];
+               ENU=Physical Inventory Ledger Entries];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table281;
     DataCaptionFields=Item No.;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -56,7 +58,7 @@
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -65,6 +67,15 @@
                                  Navigate.RUN;
                                END;
                                 }
+      { 7       ;1   ;Action    ;
+                      Name=Delete Entries;
+                      CaptionML=[DEU=Posten löschen;
+                                 ENU=Delete Entries];
+                      ToolTipML=[DEU=Inventurposten suchen und löschen.;
+                                 ENU=Find and delete physical inventory ledger entries.];
+                      ApplicationArea=#All;
+                      RunObject=Report 789;
+                      Image=Delete }
     }
   }
   CONTROLS
@@ -78,38 +89,38 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem Sie das Inventur Buch.-Blatt, das den Posten erstellt hat, gebucht haben.;
                            ENU=Specifies the date on which you posted the Physical Inventory Journal that created this ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Transaktionsart an, die aus dem Inventur Buch.-Blatt gebucht wurde, das den Posten erstellt hat.;
                            ENU=Specifies the type of transaction that was posted from the Physical Inventory Journal that created the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry Type" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer im Inventurposten an.;
                            ENU=Specifies the document number on the physical inventory ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels im Posten an.;
                            ENU=Specifies the number of the item in the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels im Posten an.;
                            ENU=Specifies a description of the item in the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
@@ -129,78 +140,78 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode des Artikels im Posten an.;
                            ENU=Specifies the code of the location for the item in the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=TRUE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den von der Anwendung berechneten Lagerbestand des Artikels im Posten an.;
                            ENU=Specifies the quantity on hand, as calculated by the program, of the item in the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Qty. (Calculated)" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den tatsächlichen, durch Inventur festgestellten Lagerbestand des Artikels im Posten an.;
                            ENU=Specifies the actual quantity on hand, as determined by taking a physical inventory, of the item in the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Qty. (Phys. Inventory)" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Differenz zwischen den Mengen in den Feldern "Menge (berechnet)" und "Menge (Inventur)" des Postens an.;
                            ENU=Specifies the difference between the quantities in the Quantity (Calculated) field and the Quantity (Physical Inventory) field for ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Quantity }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag für eine Einheit des Artikels im Posten an.;
                            ENU=Specifies the amount for one unit of the item in the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Amount";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag für die Artikel im Posten an.;
                            ENU=Specifies the total amount for the items in the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
                            ENU=Specifies the cost of one unit of the item or resource on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Cost" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des letzten Artikelpostens an, der als Grundlage für den Inventurposten diente.;
                            ENU=Specifies the number of the last item ledger entry that provided the basis for the physical inventory ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Last Item Ledger Entry No." }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 
     { 3   ;2   ;Field     ;

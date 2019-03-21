@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
                ENU=Payment Reconciliation Journals];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     SourceTable=Table273;
     SourceTableView=WHERE(Statement Type=CONST(Payment Application));
     PageType=List;
+    UsageCategory=Lists;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank;
                                 ENU=New,Process,Report,Bank];
     ActionList=ACTIONS

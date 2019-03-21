@@ -2,34 +2,48 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.06.01;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW13.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     TableNo=36;
     OnRun=BEGIN
-            TESTFIELD("Document Type","Document Type"::"Blanket Order");
-            IF NOT CONFIRM(Text000,FALSE) THEN
+            IF IsOnRunHandled(Rec) THEN
               EXIT;
+
+            TESTFIELD("Document Type","Document Type"::"Blanket Order");
+            IF GUIALLOWED THEN
+              IF NOT CONFIRM(CreateConfirmQst,FALSE) THEN
+                EXIT;
 
             BlanketSalesOrderToOrder.RUN(Rec);
             BlanketSalesOrderToOrder.GetSalesOrderHeader(SalesHeader2);
 
-            MESSAGE(
-              Text001,
-              SalesHeader2."No.","No.");
+            MESSAGE(OrderCreatedMsg,SalesHeader2."No.","No.");
           END;
 
   }
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Möchten Sie einen Auftrag aus dem Rahmenauftrag erstellen?;ENU=Do you want to create an order from the blanket order?';
-      Text001@1001 : TextConst 'DEU=Auftrag %1 wurde aus Rahmenauftrag %2 erstellt.;ENU=Order %1 has been created from blanket order %2.';
+      CreateConfirmQst@1000 : TextConst 'DEU=Möchten Sie einen Auftrag aus dem Rahmenauftrag erstellen?;ENU=Do you want to create an order from the blanket order?';
+      OrderCreatedMsg@1001 : TextConst '@@@="%1 = Order No., %2 = Blanket Order No.";DEU=Auftrag %1 wurde aus Rahmenauftrag %2 erstellt.;ENU=Order %1 has been created from blanket order %2.';
       SalesHeader2@1002 : Record 36;
       BlanketSalesOrderToOrder@1003 : Codeunit 87;
+
+    LOCAL PROCEDURE IsOnRunHandled@3(VAR SalesHeader@1000 : Record 36) IsHandled : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeRun(SalesHeader,IsHandled);
+      EXIT(IsHandled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@4(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
 
     BEGIN
     END.

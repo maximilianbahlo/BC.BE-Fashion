@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
     OnAfterGetRecord=VAR
                        O365SalesManagement@1000 : Codeunit 2107;
                      BEGIN
-                       O365SalesManagement.GetO365DocumentBrickStyle(Rec,OutStandingStatusStyle,TotalInvoicedStyle);
+                       O365SalesManagement.GetO365DocumentBrickStyle(Rec,OutStandingStatusStyle);
                      END;
 
     ActionList=ACTIONS
@@ -50,7 +50,7 @@
                       Image=DocumentEdit;
                       Scope=Repeater;
                       OnAction=BEGIN
-                                 OpenInvoice;
+                                 OpenDocument;
                                END;
                                 }
       { 19      ;1   ;Action    ;
@@ -79,15 +79,12 @@
                       ToolTipML=[DEU=Eine neue Schätzung erstellen.;
                                  ENU=Create a new estimate.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2141;
                       Promoted=Yes;
                       Visible=QuotesOnly AND NOT DisplayFailedMode;
                       Image=New;
-                      OnAction=VAR
-                                 O365SalesDocument@1000 : Record 2103;
-                               BEGIN
-                                 O365SalesDocument.CreateDocument(PAGE::"O365 Sales Quote",O365SalesDocument."Document Type"::Quote);
-                               END;
-                                }
+                      PromotedCategory=New;
+                      RunPageMode=Create }
       { 21      ;1   ;Action    ;
                       Name=_NEW_TEMP_DRAFT;
                       CaptionML=[DEU=Neu;
@@ -95,15 +92,12 @@
                       ToolTipML=[DEU=Eine neue Rechnung erstellen;
                                  ENU=Create a new Invoice];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2110;
                       Promoted=Yes;
                       Visible=NOT DisplayFailedMode AND NOT QuotesOnly;
                       Image=New;
-                      OnAction=VAR
-                                 O365SalesDocument@1000 : Record 2103;
-                               BEGIN
-                                 O365SalesDocument.CreateDocument(PAGE::"O365 Sales Invoice",O365SalesDocument."Document Type"::Invoice);
-                               END;
-                                }
+                      PromotedCategory=New;
+                      RunPageMode=Create }
       { 22      ;1   ;Action    ;
                       Name=Clear;
                       CaptionML=[DEU=Löschen;
@@ -118,7 +112,7 @@
                       OnAction=VAR
                                  O365DocumentSendMgt@1000 : Codeunit 2158;
                                BEGIN
-                                 O365DocumentSendMgt.SetDocumentNotificationToCleared("No.",Posted,"Document Type");
+                                 O365DocumentSendMgt.ClearNotificationsForDocument("No.",Posted,"Document Type");
                                  CurrPage.UPDATE(TRUE);
                                END;
 
@@ -137,7 +131,7 @@
                       OnAction=VAR
                                  O365DocumentSendMgt@1000 : Codeunit 2158;
                                BEGIN
-                                 O365DocumentSendMgt.SetAllDocumentsNotificationsToCleared;
+                                 O365DocumentSendMgt.ClearNotificationsForAllDocuments;
                                  CurrPage.UPDATE(TRUE);
                                END;
                                 }
@@ -215,8 +209,7 @@
                 ToolTipML=[DEU=Gibt den Gesamtrechnungsbetrag an, angezeigt in der Ziegelansicht.;
                            ENU=Specifies the total invoices amount, displayed in Brick view.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Total Invoiced Amount";
-                StyleExpr=TotalInvoicedStyle }
+                SourceExpr="Total Invoiced Amount" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den ausstehenden Betrag an, sprich den nicht bezahlten Betrag, angezeigt in der Ziegelansicht.;
@@ -240,7 +233,6 @@
   {
     VAR
       OutStandingStatusStyle@1001 : Text[30];
-      TotalInvoicedStyle@1000 : Text;
       QuotesOnly@1002 : Boolean;
       DisplayFailedMode@1003 : Boolean;
 

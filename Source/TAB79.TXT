@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN7.04;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -138,7 +138,8 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 31  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 32  ;   ;Ship-to Post Code   ;Code20        ;TableRelation=IF (Ship-to Country/Region Code=CONST()) "Post Code".Code
                                                                  ELSE IF (Ship-to Country/Region Code=FILTER(<>'')) "Post Code".Code WHERE (Country/Region Code=FIELD(Ship-to Country/Region Code));
                                                    OnValidate=BEGIN
@@ -151,7 +152,8 @@
                                                    CaptionML=[DEU=Lief. an PLZ-Code;
                                                               ENU=Ship-to Post Code] }
     { 33  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
-                                                              ENU=Ship-to County] }
+                                                              ENU=Ship-to County];
+                                                   CaptionClass='5,1,' + "Ship-to Country/Region Code" }
     { 34  ;   ;E-Mail              ;Text80        ;OnValidate=VAR
                                                                 MailManagement@1000 : Codeunit 9520;
                                                               BEGIN
@@ -386,8 +388,8 @@
     { 11016;  ;Tax Office Area     ;Option        ;CaptionML=[DEU=Finanzamt Bundesland;
                                                               ENU=Tax Office Area];
                                                    OptionCaptionML=[DEU=" ,Schleswig-Holstein,Hamburg,Niedersachsen,Bremen,Nordrhein-Westfalen,Hessen,Rheinland-Pfalz,Baden-Württemberg,Bayern,Saarland,Brandenburg,Mecklenburg-Vorpommern,Sachsen,Sachsen-Anhalt,Thüringen,Berlin";
-                                                                    ENU=" ,Schleswig-Holstein,Hamburg,Niedersachsen,Bremen,Nordrhein-Westfalen,Hessen,Rheinland-Pfalz,Baden-Württemberg,Bayern,Saarland,Brandenburg,Mecklenburg-Vorpommern,Sachsen,Sachsen-Anhalt,Thüringen,Berlin"];
-                                                   OptionString=[ ,Schleswig-Holstein,Hamburg,Niedersachsen,Bremen,Nordrhein-Westfalen,Hessen,Rheinland-Pfalz,Baden-Württemberg,Bayern,Saarland,Brandenburg,Mecklenburg-Vorpommern,Sachsen,Sachsen-Anhalt,Thüringen,Berlin] }
+                                                                    ENU=" ,Schleswig-Holstein,Hamburg,Niedersachsen,Bremen,Nordrhein-Westfalen,Hessen,Rheinland-Pfalz,Baden-Wurttemberg,Bayern,Saarland,Brandenburg,Mecklenburg-Vorpommern,Sachsen,Sachsen-Anhalt,Thuringen,Berlin"];
+                                                   OptionString=[ ,Schleswig-Holstein,Hamburg,Niedersachsen,Bremen,Nordrhein-Westfalen,Hessen,Rheinland-Pfalz,Baden-Wurttemberg,Bayern,Saarland,Brandenburg,Mecklenburg-Vorpommern,Sachsen,Sachsen-Anhalt,Thuringen,Berlin] }
     { 11017;  ;Check Transport Method;Boolean     ;InitValue=Yes;
                                                    CaptionML=[DEU=Verkehrszweig prüfen;
                                                               ENU=Check Transport Method] }
@@ -407,10 +409,6 @@
     { 11103;  ;Tax Office Number   ;Code4         ;CaptionML=[DEU=Finanzamtsnr.;
                                                               ENU=Tax Office Number];
                                                    Numeric=Yes }
-    { 5079200;;Start Sign No Series Doc. No.;Code10;
-                                                   CaptionML=[DEU=Kürzel für Nr. Serien Belegnummern (Mandantenkürzel);
-                                                              ENU=Start Sign No Series Doc. No.];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -561,7 +559,6 @@
         ERROR('');
     END;
 
-    [Internal]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -601,6 +598,10 @@
     [External]
     PROCEDURE GetVATRegistrationNumberLbl@11() : Text;
     BEGIN
+      IF Name = '' THEN // Is the record loaded?
+        GET;
+      IF "VAT Registration No." = '' THEN
+        EXIT('');
       EXIT(FIELDCAPTION("VAT Registration No."));
     END;
 
@@ -663,7 +664,8 @@
           Text := GetDatabaseIndicatorText(FALSE);
         "System Indicator"::"Company+Database":
           Text := GetDatabaseIndicatorText(TRUE);
-      END
+      END;
+      OnAfterGetSystemIndicator(Text,Style)
     END;
 
     LOCAL PROCEDURE GetDatabaseIndicatorText@9(IncludeCompany@1003 : Boolean) : Text[250];
@@ -737,6 +739,11 @@
         "Brand Color Value" := O365BrandColor."Color Value";
       END ELSE
         "Brand Color Value" := '';
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSystemIndicator@24(VAR Text@1000 : Text[250];VAR Style@1001 : 'Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9');
+    BEGIN
     END;
 
     BEGIN

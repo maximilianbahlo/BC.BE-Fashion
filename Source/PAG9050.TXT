@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -45,7 +45,7 @@
                                              ENU=New Transfer Order];
                                   ToolTipML=[DEU=Artikel von einem Lagerort an einen anderen Lagerort verlagern.;
                                              ENU=Move items from one warehouse location to another.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 5740;
                                   RunPageMode=Create }
                 }
@@ -79,7 +79,7 @@
                                              ENU=New Purchase Order];
                                   ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
                                              ENU=Purchase goods or services from a vendor.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 50;
                                   RunPageMode=Create }
                 }
@@ -112,7 +112,7 @@
                                              ENU=New Inventory Pick];
                                   ToolTipML=[DEU=Bereitet das Kommissionieren von Artikeln in einer Basislagerkonfiguration vor.;
                                              ENU=Prepare to pick items in a basic warehouse configuration.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 7377;
                                   RunPageMode=Create }
                   { 22      ;0   ;Action    ;
@@ -120,7 +120,7 @@
                                              ENU=New Inventory Put-away];
                                   ToolTipML=[DEU=Bereitet das Einlagern von Artikeln in einer Basislagerkonfiguration vor.;
                                              ENU=Prepare to put items away in a basic warehouse configuration.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 7375;
                                   RunPageMode=Create }
                   { 23      ;0   ;Action    ;
@@ -128,7 +128,7 @@
                                              ENU=Edit Item Reclassification Journal];
                                   ToolTipML=[DEU=Daten für einen Artikel ändern, wie Lagerort, Dimension oder Chargennummer.;
                                              ENU=Change data for an item, such as its location, dimension, or lot number.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 393;
                                   Image=OpenWorksheet }
                 }
@@ -155,6 +155,7 @@
     { 114000;2 ;Field     ;
                 ToolTipML=[DEU=Gibt die offenen Aufträge an.;
                            ENU=Specifies the open orders.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Open Phys. Invt. Orders";
                 DrillDownPageID=Phys. Inventory Order List }
 

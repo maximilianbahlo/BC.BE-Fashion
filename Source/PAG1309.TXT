@@ -2,261 +2,93 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Erste Schritte;
-               ENU=Getting Started];
+    CaptionML=[DEU=Testerfahrung;
+               ENU=Trial Experience];
     SourceTable=Table1309;
     PageType=NavigatePage;
-    OnInit=BEGIN
+    OnInit=VAR
+             AllProfile@1001 : Record 2000000178;
+             ConfPersonalizationMgt@1000 : Codeunit 9170;
+           BEGIN
              SETRANGE("User ID",USERID);
+             CurrProfileID := ConfPersonalizationMgt.GetCurrentProfileIDNoError;
+
+             IF CurrProfileID <> '' THEN
+               AllProfile.SETRANGE("Profile ID",CurrProfileID);
+
+             IF NOT AllProfile.FINDFIRST THEN
+               EXIT;
+
+             CurrProfileID := AllProfile."Profile ID";
+             ChangedProfileID := AllProfile."Profile ID";
            END;
 
     OnOpenPage=BEGIN
-                 IF NOT AlreadyShown THEN BEGIN
-                   FirstRun := TRUE;
+                 IF NOT AlreadyShown THEN
                    MarkAsShown;
-                 END;
 
-                 IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN BEGIN
-                   UserTours := UserTours.Create;
-                   UserTours.StopUserTour;
-                 END;
-
-                 MaxNumberOfSteps := 5;
-                 LastPageIndex := 9;
-                 LoadImages;
+                 CurrentPage := TRUE;
                END;
 
-    OnQueryClosePage=BEGIN
-                       IF DisableConfirmationOnPageClose THEN
-                         EXIT(TRUE);
+    OnClosePage=BEGIN
+                  "Tour in Progress" := FALSE;
+                  "Tour Completed" := TRUE;
+                  MODIFY;
+                END;
 
-                       "Tour in Progress" := FALSE;
-                       MODIFY;
-
-                       IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN
-                         UserTours.StartUserTour(O365GettingStartedMgt.GetReturnToGettingStartedTourID);
-
-                       EXIT(TRUE);
+    OnQueryClosePage=VAR
+                       ConfPersonalizationMgt@1000 : Codeunit 9170;
+                     BEGIN
+                       IF (ConfPersonalizationMgt.GetCurrentProfileIDNoError <> ChangedProfileID) AND RoleCenterOverview.GetAcceptAction THEN
+                         IF NOT CONFIRM(RoleNotSavedQst) THEN
+                           ERROR('');
                      END;
-
-    OnAfterGetCurrRecord=BEGIN
-                           IF CurrentPage = 0 THEN
-                             CurrentPage := "Current Page";
-
-                           IF CurrentPage = 1 THEN
-                             NextPageVisible := NOT FirstRun
-                           ELSE
-                             NextPageVisible := CurrentPage < LastPageIndex;
-
-                           UpdatePageControls;
-                           SetPageCaption;
-                         END;
 
     ActionList=ACTIONS
     {
-      { 19      ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 45      ;1   ;Action    ;
-                      Name=SkipWizard;
-                      CaptionML=[DEU=Nicht jetzt;
-                                 ENU=Not now];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = 1;
-                      InFooterBar=Yes;
-                      OnAction=BEGIN
-                                 MarkWizardAsDone;
-                                 DisableConfirmationOnPageClose := FALSE;
-                                 CurrPage.CLOSE;
-                               END;
-                                }
-      { 14      ;1   ;Action    ;
-                      Name=GetStarted;
-                      CaptionML=[DEU=Erste Schritte;
-                                 ENU=Get started];
-                      ApplicationArea=#Basic,#Suite;
-                      Visible=(CurrentPage = 1) AND FirstRun;
-                      InFooterBar=Yes;
-                      Image=Start;
-                      OnAction=VAR
-                                 ConfPersonalizationMgt@1000 : Codeunit 9170;
-                                 AccountantProfile@1001 : Code[30];
-                               BEGIN
-                                 AccountantProfile := AccountantTxt;
-                                 IF ConfPersonalizationMgt.GetCurrentProfileIDNoError = AccountantProfile THEN
-                                   InvokeWalkMeButton(O365GettingStartedMgt.GetAccountantTourID)
-                                 ELSE
-                                   InvokeWalkMeButton(O365GettingStartedMgt.GetGettingStartedTourID);
-                               END;
-                                }
-      { 54      ;1   ;Action    ;
-                      Name=GetStartedSecondView;
-                      CaptionML=[DEU=Willkommenstour anzeigen;
-                                 ENU=Show me welcome tour];
-                      ApplicationArea=#Basic,#Suite;
-                      Visible=(CurrentPage = 1) AND (NOT FirstRun);
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=VAR
-                                 ConfPersonalizationMgt@1000 : Codeunit 9170;
-                                 AccountantProfile@1001 : Code[30];
-                               BEGIN
-                                 AccountantProfile := AccountantTxt;
-                                 IF ConfPersonalizationMgt.GetCurrentProfileIDNoError = AccountantProfile THEN
-                                   InvokeWalkMeButton(O365GettingStartedMgt.GetAccountantTourID)
-                                 ELSE
-                                   InvokeWalkMeButton(O365GettingStartedMgt.GetGettingStartedTourID);
-                               END;
-                                }
-      { 4       ;1   ;Action    ;
-                      Name=Back;
-                      CaptionML=[DEU=Zurück;
-                                 ENU=Go Back];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=(CurrentPage > 1) AND (CurrentPage < LastPageIndex);
-                      InFooterBar=Yes;
-                      Image=PreviousRecord;
-                      OnAction=BEGIN
-                                 CurrentPage := GetNextPageID(-1,CurrentPage);
-                                 CurrPage.UPDATE;
-                               END;
-                                }
-      { 53      ;1   ;Action    ;
-                      Name=BackLastPage;
-                      CaptionML=[DEU=Zurück;
-                                 ENU=Go Back];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = LastPageIndex;
-                      InFooterBar=Yes;
-                      OnAction=BEGIN
-                                 CurrentPage := GetNextPageID(-1,CurrentPage);
-                                 CurrPage.UPDATE;
-                               END;
-                                }
-      { 13      ;1   ;Action    ;
-                      Name=ShowMeInvoicing;
-                      CaptionML=[DEU=Fakturierung anzeigen;
-                                 ENU=Show me Invoicing];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = 2;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 InvokeWalkMeButton(O365GettingStartedMgt.GetInvoicingTourID);
-                               END;
-                                }
+      { 6       ;    ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
       { 7       ;1   ;Action    ;
-                      Name=ShowMePurchasing;
-                      CaptionML=[DEU=Einkauf anzeigen;
-                                 ENU=Show me Purchasing];
+                      Name=Get Started;
+                      CaptionML=[DEU=Erste Schritte;
+                                 ENU=Get Started];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Visible=CurrentPage = 3;
                       InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 InvokeWalkMeButton(-1);
-                               END;
-                                }
-      { 46      ;1   ;Action    ;
-                      Name=ShowMeInventory;
-                      CaptionML=[DEU=Lager anzeigen;
-                                 ENU=Show me Inventory];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = 4;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 InvokeWalkMeButton(-1);
-                               END;
-                                }
-      { 8       ;1   ;Action    ;
-                      Name=ShowMeReporting;
-                      CaptionML=[DEU=Berichterstellung anzeigen;
-                                 ENU=Show me Reporting];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = 5;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 InvokeWalkMeButton(O365GettingStartedMgt.GetReportingTourID);
-                               END;
-                                }
-      { 51      ;1   ;Action    ;
-                      Name=SetUpInOutlook;
-                      CaptionML=[DEU=In Outlook einrichten;
-                                 ENU=Set up in Outlook];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = 6;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 AddToOutlook;
-                               END;
-                                }
-      { 52      ;1   ;Action    ;
-                      Name=SetupDevice;
-                      CaptionML=[DEU=Art und Weise anzeigen;
-                                 ENU=Show me how];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = 7;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 PAGE.RUNMODAL(PAGE::"O365 Device Setup");
-                               END;
-                                }
-      { 10      ;1   ;Action    ;
-                      Name=ShowMeImport;
-                      CaptionML=[DEU=Import anzeigen;
-                                 ENU=Show me Import];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = 8;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 InvokeWalkMeButton(-1);
-                               END;
-                                }
-      { 3       ;1   ;Action    ;
-                      Name=Next;
-                      CaptionML=[DEU=Weiter;
-                                 ENU=Next];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=NextPageVisible;
-                      InFooterBar=Yes;
-                      Image=Approve;
-                      OnAction=BEGIN
-                                 CurrentPage := GetNextPageID(1,CurrentPage);
-                                 CurrPage.UPDATE;
-                               END;
-                                }
-      { 34      ;1   ;Action    ;
-                      Name=Done;
-                      CaptionML=[DEU=Erledigt;
-                                 ENU=Done];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=CurrentPage = LastPageIndex;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 MarkWizardAsDone;
+                      OnAction=VAR
+                                 UserPersonalization@1002 : Record 2000000073;
+                                 AllProfile@1003 : Record 2000000178;
+                                 ConfPersonalizationMgt@1001 : Codeunit 9170;
+                                 SessionSet@1000 : SessionSettings;
+                               BEGIN
+                                 IF ConfPersonalizationMgt.IsCurrentProfile(ChangedProfileScope,ChangedProfileAppID,ChangedProfileID) THEN
+                                   CurrPage.CLOSE;
+
+                                 IF RoleCenterOverview.GetAcceptAction THEN BEGIN
+                                   IF NOT AllProfile.GET(ChangedProfileScope,ChangedProfileAppID,ChangedProfileID) THEN
+                                     CurrPage.CLOSE;
+
+                                   ConfPersonalizationMgt.SetCurrentProfile(AllProfile);
+                                   UserPersonalization.GET(USERSECURITYID);
+
+                                   WITH SessionSet DO BEGIN
+                                     INIT;
+                                     PROFILEID := ChangedProfileID;
+                                     PROFILEAPPID := UserPersonalization."App ID";
+                                     PROFILESYSTEMSCOPE := UserPersonalization.Scope = UserPersonalization.Scope::System;
+                                     LANGUAGEID := UserPersonalization."Language ID";
+                                     LOCALEID := UserPersonalization."Locale ID";
+                                     TIMEZONE := UserPersonalization."Time Zone";
+                                     REQUESTSESSIONUPDATE(TRUE);
+                                   END;
+                                 END;
+
                                  CurrPage.CLOSE;
                                END;
                                 }
@@ -264,461 +96,112 @@
   }
   CONTROLS
   {
-    { 1   ;0   ;Container ;
+    { 1   ;    ;Container ;
                 ContainerType=ContentArea }
 
-    { 2   ;1   ;Group     ;
-                Visible=CurrentPage = 1;
-                Editable=FALSE;
+    { 3   ;1   ;Group     ;
+                Visible=CurrentPage;
                 GroupType=Group }
 
-    { 35  ;2   ;Field     ;
-                Name=Image1;
-                CaptionML=[DEU=Bild1;
-                           ENU=Image1];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData1."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 5   ;2   ;Group     ;
-                Name=Page1Group;
-                CaptionML=[DEU=Willkommen bei Dynamics 365 for Finance and Operations. Testen Sie die Lösung.;
-                           ENU=Welcome to Dynamics 365 for Finance and Operations. Try it out!];
+    { 4   ;2   ;Group     ;
                 GroupType=Group }
 
-    { 16  ;3   ;Field     ;
-                Name=BodyText1;
-                CaptionML=[DEU=Text1;
-                           ENU=BodyText1];
+    { 2   ;3   ;Field     ;
+                Name=WelcomeWizard;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 17  ;1   ;Group     ;
-                Visible=CurrentPage = 2;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 36  ;2   ;Field     ;
-                Name=Image2;
-                CaptionML=[DEU=Bild2;
-                           ENU=Image2];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData2."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 15  ;2   ;Group     ;
-                Name=Page2Group;
-                CaptionML=[DEU=Steigern Sie den Verkauf, verwalten Sie Ihre Kunden und vereinfachen Sie die Abrechnung;
-                           ENU=Grow sales, manage your customers, and make billing easy];
-                GroupType=Group }
-
-    { 12  ;3   ;Field     ;
-                Name=BodyText2;
-                CaptionML=[DEU=Text2;
-                           ENU=BodyText2];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 21  ;1   ;Group     ;
-                Visible=CurrentPage = 3;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 37  ;2   ;Field     ;
-                Name=Image3;
-                CaptionML=[DEU=Bild3;
-                           ENU=Image3];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData3."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 20  ;2   ;Group     ;
-                Name=Page3Group;
-                CaptionML=[DEU=Verwalten Ihrer Kreditoren;
-                           ENU=Managing your vendors];
-                GroupType=Group }
-
-    { 18  ;3   ;Field     ;
-                Name=BodyText3;
-                CaptionML=[DEU=Text3;
-                           ENU=BodyText3];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 24  ;1   ;Group     ;
-                Visible=CurrentPage = 4;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 38  ;2   ;Field     ;
-                Name=Image4;
-                CaptionML=[DEU=Bild4;
-                           ENU=Image4];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData4."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 23  ;2   ;Group     ;
-                Name=Page4Group;
-                CaptionML=[DEU=Verfügen Sie über eine Lagerhaltung und müssen Sie Ihren Bestand nachverfolgen?;
-                           ENU=Do you keep stock and need to track your inventory?];
-                GroupType=Group }
-
-    { 22  ;3   ;Field     ;
-                Name=BodyText4;
-                CaptionML=[DEU=Text4;
-                           ENU=BodyText4];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 27  ;1   ;Group     ;
-                Visible=CurrentPage = 5;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 39  ;2   ;Field     ;
-                Name=Image5;
-                CaptionML=[DEU=Bild5;
-                           ENU=Image5];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData5."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 26  ;2   ;Group     ;
-                Name=Page5Group;
-                CaptionML=[DEU=Berichterstellung vereinfachen;
-                           ENU=Simplify reporting];
-                GroupType=Group }
-
-    { 25  ;3   ;Field     ;
-                Name=BodyText5;
-                CaptionML=[DEU=Text5;
-                           ENU=BodyText5];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 49  ;1   ;Group     ;
-                Visible=CurrentPage = 6;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 48  ;2   ;Field     ;
-                Name=Image6;
-                CaptionML=[DEU=Bild6;
-                           ENU=Image6];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData6."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 47  ;2   ;Group     ;
-                Name=Page6Group;
-                CaptionML=[DEU=Führen Sie Ihr Unternehmen in Office 365;
-                           ENU=Run your business within Office 365];
-                GroupType=Group }
-
-    { 9   ;3   ;Field     ;
-                Name=BodyText6;
-                CaptionML=[DEU=Text6;
-                           ENU=BodyText6];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 30  ;1   ;Group     ;
-                Visible=CurrentPage = 7;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 40  ;2   ;Field     ;
-                Name=Image7;
-                CaptionML=[DEU=Bild7;
-                           ENU=Image7];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData7."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 29  ;2   ;Group     ;
-                Name=Page7Group;
-                CaptionML=[DEU=Überall Geschäfte tätigen;
-                           ENU=Do business anywhere];
-                GroupType=Group }
-
-    { 28  ;3   ;Field     ;
-                Name=BodyText7;
-                CaptionML=[DEU=Text7;
-                           ENU=BodyText7];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 33  ;1   ;Group     ;
-                Visible=CurrentPage = 8;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 41  ;2   ;Field     ;
-                Name=Image8;
-                CaptionML=[DEU=Bild8;
-                           ENU=Image8];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData8."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 32  ;2   ;Group     ;
-                Name=Page8Group;
-                CaptionML=[DEU=Importieren Sie Daten einfach aus Ihrem aktuellen Buchhaltungssystem;
-                           ENU=Easily import data from your current accounting system];
-                GroupType=Group }
-
-    { 31  ;3   ;Field     ;
-                Name=BodyText8;
-                CaptionML=[DEU=Text8;
-                           ENU=BodyText8];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 44  ;1   ;Group     ;
-                Visible=CurrentPage = 9;
-                Editable=FALSE;
-                GroupType=Group }
-
-    { 43  ;2   ;Field     ;
-                Name=Image9;
-                CaptionML=[DEU=Bild9;
-                           ENU=Image9];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaResourcesPageData9."Media Reference";
-                Editable=FALSE;
-                ShowCaption=No }
-
-    { 42  ;2   ;Group     ;
-                Name=Page9Group;
-                CaptionML=[DEU=Testen;
-                           ENU=Try it out];
-                GroupType=Group }
-
-    { 6   ;3   ;Field     ;
-                Name=BodyText9;
-                CaptionML=[DEU=Text9;
-                           ENU=BodyText9];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=BodyText;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
-    { 11  ;2   ;Field     ;
-                Name=DocumentationLink;
-                CaptionML=[DEU=DocumentationLink;
-                           ENU=DocumentationLink];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=DocumentationLinkCaptionLbl;
-                Editable=FALSE;
-                OnDrillDown=BEGIN
-                              HYPERLINK(DocumentationLinkCaptionLbl);
-                            END;
-
-                ShowCaption=No }
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.WelcomeWizard;PublicKeyToken=31bf3856ad364e35] }
 
   }
   CODE
   {
     VAR
-      O365GettingStartedPageData1@1000 : Record 1308;
-      O365GettingStartedPageData2@1007 : Record 1308;
-      O365GettingStartedPageData3@1009 : Record 1308;
-      O365GettingStartedPageData4@1010 : Record 1308;
-      O365GettingStartedPageData5@1014 : Record 1308;
-      O365GettingStartedPageData6@1013 : Record 1308;
-      O365GettingStartedPageData7@1012 : Record 1308;
-      O365GettingStartedPageData8@1011 : Record 1308;
-      O365GettingStartedPageData9@1015 : Record 1308;
-      MediaResourcesPageData1@1023 : Record 2000000182;
-      MediaResourcesPageData2@1024 : Record 2000000182;
-      MediaResourcesPageData3@1025 : Record 2000000182;
-      MediaResourcesPageData4@1027 : Record 2000000182;
-      MediaResourcesPageData5@1031 : Record 2000000182;
-      MediaResourcesPageData6@1030 : Record 2000000182;
-      MediaResourcesPageData7@1029 : Record 2000000182;
-      MediaResourcesPageData8@1028 : Record 2000000182;
-      MediaResourcesPageData9@1032 : Record 2000000182;
-      O365GettingStartedMgt@1002 : Codeunit 1309;
-      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
-      CurrentPage@1003 : Integer INDATASET;
-      NextPageVisible@1004 : Boolean;
-      FirstRun@1001 : Boolean;
-      BodyText@1005 : BigText;
-      LastPageIndex@1006 : Integer;
-      MaxNumberOfSteps@1021 : Integer;
-      DisableConfirmationOnPageClose@1026 : Boolean;
-      UserToursAreNotAvailableMsg@1016 : TextConst 'DEU=Touren sind für diese Installation nicht verfügbar.;ENU=Tours are not available for this installation.';
-      GettingStartedPageTxt@1017 : TextConst 'DEU=ERSTE SCHRITTE;ENU=GETTING STARTED';
-      StepCaptionTxt@1020 : TextConst '@@@=%1 Current page number, %2 total number of pages;DEU=(%1 VON %2);ENU=(%1 OF %2)';
-      OutlookSetupCompleteMsg@1008 : TextConst '@@@=%1 Product name;DEU=Ihr Unternehmensposteingang ist eingerichtet. Wenn Sie bereit sind, können Sie mit der Verwendung von %1 in Outlook beginnen.;ENU=Your Business Inbox is all set up. When you''re ready, you can start using %1 in Outlook.';
-      DocumentationLinkCaptionLbl@1022 : TextConst '@@@={Locked};DEU=https://aka.ms/learnbusinessedition;ENU=https://aka.ms/learnbusinessedition';
-      AccountantTxt@1018 : TextConst 'DEU=Buchhalter;ENU=Accountant';
-
-    LOCAL PROCEDURE InvokeWalkMeButton@1006(TourID@1000 : Integer);
-    BEGIN
-      IF (NOT UserTours.IsAvailable) OR (NOT O365GettingStartedMgt.AreUserToursEnabled) THEN BEGIN
-        MESSAGE(UserToursAreNotAvailableMsg);
-        CurrPage.CLOSE;
-        EXIT;
-      END;
-
-      IF (TourID <> O365GettingStartedMgt.GetWizardDoneTourID) AND
-         (TourID <> O365GettingStartedMgt.GetChangeCompanyTourID)
-      THEN BEGIN
-        "Current Page" := CurrentPage;
-        "Tour in Progress" := TRUE;
-        MODIFY;
-      END;
-
-      UserTours.StartUserTour(TourID);
-      DisableConfirmationOnPageClose := TRUE;
-      CurrPage.CLOSE;
-    END;
-
-    LOCAL PROCEDURE UpdatePageControls@1001();
-    BEGIN
-      GetBodyTextForCurrentPage;
-    END;
-
-    LOCAL PROCEDURE MarkWizardAsDone@1007();
-    BEGIN
-      "Tour in Progress" := FALSE;
-      "Tour Completed" := TRUE;
-      MODIFY;
-
-      IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN
-        UserTours.StopNotifyShowTourWizard;
-    END;
-
-    LOCAL PROCEDURE GetBodyTextForCurrentPage@1002();
-    VAR
-      BodyTextO365GettingStartedPageData@1001 : Record 1308;
-      MediaResourcesMgt@1000 : Codeunit 9755;
-      TempBodyText@1003 : Text;
-    BEGIN
-      IF BodyTextO365GettingStartedPageData.GetPageBodyText(BodyTextO365GettingStartedPageData,CurrentPage,PAGE::"O365 Getting Started") THEN BEGIN
-        TempBodyText := MediaResourcesMgt.ReadTextFromMediaResource(BodyTextO365GettingStartedPageData."Media Resources Ref");
-        IF TempBodyText = '' THEN
-          EXIT;
-        CLEAR(BodyText);
-        BodyText.ADDTEXT(STRSUBSTNO(TempBodyText,PRODUCTNAME.MARKETING));
-      END;
-    END;
-
-    LOCAL PROCEDURE LoadImages@1004();
-    VAR
-      Index@1000 : Integer;
-    BEGIN
-      Index := 1;
-      LoadImage(O365GettingStartedPageData1,Index);
-      IF MediaResourcesPageData1.GET(O365GettingStartedPageData1."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData2,Index);
-      IF MediaResourcesPageData2.GET(O365GettingStartedPageData2."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData3,Index);
-      IF MediaResourcesPageData3.GET(O365GettingStartedPageData3."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData4,Index);
-      IF MediaResourcesPageData4.GET(O365GettingStartedPageData4."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData5,Index);
-      IF MediaResourcesPageData5.GET(O365GettingStartedPageData5."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData6,Index);
-      IF MediaResourcesPageData6.GET(O365GettingStartedPageData6."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData7,Index);
-      IF MediaResourcesPageData7.GET(O365GettingStartedPageData7."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData8,Index);
-      IF MediaResourcesPageData8.GET(O365GettingStartedPageData8."Media Resources Ref") THEN;
-      LoadImage(O365GettingStartedPageData9,Index);
-      IF MediaResourcesPageData9.GET(O365GettingStartedPageData9."Media Resources Ref") THEN;
-    END;
-
-    LOCAL PROCEDURE LoadImage@1005(VAR O365GettingStartedPageData@1000 : Record 1308;VAR CurrentPageID@1001 : Integer);
-    BEGIN
-      O365GettingStartedPageData.GetPageImage(O365GettingStartedPageData,CurrentPageID,PAGE::"O365 Getting Started");
-      CurrentPageID += 1;
-    END;
+      RoleCenterOverview@1004 : Page 1486;
+      CurrProfileID@1003 : Code[30];
+      ChangedProfileID@1001 : Code[30];
+      RoleNotSavedQst@1005 : TextConst 'DEU=Ihre Wahl des Rollencenters wurde nicht gespeichert. Möchten Sie den Vorgang wirklich beenden?;ENU=Your choice of role center is not saved. Are you sure you want to close?';
+      TitleTxt@1006 : TextConst '@@@=%1 is the branding PRODUCTNAME.MARKETING string constant;DEU=Willkommen bei %1;ENU=Welcome to %1';
+      SubTitleTxt@1007 : TextConst 'DEU=Los geht''s!;ENU=Let''s get started';
+      ExplanationTxt@1008 : TextConst '@@@=%1 - This is the COMPANYNAME. ex. Cronus US Inc.;DEU=Beginnen Sie mit grundlegenden Geschäftsprozessen oder direkt mit erweiterten Vorgängen. Verwenden Sie unser %1 Demounternehmen und unsere Demodaten, oder erstellen Sie ein neues Unternehmen, und importieren Sie Ihre eigenen Daten.;ENU=Start with basic business processes, or jump right in to advanced operations. Use our %1 demo company and data, or create a new company and import your own data.';
+      IntroTxt@1009 : TextConst 'DEU=Einführung;ENU=Introduction';
+      IntroDescTxt@1010 : TextConst 'DEU=Erste Schritte mit Business Central;ENU=Get to know Business Central';
+      GetStartedTxt@1011 : TextConst 'DEU=Erste Schritte;ENU=Get Started';
+      GetStartedDescTxt@1012 : TextConst 'DEU=Die wichtigen erste Schritte kennenlernen;ENU=See the important first steps';
+      FindHelpTxt@1013 : TextConst 'DEU=Hilfe anfordern;ENU=Get Assistance';
+      FindHelpDescTxt@1014 : TextConst 'DEU=Wissen, wo Sie Informationen finden;ENU=Know where to go for information';
+      RoleCentersTxt@1015 : TextConst 'DEU=Rollencenter;ENU=Role Centers';
+      RoleCentersDescTxt@1016 : TextConst 'DEU=Verschiedenen Rollen erkunden;ENU=Explore different business roles';
+      ChangedProfileAppID@1017 : GUID;
+      ChangedProfileScope@1018 : Option;
+      CurrentPage@1000 : Boolean;
+      LegalDescriptionTxt@1002 : TextConst 'DEU=Demodaten dienen nur zur Veranschaulichung und sollten nur für Bewertung, Ausbildung und Testsysteme verwendet werden.;ENU=Demo data is provided for demonstration purposes only and should be used only for evaluation, training and test systems.';
 
     [External]
     PROCEDURE GetNextPageID@1014(Increment@1000 : Integer;CurrentPageID@1002 : Integer) NextPageID : Integer;
     BEGIN
       NextPageID := CurrentPageID + Increment;
-
-      // Pages 3,4 and 8 are currently skipped in the wizard. They should be removed.
-      IF NextPageID IN [3,4] THEN
-        NextPageID += Increment * 2;
-
-      IF NextPageID IN [8] THEN
-        NextPageID += Increment;
     END;
 
-    LOCAL PROCEDURE SetPageCaption@1003();
+    LOCAL PROCEDURE GetProfileDescription@1() : Text[250];
     VAR
-      StepIndex@1000 : Integer;
+      AllProfile@1000 : Record 2000000178;
     BEGIN
-      CurrPage.CAPTION := GettingStartedPageTxt;
-      IF CurrentPage IN [1,LastPageIndex] THEN
-        EXIT;
-
-      StepIndex := CurrentPage;
-
-      IF CurrentPage IN [5,6,7] THEN
-        StepIndex := CurrentPage - 2;
-
-      CurrPage.CAPTION := STRSUBSTNO('%1 %2',GettingStartedPageTxt,STRSUBSTNO(StepCaptionTxt,StepIndex,MaxNumberOfSteps));
+      AllProfile.SETRANGE(Scope,AllProfile.Scope::System);
+      AllProfile.SETFILTER("Profile ID",ChangedProfileID);
+      IF AllProfile.FINDFIRST THEN
+        EXIT(AllProfile.Description);
     END;
 
-    LOCAL PROCEDURE AddToOutlook@1008();
+    EVENT WelcomeWizard@-2::ControlAddInReady@3();
     VAR
-      AssistedSetup@1003 : Record 1803;
-      OfficeAddin@1001 : Record 1610;
-      ExchangeAddinSetup@1002 : Codeunit 5323;
+      ExplanationStr@1000 : Text;
+      WelcomeToTitle@1001 : Text;
     BEGIN
-      IF ExchangeAddinSetup.PromptForCredentials THEN BEGIN
-        ExchangeAddinSetup.DeployAddins(OfficeAddin);
-        ExchangeAddinSetup.DeploySampleEmails;
-        AssistedSetup.SetStatus(PAGE::"Exchange Setup Wizard",AssistedSetup.Status::Completed);
-        MESSAGE(STRSUBSTNO(OutlookSetupCompleteMsg,PRODUCTNAME.FULL));
+      ExplanationStr := STRSUBSTNO(ExplanationTxt,COMPANYNAME);
+      WelcomeToTitle := STRSUBSTNO(TitleTxt,PRODUCTNAME.MARKETING);
+      CurrPage.WelcomeWizard.Initialize(WelcomeToTitle,SubTitleTxt,ExplanationStr,IntroTxt,IntroDescTxt,
+        GetStartedTxt,GetStartedDescTxt,FindHelpTxt,FindHelpDescTxt,RoleCentersTxt,RoleCentersDescTxt,GetProfileDescription,
+        LegalDescriptionTxt);
+    END;
+
+    EVENT WelcomeWizard@-2::ErrorOccurred@4(error@1001 : Text;description@1000 : Text);
+    BEGIN
+    END;
+
+    EVENT WelcomeWizard@-2::Refresh@5();
+    BEGIN
+    END;
+
+    EVENT WelcomeWizard@-2::ThumbnailClicked@6(selection@1000 : Integer);
+    VAR
+      VideoLink@1001 : Page 1821;
+    BEGIN
+      CASE selection OF
+        1:
+          BEGIN
+            VideoLink.SetURL('https://go.microsoft.com/fwlink/?linkid=867632');
+            VideoLink.RUNMODAL;
+          END;
+        2:
+          BEGIN
+            VideoLink.SetURL('https://go.microsoft.com/fwlink/?linkid=867634');
+            VideoLink.RUNMODAL;
+          END;
+        3:
+          BEGIN
+            VideoLink.SetURL('https://go.microsoft.com/fwlink/?linkid=867635');
+            VideoLink.RUNMODAL;
+          END;
+        4:
+          BEGIN
+            CLEAR(RoleCenterOverview);
+            RoleCenterOverview.DelaySessionUpdateRequest;
+            IF RoleCenterOverview.RUNMODAL = ACTION::OK THEN BEGIN
+              RoleCenterOverview.GetSelectedProfile(ChangedProfileScope,ChangedProfileAppID,ChangedProfileID);
+              IF RoleCenterOverview.GetAcceptAction THEN
+                CurrPage.WelcomeWizard.UpdateProfileId(GetProfileDescription);
+            END;
+          END;
       END;
-    END;
-
-    EVENT UserTours@1019::ShowTourWizard@13(hasTourCompleted@1000 : Boolean);
-    BEGIN
-    END;
-
-    EVENT UserTours@1019::IsTourInProgressResultReady@14(isInProgress@1000 : Boolean);
-    BEGIN
     END;
 
     BEGIN

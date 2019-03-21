@@ -9,6 +9,7 @@
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Zugriffssteuerung;
                ENU=Access Control];
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,31 +14,6 @@
   }
   CODE
   {
-
-    PROCEDURE ProcessComplexTypes@8(VAR Vendor@1000 : Record 23;PaymentTermsJSON@1003 : Text;PaymentMethodJSON@1001 : Text;PostalAddressJSON@1002 : Text);
-    BEGIN
-      UpdatePaymentTerms(PaymentTermsJSON,Vendor);
-      UpdatePaymentMethod(PaymentMethodJSON,Vendor);
-      UpdatePostalAddress(PostalAddressJSON,Vendor);
-    END;
-
-    PROCEDURE PaymentTermsToJSON@1(PaymentTermsCode@1000 : Code[10]) JSON : Text;
-    VAR
-      PaymentTerms@1001 : Record 3;
-      GraphMgtComplexTypes@1002 : Codeunit 5468;
-    BEGIN
-      IF PaymentTerms.GET(PaymentTermsCode) THEN
-        GraphMgtComplexTypes.GetCodeAndDescriptionJSON(PaymentTerms.Code,PaymentTerms.Description,JSON);
-    END;
-
-    PROCEDURE PaymentMethodToJSON@9(PaymentMethodCode@1000 : Code[10]) JSON : Text;
-    VAR
-      PaymentMethod@1001 : Record 289;
-      GraphMgtComplexTypes@1002 : Codeunit 5468;
-    BEGIN
-      IF PaymentMethod.GET(PaymentMethodCode) THEN
-        GraphMgtComplexTypes.GetCodeAndDescriptionJSON(PaymentMethod.Code,PaymentMethod.Description,JSON);
-    END;
 
     PROCEDURE PostalAddressToJSON@5(Vendor@1000 : Record 23) JSON : Text;
     VAR
@@ -58,47 +33,7 @@
       GraphMgtGeneralTools.UpdateIntegrationRecords(VendorRecordRef,DummyVendor.FIELDNO(Id),OnlyVendorsWithoutId);
     END;
 
-    PROCEDURE UpdatePaymentTerms@13(PaymentTermsJSON@1000 : Text;VAR Vendor@1001 : Record 23);
-    VAR
-      GraphMgtComplexTypes@1002 : Codeunit 5468;
-      PreviousCode@1004 : Code[10];
-      PreviousJSONString@1005 : Text;
-      NewCode@1007 : Code[10];
-      NewDescription@1008 : Text[50];
-    BEGIN
-      IF PaymentTermsJSON = '' THEN
-        EXIT;
-
-      PreviousCode := Vendor."Payment Terms Code";
-      PreviousJSONString := PaymentTermsToJSON(PreviousCode);
-
-      IF PaymentTermsJSON <> PreviousJSONString THEN BEGIN
-        GraphMgtComplexTypes.GetCodeAndDescriptionFromJSON(PaymentTermsJSON,NewCode,NewDescription);
-        Vendor.VALIDATE("Payment Terms Code",NewCode);
-      END;
-    END;
-
-    PROCEDURE UpdatePaymentMethod@15(PaymentMethodJSON@1000 : Text;VAR Vendor@1001 : Record 23);
-    VAR
-      GraphMgtComplexTypes@1006 : Codeunit 5468;
-      PreviousCode@1005 : Code[10];
-      PreviousJSONString@1004 : Text;
-      NewCode@1003 : Code[10];
-      NewDescription@1002 : Text[50];
-    BEGIN
-      IF PaymentMethodJSON = '' THEN
-        EXIT;
-
-      PreviousCode := Vendor."Payment Method Code";
-      PreviousJSONString := PaymentMethodToJSON(PreviousCode);
-
-      IF PaymentMethodJSON <> PreviousJSONString THEN BEGIN
-        GraphMgtComplexTypes.GetCodeAndDescriptionFromJSON(PaymentMethodJSON,NewCode,NewDescription);
-        Vendor.VALIDATE("Payment Method Code",NewCode);
-      END;
-    END;
-
-    LOCAL PROCEDURE UpdatePostalAddress@4(PostalAddressJSON@1000 : Text;VAR Vendor@1001 : Record 23);
+    PROCEDURE UpdatePostalAddress@4(PostalAddressJSON@1000 : Text;VAR Vendor@1001 : Record 23);
     VAR
       GraphMgtComplexTypes@1002 : Codeunit 5468;
       RecRef@1004 : RecordRef;
@@ -139,19 +74,39 @@
       UpdateIds;
     END;
 
+    [EventSubscriber(Codeunit,5150,OnUpdateRelatedRecordIdFields)]
+    LOCAL PROCEDURE HandleUpdateRelatedRecordIdFields@3(VAR RecRef@1000 : RecordRef);
+    VAR
+      Vendor@1001 : Record 23;
+      TempField@1003 : TEMPORARY Record 2000000041;
+      GraphMgtGeneralTools@1004 : Codeunit 5465;
+      UpdatedRecRef@1002 : RecordRef;
+    BEGIN
+      IF NOT (RecRef.NUMBER = DATABASE::Vendor) THEN
+        EXIT;
+
+      IF RecRef.ISTEMPORARY THEN
+        EXIT;
+
+      RecRef.SETTABLE(Vendor);
+      Vendor.UpdateReferencedIds;
+
+      UpdatedRecRef.GETTABLE(Vendor);
+      Vendor.GetReferencedIds(TempField);
+      GraphMgtGeneralTools.TransferRelatedRecordIntegrationIDs(RecRef,UpdatedRecRef,TempField);
+    END;
+
     PROCEDURE UpdateIds@6();
     VAR
       Vendor@1000 : Record 23;
     BEGIN
-      WITH Vendor DO BEGIN
-        IF FINDSET THEN
-          REPEAT
-            UpdateCurrencyId;
-            UpdatePaymentTermsId;
-            UpdatePaymentMethodId;
-            MODIFY(FALSE);
-          UNTIL NEXT = 0;
-      END;
+      IF NOT Vendor.FINDSET(TRUE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        Vendor.UpdateReferencedIds;
+        Vendor.MODIFY(FALSE);
+      UNTIL Vendor.NEXT = 0;
     END;
 
     BEGIN

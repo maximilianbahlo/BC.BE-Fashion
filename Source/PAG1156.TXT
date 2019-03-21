@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,8 +42,8 @@
                       Name=ExcelTemplatesBalanceSheet;
                       CaptionML=[DEU=Bilanz;
                                  ENU=Balance Sheet];
-                      ToolTipML=[DEU=Ein Arbeitsblatt mit den Anlagen, den Verbindlichkeiten und dem Eigenkapital öffnen.;
-                                 ENU=Open a spreadsheet that shows assets, liabilities, and equity.];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Anlagen, Verbindlichkeiten und Eigenkapital Ihres Unternehmens auflistet.;
+                                 ENU=Open a spreadsheet that shows your company's assets, liabilities, and equity.];
                       ApplicationArea=#All;
                       RunObject=Codeunit 576;
                       Promoted=Yes;
@@ -54,8 +54,8 @@
                       Name=ExcelTemplateIncomeStmt;
                       CaptionML=[DEU=GuV;
                                  ENU=Income Statement];
-                      ToolTipML=[DEU=Ein Arbeitsblatt mit den Einnahmen und Ausgaben des Unternehmens öffnen.;
-                                 ENU=Open a spreadsheet that shows the company income and expenses.];
+                      ToolTipML=[DEU=Ein Arbeitsblatt mit den Einnahmen und Ausgaben Ihres Unternehmens öffnen.;
+                                 ENU=Open a spreadsheet that shows your company's income and expenses.];
                       ApplicationArea=#All;
                       RunObject=Codeunit 577;
                       Promoted=Yes;
@@ -78,8 +78,8 @@
                       Name=ExcelTemplateRetainedEarn;
                       CaptionML=[DEU=Auszug nicht ausgeschüttete Gewinne;
                                  ENU=Retained Earnings Statement];
-                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen nicht ausgeschütteter Gewinne, basierend auf Nettoeinnahmen aus anderen Finanzberichten, anzeigt.;
-                                 ENU=Open a spreadsheet that shows changes in retained earnings based on net income from the other financial statements.];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen Ihres Unternehmens bei nicht ausgeschütteten Gewinnen, basierend auf Nettoeinnahmen aus anderen Finanzberichten, anzeigt.;
+                                 ENU=Open a spreadsheet that shows your company's changes in retained earnings based on net income from the other financial statements.];
                       ApplicationArea=#All;
                       RunObject=Codeunit 579;
                       Promoted=Yes;
@@ -165,6 +165,8 @@
 
     { 43  ;1   ;Group     ;
                 Name=User Tasks;
+                CaptionML=[DEU=Benutzeraufgaben;
+                           ENU=User Tasks];
                 GroupType=Group }
 
     { 42  ;2   ;Group     ;
@@ -250,6 +252,8 @@
 
     { 26  ;1   ;Group     ;
                 Name=Power BI;
+                CaptionML=[DEU=Power BI;
+                           ENU=Power BI];
                 GroupType=Group }
 
     { 24  ;2   ;Part      ;
@@ -266,6 +270,8 @@
 
     { 3   ;1   ;Group     ;
                 Name=Purchase;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchase];
                 GroupType=Group }
 
     { 7   ;2   ;Group     ;
@@ -354,6 +360,8 @@
 
     { 20  ;1   ;Group     ;
                 Name=Sales;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
                 GroupType=Group }
 
     { 19  ;2   ;Group     ;

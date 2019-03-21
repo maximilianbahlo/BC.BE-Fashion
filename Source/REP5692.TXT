@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=AfA berechnen;
                ENU=Calculate Depreciation];
+    ApplicationArea=#FixedAssets;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   DeprBook.GET(DeprBookCode);
@@ -66,6 +67,7 @@
                      END;
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -309,6 +311,7 @@
                   SourceExpr=DocumentNo }
 
       { 13  ;2   ;Field     ;
+                  Name=PostingDescription;
                   CaptionML=[DEU=Buchungsbeschreibung;
                              ENU=Posting Description];
                   ToolTipML=[DEU=Gibt das Buchungsdatum an, das von der Stapelverarbeitung als Filter verwendet werden soll.;

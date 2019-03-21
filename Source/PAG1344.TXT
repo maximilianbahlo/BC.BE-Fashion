@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -58,7 +58,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 1343;
                       RunPageLink=Table Id=CONST(18),
                                   Master Record Template Code=FIELD(Code);
@@ -153,7 +153,7 @@
                 GroupType=Group }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die USt.-ID durch den USt.-ID-Überprüfungsdienst überprüft wurde.;
+                ToolTipML=[DEU=Gibt an, ob die USt.-ID durch den USt.-ID-Validierungsdienst validiert wurde.;
                            ENU=Specifies if the VAT registration number has been validated by the VAT number validation service.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Validate EU Vat Reg. No." }
@@ -245,7 +245,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie der Kreditor Zinsen berechnet.;
                            ENU=Specifies how the vendor calculates finance charges.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Fin. Charge Terms Code";
                 Importance=Promoted }
 
@@ -280,7 +280,7 @@
     LOCAL PROCEDURE CheckTemplateNameProvided@2();
     BEGIN
       IF "Template Name" = '' THEN
-        ERROR(STRSUBSTNO(ProvideTemplateNameErr,FIELDCAPTION("Template Name")));
+        ERROR(ProvideTemplateNameErr,FIELDCAPTION("Template Name"));
     END;
 
     [External]

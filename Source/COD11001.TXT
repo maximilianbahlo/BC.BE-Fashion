@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.21836;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
             XMLSubDoc@1140001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
             XMLRespDoc@1140002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
             TransferDoc@1140006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
-            ElsterTransferHandlerNavision@1140003 : DotNet "'Microsoft.Dynamics.ElsterTransferHandler, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.ElsterTransferHandler.ExternalCommunication";
+            ElsterTransferHandlerNavision@1140003 : DotNet "'Microsoft.Dynamics.ElsterTransferHandler, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.ElsterTransferHandler.ExternalCommunication";
             ConfigNode@1140007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
             XMLInStream@1140004 : InStream;
             inpfxStream@1140011 : InStream;
@@ -69,8 +69,6 @@
             "XML Submission Document".CREATEINSTREAM(XMLInStream);
             XMLDOMManagement.LoadXMLDocumentFromInStream(XMLInStream,XMLSubDoc);
 
-            Certificate.GET(USERID);
-            Certificate.CALCFIELDS("PFX File","Elster Certificate","Client Certificate","PFX File Password","Client Certificate Password");
             CertificateType := Certificate."Certificate Type";
             Certificate.TESTFIELD("PFX File");
             Certificate.TESTFIELD("Elster Certificate");
@@ -246,6 +244,11 @@
           ERROR(HTTPServerNotDefinedErr,TABLECAPTION);
       END;
       EXIT(ServerURLArray[RANDOM(URLCounter)]);
+    END;
+
+    PROCEDURE SetCertificates@1140003(InputCertificate@1140000 : Record 11014);
+    BEGIN
+      Certificate := InputCertificate;
     END;
 
     BEGIN

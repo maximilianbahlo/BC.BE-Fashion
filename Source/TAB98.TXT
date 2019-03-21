@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -15,9 +15,17 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Allow Posting From  ;Date          ;CaptionML=[DEU=Buchungen zugel. ab;
+    { 2   ;   ;Allow Posting From  ;Date          ;OnValidate=BEGIN
+                                                                CheckAllowedPostingDates(0);
+                                                              END;
+
+                                                   CaptionML=[DEU=Buchungen zugel. ab;
                                                               ENU=Allow Posting From] }
-    { 3   ;   ;Allow Posting To    ;Date          ;CaptionML=[DEU=Buchungen zugel. bis;
+    { 3   ;   ;Allow Posting To    ;Date          ;OnValidate=BEGIN
+                                                                CheckAllowedPostingDates(0);
+                                                              END;
+
+                                                   CaptionML=[DEU=Buchungen zugel. bis;
                                                               ENU=Allow Posting To] }
     { 4   ;   ;Register Time       ;Boolean       ;CaptionML=[DEU=Protokollzeit;
                                                               ENU=Register Time] }
@@ -389,6 +397,10 @@
                                                    TableRelation="Acc. Schedule Name";
                                                    CaptionML=[DEU=Kontenschema für nicht ausgeschüttete Gewinne;
                                                               ENU=Acc. Sched. for Retained Earn.] }
+    { 120 ;   ;Tax Invoice Renaming Threshold;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Schwellenwert für die Steuerrechnungsumbenennung;
+                                                              ENU=Tax Invoice Renaming Threshold] }
     { 150 ;   ;Print VAT specification in LCY;Boolean;
                                                    CaptionML=[DEU=MwSt.-Erklärung (MW) drucken;
                                                               ENU=Print VAT specification in LCY] }
@@ -442,7 +454,7 @@
                                                                 ERROR(ObsoleteErr);
                                                               END;
 
-                                                   CaptionML=[DEU=USt-IdNr. Überprüfungs-URL;
+                                                   CaptionML=[DEU=USt-IdNr. Validierungs-URL;
                                                               ENU=VAT Reg. No. Validation URL] }
     { 162 ;   ;Local Currency Symbol;Text10       ;CaptionML=[DEU=Symbol der Landeswährung;
                                                               ENU=Local Currency Symbol] }
@@ -495,6 +507,7 @@
       AnalysisViewEntry@1033 : Record 365;
       AnalysisViewBudgetEntry@1034 : Record 366;
       AdjAddReportingCurr@1005 : Report 86;
+      UserSetupManagement@1007 : Codeunit 5700;
       ErrorMessage@1036 : Boolean;
       DependentFieldActivatedErr@1009 : TextConst 'DEU=Sie können %1 nicht ändern, da %2 bereits ausgewählt ist.;ENU=You cannot change %1 because %2 is selected.';
       Text025@1016 : TextConst 'DEU=Das Feld ''%1'' darf nicht auf ''%2'' festgelegt werden, wenn das Feld ''%3'' in der Tabelle ''%4'' auf ''%5'' festgelegt ist, da dies einen Deadlock zur Folge haben kann.;ENU=The field %1 should not be set to %2 if field %3 in %4 table is set to %5 because deadlocks can occur.';
@@ -699,6 +712,13 @@
 
       UseVATFieldRef := GeneralLedgerSetupRecordRef.FIELD(UseVATFieldNo);
       EXIT(UseVATFieldRef.VALUE);
+    END;
+
+    [External]
+    PROCEDURE CheckAllowedPostingDates@10(NotificationType@1000 : 'Error,Notification');
+    BEGIN
+      UserSetupManagement.CheckAllowedPostingDatesRange("Allow Posting From",
+        "Allow Posting To",NotificationType,DATABASE::"General Ledger Setup");
     END;
 
     BEGIN

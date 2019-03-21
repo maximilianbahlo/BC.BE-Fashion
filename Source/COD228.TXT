@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -95,7 +95,6 @@
       REPORT.RUN(ItemJnlTemplate."Test Report ID",TRUE,FALSE,ItemJnlLine);
     END;
 
-    [External]
     PROCEDURE PrintIntrastatJnlLine@16(VAR NewIntrastatJnlLine@1000 : Record 263);
     BEGIN
       IntrastatJnlLine.COPY(NewIntrastatJnlLine);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Datum an, das vom Programm als Beleg- und/oder Buchungsdatum verwendet wird, wenn Sie eines oder beide Felder unten aktivieren.;
                              ENU=Specifies the date that the program will use as the document and/or posting date when you post, if you place a checkmark in one or both of the fields below.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostingDateReq }
 
       { 2   ;2   ;Field     ;
@@ -70,7 +70,7 @@
                              ENU=Replace Posting Date];
                   ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Gutschrift durch das im Feld "Buchungs-/Belegdatum" eingegebene Datum ersetzt werden soll.;
                              ENU=Specifies if you want to replace the posting date of the credit memo with the date entered in the Posting/Document Date field.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -83,7 +83,7 @@
                              ENU=Replace Document Date];
                   ToolTipML=[DEU=Gibt an, ob das Belegdatum der Gutschrift durch das Datum im Feld "Buchungs-/Belegdatum" ersetzt werden soll.;
                              ENU=Specifies if you want to replace the document date of the credit memo with the date in the Posting/Document Date field.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
@@ -91,7 +91,7 @@
                              ENU=Calc. Inv. Discount];
                   ToolTipML=[DEU=Gibt an, ob der Lagerbestandrabatt berechnet werden soll.;
                              ENU=Specifies whether the inventory discount should be calculated.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CalcInvDisc;
                   OnValidate=VAR
                                SalesReceivablesSetup@1000 : Record 311;

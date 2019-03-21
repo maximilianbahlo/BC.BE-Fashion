@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                                  ENU=Card];
                       ToolTipML=[DEU=Detaillierte Informationen über den Debitor im Verkaufsbeleg anzeigen oder bearbeiten.;
                                  ENU=View or edit detailed information about the customer on the sales document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
                       Image=EditLines }
@@ -51,7 +51,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5180;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -64,7 +64,7 @@
                                  ENU=Print];
                       ToolTipML=[DEU=Druckt die Informationen im Fenster. Ein Druckanforderungsfenster wird geöffnet, in dem Sie angeben können, was der Ausdruck enthalten soll.;
                                  ENU=Print the information in the window. A print request window opens where you can specify what to include on the print-out.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Image=Print;
                       OnAction=BEGIN
                                  DocPrint.PrintSalesHeaderArch(Rec);
@@ -79,7 +79,7 @@
                                  ENU=&Restore];
                       ToolTipML=[DEU=Erstellt den gebuchten Beleg aus dem Archiv neu.;
                                  ENU=Recreate the posted document that it was archived from.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Restore;
                       PromotedCategory=Process;
@@ -103,7 +103,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#All;
                 SourceExpr="No.";
                 Importance=Additional }
 
@@ -112,7 +112,7 @@
                            ENU=Customer No.];
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, der mit der Verkaufsreklamation verknüpft ist.;
                            ENU=Specifies the number of the customer associated with the sales return.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sell-to Customer No." }
 
     { 6   ;2   ;Field     ;
@@ -120,7 +120,7 @@
                            ENU=Customer];
                 ToolTipML=[DEU=Gibt den Namen des Debitors für die Verkaufsreklamation an.;
                            ENU=Specifies the name of the customer for the sales return order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sell-to Customer Name";
                 Importance=Promoted }
 
@@ -134,7 +134,7 @@
                            ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse an, an der sich der Debitor befindet.;
                            ENU=Specifies the address where the customer is located.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sell-to Address";
                 Importance=Additional }
 
@@ -143,8 +143,15 @@
                            ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Lieferadresse an.;
                            ENU=Specifies an additional part of the shipping address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sell-to Address 2";
+                Importance=Additional }
+
+    { 9   ;3   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#Advanced;
+                SourceExpr="Sell-to County";
                 Importance=Additional }
 
     { 12  ;3   ;Field     ;
@@ -152,7 +159,7 @@
                            ENU=Post Code];
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sell-to Post Code";
                 Importance=Additional }
 
@@ -161,8 +168,15 @@
                            ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Debitorenadresse an.;
                            ENU=Specifies the city of the customer's address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sell-to City";
+                Importance=Additional }
+
+    { 11  ;3   ;Field     ;
+                CaptionML=[DEU=Länder-/Regionscode;
+                           ENU=Country/Region Code];
+                ApplicationArea=#Advanced;
+                SourceExpr="Sell-to Country/Region Code";
                 Importance=Additional }
 
     { 132 ;3   ;Field     ;
@@ -170,7 +184,7 @@
                            ENU=Contact No.];
                 ToolTipML=[DEU=Gibt die Nummer der Kontaktperson an der Rechnungsadresse an.;
                            ENU=Specifies the number of the contact person at the billing address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Sell-to Contact No.";
                 Importance=Additional }
 
@@ -179,70 +193,71 @@
                            ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Lieferadresse an.;
                            ENU=Specifies the name of the contact person at the shipping address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sell-to Contact" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
                            ENU=Specifies the date when the related document was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Document Date" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
                            ENU=Specifies the entry's posting date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Posting Date" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Bestellung erstellt wurde.;
                            ENU=Specifies the date when the order was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Order Date" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
                            ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="External Document No." }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der der Verkaufsreklamation zugeordnet ist.;
                            ENU=Specifies which salesperson is associated with the sales return order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Salesperson Code" }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kampagnennummer an, mit der der Beleg verknüpft ist.;
                            ENU=Specifies the campaign number the document is linked to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No." }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
                            ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Responsibility Center" }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Assigned User ID" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Status }
 
     { 122 ;1   ;Part      ;
                 Name=SalesLinesArchive;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SubPageLink=Document No.=FIELD(No.),
                             Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
                             Version No.=FIELD(Version No.);
-                PagePartID=Page6628 }
+                PagePartID=Page6628;
+                PartType=Page }
 
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Rechnungsdetails;
@@ -252,19 +267,19 @@
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die im Posten verwendete Währung an.;
                            ENU=Specifies the currency that is used on the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code" }
 
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
                            ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Shipment Date" }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
                            ENU=Specifies if the Unit Price and Line Amount fields on document lines should be shown with or without VAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Prices Including VAT";
                 OnValidate=BEGIN
                              PricesIncludingVATOnAfterValid;
@@ -274,13 +289,13 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="VAT Bus. Posting Group" }
 
     { 100 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
                            ENU=Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Transaction Type" }
 
     { 48  ;2   ;Field     ;
@@ -298,19 +313,19 @@
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
                            ENU=Specifies the type of the posted document that this document or journal line will be applied to when you post, for example to register payment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Applies-to Doc. Type" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
                            ENU=Specifies the number of the posted document that this document or journal line will be applied to when you post, for example to register payment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Applies-to Doc. No." }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Posten an, die ausgeglichen werden, wenn Sie die Funktion "Posten ausgleichen" auswählen.;
                            ENU=Specifies the ID of entries that will be applied to when you choose the Apply Entries action.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Applies-to ID" }
 
     { 1906801201;1;Group  ;
@@ -328,7 +343,7 @@
                            ENU=Code];
                 ToolTipML=[DEU=Gibt den Grund für die Reklamation an.;
                            ENU=Specifies the reason for the return.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Ship-to Code";
                 Importance=Promoted }
 
@@ -337,7 +352,7 @@
                            ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, an den die auf dem Verkaufsbeleg aufgeführten Produkte geliefert werden sollen.;
                            ENU=Specifies the name of the customer to whom products on the sales document will be shipped to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Ship-to Name" }
 
     { 64  ;3   ;Field     ;
@@ -345,7 +360,7 @@
                            ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse an, an der sich der Debitor befindet.;
                            ENU=Specifies the address where the customer is located.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Ship-to Address" }
 
     { 63  ;3   ;Field     ;
@@ -353,15 +368,21 @@
                            ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Lieferadresse an.;
                            ENU=Specifies an additional part of the shipping address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Ship-to Address 2" }
+
+    { 13  ;3   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#Advanced;
+                SourceExpr="Ship-to County" }
 
     { 62  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ-Code;
                            ENU=Post Code];
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Ship-to Post Code" }
 
     { 61  ;3   ;Field     ;
@@ -369,15 +390,21 @@
                            ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Debitorenadresse an.;
                            ENU=Specifies the city of the customer's address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Ship-to City" }
+
+    { 15  ;3   ;Field     ;
+                CaptionML=[DEU=Länder-/Regionscode;
+                           ENU=Country/Region Code];
+                ApplicationArea=#Advanced;
+                SourceExpr="Ship-to Country/Region Code" }
 
     { 60  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
                            ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Lieferadresse an.;
                            ENU=Specifies the name of the contact person at the shipping address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Ship-to Contact" }
 
     { 73  ;2   ;Group     ;
@@ -390,7 +417,7 @@
                            ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, an den die auf dem Verkaufsbeleg aufgeführten Produkte geliefert werden sollen.;
                            ENU=Specifies the name of the customer to whom products on the sales document will be shipped to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bill-to Name";
                 Importance=Promoted }
 
@@ -399,7 +426,7 @@
                            ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse an, an der sich der Debitor befindet.;
                            ENU=Specifies the address where the customer is located.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bill-to Address";
                 Importance=Additional }
 
@@ -408,17 +435,17 @@
                            ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Lieferadresse an.;
                            ENU=Specifies an additional part of the shipping address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bill-to Address 2";
                 Importance=Additional }
 
-    { 44  ;3   ;Field     ;
-                CaptionML=[DEU=PLZ;
-                           ENU=Post Code];
+    { 17  ;3   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Bill-to Post Code";
+                ApplicationArea=#Suite;
+                SourceExpr="Bill-to County";
                 Importance=Additional }
 
     { 120 ;3   ;Field     ;
@@ -426,8 +453,24 @@
                            ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Debitorenadresse an.;
                            ENU=Specifies the city of the customer's address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bill-to City";
+                Importance=Additional }
+
+    { 44  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Bill-to Post Code";
+                Importance=Additional }
+
+    { 19  ;3   ;Field     ;
+                CaptionML=[DEU=Länder-/Regionscode;
+                           ENU=Country/Region Code];
+                ApplicationArea=#Advanced;
+                SourceExpr="Bill-to Country/Region Code";
                 Importance=Additional }
 
     { 134 ;3   ;Field     ;
@@ -435,7 +478,7 @@
                            ENU=Contact No.];
                 ToolTipML=[DEU=Gibt die Nummer der Kontaktperson an der Rechnungsadresse an.;
                            ENU=Specifies the number of the contact person at the billing address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Bill-to Contact No.";
                 Importance=Additional }
 
@@ -444,7 +487,7 @@
                            ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Lieferadresse an.;
                            ENU=Specifies the name of the contact person at the shipping address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bill-to Contact" }
 
     { 1907468901;1;Group  ;
@@ -454,31 +497,31 @@
     { 98  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Transaktion mit einem Handel mit einem Dritten innerhalb der EU verknüpft ist.;
                            ENU=Specifies if the transaction is related to trade with a third party within the EU.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="EU 3-Party Trade" }
 
     { 102 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Spezifikation für die Transaktion des Belegs für INTRASTAT-Berichte an.;
                            ENU=Specifies a specification of the document's transaction, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Transaction Specification" }
 
     { 104 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verkehrszweig für INTRASTAT-Berichte an.;
                            ENU=Specifies the transport method, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Transport Method" }
 
     { 106 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einladehafen, über den Sie die Artikel aus Ihrem Land/Ihrer Region ausliefern, für Intrastat-Berichte an.;
                            ENU=Specifies the point of exit through which you ship the items out of your country/region, for reporting to Intrastat.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Exit Point" }
 
     { 108 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Gebiet der Debitor- oder Kreditoradresse für INTRASTAT-Berichte an.;
                            ENU=Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Area }
 
     { 1904291901;1;Group  ;
@@ -488,31 +531,31 @@
     { 110 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Versionsnummer des archivierten Belegs an.;
                            ENU=Specifies the version number of the archived document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Version No." }
 
     { 112 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Benutzer-ID der Person an, die diesen Beleg archiviert hat.;
                            ENU=Specifies the user ID of the person who archived this document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Archived By" }
 
     { 114 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Beleg archiviert wurde.;
                            ENU=Specifies the date when the document was archived.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Date Archived" }
 
     { 116 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, zu welchem Zeitpunkt der Beleg archiviert wurde.;
                            ENU=Specifies what time the document was archived.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Time Archived" }
 
     { 125 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der archivierte Beleg mit einem Aktivitätenprotokollposten verknüpft ist.;
                            ENU=Specifies that the archived document is linked to an interaction log entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Interaction Exist" }
 
   }

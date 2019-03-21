@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                ConfigPackageTable@1000 : Record 8613;
                ConfigLine@1001 : Record 8622;
                ConfigMediaBuffer@1002 : Record 8630;
+               TenantConfigPackageFile@1003 : Record 5433;
              BEGIN
                ConfigPackageTable.SETRANGE("Package Code",Code);
                ConfigPackageTable.DELETEALL(TRUE);
@@ -21,8 +22,12 @@
 
                ConfigLine.SETRANGE("Package Code",Code);
                ConfigLine.MODIFYALL("Package Code",'');
+
+               TenantConfigPackageFile.SETRANGE(Code,Code);
+               TenantConfigPackageFile.DELETEALL(TRUE);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Paket konfigurieren;
                ENU=Config. Package];
     LookupPageID=Page8615;
@@ -42,7 +47,7 @@
                                                    CaptionML=[DEU=Anzahl Tabellen;
                                                               ENU=No. of Tables];
                                                    Editable=No }
-    { 6   ;   ;Product Version     ;Text80        ;CaptionML=[DEU=Produktversion;
+    { 6   ;   ;Product Version     ;Text248       ;CaptionML=[DEU=Produktversion;
                                                               ENU=Product Version] }
     { 11  ;   ;Exclude Config. Tables;Boolean     ;CaptionML=[DEU=Konfigurierte Tabellen ausschließen;
                                                               ENU=Exclude Config. Tables] }
@@ -64,6 +69,22 @@
                                                    CalcFormula=Count("Config. Package Error" WHERE (Package Code=FIELD(Code)));
                                                    CaptionML=[DEU=Anzahl der Fehler;
                                                               ENU=No. of Errors];
+                                                   Editable=No }
+    { 17  ;   ;Import Status       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Status importieren;
+                                                              ENU=Import Status];
+                                                   OptionCaptionML=[@@@={Locked};
+                                                                    DEU=No,Scheduled,InProgress,Completed,Error;
+                                                                    ENU=No,Scheduled,InProgress,Completed,Error];
+                                                   OptionString=No,Scheduled,InProgress,Completed,Error;
+                                                   Editable=No }
+    { 18  ;   ;Apply Status        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Status anwenden;
+                                                              ENU=Apply Status];
+                                                   OptionCaptionML=[@@@={Locked};
+                                                                    DEU=No,Scheduled,InProgress,Completed,Error;
+                                                                    ENU=No,Scheduled,InProgress,Completed,Error];
+                                                   OptionString=No,Scheduled,InProgress,Completed,Error;
                                                    Editable=No }
   }
   KEYS

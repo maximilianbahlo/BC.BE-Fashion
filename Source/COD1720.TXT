@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,6 @@
   CODE
   {
     VAR
-      AccountingPeriod@1004 : Record 50;
       DeferralHeader@1000 : Record 1701;
       GenJnlCheckLine@1008 : Codeunit 11;
       AmountRoundingPrecision@1011 : Decimal;
@@ -26,6 +25,7 @@
     [External]
     PROCEDURE CreateRecurringDescription@4(PostingDate@1000 : Date;Description@1001 : Text[50]) FinalDescription : Text[50];
     VAR
+      AccountingPeriod@1007 : Record 50;
       Day@1006 : Integer;
       Week@1005 : Integer;
       Month@1004 : Integer;
@@ -37,9 +37,11 @@
       Month := DATE2DMY(PostingDate,2);
       MonthText := FORMAT(PostingDate,0,'<Month Text>');
       Year := DATE2DMY(PostingDate,3);
-      AccountingPeriod.SETRANGE("Starting Date",0D,PostingDate);
-      IF NOT AccountingPeriod.FINDLAST THEN
-        AccountingPeriod.Name := '';
+      IF IsAccountingPeriodExist(AccountingPeriod,PostingDate) THEN BEGIN
+        AccountingPeriod.SETRANGE("Starting Date",0D,PostingDate);
+        IF NOT AccountingPeriod.FINDLAST THEN
+          AccountingPeriod.Name := '';
+      END;
       FinalDescription :=
         COPYSTR(STRSUBSTNO(Description,Day,Week,Month,MonthText,AccountingPeriod.Name,Year),1,MAXSTRLEN(Description));
     END;
@@ -94,8 +96,10 @@
         DeferralTemplate."Calc. Method"::"Straight-Line",
         DeferralTemplate."Calc. Method"::"Days per Period":
           BEGIN
-            AccountingPeriod.SETFILTER("Starting Date",'>=%1',StartDate);
-            AccountingPeriod.FINDFIRST;
+            IF IsAccountingPeriodExist(AccountingPeriod,StartDate) THEN BEGIN
+              AccountingPeriod.SETFILTER("Starting Date",'>=%1',StartDate);
+              AccountingPeriod.FINDFIRST;
+            END;
             IF AccountingPeriod."Starting Date" = StartDate THEN
               EXIT(NoOfPeriods);
 
@@ -109,6 +113,7 @@
 
     LOCAL PROCEDURE CalculateStraightline@2(DeferralHeader@1001 : Record 1701;VAR DeferralLine@1000 : Record 1702;DeferralTemplate@1002 : Record 1700);
     VAR
+      AccountingPeriod@1006 : Record 50;
       AmountToDefer@1010 : Decimal;
       AmountToDeferFirstPeriod@1015 : Decimal;
       FractionOfPeriod@1016 : Decimal;
@@ -124,14 +129,15 @@
     BEGIN
       // If the Start Date passed in matches the first date of a financial period, this is essentially the same
       // as the "Equal Per Period" deferral method, so call that function.
-      AccountingPeriod.SETFILTER("Starting Date",'>=%1',DeferralHeader."Start Date");
-      IF AccountingPeriod.FINDFIRST THEN BEGIN
-        IF AccountingPeriod."Starting Date" = DeferralHeader."Start Date" THEN BEGIN
-          CalculateEqualPerPeriod(DeferralHeader,DeferralLine,DeferralTemplate);
-          EXIT;
-        END
-      END ELSE
-        ERROR(DeferSchedOutOfBoundsErr);
+      IF IsAccountingPeriodExist(AccountingPeriod,DeferralHeader."Start Date") THEN BEGIN
+        AccountingPeriod.SETFILTER("Starting Date",'>=%1',DeferralHeader."Start Date");
+        IF NOT AccountingPeriod.FINDFIRST THEN
+          ERROR(DeferSchedOutOfBoundsErr);
+      END;
+      IF AccountingPeriod."Starting Date" = DeferralHeader."Start Date" THEN BEGIN
+        CalculateEqualPerPeriod(DeferralHeader,DeferralLine,DeferralTemplate);
+        EXIT;
+      END;
 
       PeriodicDeferralAmount := ROUND(DeferralHeader."Amount to Defer" / DeferralHeader."No. of Periods",AmountRoundingPrecision);
 
@@ -143,18 +149,10 @@
             CLEAR(RunningDeferralTotal);
 
             // Get the starting date of the accounting period of the posting date is in
-            AccountingPeriod.SETFILTER("Starting Date",'<%1',PostDate);
-            IF AccountingPeriod.FINDLAST THEN
-              FirstPeriodDate := AccountingPeriod."Starting Date"
-            ELSE
-              ERROR(DeferSchedOutOfBoundsErr);
+            FirstPeriodDate := GetPeriodStartingDate(PostDate);
 
             // Get the starting date of the next accounting period
-            AccountingPeriod.SETFILTER("Starting Date",'>%1',PostDate);
-            IF AccountingPeriod.FINDFIRST THEN
-              SecondPeriodDate := AccountingPeriod."Starting Date"
-            ELSE
-              ERROR(DeferSchedOutOfBoundsErr);
+            SecondPeriodDate := GetNextPeriodStartingDate(PostDate);
 
             HowManyDaysLeftInPeriod := (SecondPeriodDate - DeferralHeader."Start Date");
             NumberOfDaysInPeriod := (SecondPeriodDate - FirstPeriodDate);
@@ -215,6 +213,7 @@
 
     LOCAL PROCEDURE CalculateDaysPerPeriod@5(DeferralHeader@1001 : Record 1701;VAR DeferralLine@1000 : Record 1702;DeferralTemplate@1002 : Record 1700);
     VAR
+      AccountingPeriod@1003 : Record 50;
       AmountToDefer@1016 : Decimal;
       PeriodicCount@1012 : Integer;
       NumberOfDaysInPeriod@1010 : Integer;
@@ -230,20 +229,22 @@
       DailyDeferralAmount@1023 : Decimal;
       RunningDeferralTotal@1024 : Decimal;
     BEGIN
-      AccountingPeriod.SETFILTER("Starting Date",'>=%1',DeferralHeader."Start Date");
-      IF AccountingPeriod.FINDFIRST THEN BEGIN
-        IF AccountingPeriod."Starting Date" = DeferralHeader."Start Date" THEN
-          NoExtraPeriod := TRUE
-        ELSE
-          NoExtraPeriod := FALSE
-      END ELSE
-        ERROR(DeferSchedOutOfBoundsErr);
+      IF IsAccountingPeriodExist(AccountingPeriod,DeferralHeader."Start Date") THEN BEGIN
+        AccountingPeriod.SETFILTER("Starting Date",'>=%1',DeferralHeader."Start Date");
+        IF NOT AccountingPeriod.FINDFIRST THEN
+          ERROR(DeferSchedOutOfBoundsErr);
+      END;
+      IF AccountingPeriod."Starting Date" = DeferralHeader."Start Date" THEN
+        NoExtraPeriod := TRUE
+      ELSE
+        NoExtraPeriod := FALSE;
 
       // If comparison used <=, it messes up the calculations
       IF NOT NoExtraPeriod THEN BEGIN
-        AccountingPeriod.SETFILTER("Starting Date",'<%1',DeferralHeader."Start Date");
-        AccountingPeriod.FINDLAST;
-
+        IF IsAccountingPeriodExist(AccountingPeriod,DeferralHeader."Start Date") THEN BEGIN
+          AccountingPeriod.SETFILTER("Starting Date",'<%1',DeferralHeader."Start Date");
+          AccountingPeriod.FINDLAST;
+        END;
         NumberOfDaysIntoCurrentPeriod := (DeferralHeader."Start Date" - AccountingPeriod."Starting Date");
       END ELSE
         NumberOfDaysIntoCurrentPeriod := 0;
@@ -258,20 +259,12 @@
         IF PeriodicCount = 1 THEN
           TempDate := DeferralHeader."Start Date";
 
-        IF PeriodicCount <> NumberOfPeriods THEN BEGIN
-          AccountingPeriod.SETFILTER("Starting Date",'>%1',TempDate);
-          IF AccountingPeriod.FINDFIRST THEN
-            TempDate := AccountingPeriod."Starting Date"
-          ELSE
-            ERROR(DeferSchedOutOfBoundsErr);
-        END ELSE
+        IF PeriodicCount <> NumberOfPeriods THEN
+          TempDate := GetNextPeriodStartingDate(TempDate)
+        ELSE
           // Last Period, special case here...
           IF NoExtraPeriod THEN BEGIN
-            AccountingPeriod.SETFILTER("Starting Date",'>%1',TempDate);
-            IF AccountingPeriod.FINDFIRST THEN
-              TempDate := AccountingPeriod."Starting Date"
-            ELSE
-              ERROR(DeferSchedOutOfBoundsErr);
+            TempDate := GetNextPeriodStartingDate(TempDate);
             EndDate := TempDate;
           END ELSE
             EndDate := (TempDate + NumberOfDaysIntoCurrentPeriod);
@@ -287,23 +280,17 @@
           FirstPeriodDate := DeferralHeader."Start Date";
 
           // Get the starting date of the next accounting period
-          AccountingPeriod.SETFILTER("Starting Date",'>%1',PostDate);
-          AccountingPeriod.FINDFIRST;
-          SecondPeriodDate := AccountingPeriod."Starting Date";
+          SecondPeriodDate := GetNextPeriodStartingDate(PostDate);
           NumberOfDaysInPeriod := (SecondPeriodDate - FirstPeriodDate);
 
           AmountToDefer := ROUND(NumberOfDaysInPeriod * DailyDeferralAmount,AmountRoundingPrecision);
           RunningDeferralTotal := RunningDeferralTotal + AmountToDefer;
         END ELSE BEGIN
           // Get the starting date of the accounting period of the posting date is in
-          AccountingPeriod.SETFILTER("Starting Date",'<=%1',PostDate);
-          AccountingPeriod.FINDLAST;
-          FirstPeriodDate := AccountingPeriod."Starting Date";
+          FirstPeriodDate := GetCurPeriodStartingDate(PostDate);
 
           // Get the starting date of the next accounting period
-          AccountingPeriod.SETFILTER("Starting Date",'>%1',PostDate);
-          AccountingPeriod.FINDFIRST;
-          SecondPeriodDate := AccountingPeriod."Starting Date";
+          SecondPeriodDate := GetNextPeriodStartingDate(PostDate);
 
           NumberOfDaysInPeriod := (SecondPeriodDate - FirstPeriodDate);
 
@@ -346,8 +333,19 @@
       END;
     END;
 
+    PROCEDURE FilterDeferralLines@124(VAR DeferralLine@1006 : Record 1702;DeferralDocType@1001 : Option;GenJnlTemplateName@1000 : Code[10];GenJnlBatchName@1005 : Code[10];DocumentType@1002 : Integer;DocumentNo@1003 : Code[20];LineNo@1004 : Integer);
+    BEGIN
+      DeferralLine.SETRANGE("Deferral Doc. Type",DeferralDocType);
+      DeferralLine.SETRANGE("Gen. Jnl. Template Name",GenJnlTemplateName);
+      DeferralLine.SETRANGE("Gen. Jnl. Batch Name",GenJnlBatchName);
+      DeferralLine.SETRANGE("Document Type",DocumentType);
+      DeferralLine.SETRANGE("Document No.",DocumentNo);
+      DeferralLine.SETRANGE("Line No.",LineNo);
+    END;
+
     LOCAL PROCEDURE SetStartDate@12(DeferralTemplate@1000 : Record 1700;StartDate@1001 : Date) AdjustedStartDate : Date;
     VAR
+      AccountingPeriod@1003 : Record 50;
       DeferralStartOption@1002 : 'Posting Date,Beginning of Period,End of Period,Beginning of Next Period';
     BEGIN
       // "Start Date" passed in needs to be adjusted based on the Deferral Code's Start Date setting;
@@ -356,18 +354,24 @@
           AdjustedStartDate := StartDate;
         DeferralStartOption::"Beginning of Period":
           BEGIN
+            IF AccountingPeriod.ISEMPTY THEN
+              EXIT(CALCDATE('<-CM>',StartDate));
             AccountingPeriod.SETRANGE("Starting Date",0D,StartDate);
             IF AccountingPeriod.FINDLAST THEN
               AdjustedStartDate := AccountingPeriod."Starting Date";
           END;
         DeferralStartOption::"End of Period":
           BEGIN
+            IF AccountingPeriod.ISEMPTY THEN
+              EXIT(CALCDATE('<CM>',StartDate));
             AccountingPeriod.SETFILTER("Starting Date",'>%1',StartDate);
             IF AccountingPeriod.FINDFIRST THEN
               AdjustedStartDate := CALCDATE('<-1D>',AccountingPeriod."Starting Date");
           END;
         DeferralStartOption::"Beginning of Next Period":
           BEGIN
+            IF AccountingPeriod.ISEMPTY THEN
+              EXIT(CALCDATE('<CM + 1D>',StartDate));
             AccountingPeriod.SETFILTER("Starting Date",'>%1',StartDate);
             IF AccountingPeriod.FINDFIRST THEN
               AdjustedStartDate := AccountingPeriod."Starting Date";
@@ -501,14 +505,12 @@
         PostedDeferralHeader."Deferral Account" := DeferralAccount;
         PostedDeferralHeader."Posting Date" := GenJournalLine."Posting Date";
         PostedDeferralHeader."Entry No." := FirstEntryNo;
-        PostedDeferralHeader.INSERT;
-
-        DeferralLine.SETRANGE("Deferral Doc. Type",DeferralHeader."Deferral Doc. Type"::"G/L");
-        DeferralLine.SETRANGE("Gen. Jnl. Template Name",GenJournalLine."Journal Template Name");
-        DeferralLine.SETRANGE("Gen. Jnl. Batch Name",GenJournalLine."Journal Batch Name");
-        DeferralLine.SETRANGE("Document Type",0);
-        DeferralLine.SETRANGE("Document No.",'');
-        DeferralLine.SETRANGE("Line No.",GenJournalLine."Line No.");
+        OnBeforePostedDeferralHeaderInsert(PostedDeferralHeader,GenJournalLine);
+        PostedDeferralHeader.INSERT(TRUE);
+        FilterDeferralLines(
+          DeferralLine,DeferralHeader."Deferral Doc. Type"::"G/L",
+          GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",
+          0,'',GenJournalLine."Line No.");
         IF DeferralLine.FINDSET THEN BEGIN
           REPEAT
             PostedDeferralLine.INIT;
@@ -521,7 +523,8 @@
             PostedDeferralLine."Line No." := GenJournalLine."Line No.";
             PostedDeferralLine."Currency Code" := GenJournalLine."Currency Code";
             PostedDeferralLine."Deferral Account" := DeferralAccount;
-            PostedDeferralLine.INSERT;
+            OnBeforePostedDeferralLineInsert(PostedDeferralLine,GenJournalLine);
+            PostedDeferralLine.INSERT(TRUE);
           UNTIL DeferralLine.NEXT = 0;
         END;
       END;
@@ -570,7 +573,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE OpenLineScheduleEdit@15(DeferralCode@1006 : Code[10];DeferralDocType@1002 : Integer;GenJnlTemplateName@1015 : Code[10];GenJnlBatchName@1014 : Code[10];DocumentType@1005 : Integer;DocumentNo@1004 : Code[20];LineNo@1003 : Integer;Amount@1001 : Decimal;PostingDate@1000 : Date;Description@1010 : Text[50];CurrencyCode@1011 : Code[10]) : Boolean;
     VAR
       DeferralTemplate@1007 : Record 1700;
@@ -637,12 +639,7 @@
     VAR
       DeferralLine@1004 : Record 1702;
     BEGIN
-      DeferralLine.SETRANGE("Deferral Doc. Type",DeferralDocType);
-      DeferralLine.SETRANGE("Gen. Jnl. Template Name",GenJnlTemplateName);
-      DeferralLine.SETRANGE("Gen. Jnl. Batch Name",GenJnlBatchName);
-      DeferralLine.SETRANGE("Document Type",DocumentType);
-      DeferralLine.SETRANGE("Document No.",DocumentNo);
-      DeferralLine.SETRANGE("Line No.",LineNo);
+      FilterDeferralLines(DeferralLine,DeferralDocType,GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo);
       DeferralLine.DELETEALL;
     END;
 
@@ -676,12 +673,10 @@
       DeferralHeader.MODIFY;
       AmtToDefer := DeferralHeader."Amount to Defer";
       AmtToDeferLCY := DeferralHeader."Amount to Defer (LCY)";
-      DeferralLine.SETRANGE("Deferral Doc. Type",DeferralHeader."Deferral Doc. Type");
-      DeferralLine.SETRANGE("Gen. Jnl. Template Name",DeferralHeader."Gen. Jnl. Template Name");
-      DeferralLine.SETRANGE("Gen. Jnl. Batch Name",DeferralHeader."Gen. Jnl. Batch Name");
-      DeferralLine.SETRANGE("Document Type",DeferralHeader."Document Type");
-      DeferralLine.SETRANGE("Document No.",DeferralHeader."Document No.");
-      DeferralLine.SETRANGE("Line No.",DeferralHeader."Line No.");
+      FilterDeferralLines(
+        DeferralLine,DeferralHeader."Deferral Doc. Type",
+        DeferralHeader."Gen. Jnl. Template Name",DeferralHeader."Gen. Jnl. Batch Name",
+        DeferralHeader."Document Type",DeferralHeader."Document No.",DeferralHeader."Line No.");
       IF DeferralLine.FINDSET THEN BEGIN
         TotalDeferralCount := DeferralLine.COUNT;
         REPEAT
@@ -719,6 +714,8 @@
     END;
 
     LOCAL PROCEDURE InitializeDeferralHeaderAndSetPostDate@29(VAR DeferralLine@1000 : Record 1702;DeferralHeader@1003 : Record 1701;PeriodicCount@1002 : Integer;VAR PostDate@1001 : Date);
+    VAR
+      AccountingPeriod@1004 : Record 50;
     BEGIN
       DeferralLine.INIT;
       DeferralLine."Deferral Doc. Type" := DeferralHeader."Deferral Doc. Type";
@@ -730,18 +727,32 @@
       DeferralLine."Currency Code" := DeferralHeader."Currency Code";
 
       IF PeriodicCount = 1 THEN BEGIN
-        AccountingPeriod.SETFILTER("Starting Date",'..%1',DeferralHeader."Start Date");
-        IF NOT AccountingPeriod.FINDFIRST THEN
-          ERROR(DeferSchedOutOfBoundsErr);
-
+        IF NOT AccountingPeriod.ISEMPTY THEN BEGIN
+          AccountingPeriod.SETFILTER("Starting Date",'..%1',DeferralHeader."Start Date");
+          IF NOT AccountingPeriod.FINDFIRST THEN
+            ERROR(DeferSchedOutOfBoundsErr);
+        END;
         PostDate := DeferralHeader."Start Date";
       END ELSE BEGIN
-        AccountingPeriod.SETFILTER("Starting Date",'>%1',PostDate);
-        IF AccountingPeriod.FINDFIRST THEN
-          PostDate := AccountingPeriod."Starting Date"
-        ELSE
-          ERROR(DeferSchedOutOfBoundsErr);
+        IF IsAccountingPeriodExist(AccountingPeriod,CALCDATE('<CM>',PostDate) + 1) THEN BEGIN
+          AccountingPeriod.SETFILTER("Starting Date",'>%1',PostDate);
+          IF NOT AccountingPeriod.FINDFIRST THEN
+            ERROR(DeferSchedOutOfBoundsErr);
+        END;
+        PostDate := AccountingPeriod."Starting Date";
       END;
+    END;
+
+    LOCAL PROCEDURE IsAccountingPeriodExist@30(VAR AccountingPeriod@1000 : Record 50;PostingDate@1001 : Date) : Boolean;
+    VAR
+      AccountingPeriodMgt@1002 : Codeunit 360;
+    BEGIN
+      AccountingPeriod.RESET;
+      IF NOT AccountingPeriod.ISEMPTY THEN
+        EXIT(TRUE);
+
+      AccountingPeriodMgt.InitDefaultAccountingPeriod(AccountingPeriod,PostingDate);
+      EXIT(FALSE);
     END;
 
     [External]
@@ -784,6 +795,69 @@
           TotalAmount := TotalAmount - AmtToDefer;
           TotalAmountACY := TotalAmountACY - AmtToDeferACY;
         END;
+    END;
+
+    [External]
+    PROCEDURE AdjustTotalAmountForDeferralsNoBase@11(DeferralCode@1000 : Code[10];VAR AmtToDefer@1002 : Decimal;VAR AmtToDeferACY@1003 : Decimal;VAR TotalAmount@1004 : Decimal;VAR TotalAmountACY@1005 : Decimal);
+    BEGIN
+      IF DeferralCode <> '' THEN
+        IF (AmtToDefer = TotalAmount) AND (AmtToDeferACY = TotalAmountACY) THEN BEGIN
+          AmtToDefer := 0;
+          AmtToDeferACY := 0;
+        END ELSE BEGIN
+          TotalAmount := TotalAmount - AmtToDefer;
+          TotalAmountACY := TotalAmountACY - AmtToDeferACY;
+        END;
+    END;
+
+    LOCAL PROCEDURE GetPeriodStartingDate@28(PostingDate@1002 : Date) : Date;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT(CALCDATE('<-CM>',PostingDate));
+
+      AccountingPeriod.SETFILTER("Starting Date",'<%1',PostingDate);
+      IF AccountingPeriod.FINDLAST THEN
+        EXIT(AccountingPeriod."Starting Date");
+
+      ERROR(DeferSchedOutOfBoundsErr);
+    END;
+
+    LOCAL PROCEDURE GetNextPeriodStartingDate@32(PostingDate@1002 : Date) : Date;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT(CALCDATE('<CM+1D>',PostingDate));
+
+      AccountingPeriod.SETFILTER("Starting Date",'>%1',PostingDate);
+      IF AccountingPeriod.FINDFIRST THEN
+        EXIT(AccountingPeriod."Starting Date");
+
+      ERROR(DeferSchedOutOfBoundsErr);
+    END;
+
+    LOCAL PROCEDURE GetCurPeriodStartingDate@38(PostingDate@1001 : Date) : Date;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT(CALCDATE('<-CM>',PostingDate));
+
+      AccountingPeriod.SETFILTER("Starting Date",'<=%1',PostingDate);
+      AccountingPeriod.FINDLAST;
+      EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedDeferralHeaderInsert@25(VAR PostedDeferralHeader@1000 : Record 1704;GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedDeferralLineInsert@27(VAR PostedDeferralLine@1000 : Record 1705;GenJournalLine@1001 : Record 81);
+    BEGIN
     END;
 
     BEGIN

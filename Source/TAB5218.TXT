@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,8 +20,8 @@
                                                               ENU=Employee Nos.] }
     { 3   ;   ;Base Unit of Measure;Code10        ;TableRelation="Human Resource Unit of Measure";
                                                    OnValidate=VAR
-                                                                ResUnitOfMeasure@1000 : Record 205;
                                                                 EmployeeAbsence@1001 : Record 5207;
+                                                                HumanResUnitOfMeasure@1000 : Record 5220;
                                                               BEGIN
                                                                 IF "Base Unit of Measure" <> xRec."Base Unit of Measure" THEN BEGIN
                                                                   IF NOT EmployeeAbsence.ISEMPTY THEN
@@ -29,8 +29,7 @@
                                                                 END;
 
                                                                 HumanResUnitOfMeasure.GET("Base Unit of Measure");
-                                                                ResUnitOfMeasure.TESTFIELD("Qty. per Unit of Measure",1);
-                                                                ResUnitOfMeasure.TESTFIELD("Related to Base Unit of Meas.");
+                                                                HumanResUnitOfMeasure.TESTFIELD("Qty. per Unit of Measure",1);
                                                               END;
 
                                                    CaptionML=[DEU=Basiseinheitencode;
@@ -46,7 +45,6 @@
   CODE
   {
     VAR
-      HumanResUnitOfMeasure@1000 : Record 5220;
       Text001@1002 : TextConst 'DEU=Sie können %1 nicht ändern, weil %2 vorhanden sind.;ENU=You cannot change %1 because there are %2.';
 
     BEGIN

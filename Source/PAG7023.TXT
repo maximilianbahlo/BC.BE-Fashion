@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=VK-Preisvorschläge;
                ENU=Sales Price Worksheet];
+    ApplicationArea=#Suite;
     SaveValues=Yes;
     SourceTable=Table7023;
     DelayedInsert=Yes;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -109,7 +111,7 @@
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode des Verkaufspreises an.;
                            ENU=Specifies the currency code of the sales price.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
@@ -130,7 +132,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -161,28 +163,28 @@
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Rechnungsrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if an invoice discount will be calculated when the sales price is offered.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Verkaufspreis MwSt. enthält.;
                            ENU=Specifies if the sales price includes VAT.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Price Includes VAT";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die MwSt.-Geschäftsbuchungsgruppe der Debitoren an, für die der Verkaufspreis gilt.;
                            ENU=Specifies the code for the VAT business posting group of customers for whom the sales prices will apply.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Gr. (Price)";
                 Visible=FALSE }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Zeilenrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if a line discount will be calculated when the sales price is offered.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Line Disc.";
                 Visible=FALSE }
 

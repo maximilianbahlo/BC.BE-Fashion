@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -241,7 +241,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Manufacturing;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  CurrPage.ProdOrderLines.PAGE.PageShowReservation;
@@ -253,7 +253,7 @@
                                  ENU=Order &Tracking];
                       ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
                                  ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
-                      ApplicationArea=#Manufacturing;
+                      ApplicationArea=#Planning;
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  CurrPage.ProdOrderLines.PAGE.ShowTracking;
@@ -313,7 +313,7 @@
       { 62      ;2   ;Action    ;
                       AccessByPermission=TableData 7302=R;
                       CaptionML=[DEU=Kommissionierung erstellen;
-                                 ENU=Create Whse. Pick];
+                                 ENU=Create Warehouse Pick];
                       ToolTipML=[DEU=Bereitet das Erstellen von Kommissionierungen für die Auftragszeilen vor. Wenn Sie Optionen ausgewählt haben und die Funktion ausführen, wird ein Kommissionierbeleg für die Fertigungsauftragskomponenten erstellt.;
                                  ENU=Prepare to create warehouse picks for the lines on the order. When you have selected options and you run the function, a warehouse pick document are created for the production order components.];
                       ApplicationArea=#Warehouse;
@@ -597,12 +597,12 @@
       Text001@1003 : TextConst 'DEU=Es wurden keine Lagereinlagerungs-Anforderungen erstellt.;ENU=No Inbound Whse. Request is created.';
       Text002@1004 : TextConst 'DEU=Es wurden bereits Lagereinlagerungsanforderungen erstellt.;ENU=Inbound Whse. Requests have already been created.';
 
-    LOCAL PROCEDURE ShortcutDimension1CodeOnAfterV@19029405();
+    LOCAL PROCEDURE ShortcutDimension1CodeOnAfterV@3212();
     BEGIN
       CurrPage.ProdOrderLines.PAGE.UpdateForm(TRUE);
     END;
 
-    LOCAL PROCEDURE ShortcutDimension2CodeOnAfterV@19008725();
+    LOCAL PROCEDURE ShortcutDimension2CodeOnAfterV@2528();
     BEGIN
       CurrPage.ProdOrderLines.PAGE.UpdateForm(TRUE);
     END;

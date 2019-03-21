@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,13 +41,13 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eingehende Belege an, die Ihnen zugewiesen sind.;
                            ENU=Specifies incoming documents that are assigned to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="My Incoming Documents" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Verkaufsrechnungen an, die nicht oder nur zum Teil gebucht wurden.;
                            ENU=Specifies sales invoices that are not posted or only partially posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ongoing Sales Invoices";
                 DrillDownPageID=Sales Invoice List }
 
@@ -64,10 +64,10 @@
                                              ENU=Create Incoming Doc. from Camera];
                                   ToolTipML=[DEU=Gibt an, ob Sie einen eingehenden Beleg erstellen möchten, indem Sie ein Foto des Belegs mit der Kamera auf Ihrem Mobilgerät machen. Das Foto wird an den neuen Beleg angehängt.;
                                              ENU=Specifies if you want to create an incoming document, by taking a photo of the document with your mobile device camera. The photo will be attached to the new document.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   Image=TileCamera;
                                   OnAction=VAR
-                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                            BEGIN
                                              IF NOT HasCamera THEN
                                                EXIT;
@@ -88,7 +88,7 @@
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Anforderungen für bestimmte Buchungsaktivitäten an, die Sie für andere Benutzer genehmigen müssen, bevor diese fortfahren können.;
                            ENU=Specifies requests for certain accounting activities that you must approve for other users before they can proceed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requests to Approve" }
 
     { 10  ;1   ;Group     ;
@@ -110,7 +110,7 @@
   CODE
   {
     VAR
-      CameraProvider@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      CameraProvider@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       HasCamera@1000 : Boolean;
 
     EVENT CameraProvider@1001::PictureAvailable@10(PictureName@1001 : Text;PictureFilePath@1000 : Text);

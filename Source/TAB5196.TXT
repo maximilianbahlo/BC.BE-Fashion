@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -45,7 +45,6 @@
       Text002@1000 : TextConst 'DEU=Sie haben den Importvorgang abgebrochen.;ENU=You have canceled the import process.';
       Text003@1003 : TextConst 'DEU=Sie können hier keine Dateianhänge erstellen.;ENU=You cannot create attachments here.';
 
-    [Internal]
     PROCEDURE CreateAttachment@1(PageNotEditable@1004 : Boolean) : Boolean;
     VAR
       Attachment@1000 : Record 5062;
@@ -72,7 +71,6 @@
       ERROR(Text000);
     END;
 
-    [Internal]
     PROCEDURE OpenAttachment@2(PageNotEditable@1001 : Boolean);
     VAR
       Attachment@1000 : Record 5062;
@@ -85,7 +83,6 @@
       Attachment.OpenAttachment("To-do No." + ' ' + Description,FALSE,"Language Code");
     END;
 
-    [Internal]
     PROCEDURE CopyFromAttachment@3();
     VAR
       TaskInteractionLanguage@1000 : Record 5196;
@@ -115,7 +112,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ImportAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
@@ -159,7 +155,6 @@
         ERROR(Text002);
     END;
 
-    [Internal]
     PROCEDURE ExportAttachment@6();
     VAR
       Attachment@1000 : Record 5062;
@@ -169,7 +164,6 @@
         Attachment.ExportAttachmentToClientFile(FileName);
     END;
 
-    [Internal]
     PROCEDURE RemoveAttachment@7(Prompt@1000 : Boolean) : Boolean;
     VAR
       Attachment@1001 : Record 5062;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -191,6 +191,8 @@
               Item."Qty. on Assembly Order");
           END;
       END;
+
+      OnAfterMakeEntries(Item,Rec,AvailType,Sign);
     END;
 
     LOCAL PROCEDURE MakeWhat@4();
@@ -369,7 +371,11 @@
             AssemblyLine.FindLinesWithItemToPlan(Item,AssemblyHeader."Document Type"::Order);
             PAGE.RUNMODAL(0,AssemblyLine);
           END;
+        ELSE
+          OnLookupExtensionTable(Item,"Table No.");
       END;
+
+      OnAfterLookupEntries(Item,"Table No.",Rec);
     END;
 
     LOCAL PROCEDURE InsertEntry@5(Table@1000 : Integer;Field@1001 : Integer;TableName@1002 : Text[100];Qty@1003 : Decimal);
@@ -396,6 +402,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnItemLedgerEntrySetFilter@9(VAR ItemLedgerEntry@1000 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMakeEntries@7(VAR Item@1000 : Record 27;VAR ItemAvailabilityLine@1001 : Record 99000832;AvailabilityType@1002 : Option;Sign@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLookupEntries@12(VAR Item@1000 : Record 27;TableID@1001 : Integer;ItemAvailabilityLine@1002 : Record 99000832);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLookupExtensionTable@14(VAR Item@1000 : Record 27;TableID@1001 : Integer);
     BEGIN
     END;
 

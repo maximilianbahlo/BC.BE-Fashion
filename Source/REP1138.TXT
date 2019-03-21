@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kostenrechnungsbilanz/Budget;
                ENU=Cost Acctg. Balance/Budget];
+    ApplicationArea=#CostAccounting;
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -244,7 +246,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt das Datum für den Anfang der Periode an, die der Bericht abdecken soll.;
                              ENU=Specifies the date for the beginning of the period covered by the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=StartDate;
                   OnValidate=BEGIN
                                CalcPeriod;
@@ -257,7 +259,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das Enddatum an.;
                              ENU=Specifies the end date.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=EndDate }
 
       { 11  ;2   ;Group     ;
@@ -270,7 +272,7 @@
                              ENU=Year Starting Date];
                   ToolTipML=[DEU=Gibt ein Startdatum für das Geschäftsjahr an.;
                              ENU=Specifies a start date for the fiscal year.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=YearStartDate }
 
       { 9   ;3   ;Field     ;
@@ -279,7 +281,7 @@
                              ENU=Year Ending Date];
                   ToolTipML=[DEU=Gibt ein Enddatum für das Geschäftsjahr an.;
                              ENU=Specifies an end date for the fiscal year.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=YearEndDate }
 
       { 2   ;2   ;Field     ;

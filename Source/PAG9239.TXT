@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -86,7 +86,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für die im Feld "Zeilenansicht" ausgewählte Dimension an.;
                            ENU=Specifies the dimension value code for the dimension selected in the Show as Lines field.];
-                ApplicationArea=#SalesBudget;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 Editable=FALSE;
                 StyleExpr='Strong' }
@@ -94,7 +94,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Dimensionswerts in der Zeile an.;
                            ENU=Specifies the name of the dimension value on the line.];
-                ApplicationArea=#SalesBudget;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name;
                 Editable=FALSE;
                 StyleExpr='Strong' }
@@ -131,6 +131,23 @@
                 StyleExpr='Strong';
                 OnDrillDown=BEGIN
                               DrillDown(TRUE,ValueType::"Sales Amount");
+                            END;
+                             }
+
+    { 2   ;2   ;Field     ;
+                Name=CostAmount;
+                CaptionML=[DEU=Budgetierter Einstandsbetrag;
+                           ENU=Budgeted Cost Amount];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Verkaufsbudgetposten an, die den Lagerverbrauch darstellen.;
+                           ENU=Specifies the total amount of the sales budget entries that represent the cost of goods sold.];
+                ApplicationArea=#SalesBudget;
+                SourceExpr=+CalcAmt(1,FALSE);
+                AutoFormatType=10;
+                AutoFormatExpr=FormatStr;
+                Visible=AmountVisible;
+                StyleExpr='Strong';
+                OnDrillDown=BEGIN
+                              DrillDown(TRUE,ValueType::"Cost Amount");
                             END;
                              }
 
@@ -366,7 +383,7 @@
       SourceTypeFilter@1087 : ' ,Customer,Vendor,Item';
       SourceNoFilter@1088 : Text;
       ItemFilter@1089 : Text;
-      ValueType@1090 : 'Sales Amount,COGS Amount,Quantity';
+      ValueType@1090 : 'Sales Amount,Cost Amount,Quantity';
       RoundingFactor@1091 : 'None,1,1000,1000000';
       LineDimOption@1092 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3';
       ColumnDimOption@1093 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3';

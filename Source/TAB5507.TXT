@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
                UpdateReferencedRecordIds;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Puffer für Verkaufsgutschriftentität;
                ENU=Sales Cr. Memo Entity Buffer];
   }
@@ -129,7 +130,8 @@
                                                               ENU=Sell-to Post Code] }
     { 89  ;   ;Sell-to County      ;Text30        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Land;
-                                                              ENU=Sell-to County] }
+                                                              ENU=Sell-to County];
+                                                   CaptionClass='5,1,' + "Sell-to Country/Region Code" }
     { 90  ;   ;Sell-to Country/Region Code;Code10 ;TableRelation=Country/Region;
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Landes-/Regionscode;
@@ -375,6 +377,11 @@
       "Contact Graph Id" := GraphID;
 
       EXIT(TRUE);
+    END;
+
+    PROCEDURE GetIsRenameAllowed@4() : Boolean;
+    BEGIN
+      EXIT(IsRenameAllowed);
     END;
 
     PROCEDURE SetIsRenameAllowed@3(RenameAllowed@1000 : Boolean);

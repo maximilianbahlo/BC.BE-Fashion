@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -170,6 +170,7 @@
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  SetFilters;
 
@@ -193,6 +194,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  Direction := Direction::Backward;
                                  SetPointsAnalysisColumn;
@@ -208,6 +210,7 @@
                       PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  Direction := Direction::Forward;
                                  SetPointsAnalysisColumn;
@@ -524,6 +527,7 @@
       AnalysisColumn2.SETRANGE("Analysis Area",AnalysisColumn2."Analysis Area"::Purchase);
       AnalysisColumn2.SETRANGE("Analysis Column Template",CurrentColumnTemplate);
       AnalysisColumn2.SETRANGE("Line No.",FirstLineNo,LastLineNo);
+      AnalysisColumn2.SETFILTER(Show,'<>%1',AnalysisColumn2.Show::Never);
       i := 1;
 
       IF AnalysisColumn2.FIND('-') THEN

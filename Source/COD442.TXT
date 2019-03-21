@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,17 +46,26 @@
       Text017@1020 : TextConst 'DEU=Mindestens eine Zeile muss %1 > 0 aufweisen, um den Vorauszahlungsbetrag zu verteilen.;ENU=At least one line must have %1 > 0 to distribute prepayment amount.';
       Text018@1021 : TextConst 'DEU=muss positiv sein, wenn %1 nicht 0 ist.;ENU=must be positive when %1 is not 0';
       Text019@1014 : TextConst 'DEU=Rechnung,Gutschrift;ENU=Invoice,Credit Memo';
+      SuppressCommit@1012 : Boolean;
 
-    [Internal]
+    [External]
     PROCEDURE Invoice@9(VAR SalesHeader@1000 : Record 36);
+    VAR
+      Handled@1001 : Boolean;
     BEGIN
-      Code(SalesHeader,0);
+      OnBeforeInvoice(SalesHeader,Handled);
+      IF NOT Handled THEN
+        Code(SalesHeader,0);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CreditMemo@10(VAR SalesHeader@1000 : Record 36);
+    VAR
+      Handled@1001 : Boolean;
     BEGIN
-      Code(SalesHeader,1);
+      OnBeforeCreditMemo(SalesHeader,Handled);
+      IF NOT Handled THEN
+        Code(SalesHeader,1);
     END;
 
     LOCAL PROCEDURE Code@2(VAR SalesHeader2@1013 : Record 36;DocumentType@1022 : 'Invoice,Credit Memo');
@@ -87,14 +96,8 @@
       LineCount@1000000004 : Integer;
       PostedDocTabNo@1025 : Integer;
       LineNo@1026 : Integer;
-      WindowsLanguage_L@5079202 : Integer;
-      Text001_1031_L@5079204 : TextConst 'DEU=Auftragsnr.: %1 (%2);ENU=Order No. %1 (%2):';
-      Text001_1033_L@5079203 : TextConst 'DEU=Order No.: %1 (%2)';
-      SalesInvLine_LT@5079200 : Record 113;
-      SalesCrMemoLine_LT@5079205 : Record 115;
-      Language_LT@5079201 : Record 8;
     BEGIN
-      OnBeforePostPrepayments(SalesHeader2,DocumentType);
+      OnBeforePostPrepayments(SalesHeader2,DocumentType,SuppressCommit);
 
       SalesHeader := SalesHeader2;
       GLSetup.GET;
@@ -241,7 +244,7 @@
 
       SalesHeader2 := SalesHeader;
 
-      OnAfterPostPrepayments(SalesHeader2,DocumentType);
+      OnAfterPostPrepayments(SalesHeader2,DocumentType,SuppressCommit,SalesInvHeader,SalesCrMemoHeader);
     END;
 
     [External]
@@ -270,7 +273,7 @@
           Cust.GET("Bill-to Customer No.");
           Cust.CheckBlockedCustOnDocs(Cust,PrepmtDocTypeToDocType(DocumentType),FALSE,TRUE);
         END;
-        OnAfterCheckPrepmtDoc(SalesHeader,DocumentType);
+        OnAfterCheckPrepmtDoc(SalesHeader,DocumentType,SuppressCommit);
       END;
     END;
 
@@ -288,7 +291,8 @@
                 TESTFIELD("Prepayment No. Series");
                 "Prepayment No." := NoSeriesMgt.GetNextNo("Prepayment No. Series","Posting Date",TRUE);
                 MODIFY;
-                // COMMIT;  => Fashion BEDAV LT 17.03.16
+                IF NOT SuppressCommit THEN
+                  COMMIT;
               END;
               DocNo := "Prepayment No.";
               NoSeriesCode := "Prepayment No. Series";
@@ -300,7 +304,8 @@
                 TESTFIELD("Prepmt. Cr. Memo No. Series");
                 "Prepmt. Cr. Memo No." := NoSeriesMgt.GetNextNo("Prepmt. Cr. Memo No. Series","Posting Date",TRUE);
                 MODIFY;
-                // COMMIT;  => Fashion BEDAV LT 17.03.16
+                IF NOT SuppressCommit THEN
+                  COMMIT;
               END;
               DocNo := "Prepmt. Cr. Memo No.";
               NoSeriesCode := "Prepmt. Cr. Memo No. Series";
@@ -349,6 +354,8 @@
         END;
 
       TotalPrepmtInvLineBufLCY.IncrAmounts(PrepmtInvLineBuf);
+
+      OnAfterRoundAmounts(SalesHeader,PrepmtInvLineBuf,TotalPrepmtInvLineBuf,TotalPrepmtInvLineBufLCY);
     END;
 
     LOCAL PROCEDURE AmountToLCY@6(SalesHeader@1001 : Record 36;TotalAmt@1000 : Decimal;PrevTotalAmt@1002 : Decimal) : Decimal;
@@ -363,9 +370,9 @@
           PrevTotalAmt);
     END;
 
-    LOCAL PROCEDURE BuildInvLineBuffer@3(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;DocumentType@1005 : Option;VAR PrepmtInvBuf@1002 : Record 461;UpdateLines@1010 : Boolean);
+    LOCAL PROCEDURE BuildInvLineBuffer@3(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;DocumentType@1005 : Option;VAR PrepmtInvLineBuf@1002 : Record 461;UpdateLines@1010 : Boolean);
     VAR
-      PrepmtInvBuf2@1003 : Record 461;
+      PrepmtInvLineBuf2@1003 : Record 461;
       TotalPrepmtInvLineBuffer@1009 : Record 461;
       TotalPrepmtInvLineBufferDummy@1008 : Record 461;
       SalesSetup@1011 : Record 311;
@@ -373,8 +380,8 @@
       WITH SalesHeader DO BEGIN
         TempGlobalPrepmtInvLineBuf.RESET;
         TempGlobalPrepmtInvLineBuf.DELETEALL;
+        SalesSetup.GET;
         ApplyFilter(SalesHeader,DocumentType,SalesLine);
-        SalesLine.SETRANGE("System-Created Entry",FALSE);
         IF SalesLine.FIND('-') THEN
           REPEAT
             IF PrepmtAmount(SalesLine,DocumentType) <> 0 THEN BEGIN
@@ -383,26 +390,26 @@
               IF SalesLine."Unit Price" < 0 THEN
                 SalesLine.FIELDERROR("Unit Price",STRSUBSTNO(Text018,FIELDCAPTION("Prepayment %")));
 
-              FillInvLineBuffer(SalesHeader,SalesLine,PrepmtInvBuf2);
+              FillInvLineBuffer(SalesHeader,SalesLine,PrepmtInvLineBuf2);
               IF UpdateLines THEN
-                TempGlobalPrepmtInvLineBuf.CopyWithLineNo(PrepmtInvBuf2,SalesLine."Line No.");
-              PrepmtInvBuf.InsertInvLineBuffer(PrepmtInvBuf2);
+                TempGlobalPrepmtInvLineBuf.CopyWithLineNo(PrepmtInvLineBuf2,SalesLine."Line No.");
+              PrepmtInvLineBuf.InsertInvLineBuffer(PrepmtInvLineBuf2);
               IF SalesSetup."Invoice Rounding" THEN
-                RoundAmounts(SalesHeader,PrepmtInvBuf2,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferDummy);
+                RoundAmounts(SalesHeader,PrepmtInvLineBuf2,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferDummy);
             END;
           UNTIL SalesLine.NEXT = 0;
         IF SalesSetup."Invoice Rounding" THEN
           IF InsertInvoiceRounding(
-               SalesHeader,PrepmtInvBuf2,TotalPrepmtInvLineBuffer,SalesLine."Line No.")
+               SalesHeader,PrepmtInvLineBuf2,TotalPrepmtInvLineBuffer,SalesLine."Line No.")
           THEN
-            PrepmtInvBuf.InsertInvLineBuffer(PrepmtInvBuf2);
+            PrepmtInvLineBuf.InsertInvLineBuffer(PrepmtInvLineBuf2);
       END;
     END;
 
     [External]
-    PROCEDURE BuildInvLineBuffer2@19(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;DocumentType@1005 : 'Invoice,Credit Memo,Statistic';VAR PrepmtInvBuf@1002 : Record 461);
+    PROCEDURE BuildInvLineBuffer2@19(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;DocumentType@1005 : 'Invoice,Credit Memo,Statistic';VAR PrepmtInvLineBuf@1002 : Record 461);
     BEGIN
-      BuildInvLineBuffer(SalesHeader,SalesLine,DocumentType,PrepmtInvBuf,FALSE);
+      BuildInvLineBuffer(SalesHeader,SalesLine,DocumentType,PrepmtInvLineBuf,FALSE);
     END;
 
     LOCAL PROCEDURE AdjustInvLineBuffers@41(SalesHeader@1003 : Record 36;VAR PrepmtInvLineBuf@1002 : Record 461;VAR TotalPrepmtInvLineBuf@1001 : Record 461;DocumentType@1000 : 'Invoice,Credit Memo');
@@ -563,19 +570,15 @@
     END;
 
     [External]
-    PROCEDURE FillInvLineBuffer@4(SalesHeader@1001 : Record 36;SalesLine@1002 : Record 37;VAR PrepmtInvBuf@1000 : Record 461);
+    PROCEDURE FillInvLineBuffer@4(SalesHeader@1001 : Record 36;SalesLine@1002 : Record 37;VAR PrepmtInvLineBuf@1000 : Record 461);
     BEGIN
-      WITH PrepmtInvBuf DO BEGIN
+      WITH PrepmtInvLineBuf DO BEGIN
         INIT;
         "G/L Account No." := GetPrepmtAccNo(SalesLine."Gen. Bus. Posting Group",SalesLine."Gen. Prod. Posting Group");
 
         IF NOT SalesHeader."Compress Prepayment" THEN BEGIN
           "Line No." := SalesLine."Line No.";
           Description := SalesLine.Description;
-          // Fashion BEDAV SF 15.03.16...
-          "Source Document No." := SalesLine."Document No.";
-          "Source Document Line No." := SalesLine."Line No.";
-          // ...Fashion BEDAV SF 15.03.16
         END;
 
         CopyFromSalesLine(SalesLine);
@@ -587,16 +590,19 @@
 
         "VAT Amount" := SalesLine."Prepmt. Amt. Incl. VAT" - SalesLine."Prepayment Amount";
         "VAT Amount (ACY)" := SalesLine."Prepmt. Amt. Incl. VAT" - SalesLine."Prepayment Amount";
+        "VAT Base Before Pmt. Disc." := -SalesLine."Prepayment Amount";
       END;
+
+      OnAfterFillInvLineBuffer(PrepmtInvLineBuf,SalesLine);
     END;
 
-    LOCAL PROCEDURE InsertInvoiceRounding@25(SalesHeader@1002 : Record 36;VAR PrepmtInvBuf@1000 : Record 461;TotalPrepmtInvBuf@1001 : Record 461;PrevLineNo@1008 : Integer) : Boolean;
+    LOCAL PROCEDURE InsertInvoiceRounding@25(SalesHeader@1002 : Record 36;VAR PrepmtInvLineBuf@1000 : Record 461;TotalPrepmtInvLineBuf@1001 : Record 461;PrevLineNo@1008 : Integer) : Boolean;
     VAR
       SalesLine@1007 : Record 37;
     BEGIN
-      IF InitInvoiceRoundingLine(SalesHeader,TotalPrepmtInvBuf."Amount Incl. VAT",SalesLine) THEN BEGIN
+      IF InitInvoiceRoundingLine(SalesHeader,TotalPrepmtInvLineBuf."Amount Incl. VAT",SalesLine) THEN BEGIN
         CreateDimensions(SalesLine);
-        WITH PrepmtInvBuf DO BEGIN
+        WITH PrepmtInvLineBuf DO BEGIN
           INIT;
           "Line No." := PrevLineNo + 10000;
           "Invoice Rounding" := TRUE;
@@ -613,6 +619,7 @@
           "VAT Amount" := SalesLine."Amount Including VAT" - SalesLine."Line Amount";
           "VAT Amount (ACY)" := SalesLine."Amount Including VAT" - SalesLine."Line Amount";
         END;
+        OnAfterInsertInvoiceRounding(SalesHeader,PrepmtInvLineBuf,TotalPrepmtInvLineBuf,PrevLineNo);
         EXIT(TRUE);
       END;
     END;
@@ -813,6 +820,8 @@
             END;
           UNTIL NEXT = 0;
       END;
+
+      OnAfterUpdateVATOnLines(SalesHeader,SalesLine,VATAmountLine,DocumentType);
     END;
 
     [External]
@@ -859,32 +868,34 @@
       VATAmountLine.UpdateLines(
         NewAmount,Currency,SalesHeader."Currency Factor",SalesHeader."Prices Including VAT",
         SalesHeader."VAT Base Discount %",SalesHeader."Tax Area Code",SalesHeader."Tax Liable",SalesHeader."Posting Date");
+
+      OnAfterCalcVATAmountLines(SalesHeader,SalesLine,VATAmountLine,DocumentType);
     END;
 
     [External]
     PROCEDURE SumPrepmt@15(SalesHeader@1000 : Record 36;VAR SalesLine@1011 : Record 37;VAR VATAmountLine@1003 : Record 290;VAR TotalAmount@1001 : Decimal;VAR TotalVATAmount@1002 : Decimal;VAR VATAmountText@1004 : Text[30]);
     VAR
-      PrepmtInvBuf@1005 : TEMPORARY Record 461;
-      TotalPrepmtBuf@1007 : Record 461;
-      TotalPrepmtBufLCY@1008 : Record 461;
+      TempPrepmtInvLineBuf@1005 : TEMPORARY Record 461;
+      TotalPrepmtInvLineBuf@1007 : Record 461;
+      TotalPrepmtInvLineBufLCY@1008 : Record 461;
       DifVATPct@1009 : Boolean;
       PrevVATPct@1010 : Decimal;
     BEGIN
       CalcVATAmountLines(SalesHeader,SalesLine,VATAmountLine,2);
       UpdateVATOnLines(SalesHeader,SalesLine,VATAmountLine,2);
-      BuildInvLineBuffer(SalesHeader,SalesLine,2,PrepmtInvBuf,FALSE);
-      IF PrepmtInvBuf.FIND('-') THEN BEGIN
-        PrevVATPct := PrepmtInvBuf."VAT %";
+      BuildInvLineBuffer(SalesHeader,SalesLine,2,TempPrepmtInvLineBuf,FALSE);
+      IF TempPrepmtInvLineBuf.FIND('-') THEN BEGIN
+        PrevVATPct := TempPrepmtInvLineBuf."VAT %";
         REPEAT
-          RoundAmounts(SalesHeader,PrepmtInvBuf,TotalPrepmtBuf,TotalPrepmtBufLCY);
-          IF PrepmtInvBuf."VAT %" <> PrevVATPct THEN
+          RoundAmounts(SalesHeader,TempPrepmtInvLineBuf,TotalPrepmtInvLineBuf,TotalPrepmtInvLineBufLCY);
+          IF TempPrepmtInvLineBuf."VAT %" <> PrevVATPct THEN
             DifVATPct := TRUE;
-        UNTIL PrepmtInvBuf.NEXT = 0;
+        UNTIL TempPrepmtInvLineBuf.NEXT = 0;
       END;
 
-      TotalAmount := TotalPrepmtBuf.Amount;
-      TotalVATAmount := TotalPrepmtBuf."VAT Amount";
-      IF DifVATPct OR (PrepmtInvBuf."VAT %" = 0) THEN
+      TotalAmount := TotalPrepmtInvLineBuf.Amount;
+      TotalVATAmount := TotalPrepmtInvLineBuf."VAT Amount";
+      IF DifVATPct OR (TempPrepmtInvLineBuf."VAT %" = 0) THEN
         VATAmountText := Text014
       ELSE
         VATAmountText := STRSUBSTNO(Text015,PrevVATPct);
@@ -1047,17 +1058,15 @@
         Correction :=
           (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
 
-        OnBeforePostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer);
+        OnBeforePostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer,SuppressCommit);
         RunGenJnlPostLine(GenJnlLine);
-        OnAfterPostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer);
+        OnAfterPostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer,SuppressCommit);
       END;
     END;
 
     LOCAL PROCEDURE PostCustomerEntry@33(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1008 : Record 461;TotalPrepmtInvLineBufferLCY@1009 : Record 461;DocumentType@1010 : 'Invoice,Credit Memo';PostingDescription@1002 : Text[50];DocType@1003 : Option;DocNo@1004 : Code[20];ExtDocNo@1005 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1007 : Code[20];CalcPmtDisc@1011 : Boolean);
     VAR
       GenJnlLine@1001 : Record 81;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPTriggerMgt@5157802 : Codeunit 5158001;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -1076,13 +1085,10 @@
         "Profit (LCY)" := -TotalPrepmtInvLineBufferLCY.Amount;
 
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
-        // gbedv OPP -------------------------------------------------- BEGIN
-        OPPTriggerMgt.SalesPostPrePmt(SalesHeader,GenJnlLine);
-        // gbedv OPP -------------------------------------------------- END
 
-        OnBeforePostCustomerEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY);
+        OnBeforePostCustomerEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY,SuppressCommit);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
-        OnAfterPostCustomerEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY);
+        OnAfterPostCustomerEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY,SuppressCommit);
       END;
     END;
 
@@ -1122,9 +1128,9 @@
         "Applies-to Doc. Type" := DocType;
         "Applies-to Doc. No." := DocNo;
 
-        OnBeforePostBalancingEntry(GenJnlLine,CustLedgEntry,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY);
+        OnBeforePostBalancingEntry(GenJnlLine,CustLedgEntry,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY,SuppressCommit);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
-        OnAfterPostBalancingEntry(GenJnlLine,CustLedgEntry,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY);
+        OnAfterPostBalancingEntry(GenJnlLine,CustLedgEntry,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY,SuppressCommit);
       END;
     END;
 
@@ -1314,6 +1320,8 @@
             SalesCrMemoHeader.MODIFY;
           END;
       END;
+
+      OnAfterUpdatePostedSalesDocument(DocumentType,DocumentNo,SuppressCommit);
     END;
 
     LOCAL PROCEDURE InsertSalesInvHeader@11(VAR SalesInvHeader@1001 : Record 112;SalesHeader@1002 : Record 36;PostingDescription@1003 : Text[50];GenJnlLineDocNo@1004 : Code[20];SrcCode@1005 : Code[10];PostingNoSeriesCode@1000 : Code[20]);
@@ -1334,15 +1342,15 @@
         SalesInvHeader."Prepayment Invoice" := TRUE;
         SalesInvHeader."Prepayment Order No." := "No.";
         SalesInvHeader."No. Series" := PostingNoSeriesCode;
-        OnBeforeSalesInvHeaderInsert(SalesInvHeader,SalesHeader);
+        OnBeforeSalesInvHeaderInsert(SalesInvHeader,SalesHeader,SuppressCommit);
         SalesInvHeader.INSERT;
+        OnAfterSalesInvHeaderInsert(SalesInvHeader,SalesHeader,SuppressCommit);
       END;
     END;
 
     LOCAL PROCEDURE InsertSalesInvLine@18(SalesInvHeader@1001 : Record 112;LineNo@1004 : Integer;PrepmtInvLineBuffer@1000 : Record 461);
     VAR
       SalesInvLine@1002 : Record 113;
-      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesInvLine.INIT;
@@ -1376,8 +1384,9 @@
         SalesInvLine."VAT Calculation Type" := "VAT Calculation Type";
         SalesInvLine."VAT Base Amount" := "VAT Base Amount";
         SalesInvLine."VAT Identifier" := "VAT Identifier";
-        OnBeforeSalesInvLineInsert(SalesInvLine,SalesInvHeader,PrepmtInvLineBuffer);
+        OnBeforeSalesInvLineInsert(SalesInvLine,SalesInvHeader,PrepmtInvLineBuffer,SuppressCommit);
         SalesInvLine.INSERT;
+        OnAfterSalesInvLineInsert(SalesInvLine,SalesInvHeader,PrepmtInvLineBuffer,SuppressCommit);
       END;
     END;
 
@@ -1404,15 +1413,15 @@
         SalesCrMemoHeader."Prepayment Order No." := "No.";
         SalesCrMemoHeader.Correction := GLSetup."Mark Cr. Memos as Corrections";
         SalesCrMemoHeader."No. Series" := PostingNoSeriesCode;
-        OnBeforeSalesCrMemoHeaderInsert(SalesCrMemoHeader,SalesHeader);
+        OnBeforeSalesCrMemoHeaderInsert(SalesCrMemoHeader,SalesHeader,SuppressCommit);
         SalesCrMemoHeader.INSERT;
+        OnAfterSalesCrMemoHeaderInsert(SalesCrMemoHeader,SalesHeader,SuppressCommit);
       END;
     END;
 
     LOCAL PROCEDURE InsertSalesCrMemoLine@32(SalesCrMemoHeader@1001 : Record 114;LineNo@1002 : Integer;PrepmtInvLineBuffer@1003 : Record 461);
     VAR
       SalesCrMemoLine@1000 : Record 115;
-      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesCrMemoLine.INIT;
@@ -1446,8 +1455,9 @@
         SalesCrMemoLine."VAT Calculation Type" := "VAT Calculation Type";
         SalesCrMemoLine."VAT Base Amount" := "VAT Base Amount";
         SalesCrMemoLine."VAT Identifier" := "VAT Identifier";
-        OnBeforeSalesCrMemoLineInsert(SalesCrMemoLine,SalesCrMemoHeader,PrepmtInvLineBuffer);
+        OnBeforeSalesCrMemoLineInsert(SalesCrMemoLine,SalesCrMemoHeader,PrepmtInvLineBuffer,SuppressCommit);
         SalesCrMemoLine.INSERT;
+        OnAfterSalesCrMemoLineInsert(SalesCrMemoLine,SalesCrMemoHeader,PrepmtInvLineBuffer,SuppressCommit);
       END;
     END;
 
@@ -1461,86 +1471,138 @@
       EXIT(PaymentTerms."Calc. Pmt. Disc. on Cr. Memos");
     END;
 
+    [External]
+    PROCEDURE SetSuppressCommit@63(NewSuppressCommit@1000 : Boolean);
+    BEGIN
+      SuppressCommit := NewSuppressCommit;
+    END;
+
     [Integration]
-    LOCAL PROCEDURE OnAfterCheckPrepmtDoc@60(SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
+    LOCAL PROCEDURE OnAfterCalcVATAmountLines@75(SalesHeader@1003 : Record 36;VAR SalesLine@1002 : Record 37;VAR VATAmountLine@1001 : Record 290;DocumentType@1000 : 'Invoice,Credit Memo,Statistic');
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostPrepayments@56(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
+    LOCAL PROCEDURE OnAfterCheckPrepmtDoc@60(SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo';CommitIsSuppressed@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostBalancingEntry@58(VAR GenJnlLine@1010 : Record 81;CustLedgEntry@1000 : Record 21;TotalPrepmtInvLineBuffer@1009 : Record 461;TotalPrepmtInvLineBufferLCY@1008 : Record 461);
+    LOCAL PROCEDURE OnAfterFillInvLineBuffer@64(VAR PrepmtInvLineBuf@1000 : Record 461;SalesLine@1001 : Record 37);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostCustomerEntry@62(VAR GenJnlLine@1003 : Record 81;TotalPrepmtInvLineBuffer@1001 : Record 461;TotalPrepmtInvLineBufferLCY@1000 : Record 461);
+    LOCAL PROCEDURE OnAfterInsertInvoiceRounding@72(SalesHeader@1000 : Record 36;VAR PrepmtInvLineBuffer@1001 : Record 461;VAR TotalPrepmtInvLineBuf@1002 : Record 461;VAR PrevLineNo@1003 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostPrepmtInvLineBuffer@55(VAR GenJnlLine@1000 : Record 81;PrepmtInvLineBuffer@1001 : Record 461);
+    LOCAL PROCEDURE OnAfterPostPrepayments@56(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo';CommitIsSuppressed@1002 : Boolean;VAR SalesInvoiceHeader@1003 : Record 112;VAR SalesCrMemoHeader@1004 : Record 114);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostPrepayments@52(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
+    LOCAL PROCEDURE OnAfterPostBalancingEntry@58(VAR GenJnlLine@1010 : Record 81;CustLedgEntry@1000 : Record 21;TotalPrepmtInvLineBuffer@1009 : Record 461;TotalPrepmtInvLineBufferLCY@1008 : Record 461;CommitIsSuppressed@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesInvHeaderInsert@39(VAR SalesInvHeader@1000 : Record 112;SalesHeader@1001 : Record 36);
+    LOCAL PROCEDURE OnAfterPostCustomerEntry@62(VAR GenJnlLine@1003 : Record 81;TotalPrepmtInvLineBuffer@1001 : Record 461;TotalPrepmtInvLineBufferLCY@1000 : Record 461;CommitIsSuppressed@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesInvLineInsert@44(VAR SalesInvLine@1000 : Record 113;SalesInvHeader@1001 : Record 112;PrepmtInvLineBuffer@1002 : Record 461);
+    LOCAL PROCEDURE OnAfterPostPrepmtInvLineBuffer@55(VAR GenJnlLine@1000 : Record 81;PrepmtInvLineBuffer@1001 : Record 461;CommitIsSuppressed@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesCrMemoHeaderInsert@46(VAR SalesCrMemoHeader@1000 : Record 114;SalesHeader@1001 : Record 36);
+    LOCAL PROCEDURE OnAfterRoundAmounts@73(SalesHeader@1002 : Record 36;VAR PrepmtInvLineBuffer@1001 : Record 461;VAR TotalPrepmtInvLineBuf@1000 : Record 461;VAR TotalPrepmtInvLineBufLCY@1004 : Record 461);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesCrMemoLineInsert@45(VAR SalesCrMemoLine@1000 : Record 115;SalesCrMemoHeader@1001 : Record 114;PrepmtInvLineBuffer@1002 : Record 461);
+    LOCAL PROCEDURE OnAfterSalesInvHeaderInsert@67(VAR SalesInvoiceHeader@1000 : Record 112;SalesHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostBalancingEntry@57(VAR GenJnlLine@1010 : Record 81;CustLedgEntry@1000 : Record 21;TotalPrepmtInvLineBuffer@1009 : Record 461;TotalPrepmtInvLineBufferLCY@1008 : Record 461);
+    LOCAL PROCEDURE OnAfterSalesInvLineInsert@69(VAR SalesInvLine@1000 : Record 113;SalesInvHeader@1001 : Record 112;PrepmtInvLineBuffer@1002 : Record 461;CommitIsSuppressed@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostCustomerEntry@61(VAR GenJnlLine@1003 : Record 81;TotalPrepmtInvLineBuffer@1001 : Record 461;TotalPrepmtInvLineBufferLCY@1000 : Record 461);
+    LOCAL PROCEDURE OnAfterSalesCrMemoHeaderInsert@70(VAR SalesCrMemoHeader@1000 : Record 114;SalesHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostPrepmtInvLineBuffer@54(VAR GenJnlLine@1000 : Record 81;PrepmtInvLineBuffer@1001 : Record 461);
+    LOCAL PROCEDURE OnAfterSalesCrMemoLineInsert@71(VAR SalesCrMemoLine@1000 : Record 115;SalesCrMemoHeader@1001 : Record 114;PrepmtInvLineBuffer@1002 : Record 461;CommitIsSuppressed@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdatePostedSalesDocument@68(DocumentType@1000 : 'Invoice,Credit Memo';DocumentNo@1001 : Code[20];CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateVATOnLines@74(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR VATAmountLine@1002 : Record 290;DocumentType@1003 : 'Invoice,Credit Memo,Statistic');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInvoice@65(VAR SalesHeader@1000 : Record 36;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreditMemo@66(VAR SalesHeader@1001 : Record 36;VAR Handled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostPrepayments@52(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo';CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesInvHeaderInsert@39(VAR SalesInvHeader@1000 : Record 112;SalesHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesInvLineInsert@44(VAR SalesInvLine@1000 : Record 113;SalesInvHeader@1001 : Record 112;PrepmtInvLineBuffer@1002 : Record 461;CommitIsSuppressed@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesCrMemoHeaderInsert@46(VAR SalesCrMemoHeader@1000 : Record 114;SalesHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesCrMemoLineInsert@45(VAR SalesCrMemoLine@1000 : Record 115;SalesCrMemoHeader@1001 : Record 114;PrepmtInvLineBuffer@1002 : Record 461;CommitIsSuppressed@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostBalancingEntry@57(VAR GenJnlLine@1010 : Record 81;CustLedgEntry@1000 : Record 21;TotalPrepmtInvLineBuffer@1009 : Record 461;TotalPrepmtInvLineBufferLCY@1008 : Record 461;CommitIsSuppressed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostCustomerEntry@61(VAR GenJnlLine@1003 : Record 81;TotalPrepmtInvLineBuffer@1001 : Record 461;TotalPrepmtInvLineBufferLCY@1000 : Record 461;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostPrepmtInvLineBuffer@54(VAR GenJnlLine@1000 : Record 81;PrepmtInvLineBuffer@1001 : Record 461;CommitIsSuppressed@1002 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  14.04.11   OPplus Payment
-      -----------------------------------------------------
-
-      Fashion
-
-      BEDAV SF 15.03.16 + 16.03.16 Vorauszahlung
-      BEDAV LT 17.03.16 Commit auskommentiert
-    }
     END.
   }
 }

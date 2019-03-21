@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,13 +25,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Dimension an, mit der der Dimensionswertfilter verknüpft wird. Zum Auswählen von Dimensionscodes, die im Fenster "Dimensionen" eingerichtet werden, klicken Sie auf den Dropdownpfeil im Feld.;
                            ENU=Specifies the code for the dimension that the dimension value filter will be linked to. To select a dimension codes, which are set up in the Dimensions window, click the drop-down arrow in the field.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, mit dem der Dimensionswertfilter verknüpft wird. Zum Auswählen von Wertcodes, die im Fenster "Dimensionen" eingerichtet werden, klicken Sie auf den Dropdownpfeil im Feld.;
                            ENU=Specifies the code for the dimension value that the dimension value filter will be linked to. To select a value code, which are set up in the Dimensions window, choose the drop-down arrow in the field.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Code" }
 
   }

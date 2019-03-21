@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -58,15 +58,21 @@
                                   END;
                                 END;
 
-               OnPostDataItem=BEGIN
+               OnPostDataItem=VAR
+                                IsHandled@1000 : Boolean;
+                              BEGIN
                                 Window.CLOSE;
                                 COMMIT;
                                 IF PrintDoc <> PrintDoc::" " THEN
                                   IF TempIssuedFinChrgMemoHeader.FINDSET THEN
                                     REPEAT
                                       IssuedFinChrgMemoHeader := TempIssuedFinChrgMemoHeader;
-                                      IssuedFinChrgMemoHeader.SETRECFILTER;
-                                      IssuedFinChrgMemoHeader.PrintRecords(FALSE,PrintDoc = PrintDoc::Email,HideDialog);
+                                      IsHandled := FALSE;
+                                      OnBeforePrintRecords(IssuedFinChrgMemoHeader,IsHandled);
+                                      IF NOT IsHandled THEN BEGIN
+                                        IssuedFinChrgMemoHeader.SETRECFILTER;
+                                        IssuedFinChrgMemoHeader.PrintRecords(FALSE,PrintDoc = PrintDoc::Email,HideDialog);
+                                      END;
                                     UNTIL TempIssuedFinChrgMemoHeader.NEXT = 0;
                                 MARKEDONLY := TRUE;
                                 IF FIND('-') THEN
@@ -98,7 +104,7 @@
                              ENU=Print];
                   ToolTipML=[DEU=Gibt an, ob das Programm die Zinsrechnungen drucken soll, wenn sie registriert werden.;
                              ENU=Specifies if you want the program to print the finance charge memos when they are issued.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=PrintDoc }
 
       { 2   ;2   ;Field     ;
@@ -106,7 +112,7 @@
                              ENU=Replace Posting Date];
                   ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Zinsrechnungen durch das im Feld unten eingegebene Datum ersetzt werden soll.;
                              ENU=Specifies if you want to replace the finance charge memos' posting date with the date entered in the field below.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ReplacePostingDate }
 
       { 1   ;2   ;Field     ;
@@ -114,7 +120,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Buchungsdatum an. Wenn Sie das oben stehende Kontrollkästchen aktivieren, verwendet das Programm bei Ihren Buchungen dieses Datum auf allen Zinsrechnungen.;
                              ENU=Specifies the posting date. If you place a check mark in the check box above, the program will use this date on all finance charge memos when you post.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
@@ -123,7 +129,7 @@
                              ENU=Hide Email Dialog];
                   ToolTipML=[DEU=Gibt an, ob Sie das E-Mail-Dialogfeld ausblenden möchten.;
                              ENU=Specifies if you want to hide email dialog.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=HideDialog }
 
     }
@@ -152,6 +158,11 @@
       ReplacePostingDate@1015 : Boolean;
       PrintDoc@1016 : ' ,Print,Email';
       HideDialog@1017 : Boolean;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintRecords@1(VAR IssuedFinChargeMemoHeader@1000 : Record 304;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
 
     BEGIN
     END.

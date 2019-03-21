@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,7 @@
     SourceTable=Table5507;
     DelayedInsert=Yes;
     PageType=API;
+    ChangeTrackingAllowed=Yes;
     EntitySetName=salesCreditMemos;
     EntityName=salesCreditMemo;
     OnOpenPage=BEGIN
@@ -81,6 +82,7 @@
                            ENU=id];
                 ApplicationArea=#All;
                 SourceExpr=Id;
+                Editable=FALSE;
                 OnValidate=BEGIN
                              RegisterFieldSet(FIELDNO(Id));
                            END;
@@ -93,6 +95,7 @@
                            ENU=number];
                 ApplicationArea=#All;
                 SourceExpr="No.";
+                Editable=FALSE;
                 OnValidate=BEGIN
                              RegisterFieldSet(FIELDNO("No."));
                            END;
@@ -323,34 +326,6 @@
                            END;
                             }
 
-    { 5   ;2   ;Field     ;
-                Name=paymentTerms;
-                CaptionML=[@@@={Locked};
-                           DEU=paymentTerms;
-                           ENU=paymentTerms];
-                ApplicationArea=#All;
-                SourceExpr="Payment Terms Code";
-                OnValidate=BEGIN
-                             IF PaymentTerms.Code <> '' THEN BEGIN
-                               IF PaymentTerms.Code <> "Payment Terms Code" THEN
-                                 ERROR(PaymentTermsValuesDontMatchErr);
-                               EXIT;
-                             END;
-
-                             IF "Payment Terms Code" = '' THEN
-                               "Payment Terms Id" := BlankGUID
-                             ELSE BEGIN
-                               IF NOT PaymentTerms.GET("Payment Terms Code") THEN
-                                 ERROR(PaymentTermsCodeDoesNotMatchAPaymentTermsErr);
-
-                               "Payment Terms Id" := PaymentTerms.Id;
-                             END;
-
-                             RegisterFieldSet(FIELDNO("Payment Terms Id"));
-                             RegisterFieldSet(FIELDNO("Payment Terms Code"));
-                           END;
-                            }
-
     { 3   ;2   ;Field     ;
                 Name=salesperson;
                 CaptionML=[@@@={Locked};
@@ -386,6 +361,18 @@
                 PagePartID=Page5508;
                 EntitySetName=salesCreditMemoLines;
                 EntityName=salesCreditMemoLine;
+                PartType=Page }
+
+    { 5   ;2   ;Part      ;
+                Name=pdfDocument;
+                CaptionML=[@@@={Locked};
+                           DEU=PDF Document;
+                           ENU=PDF Document];
+                ApplicationArea=#All;
+                SubPageLink=Document Id=FIELD(Id);
+                PagePartID=Page5529;
+                EntitySetName=pdfDocument;
+                EntityName=pdfDocument;
                 PartType=Page }
 
     { 11  ;2   ;Field     ;
@@ -550,9 +537,7 @@
       CurrencyValuesDontMatchErr@1017 : TextConst '@@@={Locked};DEU=The currency values do not match to a specific Currency.;ENU=The currency values do not match to a specific Currency.';
       CurrencyIdDoesNotMatchACurrencyErr@1016 : TextConst '@@@={Locked};DEU=The "currencyId" does not match to a Currency.;ENU=The "currencyId" does not match to a Currency.';
       CurrencyCodeDoesNotMatchACurrencyErr@1015 : TextConst '@@@={Locked};DEU=The "currencyCode" does not match to a Currency.;ENU=The "currencyCode" does not match to a Currency.';
-      PaymentTermsValuesDontMatchErr@1014 : TextConst '@@@={Locked};DEU=The payment terms values do not match to a specific Payment Terms.;ENU=The payment terms values do not match to a specific Payment Terms.';
       PaymentTermsIdDoesNotMatchAPaymentTermsErr@1013 : TextConst '@@@={Locked};DEU=The "paymentTermsId" does not match to a Payment Terms.;ENU=The "paymentTermsId" does not match to a Payment Terms.';
-      PaymentTermsCodeDoesNotMatchAPaymentTermsErr@1010 : TextConst '@@@={Locked};DEU=The "paymentTermsCode" does not match to a Payment Terms.;ENU=The "paymentTermsCode" does not match to a Payment Terms.';
       BlankGUID@1020 : GUID;
       DocumentDateSet@1032 : Boolean;
       DocumentDateVar@1031 : Date;

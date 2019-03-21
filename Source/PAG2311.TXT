@@ -2,21 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Rechnungszeile;
                ENU=Invoice Line];
     SaveValues=Yes;
+    DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table37;
     DelayedInsert=Yes;
     PageType=ListPart;
     AutoSplitKey=Yes;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     OnInit=VAR
              O365SalesInitialSetup@1000 : Record 2110;
            BEGIN
@@ -60,9 +63,29 @@
     ActionList=ACTIONS
     {
       { 4       ;    ;ActionContainer;
-                      CaptionML=[DEU=Neu;
-                                 ENU=New];
                       ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=OpenPrice;
+                      CaptionML=[DEU=Preis anzeigen;
+                                 ENU=View Price];
+                      ToolTipML=[DEU=Öffnet die Preiskarte.;
+                                 ENU=Opens the price card.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 Item@1000 : Record 27;
+                               BEGIN
+                                 IF "No." = '' THEN
+                                   EXIT;
+                                 IF Item.GET("No.") THEN
+                                   PAGE.RUNMODAL(PAGE::"BC O365 Item Card",Item);
+                               END;
+                                }
       { 15      ;1   ;Action    ;
                       Name=DeleteLine;
                       CaptionML=[DEU=Zeile löschen;
@@ -71,7 +94,10 @@
                                  ENU=Delete the selected line.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
-                      Image=Invoicing-Delete;
+                      PromotedIsBig=Yes;
+                      Image=DeleteRow;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  IF "No." = '' THEN
@@ -112,10 +138,7 @@
                 SourceExpr=Description;
                 LookupPageID=BC O365 Item List;
                 OnValidate=BEGIN
-                             IF IsLookupRequested THEN
-                               IF NOT O365SalesInvoiceMgmt.LookupDescription(Rec,Description,DescriptionSelected) THEN
-                                 ERROR('');
-
+                             O365SalesInvoiceMgmt.ValidateItemDescription(Rec,DescriptionSelected);
                              RedistributeTotalsOnAfterValidate;
                              DescriptionSelected := Description <> '';
                            END;
@@ -148,6 +171,7 @@
                 SourceExpr="Unit Price";
                 Enabled=DescriptionSelected;
                 OnValidate=BEGIN
+                             O365SalesInvoiceMgmt.ValidateItemPrice(Rec);
                              RedistributeTotalsOnAfterValidate;
                            END;
                             }
@@ -160,33 +184,14 @@
                            ENU=Specifies the sales unit of measure for this product or service.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Unit of Measure";
-                LookupPageID=O365 Units of Measure;
-                OnValidate=VAR
-                             TempUnitOfMeasure@1000 : TEMPORARY Record 204;
-                             Item@1001 : Record 27;
-                           BEGIN
-                             IF "No." = '' THEN
-                               "Unit of Measure" := '';
+                Enabled=DescriptionSelected;
+                LookupPageID=O365 Units of Measure List;
+                OnValidate=BEGIN
                              IF "Unit of Measure" = '' THEN
                                "Unit of Measure" := xRec."Unit of Measure";
                              IF "Unit of Measure" = xRec."Unit of Measure" THEN
                                EXIT;
-
-                             TempUnitOfMeasure.CreateListInCurrentLangauage(TempUnitOfMeasure);
-                             TempUnitOfMeasure.SETFILTER(Description,'@*' + "Unit of Measure" + '*');
-                             IF NOT TempUnitOfMeasure.FINDFIRST THEN
-                               ERROR(UomNotExistErr,"Unit of Measure");
-                             "Unit of Measure" := TempUnitOfMeasure.Description;
-                             IF "Unit of Measure Code" = TempUnitOfMeasure.Code THEN
-                               EXIT;
-                             IF Item.WRITEPERMISSION THEN
-                               IF Item.GET("No.") THEN BEGIN
-                                 IF Item."Base Unit of Measure" <> TempUnitOfMeasure.Code THEN BEGIN
-                                   Item.VALIDATE("Base Unit of Measure",TempUnitOfMeasure.Code);
-                                   Item.MODIFY;
-                                 END;
-                                 VALIDATE("Unit of Measure Code",TempUnitOfMeasure.Code);
-                               END;
+                             O365SalesInvoiceMgmt.ValidateItemUnitOfMeasure(Rec);
                            END;
                             }
 
@@ -223,6 +228,7 @@
                            IF PAGE.RUNMODAL(PAGE::"O365 VAT Product Posting Gr.",VATProductPostingGroup) = ACTION::LookupOK THEN BEGIN
                              VALIDATE("VAT Prod. Posting Group",VATProductPostingGroup.Code);
                              VATProductPostingGroupDescription := VATProductPostingGroup.Description;
+                             O365SalesInvoiceMgmt.ValidateVATRate(Rec);
                              RedistributeTotalsOnAfterValidate;
                            END;
                          END;
@@ -231,7 +237,12 @@
 
     { 2   ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Line Amount" }
+                SourceExpr="Line Amount";
+                Enabled=DescriptionSelected;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+                            }
 
   }
   CODE
@@ -253,7 +264,6 @@
       DescriptionSelected@1010 : Boolean;
       DeleteQst@1013 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
       IsUsingVAT@1017 : Boolean;
-      UomNotExistErr@1009 : TextConst '@@@=%1 is the text that the user entered.;DEU=Es gibt keine Einheit, die %1 entspricht. Erstellen Sie sie, oder wählen Sie eine vorhandene Einheit aus.;ENU=There is no unit that matches %1. Either create it or select an existing unit.';
 
     LOCAL PROCEDURE CalculateTotals@6();
     BEGIN

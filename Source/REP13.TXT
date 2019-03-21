@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=MwSt.-Journal;
                ENU=VAT Register];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLRegFilter := "G/L Register".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -170,7 +172,7 @@
                              ENU=Show Amounts in Add. Reporting Currency];
                   ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
                              ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
 

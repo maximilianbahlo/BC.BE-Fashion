@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,16 @@
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Return Receipt Header".FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(20,"Return Receipt Header"."No.",0,0,DATABASE::Customer,
+                           "Return Receipt Header"."Bill-to Customer No.","Return Receipt Header"."Salesperson Code",
+                           "Return Receipt Header"."Campaign No.","Return Receipt Header"."Posting Description",'');
+                       UNTIL "Return Receipt Header".NEXT = 0;
+                 END;
 
   }
   DATASET
@@ -38,12 +48,6 @@
                                   FormatDocumentFields("Return Receipt Header");
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      SegManagement.LogDocument(
-                                        20,"No.",0,0,DATABASE::Customer,"Bill-to Customer No.","Salesperson Code",
-                                        "Campaign No.","Posting Description",'');
                                 END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -70,7 +74,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Return Receipt - Printed","Return Receipt Header");
                               END;
                                }
@@ -530,6 +534,13 @@
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(20) <> '';
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE FormatAddressFields@3(ReturnReceiptHeader@1000 : Record 6660);

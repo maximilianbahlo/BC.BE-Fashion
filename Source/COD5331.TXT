@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -73,22 +73,34 @@
 
     [External]
     PROCEDURE RemoveCoupling@1(RecordID@1000 : RecordID);
+    VAR
+      TempCRMIntegrationRecord@1001 : TEMPORARY Record 5331;
+    BEGIN
+      RemoveCouplingWithTracking(RecordID,TempCRMIntegrationRecord);
+    END;
+
+    [External]
+    PROCEDURE RemoveCouplingWithTracking@5(RecordID@1000 : RecordID;VAR TempCRMIntegrationRecord@1001 : TEMPORARY Record 5331);
     BEGIN
       CASE RecordID.TABLENO OF
         DATABASE::Customer:
-          RemoveCoupledContactsForCustomer(RecordID);
+          RemoveCoupledContactsForCustomer(RecordID,TempCRMIntegrationRecord);
       END;
-      RemoveSingleCoupling(RecordID);
+      RemoveSingleCoupling(RecordID,TempCRMIntegrationRecord);
     END;
 
-    LOCAL PROCEDURE RemoveSingleCoupling@6(RecordID@1000 : RecordID);
+    LOCAL PROCEDURE RemoveSingleCoupling@6(RecordID@1000 : RecordID;VAR TempCRMIntegrationRecord@1002 : TEMPORARY Record 5331);
     VAR
       CRMIntegrationRecord@1001 : Record 5331;
     BEGIN
       CRMIntegrationRecord.RemoveCouplingToRecord(RecordID);
+
+      TempCRMIntegrationRecord := CRMIntegrationRecord;
+      TempCRMIntegrationRecord.Skipped := FALSE;
+      IF TempCRMIntegrationRecord.INSERT THEN;
     END;
 
-    LOCAL PROCEDURE RemoveCoupledContactsForCustomer@3(RecordID@1000 : RecordID);
+    LOCAL PROCEDURE RemoveCoupledContactsForCustomer@3(RecordID@1000 : RecordID;VAR TempCRMIntegrationRecord@1004 : TEMPORARY Record 5331);
     VAR
       Contact@1001 : Record 5050;
       ContBusRel@1002 : Record 5054;
@@ -130,7 +142,7 @@
               IF CONFIRM(STRSUBSTNO(RemoveCoupledContactsUnderCustomerQst,TempContact.COUNT,CRMProductName.FULL)) THEN BEGIN
                 TempContact.FINDSET;
                 REPEAT
-                  RemoveSingleCoupling(TempContact.RECORDID);
+                  RemoveSingleCoupling(TempContact.RECORDID,TempCRMIntegrationRecord);
                 UNTIL TempContact.NEXT = 0;
               END;
           END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -37,7 +37,13 @@
       Continue@1004 : Boolean;
       NoOfRecords@1006 : Integer;
       i@1007 : Integer;
+      IsHandled@1008 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeActivateCampaign(Campaign,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SalesPrice.SETCURRENTKEY("Sales Type","Sales Code");
       SalesPrice.SETRANGE("Sales Type",SalesPrice."Sales Type"::Campaign);
       SalesPrice.SETRANGE("Sales Code",Campaign."No.");
@@ -261,6 +267,11 @@
       CampaignTargetGr."No." := No;
       CampaignTargetGr."Campaign No." := CampaignNo;
       IF CampaignTargetGr.INSERT THEN;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeActivateCampaign@10(VAR Campaign@1000 : Record 5071;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

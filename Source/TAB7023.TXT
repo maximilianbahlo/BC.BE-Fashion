@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -219,6 +219,7 @@
         "Allow Invoice Disc." := SalesPrice."Allow Invoice Disc.";
         "VAT Bus. Posting Gr. (Price)" := SalesPrice."VAT Bus. Posting Gr. (Price)";
         PriceAlreadyExists := SalesPrice."Starting Date" = "Starting Date";
+        OnAfterCalcCurrentPriceFound(Rec,SalesPrice);
       END ELSE BEGIN
         "Current Unit Price" := 0;
         PriceAlreadyExists := FALSE;
@@ -246,6 +247,11 @@
           IF Campaign.GET("Sales Code") THEN
             "Sales Description" := Campaign.Description;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcCurrentPriceFound@2(VAR SalesPriceWorksheet@1000 : Record 7023;SalesPrice@1001 : Record 7002);
+    BEGIN
     END;
 
     BEGIN

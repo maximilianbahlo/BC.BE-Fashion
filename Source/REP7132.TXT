@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
                                  WHERE(Number=CONST(1));
                OnAfterGetRecord=VAR
                                   Window@1000 : Dialog;
+                                  ClientFileName@1005 : Text;
                                   RecNo@1001 : Integer;
                                   TotalRecNo@1002 : Integer;
                                   RowNo@1003 : Integer;
@@ -31,6 +32,7 @@
                                       ServerFileName := FileMgt.UploadFile(Text002,ExcelFileExtensionTok);
                                     IF ServerFileName = '' THEN
                                       EXIT;
+                                    ClientFileName := FileMgt.GetFileName(ServerFileName);
                                     SheetName := TempExcelBuffer.SelectSheetsName(ServerFileName);
                                     IF SheetName = '' THEN
                                       EXIT;
@@ -47,7 +49,7 @@
                                   GLSetup.GET;
 
                                   IF DateFilter = '' THEN
-                                    ERROR(STRSUBSTNO(Text010,Text003));
+                                    ERROR(Text010,Text003);
 
                                   IF FindLine('-') THEN
                                     REPEAT
@@ -176,7 +178,7 @@
                                     TempExcelBuffer.WriteSheet('',COMPANYNAME,USERID);
                                     TempExcelBuffer.CloseBook;
                                     IF NOT TestMode THEN
-                                      TempExcelBuffer.DownloadAndOpenExcel;
+                                      TempExcelBuffer.OpenExcelWithName(ClientFileName);
                                   END ELSE BEGIN
                                     TempExcelBuffer.CreateBook(ServerFileName,TempExcelBuffer.GetExcelReference(10));
                                     TempExcelBuffer.WriteSheet(
@@ -186,8 +188,6 @@
                                     IF NOT TestMode THEN
                                       TempExcelBuffer.OpenExcel;
                                   END;
-                                  IF NOT TestMode THEN
-                                    TempExcelBuffer.GiveUserControl;
                                 END;
                                  }
 

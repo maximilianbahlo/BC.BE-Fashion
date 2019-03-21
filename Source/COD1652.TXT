@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -124,8 +124,8 @@
         SetNodeValue(ManifestText,GetImageUrl(BrandingFolderTxt + 'Dyn365_64x.png'),NodeType::IconUrl,0);
         SetNodeValue(ManifestText,GetImageUrl(BrandingFolderTxt + 'Dyn365_80x.png'),NodeType::HighResolutionIconUrl,0);
       END ELSE BEGIN
-        SetNodeValue(ManifestText,GetImageUrl('OfficeAddinLogo.png'),NodeType::IconUrl,0);
-        SetNodeValue(ManifestText,GetImageUrl('OfficeAddinLogoHigh.png'),NodeType::HighResolutionIconUrl,0);
+        SetNodeValue(ManifestText,GetImageUrl('Dyn365_64x.png'),NodeType::IconUrl,0);
+        SetNodeValue(ManifestText,GetImageUrl('Dyn365_80x.png'),NodeType::HighResolutionIconUrl,0);
       END;
     END;
 
@@ -138,6 +138,7 @@
       // Need to explicitly add the default namespace to a namespace
       XMLNamespaceManager.AddNamespace('x',XMLNamespaceManager.DefaultNamespace);
       XMLNamespaceManager.AddNamespace('vOverrides','http://schemas.microsoft.com/office/mailappversionoverrides');
+      XMLNamespaceManager.AddNamespace('vOverrides11','http://schemas.microsoft.com/office/mailappversionoverrides/1.1');
     END;
 
     PROCEDURE SetNodeValue@1019(VAR ManifestText@1000 : Text;Value@1009 : Variant;Node@1008 : Option;FormType@1007 : 'ItemRead,ItemEdit');
@@ -229,44 +230,34 @@
             XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
           END;
         ELSE
-          ERROR(STRSUBSTNO(UnsupportedNodeTypeErr,Node));
+          ERROR(UnsupportedNodeTypeErr,Node);
       END;
 
       ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
-    [Internal]
     PROCEDURE SetNodeResource@1008(VAR ManifestText@1000 : Text;Id@1001 : Text[32];Value@1009 : Text;Type@1007 : 'Image,Url,ShortString,LongString');
     VAR
       XMLDomManagement@1006 : Codeunit 6224;
       XMLRootNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLFoundNodes@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       XMLNamespaceMgr@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
-      NodeLocation@1008 : Text;
+      NewValue@1010 : Text;
     BEGIN
       XMLDomManagement.LoadXMLNodeFromText(ManifestText,XMLRootNode);
       GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
-      NodeLocation := 'vOverrides:VersionOverrides/x:Resources/%1[@id="%2"]';
-      CASE Type OF
-        Type::Image:
-          BEGIN
-            NodeLocation := STRSUBSTNO(NodeLocation,'bt:Images/bt:Image',Id);
-            Value := GetImageUrl(Value);
-          END;
-        Type::Url:
-          NodeLocation := STRSUBSTNO(NodeLocation,'bt:Urls/bt:Url',Id);
-        Type::ShortString:
-          NodeLocation := STRSUBSTNO(NodeLocation,'bt:ShortStrings/bt:String',Id);
-        Type::LongString:
-          NodeLocation := STRSUBSTNO(NodeLocation,'bt:LongStrings/bt:String',Id);
-        ELSE
-          ERROR(STRSUBSTNO(UnsupportedNodeTypeErr,Type));
-      END;
+      NewValue := Value;
+      IF SetNodeLocationValue(
+           'vOverrides:VersionOverrides/x:Resources/%1[@id="%2"]',Id,NewValue,Type,XMLFoundNodes,XMLRootNode,XMLNamespaceMgr)
+      THEN
+        XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := NewValue;
+      NewValue := Value;
+      IF SetNodeLocationValue(
+           'vOverrides:VersionOverrides/vOverrides11:VersionOverrides/x:Resources/%1[@id="%2"]',Id,NewValue,Type,XMLFoundNodes,
+           XMLRootNode,XMLNamespaceMgr)
+      THEN
+        XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := NewValue;
 
-      IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,NodeLocation,XMLNamespaceMgr,XMLFoundNodes) THEN
-        EXIT; // Don't throw error in the case of a customized manifest that doesn't include the proper namespace naming convention.
-
-      XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := Value;
       ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
@@ -283,18 +274,19 @@
       ManifestInStream.READ(ManifestText);
     END;
 
-    [Internal]
     PROCEDURE RemovePrefix@1017(VAR ManifestText@1000 : Text);
     VAR
       InnerText@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
     BEGIN
       InnerText := ManifestText;
+      InnerText := InnerText.Replace('vOverrides11:','');
+      InnerText := InnerText.Replace(':vOverrides11','');
       InnerText := InnerText.Replace('vOverrides:','');
       InnerText := InnerText.Replace(':vOverrides','');
+
       ManifestText := InnerText;
     END;
 
-    [Internal]
     PROCEDURE RemoveAddInTriggersFromManifest@1044(VAR ManifestText@1001 : Text);
     VAR
       XMLDomManagement@1008 : Codeunit 6224;
@@ -318,7 +310,6 @@
       ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
-    [Internal]
     PROCEDURE SetSourceLocationNodes@1018(VAR ManifestText@1001 : Text;URL@1000 : Text;FormType@1002 : 'ItemRead,ItemEdit');
     BEGIN
       SetNodeValue(ManifestText,URL,NodeType::DesktopSourceLoc,FormType);
@@ -346,7 +337,6 @@
         BaseURL := BaseURL + '&Version=' + Version;
     END;
 
-    [Internal]
     PROCEDURE AddRegExRuleNode@1046(VAR ManifestText@1002 : Text;RegExName@1000 : Text;RegExText@1001 : Text);
     VAR
       XMLDomManagement@1010 : Codeunit 6224;
@@ -375,7 +365,6 @@
       ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
-    [Internal]
     PROCEDURE GetImageUrl@1013(ImageName@1001 : Text) : Text;
     VAR
       BaseUrl@1000 : Text;
@@ -387,7 +376,6 @@
       EXIT(STRSUBSTNO('%1/Resources/Images/%2',BaseUrl,ImageName));
     END;
 
-    [Internal]
     PROCEDURE GetAppID@1036(ManifestText@1005 : Text) : Text;
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -396,7 +384,6 @@
       EXIT(XMLFoundNodes.Item(0).InnerText)
     END;
 
-    [Internal]
     PROCEDURE GetAppName@1039(ManifestText@1005 : Text) : Text[50];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -405,7 +392,6 @@
       EXIT(XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value)
     END;
 
-    [Internal]
     PROCEDURE GetAppDescription@1040(ManifestText@1005 : Text) : Text[250];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -414,7 +400,6 @@
       EXIT(XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value)
     END;
 
-    [Internal]
     PROCEDURE GetAppVersion@1003(ManifestText@1005 : Text) : Text[20];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -442,7 +427,33 @@
     BEGIN
       WebClientUrl := ConstructURL('','','');
       IF (NOT TestMode) AND (LOWERCASE(COPYSTR(WebClientUrl,1,5)) <> 'https') THEN
-        ERROR(STRSUBSTNO(WebClientHttpsErr,PRODUCTNAME.SHORT));
+        ERROR(WebClientHttpsErr,PRODUCTNAME.SHORT);
+    END;
+
+    LOCAL PROCEDURE SetNodeLocationValue@2(NodeLocation@1000 : Text;Id@1007 : Text[32];VAR Value@1002 : Text;Type@1003 : 'Image,Url,ShortString,LongString';VAR FoundXMLNodeList@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";VAR XMLRootNode@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";XMLNamespaceMgr@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager") : Boolean;
+    VAR
+      XMLDomManagement@1006 : Codeunit 6224;
+    BEGIN
+      CASE Type OF
+        Type::Image:
+          BEGIN
+            NodeLocation := STRSUBSTNO(NodeLocation,'bt:Images/bt:Image',Id);
+            Value := GetImageUrl(Value);
+          END;
+        Type::Url:
+          NodeLocation := STRSUBSTNO(NodeLocation,'bt:Urls/bt:Url',Id);
+        Type::ShortString:
+          NodeLocation := STRSUBSTNO(NodeLocation,'bt:ShortStrings/bt:String',Id);
+        Type::LongString:
+          NodeLocation := STRSUBSTNO(NodeLocation,'bt:LongStrings/bt:String',Id);
+        ELSE
+          ERROR(UnsupportedNodeTypeErr,Type);
+      END;
+
+      IF XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,NodeLocation,XMLNamespaceMgr,FoundXMLNodeList) THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
     END;
 
     [External]

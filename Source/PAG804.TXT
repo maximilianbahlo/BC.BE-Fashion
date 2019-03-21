@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -98,7 +98,7 @@
                 ExtendedDatatype=URL;
                 ToolTipML=[DEU=Gibt einen Kommentar an. Das Feld ist optional. Sie können bis zu 30 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
                            ENU=Specifies a comment. The field is optional, and you can enter a maximum of 30 characters, both numbers and letters.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

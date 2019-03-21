@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,FN11.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -141,7 +141,7 @@
                       CalcQtyToPutAway(FALSE,FALSE);
                     END;
                   END;
-                UNTIL (BinContent.NEXT(-1) = 0) OR EverythingHandled
+                UNTIL NOT NextBinContent;
             END ELSE BEGIN
               // Calc Availability per Bin
               IF FindBin("Location Code",WarehouseClassCode) THEN
@@ -173,8 +173,8 @@
                     END ELSE
                       CalcQtyToPutAway(FALSE,TRUE);
                   END;
-                UNTIL (Bin.NEXT(-1) = 0) OR EverythingHandled
-            END
+                UNTIL NOT NextBin;
+            END;
           UNTIL (PutAwayTemplLine.NEXT = 0) OR EverythingHandled;
         END ELSE BEGIN
           CLEAR(Bin);
@@ -334,19 +334,7 @@
         WhseActivLine."Lot No." := "Lot No.";
         WhseActivLine."Warranty Date" := "Warranty Date";
         WhseActivLine."Expiration Date" := "Expiration Date";
-
-        //beterna MTH 31.05.18...
-        WhseActivLine."Item No. 2" := "Item No. 2";
-        WhseActivLine.Colour := Colour;
-        WhseActivLine."Size Run" := "Size Run";
-        WhseActivLine.Size := Size;
-        WhseActivLine."EAN-Code" := "EAN-Code";
-        WhseActivLine."Create from user" := USERID;
-        WhseActivLine."Create Date" := WORKDATE;
-        WhseActivLine."Create Time" := TIME;
-        WhseActivLine."Process Type" := WhseActivLine."Process Type"::Stacking;
-        //...beterna MTH 31.05.18
-
+        OnBeforeWhseActivLineInsert(WhseActivLine,PostedWhseRcptLine);
         WhseActivLine.INSERT;
         OnAfterWhseActivLineInsert(WhseActivLine);
       END;
@@ -393,6 +381,9 @@
     END;
 
     LOCAL PROCEDURE FindBinContent@16(LocationCode@1003 : Code[10];ItemNo@1000 : Code[20];VariantCode@1002 : Code[10];WarehouseClassCode@1001 : Code[10]) : Boolean;
+    VAR
+      BinContentFound@1004 : Boolean;
+      IsHandled@1005 : Boolean;
     BEGIN
       WITH BinContent DO BEGIN
         RESET;
@@ -414,16 +405,20 @@
         END;
         IF PutAwayTemplLine."Find Unit of Measure Match" THEN
           SETRANGE("Unit of Measure Code",PutAwayItemUOM.Code);
-        IF FIND('+') THEN
-          EXIT(TRUE);
+        IsHandled := FALSE;
+        OnFindBinContent(PostedWhseRcptLine,PutAwayTemplLine,BinContent,BinContentFound,IsHandled);
+        IF NOT IsHandled THEN
+          BinContentFound := FIND('+');
 
-        EXIT(FALSE)
+        EXIT(BinContentFound);
       END
     END;
 
     LOCAL PROCEDURE FindBin@17(LocationCode@1001 : Code[10];WarehouseClassCode@1000 : Code[10]) : Boolean;
     VAR
       WhseActivLine@1002 : Record 5767;
+      BinFound@1003 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
       WITH Bin DO BEGIN
         RESET;
@@ -436,6 +431,11 @@
         SETRANGE("Cross-Dock Bin",FALSE);
         IF PutAwayTemplLine."Find Empty Bin" THEN
           SETRANGE(Empty,TRUE);
+        IsHandled := FALSE;
+        OnFindBin(PostedWhseRcptLine,PutAwayTemplLine,Bin,BinFound,IsHandled);
+        IF IsHandled THEN
+          EXIT(BinFound);
+
         IF FIND('+') THEN BEGIN
           IF NOT (PutAwayTemplLine."Find Empty Bin" OR PutAwayTemplLine."Find Floating Bin") THEN
             EXIT(TRUE);
@@ -845,17 +845,69 @@
       EXIT(Value2);
     END;
 
+    LOCAL PROCEDURE NextBin@29() : Boolean;
+    VAR
+      BinFound@1001 : Boolean;
+      IsHandled@1000 : Boolean;
+    BEGIN
+      IF EverythingHandled THEN
+        EXIT(FALSE);
+
+      IsHandled := FALSE;
+      OnNextBin(PostedWhseRcptLine,PutAwayTemplLine,Bin,BinFound,IsHandled);
+      IF NOT IsHandled THEN
+        BinFound := Bin.NEXT(-1) <> 0;
+
+      EXIT(BinFound);
+    END;
+
+    LOCAL PROCEDURE NextBinContent@30() : Boolean;
+    VAR
+      BinContentFound@1001 : Boolean;
+      IsHandled@1000 : Boolean;
+    BEGIN
+      IF EverythingHandled THEN
+        EXIT(FALSE);
+
+      IsHandled := FALSE;
+      OnNextBinContent(PostedWhseRcptLine,PutAwayTemplLine,BinContent,BinContentFound,IsHandled);
+      IF NOT IsHandled THEN
+        BinContentFound := BinContent.NEXT(-1) <> 0;
+
+      EXIT(BinContentFound);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterWhseActivLineInsert@25(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseActivLineInsert@28(VAR WarehouseActivityLine@1000 : Record 5767;PostedWhseRcptLine@1001 : Record 7319);
     BEGIN
-    {
-      Fashion
+    END;
 
-      beterna MTH 31.05.18 Füllen Fashion-Felder
-    }
+    [Integration]
+    LOCAL PROCEDURE OnFindBin@43(PostedWhseReceiptLine@1004 : Record 7319;PutAwayTemplateLine@1003 : Record 7308;VAR Bin@1002 : Record 7354;VAR BinFound@1001 : Boolean;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindBinContent@41(PostedWhseReceiptLine@1004 : Record 7319;PutAwayTemplateLine@1003 : Record 7308;VAR BinContent@1002 : Record 7302;VAR BinContentFound@1001 : Boolean;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnNextBin@35(PostedWhseReceiptLine@1004 : Record 7319;PutAwayTemplateLine@1003 : Record 7308;VAR Bin@1002 : Record 7354;VAR BinFound@1001 : Boolean;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnNextBinContent@31(PostedWhseReceiptLine@1000 : Record 7319;PutAwayTemplateLine@1001 : Record 7308;VAR BinContent@1002 : Record 7302;VAR BinContentFound@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

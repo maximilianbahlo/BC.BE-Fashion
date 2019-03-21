@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Liquidität;
                ENU=Receivables-Payables];
+    ApplicationArea=#Suite;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table98;
     PageType=ListPlus;
+    UsageCategory=Tasks;
     OnAfterGetRecord=BEGIN
                        UpdateSubForm;
                      END;

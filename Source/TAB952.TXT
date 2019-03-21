@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -95,12 +95,19 @@
       "Assembly Order No." := TimeSheetLine."Assembly Order No.";
       "Assembly Order Line No." := TimeSheetLine."Assembly Order Line No.";
       Status := TimeSheetLine.Status;
+
+      OnAfterCopyFromTimeSheetLine(Rec,TimeSheetLine);
     END;
 
     [External]
     PROCEDURE GetMaxQtyToPost@3() : Decimal;
     BEGIN
       EXIT(Quantity - "Posted Quantity");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromTimeSheetLine@1(VAR TimeSheetDetail@1000 : Record 952;TimeSheetLine@1001 : Record 951);
+    BEGIN
     END;
 
     BEGIN

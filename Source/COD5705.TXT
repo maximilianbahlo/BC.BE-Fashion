@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.02,KONSI,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,58 +18,34 @@
             ItemLedgEntry@1008 : Record 32;
             ItemApplnEntry@1009 : Record 339;
             ItemReg@1010 : Record 46;
-            NoSeriesMgt@1003 : Codeunit 396;
             UpdateAnalysisView@1004 : Codeunit 410;
             UpdateItemAnalysisView@1012 : Codeunit 7150;
             ReservMgt@1013 : Codeunit 99000845;
             RecordLinkManagement@1014 : Codeunit 447;
-            InnercompanyPostingMgt_LC@5079202 : Codeunit 5232606;
             Window@1006 : Dialog;
             LineCount@1005 : Integer;
-            Inbound_L@5079203 : Boolean;
-            BEWarehouseSetup_LT@5079200 : Record 5232650;
-            WHSPostWhseJnlLineBatch_LC@5079201 : Codeunit 5232651;
+            DeleteOne@1003 : Boolean;
           BEGIN
             ReleaseDocument(Rec);
-            // Fashion WHS PSB...
-            WhseJournalLine_GTT.DELETEALL;
-            TransferHeader_GT := Rec;
-            // ...Fashion WHS PSB
-
             TransHeader := Rec;
             TransHeader.SetHideValidationDialog(HideValidationDialog);
 
-            // Fashion BEDAV TJ 13.02.17...
-            PostAsSales_G := InnercompanyPostingMgt_LC.IsSalesNeeded(TransHeader,Inbound_L,1);   //1 = Receipt
-            IF PostAsSales_G THEN
-              // Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen --> Location mit Umlagerung über Rechnung
-              InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromTransferDocument(TransHeader,Inbound_L,1);   //1 = Receipt
-            // ...Fashion BEDAV TJ 13.02.17
-
             OnBeforeTransferOderPostReceipt(TransHeader);
-            OnBeforeTransferOrderPostReceipt(TransHeader);
+            OnBeforeTransferOrderPostReceipt(TransHeader,SuppressCommit);
 
             WITH TransHeader DO BEGIN
               CheckBeforePost;
-
-              IF NOT HideValidationDialog THEN                                           // #838 BE.Terna FN FL 21.03.17
-                WHSPostWhseJnlLineBatch_LC.TransOrdPostRcptPreparePosting(TransHeader);  // Fashion WHS PSB
 
               WhseReference := "Posting from Whse. Ref.";
               "Posting from Whse. Ref." := 0;
 
               CheckDim;
-
-              TransLine.RESET;
-              TransLine.SETRANGE("Document No.","No.");
-              TransLine.SETRANGE("Derived From Line No.",0);
-              TransLine.SETFILTER(Quantity,'<>0');
-              TransLine.SETFILTER("Qty. to Receive",'<>0');
-              IF NOT TransLine.FIND('-') THEN
-                ERROR(Text001);
+              CheckLines(TransHeader,TransLine);
 
               WhseReceive := TempWhseRcptHeader.FINDFIRST;
               InvtPickPutaway := WhseReference <> 0;
+              IF NOT (WhseReceive OR InvtPickPutaway) THEN
+                CheckWarehouse(TransLine);
 
               WhsePosting := IsWarehousePosting("Transfer-to Code");
 
@@ -85,6 +61,7 @@
               InvtSetup.TESTFIELD("Posted Transfer Rcpt. Nos.");
 
               CheckInvtPostingSetup;
+              OnAfterCheckInvtPostingSetup(TransHeader,TempWhseRcptHeader,SourceCode);
 
               LockTables(InvtSetup."Automatic Cost Posting");
 
@@ -92,19 +69,7 @@
               IF WhseReceive THEN
                 PostedWhseRcptHeader.LOCKTABLE;
               TransRcptHeader.LOCKTABLE;
-              TransRcptHeader.INIT;
-              TransRcptHeader.CopyFromTransferHeader(TransHeader);
-              TransRcptHeader."No. Series" := InvtSetup."Posted Transfer Rcpt. Nos.";
-
-              // Fashion WHS PSB...
-              IF ("Receiving No." <> '') THEN
-                TransRcptHeader."No." := "Receiving No."
-               ELSE
-              // ...Fashion WHS PSB
-                TransRcptHeader."No." :=
-                  NoSeriesMgt.GetNextNo(
-                    InvtSetup."Posted Transfer Rcpt. Nos.","Posting Date",TRUE);
-              TransRcptHeader.INSERT;
+              InsertTransRcptHeader(TransRcptHeader,TransHeader,InvtSetup."Posted Transfer Rcpt. Nos.");
 
               IF InvtSetup."Copy Comments Order to Rcpt." THEN BEGIN
                 CopyCommentLines(1,3,"No.",TransRcptHeader."No.");
@@ -135,42 +100,7 @@
                     Item.TESTFIELD(Blocked,FALSE);
                   END;
 
-                  TransRcptLine.INIT;
-                  TransRcptLine."Document No." := TransRcptHeader."No.";
-                  TransRcptLine.CopyFromTransferLine(TransLine);
-                  TransRcptLine.INSERT;
-
-                  IF TransLine."Qty. to Receive" > 0 THEN BEGIN
-                    OriginalQuantity := TransLine."Qty. to Receive";
-                    OriginalQuantityBase := TransLine."Qty. to Receive (Base)";
-
-                    IF NOT PostAsSales_G THEN  //Fashion BEDAV TJ 13.02.17
-                      PostItemJnlLine(TransLine,TransRcptHeader,TransRcptLine);
-
-                    TransRcptLine."Item Rcpt. Entry No." := InsertRcptEntryRelation(TransRcptLine);
-                    TransRcptLine.MODIFY;
-                    SaveTempWhseSplitSpec(TransLine);
-                    IF WhseReceive THEN BEGIN
-                      WhseRcptLine.SETCURRENTKEY(
-                        "No.","Source Type","Source Subtype","Source No.","Source Line No.");
-                      WhseRcptLine.SETRANGE("No.",WhseRcptHeader."No.");
-                      WhseRcptLine.SETRANGE("Source Type",DATABASE::"Transfer Line");
-                      WhseRcptLine.SETRANGE("Source No.",TransLine."Document No.");
-                      WhseRcptLine.SETRANGE("Source Line No.",TransLine."Line No.");
-                      WhseRcptLine.FINDFIRST;
-                      WhseRcptLine.TESTFIELD("Qty. to Receive",TransRcptLine.Quantity);
-                      WhsePostRcpt.SetItemEntryRelation(PostedWhseRcptHeader,PostedWhseRcptLine,TempItemEntryRelation2);
-                      WhsePostRcpt.CreatePostedRcptLine(
-                        WhseRcptLine,PostedWhseRcptHeader,PostedWhseRcptLine,TempWhseSplitSpecification);
-                    END;
-
-                    // Fashion WHS PSB...
-                    BEWarehouseSetup_LT.GET;
-                    IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN
-                    // ...Fashion WHS PSB
-                      IF WhsePosting THEN
-                        PostWhseJnlLine(ItemJnlLine,OriginalQuantity,OriginalQuantityBase,TempWhseSplitSpecification);
-                  END;
+                  InsertTransRcptLine(TransRcptHeader."No.",TransRcptLine,TransLine);
                 UNTIL TransLine.NEXT = 0;
 
               IF InvtSetup."Automatic Cost Adjustment" <> InvtSetup."Automatic Cost Adjustment"::Never THEN BEGIN
@@ -196,7 +126,7 @@
                   ReservMgt.SetItemTrackingHandling(1); // Allow deletion
                   ReservMgt.DeleteReservEntries(TRUE,0);
                   TransLine.MODIFY;
-                  OnAfterTransLineUpdateQtyReceived(TransLine);
+                  OnAfterTransLineUpdateQtyReceived(TransLine,SuppressCommit);
                 UNTIL TransLine.NEXT = 0;
 
               IF WhseReceive THEN
@@ -208,24 +138,21 @@
               END;
 
               "Last Receipt No." := TransRcptHeader."No.";
-
-              // Fashion WHS PSB...
-              "Receiving No." := '';
-              // ...Fashion WHS PSB
-
               MODIFY;
 
               TransLine.SETRANGE(Quantity);
               TransLine.SETRANGE("Qty. to Receive");
-              IF ShouldDeleteOneTransferOrder(TransLine) THEN
+              DeleteOne := ShouldDeleteOneTransferOrder(TransLine);
+              OnBeforeDeleteOneTransferHeader(TransHeader,DeleteOne);
+              IF DeleteOne THEN
                 DeleteOneTransferOrder(TransHeader,TransLine)
               ELSE BEGIN
                 WhseTransferRelease.Release(TransHeader);
                 ReserveTransLine.UpdateItemTrackingAfterPosting(TransHeader,1);
               END;
 
-              IF NOT InvtPickPutaway THEN;
-                // Fashion : COMMIT;
+              IF NOT (InvtPickPutaway OR SuppressCommit) THEN
+                COMMIT;
               CLEAR(WhsePostRcpt);
               CLEAR(InvtAdjmt);
               Window.CLOSE;
@@ -234,11 +161,7 @@
             UpdateItemAnalysisView.UpdateAll(0,TRUE);
             Rec := TransHeader;
 
-            // Fashion WHS PSB...
-            FashionWhsePosting_FN(WhseJournalLine_GTT,TransferHeader_GT,TRUE);
-            // ...Fashion WHS PSB
-
-            OnAfterTransferOrderPostReceipt(Rec);
+            OnAfterTransferOrderPostReceipt(Rec,SuppressCommit);
             OnAfterTransferOderPostReceipt(Rec);
           END;
 
@@ -285,17 +208,9 @@
       OriginalQuantityBase@1032 : Decimal;
       WhseReceive@1026 : Boolean;
       InvtPickPutaway@1037 : Boolean;
-      TransferHeader_GT@5232652 : Record 5740;
-      WhseJournalLine_GTT@5232650 : TEMPORARY Record 7311;
-      BEWarehouseSetup_GT@5232651 : Record 5232650;
-      PostAsSales_G@5079200 : Boolean;
+      SuppressCommit@1000 : Boolean;
 
     LOCAL PROCEDURE PostItemJnlLine@2(VAR TransLine3@1000 : Record 5741;TransRcptHeader2@1001 : Record 5746;TransRcptLine2@1002 : Record 5747);
-    VAR
-      Item_LT@5079208 : Record 27;
-      ItemVariant_LT@5079207 : Record 5401;
-      Location_LT@5079206 : Record 14;
-      Location2_LT@5079205 : Record 14;
     BEGIN
       ItemJnlLine.INIT;
       ItemJnlLine."Posting Date" := TransRcptHeader2."Posting Date";
@@ -316,23 +231,6 @@
       ItemJnlLine."New Shortcut Dimension 2 Code" := TransRcptLine2."Shortcut Dimension 2 Code";
       ItemJnlLine."Dimension Set ID" := TransRcptLine2."Dimension Set ID";
       ItemJnlLine."New Dimension Set ID" := TransRcptLine2."Dimension Set ID";
-
-      // Fashion
-      // DIM BEDAV FL 29.09.14...
-      ItemJnlLine."Shortcut Dimension 1 Code" := TransRcptLine2."Transit Shortcut Dim. 1 Code";
-      ItemJnlLine."Shortcut Dimension 2 Code" := TransRcptLine2."Transit Shortcut Dim. 2 Code";
-      ItemJnlLine."Dimension Set ID" := TransRcptLine2."Transit Dimension Set ID"; //BEDAV FD 03.08.15
-      ItemJnlLine."New Shortcut Dimension 1 Code" := TransRcptLine2."New Shortcut Dimension 1 Code";
-      ItemJnlLine."New Shortcut Dimension 2 Code" := TransRcptLine2."New Shortcut Dimension 2 Code";
-      ItemJnlLine."New Dimension Set ID" := TransRcptLine2."New Dimension Set ID";
-      // ...DIM BEDAV FL 29.09.14
-
-      // BEDAV FL 29.09.14...
-      ItemJnlLine."New Gross Sales Price (LCY)" := TransLine3."New Gross Sales Price (LCY)";
-      ItemJnlLine."New Valuation Price" := ItemJnlLine."New Gross Sales Price (LCY)";
-      // ...BEDAV FL 29.09.14
-      // ...Fashion
-
       ItemJnlLine."Location Code" := TransHeader."In-Transit Code";
       ItemJnlLine."New Location Code" := TransRcptHeader2."Transfer-to Code";
       ItemJnlLine.Quantity := TransRcptLine2.Quantity;
@@ -346,7 +244,6 @@
       ItemJnlLine."Qty. per Unit of Measure" := TransRcptLine2."Qty. per Unit of Measure";
       ItemJnlLine."Variant Code" := TransRcptLine2."Variant Code";
       ItemJnlLine."New Bin Code" := TransLine."Transfer-To Bin Code";
-      ItemJnlLine."Product Group Code" := TransLine."Product Group Code";
       ItemJnlLine."Item Category Code" := TransLine."Item Category Code";
       IF TransHeader."In-Transit Code" <> '' THEN BEGIN
         IF NewLocation.Code <> TransHeader."In-Transit Code" THEN
@@ -358,44 +255,13 @@
       ItemJnlLine."Entry/Exit Point" := TransRcptHeader2."Entry/Exit Point";
       ItemJnlLine.Area := TransRcptHeader2.Area;
       ItemJnlLine."Transaction Specification" := TransRcptHeader2."Transaction Specification";
-
-      // Fashion...
-      ItemJnlLine."Gen. Bus. Posting Group" := TransLine3."Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
-
-      Item_LT.RESET;
-      IF Item_LT.GET(ItemJnlLine."Item No.") THEN BEGIN
-        ItemJnlLine."Ident Numbers Type" := Item_LT."Ident Numbers Type";
-        ItemJnlLine."Item Category Code" := Item_LT."Item Category Code";
-        ItemJnlLine."Product Group Code" := Item_LT."Product Group Code";
-        ItemJnlLine.Season := Item_LT.Season;
-        ItemJnlLine."Vendor No." := Item_LT."Vendor No.";
-        ItemJnlLine."Label Price (LCY)" := Item_LT."Label Price (LCY)";
-        ItemJnlLine.Division := Item_LT.Division;
-        ItemJnlLine."Main Waregroup":=Item_LT."Main Waregroup";
-        ItemJnlLine.Brand :=Item_LT.Brand;
-      END;
-
-      ItemJnlLine."VAT Bus. Posting Gr. (Price)" := TransLine3."VAT Bus. Posting Gr. (Price)";
-      ItemJnlLine."VAT Prod. Posting Group" := TransLine3."VAT Prod. Posting Group";
-
-      ItemVariant_LT.RESET;
-      IF ItemVariant_LT.GET(ItemJnlLine."Item No.",ItemJnlLine."Variant Code") THEN BEGIN
-        ItemJnlLine.Colour := ItemVariant_LT.Colour;
-        ItemJnlLine."Size Run" := ItemVariant_LT."Size Run";
-        ItemJnlLine.Size := ItemVariant_LT.Size;
-      END;
-
-      ItemJnlLine."EAN-Code" := TransLine."EAN-Code";
-      ItemJnlLine."Retail Consigment Type" := TransLine3."Retail Consigment Type";  // BEDAV CZ 12.02.16
-      // ...Fashion
-
+      ItemJnlLine."Shpt. Method Code" := TransRcptHeader2."Shipment Method Code";
+      ItemJnlLine."Direct Transfer" := TransLine."Direct Transfer";
       WriteDownDerivedLines(TransLine3);
       ItemJnlPostLine.SetPostponeReservationHandling(TRUE);
 
-      ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);  // Fashion WHS PSB
-      OnBeforePostItemJournalLine(ItemJnlLine,TransLine3,TransRcptHeader2,TransRcptLine2);
+      OnBeforePostItemJournalLine(ItemJnlLine,TransLine3,TransRcptHeader2,TransRcptLine2,SuppressCommit);
       ItemJnlPostLine.RunWithCheck(ItemJnlLine);
-      FashionWhsePosting_FN(WhseJournalLine_GTT,TransferHeader_GT,FALSE);  // Fashion WHS PSB
     END;
 
     LOCAL PROCEDURE CopyCommentLines@22(FromDocumentType@1000 : Integer;ToDocumentType@1001 : Integer;FromNumber@1002 : Code[20];ToNumber@1003 : Code[20]);
@@ -448,71 +314,20 @@
     BEGIN
       TableIDArr[1] := DATABASE::Item;
       NumberArr[1] := TransferLine."Item No.";
-
-      //beterna PhK 20.04.18 #1040 ...
-      {
-      // Fashion DIM BEDAV FL 29.09.14...
-      TableIDArr[2] := DATABASE::Location;
-      NumberArr[2] := TransferLine."Transfer-from Code";
-
-      TableIDArr[3] := DATABASE::Location;
-      NumberArr[3] := TransferLine."Transfer-to Code";
-
-      IF TransferLine."In-Transit Code" <> '' THEN BEGIN
-        TableIDArr[4] := DATABASE::Location;
-        NumberArr[4] := TransferLine."In-Transit Code";
-      END;
-      }
-      // ... beterna PhK 20.04.18
-      // ...Fashion DIM BEDAV FL 29.09.14
-
       IF TransferLine."Line No." = 0 THEN
         IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,TransferHeader."Dimension Set ID") THEN
           ERROR(
             Text007,
             TransHeader."No.",TransferLine."Line No.",DimMgt.GetDimValuePostingErr);
-      // beterna PhK 20.04.18 ... #1040
-      IF TransferLine."Line No." <> 0 THEN BEGIN
-        //from Location
-        CLEAR(TableIDArr);
-        CLEAR(NumberArr);
-        TableIDArr[1] := DATABASE::Item;
-        NumberArr[1] := TransferLine."Item No.";
-        TableIDArr[2] := DATABASE::Location;
-        NumberArr[2] := TransferLine."Transfer-from Code";
+
+      IF TransferLine."Line No." <> 0 THEN
         IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,TransferLine."Dimension Set ID") THEN
-          ERROR(Text007,TransHeader."No.",TransferLine."Line No.",DimMgt.GetDimValuePostingErr);
-
-        //In-Transit Code
-        IF TransLine."In-Transit Code" <> '' THEN BEGIN
-          CLEAR(TableIDArr);
-          CLEAR(NumberArr);
-          TableIDArr[1] := DATABASE::Item;
-          NumberArr[1] := TransferLine."Item No.";
-          TableIDArr[2] := DATABASE::Location;
-          NumberArr[2] := TransferLine."In-Transit Code";
-          IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,TransferLine."Transit Dimension Set ID") THEN
-            ERROR(Text007,TransHeader."No.",TransferLine."Line No.",DimMgt.GetDimValuePostingErr);
-        END;
-        //To Location
-        CLEAR(TableIDArr);
-        CLEAR(NumberArr);
-        TableIDArr[1] := DATABASE::Item;
-        NumberArr[1] := TransferLine."Item No.";
-        TableIDArr[2] := DATABASE::Location;
-        NumberArr[2] := TransferLine."Transfer-to Code";
-        IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,TransferLine."New Dimension Set ID") THEN
-          ERROR(Text007,TransHeader."No.",TransferLine."Line No.",DimMgt.GetDimValuePostingErr);
-      END;
-
-      //IF TransferLine."Line No." <> 0 THEN
-      //  IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,TransferLine."Dimension Set ID") THEN
-      //    ERROR(
-      //      Text007,
-      //      TransHeader."No.",TransferLine."Line No.",DimMgt.GetDimValuePostingErr);
-      // ... beterna PhK 20.04.18
+          ERROR(
+            Text007,
+            TransHeader."No.",TransferLine."Line No.",DimMgt.GetDimValuePostingErr);
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -618,6 +433,71 @@
         EXIT(ItemJnlLine."Item Shpt. Entry No.");
     END;
 
+    LOCAL PROCEDURE InsertTransRcptHeader@17(VAR TransRcptHeader@1000 : Record 5746;TransHeader@1001 : Record 5740;NoSeries@1002 : Code[20]);
+    VAR
+      NoSeriesMgt@1003 : Codeunit 396;
+      Handled@1004 : Boolean;
+    BEGIN
+      OnBeforeInsertTransRcptHeader(TransRcptHeader,TransHeader,SuppressCommit,Handled);
+      IF Handled THEN
+        EXIT;
+
+      TransRcptHeader.INIT;
+      TransRcptHeader.CopyFromTransferHeader(TransHeader);
+      TransRcptHeader."No. Series" := NoSeries;
+      TransRcptHeader."No." := NoSeriesMgt.GetNextNo(NoSeries,TransHeader."Posting Date",TRUE);
+      OnBeforeTransRcptHeaderInsert(TransRcptHeader,TransHeader);
+      TransRcptHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE InsertTransRcptLine@25(ReceiptNo@1002 : Code[20];VAR TransRcptLine@1000 : Record 5747;TransLine@1001 : Record 5741);
+    BEGIN
+      TransRcptLine.INIT;
+      TransRcptLine."Document No." := ReceiptNo;
+      TransRcptLine.CopyFromTransferLine(TransLine);
+      OnBeforeInsertTransRcptLine(TransRcptLine,TransLine,SuppressCommit);
+      TransRcptLine.INSERT;
+      OnAfterInsertTransRcptLine(TransRcptLine,TransLine,SuppressCommit);
+
+      IF TransLine."Qty. to Receive" > 0 THEN BEGIN
+        OriginalQuantity := TransLine."Qty. to Receive";
+        OriginalQuantityBase := TransLine."Qty. to Receive (Base)";
+        PostItemJnlLine(TransLine,TransRcptHeader,TransRcptLine);
+        TransRcptLine."Item Rcpt. Entry No." := InsertRcptEntryRelation(TransRcptLine);
+        TransRcptLine.MODIFY;
+        SaveTempWhseSplitSpec(TransLine);
+        IF WhseReceive THEN BEGIN
+          WhseRcptLine.SETCURRENTKEY(
+            "No.","Source Type","Source Subtype","Source No.","Source Line No.");
+          WhseRcptLine.SETRANGE("No.",WhseRcptHeader."No.");
+          WhseRcptLine.SETRANGE("Source Type",DATABASE::"Transfer Line");
+          WhseRcptLine.SETRANGE("Source No.",TransLine."Document No.");
+          WhseRcptLine.SETRANGE("Source Line No.",TransLine."Line No.");
+          WhseRcptLine.FINDFIRST;
+          WhseRcptLine.TESTFIELD("Qty. to Receive",TransRcptLine.Quantity);
+          WhsePostRcpt.SetItemEntryRelation(PostedWhseRcptHeader,PostedWhseRcptLine,TempItemEntryRelation2);
+          WhsePostRcpt.CreatePostedRcptLine(
+            WhseRcptLine,PostedWhseRcptHeader,PostedWhseRcptLine,TempWhseSplitSpecification);
+        END;
+        IF WhsePosting THEN
+          PostWhseJnlLine(ItemJnlLine,OriginalQuantity,OriginalQuantityBase,TempWhseSplitSpecification);
+        OnAfterTransRcptLineModify(TransRcptLine,TransLine,SuppressCommit);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckLines@21(TransHeader@1000 : Record 5740;VAR TransLine@1001 : Record 5741);
+    BEGIN
+      WITH TransHeader DO BEGIN
+        TransLine.RESET;
+        TransLine.SETRANGE("Document No.","No.");
+        TransLine.SETRANGE("Derived From Line No.",0);
+        TransLine.SETFILTER(Quantity,'<>0');
+        TransLine.SETFILTER("Qty. to Receive",'<>0');
+        IF NOT TransLine.FIND('-') THEN
+          ERROR(Text001);
+      END;
+    END;
+
     LOCAL PROCEDURE CheckWarehouse@7301(VAR TransLine@1000 : Record 5741);
     VAR
       TransLine2@1001 : Record 5741;
@@ -720,33 +600,6 @@
       TempWhseRcptHeader.INSERT;
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnBeforePostItemJournalLine@19(VAR ItemJournalLine@1000 : Record 83;TransferLine@1001 : Record 5741;TransferReceiptHeader@1002 : Record 5746;TransferReceiptLine@1003 : Record 5747);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeTransferOrderPostReceipt@9(VAR TransferHeader@1000 : Record 5740);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeTransferOderPostReceipt@7(VAR TransferHeader@1000 : Record 5740);
-    BEGIN
-      // will be deprecated
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnAfterTransferOrderPostReceipt@11(VAR TransferHeader@1000 : Record 5740);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnAfterTransferOderPostReceipt@10(VAR TransferHeader@1000 : Record 5740);
-    BEGIN
-      // will be deprecated
-    END;
-
     LOCAL PROCEDURE LockTables@6(AutoCostPosting@1000 : Boolean);
     VAR
       GLEntry@1001 : Record 17;
@@ -766,84 +619,86 @@
         CODEUNIT.RUN(CODEUNIT::"Release Transfer Document",TransferHeader);
         TransferHeader.Status := TransferHeader.Status::Open;
         TransferHeader.MODIFY;
-        // Fasion: COMMIT;
+        IF NOT SuppressCommit THEN
+          COMMIT;
         TransferHeader.Status := TransferHeader.Status::Released;
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
+    [External]
+    PROCEDURE SetSuppressCommit@15(NewSuppressCommit@1000 : Boolean);
     BEGIN
-    END;
-
-    PROCEDURE FashionWhsePosting_FN@5079202(VAR WhseJournalLine_PT@5079202 : Record 7311;TransferHeader_PT@5079201 : Record 5740;PostBatch_P@5079200 : Boolean);
-    VAR
-      WhseJournalLine_LTT@5079206 : TEMPORARY Record 7311;
-      BEWarehouseSetup_LT@5079205 : Record 5232650;
-      WhseJnlRegLine_LC@5079204 : Codeunit 7301;
-      NextCounter_L@5079203 : Integer;
-    BEGIN
-      // Fashion WHS PSB...
-      BEWarehouseSetup_LT.GET;
-      IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-        IF PostBatch_P THEN BEGIN
-          IF NOT TransferHeader_PT.DontPostFashWhsePostingInC80 THEN BEGIN
-            IF WhseJournalLine_PT.FIND('-') THEN
-              REPEAT
-                CLEAR(WhseJnlRegLine_LC);
-                WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
-              UNTIL WhseJournalLine_PT.NEXT = 0;
-            WhseJournalLine_PT.DELETEALL;
-          END;
-        END ELSE BEGIN
-          ItemJnlPostLine.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
-          IF WhseJournalLine_GTT.FINDLAST THEN
-            NextCounter_L := WhseJournalLine_GTT."Line No." + 10000
-          ELSE
-            NextCounter_L := 10000;
-          IF WhseJournalLine_LTT.FIND('-') THEN
-            REPEAT
-              WhseJournalLine_GTT := WhseJournalLine_LTT;
-              WhseJournalLine_GTT."Line No." := NextCounter_L;
-              NextCounter_L += 1;
-              WhseJournalLine_GTT.INSERT;
-            UNTIL WhseJournalLine_LTT.NEXT = 0;
-        END;
-      END;
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE FashionGetWhseJnlLine_FN@5079201(VAR WhseJournalLine_PT@5079200 : Record 7311);
-    BEGIN
-      // Fashion WHS PSB...
-      IF WhseJournalLine_GTT.FIND('-') THEN
-        REPEAT
-          WhseJournalLine_PT := WhseJournalLine_GTT;
-          WhseJournalLine_PT.INSERT;
-        UNTIL WhseJournalLine_GTT.NEXT = 0;
-      // ...Fashion WHS PSB
+      SuppressCommit := NewSuppressCommit;
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterTransLineUpdateQtyReceived@13(VAR TransferLine@1000 : Record 5741);
+    LOCAL PROCEDURE OnBeforePostItemJournalLine@19(VAR ItemJournalLine@1000 : Record 83;TransferLine@1001 : Record 5741;TransferReceiptHeader@1002 : Record 5746;TransferReceiptLine@1003 : Record 5747;CommitIsSuppressed@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferOrderPostReceipt@9(VAR TransferHeader@1000 : Record 5740;CommitIsSuppressed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferOderPostReceipt@7(VAR TransferHeader@1000 : Record 5740);
+    BEGIN
+      // will be deprecated
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertTransRcptLine@26(VAR TransRcptLine@1001 : Record 5747;TransLine@1000 : Record 5741;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferOrderPostReceipt@11(VAR TransferHeader@1000 : Record 5740;CommitIsSuppressed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferOderPostReceipt@10(VAR TransferHeader@1000 : Record 5740);
+    BEGIN
+      // will be deprecated
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransLineUpdateQtyReceived@13(VAR TransferLine@1000 : Record 5741;CommitIsSuppressed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransRcptLineModify@29(VAR TransferReceiptLine@1000 : Record 5747;TransferLine@1001 : Record 5741;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertTransRcptHeader@18(VAR TransRcptHeader@1000 : Record 5746;TransHeader@1001 : Record 5740;CommitIsSuppressed@1002 : Boolean;VAR Handled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertTransRcptLine@16(VAR TransRcptLine@1001 : Record 5747;TransLine@1000 : Record 5741;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransRcptHeaderInsert@23(VAR TransferReceiptHeader@1000 : Record 5746;TransferHeader@1001 : Record 5740);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteOneTransferHeader@20(TransferHeader@1000 : Record 5740;VAR DeleteOne@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckInvtPostingSetup@24(VAR TransferHeader@1000 : Record 5740;VAR WarehouseReceiptHeader@1001 : Record 7316;VAR SourceCode@1002 : Code[10]);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion KONSI
-      Fashion NOS: Funktionsaufruf "UpdateReplacement" entfernt
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
-
-      BEDAV FL 29.09.14 Gross Sales Price durchbuchen
-      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
-      BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
-      BEDAV FD 03.08.15 Ticket 454 - Transit Dimension Set ID
-      BEDAV SF 30.05.16 Source Felder auf Köpfe
-      Fashion BEDAV TJ 13.02.17 Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen
-
-      #838 BE.Terna FN FL 21.03.17 - Änderung Buchungsdatum auf "heute" - Möglichkeit dies nicht auszuführen
-      beterna PhK 20.04.18 #1040 wie im Ticket beschrieben MOD CheckDimValuePosting
-    }
     END.
   }
 }

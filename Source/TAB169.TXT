@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -220,7 +220,7 @@
                                                               ENU=Currency Factor] }
     { 1016;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
-    { 1017;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Postenart;
+    { 1017;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Art des Postens;
                                                               ENU=Ledger Entry Type];
                                                    OptionCaptionML=[DEU=" ,Ressource,Artikel,Sachkonto";
                                                                     ENU=" ,Resource,Item,G/L Account"];
@@ -231,9 +231,9 @@
                                                    CaptionML=[DEU=Postennr.;
                                                               ENU=Ledger Entry No.];
                                                    BlankZero=Yes }
-    { 1019;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 1019;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 1020;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 1020;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.] }
     { 1021;   ;Line Discount %     ;Decimal       ;CaptionML=[DEU=Zeilenrabatt %;
                                                               ENU=Line Discount %];
@@ -288,13 +288,15 @@
   {
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;Job No.,Job Task No.,Entry Type,Posting Date;
-                                                   SumIndexFields=Total Cost (LCY),Line Amount (LCY) }
+                                                   SumIndexFields=Total Cost (LCY),Line Amount (LCY),Total Cost,Line Amount }
     {    ;Document No.,Posting Date                }
     {    ;Job No.,Posting Date                     }
     {    ;Entry Type,Type,No.,Posting Date         }
     {    ;Service Order No.,Posting Date           }
     {    ;Job No.,Entry Type,Type,No.              }
     {    ;Type,Entry Type,Country/Region Code,Source Code,Posting Date }
+    {    ;Job No.,Entry Type,Type,Posting Date    ;SumIndexFields=Total Cost (LCY),Line Amount (LCY),Total Cost,Line Amount;
+                                                   MaintainSQLIndex=No }
   }
   FIELDGROUPS
   {

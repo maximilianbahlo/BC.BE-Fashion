@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    Editable=No;
     CaptionML=[DEU=Integrationsfeld-Zuordnungsliste;
                ENU=Integration Field Mapping List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table5336;
     DataCaptionExpr="Integration Table Mapping Name";
     PageType=List;
@@ -28,28 +29,37 @@
                 Name=Group;
                 GroupType=Repeater }
 
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Feldsynchronisierung aktiviert oder deaktiviert ist.;
+                           ENU=Specifies if field synchronization is enabled or disabled.];
+                ApplicationArea=#Suite;
+                SourceExpr=Status }
+
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Felds in Dynamics NAV an.;
-                           ENU=Specifies the number of the field in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt die Nummer des Felds in Dynamics 365 an.;
+                           ENU=Specifies the number of the field in Dynamics 365.];
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
-                SourceExpr="Field No." }
+                SourceExpr="Field No.";
+                Editable=FALSE }
 
     { 3   ;2   ;Field     ;
                 Name=FieldName;
                 CaptionML=[DEU=Feldname;
                            ENU=Field Name];
-                ToolTipML=[DEU=Gibt den Namen des Felds in Dynamics NAV an.;
-                           ENU=Specifies the name of the field in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt den Namen des Felds in Business Central an.;
+                           ENU=Specifies the name of the field in Business Central.];
                 ApplicationArea=#Suite;
-                SourceExpr=NAVFieldName }
+                SourceExpr=NAVFieldName;
+                Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Felds in Dynamics 365 for Sales an.;
                            ENU=Specifies the number of the field in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
-                SourceExpr="Integration Table Field No." }
+                SourceExpr="Integration Table Field No.";
+                Editable=FALSE }
 
     { 11  ;2   ;Field     ;
                 Name=IntegrationFieldName;
@@ -58,7 +68,8 @@
                 ToolTipML=[DEU=Gibt den Namen des Felds in Dynamics 365 for Sales an.;
                            ENU=Specifies the name of the field in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
-                SourceExpr=CRMFieldName }
+                SourceExpr=CRMFieldName;
+                Editable=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Richtung der Synchronisierung an.;
@@ -73,8 +84,8 @@
                 SourceExpr="Constant Value" }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU="Gibt an, ob das Feld bei der Zuweisung in Dynamics NAV überprüft werden soll. ";
-                           ENU="Specifies if the field should be validated during assignment in Dynamics NAV. "];
+                ToolTipML=[DEU="Gibt an, ob das Feld bei der Zuweisung in Business Central überprüft werden soll. ";
+                           ENU="Specifies if the field should be validated during assignment in Business Central. "];
                 ApplicationArea=#Suite;
                 SourceExpr="Validate Field" }
 
@@ -89,6 +100,12 @@
                            ENU=Specifies if the field value should be cleared in case of integration error during assignment in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 SourceExpr="Clear Value on Failed Sync" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Datenübertragung für Zielfelder, deren neuer Wert null sein wird, Ziels übersprungen werden soll. Dies gilt nur für GUID-Felder, wie z. B. OwnerId, die während der Synchronisierung nicht in null geändert werden dürfen.;
+                           ENU=Specifies if the data transfer should be skipped for destination fields whose new value is going to be null. This is only applicable for GUID fields, such as OwnerId, that must not be changed to null during synchronization.];
+                ApplicationArea=#Suite;
+                SourceExpr="Not Null" }
 
   }
   CODE

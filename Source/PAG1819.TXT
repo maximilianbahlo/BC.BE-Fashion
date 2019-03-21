@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -183,7 +183,7 @@
   CODE
   {
     VAR
-      UserTourObj@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      UserTourObj@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
       ParentID@1000 : Integer;
       TourNotAvailableMsg@1001 : TextConst 'DEU=Die Tour ist nicht verfügbar.;ENU=Tour is not available.';
       HelpAvailable@1006 : Text;
@@ -191,7 +191,7 @@
       AssistedSetupAvailable@1008 : Text;
       TourAvailable@1009 : Text;
       HelpLinkTxt@1013 : TextConst 'DEU=Lesen;ENU=Read';
-      VideoLinkTxt@1012 : TextConst 'DEU=Überwachen;ENU=Watch';
+      VideoLinkTxt@1012 : TextConst 'DEU=Ansehen;ENU=Watch';
       AssistedSetupLinkTxt@1011 : TextConst 'DEU=Starten;ENU=Start';
       TourLinkTxt@1010 : TextConst 'DEU=Testen;ENU=Try';
       HelpStyle@1014 : Text;

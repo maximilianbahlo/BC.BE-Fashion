@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -309,6 +309,7 @@
       The_report_includes_only_closed_VAT_entries_CaptionLbl@3648 : TextConst 'DEU=Der Bericht beinhaltet nur geschl. MwSt.-Posten.;ENU=The report includes only closed VAT entries.';
       TotalAmountCaptionLbl@6778 : TextConst 'DEU=Betrag;ENU=Amount';
 
+    [External]
     PROCEDURE CalcLineTotal@1(VATStmtLine2@1000 : Record 256;VAR TotalAmount@1001 : Decimal;Level@1002 : Integer) : Boolean;
     BEGIN
       IF Level = 0 THEN

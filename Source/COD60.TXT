@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -41,11 +41,16 @@
       SalesSetup@1003 : Record 311;
       TempServiceChargeLine@1005 : TEMPORARY Record 37;
       SalesCalcDiscountByType@1004 : Codeunit 56;
+      IsHandled@1006 : Boolean;
     BEGIN
       SalesSetup.GET;
       IF UpdateHeader THEN
         SalesHeader.FIND; // To ensure we have the latest - otherwise update fails.
-      OnBeforeCalcSalesDiscount(SalesHeader);
+
+      IsHandled := FALSE;
+      OnBeforeCalcSalesDiscount(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       WITH SalesLine DO BEGIN
         LOCKTABLE;
@@ -60,7 +65,7 @@
         SalesLine2.SETRANGE("No.",CustPostingGr."Service Charge Acc.");
         IF SalesLine2.FINDSET(TRUE,FALSE) THEN
           REPEAT
-            SalesLine2.VALIDATE("Unit Price",0);
+            SalesLine2."Unit Price" := 0;
             SalesLine2.MODIFY;
             TempServiceChargeLine := SalesLine2;
             TempServiceChargeLine.INSERT;
@@ -179,7 +184,6 @@
       EXIT(CustInvDisc.FINDFIRST);
     END;
 
-    [Internal]
     PROCEDURE CalculateWithSalesHeader@24(VAR TempSalesHeader@1000 : Record 36;VAR TempSalesLine@1001 : Record 37);
     VAR
       FilterSalesLine@1002 : Record 37;
@@ -194,15 +198,15 @@
     END;
 
     [External]
-    PROCEDURE CalculateInvoiceDiscountOnLine@5(VAR SalesLineToUpdate@1001 : Record 37);
+    PROCEDURE CalculateInvoiceDiscountOnLine@5(VAR SalesLineToUpdate@1000 : Record 37);
     BEGIN
       SalesLine.COPY(SalesLineToUpdate);
 
-      TempSalesHeader.GET(SalesLineToUpdate."Document Type",SalesLineToUpdate."Document No.");
+      TempSalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
       UpdateHeader := FALSE;
-      CalculateInvoiceDiscount(TempSalesHeader,SalesLineToUpdate);
+      CalculateInvoiceDiscount(TempSalesHeader,SalesLine);
 
-      SalesLineToUpdate.COPY(SalesLine);
+      IF SalesLineToUpdate.GET(SalesLineToUpdate."Document Type",SalesLineToUpdate."Document No.",SalesLineToUpdate."Line No.") THEN;
     END;
 
     [External]
@@ -243,13 +247,11 @@
     END;
 
     [Integration]
-    [External]
-    LOCAL PROCEDURE OnBeforeCalcSalesDiscount@4(VAR SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE OnBeforeCalcSalesDiscount@4(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCalcSalesDiscount@6(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;

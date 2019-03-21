@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Power BI-Diagrammpuffer;
                ENU=Power BI Chart Buffer];
   }
@@ -17,7 +18,7 @@
                                                    CaptionML=[DEU=ID;
                                                               ENU=ID] }
     { 20  ;   ;Row No.             ;Code20        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Zeilennr.;
+                                                   CaptionML=[DEU=Rubrikennr.;
                                                               ENU=Row No.] }
     { 30  ;   ;Value               ;Decimal       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Wert;

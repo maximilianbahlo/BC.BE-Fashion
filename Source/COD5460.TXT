@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,6 @@
   {
 
     [EventSubscriber(Codeunit,5345,OnAfterTransferRecordFields)]
-    [Internal]
     PROCEDURE OnAfterTransferRecordFields@35(SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR AdditionalFieldsWereModified@1000 : Boolean);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -29,7 +28,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterInsertRecord)]
-    [Internal]
     PROCEDURE OnAfterInsertRecord@45(SourceRecordRef@1001 : RecordRef;DestinationRecordRef@1000 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -42,7 +40,6 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterModifyRecord)]
-    [Internal]
     PROCEDURE OnAfterModifyRecord@51(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF

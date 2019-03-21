@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     PageType=ListPart;
     CardPageID=O365 Sales Customer Card;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     OnOpenPage=BEGIN
                  SETRANGE("Date Filter",0D,WORKDATE);
                  OverdueBalanceAutoFormatExpr := STRSUBSTNO(AutoFormatExprWithPrefixTxt,OverdueTxt);
@@ -29,7 +31,7 @@
     OnDeleteRecord=VAR
                      O365SalesManagement@1000 : Codeunit 2107;
                    BEGIN
-                     O365SalesManagement.BlockCustomerAndDeleteContact(Rec);
+                     O365SalesManagement.BlockOrDeleteCustomerAndDeleteContact(Rec);
                      EXIT(FALSE);
                    END;
 
@@ -37,38 +39,6 @@
     {
       { 3       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 2       ;1   ;Action    ;
-                      Name=NewSalesInvoice;
-                      CaptionML=[DEU=Neue Rechnung;
-                                 ENU=New Invoice];
-                      ToolTipML=[DEU=Legt eine Verkaufsrechnung für den Debitor an.;
-                                 ENU=Create a sales invoice for the customer.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NewSalesInvoice;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 O365SalesManagement.OpenNewInvoiceForCustomer(Rec);
-                               END;
-
-                      Gesture=LeftSwipe }
-      { 7       ;1   ;Action    ;
-                      Name=NewSalesQuote;
-                      CaptionML=[DEU=Neue Schätzung;
-                                 ENU=New Estimate];
-                      ToolTipML=[DEU=Legen Sie eine Schätzung für den Debitor an.;
-                                 ENU=Create an estimate for the customer.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NewSalesQuote;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 O365SalesManagement.OpenNewQuoteForCustomer(Rec);
-                               END;
-
-                      Gesture=LeftSwipe }
       { 5       ;1   ;Action    ;
                       Name=DeleteLine;
                       CaptionML=[DEU=Debitor löschen;
@@ -78,12 +48,13 @@
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Image=Delete;
+                      PromotedCategory=Category4;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(DeleteQst) THEN
                                    EXIT;
 
-                                 O365SalesManagement.BlockCustomerAndDeleteContact(Rec);
+                                 O365SalesManagement.BlockOrDeleteCustomerAndDeleteContact(Rec);
                                END;
 
                       Gesture=RightSwipe }

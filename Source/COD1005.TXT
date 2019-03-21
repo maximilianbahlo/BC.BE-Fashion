@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,6 @@
       Text009@1012 : TextConst 'DEU=Einstandsbetrag,Verkaufsbetrag,Zeilenrabattbetrag,Zeilenbetrag;ENU=Total Cost,Total Price,Line Discount Amount,Line Amount';
       PeriodLength2@1000 : DateFormula;
 
-    [Internal]
     PROCEDURE SplitLines@11(VAR JT2@1000 : Record 1001) : Integer;
     VAR
       JT@1002 : Record 1001;
@@ -80,6 +79,8 @@
     VAR
       JobPostLine@1002 : Codeunit 1001;
     BEGIN
+      OnBeforeTransferToPlanningLine(JobLedgEntry);
+
       JobLedgEntry.LOCKTABLE;
       IF JobLedgEntry.FIND('-') THEN
         REPEAT
@@ -196,7 +197,6 @@
       MESSAGE(Text002);
     END;
 
-    [Internal]
     PROCEDURE CreateJT@5(JobPlanningLine@1000 : Record 1003);
     VAR
       Job@1003 : Record 167;
@@ -227,14 +227,12 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE InitDiffBuffer@4();
     BEGIN
       CLEAR(JobDiffBuffer);
       JobDiffBuffer[1].DELETEALL;
     END;
 
-    [Internal]
     PROCEDURE PostDiffBuffer@3(DocNo@1000 : Code[20];PostingDate@1001 : Date;TemplateName@1005 : Code[10];BatchName@1006 : Code[10]);
     VAR
       JobLedgEntry@1002 : Record 169;
@@ -331,7 +329,7 @@
         MESSAGE(Text007,NoOfInvoices);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CalculateActualToBudget@10(VAR Job@1005 : Record 167;JT@1001 : Record 1001;VAR JobDiffBuffer2@1000 : Record 1019;VAR JobDiffBuffer3@1006 : Record 1019;CurrencyType@1002 : 'LCY,FCY');
     VAR
       JobPlanningLine@1003 : Record 1003;
@@ -459,6 +457,11 @@
           CurrencyCode := GLSetup."LCY Code";
       END;
       EXIT(SELECTSTR(Type + 1,Text009) + ' (' + CurrencyCode + ')');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferToPlanningLine@15(VAR JobLedgerEntry@1000 : Record 169);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN11.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -33,9 +33,9 @@
       Text013@1013 : TextConst 'DEU=Der %1 für den %2 %3 ist für %4 und %5 nicht identisch.;ENU=%1 for %2 %3 is not the same in %4 and %5.';
       Text014@1014 : TextConst 'DEU=%1 %2 ist gesperrt.;ENU=%1 %2 is blocked.';
       Text015@1015 : TextConst 'DEU=%1 %2 kann nicht gefunden werden.;ENU=%1 %2 can''t be found.';
-      Text016@1016 : TextConst 'DEU=%1 %2 - %3 ist gesperrt.;ENU=%1 %2 - %3 is blocked.';
-      Text017@1017 : TextConst 'DEU=Die %1 für %2 %3 - %4 darf nicht %5 sein.;ENU=%1 for %2 %3 - %4 must not be %5.';
-      Text018@1018 : TextConst 'DEU=Der %1 für %2 fehlt.;ENU=%1 for %2 is missing.';
+      DimValueBlockedErr@1016 : TextConst '@@@="%1 = Dimension Value table caption, %2 = Dim Code, %3 = Dim Value";DEU=%1 %2 - %3 ist gesperrt.;ENU=%1 %2 - %3 is blocked.';
+      DimValueMustNotBeErr@1017 : TextConst '@@@="%1 = Dimension Value table caption, %2 = Dim Code, %3 = Dim Value, %4 = Dimension Value Type value";DEU=Dimensionswertart für %1 %2 - %3 darf nicht %4 sein.;ENU=Dimension Value Type for %1 %2 - %3 must not be %4.';
+      DimValueMissingErr@1018 : TextConst '@@@="%1 = Dimension Value table caption, %2 = Dim Code";DEU=Der %1 für %2 fehlt.;ENU=%1 for %2 is missing.';
       Text019@1028 : TextConst 'DEU=Sie haben eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You have changed a dimension.\\Do you want to update the lines?';
       TempDimBuf1@1019 : TEMPORARY Record 360;
       TempDimBuf2@1020 : TEMPORARY Record 360;
@@ -54,7 +54,6 @@
       HasGotGLSetup@1025 : Boolean;
       GLSetupShortcutDimCode@1026 : ARRAY [8] OF Code[20];
       DimSetFilterCtr@1036 : Integer;
-      OverflowDimFilterErr@1037 : TextConst 'DEU=Die Konvertierung der Dimensionsfilterergebnisse ergibt einen Filter mit Überlänge.;ENU=Conversion of dimension filter results in a filter that becomes too long.';
 
     [External]
     PROCEDURE GetDimensionSetID@123(VAR DimSetEntry2@1000 : Record 480) : Integer;
@@ -147,16 +146,12 @@
 
     [External]
     PROCEDURE UpdateGlobalDimFromDimSetID@130(DimSetID@1000 : Integer;VAR GlobalDimVal1@1001 : Code[20];VAR GlobalDimVal2@1002 : Code[20]);
+    VAR
+      ShortcutDimCode@1003 : ARRAY [8] OF Code[20];
     BEGIN
-      GetGLSetup;
-      GlobalDimVal1 := '';
-      GlobalDimVal2 := '';
-      IF GLSetupShortcutDimCode[1] <> '' THEN
-        IF DimSetEntry.GET(DimSetID,GLSetupShortcutDimCode[1]) THEN
-          GlobalDimVal1 := DimSetEntry."Dimension Value Code";
-      IF GLSetupShortcutDimCode[2] <> '' THEN
-        IF DimSetEntry.GET(DimSetID,GLSetupShortcutDimCode[2]) THEN
-          GlobalDimVal2 := DimSetEntry."Dimension Value Code";
+      GetShortcutDimensions(DimSetID,ShortcutDimCode);
+      GlobalDimVal1 := ShortcutDimCode[1];
+      GlobalDimVal2 := ShortcutDimCode[2];
     END;
 
     [External]
@@ -279,9 +274,18 @@
       i@1004 : Integer;
       j@1005 : Integer;
       NoFilter@1006 : ARRAY [2] OF Text[250];
+      IsHandled@1002 : Boolean;
+      IsChecked@1007 : Boolean;
     BEGIN
+      IsChecked := FALSE;
+      IsHandled := FALSE;
+      OnBeforeCheckDimValuePosting(TableID,No,DimSetID,IsChecked,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsChecked);
+
       IF NOT CheckBlockedDimAndValues(DimSetID) THEN
         EXIT(FALSE);
+
       DefaultDim.SETFILTER("Value Posting",'<>%1',DefaultDim."Value Posting"::" ");
       DimSetEntry.RESET;
       DimSetEntry.SETRANGE("Dimension Set ID",DimSetID);
@@ -562,6 +566,7 @@
       j@1009 : Integer;
       NoFilter@1008 : ARRAY [2] OF Code[20];
       NewDimSetID@1013 : Integer;
+      IsHandled@1018 : Boolean;
     BEGIN
       OnBeforeGetDefaultDimID(TableID,No,SourceCode,GlobalDim1Code,GlobalDim2Code,InheritFromDimSetID,InheritFromTableNo);
 
@@ -581,51 +586,54 @@
         UNTIL TempDimSetEntry0.NEXT = 0;
 
       NoFilter[2] := '';
-      FOR i := 1 TO ARRAYLEN(TableID) DO BEGIN
+      FOR i := 1 TO ARRAYLEN(TableID) DO
         IF (TableID[i] <> 0) AND (No[i] <> '') THEN BEGIN
-          DefaultDim.SETRANGE("Table ID",TableID[i]);
-          NoFilter[1] := No[i];
-          FOR j := 1 TO 2 DO BEGIN
-            DefaultDim.SETRANGE("No.",NoFilter[j]);
-            IF DefaultDim.FINDSET THEN
-              REPEAT
-                IF DefaultDim."Dimension Value Code" <> '' THEN BEGIN
-                  TempDimBuf2.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
-                  IF NOT TempDimBuf2.FINDFIRST THEN BEGIN
-                    TempDimBuf2.INIT;
-                    TempDimBuf2."Table ID" := DefaultDim."Table ID";
-                    TempDimBuf2."Entry No." := 0;
-                    TempDimBuf2."Dimension Code" := DefaultDim."Dimension Code";
-                    TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
-                    TempDimBuf2.INSERT;
-                  END ELSE BEGIN
-                    IF DefaultDimPriority1.GET(SourceCode,DefaultDim."Table ID") THEN BEGIN
-                      IF DefaultDimPriority2.GET(SourceCode,TempDimBuf2."Table ID") THEN BEGIN
-                        IF DefaultDimPriority1.Priority < DefaultDimPriority2.Priority THEN BEGIN
+          IsHandled := FALSE;
+          OnGetDefaultDimOnBeforeCreate(
+            TempDimBuf2,TableID[i],No[i],GLSetupShortcutDimCode,GlobalDim1Code,GlobalDim2Code,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            DefaultDim.SETRANGE("Table ID",TableID[i]);
+            NoFilter[1] := No[i];
+            FOR j := 1 TO 2 DO BEGIN
+              DefaultDim.SETRANGE("No.",NoFilter[j]);
+              IF DefaultDim.FINDSET THEN
+                REPEAT
+                  IF DefaultDim."Dimension Value Code" <> '' THEN BEGIN
+                    TempDimBuf2.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
+                    IF NOT TempDimBuf2.FINDFIRST THEN BEGIN
+                      TempDimBuf2.INIT;
+                      TempDimBuf2."Table ID" := DefaultDim."Table ID";
+                      TempDimBuf2."Entry No." := 0;
+                      TempDimBuf2."Dimension Code" := DefaultDim."Dimension Code";
+                      TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
+                      TempDimBuf2.INSERT;
+                    END ELSE
+                      IF DefaultDimPriority1.GET(SourceCode,DefaultDim."Table ID") THEN
+                        IF DefaultDimPriority2.GET(SourceCode,TempDimBuf2."Table ID") THEN BEGIN
+                          IF DefaultDimPriority1.Priority < DefaultDimPriority2.Priority THEN BEGIN
+                            TempDimBuf2.DELETE;
+                            TempDimBuf2."Table ID" := DefaultDim."Table ID";
+                            TempDimBuf2."Entry No." := 0;
+                            TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
+                            TempDimBuf2.INSERT;
+                          END;
+                        END ELSE BEGIN
                           TempDimBuf2.DELETE;
                           TempDimBuf2."Table ID" := DefaultDim."Table ID";
                           TempDimBuf2."Entry No." := 0;
                           TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
                           TempDimBuf2.INSERT;
                         END;
-                      END ELSE BEGIN
-                        TempDimBuf2.DELETE;
-                        TempDimBuf2."Table ID" := DefaultDim."Table ID";
-                        TempDimBuf2."Entry No." := 0;
-                        TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
-                        TempDimBuf2.INSERT;
-                      END;
-                    END;
+                    IF GLSetupShortcutDimCode[1] = TempDimBuf2."Dimension Code" THEN
+                      GlobalDim1Code := TempDimBuf2."Dimension Value Code";
+                    IF GLSetupShortcutDimCode[2] = TempDimBuf2."Dimension Code" THEN
+                      GlobalDim2Code := TempDimBuf2."Dimension Value Code";
                   END;
-                  IF GLSetupShortcutDimCode[1] = TempDimBuf2."Dimension Code" THEN
-                    GlobalDim1Code := TempDimBuf2."Dimension Value Code";
-                  IF GLSetupShortcutDimCode[2] = TempDimBuf2."Dimension Code" THEN
-                    GlobalDim2Code := TempDimBuf2."Dimension Value Code";
-                END;
-              UNTIL DefaultDim.NEXT = 0;
+                UNTIL DefaultDim.NEXT = 0;
+            END;
           END;
         END;
-      END;
+
       TempDimBuf2.RESET;
       IF TempDimBuf2.FINDSET THEN BEGIN
         REPEAT
@@ -812,8 +820,8 @@
             ShortcutDimCode := DimVal.Code
           ELSE
             ERROR(
-              STRSUBSTNO(Text003,
-                ShortcutDimCode,DimVal.FIELDCAPTION(Code)));
+              Text003,
+              ShortcutDimCode,DimVal.FIELDCAPTION(Code));
         END;
       END;
     END;
@@ -873,15 +881,9 @@
     [External]
     PROCEDURE GetShortcutDimensions@129(DimSetID@1000 : Integer;VAR ShortcutDimCode@1004 : ARRAY [8] OF Code[20]);
     VAR
-      i@1006 : Integer;
+      GetShortcutDimensionValues@1001 : Codeunit 480;
     BEGIN
-      GetGLSetup;
-      FOR i := 3 TO 8 DO BEGIN
-        ShortcutDimCode[i] := '';
-        IF GLSetupShortcutDimCode[i] <> '' THEN
-          IF DimSetEntry.GET(DimSetID,GLSetupShortcutDimCode[i]) THEN
-            ShortcutDimCode[i] := DimSetEntry."Dimension Value Code";
-      END;
+      GetShortcutDimensionValues.GetShortcutDimensions(DimSetID,ShortcutDimCode);
     END;
 
     [External]
@@ -1032,18 +1034,22 @@
       EXIT(DimValuePostingErr);
     END;
 
+    [External]
     PROCEDURE DefaultDimObjectNoList@40(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     BEGIN
       DefaultDimObjectNoWithoutGlobalDimsList(TempAllObjWithCaption);
       DefaultDimObjectNoWithGlobalDimsList(TempAllObjWithCaption);
     END;
 
+    [External]
     PROCEDURE DefaultDimObjectNoWithGlobalDimsList@48(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     VAR
       TempDimField@1002 : TEMPORARY Record 2000000041;
       TempDimSetIDField@1001 : TEMPORARY Record 2000000041;
     BEGIN
-      TempDimField.SETFILTER(TableNo,'<>%1&<>%2',DATABASE::"General Ledger Setup",DATABASE::"Job Task");
+      TempDimField.SETFILTER(
+        TableNo,'<>%1&<>%2&<>%3',
+        DATABASE::"General Ledger Setup",DATABASE::"Job Task",DATABASE::"Change Global Dim. Header");
       TempDimField.SETFILTER(ObsoleteState,'<>%1',TempDimField.ObsoleteState::Removed);
       TempDimField.SETFILTER(FieldName,'*Global Dimension*');
       TempDimField.SETRANGE(Type,TempDimField.Type::Code);
@@ -1078,6 +1084,7 @@
       TempAllObjWithCaption.INSERT;
     END;
 
+    [External]
     PROCEDURE GlobalDimObjectNoList@49(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     VAR
       Field@1001 : Record 2000000041;
@@ -1119,6 +1126,7 @@
         UNTIL TempDimField.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE JobTaskDimObjectNoList@55(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     BEGIN
       // Table 1001 "Job Task" is an exception
@@ -1126,6 +1134,7 @@
       InsertObject(TempAllObjWithCaption,DATABASE::"Job Task");
     END;
 
+    [External]
     PROCEDURE FindDimFieldInTable@57(TableNo@1000 : Integer;FieldNameFilter@1001 : Text;VAR Field@1002 : Record 2000000041) : Boolean;
     BEGIN
       Field.SETRANGE(TableNo,TableNo);
@@ -1185,28 +1194,34 @@
       IF (DimCode <> '') AND (DimValCode <> '') THEN BEGIN
         IF DimVal.GET(DimCode,DimValCode) THEN BEGIN
           IF DimVal.Blocked THEN BEGIN
-            DimErr :=
-              STRSUBSTNO(
-                Text016,DimVal.TABLECAPTION,DimCode,DimValCode);
+            DimErr := STRSUBSTNO(DimValueBlockedErr,DimVal.TABLECAPTION,DimCode,DimValCode);
             EXIT(FALSE);
           END;
-          IF NOT (DimVal."Dimension Value Type" IN
-                  [DimVal."Dimension Value Type"::Standard,
-                   DimVal."Dimension Value Type"::"Begin-Total"])
-          THEN BEGIN
-            DimErr :=
-              STRSUBSTNO(Text017,DimVal.FIELDCAPTION("Dimension Value Type"),
-                DimVal.TABLECAPTION,DimCode,DimValCode,FORMAT(DimVal."Dimension Value Type"));
+          IF NOT CheckDimValueAllowed(DimVal) THEN
             EXIT(FALSE);
-          END;
         END ELSE BEGIN
           DimErr :=
-            STRSUBSTNO(
-              Text018,DimVal.TABLECAPTION,DimCode);
+            STRSUBSTNO(DimValueMissingErr,DimVal.TABLECAPTION,DimCode);
           EXIT(FALSE);
         END;
       END;
       EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckDimValueAllowed@66(DimVal@1001 : Record 349) : Boolean;
+    VAR
+      DimValueAllowed@1000 : Boolean;
+    BEGIN
+      DimValueAllowed :=
+        (DimVal."Dimension Value Type" IN [DimVal."Dimension Value Type"::Standard,DimVal."Dimension Value Type"::"Begin-Total"]);
+      IF NOT DimValueAllowed THEN
+        DimErr :=
+          STRSUBSTNO(
+            DimValueMustNotBeErr,DimVal.TABLECAPTION,DimVal."Dimension Code",DimVal.Code,FORMAT(DimVal."Dimension Value Type"))
+      ELSE
+        OnCheckDimValueAllowed(DimVal,DimValueAllowed,DimErr);
+
+      EXIT(DimValueAllowed);
     END;
 
     LOCAL PROCEDURE CheckBlockedDimAndValues@6(DimSetID@1000 : Integer) : Boolean;
@@ -1453,28 +1468,33 @@
       IF (ICDimCode <> '') AND (ICDimValCode <> '') THEN BEGIN
         IF ICDimVal.GET(ICDimCode,ICDimValCode) THEN BEGIN
           IF ICDimVal.Blocked THEN BEGIN
-            DimErr :=
-              STRSUBSTNO(
-                Text016,ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode);
+            DimErr := STRSUBSTNO(DimValueBlockedErr,ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode);
             EXIT(FALSE);
           END;
-          IF NOT (ICDimVal."Dimension Value Type" IN
-                  [ICDimVal."Dimension Value Type"::Standard,
-                   ICDimVal."Dimension Value Type"::"Begin-Total"])
-          THEN BEGIN
+          IF NOT CheckICDimValueAllowed(ICDimVal) THEN BEGIN
             DimErr :=
-              STRSUBSTNO(Text017,ICDimVal.FIELDCAPTION("Dimension Value Type"),
-                ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode,FORMAT(ICDimVal."Dimension Value Type"));
+              STRSUBSTNO(DimValueMustNotBeErr,ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode,FORMAT(ICDimVal."Dimension Value Type"));
             EXIT(FALSE);
           END;
         END ELSE BEGIN
           DimErr :=
-            STRSUBSTNO(
-              Text018,ICDimVal.TABLECAPTION,ICDimCode);
+            STRSUBSTNO(DimValueMissingErr,ICDimVal.TABLECAPTION,ICDimCode);
           EXIT(FALSE);
         END;
       END;
       EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckICDimValueAllowed@74(ICDimVal@1000 : Record 412) : Boolean;
+    VAR
+      DimValueAllowed@1001 : Boolean;
+    BEGIN
+      DimValueAllowed :=
+        ICDimVal."Dimension Value Type" IN [ICDimVal."Dimension Value Type"::Standard,ICDimVal."Dimension Value Type"::"Begin-Total"];
+
+      OnCheckICDimValueAllowed(ICDimVal,DimValueAllowed);
+
+      EXIT(DimValueAllowed);
     END;
 
     [External]
@@ -1645,8 +1665,20 @@
             JobTaskDimension2."Dimension Code" := JobTaskDimension."Dimension Code";
             JobTaskDimension2."Dimension Value Code" := JobTaskDimension."Dimension Value Code";
             JobTaskDimension2.INSERT(TRUE);
+          END ELSE BEGIN
+            JobTaskDimension2."Dimension Value Code" := JobTaskDimension."Dimension Value Code";
+            JobTaskDimension2.MODIFY(TRUE);
           END;
         UNTIL JobTaskDimension.NEXT = 0;
+
+      JobTaskDimension2.RESET;
+      JobTaskDimension2.SETRANGE("Job No.",NewJobNo);
+      JobTaskDimension2.SETRANGE("Job Task No.",NewJobTaskNo);
+      IF JobTaskDimension2.FINDSET THEN
+        REPEAT
+          IF NOT JobTaskDimension.GET(JobNo,JobTaskNo,JobTaskDimension2."Dimension Code") THEN
+            JobTaskDimension2.DELETE(TRUE);
+        UNTIL JobTaskDimension2.NEXT = 0;
     END;
 
     [External]
@@ -1868,6 +1900,7 @@
     VAR
       DimSetEntry2@1002 : Record 480;
     BEGIN
+      DimSetEntry2.SETCURRENTKEY("Dimension Code","Dimension Value Code","Dimension Set ID");
       DimSetEntry2.SETFILTER("Dimension Code",'%1',DimCode);
       DimSetEntry2.SETFILTER("Dimension Value Code",DimValueFilter);
       IF DimSetEntry2.FINDSET THEN
@@ -2065,96 +2098,100 @@
 
     [External]
     PROCEDURE ResolveDimValueFilter@47(VAR DimValueFilter@1001 : Text;DimensionCode@1000 : Code[20]);
-    VAR
-      TempDimensionValue@1002 : TEMPORARY Record 349;
     BEGIN
-      GetDimValuesWithTotalings(TempDimensionValue,DimValueFilter,DimensionCode);
-      GetFilterFromDimValuesTable(TempDimensionValue,DimValueFilter);
+      DimValueFilter := GetDimValuesWithTotalings(DimValueFilter,DimensionCode);
     END;
 
-    LOCAL PROCEDURE GetDimValuesWithTotalings@44(VAR TempDimensionValue@1004 : TEMPORARY Record 349;DimValueFilter@1002 : Text;DimensionCode@1000 : Code[20]);
+    LOCAL PROCEDURE GetDimValuesWithTotalings@85(DimValueFilter@1002 : Text;DimensionCode@1000 : Code[20]) ResultTxt : Text;
+    VAR
+      FilterChars@1007 : Text;
+      DimParam@1009 : Text;
+      CharTxt@1011 : Text;
+      DimFilterLen@1003 : Integer;
+      i@1005 : Integer;
+    BEGIN
+      IF DimensionCode = '' THEN
+        EXIT(DimValueFilter);
+      IF DimValueFilter = '' THEN
+        EXIT(DimValueFilter);
+
+      FilterChars := '()|"&@<>=.';
+      DimValueFilter := UPPERCASE(DimValueFilter);
+      DimFilterLen := STRLEN(DimValueFilter);
+      i := 1;
+      REPEAT
+        DimParam := '';
+        CharTxt := FORMAT(DimValueFilter[i]);
+
+        WHILE (STRPOS(FilterChars,CharTxt) > 0) AND (i <= DimFilterLen) DO BEGIN
+          ResultTxt += CharTxt;
+          i += 1;
+          CharTxt := FORMAT(DimValueFilter[i]);
+        END;
+
+        WHILE (STRPOS(FilterChars,CharTxt) = 0) AND (i <= DimFilterLen) DO BEGIN
+          DimParam += CharTxt;
+          i += 1;
+          CharTxt := FORMAT(DimValueFilter[i]);
+        END;
+        IF DimParam <> '' THEN
+          ResultTxt += ParseDimParam(DimParam,DimensionCode);
+      UNTIL i > DimFilterLen;
+    END;
+
+    LOCAL PROCEDURE ParseDimParam@145(DimValueFilter@1000 : Text;DimensionCode@1002 : Code[20]) ResultTxt : Text;
     VAR
       DimensionValue@1001 : Record 349;
+      TempDimensionValue@1003 : TEMPORARY Record 349;
+      CheckStr@1005 : Text;
     BEGIN
-      IF NOT TempDimensionValue.ISTEMPORARY OR (DimensionCode = '') THEN
-        EXIT;
+      // Possible input values: blank filter, code or code with *
+      IF DELCHR(DimValueFilter) = '' THEN
+        EXIT(DimValueFilter);
+
       DimensionValue.SETRANGE("Dimension Code",DimensionCode);
       DimensionValue.SETFILTER(Code,DimValueFilter);
+      DimensionValue.SETFILTER(Totaling,'<>%1','');
+      IF DimensionValue.ISEMPTY THEN
+        EXIT(DimValueFilter);
+
+      AddTempDimValueFromTotaling(TempDimensionValue,CheckStr,DimensionCode,DimValueFilter);
+
+      IF TempDimensionValue.FINDSET THEN
+        REPEAT
+          ResultTxt += TempDimensionValue.Code + '|'
+        UNTIL TempDimensionValue.NEXT = 0;
+      IF ResultTxt <> '' THEN
+        ResultTxt := '(' + COPYSTR(ResultTxt,1,STRLEN(ResultTxt) - 1) + ')';
+    END;
+
+    LOCAL PROCEDURE AddTempDimValueFromTotaling@166(VAR TempDimensionValue@1002 : TEMPORARY Record 349;VAR CheckStr@1005 : Text;DimensionCode@1000 : Code[20];Totaling@1001 : Text);
+    VAR
+      DimensionValue@1003 : Record 349;
+    BEGIN
+      IF STRPOS(CheckStr,'(' + Totaling + ')') > 0 THEN
+        EXIT;
+      CheckStr += '(' + Totaling + ')';
+      DimensionValue.SETRANGE("Dimension Code",DimensionCode);
+      DimensionValue.SETFILTER(Code,Totaling);
       IF DimensionValue.FINDSET THEN
         REPEAT
-          TempDimensionValue.INIT;
-          TempDimensionValue.Code := DimensionValue.Code;
-          TempDimensionValue."Dimension Code" := DimensionValue."Dimension Code";
-          TempDimensionValue."Dimension Value Type" := DimensionValue."Dimension Value Type";
-          IF TempDimensionValue.INSERT THEN
-            IF DimensionValue.Totaling <> '' THEN
-              GetDimValuesWithTotalings(TempDimensionValue,DimensionValue.Totaling,DimensionCode);
+          IF DimensionValue.Totaling <> '' THEN
+            AddTempDimValueFromTotaling(TempDimensionValue,CheckStr,DimensionCode,DimensionValue.Totaling)
+          ELSE BEGIN
+            TempDimensionValue := DimensionValue;
+            IF TempDimensionValue.INSERT THEN;
+          END;
         UNTIL DimensionValue.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE GetFilterFromDimValuesTable@42(VAR TempDimensionValue@1001 : TEMPORARY Record 349;VAR DimValueFilter@1000 : Text);
-    VAR
-      DimensionValue@1005 : Record 349;
-      RangeStartCode@1006 : Code[20];
-      PreviousCode@1002 : Code[20];
-      RangeStarted@1003 : Boolean;
-      Finished@1007 : Boolean;
-    BEGIN
-      WITH TempDimensionValue DO BEGIN
-        IF NOT ISTEMPORARY THEN
-          EXIT;
-        SETFILTER("Dimension Value Type",'%1|%2',"Dimension Value Type"::Standard,"Dimension Value Type"::Heading);
-        IF FINDSET THEN BEGIN
-          Finished := FALSE;
-          DimensionValue.SETRANGE("Dimension Code","Dimension Code");
-          DimensionValue.FINDSET;
-          DimValueFilter := '';
-          REPEAT
-            IF Code = DimensionValue.Code THEN BEGIN
-              IF NOT RangeStarted THEN BEGIN
-                RangeStarted := TRUE;
-                RangeStartCode := Code;
-              END;
-              PreviousCode := Code;
-              DimensionValue.NEXT;
-              IF NEXT = 0 THEN
-                Finished := TRUE;
-            END ELSE BEGIN
-              IF RangeStarted THEN BEGIN
-                AddRangeToFilter(DimValueFilter,RangeStartCode,PreviousCode);
-                RangeStarted := FALSE;
-              END;
-              REPEAT
-                DimensionValue.NEXT;
-              UNTIL DimensionValue.Code = Code;
-            END;
-          UNTIL Finished;
-          IF RangeStarted THEN
-            AddRangeToFilter(DimValueFilter,RangeStartCode,PreviousCode);
-        END
-      END
-    END;
-
-    LOCAL PROCEDURE AddRangeToFilter@24(VAR DimValueFilter@1000 : Text;RangeStartCode@1002 : Code[20];RangeEndCode@1001 : Code[20]);
-    BEGIN
-      IF DimValueFilter <> '' THEN BEGIN
-        IF STRLEN(DimValueFilter) + 1 > MAXSTRLEN(DimValueFilter) THEN
-          ERROR(OverflowDimFilterErr);
-        DimValueFilter := DimValueFilter + '|';
-      END;
-      IF RangeStartCode = RangeEndCode THEN BEGIN
-        IF STRLEN(DimValueFilter) + STRLEN(RangeStartCode) > MAXSTRLEN(DimValueFilter) THEN
-          ERROR(OverflowDimFilterErr);
-        DimValueFilter := DimValueFilter + RangeStartCode;
-      END ELSE BEGIN
-        IF STRLEN(DimValueFilter) + STRLEN(RangeStartCode) + 2 + STRLEN(RangeEndCode) > MAXSTRLEN(DimValueFilter) THEN
-          ERROR(OverflowDimFilterErr);
-        DimValueFilter := DimValueFilter + RangeStartCode + '..' + RangeEndCode;
-      END;
     END;
 
     [Integration]
     PROCEDURE OnAfterSetupObjectNoList@2(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckDimValuePosting@67(TableID@1002 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];DimSetID@1000 : Integer;VAR IsChecked@1003 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 
@@ -2170,6 +2207,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnTypeToTableID2@38(VAR TableID@1002 : Integer;Type@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckDimValueAllowed@69(DimVal@1000 : Record 349;VAR DimValueAllowed@1001 : Boolean;VAR DimErr@1002 : Text[250]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckICDimValueAllowed@75(ICDimVal@1000 : Record 412;VAR DimValueAllowed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetDefaultDimOnBeforeCreate@87(VAR TempDimBuf@1000 : TEMPORARY Record 360;TableID@1001 : Integer;No@1002 : Code[20];GLSetupShortcutDimCode@1003 : ARRAY [8] OF Code[20];GlobalDim1Code@1004 : Code[20];GlobalDim2Code@1005 : Code[20];VAR IsHandled@1006 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -76,7 +76,7 @@
     PROCEDURE RunCustomerStatementReport@5(UseRequestPage@1014 : Boolean);
     VAR
       CustomerStatementReport@1013 : Report 116;
-      AccSchedManagement@1012 : Codeunit 8;
+      AccountingPeriodMgt@1012 : Codeunit 360;
       NewPrintEntriesDue@1011 : Boolean;
       NewPrintAllHavingEntry@1010 : Boolean;
       NewPrintAllHavingBal@1009 : Boolean;
@@ -101,7 +101,7 @@
       NewDateChoice := DateChoice::"Due Date";
       NewLogInteraction := TRUE;
 
-      NewStartDate := AccSchedManagement.FindFiscalYear(WORKDATE);
+      NewStartDate := AccountingPeriodMgt.FindFiscalYear(WORKDATE);
       NewEndDate := WORKDATE;
 
       CustomerStatementReport.InitializeRequest(
@@ -122,7 +122,6 @@
       TrialBalance.RUN;
     END;
 
-    [Internal]
     PROCEDURE RunDetailTrialBalanceReport@6(UseRequestPage@1001 : Boolean);
     VAR
       DetailTrialBalance@1000 : Report 4;

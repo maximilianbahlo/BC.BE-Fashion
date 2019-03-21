@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,8 @@
             ShouldRedistributeInvoiceAmount@1006 : Boolean;
             CreditLimitExceeded@1008 : Boolean;
           BEGIN
+            OnBeforeRun(Rec);
+
             TESTFIELD("Document Type","Document Type"::"Blanket Order");
             ShouldRedistributeInvoiceAmount := SalesCalcDiscountByType.ShouldRedistributeInvoiceDiscountAmount(Rec);
 
@@ -139,6 +141,8 @@
               UNTIL BlanketOrderSalesLine.NEXT = 0;
             END;
 
+            OnAfterInsertAllSalesOrderLines(Rec,SalesOrderHeader);
+
             IF SalesSetup."Default Posting Date" = SalesSetup."Default Posting Date"::"No Date" THEN BEGIN
               SalesOrderHeader."Posting Date" := 0D;
               SalesOrderHeader.MODIFY;
@@ -156,19 +160,23 @@
             IF (NOT HideValidationDialog) AND (NOT CreditLimitExceeded) THEN
               CustCheckCreditLimit.BlanketSalesOrderToOrderCheck(SalesOrderHeader);
 
+            OnBeforeReserveItemsManuallyLoop(Rec,SalesOrderHeader,TempSalesLine);
             COMMIT;
 
-            IF TempSalesLine.FIND('-') THEN
-              IF CONFIRM(Text003,TRUE) THEN
-                REPEAT
-                  CLEAR(Reservation);
-                  Reservation.SetSalesLine(TempSalesLine);
-                  Reservation.RUNMODAL;
-                  FIND;
-                UNTIL TempSalesLine.NEXT = 0;
+            IF GUIALLOWED THEN
+              IF TempSalesLine.FIND('-') THEN
+                IF CONFIRM(Text003,TRUE) THEN
+                  REPEAT
+                    CLEAR(Reservation);
+                    Reservation.SetSalesLine(TempSalesLine);
+                    Reservation.RUNMODAL;
+                    FIND;
+                  UNTIL TempSalesLine.NEXT = 0;
 
             CLEAR(CustCheckCreditLimit);
             CLEAR(ItemCheckAvail);
+
+            OnAfterRun(Rec,SalesOrderHeader);
           END;
 
   }
@@ -202,6 +210,7 @@
         SalesOrderHeader."No." := '';
 
         SalesOrderLine.LOCKTABLE;
+        OnBeforeInsertSalesOrderHeader(SalesOrderHeader,SalesHeader);
         SalesOrderHeader.INSERT(TRUE);
 
         IF "Order Date" = 0D THEN
@@ -220,7 +229,7 @@
 
         SalesOrderHeader."Prepayment %" := PrepmtPercent;
 
-        OnBeforeInsertSalesOrderHeader(SalesOrderHeader,SalesHeader);
+        OnBeforeSalesOrderHeaderModify(SalesOrderHeader,SalesHeader);
         SalesOrderHeader.MODIFY;
       END;
     END;
@@ -318,6 +327,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterRun@13(VAR SalesHeader@1000 : Record 36;VAR SalesOrderHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@12(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertSalesOrderHeader@6(VAR SalesOrderHeader@1000 : Record 36;BlanketOrderSalesHeader@1001 : Record 36);
     BEGIN
     END;
@@ -329,6 +348,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertSalesOrderLine@7(VAR SalesOrderLine@1000 : Record 37;SalesOrderHeader@1001 : Record 36;BlanketOrderSalesLine@1002 : Record 37;BlanketOrderSalesHeader@1003 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertAllSalesOrderLines@10(BlanketOrderSalesHeader@1000 : Record 36;OrderSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesOrderHeaderModify@9(VAR SalesOrderHeader@1000 : Record 36;BlanketOrderSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReserveItemsManuallyLoop@15(VAR SalesHeader@1000 : Record 36;VAR SalesOrderHeader@1001 : Record 36;VAR TempSalesLine@1002 : TEMPORARY Record 37);
     BEGIN
     END;
 

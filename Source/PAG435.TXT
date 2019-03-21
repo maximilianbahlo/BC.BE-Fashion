@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,14 @@
     SourceTable=Table296;
     PageType=ListPart;
     AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       DescriptionIndent := 0;
+                       DescriptionOnFormat;
+                       OriginalAmountOnFormat;
+                       RemainingAmountOnFormat;
+                       AmountOnFormat;
+                     END;
+
     OnAfterGetCurrRecord=BEGIN
                            SetShowMandatoryConditions;
                          END;
@@ -46,6 +54,8 @@
                 ContainerType=ContentArea }
 
     { 1   ;1   ;Group     ;
+                IndentationColumnName=DescriptionIndent;
+                IndentationControls=Description;
                 GroupType=Repeater }
 
     { 28  ;2   ;Field     ;
@@ -98,6 +108,15 @@
                            ENU=Specifies the document number of the customer ledger entry this reminder line is for.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                OnLookup=BEGIN
+                           LookupDocNo;
+                           CurrPage.UPDATE;
+                         END;
+
                 ShowMandatory=TypeIsCustomerLedgerEntry }
 
     { 22  ;2   ;Field     ;
@@ -110,26 +129,34 @@
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an, die auf dem Inhalt des Felds "Art" basiert.;
                            ENU=Specifies an entry description, based on the contents of the Type field.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Description }
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=DescriptionEmphasize }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursprungsbetrag des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the original amount of the customer ledger entry that this reminder line is for.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Original Amount";
-                Visible=FALSE }
+                Visible=FALSE;
+                Style=Strong;
+                StyleExpr=OriginalAmountEmphasize }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Restbetrag des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the remaining amount of the customer ledger entry this reminder line is for.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Remaining Amount" }
+                SourceExpr="Remaining Amount";
+                Style=Strong;
+                StyleExpr=RemainingAmountEmphasize }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag in der Währung an, die Sie auf dem Mahnungskopf angegeben haben.;
                            ENU=Specifies the amount in the currency that is represented by the currency code on the reminder header.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount }
+                SourceExpr=Amount;
+                Style=Strong;
+                StyleExpr=AmountEmphasize }
 
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Mahnstufe;
@@ -162,28 +189,23 @@
                 SourceExpr="Applies-to Document No.";
                 Visible=FALSE }
 
-    { 5157804;2;Field     ;
-                SourceExpr="Entry Type" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Account No." }
-
-    { 5157803;2;Field     ;
-                SourceExpr="Our Account No." }
-
-    { 5157862;2;Field     ;
-                SourceExpr="Entry Comment" }
-
   }
   CODE
   {
     VAR
       TransferExtendedText@1000 : Codeunit 378;
+      DescriptionEmphasize@19010547 : Boolean INDATASET;
+      DescriptionIndent@19057867 : Integer INDATASET;
+      OriginalAmountEmphasize@19056258 : Boolean INDATASET;
+      RemainingAmountEmphasize@19074967 : Boolean INDATASET;
+      AmountEmphasize@19073101 : Boolean INDATASET;
       TypeIsGLAccount@1002 : Boolean;
       TypeIsCustomerLedgerEntry@1001 : Boolean;
 
     LOCAL PROCEDURE InsertExtendedText@5(Unconditionally@1000 : Boolean);
     BEGIN
+      OnBeforeInsertExtendedText(Rec);
+
       IF TransferExtendedText.ReminderCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
         CurrPage.SAVERECORD;
         TransferExtendedText.InsertReminderExtText(Rec);
@@ -202,25 +224,40 @@
       InsertExtendedText(FALSE);
     END;
 
+    LOCAL PROCEDURE DescriptionOnFormat@19023855();
+    BEGIN
+      IF "Detailed Interest Rates Entry" THEN
+        DescriptionIndent := 2;
+      DescriptionEmphasize := NOT "Detailed Interest Rates Entry";
+    END;
+
+    LOCAL PROCEDURE OriginalAmountOnFormat@19024851();
+    BEGIN
+      OriginalAmountEmphasize := NOT "Detailed Interest Rates Entry";
+    END;
+
+    LOCAL PROCEDURE RemainingAmountOnFormat@19008406();
+    BEGIN
+      RemainingAmountEmphasize := NOT "Detailed Interest Rates Entry";
+    END;
+
+    LOCAL PROCEDURE AmountOnFormat@19014598();
+    BEGIN
+      AmountEmphasize := NOT "Detailed Interest Rates Entry";
+    END;
+
     LOCAL PROCEDURE SetShowMandatoryConditions@1();
     BEGIN
       TypeIsGLAccount := Type = Type::"G/L Account";
       TypeIsCustomerLedgerEntry := Type = Type::"Customer Ledger Entry"
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertExtendedText@2(VAR ReminderLine@1000 : Record 296);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  28.05.15   Extended Application (Extension)
-                      - New Fields added
-      VAL  04.07.16   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

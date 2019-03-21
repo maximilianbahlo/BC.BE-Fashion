@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Online Map-Einrichtung;
                ENU=Online Map Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table800;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=VAR
                  OnlineMapMgt@1000 : Codeunit 802;
                BEGIN

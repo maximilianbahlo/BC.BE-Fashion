@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -17,8 +17,7 @@
     OnOpenPage=BEGIN
                  Posting := Posting::"Remaining Amount";
 
-                 IF BalanceAmount = 0 THEN
-                   BalanceAmount := Amount + AppliedAmount;
+                 UpdateAmounts;
                END;
 
     OnQueryClosePage=BEGIN
@@ -40,13 +39,28 @@
                 OptionCaptionML=[DEU=,Restbetrag als Zahlungstoleranz buchen?,Restbetrag offen lassen?;
                                  ENU=,Post the Balance as Payment Tolerance?,Leave a Remaining Amount?];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Posting }
+                SourceExpr=Posting;
+                OnValidate=BEGIN
+                             UpdateAmounts;
+                           END;
+                            }
 
     { 2   ;1   ;Group     ;
                 CaptionML=[DEU=Details;
-                           ENU=Details];
-                InstructionalTextML=[DEU=Beim Buchen dieses Ausgleichs wird ein Restbetrag verbleiben. Sie können alle Posten schließen, indem Sie den Betrag als Zahlungstoleranz buchen.;
-                                     ENU=Posting this application will create an outstanding balance. You can close all entries by posting the balance as a payment tolerance amount.] }
+                           ENU=Details] }
+
+    { 1   ;2   ;Group     ;
+                Visible=Posting = Posting::"Payment Tolerance Accounts";
+                GroupType=Group;
+                InstructionalTextML=[DEU=Beim Buchen dieser Anwendung wird ein ausstehender Saldo erstellt. Sie können alle Einträge schließen, indem Sie den Saldo als Zahlungstoleranzbetrag buchen.;
+                                     ENU=Posting this application will create an outstanding balance. You can close all entries by posting the balance as a payment tolerance amount.];
+                Layout=Rows }
+
+    { 4   ;2   ;Group     ;
+                Visible=Posting = Posting::"Remaining Amount";
+                GroupType=Group;
+                InstructionalTextML=[DEU=Das Buchen dieser Anwendung wird als Teilzahlung mit ausstehendem Saldo gehandhabt. Das Dokument wird nicht geschlossen.;
+                                     ENU=Posting this application will be handled as a partial payment with a remaining balance. The document will not be closed.] }
 
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Buchungsdatum;
@@ -65,6 +79,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustVendNo;
                 Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                Name=AccountName;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Debitors oder Kreditors an.;
+                           ENU=Specifies the name of the customer or vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AccountName }
 
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Belegnr.;
@@ -90,7 +113,7 @@
                 ToolTipML=[DEU=Legt den Betrag fest, auf den sich die Zahlungstoleranzwarnung bezieht.;
                            ENU=Specifies the amount that the payment tolerance warning refers to.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount;
+                SourceExpr=ApplyingAmount;
                 Editable=FALSE }
 
     { 15  ;2   ;Field     ;
@@ -119,22 +142,34 @@
       CustVendNo@1023 : Code[20];
       DocNo@1003 : Code[20];
       CurrencyCode@1001 : Code[10];
-      Amount@1006 : Decimal;
-      AppliedAmount@1011 : Decimal;
-      BalanceAmount@1009 : Decimal;
+      OriginalApplyingAmount@1006 : Decimal;
+      OriginalAppliedAmount@1011 : Decimal;
+      ApplyingAmount@1007 : Decimal;
+      AppliedAmount@1000 : Decimal;
+      BalanceAmount@1004 : Decimal;
       Posting@1015 : ' ,Payment Tolerance Accounts,Remaining Amount';
       NewPostingAction@1005 : Integer;
+      AccountName@1009 : Text;
 
     [External]
     PROCEDURE SetValues@1(ShowPostingDate@1000 : Date;ShowCustVendNo@1001 : Code[20];ShowDocNo@1003 : Code[20];ShowCurrencyCode@1002 : Code[10];ShowAmount@1004 : Decimal;ShowAppliedAmount@1005 : Decimal;ShowBalance@1007 : Decimal);
+    VAR
+      BalAmount@1006 : Decimal;
     BEGIN
+      CLEAR(BalAmount);
       PostingDate := ShowPostingDate;
       CustVendNo := ShowCustVendNo;
       DocNo := ShowDocNo;
       CurrencyCode := ShowCurrencyCode;
-      Amount := ShowAmount;
-      AppliedAmount := ShowAppliedAmount;
-      BalanceAmount := ShowBalance;
+      OriginalApplyingAmount := ShowAmount;
+      OriginalAppliedAmount := ShowAppliedAmount;
+      BalAmount := ShowBalance;
+    END;
+
+    [External]
+    PROCEDURE SetAccountName@10(NewAccountName@1000 : Text);
+    BEGIN
+      AccountName := NewAccountName;
     END;
 
     [External]
@@ -161,6 +196,29 @@
     PROCEDURE InitializeOption@3(OptionValue@1000 : Integer);
     BEGIN
       NewPostingAction := OptionValue;
+    END;
+
+    LOCAL PROCEDURE UpdateAmounts@6();
+    BEGIN
+      CASE Posting OF
+        Posting::"Payment Tolerance Accounts":
+          BEGIN
+            ApplyingAmount := OriginalApplyingAmount;
+            AppliedAmount := OriginalAppliedAmount;
+            BalanceAmount := 0;
+          END;
+        Posting::"Remaining Amount":
+          BEGIN
+            IF ABS(OriginalApplyingAmount) < ABS(OriginalAppliedAmount) THEN BEGIN
+              ApplyingAmount := OriginalApplyingAmount;
+              AppliedAmount := -OriginalApplyingAmount;
+            END ELSE BEGIN
+              ApplyingAmount := -OriginalAppliedAmount;
+              AppliedAmount := OriginalAppliedAmount;
+            END;
+            BalanceAmount := OriginalApplyingAmount + OriginalAppliedAmount;
+          END;
+      END;
     END;
 
     BEGIN

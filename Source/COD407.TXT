@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -119,10 +119,9 @@
                 "Line No." := ("Line No." + GenJnlLine2."Line No.") DIV 2
               ELSE
                 ERROR(
-                  STRSUBSTNO(
-                    Text000,
-                    PrevGenJnlLine2."Line No.",
-                    GenJnlLine2."Line No."));
+                  Text000,
+                  PrevGenJnlLine2."Line No.",
+                  GenJnlLine2."Line No.");
             "Document Type" := PrevGenJnlLine2."Document Type";
             "Account Type" := "Account Type"::"G/L Account";
             Correction := PrevGenJnlLine2.Correction;

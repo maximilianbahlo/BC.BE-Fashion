@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -84,7 +84,7 @@
                       OnAction=VAR
                                  SubscriberInvoked@1000 : Boolean;
                                BEGIN
-                                 OnAfterImportBankTransactions(SubscriberInvoked);
+                                 OnAfterImportBankTransactions(SubscriberInvoked,Rec);
                                  IF NOT SubscriberInvoked THEN BEGIN
                                    BankAccReconciliation.GET("Statement Type","Bank Account No.","Statement No.");
                                    BankAccReconciliation.ImportBankStatement;
@@ -185,7 +185,7 @@
                                  ENU=New Finance Charge Memo];
                       ToolTipML=[DEU=Definieren Sie ein Memo mit Informationen zu den berechneten Zinsen auf offene Salden eines Kontos. Sie können das Memo anschließend in einer E-Mail an den Debitor senden.;
                                  ENU=Define a memo that includes information about the calculated interest on outstanding balances of an account. You can then send the memo in an email to the customer.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(Account No.);
                       Enabled=FinanceChargeMemoEnabled;
@@ -380,7 +380,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  BankAccReconciliation.GET("Statement Type","Bank Account No.","Statement No.");
@@ -394,7 +394,7 @@
                                  ENU=Line Dimensions];
                       ToolTipML=[DEU=Zeigen Sie die für die aktuelle Zeile eingerichteten Zeilendimensionssätze an, oder bearbeiten Sie sie.;
                                  ENU=View or edit the line dimensions sets that are set up for the current line.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -583,7 +583,7 @@
                 SourceExpr="Account No.";
                 OnValidate=BEGIN
                              CurrPage.UPDATE;
-                             IF Difference > 0 THEN
+                             IF Difference <> 0 THEN
                                TransferRemainingAmountToAccount;
                            END;
                             }
@@ -690,21 +690,21 @@
     { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -719,7 +719,7 @@
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -734,7 +734,7 @@
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -749,7 +749,7 @@
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -764,7 +764,7 @@
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -779,7 +779,7 @@
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -996,7 +996,7 @@
     END;
 
     [Integration]
-    PROCEDURE OnAfterImportBankTransactions@9(VAR SubscriberInvoked@1000 : Boolean);
+    PROCEDURE OnAfterImportBankTransactions@9(VAR SubscriberInvoked@1000 : Boolean;VAR BankAccReconciliationLine@1001 : Record 274);
     BEGIN
     END;
 

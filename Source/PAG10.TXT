@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,FN11.02,SRT;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Länder/Regionen;
                ENU=Countries/Regions];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table9;
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -29,6 +31,34 @@
                       RunObject=Page 575;
                       RunPageLink=Country/Region Code=FIELD(Code);
                       Image=NumberSetup }
+      { 5       ;2   ;Action    ;
+                      Name=CustomAddressFormat;
+                      CaptionML=[DEU=Benutzerdefiniertes Adressformat;
+                                 ENU=Custom Address Format];
+                      ToolTipML=[DEU=Definieren Sie den Bereich und die Reihenfolge der Felder, aus denen der Abschnitt "Land/Region" der Adresse gebildet wird.;
+                                 ENU=Define the scope and order of fields that make up the country/region address.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled="Address Format" = "Address Format"::Custom;
+                      PromotedIsBig=Yes;
+                      Image=Addresses;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CustomAddressFormat@1000 : Record 725;
+                                 CustomAddressFormatPage@1001 : Page 725;
+                               BEGIN
+                                 IF "Address Format" <> "Address Format"::Custom THEN
+                                   EXIT;
+
+                                 CustomAddressFormat.FILTERGROUP(2);
+                                 CustomAddressFormat.SETRANGE("Country/Region Code",Code);
+                                 CustomAddressFormat.FILTERGROUP(0);
+
+                                 CLEAR(CustomAddressFormatPage);
+                                 CustomAddressFormatPage.SETTABLEVIEW(CustomAddressFormat);
+                                 CustomAddressFormatPage.RUNMODAL;
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -63,6 +93,10 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Contact Address Format" }
 
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="County Name" }
+
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den EU-Code für das Land bzw. die Region des jeweiligen Geschäftspartners an.;
                            ENU=Specifies the EU code for the country/region you are doing business with.];
@@ -81,20 +115,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Scheme" }
 
-    { 5157802;2;Field     ;
-                SourceExpr="Default Length Branch Code" }
-
-    { 5157803;2;Field     ;
-                SourceExpr="Default Length Account No." }
-
-    { 5157804;2;Field     ;
-                SourceExpr="ISO Bank Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Reference Size" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
+
+    { 8   ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Country/Region Code=FIELD(Code);
+                PagePartID=Page727;
+                Visible="Address Format" = "Address Format"::Custom;
+                PartType=Page }
 
     { 1900383207;1;Part   ;
                 Visible=FALSE;
@@ -110,39 +139,7 @@
   CODE
   {
 
-    PROCEDURE GetSelectionFilter_FN@5079201() : Text;
-    VAR
-      CountryRegion_LT@5079201 : Record 9;
-      SelectionFilterManagement_LC@5079200 : Codeunit 46;
     BEGIN
-      // BEDAV CLI 03.08.15..
-      CurrPage.SETSELECTIONFILTER(CountryRegion_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForCountryRegionCode_FN(CountryRegion_LT));
-      // ..BEDAV CLI 03.08.15
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Field added
-      -----------------------------------------------------
-      Fashion
-      BEDAV CLI 17.12.15 Fkt. GetSelectionFilter_FN
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Field added
-      -----------------------------------------------------
-      beterna ROP 27.06.18 #1139, Field "Reference Size"
-    }
     END.
   }
 }

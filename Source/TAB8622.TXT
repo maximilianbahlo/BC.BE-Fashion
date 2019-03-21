@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
                END;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Zeile konfigurieren;
                ENU=Config. Line];
   }
@@ -35,8 +36,8 @@
                                                    OptionCaptionML=[DEU=Bereich,Gruppe,Tabelle;
                                                                     ENU=Area,Group,Table];
                                                    OptionString=Area,Group,Table }
-    { 3   ;   ;Table ID            ;Integer       ;TableRelation=IF (Line Type=CONST(Table)) Object.ID WHERE (Type=CONST(Table),
-                                                                                                              ID=FILTER(..99000999|2000000004|2000000005));
+    { 3   ;   ;Table ID            ;Integer       ;TableRelation=IF (Line Type=CONST(Table)) AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table),
+                                                                                                                                  Object ID=FILTER(..99000999|2000000004|2000000005));
                                                    OnValidate=VAR
                                                                 RecRef@1000 : RecordRef;
                                                               BEGIN
@@ -253,7 +254,14 @@
 
     [External]
     PROCEDURE ShowTableData@3();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeShowTableData(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF ("Line Type" = "Line Type"::Table) AND ("Page ID" <> 0) THEN
         PAGE.RUN("Page ID");
     END;
@@ -430,13 +438,11 @@
       HideValidationDialog := NewHideValidationDialog;
     END;
 
-    [Internal]
     PROCEDURE GetNoOfRecords@11() : Integer;
     BEGIN
       EXIT(GetNoOfDatabaseRecords("Table ID","Company Filter"));
     END;
 
-    [Internal]
     PROCEDURE GetNoOfRecordsSourceTable@12() : Integer;
     BEGIN
       EXIT(GetNoOfDatabaseRecords("Table ID","Company Filter (Source Table)"));
@@ -481,6 +487,11 @@
         MESSAGE(NoDuplicateLinesMsg)
       ELSE
         MESSAGE(NoOfDuplicateLinesDeletedMsg,NoOfDuplicateLines);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowTableData@17(ConfigLine@1000 : Record 8622;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,14 +32,14 @@
       SetFromRefNo@1013 : Integer;
       SetFromVariantCode@1014 : Code[10];
       SetFromLocationCode@1015 : Code[10];
-      SetFromSerialNo@1017 : Code[20];
-      SetFromLotNo@1018 : Code[20];
+      SetFromSerialNo@1017 : Code[50];
+      SetFromLotNo@1018 : Code[50];
       SetFromQtyPerUOM@1019 : Decimal;
       DeleteItemTracking@1016 : Boolean;
       Text004@1007 : TextConst 'DEU=darf nicht ausgefüllt sein, wenn eine Menge reserviert ist;ENU=must not be filled in when a quantity is reserved';
 
     [External]
-    PROCEDURE CreateReservation@1(ServiceLine@1000 : Record 5902;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20]);
+    PROCEDURE CreateReservation@1(ServiceLine@1000 : Record 5902;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -222,6 +222,8 @@
 
       IF NewServiceLine."Line No." <> OldServiceLine."Line No." THEN
         HasError := TRUE;
+
+      OnVerifyChangeOnBeforeHasError(NewServiceLine,OldServiceLine,HasError,ShowError);
 
       IF HasError THEN
         IF (NewServiceLine."No." <> OldServiceLine."No.") OR
@@ -506,6 +508,11 @@
         ReqLine."Variant Code",ReqLine."Location Code",ReqLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
       CreateBindingReservation(ServiceLine,ReqLine.Description,ReqLine."Due Date",ReservQty,ReservQtyBase);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@16(NewServiceLine@1000 : Record 5902;OldServiceLine@1001 : Record 5902;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

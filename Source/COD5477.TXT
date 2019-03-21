@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -26,6 +26,10 @@
       GraphMgtGeneralTools@1007 : Codeunit 5465;
       CanOnlySetUOMForTypeItemErr@1008 : TextConst '@@@={Locked};DEU=Unit of Measure can be set only for lines with type Item.;ENU=Unit of Measure can be set only for lines with type Item.';
       SkipUpdateDiscounts@1014 : Boolean;
+      InvoiceIdIsNotSpecifiedErr@1009 : TextConst '@@@={Locked};DEU=Invoice ID is not specified.;ENU=Invoice ID is not specified.';
+      IntegrationRecordDoesNotExistErr@1010 : TextConst '@@@={Locked};DEU=No Integration Record with the specified ID exists.;ENU=No Integration Record with the specified ID exists.';
+      EntityIsNotFoundErr@1012 : TextConst '@@@={Locked};DEU=Sales Invoice Entity is not found.;ENU=Sales Invoice Entity is not found.';
+      AggregatorCategoryLbl@1011 : TextConst '@@@={Locked};DEU=Sales Invoice Aggregator;ENU=Sales Invoice Aggregator';
 
     [EventSubscriber(Table,36,OnAfterInsertEvent)]
     LOCAL PROCEDURE OnAfterInsertSalesHeader@2(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
@@ -57,6 +61,7 @@
 
       IF NOT SalesInvoiceEntityAggregate.GET(Rec."No.",FALSE) THEN
         EXIT;
+
       SalesInvoiceEntityAggregate.DELETE;
     END;
 
@@ -239,6 +244,52 @@
       SetStatusOptionFromCancelledDocument(Rec);
     END;
 
+    [EventSubscriber(Codeunit,80,OnBeforeSalesInvHeaderInsert)]
+    LOCAL PROCEDURE OnBeforeSalesInvHeaderInsert@81(VAR SalesInvHeader@1000 : Record 112;SalesHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
+    VAR
+      IntegrationRecord@1003 : Record 5151;
+      SalesInvoiceEntityAggregate@1004 : Record 5475;
+      IsRenameAllowed@1005 : Boolean;
+    BEGIN
+      IF SalesInvHeader.ISTEMPORARY OR (NOT GraphMgtGeneralTools.IsApiEnabled) THEN
+        EXIT;
+
+      IF ISNULLGUID(SalesHeader.Id) THEN BEGIN
+        SENDTRACETAG('00006TK',AggregatorCategoryLbl,VERBOSITY::Error,InvoiceIdIsNotSpecifiedErr,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      IF SalesInvHeader."Pre-Assigned No." <> SalesHeader."No." THEN
+        EXIT;
+
+      IF SalesInvHeader.Id <> SalesHeader.Id THEN
+        EXIT;
+
+      IF NOT SalesInvoiceEntityAggregate.GET(SalesHeader."No.",FALSE) THEN BEGIN
+        SENDTRACETAG('00006TL',AggregatorCategoryLbl,VERBOSITY::Error,EntityIsNotFoundErr,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      IF SalesInvoiceEntityAggregate.Id <> SalesHeader.Id THEN
+        EXIT;
+
+      IF NOT IntegrationRecord.GET(SalesHeader.Id) THEN BEGIN
+        SENDTRACETAG('00006TM',AggregatorCategoryLbl,VERBOSITY::Error,IntegrationRecordDoesNotExistErr,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      // Posting will insert it again
+      IntegrationRecord.DELETE;
+
+      IsRenameAllowed := SalesInvoiceEntityAggregate.GetIsRenameAllowed;
+      SalesInvoiceEntityAggregate.SetIsRenameAllowed(TRUE);
+      SalesInvoiceEntityAggregate.RENAME(SalesInvHeader."No.",TRUE);
+      SalesInvoiceEntityAggregate.SetIsRenameAllowed(IsRenameAllowed);
+    END;
+
     PROCEDURE PropagateOnInsert@15(VAR SalesInvoiceEntityAggregate@1000 : Record 5475;VAR TempFieldBuffer@1003 : TEMPORARY Record 8450);
     VAR
       SalesHeader@1001 : Record 36;
@@ -304,17 +355,26 @@
     VAR
       SalesInvoiceHeader@1001 : Record 112;
       SalesHeader@1002 : Record 36;
+      GraphMgtGeneralTools@1003 : Codeunit 5465;
     BEGIN
       IF SalesInvoiceEntityAggregate.ISTEMPORARY OR (NOT GraphMgtGeneralTools.IsApiEnabled) THEN
         EXIT;
 
       IF SalesInvoiceEntityAggregate.Posted THEN BEGIN
-        SalesInvoiceHeader.GET(SalesInvoiceEntityAggregate."No.");
+        IF NOT SalesInvoiceHeader.GET(SalesInvoiceEntityAggregate."No.") THEN BEGIN
+          GraphMgtGeneralTools.CleanAggregateWithoutParent(SalesInvoiceEntityAggregate);
+          EXIT;
+        END;
+
         IF SalesInvoiceHeader."No. Printed" = 0 THEN
           SalesInvoiceHeader."No. Printed" := 1;
         SalesInvoiceHeader.DELETE(TRUE);
       END ELSE BEGIN
-        SalesHeader.GET(SalesHeader."Document Type"::Invoice,SalesInvoiceEntityAggregate."No.");
+        IF NOT SalesHeader.GET(SalesHeader."Document Type"::Invoice,SalesInvoiceEntityAggregate."No.") THEN BEGIN
+          GraphMgtGeneralTools.CleanAggregateWithoutParent(SalesInvoiceEntityAggregate);
+          EXIT;
+        END;
+
         SalesHeader.DELETE(TRUE);
       END;
     END;
@@ -361,7 +421,16 @@
 
       SalesInvoiceEntityAggregate.TRANSFERFIELDS(SalesHeader,TRUE);
       SalesInvoiceEntityAggregate.Posted := FALSE;
-      SalesInvoiceEntityAggregate.Status := SalesInvoiceEntityAggregate.Status::Draft;
+
+      CASE SalesHeader.Status OF
+        SalesHeader.Status::"Pending Approval":
+          SalesInvoiceEntityAggregate.Status := SalesInvoiceEntityAggregate.Status::"In Review";
+        SalesHeader.Status::Released,SalesHeader.Status::"Pending Prepayment":
+          SalesInvoiceEntityAggregate.Status := SalesInvoiceEntityAggregate.Status::Open;
+        ELSE
+          SalesInvoiceEntityAggregate.Status := SalesInvoiceEntityAggregate.Status::Draft;
+      END;
+
       AssignTotalsFromSalesHeader(SalesHeader,SalesInvoiceEntityAggregate);
       SalesInvoiceEntityAggregate.UpdateReferencedRecordIds;
 
@@ -628,11 +697,13 @@
 
     LOCAL PROCEDURE TransferIntegrationRecordID@10(VAR SalesHeader@1000 : Record 36);
     VAR
+      SalesInvoiceEntityAggregate@1006 : Record 5475;
       SalesInvoiceHeader@1001 : Record 112;
       NewIntegrationRecord@1002 : Record 5151;
       OldIntegrationRecord@1003 : Record 5151;
       IntegrationManagement@1004 : Codeunit 5150;
       SalesInvoiceHeaderRecordRef@1005 : RecordRef;
+      IsRenameAllowed@1007 : Boolean;
     BEGIN
       IF ISNULLGUID(SalesHeader.Id) THEN
         EXIT;
@@ -649,6 +720,16 @@
 
       IF NewIntegrationRecord.GET(SalesInvoiceHeader.Id) THEN
         NewIntegrationRecord.DELETE;
+
+      IF SalesInvoiceEntityAggregate.GET(SalesInvoiceHeader."No.",TRUE) THEN
+        SalesInvoiceEntityAggregate.DELETE(TRUE);
+
+      IF SalesInvoiceEntityAggregate.GET(SalesHeader."No.",FALSE) THEN BEGIN
+        IsRenameAllowed := SalesInvoiceEntityAggregate.GetIsRenameAllowed;
+        SalesInvoiceEntityAggregate.SetIsRenameAllowed(TRUE);
+        SalesInvoiceEntityAggregate.RENAME(SalesInvoiceHeader."No.",TRUE);
+        SalesInvoiceEntityAggregate.SetIsRenameAllowed(IsRenameAllowed);
+      END;
 
       SalesInvoiceHeader.Id := SalesHeader.Id;
       SalesInvoiceHeader.MODIFY(TRUE);

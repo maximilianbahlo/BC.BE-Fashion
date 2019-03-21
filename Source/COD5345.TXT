@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,6 @@
       JobIdContext@1009 : GUID;
       SynchActionType@1000 : 'None,Insert,Modify,ForceModify,IgnoreUnchanged,Fail,Skip';
       BothDestinationAndSourceIsNewerErr@1001 : TextConst '@@@="%1 = Source record table caption, %2 destination table caption";DEU=Der %2-Datensatz kann nicht aktualisiert werden, weil der %1- und der %2-Datensatz geändert wurden.;ENU=Cannot update the %2 record because both the %1 record and the %2 record have been changed.';
-      InsertFailedErr@1004 : TextConst '@@@="%1 = Table Caption, %2 = Error from insert process.";DEU=%1 konnte aufgrund des folgenden Fehlers nicht eingefügt werden: %2.;ENU=Inserting %1 failed because of the following error: %2.';
       ModifyFailedErr@1003 : TextConst '@@@="%1 = Table Caption, %2 = Error from modify process.";DEU=%1 konnte aufgrund des folgenden Fehlers nicht geändert werden: %2.;ENU=Modifying %1 failed because of the following error: %2.';
       ConfigurationTemplateNotFoundErr@1005 : TextConst '@@@="%1 = Configuration Template table caption, %2 = Configuration Template Name";DEU=%1 %2 wurde nicht gefunden.;ENU=The %1 %2 was not found.';
       CoupledRecordIsDeletedErr@1006 : TextConst '@@@="1% = Source Table Caption";DEU=Der Datensatz %1 kann nicht aktualisiert werden, da er mit einem gelöschten Datensatz gekoppelt ist.;ENU=The %1 record cannot be updated because it is coupled to a deleted record.';
@@ -64,7 +63,6 @@
       SynchAction := SynchActionContext;
     END;
 
-    [Internal]
     PROCEDURE WasModifiedAfterLastSynch@36(IntegrationTableMapping@1000 : Record 5335;RecordRef@1001 : RecordRef) : Boolean;
     VAR
       IntegrationRecordManagement@1003 : Codeunit 5338;
@@ -179,25 +177,16 @@
     END;
 
     LOCAL PROCEDURE InsertRecord@13(VAR IntegrationTableMapping@1010 : Record 5335;VAR SourceRecordRef@1009 : RecordRef;VAR DestinationRecordRef@1008 : RecordRef;VAR SynchAction@1000 : Option;JobId@1002 : GUID;IntegrationTableConnectionType@1003 : TableConnectionType);
-    VAR
-      TextManagement@1001 : Codeunit 41;
     BEGIN
       OnBeforeInsertRecord(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
-      IF DestinationRecordRef.INSERT(TRUE) THEN BEGIN
-        ApplyConfigTemplate(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,JobId,SynchAction);
-        IF SynchAction <> SynchActionType::Fail THEN BEGIN
-          UpdateIntegrationRecordCoupling(
-            IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
-          OnAfterInsertRecord(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
-          UpdateIntegrationRecordTimestamp(
-            IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType,JobId);
-        END;
-      END ELSE BEGIN
-        OnErrorWhenInsertingRecord(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
-        SynchAction := SynchActionType::Fail;
-        LogSynchError(
-          SourceRecordRef,DestinationRecordRef,
-          STRSUBSTNO(InsertFailedErr,DestinationRecordRef.CAPTION,TextManagement.RemoveMessageTrailingDots(GETLASTERRORTEXT)),JobId);
+      DestinationRecordRef.INSERT(TRUE);
+      ApplyConfigTemplate(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,JobId,SynchAction);
+      IF SynchAction <> SynchActionType::Fail THEN BEGIN
+        UpdateIntegrationRecordCoupling(
+          IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
+        OnAfterInsertRecord(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
+        UpdateIntegrationRecordTimestamp(
+          IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType,JobId);
       END;
       COMMIT;
     END;
@@ -273,6 +262,7 @@
           RecordState := RecordState::NotFound;
           SynchAction := SynchActionType::Fail;
           LogSynchError(RecordRef,CoupledRecordRef,STRSUBSTNO(CoupledRecordIsDeletedErr,RecordRef.CAPTION),JobId);
+          MarkIntegrationRecordAsFailed(IntegrationTableMapping,RecordRef,JobId,IntegrationTableConnectionType);
         END ELSE BEGIN
           IF RecordState = RecordState::Decoupled THEN
             SynchAction := SynchActionType::ForceModify;
@@ -384,6 +374,7 @@
         LogSynchError(
           SourceRecordRef,DestinationRecordRef,
           STRSUBSTNO(CopyDataErr,TextManagement.RemoveMessageTrailingDots(GETLASTERRORTEXT)),JobId);
+        MarkIntegrationRecordAsFailed(IntegrationTableMappingContext,SourceRecordRef,JobId,IntegrationTableConnectionTypeContext);
         COMMIT;
       END;
     END;
@@ -454,25 +445,21 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnBeforeTransferRecordFields@10(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterTransferRecordFields@21(VAR SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR AdditionalFieldsWereModified@1000 : Boolean;DestinationIsInserted@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnBeforeModifyRecord@27(IntegrationTableMapping@1003 : Record 5335;SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterModifyRecord@28(IntegrationTableMapping@1003 : Record 5335;VAR SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef);
     BEGIN
     END;
@@ -483,19 +470,12 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnBeforeInsertRecord@29(IntegrationTableMapping@1003 : Record 5335;SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterInsertRecord@31(IntegrationTableMapping@1003 : Record 5335;VAR SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnErrorWhenInsertingRecord@11(IntegrationTableMapping@1002 : Record 5335;VAR SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1000 : RecordRef);
     BEGIN
     END;
 
@@ -505,19 +485,16 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnBeforeApplyRecordTemplate@32(IntegrationTableMapping@1003 : Record 5335;SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR TemplateCode@1000 : Code[10]);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterApplyRecordTemplate@33(IntegrationTableMapping@1003 : Record 5335;SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnFindUncoupledDestinationRecord@20(IntegrationTableMapping@1000 : Record 5335;SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef;VAR DestinationIsDeleted@1003 : Boolean;VAR DestinationFound@1004 : Boolean);
     BEGIN
     END;

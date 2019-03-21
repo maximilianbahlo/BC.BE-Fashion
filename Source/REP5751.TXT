@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                                   GetLocation("Location Code");
                                   InvtPutAway := Type = Type::"Invt. Put-away";
 
-                                  IF NOT CurrReport.PREVIEW THEN
+                                  IF NOT IsReportInPreviewMode THEN
                                     CODEUNIT.RUN(CODEUNIT::"Whse.-Printed","Warehouse Activity Header");
                                 END;
 
@@ -400,6 +400,13 @@
       ELSE
         IF Location.Code <> LocationCode THEN
           Location.GET(LocationCode);
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     PROCEDURE SetBreakbulkFilter@1(BreakbulkFilter2@1000 : Boolean);

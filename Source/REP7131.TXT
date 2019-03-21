@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -169,8 +169,8 @@
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Option;
                              ENU=Option];
-                  ToolTipML=[DEU=Gibt an, ob die Budgetposten aus Excel zu den bereits im Programm vorhandenen Budgetposten hinzugefügt werden sollen, oder ob die Posten in Microsoft Dynamics NAV durch die Budgetposten aus Excel ersetzt werden sollen.;
-                             ENU=Specifies whether you want the program to add the budget entries from Excel to budget entries currently in the program, or you want the program to replace entries in Microsoft Dynamics NAV with the budget entries from Excel.];
+                  ToolTipML=[DEU=Gibt an, ob die Budgetposten aus Excel zu den bereits im Programm vorhandenen Budgetposten hinzugefügt werden sollen, oder ob die Posten in Business Central durch die Budgetposten aus Excel ersetzt werden sollen.;
+                             ENU=Specifies whether you want the program to add the budget entries from Excel to budget entries currently in the program, or you want the program to replace entries in Business Central with the budget entries from Excel.];
                   OptionCaptionML=[DEU=Posten ersetzen,Posten hinzufügen;
                                    ENU=Replace entries,Add entries];
                   ApplicationArea=#ItemBudget;
@@ -295,7 +295,7 @@
                 IF HeaderRowNo = 0 THEN
                   HeaderRowNo := ExcelBuf."Row No."
                 ELSE
-                  ERROR(STRSUBSTNO(Text011,Text007));
+                  ERROR(Text011,Text007);
 
                 ConvertFiltersToValue(
                   DateFilter,

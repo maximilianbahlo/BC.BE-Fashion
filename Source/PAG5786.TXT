@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -117,7 +117,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelvariante an, die verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the item variant used to filter the source documents to get.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code Filter" }
 
     { 10  ;2   ;Field     ;
@@ -265,19 +265,19 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den In Transit Code an, der verwendet wird, um die Herkunftsbelege zu filtern.;
                            ENU=Specifies the in-transit code used to filter the source documents.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="In-Transit Code Filter" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Umlag. von Code an, der verwendet wird, um die Herkunftsbelege zu filtern.;
                            ENU=Specifies the transfer-from code used to filter the source documents.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Code Filter" }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Umlag. nach Code an, der verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the transfer-to code used to filter the source documents to get.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Code Filter" }
 
     { 5   ;1   ;Group     ;

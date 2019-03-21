@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
                                   SalesPrice."Allow Line Disc." := "Allow Line Disc.";
                                   SalesPrice."Allow Invoice Disc." := "Allow Invoice Disc.";
                                   SalesPrice."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
+                                  OnAfterCopyToSalesPrice(SalesPrice,"Sales Price Worksheet");
                                   IF SalesPrice."Unit Price" <> 0 THEN
                                     IF NOT SalesPrice.INSERT(TRUE) THEN
                                       SalesPrice.MODIFY(TRUE);
@@ -96,6 +97,11 @@
     PROCEDURE InitializeRequest@1(NewDeleteWhstLine@1000 : Boolean);
     BEGIN
       DeleteWhstLine := NewDeleteWhstLine;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyToSalesPrice@2(VAR SalesPrice@1000 : Record 7002;SalesPriceWorksheet@1001 : Record 7023);
+    BEGIN
     END;
 
     BEGIN

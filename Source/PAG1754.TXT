@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,13 +29,14 @@
                       ActionContainerType=ActionItems }
       { 6       ;1   ;Action    ;
                       Name=Data Privacy Setup;
-                      CaptionML=[DEU=Datenschutz-Dienstprogramm;
+                      CaptionML=[DEU=Datenschutz-Hilfsprogramm;
                                  ENU=Data Privacy Utility];
                       ToolTipML=[DEU=Öffnet die Seite "Datenschutzeinrichtung".;
                                  ENU=Open the Data Privacy Setup page.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=Setup;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  DataPrivacyWizard@1000 : Page 1180;
                                BEGIN
@@ -54,7 +55,8 @@
                       ApplicationArea=#All;
                       RunObject=Codeunit 1180;
                       Promoted=Yes;
-                      Image=Log }
+                      Image=Log;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS

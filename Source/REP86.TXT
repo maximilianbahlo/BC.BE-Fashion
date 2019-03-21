@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -376,7 +376,6 @@
       Currency@1024 : Record 4;
       GLEntry2@1025 : Record 17;
       GLReg@1026 : Record 45;
-      AccountingPeriod@1027 : Record 50;
       TmpCloseIncomeStatementBuffer@1028 : TEMPORARY Record 347;
       TmpCloseIncomeStatementBuffer3@1029 : TEMPORARY Record 347;
       GLEntry3@1030 : Record 17;
@@ -437,6 +436,9 @@
       AccountingPeriod@1001 : Record 50;
       OK@1002 : Boolean;
     BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT(FALSE);
+
       IF Date <> LastDateChecked THEN BEGIN
         OK := AccountingPeriod.GET(NORMALDATE(Date) + 1);
         IF OK THEN
@@ -485,6 +487,8 @@
 
     [External]
     PROCEDURE InsertGLEntry@10(PostingDate@1000 : Date;DocumentDate@1001 : Date;DocumentType@1002 : Integer;DocumentNo@1003 : Code[20];GLAccountNo@1004 : Code[20];JnlBatchName@1005 : Code[10];ReasonCode@1006 : Code[10];AddCurrAmount@1007 : Decimal);
+    VAR
+      AccountingPeriodMgt@1008 : Codeunit 360;
     BEGIN
       IF NextEntryNo = 0 THEN BEGIN
         IF GLEntry2.FINDLAST THEN BEGIN
@@ -493,11 +497,7 @@
           NextTransactionNo := GLEntry2."Transaction No." + 1;
         END;
 
-        AccountingPeriod.RESET;
-        AccountingPeriod.SETCURRENTKEY(Closed);
-        AccountingPeriod.SETRANGE(Closed,FALSE);
-        AccountingPeriod.FINDFIRST;
-        FiscalYearStartDate := AccountingPeriod."Starting Date";
+        FiscalYearStartDate := AccountingPeriodMgt.GetPeriodStartingDate;
 
         GLReg.LOCKTABLE;
         IF GLReg.FINDLAST THEN
@@ -555,7 +555,6 @@
       GLReg."To Entry No." := GLEntry2."Entry No.";
     END;
 
-    [Internal]
     PROCEDURE InitializeRequest@4(NewDocumentNo@1000 : Code[20];NewRetainedEarningsGLAccNo@1001 : Code[20]);
     BEGIN
       DocumentNo := NewDocumentNo;

@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.06,QS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zeilen;
                ENU=Lines];
     MultipleNewLines=Yes;
+    InsertAllowed=No;
     LinksAllowed=No;
     SourceTable=Table7317;
     DelayedInsert=Yes;
@@ -20,38 +21,6 @@
     {
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079207 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Funktion;
-                                 ENU=Functions];
-                      Description=FN;
-                      Image=Action }
-      { 5079206 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Enter Matrix];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 CallEnterMatrix_FN;  // Fashion
-                               END;
-                                }
-      { 5079208 ;2   ;Action    ;
-                      ShortCutKey=Shift+F11;
-                      CaptionML=[DEU=&Artikel aus Bestellung holen;
-                                 ENU=Get items from order];
-                      Description=FN;
-                      OnAction=BEGIN
-                                 CallGetOrderLines_FN;  // Fashion
-                               END;
-                                }
-      { 5079209 ;2   ;Action    ;
-                      CaptionML=[DEU=Nicht bestellte Größe einfügen;
-                                 ENU=Insert not ordered line];
-                      Description=FN;
-                      OnAction=BEGIN
-                                 CallEnterNewSize_FN;  // Fashion
-                               END;
-                                }
       { 1907935204;1 ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -61,7 +30,7 @@
                                  ENU=Source &Document Line];
                       ToolTipML=[DEU="Zeigt die Zeile für einen freigegebenen Herkunftsbeleg an, dem die Lageraktivität zugeordnet ist. ";
                                  ENU="View the line on a released source document that the warehouse activity is for. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Image=SourceDocLine;
                       OnAction=BEGIN
                                  ShowSourceLine;
@@ -74,7 +43,6 @@
                       ToolTipML=[DEU=Zeigt den Inhalt der einzelnen Lagerplätze sowie die Parameter an, die definieren, wie Artikel im Lagerplatz weitergeleitet werden.;
                                  ENU=View the contents of each bin and the parameters that define how items are routed through the bin.];
                       ApplicationArea=#Warehouse;
-                      Visible=FALSE;
                       Image=BinContent;
                       OnAction=BEGIN
                                  ShowBinContents;
@@ -89,7 +57,7 @@
                                  ENU=Event];
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailability(ItemAvailFormsMgt.ByEvent);
@@ -100,7 +68,7 @@
                                  ENU=Period];
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvailability(ItemAvailFormsMgt.ByPeriod);
@@ -111,7 +79,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailability(ItemAvailFormsMgt.ByVariant);
@@ -123,7 +91,7 @@
                                  ENU=Location];
                       ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
                                  ENU=View the actual and projected quantity of the item per location.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Image=Warehouse;
                       OnAction=BEGIN
                                  ItemAvailability(ItemAvailFormsMgt.ByLocation);
@@ -164,30 +132,16 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Source No." }
 
-    { 5079211;2;Field     ;
-                SourceExpr="Order No.";
-                Editable=false }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Order Line No.";
-                Editable=false }
-
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, dessen Wareneingang erwartet wird.;
                            ENU=Specifies the number of the item that is expected to be received.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
-    { 5079210;2;Field     ;
-                SourceExpr="Item No. 2" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Vendor Item No." }
-
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -197,28 +151,10 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079213;2;Field     ;
-                SourceExpr="Vendor Colour Code" }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Vendor Colour Description" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="EAN-Code" }
-
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die Artikel eintreffen sollen.;
                            ENU=Specifies the code of the location where the items should be received.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
@@ -283,9 +219,6 @@
                              QtytoReceiveOnAfterValidate;
                            END;
                             }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Change Outstanding Qty" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die vorgeschlagene Menge an, die im Einlagerungsbeleg an den Zuordnungslagerplatz gebracht werden soll, wenn der Wareneingang gebucht wird.;
@@ -364,10 +297,6 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure" }
 
-    { 5079215;2;Field     ;
-                SourceExpr="Qty. to Receive Part QM";
-                Visible=false }
-
   }
   CODE
   {
@@ -375,7 +304,6 @@
       CrossDockOpp2@1000 : Record 5768;
       ItemAvailFormsMgt@1002 : Codeunit 353;
       Text001@1001 : TextConst 'DEU=Das Crossdocking wurde für den Artikel "%1" oder den Lagerort "%2" deaktiviert.;ENU=Cross-docking has been disabled for item %1 or location %2.';
-      Text5079000_G@5079200 : TextConst 'DEU=Matrixerfassung ist für diesen Herkunftstyp nicht möglich.;ENU=Matrix entering not possible for this Source Type.';
 
     LOCAL PROCEDURE ShowSourceLine@1();
     VAR
@@ -476,90 +404,7 @@
       CurrPage.SAVERECORD;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE ShowAvailability_FN@5079207();
-    VAR
-      Matrix_LP@5079201 : Page 5079280;
-      Matrix_LT@5079200 : Record 5079280;
-    BEGIN
-      // Fashion...
-      TESTFIELD("Item No.");
-      TESTFIELD(Colour);
-      TESTFIELD("Size Run");
-
-      Matrix_LT.RESET;
-      Matrix_LT.SETRANGE("Warehouse Receipt No.","No.");
-      Matrix_LT.DELETEALL;
-      COMMIT;
-
-      CLEAR(Matrix_LP);
-      Matrix_LP.SETRECORD(Rec);
-      Matrix_LP.RUNMODAL;
-      // ...Fashion
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079206();
-    BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    PROCEDURE CallEnterMatrix_FN@5079205();
-    BEGIN
-      // Fashion...
-      //BEDAV CLI 27.01.16 ..
-      //IF NOT ("Source Type" IN [39,5079407]) THEN
-      //  ERROR(Text5079000_G);
-      //.. BEDAV CLI 27.01.16
-      TESTFIELD("Location Code");
-      TESTFIELD("Vendor No.");
-      ShowAvailability_FN();
-      // ...Fashion
-    END;
-
-    PROCEDURE CallGetOrderLines_FN@5079204();
-    BEGIN
-      // Fashion..
-      GetOrderLines_FN(Rec);
-      FindLastRecord_FN;
-      // ...Fashion
-    END;
-
-    PROCEDURE GetOrderLines_FN@5079203(WhseReceiptLine_PT@1117300000 : Record 7317);
-    VAR
-      PurchLinSel_LP@1140001 : Page 5232542;
-    BEGIN
-      // Fashion..
-      CLEAR(PurchLinSel_LP);
-      PurchLinSel_LP.SetValuesFromWhseReceiptLine(WhseReceiptLine_PT);
-      PurchLinSel_LP.LOOKUPMODE(TRUE);
-      PurchLinSel_LP.RUNMODAL;
-      // ..Fashion
-    END;
-
-    PROCEDURE CallEnterNewSize_FN@5079202();
-    VAR
-      WhsRecInsNotOrderedPos_LR@1117300000 : Report 5079411;
-    BEGIN
-      // Fashion..
-      TESTFIELD("Item No.");
-      CLEAR(WhsRecInsNotOrderedPos_LR);
-      WhsRecInsNotOrderedPos_LR.GetWhsReceiptLine(Rec);
-      WhsRecInsNotOrderedPos_LR.RUNMODAL;
-      // ..Fashion
-    END;
-
-    BEGIN
-    {
-      BEDAV USC 05.11.15 Anpassung an neues Farbdatenmodell
-      BEDAV CLI 27.01.16 Fkt. CallEnterMatrix_FN Prüfung auf Herkunftsbeleg auskommentiert
-    }
     END.
   }
 }

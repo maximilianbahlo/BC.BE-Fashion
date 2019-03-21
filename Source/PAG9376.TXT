@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Analysebericht Verkauf;
-               ENU=Analysis Report Sale];
+    CaptionML=[DEU=Verkaufsanalyseberichte;
+               ENU=Sales Analysis Reports];
+    ApplicationArea=#SalesAnalysis;
     SourceTable=Table7111;
     SourceTableView=WHERE(Analysis Area=CONST(Sales));
     PageType=List;
+    UsageCategory=ReportsAndAnalysis;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -28,6 +30,7 @@
                       Promoted=Yes;
                       Image=Edit;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  SalesAnalysisReport@1000 : Page 7117;
                                BEGIN

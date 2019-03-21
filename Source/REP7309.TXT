@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Geb. Warenausgang;
-               ENU=Whse. - Posted Shipment];
+    CaptionML=[DEU=Gebuchter Warenausgang;
+               ENU=Warehouse Posted Shipment];
+    ApplicationArea=#Warehouse;
+    UsageCategory=Documents;
   }
   DATASET
   {
@@ -139,7 +141,7 @@
     PROPERTIES
     {
       CaptionML=[DEU=Gebuchter Warenausgang;
-                 ENU=Whse. - Posted Shipment];
+                 ENU=Warehouse Posted Shipment];
     }
     CONTROLS
     {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,8 @@
       TempJnlBatchName@1009 : Code[10];
 
     LOCAL PROCEDURE Code@1();
+    VAR
+      Handled@1000 : Boolean;
     BEGIN
       WITH GenJnlLine DO BEGIN
         GenJnlTemplate.GET("Journal Template Name");
@@ -42,6 +44,8 @@
         IF GenJnlTemplate.Recurring AND (GETFILTER("Posting Date") <> '') THEN
           FIELDERROR("Posting Date",Text000);
 
+        OnBeforePostJournalBatch(GenJnlLine);
+
         IF NOT CONFIRM(Text001,FALSE) THEN
           EXIT;
 
@@ -50,9 +54,6 @@
         CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJnlLine);
 
         IF GLReg.GET("Line No.") THEN BEGIN
-
-          COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
-
           IF GenJnlTemplate."Cust. Receipt Report ID" <> 0 THEN BEGIN
             CustLedgEntry.SETRANGE("Entry No.",GLReg."From Entry No.",GLReg."To Entry No.");
             REPORT.RUN(GenJnlTemplate."Cust. Receipt Report ID",FALSE,FALSE,CustLedgEntry);
@@ -63,7 +64,9 @@
           END;
           IF GenJnlTemplate."Posting Report ID" <> 0 THEN BEGIN
             GLReg.SETRECFILTER;
-            REPORT.RUN(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg);
+            OnBeforeGLRegPostingReportPrint(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg,Handled);
+            IF NOT Handled THEN
+              REPORT.RUN(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg);
           END;
         END;
 
@@ -88,11 +91,17 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGLRegPostingReportPrint@2(VAR ReportID@1000 : Integer;ReqWindow@1001 : Boolean;SystemPrinter@1002 : Boolean;VAR GLRegister@1003 : Record 45;VAR Handled@1004 : Boolean);
     BEGIN
-    {
-      Fashion
-      BEDAV TK 16.10.2016 Ticket 559 - COMMIT auskommentiert
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJournalBatch@3(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

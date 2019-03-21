@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,8 +50,7 @@
       NotEnabledForCurrentUserMsg@1035 : TextConst '@@@="%1 = Current User Id %2 - product name, %3 = CRM product name";DEU=Die %3-Integration ist aktiviert.\Da jetzt jedoch das Feld "%2-Benutzer müssen zu %3-Benutzern zugeordnet werden" aktiviert ist, ist die %3-Integration für %1 nicht aktiviert.;ENU=%3 Integration is enabled.\However, because the %2 Users Must Map to %3 Users field is set, %3 integration is not enabled for %1.';
       CRMIntegrationEnabledLastError@1036 : Text;
       ImportSolutionConnectStringTok@1039 : TextConst '@@@={Locked};DEU=%1api%2/XRMServices/2011/Organization.svc;ENU=%1api%2/XRMServices/2011/Organization.svc';
-      UserDoesNotExistCRMTxt@1042 : TextConst '@@@="%1 = User email address, %2 = CRM product name";DEU=Es ist kein Benutzer mit der E-Mail-Adresse %1 in %2 vorhanden. Geben Sie eine gültige E-Mail-Adresse ein.;ENU=There is no user with email address %1 in %2. Enter a valid email address.';
-      RoleIdDoesNotExistCRMTxt@1043 : TextConst '@@@="%1 = CRM Product name";DEU=Die Rolle "Integration" ist in %1 nicht vorhanden. \\Stellen Sie sicher, dass die entsprechende Anpassung importiert wurde, oder überprüfen Sie, ob der Name der Rolle geändert wurde.;ENU=The Integration role does not exist in %1. \\Make sure the relevant customization is imported or check if the name of the role has changed.';
+      UserDoesNotExistCRMErr@1042 : TextConst '@@@="%1 = User email address, %2 = CRM product name";DEU=Es ist kein Benutzer mit der E-Mail-Adresse %1 in %2 vorhanden. Geben Sie eine gültige E-Mail-Adresse ein.;ENU=There is no user with email address %1 in %2. Enter a valid email address.';
       EmailAndServerAddressEmptyErr@1046 : TextConst 'DEU=Die Felder für die E-Mail-Adresse des Integrationsbenutzers und die Serveradresse dürfen nicht leer sein.;ENU=The Integration User Email and Server Address fields must not be empty.';
       CRMSolutionFileNotFoundErr@1041 : TextConst 'DEU=Eine Datei für eine CRM-Lösung wurde nicht gefunden.;ENU=A file for a CRM solution could not be found.';
       MicrosoftDynamicsNavIntegrationTxt@1040 : TextConst '@@@={Locked};DEU=MicrosoftDynamicsNavIntegration;ENU=MicrosoftDynamicsNavIntegration';
@@ -64,8 +63,12 @@
       CRMConnectionURLWrongErr@1051 : TextConst '@@@="%1 = CRM product name";DEU=Die URL ist falsch. Geben Sie die URL für die %1-Verbindung ein.;ENU=The URL is incorrect. Enter the URL for the %1 connection.';
       NoOf@1052 : ',Scheduled,Failed,Skipped,Total';
       CRMConnSetupWizardQst@1013 : TextConst '@@@="%1 = CRM product name";DEU=Möchten Sie den Assistenten zum unterstützten %1-Verbindungssetup öffnen?;ENU=Do you want to open the %1 Connection assisted setup wizard?';
-      DoYouWantEnableWebServiceQst@1028 : TextConst 'DEU=Do you want to enable the Item Availability web service?;ENU=Do you want to enable the Item Availability web service?';
-      DoYouWantDisableWebServiceQst@1025 : TextConst 'DEU=Do you want to disable the Item Availability web service?;ENU=Do you want to disable the Item Availability web service?';
+      ConnectionStringFormatTok@1027 : TextConst '@@@={Locked};DEU="Url=%1; UserName=%2; Password=%3; ProxyVersion=%4; %5";ENU="Url=%1; UserName=%2; Password=%3; ProxyVersion=%4; %5"';
+      CRMDisabledErrorReasonNotificationIdTxt@1016 : TextConst 'DEU=d82835d9-a005-451A-972b-0d6532de2072;ENU=d82835d9-a005-451a-972b-0d6532de2072';
+      ConnectionBrokenMsg@1023 : TextConst '@@@="%1 = Error text received from D365 for Sales";DEU=Die Verbindung mit Dynamics 365 for Sales ist aufgrund des folgenden Fehlers deaktiviert: %1.\\Wenden Sie sich an den Systemadministrator.;ENU=The connection to Dynamics 365 for Sales is disabled due to the following error: %1.\\Please contact your system administrator.';
+      ConnectionDisabledNotificationMsg@1026 : TextConst '@@@="%1 = Error text received from D365 for Sales";DEU=Die Verbindung mit Dynamics 365 wurde getrennt und aufgrund eines Fehlers deaktiviert: %1;ENU=Connection to Dynamics 365 is broken and that it has been disabled due to an error: %1';
+      DoYouWantEnableWebServiceQst@1028 : TextConst 'DEU=Möchten Sie den Artikelverfügbarkeits-Webdienst aktivieren?;ENU=Do you want to enable the Item Availability web service?';
+      DoYouWantDisableWebServiceQst@1025 : TextConst 'DEU=Möchten Sie den Artikelverfügbarkeits-Webdienst deaktivieren?;ENU=Do you want to disable the Item Availability web service?';
 
     [External]
     PROCEDURE IsCRMIntegrationEnabled@5() : Boolean;
@@ -76,7 +79,8 @@
         CLEARLASTERROR;
         CRMIntegrationEnabledState := CRMIntegrationEnabledState::"Not Enabled";
         CLEAR(CRMIntegrationEnabledLastError);
-        IF CRMConnectionSetup.GET THEN
+        IF CRMConnectionSetup.GET THEN BEGIN
+          CRMConnectionSetup.RestoreConnection;
           IF CRMConnectionSetup."Is Enabled" THEN BEGIN
             IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM)) THEN
               CRMConnectionSetup.RegisterUserConnection;
@@ -89,13 +93,20 @@
                 CRMIntegrationEnabledState := CRMIntegrationEnabledState::"Enabled But Not For Current User";
                 CRMIntegrationEnabledLastError := GetLastErrorMessage;
               END;
+            IF CRMIntegrationEnabledState = CRMIntegrationEnabledState::Enabled THEN
+              OnAfterCRMIntegrationEnabled;
           END;
+        END;
       END;
 
       EXIT(CRMIntegrationEnabledState = CRMIntegrationEnabledState::Enabled);
     END;
 
-    [Internal]
+    [Integration]
+    LOCAL PROCEDURE OnAfterCRMIntegrationEnabled@59();
+    BEGIN
+    END;
+
     PROCEDURE IsCRMSolutionInstalled@19() : Boolean;
     BEGIN
       IF TryTouchCRMSolutionEntities THEN
@@ -266,7 +277,6 @@
       UpdateMultipleNow(RecordID)
     END;
 
-    [Internal]
     PROCEDURE UpdateSkippedNow@71(VAR CRMIntegrationRecord@1000 : Record 5331);
     VAR
       IntegrationRecord@1001 : Record 5151;
@@ -345,6 +355,7 @@
     [External]
     PROCEDURE CreateNewRecordsInCRM@22(RecVariant@1004 : Variant);
     VAR
+      CRMIntegrationRecord@1003 : Record 5331;
       IntegrationTableMapping@1002 : Record 5335;
       RecRef@1000 : RecordRef;
       CRMID@1001 : GUID;
@@ -354,27 +365,27 @@
       IF RecordCounter[NoOf::Total] = 0 THEN
         EXIT;
       GetIntegrationTableMapping(IntegrationTableMapping,RecRef.NUMBER);
-
       REPEAT
-        IF GetCoupledCRMID(RecRef.RECORDID,CRMID) THEN
+        IF CRMIntegrationRecord.FindValidByRecordID(RecRef.RECORDID,IntegrationTableMapping."Integration Table ID") THEN
           RecordCounter[NoOf::Skipped] += 1
-        ELSE
+        ELSE BEGIN
+          IF NOT ISNULLGUID(CRMIntegrationRecord."CRM ID") THEN // found the corrupt coupling
+            CRMIntegrationRecord.DELETE;
           IF EnqueueSyncJob(IntegrationTableMapping,RecRef.RECORDID,CRMID,IntegrationTableMapping.Direction::ToIntegrationTable) THEN
             RecordCounter[NoOf::Scheduled] += 1
           ELSE
             RecordCounter[NoOf::Failed] += 1;
+        END;
       UNTIL RecRef.NEXT = 0;
 
       SendSyncNotification(RecordCounter);
     END;
 
-    [Internal]
     PROCEDURE CreateNewRecordsFromCRM@15(RecVariant@1001 : Variant);
     VAR
       IntegrationTableMapping@1002 : Record 5335;
       CRMIntegrationRecord@1005 : Record 5331;
       RecRef@1000 : RecordRef;
-      RecordID@1006 : RecordID;
       CRMID@1003 : GUID;
       RecordCounter@1009 : ARRAY [4] OF Integer;
     BEGIN
@@ -382,16 +393,18 @@
       IF RecordCounter[NoOf::Total] = 0 THEN
         EXIT;
       GetIntegrationTableMapping(IntegrationTableMapping,RecRef.NUMBER);
-
       REPEAT
         CRMID := RecRef.FIELD(IntegrationTableMapping."Integration Table UID Fld. No.").VALUE;
-        IF CRMIntegrationRecord.FindRecordIDFromID(CRMID,IntegrationTableMapping."Table ID",RecordID) THEN
+        IF CRMIntegrationRecord.FindValidByCRMID(CRMID) THEN
           RecordCounter[NoOf::Skipped] += 1
-        ELSE
+        ELSE BEGIN
+          IF NOT ISNULLGUID(CRMIntegrationRecord."CRM ID") THEN // found the corrupt coupling
+            CRMIntegrationRecord.DELETE;
           IF EnqueueSyncJob(IntegrationTableMapping,RecRef.RECORDID,CRMID,IntegrationTableMapping.Direction::FromIntegrationTable) THEN
             RecordCounter[NoOf::Scheduled] += 1
           ELSE
             RecordCounter[NoOf::Failed] += 1;
+        END;
       UNTIL RecRef.NEXT = 0;
 
       SendSyncNotification(RecordCounter);
@@ -413,8 +426,6 @@
     END;
 
     LOCAL PROCEDURE GetIntegrationTableMapping@9(VAR IntegrationTableMapping@1001 : Record 5335;TableID@1000 : Integer);
-    VAR
-      TableMetadata@1002 : Record 2000000136;
     BEGIN
       IntegrationTableMapping.SETRANGE("Synch. Codeunit ID",CODEUNIT::"CRM Integration Table Synch.");
       IntegrationTableMapping.SETRANGE("Delete After Synchronization",FALSE);
@@ -422,10 +433,17 @@
         IntegrationTableMapping.SETRANGE("Integration Table ID",TableID)
       ELSE
         IntegrationTableMapping.SETRANGE("Table ID",TableID);
-      IF NOT IntegrationTableMapping.FINDFIRST THEN BEGIN
-        TableMetadata.GET(TableID);
-        ERROR(IntegrationTableMappingNotFoundErr,IntegrationTableMapping.TABLECAPTION,TableMetadata.Caption);
-      END;
+      IF NOT IntegrationTableMapping.FINDFIRST THEN
+        ERROR(IntegrationTableMappingNotFoundErr,IntegrationTableMapping.TABLECAPTION,GetTableCaption(TableID));
+    END;
+
+    LOCAL PROCEDURE GetTableCaption@42(TableID@1000 : Integer) : Text;
+    VAR
+      TableMetadata@1001 : Record 2000000136;
+    BEGIN
+      IF TableMetadata.GET(TableID) THEN
+        EXIT(TableMetadata.Caption);
+      EXIT('');
     END;
 
     [External]
@@ -771,7 +789,6 @@
       PAGE.RUNMODAL(PAGE::"CRM Account List");
     END;
 
-    [Internal]
     PROCEDURE ShowCustomerCRMOpportunities@28(Customer@1002 : Record 18);
     VAR
       CRMOpportunity@1000 : Record 5343;
@@ -790,7 +807,6 @@
       PAGE.RUN(PAGE::"CRM Opportunity List",CRMOpportunity);
     END;
 
-    [Internal]
     PROCEDURE ShowCustomerCRMQuotes@3(Customer@1002 : Record 18);
     VAR
       CRMQuote@1000 : Record 5351;
@@ -809,7 +825,6 @@
       PAGE.RUN(PAGE::"CRM Quote List",CRMQuote);
     END;
 
-    [Internal]
     PROCEDURE ShowCustomerCRMCases@10(Customer@1002 : Record 18);
     VAR
       CRMIncident@1000 : Record 5349;
@@ -1017,7 +1032,6 @@
       CRMIntegrationEnabledState := CRMIntegrationEnabledState::" "
     END;
 
-    [Internal]
     PROCEDURE GetLastErrorMessage@33() : Text;
     VAR
       ErrorObject@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Exception";
@@ -1032,91 +1046,40 @@
     END;
 
     [TryFunction]
-    [Internal]
-    PROCEDURE ImportCRMSolution@34(ServerAddress@1006 : Text;IntegrationUserEmail@1017 : Text;AdminUserEmail@1000 : Text;AdminUserPassword@1001 : Text);
+    PROCEDURE ImportCRMSolution@34(ServerAddress@1006 : Text;IntegrationUserEmail@1017 : Text;AdminUserEmail@1000 : Text;AdminUserPassword@1001 : Text;ProxyVersion@1007 : Integer);
     VAR
-      ServicePassword@1007 : Record 1261;
-      URI@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
-      HomeRealmURI@1010 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
-      ClientCredentials@1018 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.Description.ClientCredentials";
-      OrganizationServiceProxy@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";
-      CRMHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      CRMHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
       UserGUID@1005 : GUID;
       IntegrationAdminRoleGUID@1013 : GUID;
       IntegrationUserRoleGUID@1014 : GUID;
+      TempConnectionString@1004 : Text;
     BEGIN
       CheckConnectRequiredFields(ServerAddress,IntegrationUserEmail);
-      URI := URI.Uri(ConstructConnectionStringForSolutionImport(ServerAddress));
-      ClientCredentials := ClientCredentials.ClientCredentials;
-      ClientCredentials.UserName.UserName := AdminUserEmail;
-      ServicePassword.GET(AdminUserPassword);
-      ClientCredentials.UserName.Password := ServicePassword.GetPassword;
-      IF NOT InitializeCRMConnection(URI,HomeRealmURI,ClientCredentials,CRMHelper,OrganizationServiceProxy) THEN
+      TempConnectionString := STRSUBSTNO(
+          ConnectionStringFormatTok,ServerAddress,AdminUserEmail,GetPassword(AdminUserPassword),ProxyVersion,'AuthType=Office365;');
+      IF NOT InitializeCRMConnection(CRMHelper,TempConnectionString) THEN
         ProcessConnectionFailures;
 
-      IF ISNULL(OrganizationServiceProxy.ServiceManagement.GetIdentityProvider(AdminUserEmail)) THEN
-        ERROR(STRSUBSTNO(AdminEmailPasswordWrongErr,CRMProductName.SHORT));
+      UserGUID := CRMHelper.GetUserId(IntegrationUserEmail);
+      IF ISNULLGUID(UserGUID) THEN
+        ERROR(UserDoesNotExistCRMErr,IntegrationUserEmail,CRMProductName.SHORT);
 
-      UserGUID := GetUserGUID(OrganizationServiceProxy,IntegrationUserEmail);
-
-      IF NOT CheckSolutionPresence(OrganizationServiceProxy) THEN
-        IF NOT ImportDefaultCRMSolution(CRMHelper,OrganizationServiceProxy) THEN
+      IF NOT CRMHelper.CheckSolutionPresence(MicrosoftDynamicsNavIntegrationTxt) THEN
+        IF NOT ImportDefaultCRMSolution(CRMHelper) THEN
           ProcessConnectionFailures;
 
-      IntegrationAdminRoleGUID := GetRoleGUID(OrganizationServiceProxy,GetIntegrationAdminRoleID);
-      IntegrationUserRoleGUID := GetRoleGUID(OrganizationServiceProxy,GetIntegrationUserRoleID);
-
-      IF NOT CheckRoleAssignedToUser(OrganizationServiceProxy,UserGUID,IntegrationAdminRoleGUID) THEN
-        AssociateUserWithRole(UserGUID,IntegrationAdminRoleGUID,OrganizationServiceProxy);
-      IF NOT CheckRoleAssignedToUser(OrganizationServiceProxy,UserGUID,IntegrationUserRoleGUID) THEN
-        AssociateUserWithRole(UserGUID,IntegrationUserRoleGUID,OrganizationServiceProxy);
+      IntegrationAdminRoleGUID := CRMHelper.GetRoleId(GetIntegrationAdminRoleID);
+      IntegrationUserRoleGUID := CRMHelper.GetRoleId(GetIntegrationUserRoleID);
+      IF NOT CRMHelper.CheckRoleAssignedToUser(UserGUID,IntegrationAdminRoleGUID) THEN
+        CRMHelper.AssociateUserWithRole(UserGUID,IntegrationAdminRoleGUID);
+      IF NOT CRMHelper.CheckRoleAssignedToUser(UserGUID,IntegrationUserRoleGUID) THEN
+        CRMHelper.AssociateUserWithRole(UserGUID,IntegrationUserRoleGUID);
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE ImportDefaultCRMSolution@45(CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy");
+    LOCAL PROCEDURE ImportDefaultCRMSolution@45(VAR CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
     BEGIN
-      CRMHelper.ImportDefaultCrmSolution(OrganizationServiceProxy);
-    END;
-
-    LOCAL PROCEDURE AssociateUserWithRole@66(UserGUID@1000 : GUID;RoleGUID@1001 : GUID;VAR OrganizationServiceProxy@1014 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy");
-    VAR
-      AssociateRequest@1012 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Messages.AssociateRequest";
-    BEGIN
-      CreateAssociateRequest(UserGUID,RoleGUID,AssociateRequest);
-      OrganizationServiceProxy.Execute(AssociateRequest);
-    END;
-
-    LOCAL PROCEDURE GetQueryExpression@72(EntityName@1009 : Text;Column@1010 : Text;ConditionField@1011 : Text;ConditionFieldValue@1012 : Text;ErrorMsg@1005 : Text;VAR OrganizationServiceProxy@1006 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy") : GUID;
-    VAR
-      QueryExpression@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression";
-      Entity@1007 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Entity";
-      EntityCollection@1013 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityCollection";
-      LinkEntity@1014 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";
-    BEGIN
-      CreateQueryExpression(EntityName,Column,ConditionField,ConditionFieldValue,LinkEntity,QueryExpression);
-      IF NOT ProcessQueryExpression(OrganizationServiceProxy,EntityCollection,QueryExpression) THEN BEGIN
-        OrganizationServiceProxy.Dispose;
-        ProcessConnectionFailures;
-      END;
-      IF EntityCollection.Entities.Count = 0 THEN
-        ERROR(STRSUBSTNO(ErrorMsg,ConditionFieldValue));
-      Entity := EntityCollection.Item(0);
-      EXIT(Entity.Id);
-    END;
-
-    LOCAL PROCEDURE GetUserGUID@41(VAR OrganizationServiceProxy@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";UserEmail@1000 : Text) : GUID;
-    BEGIN
-      EXIT(
-        GetQueryExpression(
-          'systemuser','systemuserid','internalemailaddress',UserEmail,
-          STRSUBSTNO(UserDoesNotExistCRMTxt,UserEmail,CRMProductName.SHORT),OrganizationServiceProxy));
-    END;
-
-    LOCAL PROCEDURE GetRoleGUID@43(VAR OrganizationServiceProxy@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";RoleName@1000 : Text) : GUID;
-    BEGIN
-      EXIT(
-        GetQueryExpression(
-          'role','roleid','roleid',RoleName,STRSUBSTNO(RoleIdDoesNotExistCRMTxt,CRMProductName.SHORT),OrganizationServiceProxy));
+      CRMHelper.ImportDefaultCrmSolution;
     END;
 
     [External]
@@ -1124,99 +1087,6 @@
     BEGIN
       IF (IntegrationUserEmail = '') OR (ServerAddress = '') THEN
         ERROR(EmailAndServerAddressEmptyErr);
-    END;
-
-    [External]
-    PROCEDURE CreateAssociateRequest@44(UserGUID@1001 : GUID;RoleGUID@1000 : GUID;VAR AssociateRequest@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Messages.AssociateRequest");
-    VAR
-      EntityReferenceCollection@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityReferenceCollection";
-      RelationShip@1004 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Relationship";
-      EntityReference@1003 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityReference";
-    BEGIN
-      EntityReferenceCollection := EntityReferenceCollection.EntityReferenceCollection;
-      EntityReferenceCollection.Add(EntityReference.EntityReference('role',RoleGUID));
-      RelationShip := RelationShip.Relationship('systemuserroles_association');
-      AssociateRequest := AssociateRequest.AssociateRequest;
-      AssociateRequest.Target(EntityReference.EntityReference('systemuser',UserGUID));
-      AssociateRequest.RelatedEntities(EntityReferenceCollection);
-      AssociateRequest.Relationship(RelationShip);
-    END;
-
-    [External]
-    PROCEDURE CreateFilterExpression@64(AttributeName@1003 : Text;Value@1002 : Text;VAR FilterExpression@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.FilterExpression");
-    VAR
-      ConditionExpression@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ConditionExpression";
-      ConditionOperator@1004 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ConditionOperator";
-    BEGIN
-      ConditionExpression :=
-        ConditionExpression.ConditionExpression(AttributeName,ConditionOperator.Equal,Value);
-      FilterExpression := FilterExpression.FilterExpression;
-      FilterExpression.AddCondition(ConditionExpression);
-    END;
-
-    [External]
-    PROCEDURE CreateLinkEntity@55(VAR LinkEntity@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";LinkFromEntityName@1000 : Text;LinkFromAttributeName@1002 : Text;LinkToEntityName@1003 : Text;LinkToAttributeName@1004 : Text);
-    VAR
-      JoinOperator@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.JoinOperator";
-    BEGIN
-      LinkEntity :=
-        LinkEntity.LinkEntity(
-          LinkFromEntityName,LinkToEntityName,LinkFromAttributeName,LinkToAttributeName,
-          JoinOperator.Inner);
-    END;
-
-    [Internal]
-    PROCEDURE CreateRoleToUserIDQueryExpression@40(UserIDGUID@1003 : GUID;RoleIDGUID@1004 : GUID;VAR QueryExpression@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
-    VAR
-      LinkEntity1@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";
-      LinkEntity2@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";
-      FilterExpression@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.FilterExpression";
-    BEGIN
-      CreateLinkEntity(LinkEntity1,'systemuserroles','systemuserid','systemuser','systemuserid');
-
-      CreateFilterExpression('systemuserid',UserIDGUID,FilterExpression);
-      LinkEntity1.LinkCriteria(FilterExpression);
-
-      CreateLinkEntity(LinkEntity2,'role','roleid','systemuserroles','roleid');
-      LinkEntity2.LinkEntities.Add(LinkEntity1);
-
-      CreateQueryExpression('role','roleid','roleid',RoleIDGUID,LinkEntity2,QueryExpression);
-    END;
-
-    [Internal]
-    PROCEDURE CreateAnyRoleToUserIDQueryExpression@54(UserIDGUID@1003 : GUID;VAR QueryExpression@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
-    VAR
-      LinkEntity1@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";
-      FilterExpression@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.FilterExpression";
-      ColumnSet@1007 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ColumnSet";
-    BEGIN
-      CreateLinkEntity(LinkEntity1,'role','roleid','systemuserroles','roleid');
-
-      CreateFilterExpression('systemuserid',UserIDGUID,FilterExpression);
-      LinkEntity1.LinkCriteria(FilterExpression);
-
-      QueryExpression := QueryExpression.QueryExpression('role');
-      QueryExpression.ColumnSet(ColumnSet.ColumnSet);
-      QueryExpression.LinkEntities.Add(LinkEntity1);
-    END;
-
-    LOCAL PROCEDURE CheckSolutionPresence@42(VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy") : Boolean;
-    VAR
-      ColumnSet@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ColumnSet";
-      QueryExpression@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression";
-      ConditionExpression@1004 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ConditionExpression";
-      ConditionOperator@1003 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ConditionOperator";
-      EntityCollection@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityCollection";
-    BEGIN
-      QueryExpression := QueryExpression.QueryExpression('solution');
-      ColumnSet := ColumnSet.ColumnSet;
-      QueryExpression.ColumnSet(ColumnSet);
-      ConditionExpression :=
-        ConditionExpression.ConditionExpression('uniquename',ConditionOperator.Equal,MicrosoftDynamicsNavIntegrationTxt);
-      QueryExpression.Criteria.AddCondition(ConditionExpression);
-      IF NOT ProcessQueryExpression(OrganizationServiceProxy,EntityCollection,QueryExpression) THEN
-        ProcessConnectionFailures;
-      EXIT(EntityCollection.Entities.Count > 0);
     END;
 
     [External]
@@ -1240,9 +1110,9 @@
 
       IF UriHelper2.Scheme <> 'https' THEN BEGIN
         IF NOT CRMSetupDefaults.GetAllowNonSecureConnections THEN
-          ERROR(STRSUBSTNO(MustUseHttpsErr,CRMProductName.SHORT));
+          ERROR(MustUseHttpsErr,CRMProductName.SHORT);
         IF UriHelper2.Scheme <> 'http' THEN
-          ERROR(STRSUBSTNO(MustUseHttpOrHttpsErr,UriHelper2.Scheme,CRMProductName.SHORT));
+          ERROR(MustUseHttpOrHttpsErr,UriHelper2.Scheme,CRMProductName.SHORT);
       END;
 
       ProposedUri := UriHelper2.GetLeftPart(UriPartialHelper.Authority);
@@ -1282,34 +1152,6 @@
       EXIT(orgName);
     END;
 
-    [Internal]
-    PROCEDURE CreateQueryExpression@49(EntityName@1000 : Text;Column@1001 : Text;ConditionField@1006 : Text;ConditionFieldValue@1007 : Text;LinkEntity@1003 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";VAR QueryExpression@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
-    VAR
-      ColumnSet@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ColumnSet";
-      FilterExpression@1004 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.FilterExpression";
-    BEGIN
-      ColumnSet := ColumnSet.ColumnSet;
-      IF Column <> '' THEN
-        ColumnSet.AddColumn(Column);
-      CreateFilterExpression(ConditionField,ConditionFieldValue,FilterExpression);
-      QueryExpression := QueryExpression.QueryExpression(EntityName);
-      QueryExpression.ColumnSet(ColumnSet);
-      IF NOT ISNULL(LinkEntity) THEN
-        QueryExpression.LinkEntities.Add(LinkEntity);
-      QueryExpression.Criteria(FilterExpression);
-    END;
-
-    LOCAL PROCEDURE CheckRoleAssignedToUser@59(VAR OrganizationServiceProxy@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";UserIDGUID@1000 : GUID;RoleIDGUID@1002 : GUID) : Boolean;
-    VAR
-      QueryExpression@1007 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression";
-      EntityCollection@1010 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityCollection";
-    BEGIN
-      CreateRoleToUserIDQueryExpression(UserIDGUID,RoleIDGUID,QueryExpression);
-      IF NOT ProcessQueryExpression(OrganizationServiceProxy,EntityCollection,QueryExpression) THEN
-        ProcessConnectionFailures;
-      EXIT(EntityCollection.Entities.Count > 0);
-    END;
-
     [External]
     PROCEDURE ConstructConnectionStringForSolutionImport@39(ServerAddress@1005 : Text) : Text;
     VAR
@@ -1319,22 +1161,24 @@
     BEGIN
       FirstLevel := STRPOS(ServerAddress,'.');
       IF FirstLevel = 0 THEN
-        ERROR(STRSUBSTNO(CRMConnectionURLWrongErr,CRMProductName.SHORT));
+        ERROR(CRMConnectionURLWrongErr,CRMProductName.SHORT);
       FirstPart := COPYSTR(ServerAddress,1,FirstLevel);
       SecondPart := COPYSTR(ServerAddress,FirstLevel);
       EXIT(STRSUBSTNO(ImportSolutionConnectStringTok,FirstPart,SecondPart));
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE InitializeCRMConnection@47(URI@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";HomeRealmURI@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";ClientCredentials@1002 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.Description.ClientCredentials";VAR CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy");
+    LOCAL PROCEDURE InitializeCRMConnection@47(VAR CRMHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";ConnectionString@1002 : Text);
+    VAR
+      CRMConnectionSetup@1001 : Record 5330;
     BEGIN
-      OrganizationServiceProxy := CRMHelper.InitializeServiceProxy(URI,HomeRealmURI,ClientCredentials);
-    END;
-
-    [TryFunction]
-    LOCAL PROCEDURE ProcessQueryExpression@58(VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";VAR EntityCollection@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityCollection";QueryExpression@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
-    BEGIN
-      EntityCollection := OrganizationServiceProxy.RetrieveMultiple(QueryExpression);
+      IF ConnectionString = '' THEN BEGIN
+        CRMConnectionSetup.GET;
+        CRMHelper := CRMHelper.CrmHelper(CRMConnectionSetup.GetConnectionStringWithPassword);
+      END ELSE
+        CRMHelper := CRMHelper.CrmHelper(ConnectionString);
+      IF NOT TestCRMConnection(CRMHelper) THEN
+        ProcessConnectionFailures;
     END;
 
     LOCAL PROCEDURE ProcessConnectionFailures@50();
@@ -1343,25 +1187,28 @@
       FaultException@1001 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.FaultException";
       FileNotFoundException@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileNotFoundException";
       ArgumentNullException@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ArgumentNullException";
-      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
     BEGIN
       DotNetExceptionHandler.Collect;
 
       IF DotNetExceptionHandler.TryCastToType(GETDOTNETTYPE(FaultException)) THEN
-        ERROR(STRSUBSTNO(AdminEmailPasswordWrongErr,CRMProductName.SHORT));
+        ERROR(AdminEmailPasswordWrongErr,CRMProductName.SHORT);
       IF DotNetExceptionHandler.TryCastToType(GETDOTNETTYPE(FileNotFoundException)) THEN
         ERROR(CRMSolutionFileNotFoundErr);
       IF DotNetExceptionHandler.TryCastToType(CRMHelper.OrganizationServiceFaultExceptionType) THEN
-        ERROR(STRSUBSTNO(AdminUserDoesNotHavePriviligesErr,CRMProductName.SHORT));
+        ERROR(AdminUserDoesNotHavePriviligesErr,CRMProductName.SHORT);
       IF DotNetExceptionHandler.TryCastToType(CRMHelper.SystemNetWebException) THEN
-        ERROR(STRSUBSTNO(CRMConnectionURLWrongErr,CRMProductName.SHORT));
+        ERROR(CRMConnectionURLWrongErr,CRMProductName.SHORT);
       IF DotNetExceptionHandler.CastToType(ArgumentNullException,GETDOTNETTYPE(ArgumentNullException)) THEN
-        IF ArgumentNullException.ParamName = 'identityProvider' THEN
-          ERROR(STRSUBSTNO(AdminEmailPasswordWrongErr,CRMProductName.SHORT));
+        CASE ArgumentNullException.ParamName OF
+          'cred':
+            ERROR(AdminEmailPasswordWrongErr,CRMProductName.SHORT);
+          'Organization Name':
+            ERROR(CRMConnectionURLWrongErr,CRMProductName.SHORT)
+        END;
       DotNetExceptionHandler.Rethrow;
     END;
 
-    [Internal]
     PROCEDURE SetupItemAvailabilityService@100();
     VAR
       TenantWebService@1000 : Record 2000000168;
@@ -1381,6 +1228,16 @@
       EXIT('6f960e32-a72b-e511-80d9-3863bb349780');
     END;
 
+    PROCEDURE GetCommonNotificationID@82() : GUID;
+    BEGIN
+      EXIT('63428E33-54E4-42A6-82EE-3EEF268340BA');
+    END;
+
+    PROCEDURE GetSkippedNotificationID@84() : GUID;
+    BEGIN
+      EXIT('B523E8EA-56B3-4E79-837E-F812CFB74DD4');
+    END;
+
     LOCAL PROCEDURE SendRestoredSyncNotification@73(Counter@1000 : Integer);
     VAR
       Msg@1001 : Text;
@@ -1397,6 +1254,7 @@
     VAR
       CRMIntegrationRecord@1001 : Record 5331;
       IntegrationSynchJob@1004 : Record 5338;
+      IntegrationSynchJobErrors@1007 : Record 5339;
       RecordRef@1002 : RecordRef;
       NotificationMessage@1003 : Text;
       FailureDatetime@1005 : DateTime;
@@ -1407,18 +1265,16 @@
         IF CRMIntegrationRecord.Skipped THEN
           EXIT(SendSkippedSyncNotification(CRMIntegrationRecord."Integration ID"));
 
-        IF CRMIntegrationRecord."Last Synch. CRM Result" = CRMIntegrationRecord."Last Synch. CRM Result"::Failure THEN BEGIN
-          IntegrationSynchJob.GET(CRMIntegrationRecord."Last Synch. CRM Job ID");
-          NotificationMessage := IntegrationSynchJob.GetErrorForRecordID(RecordRef.RECORDID);
-          FailureDatetime := CRMIntegrationRecord."Last Synch. CRM Modified On";
-        END ELSE
+        IF CRMIntegrationRecord."Last Synch. CRM Result" = CRMIntegrationRecord."Last Synch. CRM Result"::Failure THEN
+          GetNotificationDetailsFromIntegrationSyncJobEntry(
+            CRMIntegrationRecord."Last Synch. CRM Job ID",RecordRef.RECORDID,NotificationMessage,FailureDatetime)
+        ELSE
           SuccessDateTime := CRMIntegrationRecord."Last Synch. CRM Modified On";
 
-        IF CRMIntegrationRecord."Last Synch. Result" = CRMIntegrationRecord."Last Synch. Result"::Failure THEN BEGIN
-          IntegrationSynchJob.GET(CRMIntegrationRecord."Last Synch. Job ID");
-          NotificationMessage := IntegrationSynchJob.GetErrorForRecordID(RecordRef.RECORDID);
-          FailureDatetime := CRMIntegrationRecord."Last Synch. Modified On";
-        END ELSE
+        IF CRMIntegrationRecord."Last Synch. Result" = CRMIntegrationRecord."Last Synch. Result"::Failure THEN
+          GetNotificationDetailsFromIntegrationSyncJobEntry(
+            CRMIntegrationRecord."Last Synch. Job ID",RecordRef.RECORDID,NotificationMessage,FailureDatetime)
+        ELSE
           SuccessDateTime := CRMIntegrationRecord."Last Synch. Modified On";
 
         IF SuccessDateTime > FailureDatetime THEN
@@ -1426,7 +1282,8 @@
       END ELSE BEGIN
         CLEAR(IntegrationSynchJob);
         IntegrationSynchJob."Synch. Direction" := IntegrationSynchJob."Synch. Direction"::ToIntegrationTable;
-        NotificationMessage := IntegrationSynchJob.GetErrorForRecordID(RecordRef.RECORDID);
+        IF IntegrationSynchJob.GetErrorForRecordID(RecordRef.RECORDID,IntegrationSynchJobErrors) THEN
+          NotificationMessage := IntegrationSynchJobErrors.Message;
       END;
       IF NotificationMessage <> '' THEN
         EXIT(SendNotification(NotificationMessage));
@@ -1436,7 +1293,8 @@
     VAR
       SyncNotification@1001 : Notification;
     BEGIN
-      SyncNotification.ID := CREATEGUID;
+      SyncNotification.ID := GetSkippedNotificationID;
+      SyncNotification.RECALL;
       SyncNotification.MESSAGE(SyncSkippedMsg);
       SyncNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
       SyncNotification.SETDATA('IntegrationID',IntegrationID);
@@ -1471,7 +1329,8 @@
     VAR
       SyncNotification@1001 : Notification;
     BEGIN
-      SyncNotification.ID := CREATEGUID;
+      SyncNotification.ID := GetCommonNotificationID;
+      SyncNotification.RECALL;
       SyncNotification.MESSAGE(Msg);
       SyncNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
       SyncNotification.SEND;
@@ -1493,14 +1352,15 @@
     PROCEDURE ShowSkippedRecords@26(SkippedSyncNotification@1000 : Notification);
     VAR
       CRMIntegrationRecord@1002 : Record 5331;
+      CRMSkippedRecords@1003 : Page 5333;
       IntegrationID@1001 : GUID;
     BEGIN
       IF EVALUATE(IntegrationID,SkippedSyncNotification.GETDATA('IntegrationID')) THEN BEGIN
         CRMIntegrationRecord.SETRANGE("Integration ID",IntegrationID);
-        IF CRMIntegrationRecord.FINDFIRST THEN;
+        IF CRMIntegrationRecord.FINDFIRST THEN
+          CRMSkippedRecords.SetRecords(CRMIntegrationRecord);
       END;
-      CRMIntegrationRecord.RESET;
-      PAGE.RUN(PAGE::"CRM Skipped Records",CRMIntegrationRecord);
+      CRMSkippedRecords.RUN;
     END;
 
     [External]
@@ -1525,7 +1385,114 @@
       EXIT(TRUE);
     END;
 
-    PROCEDURE IsItemAvailabilityWebServiceEnabled@143() : Boolean;
+    LOCAL PROCEDURE GetPassword@91(Key@1001 : GUID) : Text;
+    VAR
+      ServicePassword@1000 : Record 1261;
+    BEGIN
+      IF NOT ISNULLGUID(Key) THEN
+        IF ServicePassword.GET(Key) THEN
+          EXIT(ServicePassword.GetPassword);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TestCRMConnection@92(VAR CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
+    BEGIN
+      CRMHelper.CheckCredentials;
+      CRMHelper.GetConnectedCrmVersion;
+    END;
+
+    PROCEDURE InitializeProxyVersionList@40(VAR TempStack@1000 : TEMPORARY Record 9160);
+    VAR
+      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      IList@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IList";
+      i@1003 : Integer;
+      ProxyCount@1002 : Integer;
+    BEGIN
+      IList := CRMHelper.GetProxyIdList;
+      ProxyCount := IList.Count;
+      FOR i := 0 TO ProxyCount - 1 DO BEGIN
+        TempStack.StackOrder := IList.Item(i);
+        TempStack.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetLastProxyVersionItem@41() : Integer;
+    VAR
+      TempStack@1000 : TEMPORARY Record 9160;
+    BEGIN
+      InitializeProxyVersionList(TempStack);
+      TempStack.FINDLAST;
+      EXIT(TempStack.StackOrder);
+    END;
+
+    LOCAL PROCEDURE GetNotificationDetailsFromIntegrationSyncJobEntry@88(JobId@1000 : GUID;RecRefRecId@1001 : RecordID;VAR NotificationMessage@1004 : Text;VAR FailureDatetime@1005 : DateTime);
+    VAR
+      IntegrationSynchJob@1002 : Record 5338;
+      IntegrationSynchJobErrors@1003 : Record 5339;
+    BEGIN
+      IF IntegrationSynchJob.GET(JobId) THEN
+        IF IntegrationSynchJob.GetErrorForRecordID(RecRefRecId,IntegrationSynchJobErrors) THEN BEGIN
+          NotificationMessage := IntegrationSynchJobErrors.Message;
+          FailureDatetime := IntegrationSynchJobErrors."Date/Time";
+        END
+    END;
+
+    PROCEDURE ClearConnectionDisableReason@87(VAR CRMConnectionSetup@1000 : Record 5330);
+    VAR
+      CRMIntegrationManagement@1001 : Codeunit 5330;
+      Notification@1002 : Notification;
+    BEGIN
+      Notification.ID := CRMIntegrationManagement.GetCRMDisabledErrorReasonNotificationId;
+      Notification.RECALL;
+      CLEAR(CRMConnectionSetup."Disable Reason");
+      CRMConnectionSetup.MODIFY;
+    END;
+
+    PROCEDURE GetCRMDisabledErrorReasonNotificationId@86() CRMDisabledErrorReasonNotificationId : GUID;
+    BEGIN
+      EVALUATE(CRMDisabledErrorReasonNotificationId,CRMDisabledErrorReasonNotificationIdTxt);
+      EXIT(CRMDisabledErrorReasonNotificationId);
+    END;
+
+    PROCEDURE IsWorkingConnection@90() : Boolean;
+    VAR
+      CRMConnectionSetup@1000 : Record 5330;
+    BEGIN
+      IF NOT CRMConnectionSetup.TryReadSystemUsers THEN BEGIN
+        DisableConnection;
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE DisableConnection@83();
+    VAR
+      CRMConnectionSetup@1000 : Record 5330;
+      LastError@1001 : Text;
+    BEGIN
+      LastError := GETLASTERRORTEXT;
+      LastError := COPYSTR(LastError,STRPOS(FORMAT(LastError),':') + 1,STRLEN(LastError));
+      MESSAGE(STRSUBSTNO(ConnectionBrokenMsg,LastError));
+      IF CRMConnectionSetup.GET THEN BEGIN
+        CRMConnectionSetup.VALIDATE("Is Enabled",FALSE);
+        CRMConnectionSetup.VALIDATE(
+          "Disable Reason",
+          COPYSTR(LastError,1,MAXSTRLEN(CRMConnectionSetup."Disable Reason")));
+        CRMConnectionSetup.MODIFY;
+      END;
+    END;
+
+    PROCEDURE SendConnectionDisabledNotification@89(DisableReason@1001 : Text[250]);
+    VAR
+      Notification@1000 : Notification;
+    BEGIN
+      Notification.ID := GetCRMDisabledErrorReasonNotificationId;
+      Notification.MESSAGE := STRSUBSTNO(ConnectionDisabledNotificationMsg,DisableReason);
+      Notification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
+      Notification.SEND;
+    END;
+
+    PROCEDURE IsItemAvailabilityWebServiceEnabled@43() : Boolean;
     VAR
       TenantWebService@1000 : Record 2000000168;
     BEGIN
@@ -1534,7 +1501,7 @@
       EXIT(FALSE);
     END;
 
-    PROCEDURE GetItemAvailabilityWebServiceURL@144() : Text[250];
+    PROCEDURE GetItemAvailabilityWebServiceURL@44() : Text[250];
     VAR
       TenantWebService@1000 : Record 2000000168;
       TempWebServiceAggregate@1001 : TEMPORARY Record 9900;
@@ -1547,7 +1514,7 @@
       EXIT(COPYSTR(TempWebServiceAggregate.GetODataUrl,1,MAXSTRLEN(CRMConnectionSetup."Dynamics NAV OData URL")));
     END;
 
-    PROCEDURE UnPublishOnWebService@154(VAR CRMConnectionSetup@1001 : Record 5330);
+    PROCEDURE UnPublishOnWebService@54(VAR CRMConnectionSetup@1001 : Record 5330);
     VAR
       TenantWebService@1000 : Record 2000000168;
     BEGIN
@@ -1561,7 +1528,7 @@
       END;
     END;
 
-    PROCEDURE PublishWebService@149(VAR CRMConnectionSetup@1004 : Record 5330);
+    PROCEDURE PublishWebService@49(VAR CRMConnectionSetup@1004 : Record 5330);
     VAR
       CRMIntegrationManagement@1000 : Codeunit 5330;
     BEGIN
@@ -1575,7 +1542,7 @@
       CRMConnectionSetup.MODIFY;
     END;
 
-    LOCAL PROCEDURE GetProductItemAvailabilityServiceName@155() : Text[250];
+    LOCAL PROCEDURE GetProductItemAvailabilityServiceName@55() : Text[250];
     BEGIN
       EXIT('ProductItemAvailability');
     END;

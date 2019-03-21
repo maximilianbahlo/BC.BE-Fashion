@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -25,26 +25,31 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Seriennummer an.;
                            ENU=Specifies the expected Serial No.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Serial No." }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Chargennummer an.;
                            ENU=Specifies the expected Lot No.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Lot No." }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Menge für eine Seriennummer und Chargennummer an, die sich auf den Basiseinheitencode in der gebuchten Inventurauftragszeile bezieht.;
                            ENU=Specifies the expected quantity of Serial No. and Lot No. that relates to the Base Unit of Measure Code, in the Posted Inventory Order Line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Quantity (Base)" }
 
     { 1140007;2;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des gebuchten Inventurauftrags an.;
                            ENU=Specifies the document number of the Posted Inventory Order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Order No" }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer der gebuchten Inventurauftragszeile an.;
                            ENU=Specifies the line number of the Posted Inventory Order Line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Order Line No." }
 
   }

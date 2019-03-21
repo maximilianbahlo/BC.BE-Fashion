@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=WIP auf Sachkonten buchen Projekt;
                ENU=Job Post WIP to G/L];
+    ApplicationArea=#Jobs;
     ProcessingOnly=Yes;
     OnPreReport=VAR
                   NewNoSeriesCode@1000 : Code[20];
@@ -32,6 +33,7 @@
                    MESSAGE(WIPSuccessfullyPostedMsg);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

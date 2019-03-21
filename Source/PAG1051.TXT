@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                            ENU=Line Fee];
                 ToolTipML=[DEU=Gibt die Zusatzgebühren für die Zeile an.;
                            ENU=Specifies the additional fee for the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=ChargePerLine;
                 Visible=ShowOptions;
                 OnValidate=BEGIN
@@ -48,7 +48,7 @@
                            ENU=Currency Code];
                 ToolTipML=[DEU=Gibt den Code für die Währung an, in der die Beträge angezeigt werden.;
                            ENU=Specifies the code for the currency that amounts are shown in.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Currency;
                 TableRelation=Currency.Code;
                 LookupPageID=Currencies;
@@ -63,7 +63,7 @@
                            ENU=Max. Remaining Amount];
                 ToolTipML=[DEU=Gibt den Höchstbetrag an, der im Diagramm als verbleibend angezeigt wird.;
                            ENU=Specifies the maximum amount that is displayed as remaining in the chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=MaxRemAmount;
                 MinValue=0;
                 OnValidate=BEGIN
@@ -102,7 +102,6 @@
       ShowOptions := SetShowOptions;
     END;
 
-    [Internal]
     PROCEDURE UpdateData@1003();
     BEGIN
       IF NOT AddInIsReady THEN

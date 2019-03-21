@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,14 +36,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Segmentkriterienzeile an.;
                            ENU=Specifies the number of the segment criteria line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Informationen an, die in der Zeile angezeigt werden. Es sind zwei Optionen verfügbar: "Aktion" und "Filter".;
                            ENU=Specifies the type of information the line shows. There are two options: Action or Filter.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type;
                 Visible=FALSE;
                 Style=Strong;

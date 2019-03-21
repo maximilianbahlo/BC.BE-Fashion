@@ -2,20 +2,26 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Integrationstabellenzuordnungen;
                ENU=Integration Table Mappings];
+    ApplicationArea=#Suite;
     InsertAllowed=No;
     SourceTable=Table5335;
     SourceTableView=WHERE(Delete After Synchronization=CONST(No));
     PageType=List;
+    UsageCategory=Lists;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Synchronisierung,Zuordnung;
                                 ENU=New,Process,Report,Synchronization,Mapping];
+    OnOpenPage=BEGIN
+                 SetCRMIntegrationEnabledState;
+               END;
+
     OnAfterGetRecord=BEGIN
                        IntegrationTableCaptionValue := ObjectTranslation.TranslateObject(ObjectTranslation."Object Type"::Table,"Integration Table ID");
                        TableCaptionValue := ObjectTranslation.TranslateObject(ObjectTranslation."Object Type"::Table,"Table ID");
@@ -36,8 +42,8 @@
                       Name=FieldMapping;
                       CaptionML=[DEU=Felder;
                                  ENU=Fields];
-                      ToolTipML=[DEU=Felder in Dynamics 365 for Sales-Integrationstabellen anzeigen, die Feldern in Dynamics NAV zugeordnet sind.;
-                                 ENU=View fields in Dynamics 365 for Sales integration tables that are mapped to fields in Dynamics NAV.];
+                      ToolTipML=[DEU=Felder in Dynamics 365 for Sales-Integrationstabellen anzeigen, die Feldern in Business Central zugeordnet sind.;
+                                 ENU=View fields in Dynamics 365 for Sales integration tables that are mapped to fields in Business Central.];
                       ApplicationArea=#Suite;
                       RunObject=Page 5361;
                       RunPageLink=Integration Table Mapping Name=FIELD(Name);
@@ -51,8 +57,8 @@
                       Name=View Integration Synch. Job Log;
                       CaptionML=[DEU=Integrationssynchronisierungs-Auftragsprotokoll;
                                  ENU=Integration Synch. Job Log];
-                      ToolTipML=[DEU=Zeigt den Status der einzelnen Synchronisierungsaufgaben an, die für die Dynamics 365 for Sales-Integration ausgeführt wurden. Dies schließt Synchronisierungsaufgaben ein, die über die Aufgabenwarteschlange ausgeführt wurden, sowie manuelle Synchronisierungsaufgaben, die für Datensätze des Business Edition-Clients ausgeführt wurden.;
-                                 ENU=View the status of the individual synchronization jobs that have been run for the Dynamics 365 for Sales integration. This includes synchronization jobs that have been run from the job queue and manual synchronization jobs that were performed on records from the Business Edition client.];
+                      ToolTipML=[DEU=Zeigt den Status der einzelnen Synchronisierungsaufgaben an, die für die Dynamics 365 for Sales-Integration ausgeführt wurden. Dies schließt Synchronisierungsaufgaben ein, die über die Aufgabenwarteschlange ausgeführt wurden, sowie manuelle Synchronisierungsaufgaben, die für Datensätze des Business Central-Clients ausgeführt wurden.;
+                                 ENU=View the status of the individual synchronization jobs that have been run for the Dynamics 365 for Sales integration. This includes synchronization jobs that have been run from the job queue and manual synchronization jobs that were performed on records from the Business Central client.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords;
@@ -89,8 +95,8 @@
                       Name=SynchronizeAll;
                       CaptionML=[DEU=Vollständige Synchronisierung ausführen;
                                  ENU=Run Full Synchronization];
-                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Dynamics NAV-Datensatzarten und Dynamics 365 for Sales-Entitäten gemäß der Definition im Fenster "Integrationstabellenzuordnungen".;
-                                 ENU=Start all the default integration jobs for synchronizing Dynamics NAV record types and Dynamics 365 for Sales entities, as defined in the Integration Table Mappings window.];
+                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Business Central-Datensatzarten und Dynamics 365 for Sales-Entitäten gemäß der Definition im Fenster "Integrationstabellenzuordnungen".;
+                                 ENU=Start all the default integration jobs for synchronizing Business Central record types and Dynamics 365 for Sales entities, as defined in the Integration Table Mappings window.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords AND ("Parent Name" = '');
@@ -129,8 +135,8 @@
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Tabelle;
                            ENU=Table];
-                ToolTipML=[DEU=Gibt den Namen der Unternehmensdatentabelle zur Zuordnung der Integrationstabelle in Dynamics NAV an.;
-                           ENU=Specifies the name of the business data table in Dynamics NAV to map to the integration table.];
+                ToolTipML=[DEU=Gibt den Namen der Unternehmensdatentabelle zur Zuordnung der Integrationstabelle in Business Central an.;
+                           ENU=Specifies the name of the business data table in Business Central to map to the integration table.];
                 ApplicationArea=#Suite;
                 SourceExpr=TableCaptionValue;
                 Editable=FALSE }
@@ -139,8 +145,8 @@
                 Name=TableFilterValue;
                 CaptionML=[DEU=Tabellenfilter;
                            ENU=Table Filter];
-                ToolTipML=[DEU=Gibt einen Filter für die Unternehmensdatentabelle in Dynamics NAV an. Dieser steuert, welche Datensätze mit entsprechenden Datensätzen der im Feld "Integrationstabellen-ID" festgelegten Integrationstabelle synchronisiert werden können.;
-                           ENU=Specifies a filter on the business data table in Dynamics NAV to control which records can be synchronized with the corresponding records in the integration table that is specified by the Integration Table ID field.];
+                ToolTipML=[DEU=Gibt einen Filter für die Unternehmensdatentabelle in Dynamics 365 an. Dieser steuert, welche Datensätze mit entsprechenden Datensätzen der im Feld "Integrationstabellen-ID" festgelegten Integrationstabelle synchronisiert werden können.;
+                           ENU=Specifies a filter on the business data table in Dynamics 365 to control which records can be synchronized with the corresponding records in the integration table that is specified by the Integration Table ID field.];
                 ApplicationArea=#Suite;
                 SourceExpr=TableFilter;
                 OnAssistEdit=VAR
@@ -226,8 +232,8 @@
                               }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die während der Synchronisierung zum Erstellen neuer Datensätze in der Dynamics NAV-Geschäftstabelle (angegeben durch das Feld "Tabellen-ID") verwendet werden soll.;
-                           ENU=Specifies a configuration template to use when creating new records in the Dynamics NAV business table (specified by the Table ID field) during synchronization.];
+                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die während der Synchronisierung zum Erstellen neuer Datensätze in der Dynamics 365-Geschäftstabelle (angegeben durch das Feld "Tabellen-ID") verwendet werden soll.;
+                           ENU=Specifies a configuration template to use when creating new records in the Dynamics 365 business table (specified by the Table ID field) during synchronization.];
                 ApplicationArea=#Suite;
                 SourceExpr="Table Config Template Code" }
 
@@ -238,8 +244,8 @@
                 SourceExpr="Int. Tbl. Config Template Code" }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie nicht gekoppelte Datensätze in Dynamics 365 for Sales-Entitäten und Dynamics NAV-Tabellen bearbeitet werden sollen, wenn die Synchronisierung durch einen Integrationssynchronisierungsauftrag ausgeführt wird.;
-                           ENU=Specifies how to handle uncoupled records in Dynamics 365 for Sales entities and Dynamics NAV tables when synchronization is performed by an integration synchronization job.];
+                ToolTipML=[DEU=Gibt an, wie nicht gekoppelte Datensätze in Dynamics 365 for Sales-Entitäten und Dynamics 365-Tabellen bearbeitet werden sollen, wenn die Synchronisierung durch einen Integrationssynchronisierungsauftrag ausgeführt wird.;
+                           ENU=Specifies how to handle uncoupled records in Dynamics 365 for Sales entities and Dynamics 365 tables when synchronization is performed by an integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr="Synch. Only Coupled Records" }
 
@@ -249,6 +255,12 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Int. Tbl. Caption Prefix";
                 Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Datum/Uhrzeit-Filter an, mit dem anhand des Änderungsdatums festgelegt werden kann, welche geänderten Datensätze synchronisiert werden. Der Filter basiert auf dem Feld "Geändert am" der betreffenden Integrationstabellendatensätze.;
+                           ENU=Specifies a date/time filter to delimit which modified records are synchronized by their modification date. The filter is based on the Modified On field on the involved integration table records.];
+                ApplicationArea=#Suite;
+                SourceExpr="Synch. Modified On Filter" }
 
   }
   CODE
@@ -281,6 +293,13 @@
     BEGIN
       Field.Type := "Int. Table UID Field Type";
       EXIT(FORMAT(Field.Type))
+    END;
+
+    LOCAL PROCEDURE SetCRMIntegrationEnabledState@2();
+    VAR
+      CRMIntegrationManagement@1000 : Codeunit 5330;
+    BEGIN
+      CRMIntegrationManagement.IsCRMIntegrationEnabled;
     END;
 
     BEGIN

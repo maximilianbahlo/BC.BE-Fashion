@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,8 +15,9 @@
                                 ENU=New,Process,Report,Setup];
     OnOpenPage=VAR
                  PermissionManager@1000 : Codeunit 9002;
+                 ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
                BEGIN
-                 CODEUNIT.RUN(CODEUNIT::"Check App. Area Only Basic");
+                 ApplicationAreaMgmtFacade.CheckAppAreaOnlyBasic;
 
                  UpdateBasedOnEnable;
                  IsSoftwareAsService := PermissionManager.SoftwareAsAService;
@@ -175,7 +176,7 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Webanforderungen im Zusammenhang mit dem Dienst protokolliert werden. Das Protokoll befindet sich im Temp-Ordner des Servers.;
                            ENU=Specifies if web requests occurring in connection with the service are logged. The log is located in the server Temp folder.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Log Web Requests";
                 Visible=NOT IsSoftwareAsService;
                 Editable=EditableByNotEnabled }
@@ -200,8 +201,6 @@
       ShowEnableWarning@1005 : Text;
       EnableServiceQst@1006 : TextConst '@@@="%1 = This Page Caption (Currency Exch. Rate Service)";DEU=%1 ist nicht aktiviert. Möchten Sie den Vorgang wirklich beenden?;ENU=The %1 is not enabled. Are you sure you want to exit?';
       XmlStructureIsNotSupportedErr@1007 : TextConst 'DEU=" Die bereitgestellte URL enthält keine unterstützte Struktur.";ENU=" The provided url does not contain a supported structure."';
-      InternalErr@1009 : TextConst 'DEU=Der Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.;ENU=The service is temporarily unavailable. Please try again later.';
-      YahooInternalErrorTok@1010 : TextConst '@@@={Locked};DEU=No definition found for Table;ENU=No definition found for Table';
 
     LOCAL PROCEDURE UpdateSimpleMappingsPart@2();
     BEGIN
@@ -260,11 +259,7 @@
 
       XMLDOMMgt.LoadXMLNodeFromInStream(ResponseInputStream,XmlNode);
 
-      ErrorText := XMLDOMMgt.FindNodeText(XmlNode,'description');
-      IF STRPOS(ErrorText,YahooInternalErrorTok) <> 0 THEN
-        ErrorText := InternalErr
-      ELSE
-        ErrorText := XmlStructureIsNotSupportedErr;
+      ErrorText := XmlStructureIsNotSupportedErr;
 
       ERROR(ErrorText);
     END;

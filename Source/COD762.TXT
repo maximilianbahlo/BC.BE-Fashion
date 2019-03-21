@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -74,7 +74,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE DrillDown@4(VAR BusChartBuf@1002 : Record 485;AccountSchedulesChartSetup@1000 : Record 762);
     VAR
       AccScheduleLine@1004 : Record 85;
@@ -115,7 +115,7 @@
           DrillDownOnGLAccount(AccScheduleLine,ColumnLayout);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE UpdateData@6(VAR BusChartBuf@1004 : Record 485;Period@1006 : ' ,Next,Previous';AccountSchedulesChartSetup@1014 : Record 762);
     VAR
       BusChartMapColumn@1005 : Record 486;

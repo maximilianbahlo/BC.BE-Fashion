@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Eine vorhandene Flow-Vorlage auswählen;
                ENU=Select an Existing Flow Template];
+    ApplicationArea=#Suite;
+    UsageCategory=Lists;
     OnOpenPage=BEGIN
                  IF FlowServiceManagement.IsPPE THEN BEGIN
                    ShowErrorMessage(FlowServiceManagement.GetFlowPPEError);
@@ -23,7 +25,7 @@
                    ERROR('');
                  IsUserReadyForFlow := TRUE;
                  IF SearchText = '' THEN
-                   SearchText := DefaultSearchTxt;
+                   SearchText := FlowServiceManagement.GetTemplateFilter;
                  SetSearchText(SearchText);
 
                  IF NOT FlowServiceManagement.HasUserSelectedFlowEnvironment THEN
@@ -100,13 +102,13 @@
       IsErrorMessageVisible@1004 : Boolean;
       IsUserReadyForFlow@1005 : Boolean;
       AddInReady@1006 : Boolean;
-      DefaultSearchTxt@1007 : TextConst 'DEU=Dynamics NAV;ENU=Dynamics NAV';
       EnvironmentNameText@1008 : Text;
 
+    [External]
     PROCEDURE SetSearchText@3(Search@1000 : Text);
     BEGIN
       IF Search = '' THEN
-        Search := DefaultSearchTxt;
+        Search := FlowServiceManagement.GetTemplateFilter;
       SearchText := Search;
     END;
 
@@ -153,18 +155,13 @@
       CurrPage.UPDATE;
     END;
 
-    [External]
-    PROCEDURE GetSearchText@6() : Text;
-    BEGIN
-      EXIT(DefaultSearchTxt);
-    END;
-
     EVENT FlowAddin@-2::ControlAddInReady@3();
     BEGIN
       CurrPage.FlowAddin.Initialize(
         FlowServiceManagement.GetFlowUrl,FlowServiceManagement.GetLocale,
         AzureAdMgt.GetAccessToken(FlowServiceManagement.GetFlowARMResourceUrl,FlowServiceManagement.GetFlowResourceName,FALSE),
-        AzureAdMgt.GetAccessToken(FlowServiceManagement.GetFlowGraphResourceUrl,FlowServiceManagement.GetFlowResourceName,FALSE));
+        AzureAdMgt.GetAccessToken(FlowServiceManagement.GetAzureADGraphhResourceUrl,FlowServiceManagement.GetFlowResourceName,FALSE),
+        AzureAdMgt.GetAccessToken(FlowServiceManagement.GetMicrosoftGraphhResourceUrl,FlowServiceManagement.GetFlowResourceName,FALSE));
 
       LoadTemplates;
 

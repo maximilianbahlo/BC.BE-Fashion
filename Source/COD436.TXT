@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,9 @@
                     COPYFILTER("Business Unit Filter",GLAcc."Business Unit Filter");
                     COPYFILTER("G/L Budget Filter",GLAcc."Budget Filter");
                     AccSchedManagement.SetGLAccRowFilters(GLAcc,AccSchedLine);
+                    OnAfterAccSchedManagementSetGLAccRowFilters(GLAcc,AccSchedLine,ColumnLayout);
                     AccSchedManagement.SetGLAccColumnFilters(GLAcc,AccSchedLine,ColumnLayout);
+                    OnAfterAccSchedManagementSetGLAccColumnFilters(GLAcc,AccSchedLine,ColumnLayout);
                     AccSchedName.GET("Schedule Name");
                     IF AccSchedName."Analysis View Name" = '' THEN BEGIN
                       COPYFILTER("Dimension 1 Filter",GLAcc."Global Dimension 1 Filter");
@@ -124,6 +126,16 @@
       Text002@1006 : TextConst 'DEU=Spaltenformel: %1;ENU=Column formula: %1';
       Text003@1005 : TextConst 'DEU=Rubrikformel: %1;ENU=Row formula: %1';
       s@1009 : Text[50];
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccSchedManagementSetGLAccRowFilters@1(VAR GLAcc@1000 : Record 15;VAR AccScheduleLine@1001 : Record 85;VAR ColumnLayout@1002 : Record 334);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccSchedManagementSetGLAccColumnFilters@2(VAR GLAcc@1002 : Record 15;VAR AccScheduleLine@1001 : Record 85;VAR ColumnLayout@1000 : Record 334);
+    BEGIN
+    END;
 
     BEGIN
     END.

@@ -2,24 +2,32 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    OnInsert=BEGIN
+    OnInsert=VAR
+               IntegrationManagement@1001 : Codeunit 5150;
+             BEGIN
                IF Email = '' THEN
                  ERROR(EmailAddressEmptyErr);
 
-               Code := Email;
+               Code := UPPERCASE(IntegrationManagement.GetIdWithoutBrackets(CREATEGUID));
+
+               CheckAlreadyAdded;
              END;
 
     OnModify=BEGIN
                IF Email <> '' THEN
-                 RENAME(Email,RecipientType)
+                 CheckAlreadyAdded
                ELSE
                  IF DELETE THEN; // If Email validate was called rec may have been deleted already
+             END;
+
+    OnRename=BEGIN
+               CheckAlreadyAdded;
              END;
 
     CaptionML=[DEU=O365-E-Mail-Einrichtung;
@@ -27,7 +35,17 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code80        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code80        ;OnValidate=VAR
+                                                                GuidVar@1000 : GUID;
+                                                              BEGIN
+                                                                IF NOT EVALUATE(GuidVar,Code) THEN
+                                                                  ERROR(CodeFormatErr);
+
+                                                                IF ISNULLGUID(GuidVar) THEN
+                                                                  ERROR(CodeEmptyErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code] }
     { 2   ;   ;Email               ;Text80        ;OnValidate=VAR
                                                                 MailManagement@1000 : Codeunit 9520;
@@ -51,6 +69,8 @@
   KEYS
   {
     {    ;Code,RecipientType                      ;Clustered=Yes }
+    {    ;Email,RecipientType                      }
+    {    ;Email                                    }
   }
   FIELDGROUPS
   {
@@ -59,11 +79,17 @@
   {
     VAR
       EmailAddressEmptyErr@1000 : TextConst 'DEU=Eine E-Mail-Adresse muss angegeben werden.;ENU=An email address must be specified.';
+      ConfigAlreadyExistsErr@1001 : TextConst 'DEU=Die E-Mail-Adresse wurde bereits hinzugefügt.;ENU=The email address has already been added.';
+      CodeFormatErr@1002 : TextConst 'DEU=Der Code muss eine eindeutige GUID sein.;ENU=The code must be a GUID.';
+      CodeEmptyErr@1003 : TextConst 'DEU=Der Code darf nicht null sein.;ENU=The code must be not null.';
 
     [External]
     PROCEDURE GetCCAddressesFromO365EmailSetup@1() Addresses : Text[250];
     BEGIN
+      RESET;
+      SETCURRENTKEY(Email,RecipientType);
       SETRANGE(RecipientType,RecipientType::CC);
+
       IF FINDSET THEN BEGIN
         REPEAT
           Addresses += Email + ';';
@@ -75,6 +101,8 @@
     [External]
     PROCEDURE GetBCCAddressesFromO365EmailSetup@3() Addresses : Text[250];
     BEGIN
+      RESET;
+      SETCURRENTKEY(Email,RecipientType);
       SETRANGE(RecipientType,RecipientType::BCC);
       IF FINDSET THEN BEGIN
         REPEAT
@@ -82,6 +110,18 @@
         UNTIL NEXT = 0;
       END;
       Addresses := DELCHR(Addresses,'>',';');
+    END;
+
+    LOCAL PROCEDURE CheckAlreadyAdded@7();
+    VAR
+      O365EmailSetup@1000 : Record 2118;
+    BEGIN
+      O365EmailSetup.SETFILTER(Code,'<>%1',Code);
+      SETCURRENTKEY(Email,RecipientType);
+      O365EmailSetup.SETRANGE(Email,Email);
+      O365EmailSetup.SETRANGE(RecipientType,RecipientType);
+      IF NOT O365EmailSetup.ISEMPTY THEN
+        ERROR(ConfigAlreadyExistsErr);
     END;
 
     BEGIN

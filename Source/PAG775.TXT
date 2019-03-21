@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des spezifischen Diagramms an.;
                            ENU=Specifies the name of the specific chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name;
                 OnValidate=BEGIN
                              SetEnabled;
@@ -48,7 +48,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Analyseberichts an, der zum Generieren des spezifischen Diagramms verwendet wird, das z. B. im Fenster "Verkaufsleistung" angezeigt wird.;
                            ENU=Specifies the name of the analysis report that is used to generate the specific chart that is shown in, for example, the Sales Performance window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Report Name";
                 OnValidate=BEGIN
                              SetEnabled;
@@ -60,7 +60,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Werte aus dem ausgewählten Analysebericht im spezifischen Diagramm angezeigt werden.;
                            ENU=Specifies how the values from the selected analysis report are displayed in the specific chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Base X-Axis on";
                 OnValidate=BEGIN
                              SetEnabled;
@@ -72,13 +72,13 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analysezeilenvorlage an, die zum Generieren des spezifischen Diagramms verwendet wird, das z. B. im Fenster "Verkaufsleistung" angezeigt wird.;
                            ENU=Specifies the name of the analysis line template that is used to generate the specific chart that is shown in, for example, the Sales Performance window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Line Template Name" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analysespaltenvorlage an, die zum Generieren des spezifischen Diagramms verwendet wird, das z. B. im Fenster "Verkaufsleistung" angezeigt wird.;
                            ENU=Specifies the name of the analysis column template that is used to generate the chart that is shown in, for example, the Sales Performance window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Column Template Name" }
 
     { 8   ;2   ;Group     ;
@@ -87,26 +87,26 @@
     { 7   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das erste Datum an, an dem Analyseberichtswerte in das Diagramm einbezogen werden.;
                            ENU=Specifies the first date on which analysis report values are included in the chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Start Date" }
 
     { 6   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das letzte Datum an, an dem Analyseberichtswerte in das Diagramm einbezogen werden.;
                            ENU=Specifies the last date on which analysis report values are included in the chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="End Date";
                 Editable=IsEndDateEnabled }
 
     { 5   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Länge von Perioden im Diagramm an.;
                            ENU=Specifies the length of periods in the chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Length" }
 
     { 4   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Perioden im Diagramm angezeigt werden.;
                            ENU=Specifies how many periods are shown in the chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Periods";
                 Enabled=IsNoOfPeriodsEnabled }
 

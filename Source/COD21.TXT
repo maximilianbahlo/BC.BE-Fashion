@@ -2,15 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836,FN11.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     TableNo=83;
     OnRun=BEGIN
-            GLSetup.GET;
             RunCheck(Rec);
           END;
 
@@ -19,7 +18,6 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=darf kein Ultimodatum sein;ENU=cannot be a closing date';
-      Text001@1001 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=is not within your range of allowed posting dates';
       Text003@1002 : TextConst 'DEU=darf nicht negativ sein, wenn %1 %2 ist;ENU=must not be negative when %1 is %2';
       Text004@1003 : TextConst 'DEU=muss denselben Wert wie %1 haben;ENU=must have the same value as %1';
       Text005@1004 : TextConst 'DEU=muss %1 oder %2 sein, wenn %3 %4 ist;ENU=must be %1 or %2 when %3 is %4';
@@ -31,21 +29,15 @@
       Location@1018 : Record 14;
       InvtSetup@1010 : Record 313;
       GLSetup@1011 : Record 98;
-      UserSetup@1012 : Record 91;
       ItemLedgEntry@1007 : Record 32;
       ItemJnlLine2@1013 : Record 83;
       ItemJnlLine3@1014 : Record 83;
       ProdOrderLine@1023 : Record 5406;
       DimMgt@1015 : Codeunit 408;
-      AllowPostingFrom@1016 : Date;
-      AllowPostingTo@1017 : Date;
       Text012@1021 : TextConst 'DEU="Lagerdurchlauf ist notwendig für %1 = %2, %3 = %4, %5 = %6.";ENU="Warehouse handling is required for %1 = %2, %3 = %4, %5 = %6."';
       CalledFromInvtPutawayPick@1022 : Boolean;
       CalledFromAdjustment@1020 : Boolean;
       UseInTransitLocationErr@1024 : TextConst 'DEU=Sie können den Lagerort für Umlagerungen %1 nur für Umlagerungsaufträge verwenden.;ENU=You can use In-Transit location %1 for transfer orders only.';
-      SalesSetup@1150002 : Record 311;
-      Item@1150001 : Record 27;
-      Text11500@1150003 : TextConst 'DEU=Artikel %1 kann nicht geliefert werden, weil der Bestand an Lagerort "%2", Lagerplatz "%3", Variante "%4" nur %5 beträgt.;ENU=Item %1 cannot be shipped because inventory at location "%2", bin "%3", variant "%4" is only %5.';
 
     [External]
     PROCEDURE RunCheck@1(VAR ItemJnlLine@1000 : Record 83);
@@ -53,10 +45,12 @@
       InvtPeriod@1004 : Record 5814;
       WorkCenter@1005 : Record 99000754;
       Item@1001 : Record 27;
-      GenJnlPostPreview@1140000 : Codeunit 19;
-      TableID@1003 : ARRAY [10] OF Integer;
-      No@1002 : ARRAY [10] OF Code[20];
+      GenJnlPostPreview@1002 : Codeunit 19;
+      UserSetupManagement@1003 : Codeunit 5700;
     BEGIN
+      GLSetup.GET;
+      InvtSetup.GET;
+
       WITH ItemJnlLine DO BEGIN
         IF EmptyLine THEN BEGIN
           IF NOT IsValueEntryForDeletedItem THEN
@@ -64,10 +58,6 @@
         END ELSE
           IF NOT OnlyStopTime THEN
             TESTFIELD("Item No.");
-        // Fashion...
-        IF ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN  // Revaluation = Neubewertung (des EK)
-          CODEUNIT.RUN(CODEUNIT::"Fashion Check Mgt.",ItemJnlLine);
-        // ...Fashion
 
         IF Item.GET("Item No.") THEN
           Item.TESTFIELD("Base Unit of Measure");
@@ -77,7 +67,7 @@
         IF "Posting Date" <> NORMALDATE("Posting Date") THEN
           FIELDERROR("Posting Date",Text000);
 
-        CheckAllowedPostingDate(ItemJnlLine);
+        UserSetupManagement.CheckAllowedPostingDate("Posting Date");
 
         IF NOT InvtPeriod.IsValidDate("Posting Date") THEN
           InvtPeriod.ShowError("Posting Date");
@@ -93,9 +83,13 @@
            (Quantity <> 0) AND
            NOT Adjustment
         THEN BEGIN
-          IF (Type <> Type::Resource) AND (Item.Type = Item.Type::Inventory) THEN
+          IF (Type <> Type::Resource) AND (Item.Type = Item.Type::Inventory) AND
+             (NOT "Direct Transfer" OR ("Document Type" = "Document Type"::"Transfer Shipment"))
+          THEN
             TESTFIELD("Location Code");
-          IF "Entry Type" = "Entry Type"::Transfer THEN
+          IF ("Entry Type" = "Entry Type"::Transfer) AND
+             (NOT "Direct Transfer" OR ("Document Type" = "Document Type"::"Transfer Receipt"))
+          THEN
             TESTFIELD("New Location Code")
           ELSE
             TESTFIELD("New Location Code",'');
@@ -136,15 +130,8 @@
             IF ("Quantity (Base)" = 0) AND ("Invoiced Qty. (Base)" = 0) THEN
               ERROR(Text007);
           END;
-
-          // Fashion BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll  ...
-          // statt: TESTFIELD("Qty. (Calculated)",0);
-          // statt: TESTFIELD("Qty. (Phys. Inventory)",0);
-          IF NOT "Cr. Phys. Invt. for Con. Item" THEN BEGIN
-            TESTFIELD("Qty. (Calculated)",0);
-            TESTFIELD("Qty. (Phys. Inventory)",0);
-          END;
-          // ... Fashion BEDAV CZ 27.04.16
+          TESTFIELD("Qty. (Calculated)",0);
+          TESTFIELD("Qty. (Phys. Inventory)",0);
         END ELSE
           CheckPhysInventory(ItemJnlLine);
 
@@ -193,8 +180,6 @@
             TESTFIELD("Applies-to Entry");
 
         CheckDimensions(ItemJnlLine);
-
-        CheckBlockShipmentWhenNegativeInventory(ItemJnlLine);
 
         IF ("Entry Type" IN
             ["Entry Type"::Purchase,"Entry Type"::Sale,"Entry Type"::"Positive Adjmt.","Entry Type"::"Negative Adjmt."]) AND
@@ -254,7 +239,7 @@
 
       CASE ItemJnlLine."Entry Type" OF
         ItemJnlLine."Entry Type"::Output:
-          IF WhseOrderHandlingReqd(ItemJnlLine,Location) THEN
+          IF WhseOrderHandlingRequired(ItemJnlLine,Location) THEN
             IF ItemJnlLine."Applies-to Entry" = 0 THEN BEGIN
               ReservEngineMgt.InitFilterAndSortingLookupFor(ReservationEntry,FALSE);
               ItemJnlLineReserve.FilterReservFor(ReservationEntry,ItemJnlLine);
@@ -268,7 +253,7 @@
                 ShowError := ItemJnlLine.LastOutputOperation(ItemJnlLine);
             END;
         ItemJnlLine."Entry Type"::Consumption:
-          IF WhseOrderHandlingReqd(ItemJnlLine,Location) THEN
+          IF WhseOrderHandlingRequired(ItemJnlLine,Location) THEN
             IF WhseValidateSourceLine.WhseLinesExist(
                  DATABASE::"Prod. Order Component",
                  3,
@@ -279,7 +264,7 @@
             THEN
               ShowError := TRUE;
         ItemJnlLine."Entry Type"::"Assembly Consumption":
-          IF WhseOrderHandlingReqd(ItemJnlLine,Location) THEN
+          IF WhseOrderHandlingRequired(ItemJnlLine,Location) THEN
             IF WhseValidateSourceLine.WhseLinesExist(
                  DATABASE::"Assembly Line",
                  AssemblyLine."Document Type"::Order,
@@ -301,12 +286,13 @@
           ItemJnlLine."Order Line No.");
     END;
 
-    LOCAL PROCEDURE WhseOrderHandlingReqd@3(ItemJnlLine@1000 : Record 83;Location@1001 : Record 14) : Boolean;
+    LOCAL PROCEDURE WhseOrderHandlingRequired@3(ItemJnlLine@1000 : Record 83;Location@1001 : Record 14) : Boolean;
     VAR
       InvtPutAwayLocation@1002 : Boolean;
       InvtPickLocation@1003 : Boolean;
     BEGIN
       InvtPutAwayLocation := NOT Location."Require Receive" AND Location."Require Put-away";
+      OnAfterAssignInvtPutAwayRequired(ItemJnlLine,Location,InvtPutAwayLocation);
       IF InvtPutAwayLocation THEN
         CASE ItemJnlLine."Entry Type" OF
           ItemJnlLine."Entry Type"::Output:
@@ -319,6 +305,7 @@
         END;
 
       InvtPickLocation := NOT Location."Require Shipment" AND Location."Require Pick" ;
+      OnAfterAssignInvtPickRequired(ItemJnlLine,Location,InvtPickLocation);
       IF InvtPickLocation THEN
         CASE ItemJnlLine."Entry Type" OF
           ItemJnlLine."Entry Type"::Output:
@@ -331,29 +318,6 @@
         END;
 
       EXIT(FALSE);
-    END;
-
-    LOCAL PROCEDURE CheckAllowedPostingDate@2(ItemJnlLine@1000 : Record 83);
-    BEGIN
-      WITH ItemJnlLine DO BEGIN
-        IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-          InvtSetup.GET;
-          GLSetup.GET;
-          IF USERID <> '' THEN
-            IF UserSetup.GET(USERID) THEN BEGIN
-              AllowPostingFrom := UserSetup."Allow Posting From";
-              AllowPostingTo := UserSetup."Allow Posting To";
-            END;
-          IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-            AllowPostingFrom := GLSetup."Allow Posting From";
-            AllowPostingTo := GLSetup."Allow Posting To";
-          END;
-          IF AllowPostingTo = 0D THEN
-            AllowPostingTo := DMY2DATE(31,12,9999);
-        END;
-        IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-          FIELDERROR("Posting Date",Text001)
-      END;
     END;
 
     [External]
@@ -430,55 +394,19 @@
           No[2] := "Salespers./Purch. Code";
           TableID[3] := DATABASE::"Work Center";
           No[3] := "Work Center No.";
-          // Fashion...
-          // DIM vom Lagerort
-          TableID[4] := DATABASE::Location;
-          No[4] := "Location Code";
-          // beterna PhK 20.04.18 ... #1040
-          //IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
-          //  TableID[5] := DATABASE::Location;
-          //  No[5] := "New Location Code";
-          //END;
-          // ... beterna PhK 20.04.18
-          // ...Fashion
           IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
             IF "Line No." <> 0 THEN
               ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
             ERROR(DimMgt.GetDimValuePostingErr);
           END;
-          // beterna PhK 20.04.18 #1040 ...
-          IF ("Entry Type" = "Entry Type"::Transfer) AND ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN BEGIN
-            IF NOT DimMgt.CheckDimIDComb("New Dimension Set ID") THEN BEGIN
+          IF ("Entry Type" = "Entry Type"::Transfer) AND
+             ("Value Entry Type" <> "Value Entry Type"::Revaluation)
+          THEN
+            IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN BEGIN
               IF "Line No." <> 0 THEN
                 ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
               ERROR(DimMgt.GetDimValuePostingErr);
             END;
-            CLEAR(TableID);
-            CLEAR(No);
-            TableID[1] := DATABASE::Item;
-            No[1] := "Item No.";
-            TableID[2] := DATABASE::"Salesperson/Purchaser";
-            No[2] := "Salespers./Purch. Code";
-            TableID[3] := DATABASE::"Work Center";
-            No[3] := "Work Center No.";
-            TableID[4] := DATABASE::Location;
-            No[4] := "New Location Code";
-            IF NOT DimMgt.CheckDimValuePosting(TableID,No,"New Dimension Set ID") THEN BEGIN
-              IF "Line No." <> 0 THEN
-                ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
-              ERROR(DimMgt.GetDimValuePostingErr);
-            END;
-          END;
-          //statt:
-          //IF ("Entry Type" = "Entry Type"::Transfer) AND
-          //   ("Value Entry Type" <> "Value Entry Type"::Revaluation)
-          //THEN
-          //  IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN BEGIN
-          //    IF "Line No." <> 0 THEN
-          //      ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
-          //    ERROR(DimMgt.GetDimValuePostingErr);
-          //  END;
-          // ... beterna PhK 20.04.18
         END;
     END;
 
@@ -516,7 +444,6 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCheckItemJnlLine@6(VAR ItemJnlLine@1000 : Record 83);
     BEGIN
     END;
@@ -527,51 +454,17 @@
         ERROR(UseInTransitLocationErr,LocationCode)
     END;
 
-    LOCAL PROCEDURE CheckBlockShipmentWhenNegativeInventory@1140000(ItemJournalLine@1140000 : Record 83);
-    VAR
-      Item@1140005 : Record 27;
-      ReservEntry@1140002 : Record 337;
-      ItemJnlLineReserve@1140003 : Codeunit 99000835;
-      ReservEngineMgt@1140004 : Codeunit 99000831;
-      QtyAvailable@1140001 : Decimal;
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssignInvtPickRequired@9(ItemJournalLine@1000 : Record 83;Location@1001 : Record 14;VAR InvtPickLocation@1002 : Boolean);
     BEGIN
-      WITH ItemJournalLine DO BEGIN
-        IF ("Entry Type" <> "Entry Type"::Sale) OR ("Value Entry Type" = "Value Entry Type"::Revaluation) OR
-           ("Item Charge No." <> '') OR (Quantity <= 0) OR "Drop Shipment" OR Correction
-        THEN
-          EXIT;
+    END;
 
-        SalesSetup.GET;
-        IF NOT SalesSetup."Block ship. when neg. invent." THEN
-          EXIT;
-
-        Item.GET("Item No.");
-        IF Item.Type = Item.Type::Service THEN
-          EXIT;
-
-        Item.SETRANGE("Variant Filter","Variant Code");
-        Item.SETRANGE("Location Filter","Location Code");
-        Item.SETRANGE("Bin Filter","Bin Code");
-        Item.CALCFIELDS(Inventory,"Reserved Qty. on Inventory");
-        QtyAvailable := Item.Inventory - Item."Reserved Qty. on Inventory";
-
-        // exclude reserved qty of current line
-        ReservEngineMgt.InitFilterAndSortingFor(ReservEntry,TRUE);
-        ItemJnlLineReserve.FilterReservFor(ReservEntry,ItemJournalLine);
-        ReservEntry.CALCSUMS("Quantity (Base)");
-        QtyAvailable -= ReservEntry."Quantity (Base)";
-
-        IF QtyAvailable < "Quantity (Base)" THEN
-          ERROR(Text11500,"Item No.","Location Code","Bin Code","Variant Code",QtyAvailable);
-      END;
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssignInvtPutAwayRequired@10(ItemJournalLine@1002 : Record 83;Location@1001 : Record 14;VAR InvtPutAwayLocation@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll
-      beterna PhK 20.04.18 #1040 wie im Ticket vermerkt. MOD CheckDimensions
-    }
     END.
   }
 }

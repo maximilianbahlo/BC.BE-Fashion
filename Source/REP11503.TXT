@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikel-ABC-Analyse;
                ENU=Item ABC Analysis];
+    ApplicationArea=#Basic,#Suite;
     OnInitReport=BEGIN
                    IF Column[1] = Column[2] THEN
                      Column[2] := Column[2]::"<blank>";
@@ -39,6 +40,7 @@
                     Col2Txt := SELECTSTR(Column[2] + 1,Text011);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

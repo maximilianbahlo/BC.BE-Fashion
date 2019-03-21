@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,8 +35,8 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
-                ToolTipML=[DEU=Gibt den Namen des Programms an, an das Daten aus Dynamics NAV gesendet werden sollen.;
-                           ENU=Specifies the name of the program to send data to from Dynamics NAV.];
+                ToolTipML=[DEU=Gibt den Namen des Programms an, an das Daten aus Business Central gesendet werden sollen.;
+                           ENU=Specifies the name of the program to send data to from Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name;
                 Editable=FALSE }
@@ -46,7 +46,7 @@
                            ENU=Executable];
                 ToolTipML=[DEU=Gibt den Namen der ausführbaren Datei an, die das Programm startet.;
                            ENU=Specifies the name of the executable file that launches the program.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Executable;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -54,8 +54,8 @@
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Formatvorlage;
                            ENU=Style Sheet];
-                ToolTipML=[DEU=Gibt die Formatvorlage für das Programm an, an das Daten aus Dynamics NAV gesendet werden sollen.;
-                           ENU=Specifies the style sheet for the program to send data to from Dynamics NAV.];
+                ToolTipML=[DEU=Gibt die Formatvorlage für das Programm an, an das Daten aus Business Central gesendet werden sollen.;
+                           ENU=Specifies the style sheet for the program to send data to from Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=StylesheetName;
                 OnValidate=BEGIN

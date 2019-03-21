@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
   CODE
   {
 
-    PROCEDURE CreateCalendarEvent@6(ScheduledDate@1003 : Date;Description@1000 : Text[50];CodeunitNo@1001 : Integer;RecId@1002 : RecordID) : Integer;
+    PROCEDURE CreateCalendarEvent@6(ScheduledDate@1003 : Date;Description@1000 : Text[50];CodeunitNo@1001 : Integer;RecId@1002 : RecordID;QueueEvent@1005 : Boolean) : Integer;
     VAR
       CalendarEvent@1004 : Record 2160;
     BEGIN
@@ -26,6 +26,8 @@
       CalendarEvent.VALIDATE("Scheduled Date",ScheduledDate);
       CalendarEvent.VALIDATE("Object ID to Run",CodeunitNo);
       CalendarEvent.VALIDATE("Record ID to Process",RecId);
+      IF NOT QueueEvent THEN
+        CalendarEvent.VALIDATE(State,CalendarEvent.State::"On Hold");
       CalendarEvent.INSERT(TRUE);
 
       EXIT(CalendarEvent."No.")
@@ -155,6 +157,7 @@
       CalendarEvent.SETASCENDING("Scheduled Date",TRUE);
       CalendarEvent.SETRANGE(Archived,FALSE);
       CalendarEvent.SETRANGE(User,USERID);
+      CalendarEvent.SETRANGE(State,CalendarEvent.State::Queued);
 
       IF NOT CalendarEvent.FINDFIRST THEN BEGIN
         SetJobQueueOnHold(JobQueueEntry);
@@ -228,7 +231,8 @@
       IF NOT CalendarEventUserConfig.GET(USERID) THEN BEGIN
         CalendarEventUserConfig.INIT;
         CalendarEventUserConfig.VALIDATE(User,USERID);
-        CalendarEventUserConfig.INSERT(TRUE);
+        IF NOT CalendarEventUserConfig.INSERT(TRUE) THEN // Insert failed, possibly because it was just inserted in another session
+          CalendarEventUserConfig.GET(USERID); // Try to get the record one more time before failing
       END;
     END;
 

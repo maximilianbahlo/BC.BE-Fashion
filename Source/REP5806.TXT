@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikel Zu-/Abschl. - Spezif.;
                ENU=Item Charges - Specification];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ValueEntryFilter := "Value Entry".GETFILTERS;
 
@@ -18,6 +19,7 @@
                     ReportTitle := Text001;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -170,7 +172,7 @@
                              ENU=Print Details];
                   ToolTipML=[DEU="Gibt an, ob eine detaillierte Liste aller Wertposten gedruckt werden soll, die mit den jeweiligen Artikel Zu-/Abschlagsnummern verknüpft sind, die Sie in der Tabelle Artikel Zu-/Abschlag eingerichtet haben. ";
                              ENU="Specifies if you want to print a detailed list of each of the value entries that are related to each of the item charge numbers that you have set up in the Item Charge table. "];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintDetails }
 
       { 1   ;2   ;Field     ;
@@ -180,7 +182,7 @@
                              ENU=Specifies if you want to have the report show item charges assigned to sales documents or purchase documents.];
                   OptionCaptionML=[DEU=Verkauf,Einkauf;
                                    ENU=Sale,Purchase];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=SourceType }
 
     }

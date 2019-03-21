@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -89,7 +89,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CreateNewCustomer@2(VAR ServHeader@1000 : Record 5900);
     VAR
       Cust@1001 : Record 18;
@@ -201,7 +200,7 @@
       ServLogMgt@1004 : Codeunit 5906;
       NoSeriesMgt@1005 : Codeunit 396;
       ResSkillMgt@1009 : Codeunit 5931;
-      SerialNo@1007 : Code[20];
+      SerialNo@1007 : Code[50];
     BEGIN
       IF ServiceLine.Quantity <> 1 THEN
         ERROR(Text005,ServiceLine.FIELDCAPTION(Quantity),FromServItem.TABLECAPTION,FromServItem."No.");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -132,6 +132,7 @@
                              END;
 
                OnAfterGetRecord=VAR
+                                  UserSetupManagement@1001 : Codeunit 5700;
                                   InvtPeriodEndDate@1000 : Date;
                                 BEGIN
                                   IF EmptyLine THEN
@@ -205,28 +206,13 @@
                                         AddError(Text010);
                                     LastPostingDate := "Posting Date";
 
-                                    IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                      IF USERID <> '' THEN
-                                        IF UserSetup.GET(USERID) THEN BEGIN
-                                          AllowPostingFrom := UserSetup."Allow Posting From";
-                                          AllowPostingTo := UserSetup."Allow Posting To";
-                                        END;
-                                      IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                        GLSetup.GET;
-                                        AllowPostingFrom := GLSetup."Allow Posting From";
-                                        AllowPostingTo := GLSetup."Allow Posting To";
-                                      END;
-                                      IF AllowPostingTo = 0D THEN
-                                        AllowPostingTo := DMY2DATE(31,12,9999);
+                                    UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+
+                                    IF Type = Type::Item THEN BEGIN
+                                      InvtPeriodEndDate := "Posting Date";
+                                      IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
+                                        AddError(STRSUBSTNO(Text011,FORMAT("Posting Date")))
                                     END;
-                                    IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-                                      AddError(STRSUBSTNO(Text011,FORMAT("Posting Date")))
-                                    ELSE
-                                      IF Type = Type::Item THEN BEGIN
-                                        InvtPeriodEndDate := "Posting Date";
-                                        IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
-                                          AddError(STRSUBSTNO(Text011,FORMAT("Posting Date")))
-                                      END;
                                   END;
 
                                   IF "Document Date" <> 0D THEN
@@ -388,7 +374,7 @@
                              ENU=Show Dimensions];
                   ToolTipML=[DEU=Gibt an, dass für jeden Posten oder jede Buchungsgruppe die Dimensionen einbezogen werden.;
                              ENU=Specifies that the dimensions for each entry or posting group are included.];
-                  ApplicationArea=#Jobs;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
     }
@@ -414,8 +400,6 @@
       Text012@1012 : TextConst 'DEU=Es besteht eine Lücke in der Nr.-Serie.;ENU=There is a gap in the number series.';
       Text013@1013 : TextConst 'DEU=%1 kann nicht angegeben werden.;ENU=%1 cannot be specified.';
       Text014@1014 : TextConst 'DEU=<Month Text>;ENU=<Month Text>';
-      UserSetup@1015 : Record 91;
-      GLSetup@1016 : Record 98;
       AccountingPeriod@1017 : Record 50;
       Job@1018 : Record 167;
       JT@1043 : Record 1001;
@@ -427,8 +411,6 @@
       DimSetEntry@1024 : Record 480;
       InvtPeriod@1045 : Record 5814;
       DimMgt@1025 : Codeunit 408;
-      AllowPostingFrom@1026 : Date;
-      AllowPostingTo@1027 : Date;
       Day@1028 : Integer;
       Week@1029 : Integer;
       Month@1030 : Integer;

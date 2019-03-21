@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=CSV-Puffer;
                ENU=CSV Buffer];
   }
@@ -34,8 +35,8 @@
   {
     VAR
       IndexDoesNotExistErr@1000 : TextConst '@@@="%1 = line no, %2 = index of the field";DEU=Das Feld in Zeile %1 mit Index %2 existiert nicht. Die Daten konnten nicht abgerufen werden.;ENU=The field in line %1 with index %2 does not exist. The data could not be retrieved.';
-      CSVFile@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File";
-      StreamReader@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      CSVFile@1002 : DotNet "'mscorlib'.System.IO.File";
+      StreamReader@1003 : DotNet "'mscorlib'.System.IO.StreamReader";
       Separator@1004 : Text[1];
 
     [External]
@@ -48,7 +49,6 @@
       INSERT;
     END;
 
-    [Internal]
     PROCEDURE LoadData@1(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     BEGIN
       InitializeReader(CSVFileName,CSVFieldSeparator);
@@ -56,14 +56,40 @@
       StreamReader.Close;
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE LoadDataFromStream@11(CSVInStream@1000 : InStream;CSVFieldSeparator@1001 : Text[1]);
+    BEGIN
+      InitializeReaderFromStream(CSVInStream,CSVFieldSeparator);
+      ReadLines(0);
+      StreamReader.Close;
+    END;
+
     PROCEDURE SaveData@10(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     VAR
-      FileMode@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileMode";
-      StreamWriter@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamWriter";
-      NumberOfColumns@1003 : Integer;
+      FileMode@1002 : DotNet "'mscorlib'.System.IO.FileMode";
+      StreamWriter@1004 : DotNet "'mscorlib'.System.IO.StreamWriter";
     BEGIN
       StreamWriter := StreamWriter.StreamWriter(CSVFile.Open(CSVFileName,FileMode.Create));
+      WriteToStream(StreamWriter,CSVFieldSeparator);
+      StreamWriter.Close;
+    END;
+
+    [External]
+    PROCEDURE SaveDataToBlob@13(VAR TempBlob@1000 : TEMPORARY Record 99008535;CSVFieldSeparator@1001 : Text[1]);
+    VAR
+      CSVOutStream@1002 : OutStream;
+      StreamWriter@1004 : DotNet "'mscorlib'.System.IO.StreamWriter";
+    BEGIN
+      TempBlob.Blob.CREATEOUTSTREAM(CSVOutStream);
+      StreamWriter := StreamWriter.StreamWriter(CSVOutStream);
+      WriteToStream(StreamWriter,CSVFieldSeparator);
+      StreamWriter.Close;
+    END;
+
+    LOCAL PROCEDURE WriteToStream@16(VAR StreamWriter@1000 : DotNet "'mscorlib'.System.IO.StreamWriter";CSVFieldSeparator@1002 : Text[1]);
+    VAR
+      NumberOfColumns@1001 : Integer;
+    BEGIN
       NumberOfColumns := GetNumberOfColumns;
       IF FINDSET THEN
         REPEAT
@@ -73,22 +99,28 @@
           ELSE
             StreamWriter.WriteLine;
         UNTIL NEXT = 0;
-      StreamWriter.Close;
     END;
 
-    [Internal]
     PROCEDURE InitializeReader@2(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     VAR
-      Encoding@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+      FileManagement@1002 : Codeunit 419;
+      Encoding@1003 : DotNet "'mscorlib'.System.Text.Encoding";
     BEGIN
+      FileManagement.IsAllowedPath(CSVFileName,FALSE);
       StreamReader := StreamReader.StreamReader(CSVFile.OpenRead(CSVFileName),Encoding.Default);
       Separator := CSVFieldSeparator;
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE InitializeReaderFromStream@14(CSVInStream@1000 : InStream;CSVFieldSeparator@1001 : Text[1]);
+    BEGIN
+      StreamReader := StreamReader.StreamReader(CSVInStream);
+      Separator := CSVFieldSeparator;
+    END;
+
     PROCEDURE ReadLines@3(NumberOfLines@1000 : Integer) : Boolean;
     VAR
-      String@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      String@1004 : DotNet "'mscorlib'.System.String";
       CurrentLineNo@1002 : Integer;
       CurrentFieldNo@1003 : Integer;
       CurrentIndex@1005 : Integer;

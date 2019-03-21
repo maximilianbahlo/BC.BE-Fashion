@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Verkäufer - Verkaufschancen;
-               ENU=Salesperson - Opportunities];
+    CaptionML=[DEU=Verkaufschancen des Verkäufers;
+               ENU=Salesperson Opportunities];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   OpportunityFilter := Opportunity.GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

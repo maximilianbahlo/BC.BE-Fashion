@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
         END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE UpdateData@6(VAR BusChartBuf@1004 : Record 485);
     VAR
       TimeSheetChartSetup@1001 : Record 959;
@@ -63,7 +63,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE DrillDown@4(VAR BusChartBuf@1002 : Record 485);
     VAR
       TimeSheetChartSetup@1006 : Record 959;

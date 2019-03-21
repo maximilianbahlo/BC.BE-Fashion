@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zinskonditionen;
                ENU=Finance Charge Terms];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table5;
     PageType=List;
+    UsageCategory=Administration;
     CardPageID=Finance Charge Terms Card;
     ActionList=ACTIONS
     {
@@ -21,6 +23,15 @@
                       CaptionML=[DEU=&Konditionen;
                                  ENU=Ter&ms];
                       Image=BeginningText }
+      { 2       ;2   ;Action    ;
+                      CaptionML=[DEU=Zinssätze;
+                                 ENU=Interest Rates];
+                      ToolTipML=[DEU=Zinssätze einrichten.;
+                                 ENU=Set up interest rates.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 572;
+                      RunPageLink=Fin. Charge Terms Code=FIELD(Code);
+                      Image=Percentage }
       { 21      ;2   ;Action    ;
                       Name=BeginningText;
                       CaptionML=[DEU=Vortext;
@@ -129,6 +140,13 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Description" }
 
+    { 3   ;2   ;Field     ;
+                Name=Detailed Lines Description;
+                ToolTipML=[DEU=Gibt eine Beschreibung an, die in den Zinsrechnungszeilen im Feld "Beschreibung" verwendet werden soll.;
+                           ENU=Specifies a description to be used in the Description field on the finance charge memo lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Detailed Lines Description" }
+
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die auf der Zinsrechnung aufgeführten Zinsen bei deren Registrierung auf die Sach- und die Debitorenkonten gebucht werden sollen.;
                            ENU=Specifies whether or not interest listed on the finance charge memo should be posted to the general ledger and customer accounts when the finance charge memo is issued.];
@@ -151,13 +169,11 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

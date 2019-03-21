@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -206,86 +206,23 @@
   {
     VAR
       ConfirmMarkQst@1002 : TextConst 'DEU=Die Termine, die Sie als fakturiert markieren, werden aus dieser Ansicht entfernt. Sie können sie in diesem Fenster nicht mehr verwalten. Möchten Sie fortfahren?;ENU=The appointments that you mark as invoiced will be removed from this view. You will no longer be able to manage them in this window. Do you want to continue?';
-      ConfirmSyncQst@1005 : TextConst '@@@=%1 - The name of the service or customer. %2 - short product name;DEU=%1 ist nicht in %2 vorhanden. Möchten Sie Ihre Bookings-Debitoren und -Services jetzt synchronisieren?;ENU=%1 does not exist in %2. Would you like to synchronize your Bookings customers and services now?';
       InvoicePostQst@1003 : TextConst 'DEU=Verkaufsrechnungen wurden erstellt, aber nicht gebucht oder gesendet. Möchten Sie die Liste der nicht gebuchten Verkaufsrechnungen anzeigen?;ENU=Sales invoices have been created but have not been posted or sent. Would you like to view your list of unposted sales invoices?';
       AlreadyInvoicedMsg@1000 : TextConst 'DEU=Die ausgewählten Termine wurden bereits fakturiert.;ENU=The selected appointments have already been invoiced.';
       StartDate@1004 : DateTime;
-      NoCustomerFoundErr@1001 : TextConst '@@@=%1 - Short product name;DEU=Der Debitor wurde nicht in %1 gefunden.;ENU=Could not find the customer in %1.';
+      NoCustomerSelectedMsg@1001 : TextConst 'DEU=Zum Erstellen einer Rechnung für die Buchung muss ein Debitor ausgewählt werden. Wählen Sie in der App Bookings einen Debitor für die Buchung aus, und öffnen Sie dann diese Seite erneut.;ENU=A customer must be selected to create an invoice for the booking. Select a customer for the booking in the Bookings app, then re-open this page.';
       NoCustomerSelectedTxt@1006 : TextConst '@@@=Indicates that a customer was not selected for the Bookings appointment.;DEU=<Kein Debitor ausgewählt>;ENU=<No customer selected>';
       CustomerName@1007 : Text;
-      NoCustomerSelectedMsg@1008 : TextConst 'DEU=Um eine Rechnung für die Buchung zu erstellen, muss ein Debitor ausgewählt werden. Wählen Sie einen Debitor für die Buchung in der Bookings-App aus, und öffnen Sie diese Seite erneut.;ENU=A customer must be selected to create an invoice for the booking. Select a customer for the booking in the Bookings app, then re-open this page.';
 
     LOCAL PROCEDURE ActionAllowed@10() Allowed : Boolean;
     BEGIN
-      Allowed := ("Service Name" <> '') AND NOT ISEMPTY;
+      Allowed := CheckActionAllowed;
       IF "Customer Name" = '' THEN BEGIN
         MESSAGE(NoCustomerSelectedMsg);
         Allowed := FALSE;
       END;
     END;
 
-    LOCAL PROCEDURE CreateSalesHeader@2(VAR SalesHeader@1000 : Record 36;VAR BookingItem@1001 : Record 6707);
-    VAR
-      Customer@1002 : Record 18;
-      BookingManager@1003 : Codeunit 6721;
-    BEGIN
-      IF NOT Customer.FindByEmail(Customer,BookingItem."Customer Email") THEN BEGIN
-        IF CONFIRM(ConfirmSyncQst,TRUE,BookingItem."Customer Name",PRODUCTNAME.SHORT) THEN
-          BookingManager.Synchronize(BookingItem);
-        IF NOT Customer.FindByEmail(Customer,BookingItem."Customer Email") THEN
-          ERROR(NoCustomerFoundErr,PRODUCTNAME.SHORT);
-      END;
-
-      SalesHeader.INIT;
-      SalesHeader.VALIDATE("Document Type",SalesHeader."Document Type"::Invoice);
-      SalesHeader.VALIDATE("Sell-to Customer No.",Customer."No.");
-      SalesHeader.INSERT(TRUE);
-    END;
-
-    LOCAL PROCEDURE CreateSalesLine@1(VAR SalesHeader@1004 : Record 36;VAR BookingItem@1000 : Record 6707);
-    VAR
-      InvoicedBookingItem@1001 : Record 1638;
-      SalesLine@1003 : Record 37;
-      BookingServiceMapping@1009 : Record 6706;
-      BookingManager@1008 : Codeunit 6721;
-      LineNo@1002 : Integer;
-    BEGIN
-      IF NOT BookingServiceMapping.GET(BookingItem."Service ID") THEN BEGIN
-        IF CONFIRM(ConfirmSyncQst,TRUE,BookingItem."Service Name",PRODUCTNAME.SHORT) THEN
-          BookingManager.Synchronize(BookingItem);
-        BookingServiceMapping.GET(BookingItem."Service ID");
-      END;
-
-      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
-      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
-      IF SalesLine.FINDLAST THEN
-        LineNo := SalesLine."Line No." + 10000
-      ELSE
-        LineNo := 10000;
-      CLEAR(SalesLine);
-
-      InvoicedBookingItem.INIT;
-      InvoicedBookingItem."Booking Item ID" := BookingItem.Id;
-      InvoicedBookingItem."Document No." := SalesHeader."No.";
-      InvoicedBookingItem.INSERT(TRUE);
-
-      SalesLine.INIT;
-      SalesLine.VALIDATE("Document Type",SalesHeader."Document Type"::Invoice);
-      SalesLine.VALIDATE("Document No.",SalesHeader."No.");
-      SalesLine.VALIDATE("Line No.",LineNo);
-      SalesLine.VALIDATE("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
-      SalesLine.VALIDATE(Type,SalesLine.Type::Item);
-      SalesLine.VALIDATE("No.",BookingServiceMapping."Item No.");
-      SalesLine.VALIDATE(Quantity,(BookingItem.GetEndDate - BookingItem.GetStartDate) / 3600000);
-      SalesLine.VALIDATE("Unit Price",BookingItem.Price);
-      SalesLine.VALIDATE(Description,STRSUBSTNO('%1 - %2',BookingItem."Service Name",DT2DATE(BookingItem.GetStartDate)));
-      IF NOT SalesLine.INSERT(TRUE) THEN BEGIN
-        InvoicedBookingItem.DELETE;
-        ERROR(GETLASTERRORTEXT);
-      END;
-    END;
-
-    LOCAL PROCEDURE GetSelectedRecords@3(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
+    PROCEDURE GetSelectedRecords@3(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
     BEGIN
       IF MARKEDONLY THEN BEGIN
         TempBookingItem.COPY(Rec,TRUE);
@@ -298,37 +235,25 @@
 
     LOCAL PROCEDURE InvoiceItemsForCustomer@12(VAR TempBookingItem@1000 : TEMPORARY Record 6707;VAR SalesHeader@1002 : Record 36) InvoiceCreated : Boolean;
     VAR
-      NewTempBookingItem@1003 : TEMPORARY Record 6707;
-      InvoicedBookingItem@1001 : Record 1638;
+      BookingManager@1001 : Codeunit 6721;
     BEGIN
-      NewTempBookingItem.COPY(TempBookingItem,TRUE);
-      IF NOT InvoicedBookingItem.GET(TempBookingItem.Id) THEN BEGIN
-        NewTempBookingItem.SETRANGE("Customer Email",TempBookingItem."Customer Email");
-        NewTempBookingItem.SETRANGE("Invoice Status",NewTempBookingItem."Invoice Status"::draft);
-        NewTempBookingItem.SETFILTER("Invoice No.",'=''''');
-        IF NewTempBookingItem.FINDSET THEN BEGIN
-          CLEAR(SalesHeader);
-          CreateSalesHeader(SalesHeader,NewTempBookingItem);
-          REPEAT
-            IF NOT InvoicedBookingItem.GET(NewTempBookingItem.Id) THEN
-              CreateSalesLine(SalesHeader,NewTempBookingItem);
-            RemoveFromView(NewTempBookingItem);
-          UNTIL NewTempBookingItem.NEXT = 0;
-          InvoiceCreated := TRUE;
-        END;
-      END;
+      InvoiceCreated := BookingManager.InvoiceItemsForCustomer(Rec,TempBookingItem,SalesHeader);
     END;
 
     LOCAL PROCEDURE OutputAction@38(CountCust@1000 : Integer;SalesHeader@1002 : Record 36);
+    VAR
+      PageManagement@1001 : Codeunit 700;
+      RecordRef@1003 : RecordRef;
     BEGIN
+      RecordRef.GETTABLE(SalesHeader);
       CASE CountCust OF
         0:
           MESSAGE(AlreadyInvoicedMsg);
         1:
-          PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
+          PAGE.RUN(PageManagement.GetConditionalCardPageID(RecordRef),SalesHeader);
         ELSE
           IF CONFIRM(InvoicePostQst) THEN
-            PAGE.RUN(PAGE::"Sales Invoice List",SalesHeader);
+            PAGE.RUN(PageManagement.GetConditionalListPageID(RecordRef),SalesHeader);
       END;
     END;
 

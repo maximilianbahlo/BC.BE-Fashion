@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Servicepreiskorrekturgruppen;
-               ENU=Serv. Price Adjmt. Group];
+    CaptionML=[DEU=Service-Preiskorrekturgruppen;
+               ENU=Service Price Adjustment Groups];
+    ApplicationArea=#Service;
     SourceTable=Table6082;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,11 @@
     OnQueryClosePage=BEGIN
                        IF NOT (CloseAction IN [ACTION::LookupOK,ACTION::OK]) THEN
                          RestoreInvoiceDiscountPercent(OriginalInvoiceDiscount);
+
+                       IF (CloseAction IN [ACTION::LookupOK,ACTION::OK]) AND (OriginalInvoiceDiscount <> InvoiceDiscountPct) THEN
+                         SENDTRACETAG('000023Y',InvoiceDiscountCategoryLbl,VERBOSITY::Normal,
+                           InvoiceDiscountAppliedTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
+
                        CalcInvDiscForHeader;
                      END;
 
@@ -85,7 +90,7 @@
                 Name=Invoice Discount Amount;
                 CaptionML=[DEU=Rabattbetrag;
                            ENU=Discount Amount];
-                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld 'Total inkl. MwSt.' abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
+                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Gesamtbetrag inkl. MwSt." abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
                            ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=InvoiceDiscountAmount;
@@ -148,6 +153,8 @@
       OverrideInitialDiscountPercentage@1016 : Boolean;
       IsInitialized@1013 : Boolean;
       AmountOutsideOfBoundsNotificationSend@1041 : Boolean;
+      InvoiceDiscountCategoryLbl@1018 : TextConst '@@@={Locked};DEU=AL Discount;ENU=AL Discount';
+      InvoiceDiscountAppliedTelemetryTxt@1017 : TextConst '@@@={Locked};DEU=Invoice discount applied.;ENU=Invoice discount applied.';
 
     PROCEDURE SetInitialDiscountPercentage@5(DiscountPercentage@1000 : Decimal);
     BEGIN

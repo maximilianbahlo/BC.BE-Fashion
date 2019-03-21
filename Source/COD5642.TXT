@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -371,16 +371,19 @@
       FADeprBook.TESTFIELD("Temp. Ending Date",0D);
       FADeprBook2.TESTFIELD("Temp. Ending Date",0D);
 
-      WITH AccountingPeriod DO BEGIN
-        SETRANGE("New Fiscal Year",TRUE);
-        SETRANGE("Starting Date",FAReclassJnlLine."FA Posting Date",DMY2DATE(31,12,9999));
-        IF FINDFIRST THEN BEGIN
-          IF "Starting Date" <= 01010000D THEN
+      WITH AccountingPeriod DO
+        IF ISEMPTY THEN
+          DeprUntilDate := CALCDATE('<-CY>',FAReclassJnlLine."FA Posting Date") - 1
+        ELSE BEGIN
+          SETRANGE("New Fiscal Year",TRUE);
+          SETRANGE("Starting Date",FAReclassJnlLine."FA Posting Date",DMY2DATE(31,12,9999));
+          IF FINDFIRST THEN BEGIN
+            IF "Starting Date" <= 01010000D THEN
+              ERROR(Text005,FIELDCAPTION("Starting Date"),TABLECAPTION);
+            DeprUntilDate := "Starting Date" - 1
+          END ELSE
             ERROR(Text005,FIELDCAPTION("Starting Date"),TABLECAPTION);
-          DeprUntilDate := "Starting Date" - 1
-        END ELSE
-          ERROR(Text005,FIELDCAPTION("Starting Date"),TABLECAPTION);
-      END;
+        END;
 
       CalculateDepr.Calculate(
         DeprAmount,Custom1Amount,NumberOfDays,Custom1NumberOfDays,

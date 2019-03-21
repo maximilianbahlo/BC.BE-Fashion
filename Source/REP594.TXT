@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -224,6 +224,7 @@
                              ENU=Amount incl. Item Charges];
                   ToolTipML=[DEU=Gibt den Betrag des Postens an, einschließlich aller Artikelzuschläge/-abschläge.;
                              ENU=Specifies the amount of the entry including any item charges.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=AmountInclItemCharges;
                   OnValidate=BEGIN
                                IF AmountInclItemCharges THEN
@@ -275,7 +276,7 @@
                              ENU=Show Item Charge Entries];
                   ToolTipML=[DEU=Gibt an, ob direkte Kosten angezeigt werden sollen, die Ihr Unternehmen als Artikel Zu-/Abschläge zugewiesen und gebucht hat.;
                              ENU=Specifies if you want to show direct costs that your company has assigned and posted as item charges.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowItemCharges }
 
     }
@@ -322,8 +323,6 @@
     END;
 
     LOCAL PROCEDURE InsertItemJnlLine@2();
-    VAR
-      Location@1000 : Record 14;
     BEGIN
       GetGLSetup;
       WITH IntrastatJnlLine DO BEGIN
@@ -340,6 +339,7 @@
         "Entry/Exit Point" := "Item Ledger Entry"."Entry/Exit Point";
         Area := "Item Ledger Entry".Area;
         "Transaction Specification" := "Item Ledger Entry"."Transaction Specification";
+        "Shpt. Method Code" := "Item Ledger Entry"."Shpt. Method Code";
         Amount := ROUND(ABS(TotalAmt),1);
         IF AmountInclItemCharges THEN
           Amount := ABS(ROUND(TotalAmt,1) + ROUND(TotalIndirectCost,1))
@@ -353,15 +353,7 @@
         ELSE
           Type := Type::Receipt;
 
-        IF ("Country/Region Code" = '') OR
-           ("Country/Region Code" = CompanyInfo."Country/Region Code")
-        THEN
-          IF "Item Ledger Entry"."Location Code" = '' THEN
-            "Country/Region Code" := CompanyInfo."Ship-to Country/Region Code"
-          ELSE BEGIN
-            Location.GET("Item Ledger Entry"."Location Code");
-            "Country/Region Code" := Location."Country/Region Code"
-          END;
+        SetCountryRegionCode(IntrastatJnlLine,"Item Ledger Entry");
 
         VALIDATE("Item No.");
         "Source Type" := "Source Type"::"Item Entry";
@@ -371,6 +363,7 @@
         ELSE
           VALIDATE("Indirect Cost");
 
+        OnBeforeInsertItemJnlLine(IntrastatJnlLine,"Item Ledger Entry");
         INSERT;
       END;
     END;
@@ -413,6 +406,7 @@
         IF AmountInclItemCharges THEN
           VALIDATE("Cost Regulation %",IndirectCostPctReq);
 
+        OnBeforeInsertJobLedgerLine(IntrastatJnlLine,"Job Ledger Entry");
         INSERT;
       END;
     END;
@@ -602,6 +596,7 @@
         VALIDATE(Quantity,ROUND(ABS(Quantity),0.00001));
         VALIDATE("Cost Regulation %",IndirectCostPctReq);
 
+        OnBeforeInsertValueEntryLine(IntrastatJnlLine,"Item Ledger Entry");
         INSERT;
       END;
     END;
@@ -834,6 +829,37 @@
           ItemApplicationEntry.SETRANGE("Inbound Item Entry No.",ItemLedgerEntryNo);
       END;
       EXIT(NOT ItemApplicationEntry.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE SetCountryRegionCode@17(VAR IntrastatJnlLine@1000 : Record 263;ItemLedgerEntry@1001 : Record 32);
+    VAR
+      Location@1002 : Record 14;
+    BEGIN
+      WITH IntrastatJnlLine DO
+        IF ("Country/Region Code" = '') OR
+           ("Country/Region Code" = CompanyInfo."Country/Region Code")
+        THEN
+          IF ItemLedgerEntry."Location Code" = '' THEN
+            "Country/Region Code" := CompanyInfo."Ship-to Country/Region Code"
+          ELSE BEGIN
+            Location.GET(ItemLedgerEntry."Location Code");
+            "Country/Region Code" := Location."Country/Region Code"
+          END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertItemJnlLine@11(VAR IntrastatJnlLine@1000 : Record 263;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertJobLedgerLine@13(VAR IntrastatJnlLine@1000 : Record 263;JobLedgerEntry@1001 : Record 169);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertValueEntryLine@15(VAR IntrastatJnlLine@1000 : Record 263;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
     END;
 
     BEGIN

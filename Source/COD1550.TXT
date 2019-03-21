@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
-      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       IF RestrictedRecord.FINDFIRST THEN BEGIN
         RestrictedRecord.Details := COPYSTR(RestrictionDetails,1,MAXSTRLEN(RestrictedRecord.Details));
@@ -97,7 +96,6 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
-      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       RestrictedRecord.DELETEALL(TRUE);
     END;
@@ -114,20 +112,17 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
-      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",xRecRef.RECORDID);
       RestrictedRecord.MODIFYALL("Record ID",RecRef.RECORDID);
     END;
 
     [EventSubscriber(Table,81,OnAfterInsertEvent)]
-    [Internal]
     PROCEDURE RestrictGenJournalLineAfterInsert@26(VAR Rec@1000 : Record 81;RunTrigger@1001 : Boolean);
     BEGIN
       RestrictGenJournalLine(Rec);
     END;
 
     [EventSubscriber(Table,81,OnAfterModifyEvent)]
-    [Internal]
     PROCEDURE RestrictGenJournalLineAfterModify@29(VAR Rec@1000 : Record 81;VAR xRec@1001 : Record 81;RunTrigger@1004 : Boolean);
     BEGIN
       IF FORMAT(Rec) = FORMAT(xRec) THEN
@@ -177,7 +172,6 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
-      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       IF NOT RestrictedRecord.FINDFIRST THEN
         EXIT;
@@ -450,9 +444,6 @@
     END;
 
     BEGIN
-    {
-      //FN TK 23.04.2018 #1119 Performance
-    }
     END.
   }
 }

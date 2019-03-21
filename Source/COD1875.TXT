@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -212,11 +212,11 @@
     [EventSubscriber(Table,1875,OnRegisterBusinessSetup)]
     LOCAL PROCEDURE InsertBusinessSetupOnRegisterBusinessSetup@9(VAR TempBusinessSetup@1000 : TEMPORARY Record 1875);
     VAR
-      ApplicationAreaSetup@1001 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
       PermissionManager@1002 : Codeunit 9002;
     BEGIN
       // General
-      IF ApplicationAreaSetup.IsFoundationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,CompanyNameTxt,CompanyDescriptionTxt,
           CompanyKeywordsTxt,TempBusinessSetup.Area::General,PAGE::"Company Information",DefaultIconFileNameTxt);
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,CountriesRegionsNameTxt,CountriesRegionsDescriptionTxt,
@@ -231,7 +231,7 @@
           SourceCodesKeywordsTxt,TempBusinessSetup.Area::General,PAGE::"Source Codes",DefaultIconFileNameTxt);
       END;
 
-      IF ApplicationAreaSetup.IsSuiteEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsSuiteEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,CurrenciesNameTxt,CurrenciesDescriptionTxt,
           CurrenciesKeywordsTxt,TempBusinessSetup.Area::General,PAGE::Currencies,DefaultIconFileNameTxt);
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,LanguagesNameTxt,LanguagesDescriptionTxt,
@@ -239,7 +239,7 @@
       END;
 
       // Finance
-      IF ApplicationAreaSetup.IsFoundationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,GeneralLedgerSetupNameTxt,GeneralLedgerSetupDescriptionTxt,
           GeneralLedgerSetupKeywordsTxt,TempBusinessSetup.Area::Finance,PAGE::"General Ledger Setup",
           DefaultIconFileNameTxt);
@@ -291,21 +291,21 @@
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,CashFlowSetupNameTxt,CashFlowSetupDescriptionTxt,
           CashFlowSetupKeywordsTxt,TempBusinessSetup.Area::Finance,PAGE::"Cash Flow Setup",
           DefaultIconFileNameTxt);
-        TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,CostAccountingSetupNameTxt,CostAccountingSetupDescriptionTxt,
-          CostAccountingSetupKeywordsTxt,TempBusinessSetup.Area::Finance,PAGE::"Cost Accounting Setup",
-          DefaultIconFileNameTxt);
       END;
 
-      IF ApplicationAreaSetup.IsSuiteEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsSuiteEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,DimensionsNameTxt,DimensionsDescriptionTxt,
           DimensionsKeywordsTxt,TempBusinessSetup.Area::Finance,PAGE::Dimensions,
           DefaultIconFileNameTxt);
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,AnalysisViewsTxt,AnalysisViewsDescriptionTxt,
           AnalysisViewsKeywordsTxt,TempBusinessSetup.Area::Finance,PAGE::"Analysis View List",
           DefaultIconFileNameTxt);
+        TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,CostAccountingSetupNameTxt,CostAccountingSetupDescriptionTxt,
+          CostAccountingSetupKeywordsTxt,TempBusinessSetup.Area::Finance,PAGE::"Cost Accounting Setup",
+          DefaultIconFileNameTxt);
       END;
 
-      IF ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,ResponsibilityCentersNameTxt,ResponsibilityCentersDescriptionTxt,
           ResponsibilityCentersKeywordsTxt,TempBusinessSetup.Area::Finance,PAGE::"Responsibility Center List",
           DefaultIconFileNameTxt);
@@ -315,11 +315,11 @@
       END;
 
       // System
-      IF ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,PermissionSetsNameTxt,PermissionSetsDescriptionTxt,
           PermissionSetsKeywordsTxt,TempBusinessSetup.Area::System,PAGE::"Permission Sets",DefaultIconFileNameTxt);
 
-      IF ApplicationAreaSetup.IsFoundationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,ReportLayoutsNameTxt,ReportLayoutsDescriptionTxt,
           ReportLayoutsKeywordsTxt,TempBusinessSetup.Area::System,PAGE::"Report Layout Selection",DefaultIconFileNameTxt);
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,SMTPMailSetupNameTxt,SMTPMailSetupDescriptionTxt,
@@ -333,28 +333,28 @@
       END;
 
       // Jobs
-      IF ApplicationAreaSetup.IsJobsEnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsJobsEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,JobsSetupNameTxt,JobsSetupDescriptionTxt,
           JobsSetupKeywordsTxt,TempBusinessSetup.Area::Jobs,PAGE::"Jobs Setup",DefaultIconFileNameTxt);
 
       // Fixed Assets
-      IF ApplicationAreaSetup.IsFixedAssetEnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsFixedAssetEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,FixedAssetSetupNameTxt,FixedAssetSetupDescriptionTxt,
           FixedAssetSetupKeywordsTxt,TempBusinessSetup.Area::"Fixed Assets",PAGE::"Fixed Asset Setup",DefaultIconFileNameTxt);
 
       // HR
-      IF ApplicationAreaSetup.IsBasicHREnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsBasicHREnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,HumanResourcesSetupNameTxt,HumanResourcesSetupDescriptionTxt,
           HumanResourcesSetupKeywordsTxt,TempBusinessSetup.Area::HR,PAGE::"Human Resources Setup",
           DefaultIconFileNameTxt);
 
       // Inventory
-      IF ApplicationAreaSetup.IsFoundationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,InventorySetupNameTxt,InventorySetupDescriptionTxt,
           InventorySetupKeywordsTxt,TempBusinessSetup.Area::Inventory,PAGE::"Inventory Setup",DefaultIconFileNameTxt);
 
       // Location
-      IF ApplicationAreaSetup.IsLocationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsLocationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,LocationsNameTxt,LocationsDescriptionTxt,
           LocationsKeywordsTxt,TempBusinessSetup.Area::Inventory,PAGE::"Location List",DefaultIconFileNameTxt);
 
@@ -363,12 +363,12 @@
       END;
 
       // Item Charges
-      IF ApplicationAreaSetup.IsItemChargesEnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsItemChargesEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,ItemChargesNameTxt,ItemChargesDescriptionTxt,
           ItemChargesKeywordsTxt,TempBusinessSetup.Area::Inventory,PAGE::"Item Charges",DefaultIconFileNameTxt);
 
       // Relationship Management
-      IF ApplicationAreaSetup.IsSuiteEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsSuiteEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,BusinessRelationsNameTxt,BusinessRelationsDescriptionTxt,
           BusinessRelationsKeywordsTxt,TempBusinessSetup.Area::"Relationship Mngt",PAGE::"Business Relations",DefaultIconFileNameTxt);
 
@@ -422,24 +422,24 @@
       END;
 
       // Service
-      IF ApplicationAreaSetup.IsFoundationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,OnlineMapSetupNameTxt,OnlineMapSetupDescriptionTxt,
           OnlineMapSetupKeywordsTxt,TempBusinessSetup.Area::Service,PAGE::"Online Map Setup",DefaultIconFileNameTxt);
 
       // Sales
-      IF ApplicationAreaSetup.IsFoundationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,SalesReceivablesSetupNameTxt,SalesReceivablesSetupDescriptionTxt,
           SalesReceivablesSetupKeywordsTxt,TempBusinessSetup.Area::Sales,PAGE::"Sales & Receivables Setup",
           DefaultIconFileNameTxt);
 
       // Purchasing
-      IF ApplicationAreaSetup.IsFoundationEnabled OR ApplicationAreaSetup.IsAllDisabled THEN
+      IF ApplicationAreaMgmtFacade.IsFoundationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,PurchasePayablesSetupNameTxt,PurchasePayablesSetupDescriptionTxt,
           PurchasePayablesSetupKeywordsTxt,TempBusinessSetup.Area::Purchasing,PAGE::"Purchases & Payables Setup",
           DefaultIconFileNameTxt);
 
       // Intercompany
-      IF ApplicationAreaSetup.IsIntercompanyEnabled OR ApplicationAreaSetup.IsAllDisabled THEN BEGIN
+      IF ApplicationAreaMgmtFacade.IsIntercompanyEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled THEN BEGIN
         TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,ICSetupTxt,ICSetupDescriptionTxt,
           ICSetupKeywordsTxt,TempBusinessSetup.Area::Intercompany,PAGE::"IC Setup",DefaultIconFileNameTxt);
 

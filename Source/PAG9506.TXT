@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -211,8 +211,8 @@
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Anmeldedatum;
                            ENU=Login Date];
-                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit des Beginns der Sitzung in der Dynamics NAV Server-Instanz an.;
-                           ENU=Specifies the date and time that the session started on the Dynamics NAV Server instance.];
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit des Sitzungsbeginns in der Business Central Server-Instanz an.;
+                           ENU=Specifies the date and time that the session started on the Business Central Server instance.];
                 ApplicationArea=#All;
                 SourceExpr="Login Datetime";
                 Editable=FALSE }
@@ -220,8 +220,8 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Servercomputername;
                            ENU=Server Computer Name];
-                ToolTipML=[DEU=Gibt den vollqualifizierten Domänennamen (FQDN) des Computers an, auf dem die Dynamics NAV Server-Instanz ausgeführt wird.;
-                           ENU=Specifies the fully qualified domain name (FQDN) of the computer on which the Dynamics NAV Server instance runs.];
+                ToolTipML=[DEU=Gibt den vollqualifizierten Domänennamen (FQDN) des Computers an, auf dem die Business Central Server-Instanz ausgeführt wird.;
+                           ENU=Specifies the fully qualified domain name (FQDN) of the computer on which the Business Central Server instance runs.];
                 ApplicationArea=#All;
                 SourceExpr="Server Computer Name";
                 Editable=FALSE }
@@ -229,8 +229,8 @@
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Serverinstanzname;
                            ENU=Server Instance Name];
-                ToolTipML=[DEU=Gibt den Namen der Dynamics NAV Server-Instanz an, mit der die Sitzung verbunden ist. Der Serverinstanzname wird aus der Tabelle "Sessionereignis" übernommen.;
-                           ENU=Specifies the name of the Dynamics NAV Server instance to which the session is connected. The server instance name comes from the Session Event table.];
+                ToolTipML=[DEU=Gibt den Namen der Business Central Server-Instanz an, mit der die Sitzung verbunden ist. Der Serverinstanzname wird aus der Tabelle "Sessionereignis" übernommen.;
+                           ENU=Specifies the name of the Business Central Server instance to which the session is connected. The server instance name comes from the Session Event table.];
                 ApplicationArea=#All;
                 SourceExpr="Server Instance Name";
                 Editable=FALSE }

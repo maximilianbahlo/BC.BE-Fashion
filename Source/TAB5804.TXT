@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -64,7 +64,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ValuationExists@8(ValueEntry@1000 : Record 5802) : Boolean;
     VAR
       CalendarPeriod@1001 : Record 2000000007;
@@ -164,7 +163,6 @@
       NextFiscalYearAccPeriod.SETFILTER("Average Cost Calc. Type",'<>%1',FiscalYearAccPeriod."Average Cost Calc. Type");
     END;
 
-    [Internal]
     PROCEDURE GetValuationPeriod@2(VAR CalendarPeriod@1000 : Record 2000000007);
     VAR
       PeriodMgt@1001 : Codeunit 359;
@@ -204,7 +202,14 @@
     END;
 
     LOCAL PROCEDURE GetFiscalYearAccPeriod@13(ValuationDate@1000 : Date);
+    VAR
+      AccountingPeriodMgt@1001 : Codeunit 360;
     BEGIN
+      IF FiscalYearAccPeriod.ISEMPTY THEN BEGIN
+        AccountingPeriodMgt.InitStartYearAccountingPeriod(FiscalYearAccPeriod,ValuationDate);
+        EXIT;
+      END;
+
       FiscalYearAccPeriod.SETRANGE("New Fiscal Year",TRUE);
       FiscalYearAccPeriod.SETRANGE("Starting Date",0D,ValuationDate);
       IF NOT FiscalYearAccPeriod.FINDLAST THEN BEGIN

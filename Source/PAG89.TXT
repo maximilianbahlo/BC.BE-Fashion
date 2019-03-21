@@ -2,34 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Projekte;
                ENU=Jobs];
+    ApplicationArea=#Jobs;
     SourceTable=Table167;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Job Card;
-    OnInit=BEGIN
-             JobSimplificationAvailable := IsJobSimplificationAvailable;
-           END;
-
-    OnOpenPage=BEGIN
-                 // Contextual Power BI FactBox: filtering available reports, setting context, loading Power BI related user settings
-                 CurrPage."Power BI Report FactBox".PAGE.SetNameFilter(CurrPage.CAPTION);
-                 CurrPage."Power BI Report FactBox".PAGE.SetContext(CurrPage.OBJECTID(FALSE));
-                 PowerBIVisible := SetPowerBIUserConfig.SetUserConfig(PowerBIUserConfiguration,CurrPage.OBJECTID(FALSE));
-               END;
-
-    OnAfterGetCurrRecord=BEGIN
-                           // Contextual Power BI FactBox: send data to filter the report in the FactBox
-                           CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",FALSE);
-                         END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -61,7 +47,7 @@
                                  ENU=Dimensions-&Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(167),
                                   No.=FIELD(No.);
@@ -72,7 +58,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  Job@1001 : Record 167;
@@ -117,7 +103,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Job),
                                   No.=FIELD(No.);
@@ -294,26 +280,6 @@
                                  Job.COPY(Rec);
                                  Job.SETRANGE("No.","No.");
                                  REPORT.RUNMODAL(REPORT::"Job Post WIP to G/L",TRUE,FALSE,Job);
-                               END;
-                                }
-      { 42      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Bildschirm;
-                                 ENU=Display] }
-      { 41      ;2   ;Action    ;
-                      Name=ReportFactBoxVisibility;
-                      CaptionML=[DEU=Power BI-Berichte anzeigen/ausblenden;
-                                 ENU=Show/Hide Power BI Reports];
-                      ToolTipML=[DEU=Wählt aus, ob die Power BI-Infobox angezeigt wird oder nicht.;
-                                 ENU=Select if the Power BI FactBox is visible or not.];
-                      ApplicationArea=#Basic,#Suite;
-                      Image=Report;
-                      OnAction=BEGIN
-                                 IF PowerBIVisible THEN
-                                   PowerBIVisible := FALSE
-                                 ELSE
-                                   PowerBIVisible := TRUE;
-                                 // save visibility value into the table
-                                 CurrPage."Power BI Report FactBox".PAGE.SetFactBoxVisibility(PowerBIVisible);
                                END;
                                 }
       { 1900000006;0 ;ActionContainer;
@@ -514,7 +480,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den zusätzlichen Namen für das Projekt an. Das Feld wird für Suchvorgänge verwendet.;
                            ENU=Specifies the additional name for the job. The field is used for searching purposes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Search Description" }
 
     { 18  ;2   ;Field     ;
@@ -560,15 +526,6 @@
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
-    { 36  ;1   ;Part      ;
-                Name=Power BI Report FactBox;
-                CaptionML=[DEU=Power BI-Berichte;
-                           ENU=Power BI Reports];
-                ApplicationArea=#Basic,#Suite;
-                PagePartID=Page6306;
-                Visible=PowerBIVisible;
-                PartType=Page }
-
     { 1907234507;1;Part   ;
                 ApplicationArea=#Jobs;
                 SubPageLink=No.=FIELD(Bill-to Customer No.);
@@ -587,16 +544,6 @@
                 ApplicationArea=#Jobs;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page9099;
-                Visible=TRUE;
-                PartType=Page }
-
-    { 25  ;1   ;Part      ;
-                CaptionML=[DEU=Projektdetails;
-                           ENU=Job Details];
-                ApplicationArea=#Jobs;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page1030;
-                Visible=JobSimplificationAvailable;
                 PartType=Page }
 
     { 1900383207;1;Part   ;
@@ -605,18 +552,12 @@
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
 
   }
   CODE
   {
-    VAR
-      PowerBIUserConfiguration@1001 : Record 6304;
-      SetPowerBIUserConfig@1002 : Codeunit 6305;
-      PowerBIVisible@1003 : Boolean;
-      JobSimplificationAvailable@1000 : Boolean;
 
     BEGIN
     END.

@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Tagesbuchungs-Debitorenposten Lfd. Nr.;
-               ENU=Day Book Cust. Ledger Entry];
+    CaptionML=[DEU=Tagesbuchungs-Debitorenposten;
+               ENU=Day Book Customer Ledger Entry];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   CustLedgFilter := ReqCustLedgEntry.GETFILTERS;
                   GLSetup.GET;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN7.00;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
                                    ENU=Sales Quote];
                OnPreDataItem=BEGIN
                                NoOfRecords := COUNT;
-                               Print := Print OR NOT CurrReport.PREVIEW;
+                               Print := Print OR NOT IsReportInPreviewMode;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -64,9 +64,9 @@
 
                                   IF Print THEN BEGIN
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
-                                       NOT CurrReport.USEREQUESTPAGE AND (SalesSetup."Archiving Sales Quote" = SalesSetup."Archiving Sales Quote"::Always)
+                                       NOT CurrReport.USEREQUESTPAGE AND (SalesSetup."Archive Quotes" = SalesSetup."Archive Quotes"::Always)
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -953,10 +953,10 @@
       OnInit=BEGIN
                LogInteractionEnable := TRUE;
 
-               CASE SalesSetup."Archiving Sales Quote" OF
-                 SalesSetup."Archiving Sales Quote"::Never:
+               CASE SalesSetup."Archive Quotes" OF
+                 SalesSetup."Archive Quotes"::Never:
                    ArchiveDocument := FALSE;
-                 SalesSetup."Archiving Sales Quote"::Always:
+                 SalesSetup."Archive Quotes"::Always:
                    ArchiveDocument := TRUE;
                END;
              END;
@@ -983,7 +983,7 @@
                              ENU=No. of Copies];
                   ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
                              ENU=Specifies how many copies of the document to print.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
@@ -992,7 +992,7 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
                              ENU=Specifies if you want the printed report to show information that is only for internal use.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowInternalInfo }
 
       { 6   ;2   ;Field     ;
@@ -1001,7 +1001,7 @@
                              ENU=Archive Document];
                   ToolTipML=[DEU=Gibt an, ob der Beleg nach dem Drucken archiviert wird.;
                              ENU=Specifies if the document is archived after you print it.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ArchiveDocument;
                   OnValidate=BEGIN
                                IF NOT ArchiveDocument THEN
@@ -1015,7 +1015,7 @@
                              ENU=Log Interaction];
                   ToolTipML=[DEU=Gibt an, ob die Serviceangebote erfasst werden sollen, die als Aktivitäten ausgedruckt und zur Tabelle "Aktivitätenprotokollposten" hinzugefügt werden sollen.;
                              ENU=Specifies if you want to record the service quotes that you want to print as interactions and add them to the Interaction Log Entry table.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable;
                   OnValidate=BEGIN
@@ -1138,6 +1138,13 @@
       ArchiveDocument := ArchiveDocumentFrom;
       LogInteraction := LogInteractionFrom;
       Print := PrintFrom;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE InitLogInteraction@6();

@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sitz des Versenders;
                ENU=Place of Dispatchers];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table11000;
     PageType=List;
+    UsageCategory=Lists;
   }
   CONTROLS
   {

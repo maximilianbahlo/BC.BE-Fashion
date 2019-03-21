@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,6 @@
       SETRANGE("Date/Time");
     END;
 
-    [Internal]
     PROCEDURE LogSynchError@1(IntegrationSynchJobId@1006 : GUID;SourceRecordId@1000 : RecordID;DestinationRecordId@1001 : RecordID;ErrorMessage@1002 : Text);
     VAR
       IntegrationSynchJobErrors@1003 : Record 5339;

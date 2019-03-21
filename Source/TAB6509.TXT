@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,9 +31,9 @@
                                                               ENU=Source Prod. Order Line] }
     { 15  ;   ;Source Ref. No.     ;Integer       ;CaptionML=[DEU=Herkunftsref.-Nr.;
                                                               ENU=Source Ref. No.] }
-    { 20  ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 20  ;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 21  ;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 21  ;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.] }
     { 30  ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Auftrags-/Bestellnr.;
                                                               ENU=Order No.] }

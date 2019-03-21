@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -486,7 +486,7 @@
         FIND('-'); // Assertion: will fail if not found.
         ValueEntry.SETCURRENTKEY("Item Ledger Entry No.");
         ItemRec.GET("Item No.");
-        IF ItemRec.Type = ItemRec.Type::Service THEN
+        IF ItemRec.IsNonInventoriableType THEN
           EXIT;
 
         REPEAT
@@ -517,28 +517,28 @@
     END;
 
     [External]
-    PROCEDURE PostItemJnlLineAppliedToList@22(ItemJnlLine@1002 : Record 83;VAR TempApplyToEntryList@1000 : TEMPORARY Record 32;UndoQty@1009 : Decimal;UndoQtyBase@1010 : Decimal;VAR TempItemLedgEntry@1011 : TEMPORARY Record 32;VAR TempItemEntryRelation@1008 : TEMPORARY Record 6507);
+    PROCEDURE PostItemJnlLineAppliedToList@22(ItemJnlLine@1002 : Record 83;VAR TempApplyToItemLedgEntry@1000 : TEMPORARY Record 32;UndoQty@1009 : Decimal;UndoQtyBase@1010 : Decimal;VAR TempItemLedgEntry@1011 : TEMPORARY Record 32;VAR TempItemEntryRelation@1008 : TEMPORARY Record 6507);
     VAR
       ItemApplicationEntry@1001 : Record 339;
       ItemTrackingMgt@1006 : Codeunit 6500;
       NonDistrQuantity@1004 : Decimal;
       NonDistrQuantityBase@1005 : Decimal;
     BEGIN
-      TempApplyToEntryList.FIND('-'); // Assertion: will fail if not found.
+      TempApplyToItemLedgEntry.FIND('-'); // Assertion: will fail if not found.
       IF ItemJnlLine."Job No." = '' THEN
         ItemJnlLine.TESTFIELD(Correction,TRUE);
       NonDistrQuantity := -UndoQty;
       NonDistrQuantityBase := -UndoQtyBase;
       REPEAT
         IF ItemJnlLine."Job No." = '' THEN
-          ItemJnlLine."Applies-to Entry" := TempApplyToEntryList."Entry No."
+          ItemJnlLine."Applies-to Entry" := TempApplyToItemLedgEntry."Entry No."
         ELSE
           ItemJnlLine."Applies-to Entry" := 0;
 
         ItemJnlLine."Item Shpt. Entry No." := 0;
-        ItemJnlLine."Quantity (Base)" := -TempApplyToEntryList.Quantity;
-        ItemJnlLine."Serial No." := TempApplyToEntryList."Serial No.";
-        ItemJnlLine."Lot No." := TempApplyToEntryList."Lot No.";
+        ItemJnlLine."Quantity (Base)" := -TempApplyToItemLedgEntry.Quantity;
+        ItemJnlLine."Serial No." := TempApplyToItemLedgEntry."Serial No.";
+        ItemJnlLine."Lot No." := TempApplyToItemLedgEntry."Lot No.";
 
         // Quantity is filled in according to UOM:
         ItemTrackingMgt.AdjustQuantityRounding(
@@ -548,12 +548,13 @@
         NonDistrQuantity := NonDistrQuantity - ItemJnlLine.Quantity;
         NonDistrQuantityBase := NonDistrQuantityBase - ItemJnlLine."Quantity (Base)";
 
+        OnBeforePostItemJnlLine(ItemJnlLine,TempApplyToItemLedgEntry);
         PostItemJnlLine(ItemJnlLine);
 
         IF ItemJnlLine."Job No." <> '' THEN BEGIN
           CLEAR(ItemJnlPostLine);
-          FindItemReceiptApplication(ItemApplicationEntry,TempApplyToEntryList."Entry No.");
-          ItemJnlPostLine.UndoValuePostingWithJob(TempApplyToEntryList."Entry No.",ItemApplicationEntry."Outbound Item Entry No.");
+          FindItemReceiptApplication(ItemApplicationEntry,TempApplyToItemLedgEntry."Entry No.");
+          ItemJnlPostLine.UndoValuePostingWithJob(TempApplyToItemLedgEntry."Entry No.",ItemApplicationEntry."Outbound Item Entry No.");
 
           FindItemShipmentApplication(ItemApplicationEntry,ItemJnlLine."Item Shpt. Entry No.");
           ItemJnlPostLine.UndoValuePostingWithJob(ItemApplicationEntry."Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
@@ -563,9 +564,9 @@
         TempItemEntryRelation."Serial No." := ItemJnlLine."Serial No.";
         TempItemEntryRelation."Lot No." := ItemJnlLine."Lot No.";
         TempItemEntryRelation.INSERT;
-        TempItemLedgEntry := TempApplyToEntryList;
+        TempItemLedgEntry := TempApplyToItemLedgEntry;
         TempItemLedgEntry.INSERT;
-      UNTIL TempApplyToEntryList.NEXT = 0;
+      UNTIL TempApplyToItemLedgEntry.NEXT = 0;
     END;
 
     [External]
@@ -760,7 +761,7 @@
       TempReservEntry@1006 : TEMPORARY Record 337;
       ReservEngineMgt@1005 : Codeunit 99000831;
     BEGIN
-      WITH TempItemLedgEntry DO BEGIN
+      WITH TempItemLedgEntry DO
         IF FIND('-') THEN BEGIN
           REPEAT
             TrackingSpecification.GET("Entry No.");
@@ -784,7 +785,6 @@
           UNTIL NEXT = 0;
           ReservEngineMgt.UpdateOrderTracking(TempReservEntry);
         END;
-      END; // WITH
     END;
 
     [External]
@@ -904,6 +904,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateServLine@36(VAR ServLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLine@39(VAR ItemJournalLine@1000 : Record 83;TempApplyToItemLedgEntry@1001 : TEMPORARY Record 32);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -23,16 +23,24 @@
       NoOfAttachmentsTxt@1004 : TextConst '@@@="%1=an integer number, starting at 0";DEU=Anhänge (%1);ENU=Attachments (%1)';
       InvoiceDiscountChangedMsg@1007 : TextConst 'DEU=Durch das Ändern der Menge wurde der Zeilenrabatt gelöscht.;ENU=Changing the quantity has cleared the line discount.';
       AmountOutsideRangeMsg@1008 : TextConst 'DEU=Wir haben den Rabatt so angepasst, dass er den Zeilenbetrag nicht überschreitet.;ENU=We adjusted the discount to not exceed the line amount.';
+      O365SalesAttachmentMgt@1022 : Codeunit 2112;
       ConfigValidateManagement@1015 : Codeunit 8617;
-      CouponsManagement@1014 : Codeunit 2116;
       NotificationLifecycleMgt@1065 : Codeunit 1511;
-      CouponsHasBeenCheckedForCustomer@1009 : Boolean;
-      HasWarnedAboutExpiredOrClaimedCoupons@1006 : Boolean;
-      CustomerCreatedMsg@1020 : TextConst 'DEU=Wir haben diesen neuen Debitor zur Liste hinzugefügt.;ENU=We added this new customer to your list.';
+      CustomerCreatedMsg@1020 : TextConst '@@@="%1= Customer name";DEU=Wir haben %1 Ihrer Debitorliste hinzugefügt.;ENU=We added %1 to your customer list.';
       InvoiceDiscountLbl@1011 : TextConst 'DEU=Rechnungsrabatt;ENU=Invoice Discount';
       UndoTxt@1013 : TextConst 'DEU=Rückgängig;ENU=Undo';
       CustomerBlockedErr@1012 : TextConst 'DEU=Dieser Debitor ist gesperrt und kann nicht fakturiert werden.;ENU=This customer has been blocked and cannot be invoiced.';
-      NotificationShownForCustomer@1001 : Boolean;
+      ItemCreatedMsg@1016 : TextConst '@@@="%1= Item description";DEU=Wir haben %1 Ihrer Artikelliste hinzugefügt.;ENU=We added %1 to your item list.';
+      ItemNotExistErr@1018 : TextConst 'DEU=Der Artikel existiert nicht.;ENU=The item does not exist.';
+      CountryDoesntExistErr@1017 : TextConst 'DEU=Wählen Sie ein vorhandenes Land oder eine Region, oder fügen Sie ein neues Land bzw. eine neue Region hinzu.;ENU=Please choose an existing country or region, or add a new one.';
+      CustomerIsBlockedMsg@1021 : TextConst '@@@="%1= Customer name";DEU=Der Debitor %1 wurde für weitere Geschäftsvorgänge blockiert.;ENU=The customer %1 has been blocked for any further business.';
+      NotificationShownForBlockedCustomer@1019 : Boolean;
+      InvoiceDiscountNotificationGuidTok@1001 : TextConst '@@@={Locked};DEU=75d7aad4-7009-4f7f-836c-d034596b944b;ENU=75d7aad4-7009-4f7f-836c-d034596b944b';
+      AmountOutOfBoundsNotificationGuidTok@1006 : TextConst '@@@={Locked};DEU=281dfa97-d2a2-4379-ab39-b70d92cc83f1;ENU=281dfa97-d2a2-4379-ab39-b70d92cc83f1';
+      CustomerCreatedNotificationGuidTok@1009 : TextConst '@@@={Locked};DEU=f42cd036-ffcd-4fb7-a50a-ba0b8746640e;ENU=f42cd036-ffcd-4fb7-a50a-ba0b8746640e';
+      CustomerBlockedNotificationGuidTok@1014 : TextConst '@@@={Locked};DEU=4f05b604-52b6-4940-a801-8ee0cbf28648;ENU=4f05b604-52b6-4940-a801-8ee0cbf28648';
+      DraftInvoiceCategoryLbl@1023 : TextConst '@@@={Locked};DEU=AL Draft Invoice;ENU=AL Draft Invoice';
+      InlineItemCreatedTelemetryTxt@1024 : TextConst '@@@={Locked};DEU=Inline item created.;ENU=Inline item created.';
 
     [External]
     PROCEDURE GetCustomerEmail@2(CustomerNo@1001 : Code[20]) : Text[80];
@@ -46,7 +54,7 @@
     END;
 
     [External]
-    PROCEDURE ProcessDraftInvoiceOnCreate@3(VAR SalesHeader@1001 : Record 36) : Boolean;
+    PROCEDURE ConfirmKeepOrDeleteDocument@3(VAR SalesHeader@1001 : Record 36) : Boolean;
     VAR
       InstructionsWithDocumentTypeTxt@1003 : Text;
     BEGIN
@@ -72,27 +80,52 @@
       EXIT(FALSE);
     END;
 
-    [External]
-    PROCEDURE UpdateCouponCodes@6(SalesHeader@1002 : Record 36;VAR CouponCodes@1000 : Text);
+    PROCEDURE FindCountryCodeFromInput@44(UserInput@1000 : Text) : Code[10];
     VAR
-      O365CouponClaim@1001 : Record 2115;
+      CountryRegion@1001 : Record 9;
     BEGIN
-      CouponCodes := O365CouponClaim.GetAppliedClaimsForSalesDocument(SalesHeader);
+      IF UserInput = '' THEN
+        EXIT('');
+
+      IF CountryRegion.GET(COPYSTR(UPPERCASE(UserInput),1,10)) THEN
+        EXIT(COPYSTR(UPPERCASE(UserInput),1,10));
+
+      CountryRegion.SETFILTER(
+        Name,
+        '@*' + COPYSTR(UserInput,1,MAXSTRLEN(CountryRegion.Name)) + '*'
+        );
+
+      IF CountryRegion.FINDFIRST THEN
+        EXIT(CountryRegion.Code);
+
+      ERROR(CountryDoesntExistErr);
     END;
 
     [External]
-    PROCEDURE UpdateAddress@4(VAR SalesHeader@1001 : Record 36;VAR FullAddress@1002 : Text);
+    PROCEDURE UpdateAddress@4(VAR SalesHeader@1001 : Record 36;VAR FullAddress@1002 : Text;VAR CountryRegionCode@1003 : Code[10]);
     VAR
       TempStandardAddress@1000 : TEMPORARY Record 730;
     BEGIN
       TempStandardAddress.CopyFromSalesHeaderSellTo(SalesHeader);
       FullAddress := TempStandardAddress.ToString;
+      CountryRegionCode := SalesHeader."Sell-to Country/Region Code";
+
       SalesHeader."Bill-to Address" := SalesHeader."Sell-to Address";
       SalesHeader."Bill-to Address 2" := SalesHeader."Sell-to Address 2";
       SalesHeader."Bill-to Post Code" := SalesHeader."Sell-to Post Code";
       SalesHeader."Bill-to City" := SalesHeader."Sell-to City";
       SalesHeader."Bill-to Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
       SalesHeader."Bill-to County" := SalesHeader."Sell-to County";
+    END;
+
+    PROCEDURE UpdateSellToAddress@28(VAR SalesHeader@1000 : Record 36;Customer@1001 : Record 18);
+    BEGIN
+      SalesHeader."Sell-to Address" := Customer.Address;
+      SalesHeader."Sell-to Address 2" := Customer."Address 2";
+      SalesHeader."Sell-to City" := Customer.City;
+      SalesHeader."Sell-to Post Code" := Customer."Post Code";
+      SalesHeader."Sell-to County" := Customer.County;
+      SalesHeader."Sell-to Country/Region Code" := Customer."Country/Region Code";
     END;
 
     [External]
@@ -123,7 +156,7 @@
     END;
 
     [External]
-    PROCEDURE OnAfterGetSalesHeaderRecord@1(VAR SalesHeader@1000 : Record 36;VAR CurrencyFormat@1005 : Text;VAR TaxAreaDescription@1007 : Text[50]);
+    PROCEDURE OnAfterGetSalesHeaderRecord@1(VAR SalesHeader@1000 : Record 36;VAR CurrencyFormat@1005 : Text;VAR TaxAreaDescription@1007 : Text[50];VAR NoOfAttachmentsValueTxt@1006 : Text;VAR WorkDescription@1008 : Text);
     VAR
       Currency@1004 : Record 4;
       GLSetup@1003 : Record 98;
@@ -131,6 +164,10 @@
       CurrencySymbol@1001 : Text[10];
     BEGIN
       SalesHeader.SetDefaultPaymentServices;
+
+      UpdateNoOfAttachmentsLabel(O365SalesAttachmentMgt.GetNoOfAttachments(SalesHeader),NoOfAttachmentsValueTxt);
+      WorkDescription := SalesHeader.GetWorkDescription;
+
       IF SalesHeader."Currency Code" = '' THEN BEGIN
         GLSetup.GET;
         CurrencySymbol := GLSetup.GetCurrencySymbol;
@@ -174,50 +211,11 @@
     END;
 
     [External]
-    PROCEDURE NotifyOrWarnAboutCoupons@9(VAR SalesHeader@1003 : Record 36);
-    BEGIN
-      IF NOT HasWarnedAboutExpiredOrClaimedCoupons THEN
-        HasWarnedAboutExpiredOrClaimedCoupons :=
-          CouponsManagement.WarnIfExpiredOrClaimedCoupons(SalesHeader."Document Type",SalesHeader."No.");
-      IF (SalesHeader."Sell-to Customer No." <> '') AND
-         (NOT CouponsHasBeenCheckedForCustomer) AND (NOT HasWarnedAboutExpiredOrClaimedCoupons)
-      THEN BEGIN
-        COMMIT;
-        IF CODEUNIT.RUN(CODEUNIT::"Coupons Sync",SalesHeader) THEN;
-        NotificationShownForCustomer := CouponsManagement.ShowNotificationIfAnyNotApplied(SalesHeader);
-        CouponsHasBeenCheckedForCustomer := TRUE;
-      END;
-    END;
-
-    [External]
-    PROCEDURE InvoiceDateChanged@26(VAR SalesHeader@1003 : Record 36);
-    BEGIN
-      IF NOT NotificationShownForCustomer THEN
-        NotificationShownForCustomer := CouponsManagement.ShowNotificationIfAnyNotApplied(SalesHeader);
-    END;
-
-    [External]
-    PROCEDURE GetCouponCodesAndCouponsExists@10(VAR SalesHeader@1001 : Record 36;VAR CouponCodes@1000 : Text;VAR CouponsExistsForCustomer@1002 : Boolean);
-    VAR
-      O365CouponClaim@1003 : Record 2115;
-    BEGIN
-      UpdateCouponCodes(SalesHeader,CouponCodes);
-      CouponsExistsForCustomer := O365CouponClaim.CouponsExistForCustomer(SalesHeader."Sell-to Customer No.");
-    END;
-
-    PROCEDURE CustomerChanged@15();
-    BEGIN
-      CouponsManagement.RecallNotifications(NotificationShownForCustomer,HasWarnedAboutExpiredOrClaimedCoupons);
-      HasWarnedAboutExpiredOrClaimedCoupons := FALSE;
-      CouponsHasBeenCheckedForCustomer := FALSE;
-      NotificationShownForCustomer := FALSE;
-    END;
-
-    [External]
-    PROCEDURE UpdateCustomerFields@11(VAR SalesHeader@1000 : Record 36;VAR CustomerName@1002 : Text[50];VAR CustomerEmail@1001 : Text[80]);
+    PROCEDURE UpdateCustomerFields@11(SalesHeader@1000 : Record 36;VAR CustomerName@1002 : Text[50];VAR CustomerEmail@1001 : Text[80];VAR IsCompanyContact@1003 : Boolean);
     BEGIN
       CustomerName := SalesHeader."Sell-to Customer Name";
       CustomerEmail := GetCustomerEmail(SalesHeader."Sell-to Customer No.");
+      IsCompanyContact := IsCustomerCompanyContact(SalesHeader."Sell-to Customer No.");
     END;
 
     [External]
@@ -241,7 +239,7 @@
           // Lookup by contact name
           IF Contact.GET(Contact.GetContNo(SalesHeader."Sell-to Customer Name")) THEN BEGIN
             IF FindCustomerByContactNo(Contact."No.",Customer) THEN BEGIN
-              IF (Customer.Blocked <> Customer.Blocked::" ") OR Customer."Privacy Blocked" THEN
+              IF Customer.IsBlocked THEN
                 ERROR(CustomerBlockedErr);
             END ELSE
               Customer.GET(CreateCustomerFromContact(Contact));
@@ -249,14 +247,13 @@
 
       // A customer is found, but it is blocked: silently undo the lookup.
       // (e.g. a new customer is created from lookup and immediately deleted from customer card)
-      IF (Customer."No." <> '') AND ((Customer.Blocked <> Customer.Blocked::" ") OR Customer."Privacy Blocked") THEN
+      IF (Customer."No." <> '') AND Customer.IsBlocked THEN
         ERROR('');
 
       // When no customer or contact is found, create a new and notify the user
       IF Customer."No." = '' THEN BEGIN
         IF SalesHeader."No." = '' THEN
           SalesHeader.INSERT(TRUE);
-
         Customer.GET(Customer.CreateNewCustomer(COPYSTR(SalesHeader."Sell-to Customer Name",1,MAXSTRLEN(Customer.Name)),FALSE));
         SendCustomerCreatedNotification(Customer,SalesHeader);
       END;
@@ -274,9 +271,9 @@
       Customer@1003 : Record 18;
       MailManagement@1001 : Codeunit 9520;
     BEGIN
-      IF CustomerEmail <> '' THEN BEGIN
-        MailManagement.CheckValidEmailAddress(CustomerEmail);
+      MailManagement.ValidateEmailAddressField(CustomerEmail);
 
+      IF CustomerEmail <> '' THEN BEGIN
         Customer.LOCKTABLE;
         IF (SalesHeader."Sell-to Customer No." <> '') AND Customer.WRITEPERMISSION THEN
           IF Customer.GET(SalesHeader."Sell-to Customer No.") THEN
@@ -294,22 +291,22 @@
       IF (Address <> '') AND (CustomerNo <> '') THEN BEGIN
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
-          IF Address <> Customer.Address THEN BEGIN
+          IF Customer.Address = '' THEN BEGIN
             Customer.Address := Address;
             Customer.MODIFY(TRUE);
           END;
       END;
     END;
 
-    PROCEDURE ValidateCustomerAddress2@21(Address@1000 : Text[50];CustomerNo@1002 : Code[20]);
+    PROCEDURE ValidateCustomerAddress2@21(Address2@1000 : Text[50];CustomerNo@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
     BEGIN
-      IF (Address <> '') AND (CustomerNo <> '') THEN BEGIN
+      IF (Address2 <> '') AND (CustomerNo <> '') THEN BEGIN
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
-          IF Address <> Customer."Address 2" THEN BEGIN
-            Customer."Address 2" := Address;
+          IF Customer."Address 2" = '' THEN BEGIN
+            Customer."Address 2" := Address2;
             Customer.MODIFY(TRUE);
           END;
       END;
@@ -322,7 +319,7 @@
       IF (City <> '') AND (CustomerNo <> '') THEN BEGIN
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
-          IF City <> Customer.City THEN BEGIN
+          IF Customer.City = '' THEN BEGIN
             Customer.City := City;
             Customer.MODIFY(TRUE);
           END;
@@ -336,7 +333,7 @@
       IF (PostCode <> '') AND (CustomerNo <> '') THEN BEGIN
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
-          IF PostCode <> Customer."Post Code" THEN BEGIN
+          IF Customer."Post Code" = '' THEN BEGIN
             Customer."Post Code" := PostCode;
             Customer.MODIFY(TRUE);
           END;
@@ -350,7 +347,7 @@
       IF (County <> '') AND (CustomerNo <> '') THEN BEGIN
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
-          IF County <> Customer.County THEN BEGIN
+          IF Customer.County = '' THEN BEGIN
             Customer.County := County;
             Customer.MODIFY(TRUE);
           END;
@@ -364,11 +361,53 @@
       IF (CountryCode <> '') AND (CustomerNo <> '') THEN BEGIN
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
-          IF CountryCode <> Customer."Country/Region Code" THEN BEGIN
+          IF Customer."Country/Region Code" = '' THEN BEGIN
             Customer."Country/Region Code" := CountryCode;
             Customer.MODIFY(TRUE);
           END;
       END;
+    END;
+
+    PROCEDURE EditCustomerCardFromSalesHeader@394(VAR SalesHeader@1000 : Record 36;VAR FullAddress@1003 : Text;VAR CountryRegionCode@1004 : Code[10]);
+    VAR
+      BeforeCustomer@1002 : Record 18;
+      AfterCustomer@1001 : Record 18;
+    BEGIN
+      IF SalesHeader."Sell-to Customer No." = '' THEN
+        EXIT;
+      IF NOT BeforeCustomer.GET(SalesHeader."Sell-to Customer No.") THEN
+        EXIT;
+
+      PAGE.RUNMODAL(PAGE::"BC O365 Sales Customer Card",BeforeCustomer);
+
+      IF NOT AfterCustomer.GET(SalesHeader."Sell-to Customer No.") THEN
+        EXIT;
+      IF NOT BeforeCustomer.HasDifferentAddress(AfterCustomer) THEN
+        EXIT;
+
+      IF SalesHeaderHasAddress(SalesHeader) THEN
+        EXIT;
+
+      UpdateSellToAddress(SalesHeader,AfterCustomer);
+      UpdateAddress(SalesHeader,FullAddress,CountryRegionCode);
+    END;
+
+    LOCAL PROCEDURE SalesHeaderHasAddress@930(SalesHeader@1000 : Record 36) : Boolean;
+    BEGIN
+      CASE TRUE OF
+        SalesHeader."Sell-to Address" <> '':
+          EXIT(TRUE);
+        SalesHeader."Sell-to Address 2" <> '':
+          EXIT(TRUE);
+        SalesHeader."Sell-to City" <> '':
+          EXIT(TRUE);
+        SalesHeader."Sell-to County" <> '':
+          EXIT(TRUE);
+        SalesHeader."Sell-to Post Code" <> '':
+          EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
     END;
 
     [External]
@@ -389,13 +428,13 @@
         EXIT(TRUE);
 
       IF GUIALLOWED THEN
-        EXIT(ProcessDraftInvoiceOnCreate(SalesHeader));
+        EXIT(ConfirmKeepOrDeleteDocument(SalesHeader));
     END;
 
     [External]
     PROCEDURE ShowInvoiceDiscountNotification@18(VAR InvoiceDiscountNotification@1000 : Notification;DocumentRecordId@1002 : RecordID);
     BEGIN
-      InvoiceDiscountNotification.ID := CREATEGUID;
+      InvoiceDiscountNotification.ID := InvoiceDiscountNotificationGuidTok;
       InvoiceDiscountNotification.MESSAGE := InvoiceDiscountChangedMsg;
       InvoiceDiscountNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
       NotificationLifecycleMgt.SendNotification(InvoiceDiscountNotification,DocumentRecordId);
@@ -458,6 +497,52 @@
       EXIT(Value);
     END;
 
+    PROCEDURE OpenNewPaymentInstructionsCard@300() IsDefault : Boolean;
+    VAR
+      BCO365PaymentInstrCard@1000 : Page 2343;
+    BEGIN
+      BCO365PaymentInstrCard.LOOKUPMODE := TRUE;
+      IF BCO365PaymentInstrCard.RUNMODAL = ACTION::LookupOK THEN
+        IsDefault := BCO365PaymentInstrCard.GetIsDefault
+      ELSE
+        IsDefault := FALSE;
+    END;
+
+    PROCEDURE GetPaymentInstructionsName@284(PaymentInstructionsId@1000 : Integer;VAR Name@1001 : Text[20]);
+    VAR
+      O365PaymentInstructions@1002 : Record 2155;
+    BEGIN
+      Name := '';
+      IF O365PaymentInstructions.GET(PaymentInstructionsId) THEN
+        Name := O365PaymentInstructions.GetNameInCurrentLanguage;
+    END;
+
+    PROCEDURE GetDefaultPaymentInstructionsId@344() : Integer;
+    VAR
+      O365PaymentInstructions@1000 : Record 2155;
+    BEGIN
+      O365PaymentInstructions.SETRANGE(Default,TRUE);
+      IF O365PaymentInstructions.FINDFIRST THEN
+        EXIT(O365PaymentInstructions.Id);
+
+      EXIT(0);
+    END;
+
+    PROCEDURE GetPaymentInstructionsFromPostedInvoice@41(SalesInvoiceHeader@1000 : Record 112) : Text;
+    VAR
+      TempBlob@1004 : Record 99008535;
+      CR@1003 : Text[1];
+    BEGIN
+      SalesInvoiceHeader.CALCFIELDS("Payment Instructions");
+      IF NOT SalesInvoiceHeader."Payment Instructions".HASVALUE THEN
+        EXIT('');
+
+      CR[1] := 10;
+      TempBlob.Blob := SalesInvoiceHeader."Payment Instructions";
+
+      EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
+    END;
+
     [External]
     PROCEDURE SendOutsideRangeNotification@1028(VAR AmountOutsideOfBoundsNotificationSend@1001 : Boolean;DocumentRecordId@1003 : RecordID);
     VAR
@@ -466,7 +551,7 @@
       IF AmountOutsideOfBoundsNotificationSend THEN
         EXIT;
 
-      AmountOutOfBoundsNotification.ID := CREATEGUID;
+      AmountOutOfBoundsNotification.ID := AmountOutOfBoundsNotificationGuidTok;
       AmountOutOfBoundsNotification.MESSAGE := AmountOutsideRangeMsg;
       AmountOutOfBoundsNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
       NotificationLifecycleMgt.SendNotification(AmountOutOfBoundsNotification,DocumentRecordId);
@@ -537,8 +622,8 @@
       CustomerCreatedNotification@1002 : Notification;
       Type@1003 : Integer;
     BEGIN
-      CustomerCreatedNotification.ID := CREATEGUID;
-      CustomerCreatedNotification.MESSAGE(CustomerCreatedMsg);
+      CustomerCreatedNotification.ID := CustomerCreatedNotificationGuidTok;
+      CustomerCreatedNotification.MESSAGE(STRSUBSTNO(CustomerCreatedMsg,Customer.Name));
       CustomerCreatedNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
       CustomerCreatedNotification.ADDACTION(UndoTxt,CODEUNIT::"O365 Sales Invoice Mgmt",'UndoCustomerCreation');
       CustomerCreatedNotification.SETDATA('CustomerNo',Customer."No.");
@@ -547,6 +632,50 @@
       Type := SalesHeader."Document Type";
       CustomerCreatedNotification.SETDATA('SalesHeaderType',FORMAT(Type));
       NotificationLifecycleMgt.SendNotification(CustomerCreatedNotification,SalesHeader.RECORDID);
+    END;
+
+    PROCEDURE SendCustomerHasBeenBlockedNotification@34(CustomerName@1000 : Text[50]);
+    VAR
+      DummyCustomer@1001 : Record 18;
+      NotificationLifecycleMgt@1003 : Codeunit 1511;
+      CustomerBlockedNotification@1002 : Notification;
+    BEGIN
+      IF NOT NotificationShownForBlockedCustomer THEN BEGIN
+        CustomerBlockedNotification.ID := CustomerBlockedNotificationGuidTok;
+        CustomerBlockedNotification.MESSAGE(STRSUBSTNO(CustomerIsBlockedMsg,CustomerName));
+        CustomerBlockedNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+        NotificationLifecycleMgt.SendNotification(CustomerBlockedNotification,DummyCustomer.RECORDID);
+        NotificationShownForBlockedCustomer := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE SendItemCreatedNotification@35(Item@1000 : Record 27;SalesLine@1001 : Record 37);
+    VAR
+      ItemCreatedNotification@1002 : Notification;
+    BEGIN
+      SENDTRACETAG('000023X',DraftInvoiceCategoryLbl,VERBOSITY::Normal,
+        InlineItemCreatedTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
+      ItemCreatedNotification.ID := CREATEGUID;
+      ItemCreatedNotification.MESSAGE(STRSUBSTNO(ItemCreatedMsg,Item.Description));
+      ItemCreatedNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      ItemCreatedNotification.ADDACTION(UndoTxt,CODEUNIT::"O365 Sales Invoice Mgmt",'UndoItemCreation');
+      ItemCreatedNotification.SETDATA('ItemNo',Item."No.");
+      NotificationLifecycleMgt.SendNotification(ItemCreatedNotification,SalesLine.RECORDID);
+    END;
+
+    PROCEDURE UndoItemCreation@36(VAR CreateItemNotification@1000 : Notification);
+    VAR
+      SalesLine@1003 : Record 37;
+      Item@1002 : Record 27;
+    BEGIN
+      SalesLine.SETRANGE("No.",CreateItemNotification.GETDATA('ItemNo'));
+      IF SalesLine.FINDSET THEN
+        REPEAT
+          SalesLine.DELETE(TRUE);
+        UNTIL SalesLine.NEXT = 0;
+
+      IF Item.GET(CreateItemNotification.GETDATA('ItemNo')) THEN
+        Item.DELETE(TRUE);
     END;
 
     PROCEDURE UndoCustomerCreation@31(VAR CreateCustomerNotification@1000 : Notification);
@@ -623,6 +752,156 @@
       IF CustomerFixed THEN
         IF CustomerRecRef.MODIFY(TRUE) THEN
           Customer.GET(Customer."No.");
+    END;
+
+    [External]
+    PROCEDURE ValidateItemDescription@27(VAR SalesLine@1003 : Record 37;VAR DescriptionSelected@1004 : Boolean);
+    VAR
+      Item@1002 : Record 27;
+      ItemTemplate@1005 : Record 1301;
+      O365SalesManagement@1006 : Codeunit 2107;
+      ReturnValue@1000 : Text[50];
+      Found@1001 : Boolean;
+    BEGIN
+      IF SalesLine.Description = '' THEN
+        EXIT;
+
+      // Lookup by item number/description
+      IF NOT Item.TryGetItemNoOpenCard(ReturnValue,SalesLine.Description,FALSE,FALSE,FALSE) THEN BEGIN
+        IF ItemTemplate.NewItemFromTemplate(Item) THEN BEGIN
+          Item.VALIDATE(Description,SalesLine.Description);
+          O365SalesManagement.SetItemDefaultValues(Item);
+          SendItemCreatedNotification(Item,SalesLine);
+        END ELSE
+          ERROR(ItemNotExistErr);
+      END ELSE BEGIN
+        Found := FALSE;
+        IF STRLEN(ReturnValue) <= MAXSTRLEN(Item."No.") THEN
+          Found := Item.GET(ReturnValue);
+        IF NOT Found THEN BEGIN
+          Item.SETRANGE(Description,ReturnValue);
+          IF Item.FINDFIRST THEN;
+        END;
+      END;
+      IF (Item."No." <> '') AND (Item."No." <> SalesLine."No.") THEN
+        SalesLine.VALIDATE("No.",Item."No.");
+      DescriptionSelected := SalesLine.Description <> '';
+    END;
+
+    PROCEDURE ValidateItemUnitOfMeasure@50(VAR SalesLine@1000 : Record 37);
+    VAR
+      TempUOM@1001 : TEMPORARY Record 204;
+      Item@1003 : Record 27;
+      OriginalLineDiscount@1002 : Decimal;
+      OriginalUnitPrice@1004 : Decimal;
+    BEGIN
+      TempUOM.CreateListInCurrentLanguage(TempUOM);
+      IF NOT TryFindUnitOfMeasure(TempUOM,SalesLine."Unit of Measure") THEN BEGIN
+        CreateUnitOfMeasure(SalesLine."Unit of Measure",SalesLine."Unit of Measure");
+        TempUOM.Code := SalesLine."Unit of Measure";
+      END;
+
+      IF Item.WRITEPERMISSION THEN
+        IF Item.GET(SalesLine."No.") THEN
+          IF Item."Base Unit of Measure" <> TempUOM.Code THEN BEGIN
+            Item.VALIDATE("Base Unit of Measure",TempUOM.Code);
+            Item.MODIFY
+          END;
+
+      OriginalUnitPrice := SalesLine."Unit Price"; // Changing uom resets the unit price and line discount.
+      OriginalLineDiscount := SalesLine."Line Discount %";
+      SalesLine.VALIDATE("Unit of Measure Code",TempUOM.Code);
+      IF SalesLine."Unit Price" <> OriginalUnitPrice THEN
+        SalesLine.VALIDATE("Unit Price",OriginalUnitPrice);
+      IF OriginalLineDiscount <> 0 THEN
+        SalesLine.VALIDATE("Line Discount %",OriginalLineDiscount);
+    END;
+
+    PROCEDURE CreateUnitOfMeasure@32(CodeToSet@1000 : Code[10];DescriptionToSet@1001 : Text[10]);
+    VAR
+      UOM@1002 : Record 204;
+    BEGIN
+      IF UOM.GET(CodeToSet) THEN
+        EXIT;
+
+      UOM.INIT;
+      UOM.VALIDATE(Code,CodeToSet);
+      UOM.VALIDATE(Description,DescriptionToSet);
+      UOM.INSERT(TRUE);
+    END;
+
+    [TryFunction]
+    PROCEDURE TryFindUnitOfMeasure@48(VAR TempUOM@1000 : TEMPORARY Record 204;Description@1001 : Text[10]);
+    BEGIN
+      TempUOM.SETFILTER(Description,'@' + Description);
+      TempUOM.FINDFIRST;
+    END;
+
+    PROCEDURE ValidateItemPrice@38(VAR SalesLine@1003 : Record 37);
+    VAR
+      Item@1002 : Record 27;
+      SalesHeader@1004 : Record 36;
+      GLSetup@1005 : Record 98;
+      PriceExclVAT@1001 : Decimal;
+    BEGIN
+      IF SalesLine."No." = '' THEN
+        EXIT;
+
+      IF NOT SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.") THEN
+        EXIT;
+
+      IF NOT GLSetup.GET THEN
+        EXIT;
+
+      IF Item.WRITEPERMISSION THEN
+        IF Item.GET(SalesLine."No.") THEN BEGIN
+          IF SalesHeader."Prices Including VAT" AND NOT Item."Price Includes VAT" THEN BEGIN
+            PriceExclVAT := ROUND(SalesLine."Unit Price" / (1 + (SalesLine."VAT %" / 100)),GLSetup."Unit-Amount Rounding Precision");
+            Item.VALIDATE("Unit Price",PriceExclVAT);
+            Item.MODIFY;
+            EXIT;
+          END;
+          Item.VALIDATE("Unit Price",SalesLine."Unit Price");
+          Item.MODIFY;
+        END;
+    END;
+
+    PROCEDURE ValidateVATRate@37(VAR SalesLine@1003 : Record 37);
+    VAR
+      Item@1002 : Record 27;
+    BEGIN
+      IF SalesLine."No." = '' THEN
+        EXIT;
+
+      IF Item.WRITEPERMISSION THEN
+        IF Item.GET(SalesLine."No.") THEN BEGIN
+          Item.VALIDATE("VAT Prod. Posting Group",SalesLine."VAT Prod. Posting Group");
+          Item.MODIFY;
+        END;
+    END;
+
+    PROCEDURE IsCustomerBlocked@30(CustomerNo@1000 : Code[20]) : Boolean;
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      IF Customer.GET(CustomerNo) THEN
+        EXIT(Customer.IsBlocked);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetCustomerStatus@39(Customer@1001 : Record 18;VAR BlockedStatus@1000 : Text);
+    BEGIN
+      IF Customer.IsBlocked THEN
+        BlockedStatus := Customer.FIELDCAPTION(Blocked)
+      ELSE
+        BlockedStatus := '';
+    END;
+
+    PROCEDURE IsBusinessCenterExperience@40() : Boolean;
+    VAR
+      ClientTypeManagement@1000 : Codeunit 4;
+    BEGIN
+      EXIT(ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Tablet);
     END;
 
     BEGIN

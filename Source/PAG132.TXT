@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00,INS,FN11.01,EDI,EMail,PROV;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufsrechnung;
                ENU=Posted Sales Invoice];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table112;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -22,16 +21,17 @@
            END;
 
     OnOpenPage=VAR
+                 PaymentServiceSetup@1000 : Record 1060;
                  OfficeMgt@1001 : Codeunit 1630;
                BEGIN
                  SetSecurityFilterOnRespCenter;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 INSEnabled := OPPLicenseMgt.IsINS;
-                 // gbedv OPP ------------------------------------------------- END
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
 
                  IsOfficeAddin := OfficeMgt.IsAvailable;
-                 IsFoundationEnabled := ApplicationAreaSetup.IsFoundationEnabled;
+                 IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
+
+                 ActivateFields;
+                 PaymentServiceVisible := PaymentServiceSetup.IsPaymentServiceVisible;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -69,7 +69,7 @@
                                  ENU=Statistics];
                       ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 397;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -81,7 +81,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 67;
                       RunPageLink=Document Type=CONST(Posted Invoice),
                                   No.=FIELD(No.),
@@ -98,7 +98,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Dimensions;
@@ -126,6 +126,27 @@
                                  ApprovalsMgmt.ShowPostedApprovalEntries(RECORDID);
                                END;
                                 }
+      { 1901458458;2 ;Action    ;
+                      Name=DocAttach;
+                      CaptionML=[DEU=Anhänge;
+                                 ENU=Attachments];
+                      ToolTipML=[DEU=Fügen Sie eine Datei als Anhang an. Sie können Bilder sowie Belege anhängen.;
+                                 ENU=Add a file as an attachment. You can attach images as well as documents.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Attach;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 DocumentAttachmentDetails@1000 : Page 1173;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 DocumentAttachmentDetails.OpenForRecRef(RecRef);
+                                 DocumentAttachmentDetails.RUNMODAL;
+                               END;
+                                }
       { 171     ;2   ;Separator  }
       { 35      ;2   ;Action    ;
                       Name=ChangePaymentService;
@@ -146,17 +167,6 @@
                                  PaymentServiceSetup.ChangePaymentServicePostedInvoice(Rec);
                                END;
                                 }
-      { 5157808 ;2   ;Separator  }
-      { 5157806 ;2   ;Action    ;
-                      Name=<Action5157804>;
-                      CaptionML=[DEU=Ratenzahlungsplan;
-                                 ENU=Installment Plan];
-                      RunObject=Page 5483211;
-                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
-                                  WHERE(Source Table=CONST(21));
-                      RunPageLink=Document No.=FIELD(No.);
-                      Enabled=INSEnabled;
-                      Image=Allocate }
       { 45      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;
@@ -208,33 +218,6 @@
                                 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT INVOIC;
-                                 ENU=Create OUT INVOIC];
-                      Description=FN EDI;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 Text001_L@5079201 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079200 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079202 : Codeunit 5407707;
-                               BEGIN
-                                 // Fashion...
-                                 // BEDAV BL 17.05.2016 ...
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Invoice Header",0,"No.",
-                                                 EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-
-                                 // ... BEDAV BL 17.05.2016
-                                 // ...Fashion
-                               END;
-                                }
       { 5       ;1   ;Action    ;
                       Name=SendCustom;
                       Ellipsis=Yes;
@@ -311,18 +294,6 @@
                       Image=Log;
                       OnAction=BEGIN
                                  ShowActivityLog;
-                               END;
-                                }
-      { 5079209 ;1   ;Action    ;
-                      CaptionML=[DEU=Erstelle E-Mail Batch FN;
-                                 ENU=Create E-Mail Batch FN];
-                      Image=MailAttachment;
-                      OnAction=VAR
-                                 EMailDocumentMgt_LC@5079200 : Codeunit 5079207;
-                               BEGIN
-                                 // Fashion BEDAV SF 23.03.16
-                                 CLEAR(EMailDocumentMgt_LC);
-                                 EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(DATABASE::"Sales Invoice Header",0,"No.");
                                END;
                                 }
       { 23      ;1   ;ActionGroup;
@@ -439,32 +410,6 @@
                                  CurrPage.CLOSE;
                                END;
                                 }
-      { 5079212 ;2   ;Action    ;
-                      CaptionML=[DEU=Keine Provision;
-                                 ENU=No Commission];
-                      Image=DeactivateDiscounts;
-                      OnAction=VAR
-                                 CommissionMgt_LC@73300 : Codeunit 5079326;
-                               BEGIN
-                                 // beterna MTH 07.03.17...
-                                 CLEAR(CommissionMgt_LC);
-                                 CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec,TRUE);
-                                 // ...beterna MTH 07.03.17
-                               END;
-                                }
-      { 5079211 ;2   ;Action    ;
-                      CaptionML=[DEU=Provision erlauben;
-                                 ENU=Commission allowed];
-                      Image=ActivateDiscounts;
-                      OnAction=VAR
-                                 CommissionMgt_LC@73300 : Codeunit 5079326;
-                               BEGIN
-                                 // beterna MTH 07.03.18...
-                                 CLEAR(CommissionMgt_LC);
-                                 CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec,FALSE);
-                                 // ...beterna MTH 07.03.18
-                               END;
-                                }
       { 51      ;1   ;ActionGroup;
                       CaptionML=[DEU=Rechnung;
                                  ENU=Invoice];
@@ -497,53 +442,6 @@
                                  ShowCanceledOrCorrCrMemo;
                                END;
                                 }
-      { 5079206 ;2   ;Action    ;
-                      CaptionML=[DEU=Aufträge;
-                                 ENU=Sales &Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@1117300000 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowSalesOrdersFromInvoice("No.");  // Fashion
-                               END;
-                                }
-      { 5079207 ;2   ;Action    ;
-                      CaptionML=[DEU=A&rchivierte Aufträge;
-                                 ENU=A&rchived Sales Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowArchSalesOrdersFromInvoice("No.");  // Fashion
-                               END;
-                                }
-      { 5079210 ;2   ;Action    ;
-                      CaptionML=[DEU=E-Mail Posten;
-                                 ENU=E-Mail Entries];
-                      RunObject=Page 5232566;
-                      RunPageLink=Source Type=CONST(112),
-                                  Source No.=FIELD(No.);
-                      Image=Entries }
-      { 5079204 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079205 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT INVOIC;
-                                 ENU=OUT INVOIC];
-                      Description=FN EDI;
-                      RunObject=Page 5407768;
-                      RunPageView=SORTING(Entry No.);
-                      RunPageLink=Source Type=CONST(112),
-                                  Source No.=FIELD(No.),
-                                  Source Subtype=CONST(0);
-                      Promoted=Yes;
-                      Image=List;
-                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -599,6 +497,30 @@
                 Importance=Additional;
                 Editable=FALSE }
 
+    { 67  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
+                           ENU=Specifies the city of the customer on the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to City";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 88  ;3   ;Group     ;
+                Visible=IsSellToCountyVisible;
+                GroupType=Group }
+
+    { 85  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion als Teil der Adresse an.;
+                           ENU=Specifies the state, province or county as a part of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to County";
+                Importance=Additional;
+                Editable=FALSE }
+
     { 6   ;3   ;Field     ;
                 CaptionML=[DEU=PLZ Code;
                            ENU=Post Code];
@@ -609,13 +531,13 @@
                 Importance=Additional;
                 Editable=FALSE }
 
-    { 67  ;3   ;Field     ;
-                CaptionML=[DEU=Ort;
-                           ENU=City];
-                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
-                           ENU=Specifies the city of the customer on the sales document.];
+    { 87  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ToolTipML=[DEU=Gibt das Land oder die Region der Adresse an.;
+                           ENU=Specifies the country or region of the address.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to City";
+                SourceExpr="Sell-to Country/Region Code";
                 Importance=Additional;
                 Editable=FALSE }
 
@@ -660,14 +582,6 @@
                 SourceExpr="Due Date";
                 Importance=Promoted;
                 Editable=FALSE }
-
-    { 5157803;2;Field     ;
-                SourceExpr="Installment Template Type";
-                Enabled=INSEnabled }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Installment Template";
-                Enabled=INSEnabled }
 
     { 3   ;2   ;Group     ;
                 Visible=DocExcStatusVisible;
@@ -730,7 +644,7 @@
                 AccessByPermission=TableData 5714=R;
                 ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit an, die im Verkaufsauftrag dem Benutzer, der die Rechnung erstellt hat, Ihrer Firma oder dem Debitor zugeordnet ist.;
                            ENU=Specifies the code of the responsibility center associated with the user who created the invoice, your company, or the customer in the sales invoice.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Responsibility Center";
                 Importance=Additional;
                 Editable=FALSE }
@@ -777,25 +691,18 @@
                 SourceExpr=Closed;
                 Importance=Promoted }
 
-    { 5079213;2;Field     ;
-                SourceExpr="No Commission";
-                Editable=false }
-
     { 83  ;2   ;Group     ;
                 CaptionML=[DEU=Arbeitsbeschreibung;
                            ENU=Work Description];
                 GroupType=Group }
 
     { 82  ;3   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetWorkDescription;
                 Importance=Additional;
                 Editable=FALSE;
                 MultiLine=Yes;
                 ShowCaption=No }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 54  ;1   ;Part      ;
                 Name=SalesInvLines;
@@ -852,9 +759,6 @@
                 Importance=Additional;
                 Editable=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 15  ;2   ;Group     ;
                 Visible=PaymentServiceVisible;
                 GroupType=Group }
@@ -895,14 +799,14 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
                            ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Discount %";
                 Editable=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag in dem Posten gezahlt werden muss, damit ein Skonto gewährt wird.;
                            ENU=Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pmt. Discount Date";
                 Importance=Additional;
                 Editable=FALSE }
@@ -910,7 +814,7 @@
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Lastschrift-Mandat an, das der Debitor unterschrieben hat, um Lastschriften von Zahlungen zu ermöglichen.;
                            ENU=Specifies the direct-debit mandate that the customer has signed to allow direct debit collection of payments.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Mandate ID";
                 Editable=FALSE }
 
@@ -921,9 +825,6 @@
                 SourceExpr="Location Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 53  ;1   ;Group     ;
                 CaptionML=[DEU=Lieferung und Abrechnung;
@@ -1005,6 +906,28 @@
                 SourceExpr="Ship-to Address 2";
                 Editable=FALSE }
 
+    { 38  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
+                           ENU=Specifies the city of the customer on the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ship-to City";
+                Editable=FALSE }
+
+    { 93  ;3   ;Group     ;
+                Visible=IsShipToCountyVisible;
+                GroupType=Group }
+
+    { 90  ;3   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion als Teil der Adresse an.;
+                           ENU=Specifies the state, province or county as a part of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ship-to County";
+                Editable=FALSE }
+
     { 40  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ-Code;
                            ENU=Post Code];
@@ -1014,13 +937,13 @@
                 SourceExpr="Ship-to Post Code";
                 Editable=FALSE }
 
-    { 38  ;3   ;Field     ;
-                CaptionML=[DEU=Ort;
-                           ENU=City];
-                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
-                           ENU=Specifies the city of the customer on the sales document.];
+    { 91  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ToolTipML=[DEU=Gibt das Land oder die Region der Adresse an.;
+                           ENU=Specifies the country or region of the address.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to City";
+                SourceExpr="Ship-to Country/Region Code";
                 Editable=FALSE }
 
     { 36  ;3   ;Field     ;
@@ -1067,6 +990,30 @@
                 Importance=Additional;
                 Editable=FALSE }
 
+    { 24  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
+                           ENU=Specifies the city of the customer on the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bill-to City";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 95  ;3   ;Group     ;
+                Visible=IsBillToCountyVisible;
+                GroupType=Group }
+
+    { 97  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ToolTipML=[DEU=Gibt Bundesland, Provinz oder Bundesregion als Teil der Adresse an.;
+                           ENU=Specifies the state, province or county as a part of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bill-to County";
+                Importance=Additional;
+                Editable=FALSE }
+
     { 78  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ Code;
                            ENU=Post Code];
@@ -1077,13 +1024,13 @@
                 Importance=Additional;
                 Editable=FALSE }
 
-    { 24  ;3   ;Field     ;
-                CaptionML=[DEU=Ort;
-                           ENU=City];
-                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
-                           ENU=Specifies the city of the customer on the sales document.];
+    { 99  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ToolTipML=[DEU=Gibt das Land oder die Region der Adresse an.;
+                           ENU=Specifies the country or region of the address.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Bill-to City";
+                SourceExpr="Bill-to Country/Region Code";
                 Importance=Additional;
                 Editable=FALSE }
 
@@ -1113,44 +1060,54 @@
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Rechnung Teil eines EU-Dreiecksgeschäfts war.;
                            ENU=Specifies whether the invoice was part of an EU 3-party trade transaction.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="EU 3-Party Trade";
                 Editable=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Verfahren an, das in der Rechnung angegeben wurde.;
                            ENU=Specifies the transaction specification that was used in the invoice.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Transaction Specification";
                 Editable=FALSE }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verkehrszweig des Verkaufskopfs an, von dem aus diese Zeile gebucht wurde.;
                            ENU=Specifies the transport method of the sales header that this line was posted from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Transport Method";
                 Editable=FALSE }
 
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einladehafen, über den Sie die Artikel aus Ihrem Land/Ihrer Region ausliefern, für Intrastat-Berichte an.;
                            ENU=Specifies the point of exit through which you ship the items out of your country/region, for reporting to Intrastat.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Exit Point";
                 Editable=FALSE }
 
     { 75  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gebietscode an, der in der Rechnung verwendet wird.;
                            ENU=Specifies the area code used in the invoice.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Area;
                 Editable=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
+    { 1901275107;1;Part   ;
+                Name=Attached Documents;
+                CaptionML=[DEU=Anhänge;
+                           ENU=Attachments];
+                ApplicationArea=#All;
+                SubPageLink=Table ID=CONST(112),
+                            No.=FIELD(No.);
+                PagePartID=Page1174;
+                PartType=Page }
+
     { 11  ;1   ;Part      ;
                 Name=IncomingDocAttachFactBox;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page193;
                 Visible=FALSE;
                 PartType=Page;
@@ -1169,9 +1126,10 @@
   CODE
   {
     VAR
-      ApplicationAreaSetup@1010 : Record 9178;
       SalesInvHeader@1000 : Record 112;
+      ApplicationAreaMgmtFacade@1010 : Codeunit 9179;
       CRMIntegrationManagement@1012 : Codeunit 5330;
+      FormatAddress@1016 : Codeunit 365;
       ChangeExchangeRate@1001 : Page 511;
       HasIncomingDocument@1002 : Boolean;
       DocExchStatusStyle@1003 : Text;
@@ -1181,36 +1139,26 @@
       PaymentServiceEnabled@1008 : Boolean;
       DocExcStatusVisible@1006 : Boolean;
       IsOfficeAddin@1009 : Boolean;
-      SalesInvoiceHeaderExtended_GT@5079200 : Record 5232542;
       IsFoundationEnabled@1011 : Boolean;
-      "+++OPplus+++"@5157802 : Integer;
-      OPPLicenseMgt@5157803 : Codeunit 5158000;
-      INSEnabled@5157807 : Boolean INDATASET;
+      IsBillToCountyVisible@1015 : Boolean;
+      IsSellToCountyVisible@1014 : Boolean;
+      IsShipToCountyVisible@1013 : Boolean;
+
+    LOCAL PROCEDURE ActivateFields@11();
+    BEGIN
+      IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+      IsSellToCountyVisible := FormatAddress.UseCounty("Sell-to Country/Region Code");
+      IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+    END;
 
     LOCAL PROCEDURE UpdatePaymentService@7();
     VAR
       PaymentServiceSetup@1000 : Record 1060;
     BEGIN
-      PaymentServiceVisible := PaymentServiceSetup.IsPaymentServiceVisible;
       PaymentServiceEnabled := PaymentServiceSetup.CanChangePaymentService(Rec);
     END;
 
     BEGIN
-    {
-      Fashion EDI,EMail
-
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-      BEDAV SF 23.03.16 E-Mail --> Manuellen Posten erzeugen
-      BEDAV BL 17.05.2016 - OUT INVOIC Aktionen beabeitet
-      beterna USC 05.05.2017 - SalesInvoiceHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16       OPplus Installments
-      -----------------------------------------------------
-      beterna MTH 07.03.18 Provision für Beleg schaltbar
-    }
     END.
   }
 }

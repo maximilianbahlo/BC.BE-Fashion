@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Mitarbeiter - Qualifikationen;
-               ENU=Employee - Qualifications];
+               ENU=Employee Qualifications];
+    ApplicationArea=#Advanced;
     OnPreReport=BEGIN
                   EmployeeQualificationFilter := "Employee Qualification".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

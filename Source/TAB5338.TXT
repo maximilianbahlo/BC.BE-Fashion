@@ -2,12 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    OnDelete=VAR
+               IntegrationSynchJobErrors@1000 : Record 5339;
+             BEGIN
+               IntegrationSynchJobErrors.SETRANGE("Integration Synch. Job ID",ID);
+               IntegrationSynchJobErrors.DELETEALL;
+             END;
+
     CaptionML=[DEU=Integrationssynchronisierungsauftrag;
                ENU=Integration Synch. Job];
   }
@@ -62,32 +69,35 @@
     [External]
     PROCEDURE DeleteEntries@2(DaysOld@1000 : Integer);
     VAR
-      IntegrationSynchJobErrors@1001 : Record 5339;
+      IntegrationSynchJob@1002 : Record 5338;
     BEGIN
       IF NOT CONFIRM(STRSUBSTNO(DeleteEntriesQst,TABLECAPTION)) THEN
         EXIT;
-      IntegrationSynchJobErrors.DeleteEntries(DaysOld);
-      SETFILTER("Finish Date/Time",'<=%1',CREATEDATETIME(TODAY - DaysOld,TIME));
-      DELETEALL;
-      SETRANGE("Finish Date/Time");
+      IntegrationSynchJob.COPY(Rec);
+      IntegrationSynchJob.SETFILTER("Finish Date/Time",'<=%1',CREATEDATETIME(TODAY - DaysOld,TIME));
+      IntegrationSynchJob.SETRANGE(Failed,0);
+      IntegrationSynchJob.DELETEALL;
+
+      IntegrationSynchJob.SETRANGE(Failed);
+      IF IntegrationSynchJob.FINDSET THEN
+        REPEAT
+          IF IntegrationSynchJob.CanBeRemoved THEN
+            IntegrationSynchJob.DELETE(TRUE);
+        UNTIL IntegrationSynchJob.NEXT = 0;
     END;
 
     [External]
-    PROCEDURE GetErrorForRecordID@1(RecID@1000 : RecordID) : Text;
+    PROCEDURE GetErrorForRecordID@1(RecID@1000 : RecordID;VAR IntegrationSynchJobErrors@1001 : Record 5339) : Boolean;
     VAR
-      IntegrationSynchJobErrors@1001 : Record 5339;
+      CRMIntegrationManagement@1002 : Codeunit 5330;
     BEGIN
       IF NOT ISNULLGUID(ID) THEN
         IntegrationSynchJobErrors.SETRANGE("Integration Synch. Job ID",ID);
-      CASE "Synch. Direction" OF
-        "Synch. Direction"::ToIntegrationTable:
-          IntegrationSynchJobErrors.SETRANGE("Source Record ID",RecID);
-        "Synch. Direction"::FromIntegrationTable:
-          IntegrationSynchJobErrors.SETRANGE("Destination Record ID",RecID);
-      END;
-      IF IntegrationSynchJobErrors.FINDLAST THEN
-        EXIT(IntegrationSynchJobErrors.Message);
-      EXIT('');
+      IF CRMIntegrationManagement.IsCRMTable(RecID.TABLENO) XOR ("Synch. Direction" = "Synch. Direction"::FromIntegrationTable) THEN
+        IntegrationSynchJobErrors.SETRANGE("Destination Record ID",RecID)
+      ELSE
+        IntegrationSynchJobErrors.SETRANGE("Source Record ID",RecID);
+      EXIT(IntegrationSynchJobErrors.FINDLAST);
     END;
 
     [External]
@@ -107,6 +117,17 @@
         CALCSUMS(Inserted,Modified,Deleted,Failed);
         EXIT(Inserted + Modified + Deleted + Failed = 0);
       END;
+    END;
+
+    [External]
+    PROCEDURE CanBeRemoved@7() AllowRemoval : Boolean;
+    BEGIN
+      OnCanBeRemoved(Rec,AllowRemoval);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCanBeRemoved@8(IntegrationSynchJob@1001 : Record 5338;VAR AllowRemoval@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

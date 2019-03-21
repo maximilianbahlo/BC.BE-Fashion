@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,6 @@
       InsertProgramFailedMsg@1002 : TextConst '@@@=%1 is the name of an executable to which we send data, such as Excel, Word or Mail. %2 is the detailed error received from the server when attempting to register this program in the database. %3 - product name;DEU=Das Programm "%1" wurde im Fenster "Zielprogramme" aufgrund des folgenden Fehlers nicht registriert: "%2". %3 kann erst nach erfolgreicher Registrierung Daten an "%1" senden.;ENU=Program ''%1'' has not been successfully registered in the Send-To Programs window due to the following error: ''%2''. %3 cannot send data to ''%1'' until it has been successfully registered.';
       InsertStyleSheetFailedMsg@1004 : TextConst '@@@=%1 is a file name of a default or custom stylesheet, such as ''myStyleSheet.xslt''. %2 is the detailed error received from the server whilst importing the stylesheet data to the database.;DEU=Die Formatvorlage "%1" kann aufgrund des folgenden Fehlers nicht importiert werden: "%2". Sie können erst Daten senden, die auf "%1" basieren, wenn die Formatvorlage in das Fenster "Formatvorlagen verwalten" importiert wurden.;ENU=Cannot import the ''%1'' style sheet due to the following error: ''%2''. You cannot send data that is based on ''%1'' until the style sheet has been successfully imported in the Manage Style Sheets window.';
 
-    [Internal]
     PROCEDURE InsertStyleSheets@16();
     VAR
       WordID@1003 : Text[38];
@@ -96,7 +95,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ExportStylesheet@2(VAR Stylesheet@1000 : Record 2000000066);
     VAR
       TempBlob@1003 : Record 99008535;

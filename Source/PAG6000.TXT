@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Einsatzplanung;
                ENU=Dispatch Board];
+    ApplicationArea=#Service;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -18,6 +19,7 @@
     SourceTableView=SORTING(Status,Response Date,Response Time,Priority);
     DataCaptionFields=Status;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  IF UserMgt.GetServiceFilter <> '' THEN BEGIN
                    FILTERGROUP(2);

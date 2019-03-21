@@ -2,23 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Meine Einstellungen;
                ENU=My Settings];
+    ApplicationArea=#All;
     PageType=StandardDialog;
+    UsageCategory=Documents;
     OnInit=BEGIN
              NotRunningOnSaaS := NOT PermissionManager.SoftwareAsAService;
              IsNotOnMobile := ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone;
+             ShowRoleCenterOverviewEnabledField := FALSE;
            END;
 
     OnOpenPage=VAR
                  UserPersonalization@1000 : Record 2000000073;
                  RoleCenterNotificationMgt@1001 : Codeunit 1430;
+                 RolecenterSelectorMgt@1002 : Codeunit 1485;
                BEGIN
                  WITH UserPersonalization DO BEGIN
                    GET(USERSECURITYID);
@@ -43,6 +47,7 @@
                    RoleCenterNotificationMgt.EnableEvaluationNotification;
                    COMMIT;
                  END;
+                 RoleCenterOverviewEnabled := RolecenterSelectorMgt.GetShowStateFromUserPreference(USERID);
                END;
 
     OnQueryClosePage=VAR
@@ -75,8 +80,10 @@
                                sessionSetting.PROFILESYSTEMSCOPE := ProfileScope = ProfileScope::System;
                              END;
 
-                             IF "Language ID" <> LanguageID THEN
+                             IF "Language ID" <> LanguageID THEN BEGIN
+                               OnBeforeLanguageChange("Language ID",LanguageID);
                                sessionSetting.LANGUAGEID := LanguageID;
+                             END;
 
                              IF "Locale ID" <> LocaleID THEN
                                sessionSetting.LOCALEID := LocaleID;
@@ -87,7 +94,7 @@
                          END;
 
                          IF WasEvaluation AND IsTrial THEN
-                           MESSAGE(TrialStartMsg);
+                           MESSAGE(STRSUBSTNO(TrialStartMsg,PRODUCTNAME.MARKETING));
 
                          OnQueryClosePageEvent(LanguageID,LocaleID,TimeZoneID,VarCompany,ProfileID);
 
@@ -117,16 +124,27 @@
                 Importance=Promoted;
                 Editable=FALSE;
                 OnAssistEdit=VAR
-                               Profile@1001 : Record 2000000178;
+                               AllProfile@1001 : Record 2000000178;
+                               RolecenterSelectorMgt@1002 : Codeunit 1485;
+                               RoleCenterOverview@1003 : Page 1486;
                                UserPersonalizationCard@1000 : Page 9172;
                              BEGIN
-                               IF PAGE.RUNMODAL(PAGE::"Available Role Centers",Profile) = ACTION::LookupOK THEN BEGIN
-                                 ProfileID := Profile."Profile ID";
-                                 ProfileAppID := Profile."App ID";
-                                 ProfileScope := Profile.Scope;
+                               IF RolecenterSelectorMgt.IsRolecenterSelectorEnabled(USERID) THEN BEGIN
+                                 RoleCenterOverview.SetSelectedProfile(ProfileScope,ProfileAppID,ProfileID);
+                                 RoleCenterOverview.DelaySessionUpdateRequest;
+                                 IF RoleCenterOverview.RUNMODAL = ACTION::OK THEN
+                                   RoleCenterOverview.GetSelectedProfile(ProfileScope,ProfileAppID,ProfileID);
+                               END ELSE BEGIN
+                                 IF AllProfile.GET(ProfileScope,ProfileAppID,ProfileID) THEN;
+                                 IF PAGE.RUNMODAL(PAGE::"Available Role Centers",AllProfile) = ACTION::LookupOK THEN BEGIN
+                                   ProfileID := AllProfile."Profile ID";
+                                   ProfileAppID := AllProfile."App ID";
+                                   ProfileScope := AllProfile.Scope;
+                                 END;
                                END;
+
                                OnUserRoleCenterChange(ProfileID);
-                               UserPersonalizationCard.SetExperienceToSuite(ProfileID);
+                               UserPersonalizationCard.SetExperienceToEssential(ProfileID);
                              END;
                               }
 
@@ -156,7 +174,7 @@
                                  OnCompanyChange(SelectedCompany.Name,IsSetupInProgress);
                                  IF IsSetupInProgress THEN BEGIN
                                    VarCompany := COMPANYNAME;
-                                   MESSAGE(STRSUBSTNO(CompanySetUpInProgressMsg,SelectedCompany.Name));
+                                   MESSAGE(STRSUBSTNO(CompanySetUpInProgressMsg,SelectedCompany.Name,PRODUCTNAME.SHORT));
                                  END ELSE
                                    VarCompany := SelectedCompany.Name;
                                  SetCompanyDisplayName;
@@ -173,6 +191,9 @@
                 ApplicationArea=#All;
                 SourceExpr=NewWorkdate;
                 OnValidate=BEGIN
+                             IF NewWorkdate <> WORKDATE THEN
+                               OnBeforeWorkdateChange(WORKDATE,NewWorkdate);
+
                              WORKDATE := NewWorkdate;
                            END;
                             }
@@ -191,6 +212,23 @@
                              BEGIN
                                IF PermissionManager.SoftwareAsAService THEN
                                  LanguageManagement.LookupWindowsLocale(LocaleID);
+                             END;
+                              }
+
+    { 8   ;2   ;Field     ;
+                Name=Language2;
+                CaptionML=[DEU=Sprache;
+                           ENU=Language];
+                ToolTipML=[DEU=Gibt die Anzeigesprache auf allen Geräten an. Sie müssen sich abmelden und wieder anmelden, damit die Änderung wirksam wird.;
+                           ENU=Specifies the display language, on all devices. You must sign out and then sign in again for the change to take effect.];
+                ApplicationArea=#All;
+                SourceExpr=GetLanguage;
+                Importance=Promoted;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               LanguageManagement@1001 : Codeunit 43;
+                             BEGIN
+                               LanguageManagement.LookupApplicationLanguage(LanguageID);
                              END;
                               }
 
@@ -253,6 +291,19 @@
                              END;
                               }
 
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Aktiviert die Rollencenter-Übersicht;
+                           ENU=Enable Role Center Overview];
+                ApplicationArea=#All;
+                SourceExpr=RoleCenterOverviewEnabled;
+                Visible=IsNotOnMobile AND ShowRoleCenterOverviewEnabledField;
+                OnValidate=VAR
+                             RolecenterSelectorMgt@1000 : Codeunit 1485;
+                           BEGIN
+                             RolecenterSelectorMgt.SetShowStateFromUserPreference(USERID,RoleCenterOverviewEnabled);
+                           END;
+                            }
+
     { 11  ;2   ;Field     ;
                 ApplicationArea=#All;
                 SourceExpr=MyNotificationsLbl;
@@ -262,6 +313,15 @@
                               PAGE.RUNMODAL(PAGE::"My Notifications");
                             END;
                              }
+
+    { 12  ;2   ;Field     ;
+                Name=LastLoginInfo;
+                CaptionML=[DEU=LastLoginInfo;
+                           ENU=LastLoginInfo];
+                ApplicationArea=#All;
+                SourceExpr=GetLastLoginInfo;
+                Editable=FALSE;
+                ShowCaption=No }
 
   }
   CODE
@@ -281,9 +341,12 @@
       CompanyDisplayName@1010 : Text[250];
       ProfileAppID@1011 : GUID;
       ProfileScope@1014 : 'System,Tenant';
-      CompanySetUpInProgressMsg@1015 : TextConst '@@@=%1 - a company name;DEU=Unternehmen %1 wurde gerade erst erstellt. Wir richten es noch ein.\Dies könnte bis zu 10 Minuten dauern. Warten Sie bitte kurz ab, bevor Sie Dynamics NAV verwenden.;ENU=Company %1 was just created, and we are still setting it up for you.\This may take up to 10 minutes, so take a short break before you begin to use Dynamics NAV.';
-      TrialStartMsg@1004 : TextConst 'DEU=Danke, dass Sie Dynamics NAV kennenlernen möchten!\\Ihre Sitzung wird neu gestartet, um die neuen Einstellungen zu aktivieren.;ENU=We''re glad you''ve chosen to explore Dynamics NAV!\\Your session will restart to activate the new settings.';
+      CompanySetUpInProgressMsg@1015 : TextConst '@@@=%1 - a company name,%2 - our product name;DEU=Unternehmen %1 wurde gerade erst erstellt. Wir richten es noch ein.\Dies könnte bis zu 10 Minuten dauern. Warten Sie bitte kurz ab, bevor Sie %2 verwenden.;ENU=Company %1 was just created, and we are still setting it up for you.\This may take up to 10 minutes, so take a short break before you begin to use %2.';
+      TrialStartMsg@1004 : TextConst '@@@=%1 - our product name;DEU=Danke, dass Sie %1 kennenlernen möchten!\\Ihre Sitzung wird neu gestartet, um die neuen Einstellungen zu aktivieren.;ENU=We''re glad you''ve chosen to explore %1!\\Your session will restart to activate the new settings.';
       IsCompanyChanged@1009 : Boolean;
+      RoleCenterOverviewEnabled@1017 : Boolean INDATASET;
+      ShowRoleCenterOverviewEnabledField@1018 : Boolean;
+      MyLastLoginLbl@1019 : TextConst '@@@=%1 - a date time object;DEU=Ihre letzte Anmeldung erfolgte am %1.;ENU=Your last sign in was on %1.';
 
     LOCAL PROCEDURE GetLanguage@20() : Text;
     BEGIN
@@ -324,6 +387,18 @@
       EXIT(Profile.Description);
     END;
 
+    LOCAL PROCEDURE GetLastLoginInfo@10() : Text;
+    VAR
+      UserLogin@1000 : Record 9008;
+      LastLoginDateTime@1001 : DateTime;
+    BEGIN
+      LastLoginDateTime := UserLogin.GetLastLoginDateTime;
+      IF LastLoginDateTime <> 0DT THEN
+        EXIT(STRSUBSTNO(MyLastLoginLbl,UserLogin.GetLastLoginDateTime));
+
+      EXIT('');
+    END;
+
     LOCAL PROCEDURE GetLicenseState@6() : Integer;
     VAR
       TenantLicenseState@1000 : Record 2000000189;
@@ -348,13 +423,11 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnCompanyChange@3(NewCompanyName@1000 : Text;VAR IsSetupInProgress@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnUserRoleCenterChange@4(NewRoleCenter@1000 : Code[30]);
     BEGIN
     END;
@@ -371,6 +444,16 @@
     BEGIN
       IF SelectedCompany.GET(VarCompany) THEN
         CompanyDisplayName := AllowedCompanies.GetCompanyDisplayNameDefaulted(SelectedCompany)
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLanguageChange@9(OldLanguageId@1000 : Integer;NewLanguageId@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWorkdateChange@14(OldWorkdate@1000 : Date;NewWorkdate@1001 : Date);
+    BEGIN
     END;
 
     BEGIN

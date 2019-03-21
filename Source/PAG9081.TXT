@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
                            ENU=Quotes];
                 ToolTipML=[DEU=Gibt an, wie viele Angebote für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many quotes have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bill-To No. of Quotes";
                 DrillDownPageID=Sales Quotes }
 
@@ -70,7 +70,7 @@
                            ENU=Blanket Orders];
                 ToolTipML=[DEU=Gibt an, wie viele Rahmenaufträge für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many blanket orders have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bill-To No. of Blanket Orders";
                 DrillDownPageID=Blanket Sales Orders }
 
@@ -97,7 +97,7 @@
                            ENU=Return Orders];
                 ToolTipML=[DEU=Gibt an, wie viele Reklamationen für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many return orders have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-To No. of Return Orders";
                 DrillDownPageID=Sales Return Order List }
 
@@ -133,7 +133,7 @@
                            ENU=Pstd. Return Receipts];
                 ToolTipML=[DEU=Gibt an, wie viele gebuchte Rücksendungen für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many posted return receipts have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-To No. of Pstd. Return R.";
                 DrillDownPageID=Posted Return Receipts }
 
@@ -156,7 +156,7 @@
                            ENU=Quotes];
                 ToolTipML=[DEU=Gibt an, wie viele Angebote für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many quotes have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bill-To No. of Quotes";
                 DrillDownPageID=Sales Quotes }
 
@@ -166,7 +166,7 @@
                            ENU=Blanket Orders];
                 ToolTipML=[DEU=Gibt an, wie viele Rahmenaufträge für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many blanket orders have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Bill-To No. of Blanket Orders";
                 DrillDownPageID=Blanket Sales Orders }
 
@@ -196,7 +196,7 @@
                            ENU=Return Orders];
                 ToolTipML=[DEU=Gibt an, wie viele Reklamationen für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many return orders have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-To No. of Return Orders";
                 DrillDownPageID=Sales Return Order List }
 
@@ -236,7 +236,7 @@
                            ENU=Pstd. Return Receipts];
                 ToolTipML=[DEU=Gibt an, wie viele gebuchte Rücksendungen für den Debitor registriert wurden, wenn der Debitor als Rechnungsempfänger auftritt.;
                            ENU=Specifies how many posted return receipts have been registered for the customer when the customer acts as the bill-to customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-To No. of Pstd. Return R.";
                 DrillDownPageID=Posted Return Receipts }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN11.00,IC;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
               ERROR(NothingToPostErr);
 
             SalesHeader.COPY(Rec);
-            Code(SalesHeader);
+            Code(SalesHeader,FALSE);
             Rec := SalesHeader;
           END;
 
@@ -30,21 +30,36 @@
       ReceiveInvoiceQst@1002 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Receive,&Invoice,Receive &and Invoice';
       NothingToPostErr@1006 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
 
-    LOCAL PROCEDURE Code@1(VAR SalesHeader@1001 : Record 36);
+    PROCEDURE PostAndSend@10(VAR SalesHeader@1000 : Record 36);
+    VAR
+      SalesHeaderToPost@1001 : Record 36;
+    BEGIN
+      SalesHeaderToPost.COPY(SalesHeader);
+      Code(SalesHeaderToPost,TRUE);
+      SalesHeader := SalesHeaderToPost;
+    END;
+
+    LOCAL PROCEDURE Code@1(VAR SalesHeader@1001 : Record 36;PostAndSend@1005 : Boolean);
     VAR
       SalesSetup@1002 : Record 311;
       SalesPostViaJobQueue@1000 : Codeunit 88;
       HideDialog@1003 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
       HideDialog := FALSE;
+      IsHandled := FALSE;
+      OnBeforeConfirmSalesPost(SalesHeader,HideDialog,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
-      OnBeforeConfirmSalesPost(SalesHeader,HideDialog);
       IF NOT HideDialog THEN
         IF NOT ConfirmPost(SalesHeader) THEN
           EXIT;
 
+      OnAfterConfirmPost(SalesHeader);
+
       SalesSetup.GET;
-      IF SalesSetup."Post with Job Queue" THEN
+      IF SalesSetup."Post with Job Queue" AND NOT PostAndSend THEN
         SalesPostViaJobQueue.EnqueueSalesDoc(SalesHeader)
       ELSE
         CODEUNIT.RUN(CODEUNIT::"Sales-Post",SalesHeader);
@@ -55,41 +70,24 @@
     LOCAL PROCEDURE ConfirmPost@4(VAR SalesHeader@1000 : Record 36) : Boolean;
     VAR
       Selection@1001 : Integer;
-      Text001_L@5079200 : TextConst 'DEU=Möchten Sie die Umlagerung von %1 an %2 buchen?;ENU=Post Transfer from %1 to %2?';
     BEGIN
       WITH SalesHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
-              // Fashion...
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Location Code","Transfer Cust. Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-                // ...Fashion
-                Selection := STRMENU(ShipInvoiceQst,3);
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-              END;  // Fashion
+              Selection := STRMENU(ShipInvoiceQst,3);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+              IF Selection = 0 THEN
+                EXIT(FALSE);
             END;
           "Document Type"::"Return Order":
             BEGIN
-              // Fashion...
-              TESTFIELD("IC Source Company",'');  // IC
-
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Transfer Cust. Location Code","Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-                // ...Fashion
-                Selection := STRMENU(ReceiveInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Receive := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;  // Fashion
+              Selection := STRMENU(ReceiveInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Receive := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
             END
           ELSE
             IF NOT CONFIRM(PostConfirmQst,FALSE,FORMAT("Document Type")) THEN
@@ -100,7 +98,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE Preview@2(VAR SalesHeader@1000 : Record 36);
     VAR
       SalesPostYesNo@1001 : Codeunit 81;
@@ -112,6 +109,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterPost@6(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConfirmPost@7(SalesHeader@1000 : Record 36);
     BEGIN
     END;
 
@@ -132,14 +134,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmSalesPost@5(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmSalesPost@5(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      BE-Fashion
-    }
     END.
   }
 }

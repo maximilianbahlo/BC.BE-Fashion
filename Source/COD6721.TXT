@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,12 +14,17 @@
   }
   CODE
   {
+    VAR
+      ConfirmSyncQst@1001 : TextConst '@@@=%1 - The name of the service or customer. %2 - short product name;DEU=%1 ist nicht in %2 vorhanden. Möchten Sie die Bookings-Debitoren und -Services jetzt synchronisieren?;ENU=%1 does not exist in %2. Would you like to synchronize your Bookings customers and services now?';
+      NoCustomerFoundErr@1002 : TextConst '@@@=%1 - Short product name;DEU=Der Debitor wurde in %1 nicht gefunden.;ENU=Could not find the customer in %1.';
 
+    [External]
     PROCEDURE GetAppointmentConnectionName@11() : Text;
     BEGIN
       EXIT('BOOKINGAPPOINTMENTS');
     END;
 
+    [External]
     PROCEDURE GetBookingItems@1(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
     VAR
       BookingItem@1001 : Record 6707;
@@ -47,16 +52,19 @@
         UNTIL BookingItem.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetBookingMailboxes@2(VAR TempBookingMailbox@1000 : TEMPORARY Record 6704);
     BEGIN
       OnGetBookingMailboxes(TempBookingMailbox);
     END;
 
+    [External]
     PROCEDURE GetBookingServiceForBooking@10(VAR TempBookingItem@1000 : TEMPORARY Record 6707;VAR TempBookingService@1001 : TEMPORARY Record 6703);
     BEGIN
       OnGetBookingServiceForBooking(TempBookingItem,TempBookingService);
     END;
 
+    [External]
     PROCEDURE InvoiceBookingItems@3();
     VAR
       TempBookingItem@1000 : TEMPORARY Record 6707;
@@ -65,16 +73,19 @@
       PAGE.RUN(PAGE::"Booking Items",TempBookingItem);
     END;
 
+    [External]
     PROCEDURE RegisterAppointmentConnection@15();
     BEGIN
       OnRegisterAppointmentConnection;
     END;
 
+    [External]
     PROCEDURE SetBookingItemInvoiced@9(InvoicedBookingItem@1001 : Record 1638);
     BEGIN
       OnSetBookingItemInvoiced(InvoicedBookingItem);
     END;
 
+    [External]
     PROCEDURE Synchronize@8(VAR BookingItem@1000 : Record 6707);
     BEGIN
       OnSynchronize(BookingItem);
@@ -106,6 +117,93 @@
         EXIT(FALSE);
 
       EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeader@25(VAR SalesHeader@1000 : Record 36;VAR BookingItem@1001 : Record 6707);
+    VAR
+      Customer@1002 : Record 18;
+      BookingManager@1003 : Codeunit 6721;
+    BEGIN
+      IF NOT Customer.FindByEmail(Customer,BookingItem."Customer Email") THEN BEGIN
+        IF CONFIRM(ConfirmSyncQst,TRUE,BookingItem."Customer Name",PRODUCTNAME.SHORT) THEN
+          BookingManager.Synchronize(BookingItem);
+        IF NOT Customer.FindByEmail(Customer,BookingItem."Customer Email") THEN
+          ERROR(NoCustomerFoundErr,PRODUCTNAME.SHORT);
+      END;
+
+      SalesHeader.INIT;
+      SalesHeader.VALIDATE("Document Type",SalesHeader."Document Type"::Invoice);
+      SalesHeader.VALIDATE("Sell-to Customer No.",Customer."No.");
+      SalesHeader.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesLine@24(VAR SalesHeader@1004 : Record 36;VAR BookingItem@1000 : Record 6707);
+    VAR
+      InvoicedBookingItem@1001 : Record 1638;
+      SalesLine@1003 : Record 37;
+      BookingServiceMapping@1009 : Record 6706;
+      BookingManager@1008 : Codeunit 6721;
+      LineNo@1002 : Integer;
+    BEGIN
+      IF NOT BookingServiceMapping.GET(BookingItem."Service ID") THEN BEGIN
+        IF CONFIRM(ConfirmSyncQst,TRUE,BookingItem."Service Name",PRODUCTNAME.SHORT) THEN
+          BookingManager.Synchronize(BookingItem);
+        BookingServiceMapping.GET(BookingItem."Service ID");
+      END;
+
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      IF SalesLine.FINDLAST THEN
+        LineNo := SalesLine."Line No." + 10000
+      ELSE
+        LineNo := 10000;
+      CLEAR(SalesLine);
+
+      InvoicedBookingItem.INIT;
+      InvoicedBookingItem."Booking Item ID" := BookingItem.Id;
+      InvoicedBookingItem."Document No." := SalesHeader."No.";
+      InvoicedBookingItem.INSERT(TRUE);
+
+      SalesLine.INIT;
+      SalesLine.VALIDATE("Document Type",SalesHeader."Document Type"::Invoice);
+      SalesLine.VALIDATE("Document No.",SalesHeader."No.");
+      SalesLine.VALIDATE("Line No.",LineNo);
+      SalesLine.VALIDATE("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
+      SalesLine.VALIDATE(Type,SalesLine.Type::Item);
+      SalesLine.VALIDATE("No.",BookingServiceMapping."Item No.");
+      SalesLine.VALIDATE(Quantity,(BookingItem.GetEndDate - BookingItem.GetStartDate) / 3600000);
+      SalesLine.VALIDATE("Unit Price",BookingItem.Price);
+      SalesLine.VALIDATE(Description,STRSUBSTNO('%1 - %2',BookingItem."Service Name",DT2DATE(BookingItem.GetStartDate)));
+      IF NOT SalesLine.INSERT(TRUE) THEN BEGIN
+        InvoicedBookingItem.DELETE;
+        ERROR(GETLASTERRORTEXT);
+      END;
+    END;
+
+    [External]
+    PROCEDURE InvoiceItemsForCustomer@26(VAR BookingItemSource@1004 : Record 6707;VAR TempBookingItem@1000 : TEMPORARY Record 6707;VAR SalesHeader@1002 : Record 36) InvoiceCreated : Boolean;
+    VAR
+      NewTempBookingItem@1003 : TEMPORARY Record 6707;
+      InvoicedBookingItem@1001 : Record 1638;
+    BEGIN
+      NewTempBookingItem.COPY(TempBookingItem,TRUE);
+      IF NOT InvoicedBookingItem.GET(TempBookingItem.Id) THEN BEGIN
+        NewTempBookingItem.SETRANGE("Customer Email",TempBookingItem."Customer Email");
+        NewTempBookingItem.SETRANGE("Invoice Status",NewTempBookingItem."Invoice Status"::draft);
+        NewTempBookingItem.SETFILTER("Invoice No.",'=''''');
+        IF NewTempBookingItem.FINDSET THEN BEGIN
+          CLEAR(SalesHeader);
+          CreateSalesHeader(SalesHeader,NewTempBookingItem);
+          REPEAT
+            IF NOT InvoicedBookingItem.GET(NewTempBookingItem.Id) THEN
+              CreateSalesLine(SalesHeader,NewTempBookingItem);
+            BookingItemSource.GET(NewTempBookingItem.Id);
+            BookingItemSource.DELETE;
+          UNTIL NewTempBookingItem.NEXT = 0;
+          InvoiceCreated := TRUE;
+        END;
+      END;
     END;
 
     [EventSubscriber(Table,36,OnAfterModifyEvent)]

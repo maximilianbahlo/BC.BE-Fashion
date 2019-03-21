@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
       WhseType@1002 : 'Inbound,Outbound';
       OldWhseType@1001 : 'Inbound,Outbound';
     BEGIN
+      OnBeforeRelease(PurchHeader);
+
       WITH PurchHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
@@ -44,6 +46,7 @@
         PurchLine.SETRANGE("Drop Shipment",FALSE);
         PurchLine.SETRANGE("Job No.",'');
         PurchLine.SETRANGE("Work Center No.",'');
+        OnAfterReleaseSetFilters(PurchLine,PurchHeader);
         IF PurchLine.FIND('-') THEN BEGIN
           First := TRUE;
           REPEAT
@@ -65,11 +68,15 @@
         IF NOT WhseRqst.ISEMPTY THEN
           WhseRqst.DELETEALL(TRUE);
       END;
+
+      OnAfterRelease(PurchHeader);
     END;
 
     [External]
     PROCEDURE Reopen@2(PurchHeader@1000 : Record 38);
     BEGIN
+      OnBeforeReopen(PurchHeader);
+
       WITH PurchHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
@@ -82,6 +89,8 @@
         IF NOT WhseRqst.ISEMPTY THEN
           WhseRqst.MODIFYALL("Document Status",WhseRqst."Document Status"::Open);
       END;
+
+      OnAfterReopen(PurchHeader);
     END;
 
     LOCAL PROCEDURE CreateWhseRqst@3(VAR PurchHeader@1000 : Record 38;VAR PurchLine@1003 : Record 39;WhseType@1002 : 'Inbound,Outbound');
@@ -111,9 +120,6 @@
         WhseRqst."Destination Type" := WhseRqst."Destination Type"::Vendor;
         WhseRqst."Destination No." := PurchHeader."Buy-from Vendor No.";
         WhseRqst."External Document No." := PurchHeader."Vendor Shipment No.";
-
-        WhseRqst."Currency Code" := PurchHeader."Currency Code";   // Fashion
-
         IF WhseType = WhseType::Inbound THEN
           WhseRqst."Expected Receipt Date" := PurchHeader."Expected Receipt Date"
         ELSE
@@ -142,6 +148,31 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateWhseRequest@5(VAR WhseRqst@1000 : Record 5765;PurchHeader@1001 : Record 38;PurchLine@1002 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRelease@6(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReleaseSetFilters@8(VAR PurchaseLine@1000 : Record 39;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReopen@7(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRelease@9(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReopen@10(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,56 +57,56 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsangeboten verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on sales quotes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Quote";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsrechnungen verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on sales invoices.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Invoice";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsaufträgen verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on sales orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Order";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsgutschriften verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on sales credit memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Credit Memo";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsangeboten verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on purchase quotes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Purchase Quote";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsrechnungen verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on purchase invoices.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Purchase Invoice";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Bestellungen verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on purchase orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Purchase Order";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsgutschriften verfügbar sein soll.;
                            ENU=Specifies whether the text will be available on purchase credit memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Purchase Credit Memo";
                 Visible=FALSE }
 

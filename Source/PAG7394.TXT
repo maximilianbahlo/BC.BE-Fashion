@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Geb. Lagereinlagerungsübers.;
-               ENU=Posted Invt. Put-away List];
+    CaptionML=[DEU=Gebuchte Lagereinlagerungen;
+               ENU=Posted Inventory Put-aways];
+    ApplicationArea=#Warehouse;
     SourceTable=Table7340;
     PageType=List;
+    UsageCategory=History;
     CardPageID=Posted Invt. Put-away;
     ActionList=ACTIONS
     {
@@ -85,7 +87,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die gebuchte Lagereinlagerung erfolgt ist.;
                            ENU=Specifies the code of the location in which the posted inventory put-away occurred.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 10  ;2   ;Field     ;

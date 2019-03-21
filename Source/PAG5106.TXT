@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,14 +25,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, den Sie als Teil des Teams registrieren möchten.;
                            ENU=Specifies the code of the salesperson you want to register as part of the team.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Salesperson Code" }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Verkäufers an, den Sie als Teil des Teams registrieren möchten.;
                            ENU=Specifies the name of the salesperson you want to register as part of the team.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Salesperson Name" }
 
     { 1900000007;0;Container;

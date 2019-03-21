@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -72,17 +72,19 @@
 
       // Try GET(SearchText)
       KeyNoMaxStrLen := SearchFieldRef[1].LENGTH;
-      IF STRLEN(SearchText) <= KeyNoMaxStrLen THEN
-        IF TrySetFilterOnFieldRef(SearchFieldRef[1],COPYSTR(SearchText,1,KeyNoMaxStrLen)) THEN
-          IF RecRef.FINDFIRST THEN BEGIN
-            Result := SearchFieldRef[1].VALUE;
-            EXIT(1);
-          END;
+      IF STRLEN(SearchText) <= KeyNoMaxStrLen THEN BEGIN
+        SearchFieldRef[1].SETRANGE(COPYSTR(SearchText,1,KeyNoMaxStrLen));
+        IF RecRef.FINDFIRST THEN BEGIN
+          Result := SearchFieldRef[1].VALUE;
+          EXIT(1);
+        END;
+      END;
       SearchFieldRef[1].SETRANGE;
       CLEARLASTERROR;
 
+      RecWithoutQuote := CONVERTSTR(SearchText,'''()&|','?????');
+
       // Try FINDFIRST "No." by mask "Search string *"
-      RecWithoutQuote := CONVERTSTR(SearchText,'''','?');
       IF TrySetFilterOnFieldRef(SearchFieldRef[1],RecWithoutQuote + '*') THEN
         IF RecRef.FINDFIRST THEN BEGIN
           Result := SearchFieldRef[1].VALUE;
@@ -93,7 +95,6 @@
 
       // Example of SearchText = "Search string ''";
       // Try FINDFIRST "Description" by mask "@Search string ?"
-      RecWithoutQuote := CONVERTSTR(SearchText,'''','?');
       SearchFieldRef[2].SETFILTER('''@' + RecWithoutQuote + '''');
       IF RecRef.FINDFIRST THEN BEGIN
         Result := SearchFieldRef[1].VALUE;

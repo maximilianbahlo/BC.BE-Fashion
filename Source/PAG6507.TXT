@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,20 +51,18 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der im Posten reserviert wurde.;
                            ENU=Specifies the quantity of the item that has been reserved in the entry.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Quantity (Base)" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

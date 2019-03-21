@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Account Type,Account No.,Transaction ID;
-    CaptionML=[DEU=Kreditübertragungsposten;
+    CaptionML=[DEU=Überweisungsposten;
                ENU=Credit Transfer Entry];
     LookupPageID=Page1206;
     DrillDownPageID=Page1206;
@@ -18,7 +18,7 @@
   {
     { 1   ;   ;Credit Transfer Register No.;Integer;
                                                    TableRelation="Credit Transfer Register";
-                                                   CaptionML=[DEU=Kreditübertragungsjournalnr.;
+                                                   CaptionML=[DEU=Überweisungsjournalnr.;
                                                               ENU=Credit Transfer Register No.] }
     { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }

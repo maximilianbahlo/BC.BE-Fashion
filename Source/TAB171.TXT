@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,7 @@
                                                    OptionString=[ ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)] }
     { 4   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(" ")) "Standard Text"
                                                                  ELSE IF (Type=CONST(G/L Account)) "G/L Account"
-                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(Item)) Item WHERE (Blocked=CONST(No))
                                                                  ELSE IF (Type=CONST(Resource)) Resource
                                                                  ELSE IF (Type=CONST(Fixed Asset)) "Fixed Asset"
                                                                  ELSE IF (Type=CONST("Charge (Item)")) "Item Charge";

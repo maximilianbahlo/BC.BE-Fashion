@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,6 @@
       FileContent@1001 : Text;
       InvalidResponseErr@1005 : TextConst 'DEU=Die Antwort war ungültig.;ENU=The response was not valid.';
 
-    [Internal]
     PROCEDURE GenerateStructure@2(Path@1000 : Text;VAR XMLBuffer@1001 : Record 1235);
     VAR
       TempBlob@1010 : Record 99008535;
@@ -82,7 +81,7 @@
 
       FileContent := '{"root":' + FileContent + '}';
 
-      XmlDocument := JsonConvert.DeserializeXNode(FileContent,'root');
+      XmlDocument := JsonConvert.DeserializeXmlNode(FileContent,'root');
       XmlDocument.Save(XMLOutStream);
     END;
 

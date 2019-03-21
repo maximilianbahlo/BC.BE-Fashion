@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -58,7 +58,7 @@
                            DiscountVisible := InvoiceDiscountAmount <> 0;
                            CouponCodes := O365PostedCouponClaim.GetAppliedClaimsForSalesInvoice(Rec);
 
-                           O365DocumentSendMgt.ShowInvoiceFailedNotificationOnOpenPage(Rec);
+                           O365DocumentSendMgt.ShowSalesInvoiceHeaderFailedNotification(Rec);
                          END;
 
     ActionList=ACTIONS
@@ -137,7 +137,7 @@
 
                                  SalesInvoiceHeader.CALCFIELDS(Cancelled);
                                  IF SalesInvoiceHeader.Cancelled THEN
-                                   O365DocumentSendMgt.RecallEmailFailedNotificationForInvoice;
+                                   O365DocumentSendMgt.RecallEmailFailedNotification;
                                END;
                                 }
       { 23      ;1   ;Action    ;
@@ -300,7 +300,7 @@
                 Name=InvoiceDiscountAmount;
                 CaptionML=[DEU=Rabatt;
                            ENU=Discount];
-                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Total inkl. MwSt." abgezogen wird. Sie können den Betrag eingeben oder manuell ändern.;
+                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Gesamtbetrag inkl. MwSt." abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
                            ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=InvoiceDiscountAmount;

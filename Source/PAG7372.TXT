@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 7354=R;
     CaptionML=[DEU=Lagerplatz Erst.-Vorschlag;
                ENU=Bin Creation Worksheet];
+    ApplicationArea=#Warehouse;
     SaveValues=Yes;
     SourceTable=Table7338;
     DelayedInsert=Yes;
@@ -17,6 +19,7 @@
                     WHERE(Type=CONST(Bin));
     DataCaptionFields=Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     OnOpenPage=VAR
                  WkshSelected@1000 : Boolean;
@@ -135,7 +138,7 @@
                            ENU=Location Code];
                 ToolTipML=[DEU=Gibt den Lagerort an, an dem sich die Lagerplätze befinden.;
                            ENU=Specifies the location where the bins exist.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr=CurrentLocationCode;
                 TableRelation=Location;
                 Editable=FALSE }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -100,6 +100,7 @@
             PurchLine."Purchasing Code" := SalesLine."Purchasing Code";
             EVALUATE(PurchLine."Inbound Whse. Handling Time",'<0D>');
             PurchLine.VALIDATE("Inbound Whse. Handling Time");
+            OnBeforePurchaseLineInsert(PurchLine,SalesLine);
             PurchLine.INSERT;
             OnAfterPurchaseLineInsert(PurchLine);
 
@@ -156,15 +157,10 @@
       ItemCrossRef@1002 : Record 5717;
     BEGIN
       IF PurchHeader."Buy-from Vendor No." <> '' THEN
-        IF ItemCrossRef.GetItemDescription(
-             PurchaseLine.Description,Item."No.",SalesLine."Variant Code",SalesLine."Unit of Measure Code",
-             ItemCrossRef."Cross-Reference Type"::Vendor,PurchHeader."Buy-from Vendor No.")
-        THEN BEGIN
-          PurchaseLine."Description 2" := '';
-          EXIT(TRUE);
-        END;
-
-      EXIT(FALSE)
+        EXIT(
+          ItemCrossRef.GetItemDescription(
+            PurchaseLine.Description,PurchaseLine."Description 2",Item."No.",SalesLine."Variant Code",
+            SalesLine."Unit of Measure Code",ItemCrossRef."Cross-Reference Type"::Vendor,PurchHeader."Buy-from Vendor No."));
     END;
 
     LOCAL PROCEDURE GetDescriptionFromItemTranslation@8(VAR PurchaseLine@1001 : Record 39;SalesLine@1000 : Record 37) : Boolean;
@@ -219,6 +215,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterPurchaseLineInsert@16(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchaseLineInsert@4(VAR PurchaseLine@1000 : Record 39;SalesLine@1001 : Record 37);
     BEGIN
     END;
 

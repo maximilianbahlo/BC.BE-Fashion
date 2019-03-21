@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -89,7 +89,6 @@
       EXIT(PrevSalesCycle.NEXT(-1) <> 0);
     END;
 
-    [Internal]
     PROCEDURE UpdateData@3(VAR BusinessChartBuffer@1000 : Record 485;VAR TempSalesCycleStage@1005 : TEMPORARY Record 5091;SalesCycle@1006 : Record 5090);
     VAR
       I@1004 : Integer;

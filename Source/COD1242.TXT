@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,8 @@
               EXIT;
             IF NOT CurrExchRateUpdateSetup.ISEMPTY THEN
               EXIT;
-
+            IF NOT CurrExchRateUpdateSetup.WRITEPERMISSION THEN
+              EXIT;
             GLSetup.GET;
             IF GLSetup."LCY Code" = 'EUR' THEN
               SetupECBDataExchange(CurrExchRateUpdateSetup,GetECB_URI);
@@ -30,12 +31,11 @@
     VAR
       DummyDataExchColumnDef@1000 : Record 1223;
       DummyCurrExchRate@1001 : Record 330;
-      ECB_EXCH_RATESTxt@1004 : TextConst '@@@=European Central Bank Currency Exchange Rate Code;DEU=EZB-WECHSELKURSE;ENU=ECB-EXCHANGE-RATES';
+      ECB_EXCH_RATESTxt@1004 : TextConst '@@@={Locked};DEU=ECB-EXCHANGE-RATES;ENU=ECB-EXCHANGE-RATES';
       ECB_EXCH_RATESDescTxt@1005 : TextConst 'DEU=Einrichtung der Wechselkurse der Europäischen Zentralbank;ENU=European Central Bank Currency Exchange Rates Setup';
       ECB_URLTxt@1008 : TextConst '@@@={Locked};DEU=http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml;ENU=http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
       ECBServiceProviderTxt@1011 : TextConst 'DEU=Europäische Zentralbank;ENU=European Central Bank';
 
-    [Internal]
     PROCEDURE SetupECBDataExchange@5(VAR CurrExchRateUpdateSetup@1001 : Record 1650;PathToECBService@1002 : Text);
     VAR
       DataExchLineDef@1003 : Record 1227;

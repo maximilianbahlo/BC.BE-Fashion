@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,11 +23,6 @@
                OnPreDataItem=VAR
                                SalesBatchPostMgt@1001 : Codeunit 1371;
                              BEGIN
-                               // Fashion...
-                               IF AllocDocNo_G <> '' THEN
-                                 "Sales Header".SETRANGE("Sales Header"."Allocation Document No.",AllocDocNo_G);
-                               // ...Fashion
-
                                SalesBatchPostMgt.RunBatch("Sales Header",ReplacePostingDate,PostingDateReq,ReplaceDocumentDate,CalcInvDisc,FALSE,TRUE);
 
                                CurrReport.BREAK;
@@ -66,7 +61,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Datum an, das vom Programm beim Buchen als Beleg- und/oder Buchungsdatum verwendet wird, wenn Sie eines oder beide der nachfolgenden Felder aktivieren.;
                              ENU=Specifies the date that the program will use as the document and/or posting date when you post if you place a checkmark in one or both of the following boxes.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostingDateReq }
 
       { 2   ;2   ;Field     ;
@@ -75,7 +70,7 @@
                              ENU=Replace Posting Date];
                   ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Verkaufsaufträge durch das im Feld oben eingegebene Datum ersetzt werden soll.;
                              ENU=Specifies if you want to replace the sales orders' posting date with the date entered in the field above.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -89,7 +84,7 @@
                              ENU=Replace Document Date];
                   ToolTipML=[DEU=Gibt an, ob das neue Belegdatum angewendet wird.;
                              ENU=Specifies if the new document date will be applied.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
@@ -97,7 +92,7 @@
                              ENU=Calc. Inv. Discount];
                   ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag vor dem Buchen automatisch für die Rechnungen berechnet wird.;
                              ENU=Specifies if you want the invoice discount amount to be automatically calculated on the invoices before posting.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CalcInvDisc;
                   OnValidate=VAR
                                SalesReceivablesSetup@1000 : Record 311;
@@ -120,12 +115,6 @@
       ReplacePostingDate@1014 : Boolean;
       ReplaceDocumentDate@1015 : Boolean;
       CalcInvDisc@1016 : Boolean;
-      AllocDocNo_G@5079200 : Code[20];
-
-    PROCEDURE OnlyOneAllocDoc_FN@5079200(AllocationHeader_PT@5079200 : Record 5079231);
-    BEGIN
-      AllocDocNo_G := AllocationHeader_PT."Company Name";   // Fashion
-    END;
 
     BEGIN
     END.

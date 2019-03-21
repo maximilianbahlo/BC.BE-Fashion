@@ -2,26 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.09.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.05,SAL;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Name;
     OnDelete=VAR
                ShippingAgentServices@1000 : Record 5790;
-               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
-               RecRefToCheck_LTR@5079200 : RecordRef;
              BEGIN
-               // Fashion...
-               // BEDAV THK 10.02.16...
-               RecRefToCheck_LTR.GETTABLE(Rec);
-               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-               // ...BEDAV THK 10.02.16
-               // ...Fashion
                ShippingAgentServices.SETRANGE("Shipping Agent Code",Code);
                ShippingAgentServices.DELETEALL;
+
+               CalendarManagement.DeleteCustomizedBaseCalendarData(CustomizedCalendarChange."Source Type"::"Shipping Agent",Code);
+             END;
+
+    OnRename=BEGIN
+               CalendarManagement.RenameCustomizedBaseCalendarData(CustomizedCalendarChange."Source Type"::"Shipping Agent",Code,xRec.Code);
              END;
 
     CaptionML=[DEU=Zusteller;
@@ -41,16 +39,6 @@
                                                               ENU=Internet Address] }
     { 4   ;   ;Account No.         ;Text30        ;CaptionML=[DEU=Kontonr.;
                                                               ENU=Account No.] }
-    { 5079206;;Resource No.        ;Code10        ;TableRelation=Resource;
-                                                   CaptionML=[DEU=Resourcennr.;
-                                                              ENU=Resource No.];
-                                                   Description=FN }
-    { 5079207;;Interface Type      ;Option        ;CaptionML=[DEU=Schnittstellenart;
-                                                              ENU=Interface Type];
-                                                   OptionCaptionML=[DEU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH";
-                                                                    ENU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH"];
-                                                   OptionString=[ ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH];
-                                                   Description=FN SAL }
   }
   KEYS
   {
@@ -61,16 +49,11 @@
   }
   CODE
   {
+    VAR
+      CustomizedCalendarChange@1001 : Record 7602;
+      CalendarManagement@1000 : Codeunit 7600;
 
     BEGIN
-    {
-      Fashion SAL
-
-      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
-      BEDAV BSF 31.03.16 - neues Feld "Interface Type"
-      BEDAV BSF 02.05.17 - neue Option "Interface Type"::"DHL Versenden"
-      beterna YB 28.08.17 - neue Option "Interface Type"::"Post CH"
-    }
     END.
   }
 }

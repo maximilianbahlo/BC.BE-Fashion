@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                                  ENU=Co&mment];
                       ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
                                  ENU=View or add comments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(To-do),
                                   No.=FIELD(Organizer To-do No.),
@@ -54,7 +54,7 @@
                                  ENU=Interaction Log E&ntries];
                       ToolTipML=[DEU=Zeigt Aktivitätenprotokollposten für die Aufgabe an.;
                                  ENU=View interaction log entries for the task.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5076;
                       RunPageView=SORTING(To-do No.);
                       RunPageLink=To-do No.=FIELD(Organizer To-do No.);
@@ -64,7 +64,7 @@
                                  ENU=Postponed &Interactions];
                       ToolTipML=[DEU=Zeigt zurückgestellte Aktivitäten für die Aufgabe an.;
                                  ENU=View postponed interactions for the task.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5082;
                       RunPageView=SORTING(To-do No.);
                       RunPageLink=To-do No.=FIELD(Organizer To-do No.);
@@ -74,7 +74,7 @@
                                  ENU=A&ttendee Scheduling];
                       ToolTipML=[DEU=Zeigt den Status einer geplanten Besprechung an.;
                                  ENU=View the status of a scheduled meeting.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       Image=ProfileCalender;
                       OnAction=VAR
                                  Task@1001 : Record 5080;
@@ -108,7 +108,7 @@
                                  ENU=Make &Phone Call];
                       ToolTipML=[DEU=Ruft den ausgewählten Kontakt an.;
                                  ENU=Call the selected contact.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       Image=Calls;
                       OnAction=VAR
                                  TempSegmentLine@1001 : TEMPORARY Record 5077;
@@ -136,6 +136,15 @@
                                  TempSegmentLine.CreatePhoneCall;
                                END;
                                 }
+      { 3       ;2   ;Action    ;
+                      Name=Delete Canceled Tasks;
+                      CaptionML=[DEU=Stornierte Aufgaben löschen;
+                                 ENU=Delete Canceled Tasks];
+                      ToolTipML=[DEU=Stornierte Aufgaben suchen und löschen.;
+                                 ENU=Find and delete canceled tasks.];
+                      ApplicationArea=#All;
+                      RunObject=Report 5188;
+                      Image=Delete }
       { 33      ;1   ;Action    ;
                       CaptionML=[DEU=&Aufgabe erstellen;
                                  ENU=&Create Task];
@@ -231,7 +240,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Aufgabe eine Bemerkung zugewiesen wurde.;
                            ENU=Specifies that a comment has been assigned to the task.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 20  ;2   ;Field     ;

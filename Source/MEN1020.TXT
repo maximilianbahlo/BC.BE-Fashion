@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -45,7 +45,7 @@
                                                                 RunObjectID=26100;
                                                                 ParentNodeID=[{1D38F50D-C78A-4B60-B218-61C795599889}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                NextNodeID=[{15EAFC09-818D-40DC-BC28-B1C14BA2C2D6}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{8F7CD37C-15EE-4A52-ADFB-131DAA05C4C9}] ;Name=Report Selections VAT;
                                                                 CaptionML=[DEU=Berichtsauswahl - MwSt.;
@@ -81,9 +81,9 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{F54E0498-DEEF-4A88-956D-8610281E3F79}];
                                                                 DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{89B3C99C-AAE3-453B-A4A9-96E67C653E8A}] ;Name=Inventory Value;
-                                                                CaptionML=[DEU=Lagerwert;
-                                                                           ENU=Inventory Value];
+    { MenuItem       ;[{89B3C99C-AAE3-453B-A4A9-96E67C653E8A}] ;Name=Inventory Value (Help Report);
+                                                                CaptionML=[DEU=Lagerwert (Hilfsbericht);
+                                                                           ENU=Inventory Value (Help Report)];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{4444D15F-6F71-4058-A823-C35BD171B04A}];
                                                                 RunObjectType=Report;
@@ -142,30 +142,7 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{E2DCD87D-3909-4B41-9FAB-65CDCC9BAE4D}] ;Name=Report5005130;
-                                                                CaptionML=[DEU=Archivierte Rahmenauftragsversionen löschen...;
-                                                                           ENU=Delete Archived Blanket Sales Order Versions...];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005130;
-                                                                ParentNodeID=[{637F7895-E36D-4539-B9C5-5D5630AC0926}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{E70D2E3F-BAED-4AFB-8D60-47631779C72D}];
-                                                                DepartmentCategory=Tasks }
-    {                ;[{3EB49C8F-D3ED-4773-A59A-95396FB176C9}] ;NextNodeID=[{9428E54D-913A-4DC0-B9A7-C2FE9E4A3BD7}] }
-    { MenuItem       ;[{9428E54D-913A-4DC0-B9A7-C2FE9E4A3BD7}] ;Name=Delete Archived Blanket Purcha;
-                                                                CaptionML=[DEU=Archivierte Rahmenbestellungsversionen löschen...;
-                                                                           ENU=Delete Archived Blanket Purchase Order Versions...];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005230;
-                                                                ParentNodeID=[{1AE7ACCC-E9A2-4BE6-AA07-78AC5AC1811D}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Tasks }
-    {                ;[{12BC41EE-5F10-4B3D-8808-919A6E294520}] ;NextNodeID=[{E2DCD87D-3909-4B41-9FAB-65CDCC9BAE4D}] }
+    {                ;[{12BC41EE-5F10-4B3D-8808-919A6E294520}] ;NextNodeID=[{E70D2E3F-BAED-4AFB-8D60-47631779C72D}] }
     { MenuItem       ;[{77F8DA99-7666-4692-B32E-3BDBCE579334}] ;Name=Place of Dispatchers;
                                                                 CaptionML=[DEU=Sitz des Versenders;
                                                                            ENU=Place of Dispatchers];
@@ -199,7 +176,7 @@
                                                                 RunObjectID=26100;
                                                                 ParentNodeID=[{FAC2D0C4-099F-4B15-A473-5DBCB2491CB1}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                NextNodeID=[{5878B73C-53A5-405A-824D-B9283EE6A4B7}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{020F3B91-04FA-436A-988E-37CE5D234796}] ;Name=Intrastat - Item List;
                                                                 CaptionML=[DEU=Intrastat - Warenkatalog;
@@ -398,9 +375,9 @@
                                                                 NextNodeID=[{E1313F1C-D122-43A6-A429-84ACC9B658E6}];
                                                                 DepartmentCategory=Reports and Analysis }
     {                ;[{B1243121-2002-4957-A174-2DC631FF0F5E}] ;NextNodeID=[{D95C26D2-C385-481B-940B-0C623C90AA5D}] }
-    { MenuItem       ;[{99BD876E-F0AB-4002-A154-D28F1CFAECA4}] ;Name=Inventory Value;
-                                                                CaptionML=[DEU=Lagerwert;
-                                                                           ENU=Inventory Value];
+    { MenuItem       ;[{99BD876E-F0AB-4002-A154-D28F1CFAECA4}] ;Name=Inventory Value (Help Report);
+                                                                CaptionML=[DEU=Lagerwert (Hilfsbericht);
+                                                                           ENU=Inventory Value (Help Report)];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
                                                                 RunObjectType=Report;
@@ -410,9 +387,9 @@
                                                                 NextNodeID=[{3C5D734A-5B39-4C3C-A6B3-D4B738A4DA68}];
                                                                 DepartmentCategory=Reports and Analysis }
     {                ;[{32684431-1734-4928-9EE7-D6ABA93E77EB}] ;NextNodeID=[{99BD876E-F0AB-4002-A154-D28F1CFAECA4}] }
-    { MenuItem       ;[{51523DCD-2B89-4521-845A-994DE52098DC}] ;Name=Inventory Value;
-                                                                CaptionML=[DEU=Lagerwert;
-                                                                           ENU=Inventory Value];
+    { MenuItem       ;[{51523DCD-2B89-4521-845A-994DE52098DC}] ;Name=Inventory Value (Help Report);
+                                                                CaptionML=[DEU=Lagerwert (Hilfsbericht);
+                                                                           ENU=Inventory Value (Help Report)];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Report;
@@ -439,6 +416,7 @@
     { MenuItem       ;[{5C3B4983-EFE0-4468-982B-4A0BF283EB6C}] ;Name=Report11011;
                                                                 CaptionML=[DEU=Anlagenspiegel mit Umbuchung;
                                                                            ENU=FA Book Value 03];
+                                                                ApplicationArea=#FixedAssets;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Report;
                                                                 RunObjectID=11011;
@@ -448,7 +426,7 @@
                                                                 DepartmentCategory=Reports and Analysis }
     {                ;[{2AE27377-AB66-471F-8A76-73781D461FF9}] ;NextNodeID=[{5C3B4983-EFE0-4468-982B-4A0BF283EB6C}] }
     { MenuItem       ;[{08E62C63-9D50-480A-9179-7304B03EBC85}] ;Name=Delivery Reminder;
-                                                                CaptionML=[DEU=Lieferbenachrichtigung;
+                                                                CaptionML=[DEU=Lieferanmahnung;
                                                                            ENU=Delivery Reminder];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -460,7 +438,7 @@
                                                                 DepartmentCategory=Lists }
     {                ;[{B96514C1-E8B2-4CC6-B4B1-1F1CE6AEF083}] ;NextNodeID=[{08E62C63-9D50-480A-9179-7304B03EBC85}] }
     { MenuItem       ;[{16FFD784-7068-46A5-8507-A2AC82F40A59}] ;Name=Issued Delivery Reminder;
-                                                                CaptionML=[DEU=Reg. Lieferbenachrichtigung;
+                                                                CaptionML=[DEU=Reg. Lieferanmahnung;
                                                                            ENU=Issued Delivery Reminder];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -472,7 +450,7 @@
                                                                 DepartmentCategory=History }
     {                ;[{035B4B15-E221-4D1D-9A90-1AEB900FF883}] ;NextNodeID=[{E3EF914B-CD52-4500-83A8-3142FA0EA97D}] }
     { MenuItem       ;[{E3EF914B-CD52-4500-83A8-3142FA0EA97D}] ;Name=Delivery Reminder Terms;
-                                                                CaptionML=[DEU=Lieferbenachrichtigungsmethoden;
+                                                                CaptionML=[DEU=Lieferanmahnungsmethoden;
                                                                            ENU=Delivery Reminder Terms];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -483,7 +461,7 @@
                                                                 NextNodeID=[{88286E04-7EA7-42ED-BD96-8B155EAB4235}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{8E2DF665-94B6-4FAE-8101-0E84F4746782}] ;Name=Delivery Reminder Terms;
-                                                                CaptionML=[DEU=Lieferbenachrichtigungsmethoden;
+                                                                CaptionML=[DEU=Lieferanmahnungsmethoden;
                                                                            ENU=Delivery Reminder Terms];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
@@ -498,6 +476,7 @@
     { MenuItem       ;[{24D2709D-49AD-4A27-B358-CEFBD1BAF1F7}] ;Name=Phys. Inventory Order;
                                                                 CaptionML=[DEU=Inventurauftrag;
                                                                            ENU=Phys. Inventory Order];
+                                                                ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=5005351;
@@ -507,7 +486,7 @@
                                                                 DepartmentCategory=Lists }
     {                ;[{4B39FF20-275F-439E-968A-D8D588ADE11F}] ;NextNodeID=[{65E2DFB3-0C1B-4357-AF34-9D8C2F8695BF}] }
     { MenuItem       ;[{65E2DFB3-0C1B-4357-AF34-9D8C2F8695BF}] ;Name=Delivery Reminder - Test;
-                                                                CaptionML=[DEU=Lieferbenachrichtigung - Test;
+                                                                CaptionML=[DEU=Lieferanmahnung - Test;
                                                                            ENU=Delivery Reminder - Test];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -518,7 +497,7 @@
                                                                 NextNodeID=[{404E62A3-BD1E-4CEA-A90D-D9D6A91F2229}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{06F5FE90-74F5-49B3-8781-AC53F6A867F9}] ;Name=Issued Delivery Reminder;
-                                                                CaptionML=[DEU=Lieferbenachrichtigung;
+                                                                CaptionML=[DEU=Lieferanmahnung;
                                                                            ENU=Delivery Reminder];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -543,6 +522,7 @@
     { MenuItem       ;[{90AB7627-BDEB-4FFF-90D6-50D286CC2573}] ;Name=Phys. Inventory Recording;
                                                                 CaptionML=[DEU=Inventurerfassung;
                                                                            ENU=Phys. Inventory Recording];
+                                                                ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=5005355;
@@ -592,11 +572,12 @@
                                                                 RunObjectID=5005354;
                                                                 ParentNodeID=[{895A9409-5CA3-4994-9C4A-39129E7FC88D}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                NextNodeID=[{CA532485-499D-473B-B91B-CD29CC066FCF}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{382E9AC6-AB83-44A5-B3F7-A1A863528305}] ;Name=Report Selection - Comf. Purch;
                                                                 CaptionML=[DEU=Berichtsauswahl - Komfort EK;
                                                                            ENU=Report Selection - Comf. Purch];
+                                                                ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=5005391;
@@ -608,6 +589,7 @@
     { MenuItem       ;[{40660A65-5D39-4A71-B927-338C4655B086}] ;Name=Report Selection - Comf. Invt.;
                                                                 CaptionML=[DEU=Berichtsauswahlen - Komf. Inv.;
                                                                            ENU=Report Selection - Comf. Invt.];
+                                                                ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=5005392;
@@ -630,6 +612,7 @@
     { MenuItem       ;[{8202F27D-B049-457E-86B5-57E17A7C47AC}] ;Name=Fixed Assets - List AT;
                                                                 CaptionML=[DEU=Übersicht AT;
                                                                            ENU=List AT];
+                                                                ApplicationArea=#FixedAssets;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Report;
                                                                 RunObjectID=11100;
@@ -638,96 +621,6 @@
                                                                 NextNodeID=[{79B67BCD-B44D-4364-A441-099CFEBC274B}];
                                                                 DepartmentCategory=Reports and Analysis }
     {                ;[{1D305E4E-51BF-4EB7-B4F1-1C5BF9F6BBEB}] ;NextNodeID=[{8202F27D-B049-457E-86B5-57E17A7C47AC}] }
-    { MenuGroup      ;[{949AB0CE-9C58-41B3-83EE-4897237C04CA}] ;Name=New Group;
-                                                                CaptionML=[DEU=EBPP;
-                                                                           ENU=EBPP];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                ParentNodeID=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{DD163044-3896-46AB-A86F-053F1AF47905}];
-                                                                FirstChild=[{3D093CF6-A39B-4389-BC9A-D01CD5A6201D}] }
-    {                ;[{7F0B1093-76F1-4A34-ADCB-CD03B43F74F2}] ;NextNodeID=[{949AB0CE-9C58-41B3-83EE-4897237C04CA}] }
-    { MenuItem       ;[{3D093CF6-A39B-4389-BC9A-D01CD5A6201D}] ;Name=EBPP Journal List;
-                                                                CaptionML=[DEU=EBPP-Buch.-Blattliste;
-                                                                           ENU=EBPP Journal List];
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=3010505;
-                                                                ParentNodeID=[{949AB0CE-9C58-41B3-83EE-4897237C04CA}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{3FB68689-2B0F-4ED6-9151-16C2B073141B}];
-                                                                DepartmentCategory=Lists }
-    { MenuItem       ;[{3FB68689-2B0F-4ED6-9151-16C2B073141B}] ;Name=EBPP Cust. Info. List;
-                                                                CaptionML=[DEU=EBPP-Debitorinformationsliste;
-                                                                           ENU=EBPP Cust. Info. List];
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=3010510;
-                                                                ParentNodeID=[{949AB0CE-9C58-41B3-83EE-4897237C04CA}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{91D950F1-08AD-4740-AFE4-9DFB93F6532B}];
-                                                                DepartmentCategory=Lists }
-    { MenuGroup      ;[{91D950F1-08AD-4740-AFE4-9DFB93F6532B}] ;Name=New Group;
-                                                                CaptionML=[DEU=Periodische Aktivitäten;
-                                                                           ENU=Periodic Activities];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                ParentNodeID=[{949AB0CE-9C58-41B3-83EE-4897237C04CA}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{DDB89D23-2603-4CF0-856B-09B4A902C190}];
-                                                                FirstChild=[{15AA7773-ABBC-4834-B698-B6FDB0BFDB5B}];
-                                                                IsDepartmentPage=No }
-    { MenuGroup      ;[{DDB89D23-2603-4CF0-856B-09B4A902C190}] ;Name=New Group;
-                                                                CaptionML=[DEU=Historie;
-                                                                           ENU=History];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                ParentNodeID=[{949AB0CE-9C58-41B3-83EE-4897237C04CA}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{0A2D6873-ADE2-4481-8F45-1F564E8DDA94}];
-                                                                FirstChild=[{60C4DAE5-47E8-4A80-845E-9C149A1E25AE}];
-                                                                IsDepartmentPage=No }
-    { MenuGroup      ;[{0A2D6873-ADE2-4481-8F45-1F564E8DDA94}] ;Name=New Group;
-                                                                CaptionML=[DEU=Einrichtung;
-                                                                           ENU=Setup];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                ParentNodeID=[{949AB0CE-9C58-41B3-83EE-4897237C04CA}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                FirstChild=[{5906F15B-8A21-42D1-95C6-D4B11617A85D}];
-                                                                IsDepartmentPage=No }
-    { MenuItem       ;[{5906F15B-8A21-42D1-95C6-D4B11617A85D}] ;Name=EBPP Setup Card;
-                                                                CaptionML=[DEU=EBPP-Einrichtung;
-                                                                           ENU=EBPP Setup];
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=3010502;
-                                                                ParentNodeID=[{0A2D6873-ADE2-4481-8F45-1F564E8DDA94}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Lists }
-    { MenuItem       ;[{60C4DAE5-47E8-4A80-845E-9C149A1E25AE}] ;Name=EBPP Journal Archive List;
-                                                                CaptionML=[DEU=EBPP-Buch.-Blatt-Archivliste;
-                                                                           ENU=EBPP Journal Archive List];
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=3010517;
-                                                                ParentNodeID=[{DDB89D23-2603-4CF0-856B-09B4A902C190}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Lists }
-    { MenuItem       ;[{15AA7773-ABBC-4834-B698-B6FDB0BFDB5B}] ;Name=EBPP Cust. Info. Import List;
-                                                                CaptionML=[DEU=Importliste für EBPP-Debitorinformationen;
-                                                                           ENU=EBPP Cust. Info. Import List];
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=3010508;
-                                                                ParentNodeID=[{91D950F1-08AD-4740-AFE4-9DFB93F6532B}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Lists }
     { MenuItem       ;[{3D82CFAE-C135-4B8C-8279-6987A8A2FDA4}] ;Name=Electronic VAT Declaration Set;
                                                                 CaptionML=[DEU=Elektronische Umsatzsteuererklärung - Einrichtung;
                                                                            ENU=Electronic VAT Decl. Setup];
@@ -772,31 +665,11 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Tasks }
-    { MenuItem       ;[{749DD96C-E3A9-4236-8092-3D7864D4EAA5}] ;Name=Blanket Sales Order Archive;
-                                                                CaptionML=[DEU=Rahmenauftragsarchive;
-                                                                           ENU=Blanket Sales Order Archives];
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=35580;
-                                                                ParentNodeID=[{DD163044-3896-46AB-A86F-053F1AF47905}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{654317C6-4130-4E26-B013-73D8C16BAB70}];
-                                                                DepartmentCategory=History }
-    {                ;[{5788616B-00B1-4E3A-8A5B-232D47799565}] ;NextNodeID=[{749DD96C-E3A9-4236-8092-3D7864D4EAA5}] }
-    { MenuItem       ;[{77592B59-44B1-4AAE-9E21-F6C1A5879B81}] ;Name=Blanket Purchase Order Archive;
-                                                                CaptionML=[DEU=Rahmenbestellungsarchive;
-                                                                           ENU=Blanket Purchase Order Archives];
-                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=35581;
-                                                                ParentNodeID=[{03A19110-BF9E-48F3-B599-F11FC8F64B32}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{E827460C-199A-4F8C-A8D8-579B75F4D295}];
-                                                                DepartmentCategory=History }
     {                ;[{1D4B3171-FC28-423E-AB4C-24F6BB049A82}] ;NextNodeID=[{7C025D7E-8D1E-44A5-B20A-385DE6F74102}] }
     { MenuItem       ;[{48C336CB-1561-4EA4-B6A8-7C7FC67C80CD}] ;Name=Posted Phys. Invt. Order;
                                                                 CaptionML=[DEU=Geb. Inventurauftrag;
                                                                            ENU=Posted Phys. Invt. Order];
+                                                                ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=5005359;
@@ -807,6 +680,7 @@
     { MenuItem       ;[{0C030C76-46C1-4F05-8EFD-C62DE1251805}] ;Name=Posted Phys. Invt. Recording;
                                                                 CaptionML=[DEU=Geb. Inventurerfassung;
                                                                            ENU=Posted Phys. Invt. Recording];
+                                                                ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=5005363;
@@ -866,13 +740,13 @@
     {                ;[{D49CFADF-21E3-4DBD-B7C1-1F0995256D57}] ;NextNodeID=[{0EFD1761-879C-42E7-858A-10172B968190}] }
     {                ;[{7DD34383-97B7-4B4A-B92A-F389D8EF73E0}] ;NextNodeID=[{BD64DA1F-F5F0-4A91-A772-CFFEB82644D2}] }
     {                ;[{3969DB7F-2BAA-44AA-AA38-FD6880041DB1}] ;NextNodeID=[{16FFD784-7068-46A5-8507-A2AC82F40A59}] }
-    {                ;[{63F4C83D-BC78-429D-A791-8B1F594EADC9}] ;NextNodeID=[{77592B59-44B1-4AAE-9E21-F6C1A5879B81}] }
     {                ;[{80A69CC6-D7A7-4B15-85EC-8091046E7003}] ;Name=Session Management;
                                                                 CaptionML=[DEU=Sessionverwaltung;
                                                                            ENU=Session Management] }
     { MenuItem       ;[{B69B20FC-05EB-466E-9D4D-047B34662108}] ;Name=Data Exports;
                                                                 CaptionML=[DEU=Datenexporte;
                                                                            ENU=Data Exports];
+                                                                ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=11002;
@@ -892,22 +766,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{22092D04-C871-4F89-9A91-28A7B1DC4641}];
                                                                 DepartmentCategory=Administration }
-    { MenuItem       ;[{22092D04-C871-4F89-9A91-28A7B1DC4641}] ;Name=Payment Registration Setup;
-                                                                CaptionML=[DEU=Einrichtung der Zahlungsregistrierung;
-                                                                           ENU=Payment Registration Setup];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                RunObjectType=Page;
-                                                                RunObjectID=982;
-                                                                Visible=Yes;
-                                                                DepartmentCategory=Administration }
-    { MenuItem       ;[{F17F96B7-D5DF-4C82-B90E-D172A36E4942}] ;Name=Incoming Documents Setup;
-                                                                CaptionML=[DEU=Einrichtung für eingehende Belege;
-                                                                           ENU=Incoming Documents Setup];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                RunObjectType=Page;
-                                                                RunObjectID=191;
-                                                                Visible=Yes;
-                                                                DepartmentCategory=Tasks }
     {                ;[{9DC48740-37AC-4E23-968F-9B865AF7FFAB}] ;NextNodeID=[{6E639B61-474B-4E61-A48B-9CED33503837}] }
     { MenuItem       ;[{E92B48E7-E565-4F02-A1AE-6D153B38E145}] ;Name=VAT Report Setup;
                                                                 CaptionML=[DEU=MwSt.-Bericht - Einrichtung;

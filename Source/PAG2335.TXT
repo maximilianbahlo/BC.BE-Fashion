@@ -2,43 +2,35 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=E-Mail-Konto;
-               ENU=Email Account];
+    CaptionML=[DEU=" ";
+               ENU=" "];
     DeleteAllowed=No;
     SourceTable=Table409;
     PageType=CardPart;
     SourceTableTemporary=Yes;
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
-                 SMTPMailSetup@1002 : Record 409;
-                 User@1001 : Record 2000000120;
-                 SMTPMail@1000 : Codeunit 400;
+                 GraphMail@1000 : Codeunit 405;
                BEGIN
                  INIT;
-                 IF SMTPMailSetup.GET THEN BEGIN
-                   TRANSFERFIELDS(SMTPMailSetup);
-                   GetEmailProvider(SMTPMailSetup)
-                 END ELSE BEGIN
-                   SMTPMail.ApplyOffice365Smtp(Rec);
-                   EmailProvider := EmailProvider::"Office 365";
-                   IF User.GET(USERSECURITYID) THEN
-                     "User ID" := User."Authentication Email";
-                   SMTPMailSetup := Rec;
-                   IF SMTPMailSetup.INSERT THEN;
-                 END;
                  INSERT;
 
-                 IF SMTPMailSetup.HasPassword THEN
-                   Password := DummyPasswordTxt;
+                 LookupMode := CurrPage.LOOKUPMODE;
 
-                 PasswordModified := FALSE;
+                 GraphMailAvailable := GraphMail.HasConfiguration;
+
+                 UpdateRec;
                END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateRec;
+                     END;
 
     OnModifyRecord=BEGIN
                      IF NOT CurrPage.LOOKUPMODE THEN
@@ -52,11 +44,6 @@
                            StoreSMTPSetup;
                      END;
 
-    ActionList=ACTIONS
-    {
-      { 1       ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-    }
   }
   CONTROLS
   {
@@ -125,21 +112,29 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Secure Connection" }
 
-    { 10  ;1   ;Field     ;
-                ExtendedDatatype=E-Mail;
+    { 16  ;1   ;Group     ;
+                GroupType=Group }
+
+    { 17  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 10  ;3   ;Field     ;
                 CaptionML=[DEU=E-Mail;
                            ENU=Email];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="User ID";
+                SourceExpr=FromAccount;
+                Importance=Promoted;
                 OnValidate=VAR
                              MailManagement@1000 : Codeunit 9520;
                            BEGIN
-                             IF "User ID" <> '' THEN
+                             SplitUserIdAndSendAs(FromAccount);
+
+                             IF GetSender <> '' THEN
                                MailManagement.CheckValidEmailAddress("User ID");
                            END;
                             }
 
-    { 9   ;1   ;Field     ;
+    { 9   ;3   ;Field     ;
                 Name=Password;
                 ExtendedDatatype=Masked;
                 CaptionML=[DEU=Kennwort;
@@ -154,7 +149,7 @@
                            END;
                             }
 
-    { 11  ;1   ;Field     ;
+    { 11  ;3   ;Field     ;
                 Name=TestEmailLbl;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=TestEmailLbl;
@@ -169,19 +164,39 @@
 
                 ShowCaption=No }
 
+    { 14  ;1   ;Group     ;
+                Visible=NOT LookupMode;
+                GroupType=Group }
+
+    { 15  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=SendViaGraphLbl;
+                Visible=GraphMailAvailable;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"Graph Mail Setup");
+                              CurrPage.UPDATE;
+                            END;
+
+                ShowCaption=No }
+
   }
   CODE
   {
     VAR
       SMTPMail@1016 : Codeunit 400;
       AdvancedSettingsVisible@1013 : Boolean;
+      FromAccount@1010 : Text[250];
       Password@1005 : Text[250];
       PasswordModified@1006 : Boolean;
+      LookupMode@1007 : Boolean;
       EmailProvider@1003 : 'Office 365,Outlook,Gmail,Yahoo,Other Email Provider';
       DummyPasswordTxt@1001 : TextConst '@@@={Locked};DEU=***;ENU=***';
       TestEmailLbl@1000 : TextConst 'DEU=Test-E-Mail senden;ENU=Send test email';
       EmailMissingUserPassErr@1004 : TextConst 'DEU=Sie müssen einen Benutzernamen und ein Kennwort zum Senden von E-Mails angeben.;ENU=You must provide a user name and password to send email.';
       MissingServerSettingsErr@1002 : TextConst 'DEU=Sie müssen Serverinformationen zum Senden von E-Mails angeben.;ENU=You must provide server information to send email.';
+      SendViaGraphLbl@1008 : TextConst 'DEU=E-Mail von meinem Konto aus senden;ENU=Send email from my account';
+      GraphMailAvailable@1009 : Boolean;
 
     PROCEDURE StoreSMTPSetup@31();
     VAR
@@ -247,6 +262,32 @@
 
       IF ("User ID" = '') OR (Password = '') THEN
         ERROR(EmailMissingUserPassErr);
+    END;
+
+    PROCEDURE UpdateRec@2();
+    VAR
+      User@1002 : Record 2000000120;
+      SMTPMailSetup@1000 : Record 409;
+      SMTPMail@1001 : Codeunit 400;
+    BEGIN
+      IF SMTPMailSetup.GetSetup AND SMTPMail.IsEnabled THEN BEGIN
+        TRANSFERFIELDS(SMTPMailSetup);
+        GetEmailProvider(SMTPMailSetup)
+      END ELSE BEGIN
+        SMTPMail.ApplyOffice365Smtp(Rec);
+        EmailProvider := EmailProvider::"Office 365";
+        IF User.GET(USERSECURITYID) THEN
+          "User ID" := User."Authentication Email";
+      END;
+
+      MODIFY;
+
+      IF SMTPMailSetup.HasPassword THEN
+        Password := DummyPasswordTxt;
+
+      PasswordModified := FALSE;
+
+      FromAccount := GetConnectionString;
     END;
 
     BEGIN

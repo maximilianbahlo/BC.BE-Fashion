@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -70,7 +70,6 @@
       Text002@1000 : TextConst 'DEU=Sie haben den Importvorgang abgebrochen.;ENU=You have canceled the import process.';
       Text005@1004 : TextConst 'DEU=Dateianhang exportieren;ENU=Export Attachment';
 
-    [Internal]
     PROCEDURE CreateAttachment@1();
     VAR
       Attachment@1000 : Record 5062;
@@ -120,7 +119,6 @@
       EXIT(Attachment."No.");
     END;
 
-    [Internal]
     PROCEDURE OpenAttachment@2();
     VAR
       Attachment@1000 : Record 5062;
@@ -131,7 +129,6 @@
       Attachment.OpenAttachment("Interaction Template Code" + ' ' + Description,FALSE,"Language Code");
     END;
 
-    [Internal]
     PROCEDURE CopyFromAttachment@3();
     VAR
       InteractTmplLanguage@1000 : Record 5103;
@@ -161,7 +158,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ImportAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
@@ -180,7 +176,6 @@
         ERROR(Text002);
     END;
 
-    [Internal]
     PROCEDURE ExportAttachment@6();
     VAR
       TempBlob@1002 : Record 99008535;
@@ -219,7 +214,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE RemoveAttachment@7(Prompt@1000 : Boolean);
     VAR
       Attachment@1001 : Record 5062;

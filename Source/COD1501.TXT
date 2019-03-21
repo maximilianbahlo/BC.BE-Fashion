@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -133,6 +133,7 @@
       SiblingWorkflowStepInstance.SETRANGE(ID,WorkflowStepInstance.ID);
       SiblingWorkflowStepInstance.SETRANGE("Previous Workflow Step ID",WorkflowStepInstance."Previous Workflow Step ID");
       SiblingWorkflowStepInstance.SETFILTER("Workflow Step ID",'<>%1',WorkflowStepInstance."Workflow Step ID");
+      SiblingWorkflowStepInstance.SETFILTER(Status,'<>%1',WorkflowStepInstance.Status::Processing);
       SiblingWorkflowStepInstance.MODIFYALL(Status,NewStatus,TRUE);
     END;
 
@@ -258,7 +259,7 @@
       IF NOT LookupRecRef.GET(SourceRecordId) THEN
         EXIT(FALSE);
 
-      LookupRecRef.SETVIEW(RecRef.GETVIEW);
+      LookupRecRef.SETVIEW(RecRef.GETVIEW(FALSE));
 
       EXIT(LookupRecRef.FIND);
     END;
@@ -554,6 +555,7 @@
     PROCEDURE ChangeStatusForResponsesAndEvents@17(WorkflowStepInstance@1000 : Record 1504);
     VAR
       MarkWorkflowStepInstance@1001 : Record 1504;
+      WorkflowEventQueue@1002 : Record 1522;
     BEGIN
       MarkWorkflowStepInstance.SETRANGE(ID,WorkflowStepInstance.ID);
       MarkWorkflowStepInstance.SETRANGE("Workflow Code",WorkflowStepInstance."Workflow Code");
@@ -565,8 +567,13 @@
             MarkWorkflowStepInstance.MODIFY(TRUE);
             ChangeStatusForResponsesAndEvents(MarkWorkflowStepInstance);
           END ELSE BEGIN
-            MarkWorkflowStepInstance.Status := MarkWorkflowStepInstance.Status::Active;
-            MarkWorkflowStepInstance.MODIFY(TRUE);
+            // check if queued event
+            WorkflowEventQueue.SETRANGE("Session ID",SESSIONID);
+            WorkflowEventQueue.SETRANGE("Step Record ID",MarkWorkflowStepInstance."Record ID");
+            IF WorkflowEventQueue.ISEMPTY THEN BEGIN
+              MarkWorkflowStepInstance.Status := MarkWorkflowStepInstance.Status::Active;
+              MarkWorkflowStepInstance.MODIFY(TRUE);
+            END;
           END;
         UNTIL MarkWorkflowStepInstance.NEXT = 0;
     END;

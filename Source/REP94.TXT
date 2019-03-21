@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=GuV-Konten Nullstellung;
                ENU=Close Income Statement];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPreReport=VAR
                   s@1000 : Text[1024];
@@ -81,6 +82,7 @@
                      MESSAGE(Text017);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -416,7 +418,7 @@
                              ENU=Business Unit Code];
                   ToolTipML=[DEU=Gibt den Code für den Konzernmandanten in einer Unternehmensgruppenstruktur an.;
                              ENU=Specifies the code for the business unit, in a company group structure.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ClosePerBusUnit }
 
       { 13  ;3   ;Field     ;
@@ -425,7 +427,7 @@
                              ENU=Dimensions];
                   ToolTipML=[DEU=Legt Dimensionen fest, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                              ENU=Specifies dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=VAR
@@ -552,6 +554,8 @@
 
     LOCAL PROCEDURE HandleGenJnlLine@4();
     BEGIN
+      OnBeforeHandleGenJnlLine(GenJnlLine);
+
       GenJnlLine."Additional-Currency Posting" :=
         GenJnlLine."Additional-Currency Posting"::None;
       IF GLSetup."Additional Reporting Currency" <> '' THEN BEGIN
@@ -683,7 +687,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckDimPostingRules@9(SelectedDimension@1002 : Record 369;ErrorText@1000 : Text[1024];VAR Handled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCheckDimPostingRules@9(SelectedDimension@1002 : Record 369;VAR ErrorText@1000 : Text[1024];VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandleGenJnlLine@11(VAR GenJournalLine@1000 : Record 81);
     BEGIN
     END;
 

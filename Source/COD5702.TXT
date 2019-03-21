@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN7.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,19 +50,18 @@
             "Cross-Reference Type" := ItemCrossReference."Cross-Reference Type";
             IF ItemCrossReference.Description <> '' THEN BEGIN
               Description := ItemCrossReference.Description;
-              "Description 2" := '';
+              "Description 2" := ItemCrossReference."Description 2";
             END;
             "Cross-Reference Type No." := ItemCrossReference."Cross-Reference Type No.";
+            OnAfterSalesItemCrossRefFound(SalesLine2,ItemCrossReference);
           END ELSE BEGIN
             "Cross-Reference No." := '';
             "Cross-Reference Type" := "Cross-Reference Type"::" ";
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              IF ItemVariant.Description <> '' THEN        // Fashion
-                Description := ItemVariant.Description;
-              IF ItemVariant."Description 2" <> '' THEN    // Fashion
-                "Description 2" := ItemVariant."Description 2";
+              Description := ItemVariant.Description;
+              "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;
@@ -137,18 +136,17 @@
             "Cross-Reference Type No." := ItemCrossReference."Cross-Reference Type No.";
             IF ItemCrossReference.Description <> '' THEN BEGIN
               Description := ItemCrossReference.Description;
-              "Description 2" := '';
+              "Description 2" := ItemCrossReference."Description 2";
             END;
+            OnAfterPurchItemCrossRefFound(PurchLine2,ItemCrossReference);
           END ELSE BEGIN
             "Cross-Reference No." := '';
             "Cross-Reference Type" := "Cross-Reference Type"::" ";
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              IF ItemVariant.Description <> '' THEN  // Fashion
-                Description := ItemVariant.Description;
-              IF ItemVariant."Description 2" <> '' THEN  // Fashion
-                "Description 2" := ItemVariant."Description 2";
+              Description := ItemVariant.Description;
+              "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;
@@ -260,7 +258,6 @@
         CreateItemCrossReference(ItemVend);
     END;
 
-    [Internal]
     PROCEDURE GetSpecialOrders@5(VAR PurchHeader@1000 : Record 38);
     VAR
       SalesHeader@1001 : Record 36;
@@ -331,6 +328,7 @@
             PurchLine."Purchasing Code" := SalesLine."Purchasing Code";
             PurchLine."Special Order Sales No." := SalesLine."Document No.";
             PurchLine."Special Order Sales Line No." := SalesLine."Line No.";
+            OnBeforeInsertPurchLine(PurchLine);
             PurchLine.INSERT;
             OnAfterInsertPurchLine(PurchLine);
 
@@ -362,6 +360,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertPurchLine@1001(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPurchLine@8(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesItemCrossRefFound@7(VAR SalesLine@1000 : Record 37;ItemCrossReference@1001 : Record 5717);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchItemCrossRefFound@10(VAR PurchLine@1000 : Record 39;ItemCrossReference@1001 : Record 5717);
     BEGIN
     END;
 

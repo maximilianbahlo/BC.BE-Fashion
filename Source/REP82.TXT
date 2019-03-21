@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -128,6 +128,7 @@
                                 EnterDimFilter(GLBudgetName."Budget Dimension 2 Code",GETFILTER("Budget Dimension 2 Code"));
                                 EnterDimFilter(GLBudgetName."Budget Dimension 3 Code",GETFILTER("Budget Dimension 3 Code"));
                                 EnterDimFilter(GLBudgetName."Budget Dimension 4 Code",GETFILTER("Budget Dimension 4 Code"));
+                                OnAfterEnterDimFilter("G/L Budget Entry",ExcelBuf,RowNo);
 
                                 RowNo := RowNo + 2;
                                 HeaderRowNo := RowNo;
@@ -160,6 +161,7 @@
                                   UNTIL TempPeriod.NEXT = 0;
 
                                 COPYFILTER("G/L Account No.",GLAcc."No.");
+                                OnAfterCopyFilterGLAccount(GLAcc);
                                 IF GLAcc.FIND('-') THEN
                                   REPEAT
                                     RecNo := RecNo + 1;
@@ -257,7 +259,6 @@
                                 IF NOT TestMode THEN BEGIN
                                   ExcelBuf.SetFriendlyFilename(STRSUBSTNO('%1-%2',GLBudgetName.Name,GLBudgetName.Description));
                                   ExcelBuf.OpenExcel;
-                                  ExcelBuf.GiveUserControl;
                                 END;
                               END;
 
@@ -320,7 +321,7 @@
                              ENU=Column Dimensions];
                   ToolTipML=[DEU=Legt Dimensionen fest, die für die Spalten gelten.;
                              ENU=Specifies dimensions that apply to the columns.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -334,7 +335,7 @@
                              ENU=Include Totaling Formulas];
                   ToolTipML=[DEU=Gibt an, wenn in Excel Summenformeln basierend auf den Summenfeldern im Fenster "Kontenplan" und für Dimensionswerte erstellt werden sollen.;
                              ENU=Specifies if you want sum formulas to be created in Excel based on the totaling fields used in the Chart of Accounts window and for dimension values.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=IncludeTotalingFormulas }
 
     }
@@ -555,6 +556,7 @@
           DimValue.SETFILTER("Dimension Value Type",'%1|%2',
             DimValue."Dimension Value Type"::Standard,DimValue."Dimension Value Type"::"Begin-Total");
           DimFilter := GetGLBudgetEntryDimFilter(ColumnDimCode[i]);
+          DimValue.SETRANGE(Code);
           IF DimFilter <> '' THEN
             DimValue.SETFILTER(Code,DimFilter);
           EnterRange(DimValue,DimensionRange,DimValue.FIELDNO(Code));
@@ -576,6 +578,16 @@
         UNTIL RecRef.NEXT = 0;
         DimensionRange[2,i] := RowNo - 1;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterEnterDimFilter@13(VAR GLBudgetEntry@1000 : Record 96;VAR ExcelBuffer@1001 : Record 370;VAR RowNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFilterGLAccount@17(VAR GLAccount@1000 : Record 15);
+    BEGIN
     END;
 
     BEGIN

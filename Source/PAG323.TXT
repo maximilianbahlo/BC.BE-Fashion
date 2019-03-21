@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDE11.00.00.19846;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Berichtsliste für EU-Verkaufsübersicht;
                ENU=ECSL Report List];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table740;
     SourceTableView=WHERE(VAT Report Config. Code=FILTER(VIES));
     PageType=List;
+    UsageCategory=ReportsAndAnalysis;
     CardPageID=ECSL Report;
     ActionList=ACTIONS
     {
@@ -44,7 +46,8 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 743;
                       Promoted=Yes;
-                      Image=Setup }
+                      Image=Setup;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS

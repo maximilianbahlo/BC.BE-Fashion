@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,OPP11.00,FN6.02;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -450,6 +450,17 @@
     { 58  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
+    { 59  ;   ;VAT Amt.            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."VAT Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                   G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                   Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                   Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Betrag MwSt.;
+                                                              ENU=VAT Amt.];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
     { 60  ;   ;Additional-Currency Net Change;Decimal;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Sum("G/L Entry"."Additional-Currency Amount" WHERE (G/L Account No.=FIELD(No.),
@@ -568,105 +579,6 @@
                                                               ENU=VAT Amount];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 5079200;;Create Cr. Memo     ;Boolean       ;CaptionML=[DEU=Errichte Gutschrift;
-                                                              ENU=Create Cr. Memo];
-                                                   Description=FN }
-    { 5157802;;Dim. for System Entries;Option     ;CaptionML=[DEU=Dimension für Systembuchung;
-                                                              ENU=Dim. for System Entries];
-                                                   OptionCaptionML=[DEU=Fibu Buch.-Blattzeile (immer),Sachkonto (immer),Sachkonto (wenn Buch.-Blattzeile leer);
-                                                                    ENU=Gen. Jnl. Line (Always),G/L Account (Always),G/L Account (if empty Gen. Jnl. Line)];
-                                                   OptionString=Gen. Jnl. Line (Always),G/L Account (Always),G/L Account (if empty Gen. Jnl. Line);
-                                                   Description=EA }
-    { 5157803;;Check Tax Key       ;Boolean       ;CaptionML=[DEU=Steuerschlüssel prüfen;
-                                                              ENU=Check Tax Key];
-                                                   Description=EA }
-    { 5157852;;Build Open Entries  ;Boolean       ;CaptionML=[DEU=Offene Posten bilden;
-                                                              ENU=Build Open Entries];
-                                                   Description=GLOE }
-    { 5157853;;Application Bal. Debit Acc.;Code20 ;TableRelation="G/L Account";
-                                                   CaptionML=[DEU=Ausgleichssaldo Sollkonto;
-                                                              ENU=Application Bal. Debit Account];
-                                                   Description=GLOE }
-    { 5157854;;Application Bal. Credit Acc.;Code20;TableRelation="G/L Account";
-                                                   CaptionML=[DEU=Ausgleichssaldo Habenkonto;
-                                                              ENU=Application Bal. Credit Account];
-                                                   Description=GLOE }
-    { 5157855;;Alt. Application Method;Option     ;CaptionML=[DEU=Abw. Ausgleichsmethode;
-                                                              ENU=Alt. Application Method];
-                                                   OptionCaptionML=[DEU=" ,Standard,Erweitert";
-                                                                    ENU=" ,Standard,Extended"];
-                                                   OptionString=[ ,Standard,Extended];
-                                                   Description=GLOE }
-    { 5157862;;Last Posting at     ;Date          ;CaptionML=[DEU=Letzte Buchung am;
-                                                              ENU=Last Posting at];
-                                                   Description=VAL }
-    { 5157882;;Acc. Schedule Name 1;Code10        ;TableRelation="Acc. Schedule Name";
-                                                   CaptionML=[DEU=Kontenschemaname 1;
-                                                              ENU=Acc. Schedule Name 1];
-                                                   Description=TAX }
-    { 5157883;;Acc. Schedule Name 2;Code10        ;TableRelation="Acc. Schedule Name";
-                                                   CaptionML=[DEU=Kontenschemaname 2;
-                                                              ENU=Acc. Schedule Name 2];
-                                                   Description=TAX }
-    { 5157884;;Acc. Schedule Name 3;Code10        ;TableRelation="Acc. Schedule Name";
-                                                   CaptionML=[DEU=Kontenschemaname 3;
-                                                              ENU=Acc. Schedule Name 3];
-                                                   Description=TAX }
-    { 5157885;;Acc. Schedule Line 1;Integer       ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Acc. Schedule Name 1));
-                                                   CaptionML=[DEU=Kontenschemazeile 1;
-                                                              ENU=Acc. Schedule Line 1];
-                                                   BlankZero=Yes;
-                                                   Description=TAX }
-    { 5157886;;Acc. Schedule Line 2;Integer       ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Acc. Schedule Name 2));
-                                                   CaptionML=[DEU=Kontenschemazeile 2;
-                                                              ENU=Acc. Schedule Line 2];
-                                                   BlankZero=Yes;
-                                                   Description=TAX }
-    { 5157887;;Acc. Schedule Line 3;Integer       ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Acc. Schedule Name 3));
-                                                   CaptionML=[DEU=Kontenschemazeile 3;
-                                                              ENU=Acc. Schedule Line 3];
-                                                   BlankZero=Yes;
-                                                   Description=TAX }
-    { 5157888;;Account Group 1     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 1;
-                                                              ENU=Account Group 1];
-                                                   Description=TAX }
-    { 5157889;;Account Group 2     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 2;
-                                                              ENU=Account Group 2];
-                                                   Description=TAX }
-    { 5157890;;Account Group 3     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 3;
-                                                              ENU=Account Group 3];
-                                                   Description=TAX }
-    { 5157891;;Acc. Sched. Line Description 1;Text80;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(Acc. Schedule Name 1),
-                                                                                                              Line No.=FIELD(Acc. Schedule Line 1)));
-                                                   CaptionML=[DEU=Schemazeile Beschreibung 1;
-                                                              ENU=Acc. Sched. Line Description 1];
-                                                   Description=TAX;
-                                                   Editable=No }
-    { 5157892;;Acc. Sched. Line Description 2;Text80;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(Acc. Schedule Name 2),
-                                                                                                              Line No.=FIELD(Acc. Schedule Line 2)));
-                                                   CaptionML=[DEU=Schemazeile Beschreibung 2;
-                                                              ENU=Acc. Sched. Line Description 2];
-                                                   Description=TAX;
-                                                   Editable=No }
-    { 5157893;;Acc. Sched. Line Description 3;Text80;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(Acc. Schedule Name 3),
-                                                                                                              Line No.=FIELD(Acc. Schedule Line 3)));
-                                                   CaptionML=[DEU=Schemazeile Beschreibung 3;
-                                                              ENU=Acc. Sched. Line Description 3];
-                                                   Description=TAX;
-                                                   Editable=No }
-    { 5157894;;Account Group 4     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 4;
-                                                              ENU=Account Group 4];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -680,10 +592,6 @@
     {    ;Name                                     }
     {    ;Account Type                             }
     {    ;Account Category                         }
-    {    ;Account Group 1                          }
-    {    ;Account Group 2                          }
-    {    ;Account Group 3                          }
-    {    ;Account Group 4                          }
   }
   FIELDGROUPS
   {
@@ -722,6 +630,8 @@
     BEGIN
       TESTFIELD("Account Type","Account Type"::Posting);
       TESTFIELD(Blocked,FALSE);
+
+      OnAfterCheckGLAcc(Rec);
     END;
 
     [External]
@@ -792,7 +702,8 @@
       UNTIL GLAccountSubAccount.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE GetCurrencyCode@3() : Code[10];
+    [External]
+    PROCEDURE GetCurrencyCode@3() : Code[10];
     BEGIN
       IF NOT GLSetupRead THEN BEGIN
         GLSetup.GET;
@@ -801,7 +712,8 @@
       EXIT(GLSetup."Additional Reporting Currency");
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::"G/L Account","No.",FieldNumber,ShortcutDimCode);
@@ -843,19 +755,12 @@
       EXIT("Account Type" IN ["Account Type"::Total,"Account Type"::"End-Total"]);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckGLAcc@9(VAR GLAccount@1000 : Record 15);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 01.11.08   Gen.Ledger Open Entries
-                      - New Field added
-      TAX  01.04.12   Balance and Taxes
-                      - New Fields added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

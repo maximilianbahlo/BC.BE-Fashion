@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Frage konfigurieren;
                ENU=Config. Question];
   }
@@ -108,7 +109,6 @@
     VAR
       Text002@1001 : TextConst 'DEU=Frage Nr. %1 ist bereits für das Feld %2 vorhanden.;ENU=Question no. %1 already exists for the field %2.';
 
-    [Internal]
     PROCEDURE FieldLookup@1();
     VAR
       ConfigQuestion1@1004 : Record 8612;
@@ -172,7 +172,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE LookupValue@3() : Text;
     VAR
       RecRef@1000 : RecordRef;

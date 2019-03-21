@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
                                  ENU=Open];
                       ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
                                  ENU=Open the card for the selected record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Edit;
                       OnAction=BEGIN
                                  OpenAttachment(("To-do No." = '') OR Task.Closed);
@@ -50,7 +50,7 @@
                                  ENU=Create];
                       ToolTipML=[DEU=Erstellt einen Dateianhang.;
                                  ENU=Create an attachment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=New;
                       OnAction=BEGIN
                                  CreateAttachment(("To-do No." = '') OR Task.Closed);
@@ -62,7 +62,7 @@
                                  ENU=Copy &from];
                       ToolTipML=[DEU=Kopiert aus einem Dateianhang.;
                                  ENU=Copy from an attachment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Copy;
                       OnAction=BEGIN
                                  CopyFromAttachment;
@@ -74,7 +74,7 @@
                                  ENU=Import];
                       ToolTipML=[DEU=Importiert einen Dateianhang.;
                                  ENU=Import an attachment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Import;
                       OnAction=BEGIN
                                  ImportAttachment;
@@ -86,7 +86,7 @@
                                  ENU=E&xport];
                       ToolTipML=[DEU=Exportiert einen Dateianhang.;
                                  ENU=Export an attachment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Export;
                       OnAction=BEGIN
                                  ExportAttachment;
@@ -98,7 +98,7 @@
                                  ENU=Remove];
                       ToolTipML=[DEU=Entfernt einen Dateianhang.;
                                  ENU=Remove an attachment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Cancel;
                       OnAction=BEGIN
                                  RemoveAttachment(TRUE);
@@ -117,13 +117,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
                            ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Language Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Aktivitätenvorlage an, die Sie für die Aufgabe ausgewählt haben.;
                            ENU=Specifies the description of the interaction template that you have chosen for the task.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
@@ -132,7 +132,7 @@
                            ENU=Attachment];
                 ToolTipML=[DEU=Gibt an, ob der verknüpfte Anhang übernommen wurde oder eindeutig ist.;
                            ENU=Specifies if the linked attachment is inherited or unique.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Attachment No." > 0;
                 OnAssistEdit=BEGIN
                                IF "Attachment No." = 0 THEN

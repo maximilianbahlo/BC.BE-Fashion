@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                            ENU=TableNo];
                 ToolTipML=[DEU=Gibt ggf. die Herkunftstabellennummer für diese Codeunit an.;
                            ENU=Specifies the source table number, if any, for this codeunit.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TableNo }
 
     { 4   ;2   ;Field     ;
@@ -35,7 +35,7 @@
                            ENU=No.];
                 ToolTipML=[DEU=Gibt die Nummer des Felds an.;
                            ENU=Specifies the number of the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
@@ -43,7 +43,7 @@
                            ENU=TableName];
                 ToolTipML=[DEU=Gibt den Namen der Tabelle an.;
                            ENU=Specifies the name of the table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TableName }
 
     { 8   ;2   ;Field     ;
@@ -51,7 +51,7 @@
                            ENU=FieldName];
                 ToolTipML=[DEU=Gibt den Namen des Felds an.;
                            ENU=Specifies the name of the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=FieldName }
 
     { 10  ;2   ;Field     ;
@@ -59,7 +59,7 @@
                            ENU=Type];
                 ToolTipML=[DEU=Gibt den Datentyp des ausgewählten Felds an.;
                            ENU=Specifies the data type of the selected field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
     { 12  ;2   ;Field     ;
@@ -67,7 +67,7 @@
                            ENU=Class];
                 ToolTipML=[DEU=Gibt die Klasse des Felds an.;
                            ENU=Specifies the class of the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Class }
 
     { 1900000007;0;Container;

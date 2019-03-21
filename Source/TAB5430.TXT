@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Planungsfehlerprotokoll;
                ENU=Planning Error Log];
     LookupPageID=Page5430;
@@ -97,7 +98,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE ShowError@2();
     VAR
       NoSeries@1012 : Record 308;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,6 @@
       AddnlInfoTxt@1008 : TextConst 'DEU=Weitere Informationen finden Sie unter %1.;ENU=For more information, go to %1.';
       BankDataConvServMgt@1003 : Codeunit 1265;
 
-    [Internal]
     PROCEDURE ConvertPaymentDataToFormat@9(VAR TempPaymentFileTempBlob@1002 : TEMPORARY Record 99008535;DataExch@1000 : Record 1220);
     VAR
       TempRequestBodyTempBlob@1001 : TEMPORARY Record 99008535;
@@ -241,6 +240,7 @@
       FileName@1005 : Text;
     BEGIN
       FileName := FileMgt.ServerTempFileName('txt');
+      FileMgt.IsAllowedPath(FileName,FALSE);
       File.WriteAllBytes(FileName,Convert.FromBase64String(Base64String));
       FileMgt.BLOBImportFromServerFile(TempPaymentFileTempBlob,FileName);
     END;

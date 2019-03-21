@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                 SourceExpr="Entry No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Fehlermeldung an, die beim Überprüfen eines MwSt.-Berichts generiert wurde.;
+                ToolTipML=[DEU=Gibt die Fehlermeldung an, die beim Validieren eines MwSt.-Berichts generiert wurde.;
                            ENU=Specifies the error message that is the result of validating a VAT report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Error Message" }

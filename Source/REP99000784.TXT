@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Arbeitsplatzauslastung;
                ENU=Machine Center Load];
+    ApplicationArea=#Manufacturing;
     OnPreReport=BEGIN
                   WorkCenterFilter := "Work Center".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

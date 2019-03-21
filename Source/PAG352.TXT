@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                            ENU=Period Start];
                 ToolTipML=[DEU=Gibt die Einkaufsstatistik für jeden Kreditor für eine bestimmte Zeitspanne ab dem angegebenen Datum an.;
                            ENU=Specifies purchase statistics for each vendor for a period of time, starting on the date that you specify.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Start" }
 
     { 6   ;2   ;Field     ;
@@ -54,7 +54,7 @@
                            ENU=Period Name];
                 ToolTipML=[DEU=Gibt den Namen des Zeitraums an, den Sie anzeigen möchten.;
                            ENU=Specifies the name of the period that you want to view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
@@ -64,7 +64,7 @@
                            ENU=Balance Due (LCY)];
                 ToolTipML=[DEU=Gibt den fälligen Saldo für den Kreditor in der Landeswährung an.;
                            ENU=Specifies the balance due to the vendor, in local currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Vend."Balance Due (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -78,7 +78,7 @@
                            ENU=Purchases (LCY)];
                 ToolTipML=[DEU=Gibt die Einkäufe in der Landeswährung an.;
                            ENU=Specifies the purchases, in local currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Vend."Purchases (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN

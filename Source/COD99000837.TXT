@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,15 +33,15 @@
       SetFromRefNo@1014 : Integer;
       SetFromVariantCode@1015 : Code[10];
       SetFromLocationCode@1016 : Code[10];
-      SetFromSerialNo@1018 : Code[20];
-      SetFromLotNo@1019 : Code[20];
+      SetFromSerialNo@1018 : Code[50];
+      SetFromLotNo@1019 : Code[50];
       SetFromQtyPerUOM@1020 : Decimal;
       Text006@1021 : TextConst 'DEU=Für %1 %2 %3 wurde Artikelverfolgung eingerichtet. Möchten Sie den Löschvorgang trotzdem ausführen?;ENU=The %1 %2 %3 has item tracking. Do you want to delete it anyway?';
       Text007@1017 : TextConst 'DEU=%1 %2 %3 weist Komponenten mit Artikelverfolgung auf. Trotzdem löschen?;ENU=The %1 %2 %3 has components with item tracking. Do you want to delete it anyway?';
       Text008@1022 : TextConst 'DEU=%1 %2 %3 und Komponenten davon weisen Artikelverfolgung auf. Trotzdem löschen?;ENU=The %1 %2 %3 and its components have item tracking. Do you want to delete them anyway?';
 
     [External]
-    PROCEDURE CreateReservation@1(VAR ProdOrderLine@1000 : Record 5406;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
+    PROCEDURE CreateReservation@1(VAR ProdOrderLine@1000 : Record 5406;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -171,6 +171,8 @@
           HasError := TRUE;
       IF NewProdOrderLine."Line No." <> OldProdOrderLine."Line No." THEN
         HasError := TRUE;
+
+      OnVerifyChangeOnBeforeHasError(NewProdOrderLine,OldProdOrderLine,HasError,ShowError);
 
       IF HasError THEN
         IF (NewProdOrderLine."Item No." <> OldProdOrderLine."Item No.") OR
@@ -415,6 +417,11 @@
       ReservEntry.SetSourceFilter(DATABASE::"Prod. Order Line",ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",-1,TRUE);
       ReservEntry.SetSourceFilter2('',ProdOrderLine."Line No.");
       CreateReservEntry.UpdateItemTrackingAfterPosting(ReservEntry);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@10(NewProdOrderLine@1000 : Record 5406;OldProdOrderLine@1001 : Record 5406;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.04.18;
+    Date=13.11.18;
     Time=12:00:00;
     Version List=;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Token-Cache;
                ENU=Token Cache];
   }
@@ -26,6 +27,10 @@
                                                               ENU=Cache Write Time] }
     { 5   ;   ;Cache Data          ;BLOB          ;CaptionML=[DEU=Cache-Daten;
                                                               ENU=Cache Data] }
+    { 6   ;   ;User String Unique ID;Text80       ;CaptionML=[DEU=Eindeutige ID der Benutzerzeichenfolge;
+                                                              ENU=User String Unique ID] }
+    { 7   ;   ;Tenant String Unique ID;Text80     ;CaptionML=[DEU=Eindeutige ID der Tenantzeichenfolge;
+                                                              ENU=Tenant String Unique ID] }
   }
   KEYS
   {

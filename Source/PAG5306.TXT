@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Outlook-Objekts an, das Sie synchronisieren möchten. Dieses Objekt kann ein Outlook-Element, eine Outlook-Sammlung oder eine Outlook-Eigenschaft sein.;
                            ENU=Specifies the name of the Outlook object which you want to synchronize. This object can be an Outlook item, collection, or property.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;

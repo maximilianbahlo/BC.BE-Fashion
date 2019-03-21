@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kontakt;
-               ENU=Contact];
+    CaptionML=[DEU=Debitor;
+               ENU=Customer];
     SourceTable=Table18;
     DataCaptionExpr=Name;
     PageType=Card;
@@ -47,7 +47,8 @@
                    END;
 
     OnDeleteRecord=BEGIN
-                     O365SalesManagement.BlockCustomerAndDeleteContact(Rec);
+                     O365SalesManagement.BlockOrDeleteCustomerAndDeleteContact(Rec);
+                     EXIT(FALSE);
                    END;
 
     OnQueryClosePage=BEGIN
@@ -56,6 +57,7 @@
 
     OnAfterGetCurrRecord=VAR
                            TaxArea@1001 : Record 318;
+                           LanguageManagement@1000 : Codeunit 43;
                          BEGIN
                            CreateCustomerFromTemplate;
 
@@ -64,67 +66,17 @@
                            IF TaxArea.GET("Tax Area Code") THEN
                              TaxAreaDescription := TaxArea.GetDescriptionInCurrentLanguage;
 
+                           BlockedStatus := IsBlocked;
+
                            // Supergroup is visible only if one of the two subgroups is visible
                            SalesAndPaymentsVisible := (NOT TotalsHidden) OR
                              (("Contact Type" = "Contact Type"::Company) AND IsUsingVAT);
+
+                           LanguageName := LanguageManagement.GetWindowsLanguageNameFromLanguageCode("Language Code");
+                           CountryRegionCode := "Country/Region Code";
+                           CurrPageEditable := CurrPage.EDITABLE;
                          END;
 
-    ActionList=ACTIONS
-    {
-      { 11      ;0   ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 9       ;1   ;Action    ;
-                      Name=NewSalesInvoice;
-                      CaptionML=[DEU=Neue Rechnung;
-                                 ENU=New Invoice];
-                      ToolTipML=[DEU=Eine neue Rechnung für den Debitor erstellen;
-                                 ENU=Create a new invoice for the customer.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Visible=NewDocumentActionVisible;
-                      Enabled=Name <> '';
-                      PromotedIsBig=Yes;
-                      Image=Invoicing-MDL-Invoice;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 O365SalesManagement.OpenNewInvoiceForCustomer(Rec);
-                               END;
-                                }
-      { 10      ;1   ;Action    ;
-                      Name=NewSalesQuote;
-                      CaptionML=[DEU=Neue Schätzung;
-                                 ENU=New Estimate];
-                      ToolTipML=[DEU=Eine Schätzung für den Debitor anlegen;
-                                 ENU=Create an estimate for the customer.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Visible=NewDocumentActionVisible;
-                      Enabled=Name <> '';
-                      PromotedIsBig=Yes;
-                      Image=Invoicing-MDL-Quote;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 O365SalesManagement.OpenNewQuoteForCustomer(Rec);
-                               END;
-                                }
-      { 24      ;1   ;Action    ;
-                      Name=Delete;
-                      CaptionML=[DEU=Löschen;
-                                 ENU=Delete];
-                      ToolTipML=[DEU=Löscht den Datensatz.;
-                                 ENU=Delete the record.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Invoicing-MDL-Delete;
-                      OnAction=BEGIN
-                                 IF NOT CONFIRM(DeleteQst,FALSE) THEN
-                                   EXIT;
-                                 O365SalesManagement.BlockCustomerAndDeleteContact(Rec);
-                                 CurrPage.CLOSE;
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
@@ -133,18 +85,20 @@
 
     { 2   ;1   ;Group     ;
                 Name=General;
-                CaptionML=[DEU=Grundlegendes Profil;
-                           ENU=Basic Profile];
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
                 GroupType=Group }
 
     { 3   ;2   ;Field     ;
-                CaptionML=[DEU=Kontaktname;
-                           ENU=Contact Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an.;
                            ENU=Specifies the customer's name.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Name;
-                Importance=Promoted }
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                           END;
+                            }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Kontakt ein Unternehmen oder eine Person ist.;
@@ -154,16 +108,22 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Contact Type";
                 OnValidate=BEGIN
-                             VALIDATE("Prices Including VAT","Contact Type" = "Contact Type"::Person);
+                             CurrPage.UPDATE(TRUE);
                            END;
                             }
 
-    { 26  ;1   ;Group     ;
-                CaptionML=[DEU=Kontaktinformationen;
-                           ENU=Contact Info];
+    { 130 ;1   ;Group     ;
+                CaptionML=[DEU=Kontakt und Adresse;
+                           ENU=Contact & Address];
                 GroupType=Group }
 
-    { 4   ;2   ;Field     ;
+    { 122 ;2   ;Group     ;
+                Name=ContactDetails;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
+                GroupType=Group }
+
+    { 4   ;3   ;Field     ;
                 ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=E-Mail-Adresse;
                            ENU=Email Address];
@@ -175,53 +135,110 @@
                 OnValidate=VAR
                              MailManagement@1000 : Codeunit 9520;
                            BEGIN
-                             IF "E-Mail" <> '' THEN
-                               MailManagement.CheckValidEmailAddress("E-Mail");
+                             MailManagement.ValidateEmailAddressField("E-Mail");
                            END;
                             }
 
-    { 7   ;2   ;Field     ;
+    { 7   ;3   ;Field     ;
+                CaptionML=[DEU=Telefonnummer;
+                           ENU=Phone Number];
                 ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
                            ENU=Specifies the customer's telephone number.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Phone No.";
                 Importance=Promoted }
 
-    { 27  ;1   ;Group     ;
-                CaptionML=[DEU=Geschäftsadresse;
-                           ENU=Business Address];
+    { 129 ;2   ;Group     ;
+                Name=AddressDetails;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 GroupType=Group }
 
-    { 15  ;2   ;Field     ;
+    { 15  ;3   ;Field     ;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Address }
 
-    { 17  ;2   ;Field     ;
+    { 17  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Address 2" }
 
-    { 18  ;2   ;Field     ;
-                Lookup=No;
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Post Code" }
-
-    { 22  ;2   ;Field     ;
+    { 22  ;3   ;Field     ;
                 Lookup=No;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=City }
 
-    { 20  ;2   ;Field     ;
+    { 18  ;3   ;Field     ;
+                Lookup=No;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Post Code" }
+
+    { 20  ;3   ;Field     ;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=County }
 
-    { 23  ;2   ;Field     ;
+    { 23  ;3   ;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Länder-/Regionscode;
+                           ENU=Country/Region Code];
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Country/Region Code";
-                LookupPageID=BC O365 Country/Region List }
+                SourceExpr=CountryRegionCode;
+                TableRelation=Country/Region;
+                Editable=CurrPageEditable;
+                LookupPageID=BC O365 Country/Region List;
+                OnValidate=BEGIN
+                             CountryRegionCode := O365SalesInvoiceMgmt.FindCountryCodeFromInput(CountryRegionCode);
+                             "Country/Region Code" := CountryRegionCode;
+                           END;
+                            }
+
+    { 123 ;3   ;Field     ;
+                Name=ShowMap;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors auf Ihrer bevorzugten Kartenwebsite an.;
+                           ENU=Specifies the customer's address on your preferred map website.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShowMapLbl;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              CurrPage.UPDATE(TRUE);
+                              DisplayMap;
+                            END;
+
+                ShowCaption=No }
+
+    { 30  ;3   ;Field     ;
+                Name=LanguageName;
+                CaptionML=[DEU=Bevorzugte Sprache;
+                           ENU=Preferred Language];
+                ToolTipML=[DEU=Gibt die bevorzugte Sprache für den Kontakt an.;
+                           ENU=Specifies the preferred language for the contact.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=LanguageName;
+                Importance=Promoted;
+                Visible=FALSE;
+                OnValidate=VAR
+                             LanguageManagement@1001 : Codeunit 43;
+                             NewLanguageCode@1000 : Code[10];
+                           BEGIN
+                             NewLanguageCode :=
+                               LanguageManagement.GetLanguageCodeFromLanguageID(
+                                 LanguageManagement.GetWindowsLanguageIDFromLanguageName(LanguageName));
+                             IF NewLanguageCode <> '' THEN
+                               "Language Code" := NewLanguageCode;
+                             UpdateLanguageCodeOnUnpostedDocuments;
+                             CurrPage.UPDATE;
+                           END;
+
+                OnLookup=BEGIN
+                           LookupLanguage;
+                         END;
+
+                QuickEntry=FALSE }
 
     { 28  ;1   ;Group     ;
                 CaptionML=[DEU=Verkauf und Zahlungen;
@@ -243,7 +260,8 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Balance (LCY)";
                 AutoFormatType=10;
-                AutoFormatExpr='1' }
+                AutoFormatExpr='1';
+                Importance=Promoted }
 
     { 6   ;3   ;Field     ;
                 Lookup=No;
@@ -302,6 +320,8 @@
                 NotBlank=Yes;
                 SourceExpr=TaxAreaDescription;
                 Importance=Promoted;
+                Enabled=CurrPageEditable;
+                Editable=FALSE;
                 OnLookup=VAR
                            TaxArea@1001 : Record 318;
                          BEGIN
@@ -311,29 +331,111 @@
                            END;
                          END;
 
+                OnAssistEdit=VAR
+                               TaxArea@1000 : Record 318;
+                             BEGIN
+                               IF PAGE.RUNMODAL(PAGE::"O365 Tax Area List",TaxArea) = ACTION::LookupOK THEN BEGIN
+                                 VALIDATE("Tax Area Code",TaxArea.Code);
+                                 TaxAreaDescription := TaxArea.GetDescriptionInCurrentLanguage;
+                                 CurrPage.UPDATE;
+                               END;
+                             END;
+
                 QuickEntry=FALSE }
+
+    { 34  ;1   ;Group     ;
+                Name=Status;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                Visible=BlockedStatus;
+                GroupType=Group }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Gesperrt;
+                           ENU=Blocked];
+                ToolTipML=[DEU=Gibt an, ob der Debitor für weitere Geschäftsvorgänge gesperrt werden soll.;
+                           ENU=Specifies if you want to block the customer for any further business.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=BlockedStatus;
+                OnValidate=BEGIN
+                             IF NOT BlockedStatus THEN
+                               IF CONFIRM(UnblockCustomerQst) THEN BEGIN
+                                 VALIDATE(Blocked,Blocked::" ");
+                                 IF NOT ContBusRel.FindByRelation(ContBusRel."Link to Table"::Customer,"No.") THEN
+                                   CustContUpdate.OnInsert(Rec)
+                               END ELSE
+                                 BlockedStatus := TRUE
+                             ELSE
+                               VALIDATE(Blocked,Blocked::All)
+                           END;
+                            }
+
+    { 31  ;1   ;Group     ;
+                Name=Privacy;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Exportieren Sie die vertraulichen Daten des Debitors in eine Excel-Datei und senden Sie sie zur Überprüfung per E-Mail an sich selbst, bevor Sie sie an den Debitor senden.;
+                                     ENU=Export customer privacy data in an Excel file and email it to yourself for review before sending it to the customer.] }
+
+    { 29  ;2   ;Field     ;
+                Name=ExportData;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=ExportDataLbl;
+                Importance=Promoted;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              SETRECFILTER;
+                              PAGE.RUNMODAL(PAGE::"O365 Export Customer Data",Rec);
+                            END;
+
+                ShowCaption=No }
+
+    { 51  ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50  ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page785;
+                PartType=Page }
+
+    { 43  ;1   ;Part      ;
+                Name=SalesHistSelltoFactBox;
+                CaptionML=[DEU=Verkaufshistorie;
+                           ENU=Sales History];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SubPageLink=No.=FIELD(No.),
+                            Currency Filter=FIELD(Currency Filter),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
+                PagePartID=Page2309;
+                PartType=Page }
 
   }
   CODE
   {
     VAR
+      ContBusRel@1017 : Record 5054;
       CustContUpdate@1006 : Codeunit 5056;
       O365SalesManagement@1013 : Codeunit 2107;
-      ProcessNewCustomerOptionQst@1001 : TextConst 'DEU=Weiter bearbeiten,Verwerfen;ENU=Keep editing,Discard';
-      ProcessNewCustomerInstructionTxt@1003 : TextConst 'DEU=Name ist nicht vorhanden. Möchten Sie den Debitoren behalten?;ENU=Name is missing. Keep the customer?';
+      O365SalesInvoiceMgmt@1014 : Codeunit 2310;
       CustomerCardState@1000 : 'Keep,Delete,Prompt';
       NewMode@1007 : Boolean;
       IsUsingVAT@1005 : Boolean;
-      NewDocumentActionVisible@1010 : Boolean;
       OverdueAmount@1008 : Decimal;
       TaxAreaDescription@1004 : Text[50];
-      DeleteQst@1002 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
       TotalsHidden@1009 : Boolean;
       SalesAndPaymentsVisible@1011 : Boolean;
+      LanguageName@1012 : Text;
+      ClosePageQst@1016 : TextConst 'DEU=Sie haben keinen Namen angegeben. Möchten Sie diesen Debitor speichern?;ENU=You haven''t specified a name. Do you want to save this customer?';
+      CountryRegionCode@1015 : Code[10];
+      BlockedStatus@1022 : Boolean;
+      UnblockCustomerQst@1003 : TextConst 'DEU=Sind Sie sicher, dass die Sperre des Debitors für weitere Geschäftsvorgänge aufgehoben werden soll?;ENU=Are you sure you want to unblock the customer for further business?';
+      ExportDataLbl@1001 : TextConst 'DEU=Vertrauliche Daten des Debitors exportieren;ENU=Export customer privacy data';
+      ShowMapLbl@1020 : TextConst 'DEU=Auf Karte anzeigen;ENU=Show on Map';
+      CurrPageEditable@1035 : Boolean;
 
     LOCAL PROCEDURE CanExitAfterProcessingCustomer@2() : Boolean;
-    VAR
-      Response@1001 : ',KeepEditing,Discard';
     BEGIN
       IF "No." = '' THEN
         EXIT(TRUE);
@@ -341,15 +443,12 @@
       IF CustomerCardState = CustomerCardState::Delete THEN
         EXIT(DeleteCustomerRelatedData);
 
-      IF GUIALLOWED AND (CustomerCardState = CustomerCardState::Prompt)
-         AND (Blocked = Blocked::" ") AND NOT "Privacy Blocked"
-      THEN
-        CASE STRMENU(ProcessNewCustomerOptionQst,Response::KeepEditing,ProcessNewCustomerInstructionTxt) OF
-          Response::Discard:
-            EXIT(DeleteCustomerRelatedData);
-          ELSE
-            EXIT(FALSE);
-        END;
+      IF GUIALLOWED AND (CustomerCardState = CustomerCardState::Prompt) AND NOT IsBlocked
+      THEN BEGIN
+        IF CONFIRM(ClosePageQst,TRUE) THEN
+          EXIT(TRUE);
+        EXIT(DeleteCustomerRelatedData);
+      END;
 
       EXIT(TRUE);
     END;
@@ -388,9 +487,35 @@
       END;
     END;
 
-    PROCEDURE SetNewDocumentActionsVisible@5();
+    LOCAL PROCEDURE LookupLanguage@11();
+    VAR
+      Language@1002 : Record 8;
+      LanguageManagement@1001 : Codeunit 43;
+      LanguageID@1000 : Integer;
     BEGIN
-      NewDocumentActionVisible := TRUE;
+      IF "Language Code" <> '' THEN
+        IF NOT Language.GET("Language Code") THEN
+          Language."Windows Language ID" := WINDOWSLANGUAGE;
+      LanguageID := Language."Windows Language ID";
+      LanguageManagement.LookupApplicationLanguage(LanguageID);
+      Language.SETRANGE("Windows Language ID",LanguageID);
+      IF Language.FINDFIRST THEN
+        "Language Code" := Language.Code
+      ELSE
+        "Language Code" := '';
+
+      UpdateLanguageCodeOnUnpostedDocuments;
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE UpdateLanguageCodeOnUnpostedDocuments@6();
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      IF "Language Code" = xRec."Language Code" THEN
+        EXIT;
+      SalesHeader.SETRANGE("Bill-to Customer No.","No.");
+      SalesHeader.MODIFYALL("Language Code","Language Code");
     END;
 
     BEGIN

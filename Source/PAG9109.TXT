@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
     { 1   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt einen eindeutigen Code für den Artikel an, mit dem die automatische Datenerfassung vereinfacht wird.;
                            ENU=Specifies a unique code for the item in terms that are useful for automatic data capture.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 SourceExpr="Identifier Code" }
 
     { 3   ;1   ;Field     ;
@@ -55,7 +55,7 @@
     { 7   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den beim Kauf des Artikels verwendeten Einheitencode an.;
                            ENU=Specifies the unit of measure code used when you purchase the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Purch. Unit of Measure" }
 
     { 9   ;1   ;Field     ;
@@ -106,8 +106,7 @@
 
     LOCAL PROCEDURE ShowDetails@1102601001();
     BEGIN
-      // Fashion: PAGE.RUN(PAGE::"Item Card",Rec);
-      OpenItemDetailsPage_FN(Rec);  // Fashion
+      PAGE.RUN(PAGE::"Item Card",Rec);
     END;
 
     LOCAL PROCEDURE NetWeight@1102601000() : Decimal;

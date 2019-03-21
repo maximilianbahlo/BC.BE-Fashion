@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -117,7 +117,7 @@
                                  ENU=&Time Sheet Comments];
                       ToolTipML=[DEU=Kommentare über den Arbeitszeitnachweis anzeigen.;
                                  ENU=View comments about the time sheet.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 955;
                       RunPageLink=No.=FIELD(Time Sheet No.),
                                   Time Sheet Line No.=CONST(0);
@@ -130,7 +130,7 @@
                                  ENU=&Line Comments];
                       ToolTipML=[DEU=Dient zum Anzeigen oder Erstellen von Kommentaren.;
                                  ENU=View or create comments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 955;
                       RunPageLink=No.=FIELD(Time Sheet No.),
                                   Time Sheet Line No.=FIELD(Line No.);
@@ -489,6 +489,7 @@
                 Name=Field6;
                 Width=6;
                 ApplicationArea=#Jobs;
+                DecimalPlaces=0:2;
                 BlankZero=Yes;
                 SourceExpr=CellData[6];
                 CaptionClass='3,' + ColumnCaption[6];
@@ -505,6 +506,7 @@
                 Name=Field7;
                 Width=6;
                 ApplicationArea=#Jobs;
+                DecimalPlaces=0:2;
                 BlankZero=Yes;
                 SourceExpr=CellData[7];
                 CaptionClass='3,' + ColumnCaption[7];
@@ -584,7 +586,6 @@
       Text010@1019 : TextConst 'DEU=Möchten Sie Zeilen auf der Grundlage der Projektplanung (%1) erstellen?;ENU=Do you want to create lines from job planning (%1)?';
       AllowEdit@1011 : Boolean;
 
-    [Internal]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;
@@ -659,6 +660,7 @@
     LOCAL PROCEDURE Process@4(Action@1000 : 'Submit Selected,Submit All,Reopen Selected,Reopen All');
     VAR
       TimeSheetLine@1001 : Record 951;
+      TempTimeSheetLine@1003 : TEMPORARY Record 951;
       ActionType@1002 : 'Submit,Reopen';
     BEGIN
       CurrPage.SAVERECORD;
@@ -670,6 +672,8 @@
         ELSE
           CurrPage.SETSELECTIONFILTER(TimeSheetLine);
       END;
+      OnProcessOnAfterTimeSheetLinesFiltered(TimeSheetLine,Action);
+      TimeSheetMgt.CopyFilteredTimeSheetLinesToBuffer(TimeSheetLine,TempTimeSheetLine);
       IF TimeSheetLine.FINDSET THEN
         REPEAT
           CASE Action OF
@@ -681,6 +685,7 @@
               TimeSheetApprovalMgt.ReopenSubmitted(TimeSheetLine);
           END;
         UNTIL TimeSheetLine.NEXT = 0;
+      OnAfterProcess(TempTimeSheetLine,Action);
       CurrPage.UPDATE(TRUE);
     END;
 
@@ -781,11 +786,28 @@
         ActionType::Reopen:
           TimeSheetLine.SETRANGE(Status,TimeSheetLine.Status::Submitted);
       END;
+
+      OnAfterFilterAllLines(TimeSheetLine,ActionType);
     END;
 
     LOCAL PROCEDURE ShowDialog@5(ActionType@1001 : 'Submit,Reopen') : Integer;
     BEGIN
       EXIT(STRMENU(GetDialogText(ActionType),1,TimeSheetApprovalMgt.GetTimeSheetDialogInstruction(ActionType)));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterAllLines@13(VAR TimeSheetLine@1001 : Record 951;ActionType@1000 : 'Submit,Reopen');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProcessOnAfterTimeSheetLinesFiltered@15(VAR TimeSheetLine@1001 : Record 951;Action@1000 : 'Submit Selected,Submit All,Reopen Selected,Reopen All');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterProcess@18(VAR TimeSheetLine@1001 : Record 951;Action@1000 : 'Submit Selected,Submit All,Reopen Selected,Reopen All');
+    BEGIN
     END;
 
     BEGIN

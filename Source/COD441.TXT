@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -14,6 +14,12 @@
   }
   CODE
   {
+    VAR
+      JobQueueEntryHasStartedTxt@1000 : TextConst '@@@=%1 - job queue frequency;DEU=Ein Einzelvorgang zum Ändern des Status von "Vorauszahlung ausstehend" zu "Freigabe" hat mit der Frequenz %1 begonnen.;ENU=A job for changing the status from Pending Prepayment to Release has started with the frequency %1.';
+      StatusOfSalesOrderIsChangedTxt@1002 : TextConst '@@@=%1 - sales order no.;DEU=Der Status des Auftrags %1 wurde von "Vorauszahlung ausstehend" zu "Freigabe" geändert.;ENU=The status of the sales order %1 is changed from Pending Prepayment to Release.';
+      StatusOfPurchaseOrderIsChangedTxt@1003 : TextConst '@@@=%1 - purchase order no.;DEU=Der Status der Bestellung %1 wurde von "Vorauszahlung ausstehend" zu "Freigabe" geändert.;ENU=The status of the purchase order %1 is changed from Pending Prepayment to Release.';
+      UpdateSalesOrderStatusTxt@1004 : TextConst 'DEU=Auftragsstatus aktualisieren.;ENU=Update sales order status.';
+      UpdatePurchaseOrderStatusTxt@1001 : TextConst 'DEU=Bestellungsstatus aktualisieren.;ENU=Update purchase order status.';
 
     [External]
     PROCEDURE SetSalesPrepaymentPct@1000000000(VAR SalesLine@1000000000 : Record 37;Date@1000000002 : Date);
@@ -103,7 +109,14 @@
     PROCEDURE TestSalesPrepayment@37(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       SalesLine@1001 : Record 37;
+      IsHandled@1002 : Boolean;
+      TestResult@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestSalesPrepayment(SalesHeader,TestResult,IsHandled);
+      IF IsHandled THEN
+        EXIT(TestResult);
+
       SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
       SalesLine.SETRANGE("Document No.",SalesHeader."No.");
       SalesLine.SETFILTER("Prepmt. Line Amount",'<>%1',0);
@@ -118,7 +131,14 @@
     PROCEDURE TestPurchasePrepayment@36(PurchaseHeader@1000 : Record 38) : Boolean;
     VAR
       PurchaseLine@1001 : Record 39;
+      IsHandled@1002 : Boolean;
+      TestResult@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestPurchPrepayment(PurchaseHeader,TestResult,IsHandled);
+      IF IsHandled THEN
+        EXIT(TestResult);
+
       PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
       PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
       PurchaseLine.SETFILTER("Prepmt. Line Amount",'<>%1',0);
@@ -181,6 +201,96 @@
         UNTIL PurchInvHeader.NEXT = 0;
 
       EXIT(FALSE);
+    END;
+
+    PROCEDURE UpdatePendingPrepaymentSales@4();
+    VAR
+      SalesHeader@1000 : Record 36;
+      PrepaymentMgt@1002 : Codeunit 441;
+    BEGIN
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
+      SalesHeader.SETRANGE(Status,SalesHeader.Status::"Pending Prepayment");
+      IF SalesHeader.FINDSET(TRUE) THEN
+        REPEAT
+          IF NOT PrepaymentMgt.TestSalesPayment(SalesHeader) THEN BEGIN
+            CODEUNIT.RUN(CODEUNIT::"Release Sales Document",SalesHeader);
+            IF SalesHeader.Status = SalesHeader.Status::Released THEN
+              SENDTRACETAG(
+                '0000254',UpdateSalesOrderStatusTxt,VERBOSITY::Normal,
+                STRSUBSTNO(StatusOfSalesOrderIsChangedTxt,FORMAT(SalesHeader."No.")),DATACLASSIFICATION::CustomerContent);
+          END;
+        UNTIL SalesHeader.NEXT = 0;
+    END;
+
+    PROCEDURE UpdatePendingPrepaymentPurchase@10();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PrepaymentMgt@1001 : Codeunit 441;
+    BEGIN
+      PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Order);
+      PurchaseHeader.SETRANGE(Status,PurchaseHeader.Status::"Pending Prepayment");
+      IF PurchaseHeader.FINDSET(TRUE) THEN
+        REPEAT
+          IF NOT PrepaymentMgt.TestPurchasePayment(PurchaseHeader) THEN BEGIN
+            CODEUNIT.RUN(CODEUNIT::"Release Purchase Document",PurchaseHeader);
+            IF PurchaseHeader.Status = PurchaseHeader.Status::Released THEN
+              SENDTRACETAG(
+                '0000255',UpdatePurchaseOrderStatusTxt,VERBOSITY::Normal,
+                STRSUBSTNO(StatusOfPurchaseOrderIsChangedTxt,FORMAT(PurchaseHeader."No.")),DATACLASSIFICATION::CustomerContent);
+          END;
+        UNTIL PurchaseHeader.NEXT = 0;
+    END;
+
+    PROCEDURE CreateAndStartJobQueueEntrySales@11(UpdateFrequency@1002 : 'Never,Daily,Weekly');
+    BEGIN
+      CreateAndStartJobQueueEntry(
+        CODEUNIT::"Upd. Pending Prepmt. Sales",UpdateFrequency,UpdateSalesOrderStatusTxt);
+    END;
+
+    PROCEDURE CreateAndStartJobQueueEntryPurchase@12(UpdateFrequency@1002 : 'Never,Daily,Weekly');
+    BEGIN
+      CreateAndStartJobQueueEntry(
+        CODEUNIT::"Upd. Pending Prepmt. Purchase",UpdateFrequency,UpdatePurchaseOrderStatusTxt);
+    END;
+
+    PROCEDURE CreateAndStartJobQueueEntry@5(CodeunitID@1001 : Integer;UpdateFrequency@1002 : 'Never,Daily,Weekly';Category@1004 : Text);
+    VAR
+      JobQueueEntry@1000 : Record 472;
+      JobQueueManagement@1003 : Codeunit 456;
+    BEGIN
+      JobQueueManagement.DeleteJobQueueEntries(JobQueueEntry."Object Type to Run"::Codeunit,CodeunitID);
+
+      JobQueueEntry."No. of Minutes between Runs" := UpdateFrequencyToNoOfMinutes(UpdateFrequency);
+      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
+      JobQueueEntry."Object ID to Run" := CodeunitID;
+      JobQueueManagement.CreateJobQueueEntry(JobQueueEntry);
+
+      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+      SENDTRACETAG(
+        '0000256',Category,VERBOSITY::Normal,
+        STRSUBSTNO(JobQueueEntryHasStartedTxt,FORMAT(UpdateFrequency)),DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE UpdateFrequencyToNoOfMinutes@46(UpdateFrequency@1000 : 'Never,Daily,Weekly') : Integer;
+    BEGIN
+      CASE UpdateFrequency OF
+        UpdateFrequency::Never:
+          EXIT(0);
+        UpdateFrequency::Daily:
+          EXIT(60 * 24);
+        UpdateFrequency::Weekly:
+          EXIT(60 * 24 * 7);
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestSalesPrepayment@6(SalesHeader@1000 : Record 36;VAR TestResult@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestPurchPrepayment@8(PurchHeader@1000 : Record 38;VAR TestResult@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

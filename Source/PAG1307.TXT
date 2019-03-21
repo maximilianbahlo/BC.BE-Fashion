@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -87,27 +87,16 @@
       ImageO365GettingStartedPageData@1003 : Record 1308;
       ImagPageDataMediaResources@1004 : Record 2000000182;
       FirstPageVisible@1001 : Boolean;
-      BodyText@1002 : BigText;
+      BodyText@1002 : Text;
       CurrentPageID@1000 : Integer;
+      GetDevice1Txt@1005 : TextConst '@@@="%1=PRODUCTNAME.MARKETING";DEU=Herzlich willkommen! Arbeiten Sie direkt auf Ihrem Gerät mit Geschäftsdaten.;ENU=Welcome! Work with business data right here on your device.';
 
     LOCAL PROCEDURE LoadRecords@1();
-    VAR
-      TextO365GettingStartedPageData@1000 : Record 1308;
-      MediaResourcesMgt@1001 : Codeunit 9755;
-      TempBodyText@1002 : Text;
     BEGIN
       ImageO365GettingStartedPageData.GetPageImage(ImageO365GettingStartedPageData,CurrentPageID,PAGE::"O365 Getting Started Device");
       IF ImagPageDataMediaResources.GET(ImageO365GettingStartedPageData."Media Resources Ref") THEN;
 
-      IF TextO365GettingStartedPageData.GetPageBodyText(
-           TextO365GettingStartedPageData,CurrentPageID,PAGE::"O365 Getting Started Device")
-      THEN BEGIN
-        TempBodyText := MediaResourcesMgt.ReadTextFromMediaResource(TextO365GettingStartedPageData."Media Resources Ref");
-        IF TempBodyText = '' THEN
-          EXIT;
-        CLEAR(BodyText);
-        BodyText.ADDTEXT(STRSUBSTNO(TempBodyText,PRODUCTNAME.MARKETING));
-      END;
+      BodyText := STRSUBSTNO(GetDevice1Txt,PRODUCTNAME.MARKETING);
     END;
 
     BEGIN

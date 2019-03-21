@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Problem-/Lösungszuordnungen;
                ENU=Fault/Resolution Codes Relationships];
+    ApplicationArea=#Service;
     SourceTable=Table5920;
     DelayedInsert=Yes;
     SourceTableView=SORTING(Service Item Group Code,Fault Code,Occurrences)
                     ORDER(Descending);
     PageType=Worksheet;
+    UsageCategory=Administration;
     OnQueryClosePage=BEGIN
                        IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN
                          OKOnPush;

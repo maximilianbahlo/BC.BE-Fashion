@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,10 +13,24 @@
   }
   FIELDS
   {
-    { 2   ;   ;CRM ID              ;GUID          ;CaptionML=[DEU=CRM-ID;
+    { 2   ;   ;CRM ID              ;GUID          ;OnValidate=BEGIN
+                                                                CLEAR("Last Synch. CRM Job ID");
+                                                                "Last Synch. CRM Modified On" := 0DT;
+                                                                "Last Synch. CRM Result" := 0;
+                                                                Skipped := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=CRM-ID;
                                                               ENU=CRM ID];
                                                    Description=An ID of a record in Microsoft Dynamics CRM }
     { 3   ;   ;Integration ID      ;GUID          ;TableRelation="Integration Record"."Integration ID";
+                                                   OnValidate=BEGIN
+                                                                CLEAR("Last Synch. Job ID");
+                                                                "Last Synch. Modified On" := 0DT;
+                                                                "Last Synch. Result" := 0;
+                                                                Skipped := FALSE;
+                                                              END;
+
                                                    CaptionML=[DEU=Integrations-ID;
                                                               ENU=Integration ID] }
     { 4   ;   ;Last Synch. Modified On;DateTime   ;CaptionML=[DEU=Letzte Synchronisierung geändert am;
@@ -75,6 +89,29 @@
       EXIT(CRMIdFieldRef.VALUE);
     END;
 
+    [External]
+    PROCEDURE GetCRMRecordID@31(IntegrationTableID@1004 : Integer;VAR CRMRecID@1000 : RecordID) Found : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
+    BEGIN
+      Found := GetCRMRecordRef(IntegrationTableID,RecRef);
+      CRMRecID := RecRef.RECORDID;
+      RecRef.CLOSE;
+    END;
+
+    [External]
+    PROCEDURE GetCRMRecordRef@33(IntegrationTableID@1004 : Integer;VAR RecRef@1000 : RecordRef) : Boolean;
+    VAR
+      FieldRef@1002 : FieldRef;
+      KeyRef@1001 : KeyRef;
+    BEGIN
+      RecRef.OPEN(IntegrationTableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      FieldRef := KeyRef.FIELDINDEX(1);
+      FieldRef.SETRANGE("CRM ID");
+      EXIT(RecRef.FINDFIRST);
+    END;
+
     PROCEDURE GetLatestJobIDFilter@23() : Text;
     VAR
       IntegrationSynchJob@1000 : Record 5338;
@@ -85,46 +122,30 @@
       EXIT(IntegrationSynchJob.GETFILTER(ID));
     END;
 
-    PROCEDURE GetLatestError@28() : Text;
+    PROCEDURE GetLatestError@28(VAR IntegrationSynchJobErrors@1000 : Record 5339) : Boolean;
     BEGIN
       IF NOT ISNULLGUID("Last Synch. CRM Job ID") THEN
-        EXIT(GetErrorForJobID("Last Synch. CRM Job ID"));
+        EXIT(GetErrorForJobID("Last Synch. CRM Job ID",IntegrationSynchJobErrors));
       IF NOT ISNULLGUID("Last Synch. Job ID") THEN
-        EXIT(GetErrorForJobID("Last Synch. Job ID"))
+        EXIT(GetErrorForJobID("Last Synch. Job ID",IntegrationSynchJobErrors))
     END;
 
-    LOCAL PROCEDURE GetErrorForJobID@29(JobID@1000 : GUID) : Text;
+    LOCAL PROCEDURE GetErrorForJobID@29(JobID@1000 : GUID;VAR IntegrationSynchJobErrors@1005 : Record 5339) : Boolean;
     VAR
       IntegrationRecord@1002 : Record 5151;
       IntegrationSynchJob@1001 : Record 5338;
+      IntegrationTableMapping@1003 : Record 5335;
+      CRMRecId@1004 : RecordID;
     BEGIN
-      IntegrationSynchJob.GET(JobID);
-      IF IntegrationRecord.FindByIntegrationId("Integration ID") THEN
-        EXIT(IntegrationSynchJob.GetErrorForRecordID(IntegrationRecord."Record ID"));
-    END;
-
-    PROCEDURE GetRecDescription@27() : Text;
-    VAR
-      IntegrationRecord@1000 : Record 5151;
-      RecRef@1001 : RecordRef;
-      PKFilter@1002 : Text;
-      Delimiter@1005 : Text;
-      Description@1004 : Text;
-      Pos@1003 : Integer;
-    BEGIN
-      IF IntegrationRecord.FindByIntegrationId("Integration ID") THEN
-        IF RecRef.GET(IntegrationRecord."Record ID") THEN BEGIN
-          RecRef.SETRECFILTER;
-          PKFilter := RecRef.GETVIEW;
-          REPEAT
-            Pos := STRPOS(PKFilter,'=FILTER(');
-            IF Pos <> 0 THEN BEGIN
-              PKFilter := COPYSTR(PKFilter,Pos + 8);
-              Description += Delimiter + COPYSTR(PKFilter,1,STRPOS(PKFilter,')') - 1);
-              Delimiter := ',';
-            END;
-          UNTIL Pos = 0;
-          EXIT(Description);
+      IF IntegrationSynchJob.GET(JobID) THEN
+        CASE IntegrationSynchJob."Synch. Direction" OF
+          IntegrationSynchJob."Synch. Direction"::ToIntegrationTable:
+            IF IntegrationRecord.FindByIntegrationId("Integration ID") THEN
+              EXIT(IntegrationSynchJob.GetErrorForRecordID(IntegrationRecord."Record ID",IntegrationSynchJobErrors));
+          IntegrationSynchJob."Synch. Direction"::FromIntegrationTable:
+            IF IntegrationTableMapping.GET(IntegrationSynchJob."Integration Table Mapping Name") THEN
+              IF GetCRMRecordID(IntegrationTableMapping."Integration Table ID",CRMRecId) THEN
+                EXIT(IntegrationSynchJob.GetErrorForRecordID(CRMRecId,IntegrationSynchJobErrors));
         END;
     END;
 
@@ -169,6 +190,20 @@
     END;
 
     [External]
+    PROCEDURE FindValidByCRMID@30(CRMID@1000 : GUID) Found : Boolean;
+    VAR
+      IntegrationRecord@1002 : Record 5151;
+      RecRef@1001 : RecordRef;
+    BEGIN
+      CLEAR("CRM ID");
+      RESET;
+      SETRANGE("CRM ID",CRMID);
+      IF FINDFIRST THEN
+        IF IntegrationRecord.FindByIntegrationId("Integration ID") THEN
+          Found := RecRef.GET(IntegrationRecord."Record ID");
+    END;
+
+    [External]
     PROCEDURE FindByRecordID@21(RecID@1000 : RecordID) : Boolean;
     VAR
       CRMIntegrationRecord@1001 : Record 5331;
@@ -176,6 +211,19 @@
       IF FindRowFromRecordID(RecID,CRMIntegrationRecord) THEN BEGIN
         COPY(CRMIntegrationRecord);
         EXIT(TRUE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindValidByRecordID@32(RecID@1000 : RecordID;IntegrationTableID@1004 : Integer) Found : Boolean;
+    VAR
+      CRMIntegrationRecord@1001 : Record 5331;
+      CRMRecId@1002 : RecordID;
+    BEGIN
+      CLEAR("CRM ID");
+      IF FindRowFromRecordID(RecID,CRMIntegrationRecord) THEN BEGIN
+        COPY(CRMIntegrationRecord);
+        Found := GetCRMRecordID(IntegrationTableID,CRMRecId);
       END;
     END;
 
@@ -240,7 +288,7 @@
       IF CRMIntegrationRecord."Integration ID" <> IntegrationRecord."Integration ID" THEN BEGIN
         IF CRMIntegrationRecord2.FindIDFromRecordID(RecordID,ErrCRMID) THEN
           ERROR(RecordIdAlreadyMappedErr,FORMAT(RecordID,0,1));
-        CRMIntegrationRecord.RENAME(CRMIntegrationRecord."CRM ID",IntegrationRecord."Integration ID");
+        CRMIntegrationRecord.SetNewIntegrationId(IntegrationRecord."Integration ID");
       END;
     END;
 
@@ -266,7 +314,7 @@
       END ELSE
         IF CRMIntegrationRecord."CRM ID" <> CRMID THEN BEGIN
           AssertRecordIDCanBeCoupled(RecordID,CRMID);
-          CRMIntegrationRecord.RENAME(CRMID,CRMIntegrationRecord."Integration ID");
+          CRMIntegrationRecord.SetNewCRMId(CRMID);
         END;
     END;
 
@@ -280,6 +328,7 @@
         ERROR(IntegrationRecordNotFoundErr,FORMAT(RecordID,0,1));
 
       IF FindRowFromIntegrationID(IntegrationRecord."Integration ID",CRMIntegrationRecord) THEN BEGIN
+        COPY(CRMIntegrationRecord);
         CRMIntegrationRecord.DELETE(TRUE);
         EXIT(TRUE);
       END;
@@ -291,9 +340,26 @@
       CRMIntegrationRecord@1002 : Record 5331;
     BEGIN
       IF FindRowFromCRMID(CRMID,DestinationTableID,CRMIntegrationRecord) THEN BEGIN
+        COPY(CRMIntegrationRecord);
         CRMIntegrationRecord.DELETE(TRUE);
         EXIT(TRUE);
       END;
+    END;
+
+    [External]
+    PROCEDURE SetNewCRMId@27(CRMId@1000 : GUID);
+    BEGIN
+      DELETE;
+      VALIDATE("CRM ID",CRMId);
+      INSERT;
+    END;
+
+    [External]
+    PROCEDURE SetNewIntegrationId@34(IntegrationId@1000 : GUID);
+    BEGIN
+      DELETE;
+      VALIDATE("Integration ID",IntegrationId);
+      INSERT;
     END;
 
     [External]
@@ -320,12 +386,12 @@
         Found := FindByCRMID(GetCRMIdFromRecRef(SourceRecRef));
       IF Found THEN BEGIN
         IF DirectionToIntTable THEN BEGIN
-          IF "Last Synch. CRM Result" = "Last Synch. CRM Result"::Failure THEN
+          IF (NOT Skipped) AND ("Last Synch. CRM Result" = "Last Synch. CRM Result"::Failure) THEN
             Skipped := IsSameFailureRepeatedTwice(SourceRecRef,"Last Synch. CRM Job ID",JobId);
           "Last Synch. CRM Job ID" := JobId;
           "Last Synch. CRM Result" := "Last Synch. CRM Result"::Failure
         END ELSE BEGIN
-          IF "Last Synch. Result" = "Last Synch. Result"::Failure THEN
+          IF (NOT Skipped) AND ("Last Synch. Result" = "Last Synch. Result"::Failure) THEN
             Skipped := IsSameFailureRepeatedTwice(SourceRecRef,"Last Synch. Job ID",JobId);
           "Last Synch. Job ID" := JobId;
           "Last Synch. Result" := "Last Synch. Result"::Failure;
@@ -374,15 +440,18 @@
     LOCAL PROCEDURE IsSameFailureRepeatedTwice@26(RecRef@1003 : RecordRef;LastJobID@1002 : GUID;NewJobID@1001 : GUID) : Boolean;
     VAR
       IntegrationSynchJob@1000 : Record 5338;
+      IntegrationSynchJobErrors@1006 : Record 5339;
       LastError@1004 : Text;
       NewError@1005 : Text;
     BEGIN
       IF ISNULLGUID(LastJobID) OR ISNULLGUID(NewJobID) THEN
         EXIT(FALSE);
       IF IntegrationSynchJob.GET(LastJobID) THEN
-        LastError := IntegrationSynchJob.GetErrorForRecordID(RecRef.RECORDID);
+        IF IntegrationSynchJob.GetErrorForRecordID(RecRef.RECORDID,IntegrationSynchJobErrors) THEN
+          LastError := IntegrationSynchJobErrors.Message;
       IF IntegrationSynchJob.GET(NewJobID) THEN
-        NewError := IntegrationSynchJob.GetErrorForRecordID(RecRef.RECORDID);
+        IF IntegrationSynchJob.GetErrorForRecordID(RecRef.RECORDID,IntegrationSynchJobErrors) THEN
+          NewError := IntegrationSynchJobErrors.Message;
       EXIT((LastError = NewError) AND (NewError <> ''));
     END;
 

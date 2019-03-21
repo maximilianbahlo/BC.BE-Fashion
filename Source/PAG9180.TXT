@@ -2,20 +2,26 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Systeminformationen;
                ENU=System Information];
+    ApplicationArea=#All;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     LinksAllowed=No;
     PageType=StandardDialog;
+    UsageCategory=Administration;
     ShowFilter=No;
+    OnInit=BEGIN
+             ErrorOccurred := GETLASTERRORCALLSTACK <> '';
+           END;
+
   }
   CONTROLS
   {
@@ -37,15 +43,66 @@
                 ApplicationArea=#All;
                 SourceExpr=GetCreatedDateTime }
 
+    { 11  ;1   ;Group     ;
+                Name=ErrorGroup;
+                Visible=ErrorOccurred;
+                GroupType=Group }
+
+    { 5   ;2   ;Group     ;
+                CaptionML=[DEU=Fehlerdetails;
+                           ENU=Error Details];
+                GroupType=Group }
+
+    { 7   ;3   ;Field     ;
+                Name=ErrorText;
+                CaptionML=[DEU=Fehlertext;
+                           ENU=Error Text];
+                ApplicationArea=#Advanced;
+                SourceExpr=GETLASTERRORTEXT }
+
+    { 6   ;3   ;Field     ;
+                Name=ErrorCode;
+                CaptionML=[DEU=Fehlercode;
+                           ENU=Error Code];
+                ApplicationArea=#Advanced;
+                SourceExpr=GETLASTERRORCODE }
+
+    { 10  ;3   ;Field     ;
+                Name=ErrorCallStackLabel;
+                CaptionML=[DEU=Fehler-Aufrufliste;
+                           ENU=Error Callstack];
+                ApplicationArea=#Advanced }
+
+    { 4   ;3   ;Field     ;
+                Name=ErrorCallStack;
+                ApplicationArea=#Advanced;
+                SourceExpr=GETLASTERRORCALLSTACK;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 9   ;3   ;Field     ;
+                Name=ErrorObjectLabel;
+                CaptionML=[DEU=Fehlerobjekt;
+                           ENU=Error Object];
+                ApplicationArea=#Advanced }
+
+    { 8   ;3   ;Field     ;
+                Name=ErrorObject;
+                ApplicationArea=#Advanced;
+                SourceExpr=GetErrorObject;
+                MultiLine=Yes;
+                ShowCaption=No }
+
   }
   CODE
   {
     VAR
-      ApplicationMgt@1000 : Codeunit 1;
+      ApplicationSystemConstants@1000 : Codeunit 9015;
+      ErrorOccurred@1001 : Boolean;
 
     LOCAL PROCEDURE GetVersion@3() : Text;
     BEGIN
-      EXIT(STRSUBSTNO('%1 (%2)',ApplicationMgt.ApplicationVersion,ApplicationMgt.ApplicationBuild));
+      EXIT(STRSUBSTNO('%1 (%2)',ApplicationSystemConstants.ApplicationVersion,ApplicationSystemConstants.ApplicationBuild));
     END;
 
     LOCAL PROCEDURE GetCreatedDateTime@4() : DateTime;
@@ -55,6 +112,11 @@
       CompanyInformation.GET;
 
       EXIT(CompanyInformation."Created DateTime");
+    END;
+
+    LOCAL PROCEDURE GetErrorObject@1() : Text;
+    BEGIN
+      EXIT(FORMAT(GETLASTERROROBJECT));
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -222,6 +222,13 @@
                            ENU=Specifies the unit cost for this operation if it is different than the unit cost on the work center or machine center card.];
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Unit Cost per" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Losgröße an, welche die Bearbeitungszeit beeinflusst, die Sie für Arbeitsgänge eingeben, indem Sie den Wert im Feld "Bearbeitungszeit" mit der Losgröße multiplizieren, um anzugeben, dass z. B. die Bearbeitung von zwei Teilen pro Arbeitsgang doppelt so lange dauert.;
+                           ENU=Specifies the lot size which modifies the run time that you enter on routing lines by multiplying the value in the Run Time field with the lot size to reflect that it takes, for example, twice the time to process two pieces per operation.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Lot Size";
+                Visible=FALSE }
 
   }
   CODE

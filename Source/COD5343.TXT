@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -173,7 +173,6 @@
     END;
 
     [EventSubscriber(Table,36,OnBeforeDeleteEvent)]
-    [Internal]
     PROCEDURE ClearLastBackOfficeSubmitOnSalesHeaderDelete@14(VAR Rec@1000 : Record 36;RunTrigger@1004 : Boolean);
     VAR
       CRMSalesorder@1002 : Record 5353;
@@ -182,8 +181,10 @@
     BEGIN
       IF CRMIntegrationManagement.IsCRMIntegrationEnabled THEN
         IF CRMIntegrationRecord.FindIDFromRecordID(Rec.RECORDID,CRMSalesorder.SalesOrderId) THEN BEGIN
-          CRMSalesorder.FIND;
-          SetLastBackOfficeSubmit(CRMSalesorder,0D);
+          IF NOT CRMIntegrationManagement.IsWorkingConnection THEN
+            EXIT;
+          IF CRMSalesorder.FIND THEN
+            SetLastBackOfficeSubmit(CRMSalesorder,0D);
         END;
     END;
 
@@ -244,7 +245,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CRMIsCoupledToValidRecord@9(CRMSalesorder@1002 : Record 5353;NAVTableID@1001 : Integer) : Boolean;
     VAR
       CRMIntegrationManagement@1000 : Codeunit 5330;

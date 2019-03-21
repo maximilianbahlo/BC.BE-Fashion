@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Miniforms;
                ENU=Miniforms];
+    ApplicationArea=#ADCS;
     SourceTable=Table7700;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Miniform;
   }
   CONTROLS
@@ -26,19 +28,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen eindeutigen Code für eine bestimmte Miniform an.;
                            ENU=Specifies a unique code for a specific miniform.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=Code }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Miniform mit dem Code auf dem Kopf an.;
                            ENU=Specifies your description of the miniform with the code on the header.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=Description }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die an das Endgerät gesendet werden, wenn die Miniform im Kopf "Selection List" oder "Data List" aufweist.;
                            ENU=Specifies the number of records that will be sent to the handheld if the miniform on the header is either Selection List or Data List.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="No. of Records in List" }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -112,7 +112,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt das Datum des ersten Tags für die Periode an, für die Buchungsblattzeilen erstellt werden sollen.;
                              ENU=Specifies the date of the first day for the period for which you want to create journal lines.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=StartingDate }
 
       { 1   ;2   ;Field     ;
@@ -120,7 +120,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das Datum für den letzten Tag der Periode an, für die Sie Buch.-Bl.-Zeilen einfügen möchten.;
                              ENU=Specifies the date of the last day for the period for which you want to create journal lines.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EndingDate }
 
     }
