@@ -19,8 +19,8 @@
                                                               ENU=App Package ID] }
     { 2   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
-                                                   OptionCaptionML=[DEU=,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,,,,,PageExtension,TableExtension;
-                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension];
+                                                   OptionCaptionML=[DEU=,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,,,,,PageExtension;
+                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension];
                                                    OptionString=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension }
     { 3   ;   ;Object ID           ;Integer       ;CaptionML=[DEU=Objekt-ID;
                                                               ENU=Object ID] }

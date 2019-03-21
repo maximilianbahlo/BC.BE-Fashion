@@ -1,0 +1,191 @@
+﻿OBJECT Page 5053542 POS Web Wcf
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.10.17;
+    Time=09:36:37;
+    Version List=BE.POS 10.00 SIL,WCF;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5053539;
+    OnOpenPage=BEGIN
+
+                 CloseAllowed_G := TRUE;
+
+                 IF SingleCommandUri_G <> '' THEN BEGIN
+                   ExecutionMode_G := ExecutionMode_G::Global;
+                 END ELSE BEGIN
+                   ExecutionMode_G := ExecutionMode_G::CommandQueue;
+                 END;
+               END;
+
+    OnQueryClosePage=BEGIN
+
+                       EXIT(CloseAllowed_G);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 65600;   ;Container ;
+                ContainerType=ContentArea }
+
+    { 65601;1  ;Field     ;
+                Name=Web;
+                ControlAddIn=[Beterna.Bepos.Web.INavWebWrapper;PublicKeyToken=54bef7455254d997] }
+
+  }
+  CODE
+  {
+    VAR
+      HtmlManagement_GC@65600 : Codeunit 5053721;
+      Text001_G@65606 : TextConst 'DEU=Bitte warten...;ENU=Please wait...;DES=Bitte warten...;DEA=Bitte warten...';
+      WcfManagement_GC@50002 : Codeunit 5053540;
+      BaseAddress_G@50003 : Text;
+      SingleCommandUri_G@50006 : Text;
+      SingleCommandRequest_G@50005 : Text;
+      SingleCommandResponse_G@50001 : Text;
+      ExecutionMode_G@50007 : 'CommandQueue,Global';
+      CloseAllowed_G@50000 : Boolean;
+
+    PROCEDURE ExecuteSingleCommand@50001(Uri_P@50000 : Text;Request_P@50001 : Text) : Text;
+    BEGIN
+
+      CLEAR(SingleCommandResponse_G);
+      SingleCommandUri_G := Uri_P;
+      SingleCommandRequest_G := Request_P;
+
+      COMMIT;
+      CurrPage.RUNMODAL();
+
+      EXIT(SingleCommandResponse_G);
+    END;
+
+    LOCAL PROCEDURE Send@65600();
+    BEGIN
+
+      CASE ExecutionMode_G OF
+        ExecutionMode_G::CommandQueue:
+          CurrPage.Web.Send(BaseAddress_G + Uri, GetRequest());
+        ExecutionMode_G::Global:
+          CurrPage.Web.Send(BaseAddress_G + SingleCommandUri_G, SingleCommandRequest_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE Initialize@65601() : Boolean;
+    VAR
+      Image_L@50000 : Text;
+    BEGIN
+
+      CASE ExecutionMode_G OF
+        ExecutionMode_G::CommandQueue:
+        BEGIN
+          IF NOT FINDFIRST() THEN BEGIN
+            CloseAllowed_G := TRUE;
+            CurrPage.CLOSE;
+            EXIT(FALSE);
+          END;
+        END;
+      END;
+
+      Image_L := 'logo';
+      CurrPage.Web.AppendChild('controlAddIn', Image_L, HtmlManagement_GC.ELEM_IMAGE);
+      CurrPage.Web.SetImageResource(Image_L, HtmlManagement_GC.ATTR_SOURCE, HtmlManagement_GC.IMG_BEPOS, FALSE);
+      CurrPage.Web.SetProperty(Image_L, HtmlManagement_GC.PROP_HEIGHT, '197px');
+      CurrPage.Web.SetProperty(Image_L, HtmlManagement_GC.PROP_WIDTH, '461px');
+
+      BaseAddress_G := WcfManagement_GC.GetBaseAddress();
+      CloseAllowed_G := FALSE;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateResult@50000(Data_P@50000 : Text);
+    VAR
+      WcfManagement_LC@50001 : Codeunit 5053540;
+      Status_L@50002 : Text;
+      Code_L@50003 : Text;
+      Message_L@50004 : Text;
+    BEGIN
+
+      CASE ExecutionMode_G OF
+        ExecutionMode_G::CommandQueue:
+        BEGIN
+          SetResponse(Data_P);
+          "Result Parse Error" := NOT WcfManagement_GC.GetDefaultResultValues(Data_P, Status_L, Code_L, Message_L);
+          Status := Status_L;
+          Code := Code_L;
+          Message := Message_L;
+          MODIFY();
+        END;
+        ExecutionMode_G::Global:
+        BEGIN
+          SingleCommandResponse_G := Data_P;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessResult@65604() : Boolean;
+    VAR
+      WcfManagement_LC@65603 : Codeunit 5053540;
+      Status_L@65602 : Text;
+      Code_L@65604 : Text;
+      Message_L@65601 : Text;
+    BEGIN
+
+      CASE ExecutionMode_G OF
+        ExecutionMode_G::CommandQueue:
+        BEGIN
+          IF NOT CheckIfContinue() THEN BEGIN
+            CloseAllowed_G := TRUE;
+            CurrPage.CLOSE;
+            EXIT(FALSE);
+          END;
+
+          IF NEXT() = 0 THEN BEGIN
+            CloseAllowed_G := TRUE;
+            CurrPage.CLOSE;
+            EXIT(FALSE);
+          END;
+
+          CurrPage.UPDATE(FALSE);
+          EXIT(TRUE);
+        END;
+        ExecutionMode_G::Global:
+        BEGIN
+          CloseAllowed_G := TRUE;
+          CurrPage.CLOSE;
+          EXIT(FALSE);
+        END;
+      END;
+    END;
+
+    EVENT Web@-65601::OnControlReady@9();
+    BEGIN
+
+      IF Initialize() THEN
+        Send();
+    END;
+
+    EVENT Web@-65601::OnHtmlControlEvent@10(control@65602 : Text;name@65601 : Text;data@65600 : Text);
+    BEGIN
+    END;
+
+    EVENT Web@-65601::OnWcfControlEvent@11(data@65600 : Text);
+    BEGIN
+
+      UpdateResult(data);
+      IF ProcessResult() THEN
+        Send();
+    END;
+
+    BEGIN
+    {
+
+      TC100079
+      TC100088
+    }
+    END.
+  }
+}
+

@@ -10,35 +10,18 @@
   {
     DataPerCompany=No;
     ReplicateData=No;
-    CaptionML=[DEU=NAV-App-Tenant-Vorgang;
-               ENU=NAV App Tenant Operation];
   }
   FIELDS
   {
-    { 1   ;   ;Operation ID        ;GUID          ;CaptionML=[DEU=Vorgangs-ID;
-                                                              ENU=Operation ID] }
-    { 2   ;   ;Started On          ;DateTime      ;CaptionML=[DEU=Gestartet am;
-                                                              ENU=Started On] }
-    { 3   ;   ;Operation Type      ;Option        ;CaptionML=[DEU=Vorgangstyp;
-                                                              ENU=Operation Type];
-                                                   OptionCaptionML=[DEU=DeployTarget,DeployPackage;
-                                                                    ENU=DeployTarget,DeployPackage];
-                                                   OptionString=DeployTarget,DeployPackage }
-    { 4   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
-                                                              ENU=Status];
-                                                   OptionCaptionML=[DEU=Unbekannt,In Bearbeitung,Fehler,Abgeschlossen,Nicht gefunden;
-                                                                    ENU=Unknown,InProgress,Failed,Completed,NotFound];
-                                                   OptionString=Unknown,InProgress,Failed,Completed,NotFound }
-    { 5   ;   ;Details             ;BLOB          ;CaptionML=[DEU=Details;
-                                                              ENU=Details] }
-    { 6   ;   ;Metadata Version    ;Integer       ;CaptionML=[DEU=Metadatenversion;
-                                                              ENU=Metadata Version] }
-    { 7   ;   ;Metadata            ;BLOB          ;CaptionML=[DEU=Metadaten;
-                                                              ENU=Metadata] }
-    { 8   ;   ;Metadata Key        ;Text250       ;CaptionML=[DEU=Metadatenschlüssel;
-                                                              ENU=Metadata Key] }
-    { 9   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
-                                                              ENU=Description] }
+    { 1   ;   ;Operation ID        ;GUID           }
+    { 2   ;   ;Started On          ;DateTime       }
+    { 3   ;   ;Operation Type      ;Option        ;OptionString=DeployTarget,DeployPackage }
+    { 4   ;   ;Status              ;Option        ;OptionString=Unknown,InProgress,Failed,Completed,NotFound }
+    { 5   ;   ;Details             ;BLOB           }
+    { 6   ;   ;Metadata Version    ;Integer        }
+    { 7   ;   ;Metadata            ;BLOB           }
+    { 8   ;   ;Metadata Key        ;Text250        }
+    { 9   ;   ;Description         ;Text250        }
   }
   KEYS
   {

@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN8.02;
   }
   PROPERTIES
   {
@@ -204,24 +204,55 @@
                            END;
                             }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Parent Item No.";
+                Editable=false }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Parent Item No. 2";
+                Editable=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Parent Colour" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Parent Size Run" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Parent Size" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Parent Variant Code" }
+
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Assembly;
                 SourceExpr="No." }
 
-    { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
-                           ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Planning;
-                SourceExpr="Variant Code";
-                Visible=FALSE }
+    { 5079206;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Montagestücklisten-Komponente an.;
                            ENU=Specifies a description of the assembly BOM component.];
                 ApplicationArea=#Assembly;
                 SourceExpr=Description }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Comp. Colour" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Comp. Size Run" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Comp. Size" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Planning;
+                SourceExpr="Variant Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Montagestücklisten-Komponente eine Montagestückliste ist.;
@@ -245,13 +276,15 @@
                 ToolTipML=[DEU=Gibt an, in welchem Serviceartikel die Komponente in der Zeile verwendet wird.;
                            ENU=Specifies which service item the component on the line is used in.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Installed in Item No." }
+                SourceExpr="Installed in Item No.";
+                Visible=false }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position der Komponente in der Stückliste an.;
                            ENU=Specifies the position of the component on the bill of material.];
                 ApplicationArea=#Assembly;
-                SourceExpr=Position }
+                SourceExpr=Position;
+                Visible=false }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
@@ -330,6 +363,10 @@
       IsEmptyOrItem@1000 : Boolean INDATASET;
 
     BEGIN
+    {
+      Fashion
+      BEDAV USC 27.07.15 FN Felder eingebaut (aus BrandsFashion ⁿbernommen)
+    }
     END.
   }
 }

@@ -1,0 +1,180 @@
+﻿OBJECT Page 5053480 POS Campaign Archive List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:40:59;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassenkampagnen Archiv Übersicht;
+               ENU=POS Campaigns Archive List;
+               ESP=campañas efectivo archivo Introducción;
+               FRA=campagnes de trésorerie Archives Aperçu;
+               ITA=campagne di cassa Archivio Panoramica;
+               DES=Kassenkampagnen Archiv Übersicht;
+               DEA=Kassenkampagnen Archiv Übersicht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053387;
+    SourceTableView=SORTING(Archived at,ID)
+                    ORDER(Ascending);
+    PageType=List;
+    CardPageID=POS Campaign Archive Card;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300021;  ;ActionContainer;
+                      Name=Aktion;
+                      CaptionML=[DEU=Kampagnenartikel;
+                                 ENU=Campaign items;
+                                 ESP=elementos de la campaña;
+                                 FRA=articles de campagne;
+                                 ITA=elementi della campagna;
+                                 DES=Kampagnenartikel;
+                                 DEA=Kampagnenartikel];
+                      ActionContainerType=ActionItems }
+      { 1117300020;1 ;Action    ;
+                      Name=Insert Campaign;
+                      CaptionML=[DEU=Kampagne wiederherstellen;
+                                 ENU=Insert Campaign;
+                                 ESP=restaurar la campaña;
+                                 FRA=restaurer la campagne;
+                                 ITA=il ripristino della campagna;
+                                 DES=Kampagne wiederherstellen;
+                                 DEA=Kampagne wiederherstellen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSCampaignManagement_LC@1117300000 : Codeunit 5053272;
+                               BEGIN
+                                 POSCampaignManagement_LC.StartInsert(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Archived at" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Campaign No." }
+
+    { 1117300035;2;Field  ;
+                SourceExpr=ID }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Campaign Type" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Valid From Date" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Valid From Time" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Valid To Date" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Valid To Time" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Discount Reason" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Valid from No. of parts";
+                Visible=FALSE }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Valid from total";
+                Visible=FALSE }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Buy m";
+                Visible=FALSE }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Pay n";
+                Visible=FALSE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Discount %";
+                Visible=FALSE }
+
+    { 1117300019;2;Field  ;
+                SourceExpr=Daily }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Reduce Amount";
+                Visible=FALSE }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Registering;
+                Visible=FALSE }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Receipt Text 1";
+                Visible=FALSE }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Receipt Text 2";
+                Visible=FALSE }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Item Category Filter";
+                Visible=FALSE }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Vendor Filter";
+                Visible=FALSE }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Customer Filter";
+                Visible=FALSE }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Customer Disc. Group Filter";
+                Visible=FALSE }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Contact Filter";
+                Visible=FALSE }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Reduction Type Filter";
+                Visible=FALSE }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Export From Archive" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

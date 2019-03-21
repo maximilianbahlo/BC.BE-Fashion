@@ -1,0 +1,46 @@
+﻿OBJECT Table 90003 Migration Import Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.04.15;
+    Time=12:00:00;
+    Version List=MIG-OA;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU="Migration Importjournal;enu=Migration Import Journal"];
+  }
+  FIELDS
+  {
+    { 1   ;   ;File Name           ;Code100       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 2   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location Code] }
+    { 3   ;   ;User-ID             ;Code50        ;CaptionML=[DEU=User-ID;
+                                                              ENU=User-ID] }
+    { 4   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 5   ;   ;Time                ;Time          ;CaptionML=[DEU=Uhrzeit;
+                                                              ENU=Time] }
+    { 9   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+    {    ;File Name                                }
+    {    ;Date,Time                                }
+    {    ;Location Code                            }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

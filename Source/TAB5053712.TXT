@@ -1,0 +1,58 @@
+﻿OBJECT Table 5053712 POS Publication
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=Yes;
+    CaptionML=[DEU=Veröffentlichungen;
+               ENU=Publications;
+               ESP=publicaciones;
+               FRA=publications;
+               ITA=pubblicazioni;
+               DES=Veröffentlichungen;
+               DEA=Veröffentlichungen];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Publisher           ;Text100       ;CaptionML=[DEU=Verleger;
+                                                              ENU=Publisher;
+                                                              ESP=editor;
+                                                              FRA=éditeur;
+                                                              ITA=editore;
+                                                              DES=Verleger;
+                                                              DEA=Verleger] }
+    { 2   ;   ;Database            ;Text100       ;CaptionML=[DEU=Datenbank;
+                                                              ENU=Data base;
+                                                              ESP=base de datos;
+                                                              FRA=base de données;
+                                                              ITA=banca dati;
+                                                              DES=Datenbank;
+                                                              DEA=Datenbank] }
+    { 3   ;   ;Publication         ;Text100       ;CaptionML=[DEU=Veröffentlichung;
+                                                              ENU=Publication;
+                                                              ESP=liberación;
+                                                              FRA=libération;
+                                                              ITA=rilascio;
+                                                              DES=Veröffentlichung;
+                                                              DEA=Veröffentlichung] }
+  }
+  KEYS
+  {
+    {    ;Publisher,Database,Publication          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

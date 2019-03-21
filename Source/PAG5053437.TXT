@@ -1,0 +1,122 @@
+﻿OBJECT Page 5053437 POS-WS Customer Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.18;
+    Time=12:42:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webservice Kundenkäufe;
+               ENU=Webservice Customer Sale;
+               ESP=compras de los clientes Web;
+               FRA=achats des clients Web;
+               ITA=gli acquisti dei clienti Web;
+               DES=Webservice Kundenkäufe;
+               DEA=Webservice Kundenkäufe];
+    SourceTable=Table5053324;
+  }
+  CONTROLS
+  {
+    { 71026;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71025;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 71024;2  ;Field     ;
+                SourceExpr="Entry No." }
+
+    { 71023;2  ;Field     ;
+                SourceExpr="Client Location" }
+
+    { 71022;2  ;Field     ;
+                SourceExpr="Client POS" }
+
+    { 71021;2  ;Field     ;
+                SourceExpr=Location }
+
+    { 71020;2  ;Field     ;
+                SourceExpr=POS }
+
+    { 71019;2  ;Field     ;
+                SourceExpr="POS Process No." }
+
+    { 71018;2  ;Field     ;
+                SourceExpr="Receipt No." }
+
+    { 71017;2  ;Field     ;
+                SourceExpr="Ser. No." }
+
+    { 71016;2  ;Field     ;
+                SourceExpr="Salesperson Code" }
+
+    { 71015;2  ;Field     ;
+                SourceExpr="Item No." }
+
+    { 71014;2  ;Field     ;
+                SourceExpr="Item Variant" }
+
+    { 71013;2  ;Field     ;
+                SourceExpr=Colour }
+
+    { 71012;2  ;Field     ;
+                SourceExpr=Size }
+
+    { 71011;2  ;Field     ;
+                SourceExpr="Discount Reason" }
+
+    { 71010;2  ;Field     ;
+                SourceExpr="Customer No." }
+
+    { 71009;2  ;Field     ;
+                SourceExpr=Quantity }
+
+    { 71008;2  ;Field     ;
+                SourceExpr="Return Quantity" }
+
+    { 71007;2  ;Field     ;
+                SourceExpr="Realised Cross Sales Amount" }
+
+    { 71006;2  ;Field     ;
+                SourceExpr="Realised Cross Sales Amount 2" }
+
+    { 71005;2  ;Field     ;
+                SourceExpr=Description }
+
+    { 71004;2  ;Field     ;
+                SourceExpr="Description 2" }
+
+    { 71003;2  ;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 71002;2  ;Field     ;
+                SourceExpr="Employee Discount Amount (LCY)" }
+
+    { 71001;2  ;Field     ;
+                SourceExpr=Brand }
+
+    { 71000;2  ;Field     ;
+                SourceExpr="Receipt Date" }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Ident No." }
+
+    { 50001;2  ;Field     ;
+                SourceExpr=EAN }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100166
+    }
+    END.
+  }
+}
+

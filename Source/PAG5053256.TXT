@@ -1,0 +1,219 @@
+﻿OBJECT Page 5053256 Tender List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=09:49:25;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsmittel Übersicht;
+               ENU=Tender List;
+               ESP=Medio pago estudio;
+               FRA=Moyens de paiement enquête;
+               ITA=Mezzo di pagamento sondaggio;
+               DES=Zahlungsmittel Übersicht;
+               DEA=Zahlungsmittel Übersicht];
+    SourceTable=Table5053256;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300018;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300019;1 ;Action    ;
+                      CaptionML=[DEU=&Kopieren;
+                                 ENU=&Copy;
+                                 ESP=copia;
+                                 FRA=copie;
+                                 ITA=copia;
+                                 DES=&Kopieren;
+                                 DEA=&Kopieren];
+                      Image=Copy;
+                      OnAction=VAR
+                                 POSBaseDataMgmt_LC@1117300000 : Codeunit 5053262;
+                               BEGIN
+                                 POSBaseDataMgmt_LC.CopyTender(Rec,FALSE,TRUE);
+                               END;
+                                }
+      { 1117300020;1 ;Action    ;
+                      CaptionML=[DEU=&Stückelung;
+                                 ENU=&Denomiation;
+                                 ESP=denominación;
+                                 FRA=dénomination;
+                                 ITA=denominazione;
+                                 DES=&Stückelung;
+                                 DEA=&Stückelung];
+                      RunObject=Page 5053254;
+                      RunPageView=SORTING(Tender,Branch,POS,Value);
+                      RunPageLink=Tender=FIELD(Tender),
+                                  Branch=FIELD(Branch),
+                                  POS=FIELD(POS);
+                      Image=ExplodeBOM }
+      { 1117300021;1 ;Action    ;
+                      CaptionML=[DEU=Übersetzung;
+                                 ENU=Translation;
+                                 ESP=Traducción;
+                                 FRA=Traduction;
+                                 ITA=Traduzione;
+                                 DES=Übersetzung;
+                                 DEA=Übersetzung];
+                      RunObject=Page 5053396;
+                      RunPageView=SORTING(Table No.,Code 1,Code 2,Code 3,Code 4,Integer 1,Language Code);
+                      RunPageLink=Table No.=FILTER(5053256),
+                                  Code 1=FIELD(Branch),
+                                  Integer 1=FIELD(Tender);
+                      Image=Translation }
+      { 72302   ;1   ;Action    ;
+                      CaptionML=[DEU=Kartenzuordnung füllen;
+                                 ENU=Fill Cash Card Mapping;
+                                 ESP=relleno asociación de tarjetas;
+                                 FRA=association de carte remplissage;
+                                 ITA=riempimento associazione Carta;
+                                 DES=Kartenzuordnung füllen;
+                                 DEA=Kartenzuordnung füllen];
+                      Image=CreditCard;
+                      OnAction=VAR
+                                 CashCardMapping_LT@72300 : Record 5053580;
+                               BEGIN
+                                 CashCardMapping_LT.FillECCashCardMapping;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Tender }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Branch }
+
+    { 1117300022;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Allowed }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Tender Group" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Default Tender Group" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="G/L Account" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Withdrawal G/L Account" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Unknown Voucher" }
+
+    { 72300;2  ;Field     ;
+                CaptionML=[DEU=Geschenkkarte;
+                           ENU=Giftcard Tender;
+                           ESP=tarjeta de regalo;
+                           FRA=carte-cadeau;
+                           ITA=carta regalo;
+                           DES=Geschenkkarte;
+                           DEA=Geschenkkarte];
+                SourceExpr="Giftcard Tender";
+                Visible=FALSE }
+
+    { 72301;2  ;Field     ;
+                CaptionML=[DEU=Geschenkkarte Betrag;
+                           ENU=Giftcard Tender Amount;
+                           ESP=cantidad de la tarjeta de regalo;
+                           FRA=Montant de la carte-cadeau;
+                           ITA=importo della carta regalo;
+                           DES=Geschenkkarte Betrag;
+                           DEA=Geschenkkarte Betrag];
+                SourceExpr="Giftcard Tender amount";
+                Visible=FALSE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Post Return" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Minimum Amount" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Maximum Amount" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Open Drawer" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Overpay allowed" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Tender - Denomination" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Tender-Card-Button";
+                Visible=false }
+
+    { 1117300059;2;Field  ;
+                SourceExpr="EC-Cash Card Type";
+                OnValidate=VAR
+                             ECCashCardMapping_LT@72300 : Record 5053580;
+                           BEGIN
+                             ECCashCardMapping_LT.INIT;
+                             ECCashCardMapping_LT.SETRANGE("EC-Cash Card Type ID","EC-Cash Card Type");
+                             IF ECCashCardMapping_LT.FINDFIRST THEN BEGIN
+                               IF Description = '' THEN
+                                 Description := ECCashCardMapping_LT."EC-Cash Card Name";
+
+                               IF "Tender Group" = "Tender Group"::" " THEN
+                                 "Tender Group" := "Tender Group"::Card;
+                             END;
+                           END;
+                            }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="EC-Cash Universal Card" }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="EC-Cash Card Type online" }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="EC-Cash Card Type offline" }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Card Input with MSR" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Compress Financial Data" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100252
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

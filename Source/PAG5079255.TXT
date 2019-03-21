@@ -1,0 +1,90 @@
+﻿OBJECT Page 5079255 Supplier Conditions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Lieferantenkonditionen;
+               ENU=Supplier Conditions];
+    SourceTable=Table5079255;
+    DataCaptionFields=Source No.;
+    PageType=List;
+    CardPageID=Supplier Condition;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Code }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Payment Terms Code" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Season }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Reducing Type" }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="1. Reduce %" }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="2. Reduce %" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="4. Reduce %" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="5. Reduce %" }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="3. Reduce %" }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Valuta Days" }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="Fixed Due Date" }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Whole Reduce %" }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Vendor Labelling" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

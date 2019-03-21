@@ -1,0 +1,125 @@
+﻿OBJECT Query 5053255 POS Receipt Line Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bonzeilen Abfrage f. Suchseite;
+               ENU=POS Receipt Line Query f. SearchPage;
+               ESP=Bonzeilen consulta f.;
+               FRA=Bonzeilen requête f.;
+               ITA=Bonzeilen interrogazione f.;
+               DES=Bonzeilen Abfrage f. Suchseite;
+               DEA=Bonzeilen Abfrage f. Suchseite];
+  }
+  ELEMENTS
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table5053251 }
+
+    { 1117300001;1;Column;                   ;
+               DataSource=POS }
+
+    { 1117300002;1;Column;                   ;
+               DataSource=Receipt Date }
+
+    { 1117300003;1;Column;                   ;
+               DataSource=Receipt No. }
+
+    { 1117300004;1;Column;                   ;
+               DataSource=Ser. No. }
+
+    { 1117300005;1;Column;                   ;
+               DataSource=Entry No. }
+
+    { 1117300006;1;Column;                   ;
+               DataSource=Action Type }
+
+    { 1117300007;1;Column;                   ;
+               DataSource=Line Type }
+
+    { 1117300008;1;Column;                   ;
+               DataSource=Identification No. }
+
+    { 1117300009;1;Column;                   ;
+               DataSource=Name }
+
+    { 1117300010;1;Column;                   ;
+               DataSource=Quantity }
+
+    { 1117300011;1;Column;                   ;
+               DataSource=Price (LCY) }
+
+    { 1117300012;1;Column;                   ;
+               DataSource=PLU-Price }
+
+    { 1117300013;1;Column;                   ;
+               DataSource=VAT Amount (LCY) }
+
+    { 1117300014;1;Column;                   ;
+               DataSource=Amount (LCY) }
+
+    { 1117300015;1;Column;                   ;
+               DataSource=Clock Time }
+
+    { 1117300016;1;Column;                   ;
+               DataSource=Reversal }
+
+    { 1117300017;1;Column;                   ;
+               DataSource=Location }
+
+    { 1117300018;1;Column;                   ;
+               DataSource=Salesperson Code }
+
+    { 1117300019;1;Column;                   ;
+               DataSource=POS Process No. }
+
+    { 1117300020;1;Column;                   ;
+               DataSource=Discount Reason }
+
+    { 1117300021;1;Column;                   ;
+               DataSource=Cash Account Book Posting }
+
+    { 1117300022;1;Column;                   ;
+               DataSource=Cash to Bank }
+
+    { 1117300023;1;Column;                   ;
+               DataSource=Item No. }
+
+    { 1117300024;1;Column;                   ;
+               DataSource=Employee Sale }
+
+    { 1117300025;1;Column;                   ;
+               DataSource=Discount Receiver }
+
+    { 1117300026;1;Column;                   ;
+               DataSource=Currency Code }
+
+    { 1117300027;1;Column;                   ;
+               DataSource=Selection Sale }
+
+    { 1117300028;1;Column;                   ;
+               DataSource=Customer No. }
+
+    { 1117300030;1;Column;                   ;
+               DataSource=Amount (ACY) }
+
+    { 1117300029;1;Column;                   ;
+               DataSource=Realised Cross Sales Amount }
+
+    { 1117300031;1;Column;                   ;
+               DataSource=Return }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

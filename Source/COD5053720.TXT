@@ -1,0 +1,1260 @@
+﻿OBJECT Codeunit 5053720 POS Connector Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.18;
+    Time=17:01:39;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Setup_GT@1117300003 : Record 5053260;
+      Window_G@1117300000 : Dialog;
+      Text001@1117300002 : TextConst 'DEU=#1######################################\;ENU=#1######################################\;ESP=#1######################################\;FRA=#1######################################\;ITA=#1######################################\;DES=#1######################################\;DEA=#1######################################\';
+      Text002@1117300001 : TextConst 'DEU=@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ESP=@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;FRA=@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ITA=@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DES=@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DEA=@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Count_G@72300 : Integer;
+      Quantity_G@72301 : Integer;
+
+    PROCEDURE FillConnectorTransferTable@1117300001();
+    VAR
+      TransferTableSelection_LT@1117300002 : Record 5053721;
+      TransferTableFieldSelection_LT@1117300003 : Record 5053722;
+      QuantityTab_L@1117300001 : Integer;
+      Text001_L@1117300005 : TextConst 'DEU=Kassendaten einlesen darf nicht erlaubt sein!;ENU=Read POS Data must not be allowed!;ESP=debe leer los datos de punto de venta no será permitido!;FRA=doit lire les données POS pas permis!;ITA=deve leggere i dati POS non essere consentito!;DES=Kassendaten einlesen darf nicht erlaubt sein!;DEA=Kassendaten einlesen darf nicht erlaubt sein!';
+      Object_LT@1117300000 : Record 2000000001;
+    BEGIN
+      Setup_GT.GET();
+      IF Setup_GT."Is POS Database" THEN BEGIN
+        MESSAGE(Text001_L);
+        EXIT;
+      END;
+
+      Object_LT.RESET;
+      Object_LT.SETRANGE(Type,Object_LT.Type::TableData);
+      Object_LT.SETFILTER(ID,'%1..%2',5079205,5079281);
+      IF (Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion) AND (Object_LT.ISEMPTY) THEN BEGIN
+        Setup_GT."POS Module" := Setup_GT."POS Module"::Standard;
+        Setup_GT.MODIFY;
+      END;
+
+      TransferTableSelection_LT.RESET();
+      TransferTableSelection_LT.DELETEALL(TRUE);
+
+      // TC100058 +++
+      //Quantity_G := 83;      // TC100017 TC100051
+      // TC100068 +++
+      //Quantity_G := 84;
+      // TC100120 +++
+      //Quantity_G := 85;
+      Quantity_G := 89;
+      // TC100120 ---
+      // TC100068 ---
+      // TC100058 ---
+
+      CLEAR(Count_G);
+      Window_G.OPEN(Text001 + Text002);
+
+      UpdateWindow;
+      CashRegisterSetup();
+      UpdateWindow;
+      Denomination();
+      UpdateWindow;
+      Tender();
+      UpdateWindow;
+      DiscountReason();
+      UpdateWindow;
+      Voucher();
+      UpdateWindow;
+      CashRegisterSetupII();
+      UpdateWindow;
+      POSService();
+      UpdateWindow;
+      CABAccounts();
+      UpdateWindow;
+      Cashier();
+      UpdateWindow;
+      POSSaleActivity();
+      //10
+      UpdateWindow;
+      POSLayoutTemplate();
+      UpdateWindow;
+      //POSControlTable(); // TC100210
+      UpdateWindow;
+      //POSLayoutTemplateLine(); // TC100006
+      UpdateWindow;
+      POSButton();
+      UpdateWindow;
+      POSButtonStatus();
+      UpdateWindow;
+      ReportSelectionPOS();
+      UpdateWindow;
+      POSTranslation();
+      UpdateWindow;
+      POSStyle();
+      UpdateWindow;
+      Currency();
+      UpdateWindow;
+      CustomerPriceGroup();
+      //20
+      UpdateWindow;
+      Location();
+      UpdateWindow;
+      GLAccount();
+      UpdateWindow;
+      Customer();
+      UpdateWindow;
+      CustomerInvoiceDiscount();
+      UpdateWindow;
+      CompanyInformation();
+      UpdateWindow;
+      GeneralLedgerSetup();
+      UpdateWindow;
+      GenBusinessPostingGroup();
+      UpdateWindow;
+      GenProductPostingGroup();
+      UpdateWindow;
+      GeneralPostingSetup();
+      UpdateWindow;
+      VATBusinessPostingGroup();
+      //30
+      UpdateWindow;
+      VATProductPostingGroup();
+      UpdateWindow;
+      VATPostingSetup();
+      UpdateWindow;
+      CurrencyExchangeRate();
+      UpdateWindow;
+      ItemUnitOfMeasure();
+      UpdateWindow;
+      SalesLineDiscount();
+      UpdateWindow;
+      SalesPrice();
+      UpdateWindow;
+      ItemTrackingCode();
+      UpdateWindow;
+      ItemCategory();
+      UpdateWindow;
+      ItemCrossReference();
+      UpdateWindow;
+      ItemVariant();
+      //40
+      UpdateWindow;
+      Employee();
+      UpdateWindow;
+      Contact();
+      UpdateWindow;
+      Item();
+      UpdateWindow;
+      ItemCrossSelling();
+      UpdateWindow;
+      BOMComponent();
+      UpdateWindow;
+      DemoscopicQueries();
+      UpdateWindow;
+      DemoscopicAnswers();
+      UpdateWindow;
+      POSBarcodePrefix();
+      UpdateWindow;
+      POSSaleCampaign();
+      UpdateWindow;
+      ResourcePrice();
+      //50
+      UpdateWindow;
+      TenderButtonSetup();
+      UpdateWindow;
+      Brand();
+      UpdateWindow;
+      EAN();
+      UpdateWindow;
+      Division();
+      UpdateWindow;
+      MainWaregroup();
+      UpdateWindow;
+      SizeRunsTotal();
+      UpdateWindow;
+      SizeRunsAssigned();
+      UpdateWindow;
+      SizesAssigned();
+      UpdateWindow;
+      ColoursAssigned();
+      UpdateWindow;
+      POSCampaign();
+      //60
+      UpdateWindow;
+      CampaignScaleDiscount();
+      UpdateWindow;
+      ItemAssignedPOSCampaign();
+      UpdateWindow;
+      EFTCashRegisterSetup();
+      UpdateWindow;
+      ReturnReason();
+      UpdateWindow;
+      PricesAssignedPOSCampaign();
+      UpdateWindow;
+      BrandsAssignedPOSCampaign();
+      UpdateWindow;
+      ServiceAssignedPOSCampaign();
+      UpdateWindow;
+      CountryRegion();
+      UpdateWindow;
+      TransferFiles();
+      UpdateWindow;
+      CashCardMapping();
+      //70
+      UpdateWindow;
+      ButtonTranslation();
+      UpdateWindow;
+      ImageReference();
+      UpdateWindow;
+      License();
+      UpdateWindow;
+      EfstaSetup();
+      UpdateWindow;
+      BaseUnitFactor();
+      UpdateWindow;
+      BaseUnitFactorSelect();
+      UpdateWindow;
+      AddIn();
+      UpdateWindow;
+      BaseUnitFactorSelect();
+      UpdateWindow;
+      ItemIdentifier();
+      UpdateWindow;
+      QuickSelection();
+      //80
+
+      // TC100017+++
+      UpdateWindow;
+      CustLedgerEntry();
+      UpdateWindow;
+      DetailedCustLedgEntry();
+      // TC100017---
+
+      // TC100051+++
+      UpdateWindow;
+      ReceiptAdvertisingText();
+      // TC100051---
+
+      // TC100058 +++
+      UpdateWindow;
+      TaxFree;
+      // TC100058 ---
+
+      // TC100068 +++
+      UpdateWindow;
+      Omnichannel;
+      // TC100068 ---
+
+      // TC100112 +++
+      UpdateWindow();
+      EfstaDocumentTypeMapping();
+      // TC100112 ---
+
+      // TC100120 +++
+      UpdateWindow();
+      EfstaAuditSetup();
+      UpdateWindow;
+      TenantMedia();
+      UpdateWindow;
+      TenantMediaSet();
+      // TC100120 ---
+
+      // TC100177 +++
+      UpdateWindow;
+      VoucherCardSetup();
+      UpdateWindow;
+      CurrencyCodeMapping();
+      // TC100177 ---
+
+      // TC100008
+      CheckFields();
+
+      Window_G.CLOSE();
+    END;
+
+    PROCEDURE UpdateWindow@1117300071();
+    VAR
+      Text_L@1117300000 : Text[250];
+    BEGIN
+      Count_G += 1;
+      CLEAR(Text_L);
+      Text_L := STRSUBSTNO('%1 / %2',Count_G,Quantity_G);
+      Window_G.UPDATE(1,Text_L);
+      Window_G.UPDATE(2,ROUND(Count_G / Quantity_G * 10000,1));
+    END;
+
+    PROCEDURE CreateTransferTable@1117300002(SourceTableID_P@1117300000 : Integer;TargetTableID_P@1117300002 : Integer);
+    VAR
+      TransferTableSelection_LT@1117300001 : Record 5053721;
+    BEGIN
+      TransferTableSelection_LT.RESET();
+      TransferTableSelection_LT.INIT();
+      TransferTableSelection_LT.VALIDATE("Table No.",SourceTableID_P);
+      TransferTableSelection_LT.VALIDATE("Destination Table No.",TargetTableID_P);
+      TransferTableSelection_LT."Inserted at" := TODAY;
+      TransferTableSelection_LT."User ID" := USERID;
+
+      IF TransferTableSelection_LT.INSERT() THEN;
+    END;
+
+    PROCEDURE CreateTransferTableField@1117300052(SourceTable_P@1117300000 : Integer;SourceTableField_P@1117300001 : Integer;TargetTable_P@1117300003 : Integer;TargetTableField_P@1117300002 : Integer);
+    VAR
+      TransferTableFieldSelection_LT@1117300004 : Record 5053722;
+    BEGIN
+
+      TransferTableFieldSelection_LT.RESET();
+      TransferTableFieldSelection_LT.INIT();
+      TransferTableFieldSelection_LT.VALIDATE("Source Table No.",SourceTable_P);
+      TransferTableFieldSelection_LT.VALIDATE("Source Field No.",SourceTableField_P);
+      TransferTableFieldSelection_LT.VALIDATE("Destination Table No.",TargetTable_P);
+      TransferTableFieldSelection_LT.VALIDATE("Destination Field No.",TargetTableField_P);
+      IF NOT TransferTableFieldSelection_LT.INSERT() THEN
+        TransferTableFieldSelection_LT.MODIFY();
+    END;
+
+    PROCEDURE CreateTransferTableFieldFilter@1117300083(SourceTable_P@1117300000 : Integer;SourceTableField_P@1117300001 : Integer;TargetTable_P@1117300003 : Integer;TargetTableField_P@1117300002 : Integer);
+    VAR
+      TransferTableFieldSelection_LT@1117300004 : Record 5053722;
+    BEGIN
+
+      TransferTableFieldSelection_LT.RESET();
+      TransferTableFieldSelection_LT.INIT();
+      TransferTableFieldSelection_LT.VALIDATE("Source Table No.",SourceTable_P);
+      TransferTableFieldSelection_LT.VALIDATE("Source Field No.",SourceTableField_P);
+      TransferTableFieldSelection_LT.VALIDATE("Destination Table No.",TargetTable_P);
+      TransferTableFieldSelection_LT.VALIDATE("Source Field Filter",TRUE);
+      IF NOT TransferTableFieldSelection_LT.INSERT() THEN
+        TransferTableFieldSelection_LT.MODIFY();
+    END;
+
+    PROCEDURE CheckTargetFieldExists@1117300003(TargetTable_P@1117300001 : Integer;TargetTableField_P@1117300002 : Integer) : Boolean;
+    VAR
+      Field_LT@1117300000 : Record 2000000041;
+    BEGIN
+      Field_LT.RESET;
+      Field_LT.SETRANGE(TableNo,TargetTable_P);
+      Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+      Field_LT.SETRANGE("No.",TargetTableField_P);
+      IF Field_LT.ISEMPTY() THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE FillTransferTable@1117300064(SourceTable_P@1117300003 : Integer;TargetTable_P@1117300001 : Integer);
+    VAR
+      Field_LT@1117300000 : Record 2000000041;
+    BEGIN
+      CreateTransferTable(SourceTable_P,TargetTable_P);
+      Field_LT.RESET;
+      Field_LT.SETRANGE(TableNo,SourceTable_P);
+      Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+      IF Field_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF CheckTargetFieldExists(TargetTable_P,Field_LT."No.") THEN
+            CreateTransferTableField(SourceTable_P,Field_LT."No.",TargetTable_P,Field_LT."No.");
+        UNTIL Field_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CashRegisterSetup@1117300050();
+    BEGIN
+      FillTransferTable(5053250,5053400);
+    END;
+
+    PROCEDURE Denomination@1117300048();
+    BEGIN
+      FillTransferTable(5053254,5053401);
+    END;
+
+    PROCEDURE Tender@1117300046();
+    BEGIN
+      FillTransferTable(5053256,5053402);
+    END;
+
+    PROCEDURE DiscountReason@1117300000();
+    BEGIN
+      FillTransferTable(5053258,5053403);
+    END;
+
+    PROCEDURE Voucher@1117300007();
+    BEGIN
+      FillTransferTable(5053259,5053404);
+    END;
+
+    PROCEDURE CashRegisterSetupII@1117300006();
+    BEGIN
+      FillTransferTable(5053261,5053405);
+    END;
+
+    PROCEDURE POSService@1117300005();
+    BEGIN
+      FillTransferTable(5053267,5053406);
+    END;
+
+    PROCEDURE CABAccounts@1117300004();
+    BEGIN
+      FillTransferTable(5053303,5053407);
+    END;
+
+    PROCEDURE Cashier@1117300008();
+    BEGIN
+      FillTransferTable(5053305,5053408);
+    END;
+
+    PROCEDURE POSSaleActivity@1117300009();
+    BEGIN
+      FillTransferTable(5053395,5053409);
+    END;
+
+    PROCEDURE POSLayoutTemplate@1117300019();
+    BEGIN
+      FillTransferTable(5053600,5053410);
+    END;
+
+    PROCEDURE POSControlTable@1117300018();
+    BEGIN
+      FillTransferTable(5053601,5053411);
+    END;
+
+    PROCEDURE POSLayoutTemplateLine@1117300017();
+    BEGIN
+      FillTransferTable(5053602,5053412);
+    END;
+
+    PROCEDURE POSButton@1117300015();
+    BEGIN
+      FillTransferTable(5053606,5053414);
+    END;
+
+    PROCEDURE POSButtonStatus@1117300014();
+    BEGIN
+      FillTransferTable(5053607,5053415);
+    END;
+
+    PROCEDURE ReportSelectionPOS@1117300011();
+    BEGIN
+      FillTransferTable(5053312,5053417);
+    END;
+
+    PROCEDURE POSTranslation@1117300010();
+    BEGIN
+      FillTransferTable(5053396,5053418);
+    END;
+
+    PROCEDURE POSStyle@1117300026();
+    BEGIN
+      FillTransferTable(5053705,5053421);
+    END;
+
+    PROCEDURE Currency@1117300021();
+    BEGIN
+      FillTransferTable(4,5053422);
+    END;
+
+    PROCEDURE CustomerPriceGroup@1117300023();
+    BEGIN
+      FillTransferTable(6,5053423);
+    END;
+
+    PROCEDURE Location@1117300025();
+    VAR
+      Field_LT@1117300000 : Record 2000000041;
+      SourceTable_L@1117300001 : Integer;
+      TargetTable_L@1117300002 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 14;
+      TargetTable_L := 5053424;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,5720,TargetTable_L,5720);
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        CreateTransferTableField(SourceTable_L,5079345,TargetTable_L,5079345);
+        CreateTransferTableField(SourceTable_L,5079348,TargetTable_L,5079348);
+      END;
+    END;
+
+    PROCEDURE GLAccount@1117300027();
+    VAR
+      Field_LT@1117300002 : Record 2000000041;
+      SourceTable_L@1117300001 : Integer;
+      TargetTable_L@1117300000 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 15;
+      TargetTable_L := 5053425;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+      CreateTransferTableField(SourceTable_L,44,TargetTable_L,44);
+      CreateTransferTableField(SourceTable_L,45,TargetTable_L,45);
+      CreateTransferTableField(SourceTable_L,57,TargetTable_L,57);
+      CreateTransferTableField(SourceTable_L,58,TargetTable_L,58);
+    END;
+
+    PROCEDURE Customer@1117300029();
+    VAR
+      Field_LT@1117300003 : Record 2000000041;
+      SourceTable_L@1117300002 : Integer;
+      TargetTable_L@1117300001 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 18;
+      TargetTable_L := 5053426;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+      CreateTransferTableField(SourceTable_L,4,TargetTable_L,4);
+      CreateTransferTableField(SourceTable_L,5,TargetTable_L,5);
+      CreateTransferTableField(SourceTable_L,6,TargetTable_L,6);
+      CreateTransferTableField(SourceTable_L,7,TargetTable_L,7);
+      CreateTransferTableField(SourceTable_L,21,TargetTable_L,21);
+      CreateTransferTableField(SourceTable_L,22,TargetTable_L,22);
+      CreateTransferTableField(SourceTable_L,23,TargetTable_L,23);
+      CreateTransferTableField(SourceTable_L,24,TargetTable_L,24);
+      CreateTransferTableField(SourceTable_L,33,TargetTable_L,33);
+      CreateTransferTableField(SourceTable_L,34,TargetTable_L,34);
+      CreateTransferTableField(SourceTable_L,39,TargetTable_L,39);
+      CreateTransferTableField(SourceTable_L,88,TargetTable_L,88);
+      CreateTransferTableField(SourceTable_L,91,TargetTable_L,91);
+      CreateTransferTableField(SourceTable_L,102,TargetTable_L,102);
+      CreateTransferTableField(SourceTable_L,110,TargetTable_L,110);
+      CreateTransferTableField(SourceTable_L,7001,TargetTable_L,7001);
+    END;
+
+    PROCEDURE CustomerInvoiceDiscount@1117300068();
+    BEGIN
+      FillTransferTable(19,5053427);
+    END;
+
+    PROCEDURE CompanyInformation@1117300033();
+    BEGIN
+      FillTransferTable(79,5053428);
+    END;
+
+    PROCEDURE GeneralLedgerSetup@1117300035();
+    BEGIN
+      FillTransferTable(98,5053429);
+    END;
+
+    PROCEDURE GenBusinessPostingGroup@1117300037();
+    BEGIN
+      FillTransferTable(250,5053430);
+    END;
+
+    PROCEDURE GenProductPostingGroup@1117300039();
+    BEGIN
+      FillTransferTable(251,5053431);
+    END;
+
+    PROCEDURE GeneralPostingSetup@1117300040();
+    BEGIN
+      FillTransferTable(252,5053432);
+    END;
+
+    PROCEDURE VATBusinessPostingGroup@1117300042();
+    BEGIN
+      FillTransferTable(323,5053433);
+    END;
+
+    PROCEDURE VATProductPostingGroup@1117300043();
+    BEGIN
+      FillTransferTable(324,5053434);
+    END;
+
+    PROCEDURE VATPostingSetup@1117300045();
+    BEGIN
+      FillTransferTable(325,5053435);
+    END;
+
+    PROCEDURE CurrencyExchangeRate@1117300047();
+    BEGIN
+      FillTransferTable(330,5053436);
+    END;
+
+    PROCEDURE ItemUnitOfMeasure@1117300053();
+    VAR
+      Field_LT@1117300000 : Record 2000000041;
+      SourceTable_L@1117300002 : Integer;
+      TargetTable_L@1117300001 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 5404;
+      TargetTable_L := 5053437;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+    END;
+
+    PROCEDURE SalesLineDiscount@1117300059();
+    BEGIN
+      FillTransferTable(7004,5053438);
+    END;
+
+    PROCEDURE SalesPrice@1117300058();
+    VAR
+      Field_LT@1117300002 : Record 2000000041;
+      SourceTable_L@1117300001 : Integer;
+      TargetTable_L@1117300000 : Integer;
+    BEGIN
+      FillTransferTable(7002,5053439);
+    END;
+
+    PROCEDURE ItemTrackingCode@1117300057();
+    VAR
+      Field_LT@1117300002 : Record 2000000041;
+      SourceTable_L@1117300001 : Integer;
+      TargetTable_L@1117300000 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 6502;
+      TargetTable_L := 5053440;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,13,TargetTable_L,13);
+      CreateTransferTableField(SourceTable_L,14,TargetTable_L,14);
+      CreateTransferTableField(SourceTable_L,23,TargetTable_L,23);
+      CreateTransferTableField(SourceTable_L,24,TargetTable_L,24);
+    END;
+
+    PROCEDURE ItemCategory@1117300056();
+    VAR
+      Field_LT@1117300000 : Record 2000000041;
+      SourceTable_L@1117300002 : Integer;
+      TargetTable_L@1117300001 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 5722;
+      TargetTable_L := 5053441;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+    END;
+
+    PROCEDURE ItemCrossReference@1117300055();
+    BEGIN
+      FillTransferTable(5717,5053442);
+    END;
+
+    PROCEDURE ItemVariant@1117300051();
+    VAR
+      Field_LT@1117300003 : Record 2000000041;
+      SourceTable_L@1117300002 : Integer;
+      TargetTable_L@1117300001 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 5401;
+      TargetTable_L := 5053443;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+      CreateTransferTableField(SourceTable_L,4,TargetTable_L,4);
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        CreateTransferTableField(SourceTable_L,5079205,TargetTable_L,5079205);
+        CreateTransferTableField(SourceTable_L,5079207,TargetTable_L,5079207);
+        CreateTransferTableField(SourceTable_L,5079208,TargetTable_L,5079208);
+        CreateTransferTableField(SourceTable_L,5079215,TargetTable_L,5079215);
+      END;
+    END;
+
+    PROCEDURE Employee@1117300049();
+    VAR
+      Field_LT@1117300002 : Record 2000000041;
+      SourceTable_L@1117300001 : Integer;
+      TargetTable_L@1117300000 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 5200;
+      TargetTable_L := 5053444;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+      CreateTransferTableField(SourceTable_L,4,TargetTable_L,4);
+      CreateTransferTableField(SourceTable_L,31,TargetTable_L,31);
+    END;
+
+    PROCEDURE Contact@1117300024();
+    VAR
+      Field_LT@1117300003 : Record 2000000041;
+      SourceTable_L@1117300002 : Integer;
+      TargetTable_L@1117300001 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 5050;
+      TargetTable_L := 5053445;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+      CreateTransferTableField(SourceTable_L,4,TargetTable_L,4);
+      CreateTransferTableField(SourceTable_L,5,TargetTable_L,5);
+      CreateTransferTableField(SourceTable_L,6,TargetTable_L,6);
+      CreateTransferTableField(SourceTable_L,7,TargetTable_L,7);
+      CreateTransferTableField(SourceTable_L,9,TargetTable_L,9);
+      CreateTransferTableField(SourceTable_L,22,TargetTable_L,22);
+      CreateTransferTableField(SourceTable_L,24,TargetTable_L,24);
+      CreateTransferTableField(SourceTable_L,35,TargetTable_L,35);
+      CreateTransferTableField(SourceTable_L,91,TargetTable_L,91);
+      CreateTransferTableField(SourceTable_L,102,TargetTable_L,102);
+      CreateTransferTableField(SourceTable_L,5054,TargetTable_L,5054);
+      CreateTransferTableField(SourceTable_L,5055,TargetTable_L,5055);
+      CreateTransferTableField(SourceTable_L,5056,TargetTable_L,5056);
+      CreateTransferTableField(SourceTable_L,5058,TargetTable_L,5058);
+      CreateTransferTableField(SourceTable_L,5059,TargetTable_L,5059);
+    END;
+
+    PROCEDURE Item@1117300031();
+    VAR
+      Field_LT@1117300000 : Record 2000000041;
+      SourceTable_L@1117300002 : Integer;
+      TargetTable_L@1117300001 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 27;
+      TargetTable_L := 5053446;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+      CreateTransferTableField(SourceTable_L,4,TargetTable_L,4);
+      CreateTransferTableField(SourceTable_L,8,TargetTable_L,8);
+      CreateTransferTableField(SourceTable_L,11,TargetTable_L,11);
+      CreateTransferTableField(SourceTable_L,14,TargetTable_L,14);
+      CreateTransferTableField(SourceTable_L,15,TargetTable_L,15);
+      CreateTransferTableField(SourceTable_L,18,TargetTable_L,18);
+      CreateTransferTableField(SourceTable_L,22,TargetTable_L,22);
+      CreateTransferTableField(SourceTable_L,31,TargetTable_L,31);
+      CreateTransferTableField(SourceTable_L,32,TargetTable_L,32);
+      CreateTransferTableField(SourceTable_L,54,TargetTable_L,54);
+      CreateTransferTableField(SourceTable_L,87,TargetTable_L,87);
+      CreateTransferTableField(SourceTable_L,91,TargetTable_L,91);
+      CreateTransferTableField(SourceTable_L,92,TargetTable_L,92); // TC100274
+      CreateTransferTableField(SourceTable_L,99,TargetTable_L,99);
+      CreateTransferTableField(SourceTable_L,5425,TargetTable_L,5425);
+      CreateTransferTableField(SourceTable_L,5702,TargetTable_L,5702);
+
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        CreateTransferTableField(SourceTable_L,5079204,TargetTable_L,5079204);
+        CreateTransferTableField(SourceTable_L,5079230,TargetTable_L,5079230);
+
+        CreateTransferTableField(SourceTable_L,5079265,TargetTable_L,5079265);
+        CreateTransferTableField(SourceTable_L,5079280,TargetTable_L,5079280);
+        CreateTransferTableField(SourceTable_L,5079281,TargetTable_L,5079281);
+        CreateTransferTableField(SourceTable_L,5079310,TargetTable_L,5079310);
+        CreateTransferTableField(SourceTable_L,5079351,TargetTable_L,5079351);
+        CreateTransferTableField(SourceTable_L,5079352,TargetTable_L,5079352);
+        CreateTransferTableField(SourceTable_L,5079353,TargetTable_L,5079353);
+        CreateTransferTableField(SourceTable_L,5079354,TargetTable_L,5079354);
+        CreateTransferTableField(SourceTable_L,5079355,TargetTable_L,5079355);
+        CreateTransferTableField(SourceTable_L,5079356,TargetTable_L,5079356);
+        CreateTransferTableField(SourceTable_L,5079357,TargetTable_L,5079357);
+        CreateTransferTableField(SourceTable_L,5079358,TargetTable_L,5079358);
+        CreateTransferTableField(SourceTable_L,5079359,TargetTable_L,5079359);
+        CreateTransferTableField(SourceTable_L,5079360,TargetTable_L,5079360);
+      END;
+    END;
+
+    PROCEDURE ItemCrossSelling@1117300032();
+    BEGIN
+      FillTransferTable(5053307,5053447);
+    END;
+
+    PROCEDURE BOMComponent@1117300028();
+    VAR
+      Field_LT@1117300002 : Record 2000000041;
+      SourceTable_L@1117300001 : Integer;
+      TargetTable_L@1117300000 : Integer;
+    BEGIN
+      CLEAR(SourceTable_L);
+      CLEAR(TargetTable_L);
+      SourceTable_L := 90;
+      TargetTable_L := 5053448;
+      CreateTransferTable(SourceTable_L,TargetTable_L);
+
+      CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+      CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+      CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+      CreateTransferTableField(SourceTable_L,4,TargetTable_L,4);
+      CreateTransferTableField(SourceTable_L,6,TargetTable_L,6);
+      CreateTransferTableField(SourceTable_L,7,TargetTable_L,7);
+      CreateTransferTableField(SourceTable_L,8,TargetTable_L,8);
+      CreateTransferTableField(SourceTable_L,5402,TargetTable_L,5402);
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        CreateTransferTableField(SourceTable_L,5079200,TargetTable_L,5079200);
+      END;
+    END;
+
+    PROCEDURE DemoscopicQueries@1117300030();
+    BEGIN
+      FillTransferTable(5053316,5053449);
+    END;
+
+    PROCEDURE DemoscopicAnswers@1117300036();
+    BEGIN
+      FillTransferTable(5053317,5053450);
+    END;
+
+    PROCEDURE POSBarcodePrefix@1117300034();
+    BEGIN
+      FillTransferTable(5053280,5053451);
+    END;
+
+    PROCEDURE POSSaleCampaign@1117300038();
+    BEGIN
+      FillTransferTable(5053282,5053452);
+    END;
+
+    PROCEDURE ResourcePrice@1117300041();
+    BEGIN
+      FillTransferTable(201,5053453);
+    END;
+
+    PROCEDURE TenderButtonSetup@1117300044();
+    BEGIN
+      FillTransferTable(5053278,5053454);
+    END;
+
+    PROCEDURE Brand@1117300060();
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        FillTransferTable(5079226,5053455);
+      END;
+    END;
+
+    PROCEDURE EAN@1117300061();
+    VAR
+      Field_LT@1117300002 : Record 2000000041;
+      SourceTable_L@1117300001 : Integer;
+      TargetTable_L@1117300000 : Integer;
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        CLEAR(SourceTable_L);
+        CLEAR(TargetTable_L);
+        SourceTable_L := 5079220;
+        TargetTable_L := 5053456;
+        CreateTransferTable(SourceTable_L,TargetTable_L);
+
+        CreateTransferTableField(SourceTable_L,1,TargetTable_L,1);
+        CreateTransferTableField(SourceTable_L,2,TargetTable_L,2);
+        CreateTransferTableField(SourceTable_L,3,TargetTable_L,3);
+        CreateTransferTableField(SourceTable_L,4,TargetTable_L,4);
+        CreateTransferTableField(SourceTable_L,30,TargetTable_L,30);
+        CreateTransferTableField(SourceTable_L,31,TargetTable_L,31);
+        CreateTransferTableField(SourceTable_L,32,TargetTable_L,32);
+      END;
+    END;
+
+    PROCEDURE Division@1117300062();
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        FillTransferTable(5079224,5053457);
+      END;
+    END;
+
+    PROCEDURE MainWaregroup@1117300063();
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        FillTransferTable(5079281,5053458);
+      END;
+    END;
+
+    PROCEDURE SizeRunsTotal@1117300065();
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        FillTransferTable(5079205,5053459);
+      END;
+    END;
+
+    PROCEDURE SizeRunsAssigned@1117300066();
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        FillTransferTable(5079206,5053460);
+      END;
+    END;
+
+    PROCEDURE SizesAssigned@1117300067();
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        FillTransferTable(5079208,5053461);
+      END;
+    END;
+
+    PROCEDURE ColoursAssigned@1117300069();
+    BEGIN
+      IF Setup_GT."POS Module" = Setup_GT."POS Module"::Fashion THEN BEGIN
+        FillTransferTable(5079216,5053462);
+      END;
+    END;
+
+    PROCEDURE POSCampaign@1117300070();
+    BEGIN
+      FillTransferTable(5053397,5053463);
+    END;
+
+    PROCEDURE CampaignScaleDiscount@1117300072();
+    BEGIN
+      FillTransferTable(5053398,5053464);
+    END;
+
+    PROCEDURE ItemAssignedPOSCampaign@1117300054();
+    BEGIN
+      FillTransferTable(5053399,5053465);
+    END;
+
+    PROCEDURE EFTCashRegisterSetup@1117300022();
+    BEGIN
+      FillTransferTable(5053268,5053466);
+    END;
+
+    PROCEDURE ReturnReason@62000();
+    BEGIN
+      FillTransferTable(6635,5053468);
+    END;
+
+    PROCEDURE PricesAssignedPOSCampaign@1117300077();
+    BEGIN
+      FillTransferTable(5053393,5053470);
+    END;
+
+    PROCEDURE BrandsAssignedPOSCampaign@1117300078();
+    BEGIN
+      FillTransferTable(5053394,5053469);
+    END;
+
+    PROCEDURE ServiceAssignedPOSCampaign@1117300081();
+    BEGIN
+      FillTransferTable(5053392,5053471);
+    END;
+
+    PROCEDURE CountryRegion@1117300082();
+    BEGIN
+      FillTransferTable(9,5053472);
+    END;
+
+    PROCEDURE LoyaltyCard@72300();
+    BEGIN
+      FillTransferTable(72307,5053473);
+    END;
+
+    PROCEDURE TransferFiles@72302();
+    BEGIN
+      FillTransferTable(5053560,5053474);
+    END;
+
+    PROCEDURE CashCardMapping@72301();
+    BEGIN
+      FillTransferTable(5053580,5053475);
+    END;
+
+    LOCAL PROCEDURE ButtonTranslation@72303();
+    BEGIN
+      FillTransferTable(5053291,5053467);
+    END;
+
+    PROCEDURE ImageReference@5079200();
+    BEGIN
+      FillTransferTable(5053294,5053473);
+    END;
+
+    PROCEDURE License@1117300013();
+    BEGIN
+      FillTransferTable(5053296,5053476);
+    END;
+
+    PROCEDURE EfstaSetup@1117300016();
+    BEGIN
+      FillTransferTable(5053532,5053480);
+    END;
+
+    PROCEDURE BaseUnitFactor@1117300085();
+    BEGIN
+      FillTransferTable(5053516, 5053482);
+    END;
+
+    PROCEDURE BaseUnitFactorSelect@1117300086();
+    BEGIN
+      FillTransferTable(5053517, 5053483);
+    END;
+
+    PROCEDURE AddIn@1117300087();
+    BEGIN
+      FillTransferTable(2000000069, 5053485);
+    END;
+
+    PROCEDURE LocationAssignedPOSCamp@1117300084();
+    BEGIN
+      FillTransferTable(5053518, 5053484);
+    END;
+
+    PROCEDURE ItemIdentifier@1117300089();
+    BEGIN
+      FillTransferTable(7704, 5053486);
+    END;
+
+    PROCEDURE QuickSelection@1117300090();
+    BEGIN
+      FillTransferTable(5053522,5053413);
+    END;
+
+    PROCEDURE CustLedgerEntry@5079210();
+    BEGIN
+      FillTransferTable(21,5053487);   // TC100017
+    END;
+
+    PROCEDURE DetailedCustLedgEntry@5079211();
+    BEGIN
+      FillTransferTable(379,5053488);   // TC100017
+    END;
+
+    PROCEDURE ReceiptAdvertisingText@1117300088();
+    BEGIN
+      FillTransferTable(5053266,5053489);   // TC100051
+    END;
+
+    PROCEDURE TaxFree@1117300020();
+    BEGIN
+      // TC100058
+
+      FillTransferTable(5053735, 5053481);
+    END;
+
+    PROCEDURE Omnichannel@50000();
+    BEGIN
+      // TC100068
+
+      FillTransferTable(5053366, 5053490);
+      FillTransferTable(5053367, 5053491);
+    END;
+
+    PROCEDURE EfstaDocumentTypeMapping@50001();
+    BEGIN
+      // TC100112
+
+      FillTransferTable(5053533, 5053494);
+    END;
+
+    PROCEDURE EfstaAuditSetup@50002();
+    BEGIN
+      // TC100120
+
+      FillTransferTable(5053535, 5053495);
+    END;
+
+    PROCEDURE TenantMedia@73700();
+    BEGIN
+      // TC100120
+
+      FillTransferTable(2000000184, 5053492);
+    END;
+
+    PROCEDURE TenantMediaSet@73701();
+    BEGIN
+      // TC100120
+
+      FillTransferTable(2000000183, 5053493);
+    END;
+
+    PROCEDURE VoucherCardSetup@5079208();
+    BEGIN
+      FillTransferTable(5053536, 5053496);   // TC100177
+    END;
+
+    PROCEDURE CurrencyCodeMapping@5079209();
+    BEGIN
+      FillTransferTable(5053542, 5053497);   // TC100177
+    END;
+
+    PROCEDURE "#####CheckFields#####"@5079213();
+    BEGIN
+    END;
+
+    PROCEDURE CheckFields@5079214();
+    VAR
+      TransferTableRelationHeader_LT@5079200 : Record 5053721;
+      TransferTableRelationLine_LT@5079201 : Record 5053722;
+      TransferTableRelationLine2_LT@5079202 : Record 5053722;
+      Field_LT@5079203 : Record 2000000041;
+    BEGIN
+      // @CheckFields()  // TC100008
+
+      TransferTableRelationHeader_LT.RESET();
+      IF TransferTableRelationHeader_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          TransferTableRelationLine_LT.RESET();
+          TransferTableRelationLine_LT.SETRANGE("Source Table No.",TransferTableRelationHeader_LT."Table No.");
+          IF TransferTableRelationLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              Field_LT.RESET();
+              Field_LT.SETRANGE(TableNo,TransferTableRelationLine_LT."Source Table No.");
+              Field_LT.SETRANGE("No.",TransferTableRelationLine_LT."Source Field No.");
+              IF Field_LT.ISEMPTY() THEN BEGIN
+                TransferTableRelationLine2_LT.RESET();
+                TransferTableRelationLine2_LT.GET(TransferTableRelationLine_LT."Source Table No.",TransferTableRelationLine_LT."Source Field No.");
+                TransferTableRelationLine2_LT.DELETE();
+              END;
+            UNTIL TransferTableRelationLine_LT.NEXT = 0;
+          END;
+        UNTIL TransferTableRelationHeader_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE "*************SQL**********"@62001();
+    BEGIN
+    END;
+
+    PROCEDURE RebuildTableTrigger@1117300073(TableNo_P@1117300000 : Integer;RebuildOnly_P@1117300002 : Boolean);
+    VAR
+      TransferTableRelationHeader_LT@1117300001 : Record 5053721;
+    BEGIN
+      IF TransferTableRelationHeader_LT.GET(TableNo_P) THEN BEGIN
+        IF RebuildOnly_P THEN BEGIN
+          SQLCommand('EXEC [dbo].[TD_ReBuiltTableTrigger] @TableNo = ' + FORMAT(TableNo_P) + ',@UpdateTriggerOnly = 1,@CompanyName = ''' + COMPANYNAME + '''','','');
+        END ELSE BEGIN
+          SQLCommand('EXEC [dbo].[TD_ReBuiltTableTrigger] @TableNo = ' + FORMAT(TableNo_P) + ',@UpdateTriggerOnly = 0,@CompanyName = ''' + COMPANYNAME + '''','','');
+          TransferTableRelationHeader_LT.Transfer := TRUE;
+        END;
+        TransferTableRelationHeader_LT."Created Trigger" := TRUE;
+        TransferTableRelationHeader_LT."Create Connector Trigger" := TODAY;
+        TransferTableRelationHeader_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE RebuildAllTableTrigger@1117300080(RebuildOnly_P@1117300002 : Boolean);
+    VAR
+      TransferTableRelationHeader_LT@1117300001 : Record 5053721;
+      Text001_L@1117300000 : TextConst 'DEU=Erneuere Trigger und sende Daten, bitte warten!\Tabelle #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Rebuild trigger and send data, please wait!\Table #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ESP=Renew triggers and send data, please wait! \ Table;FRA=Renew triggers and send data, please wait! \ Table;ITA=Renew triggers and send data, please wait! \ Table;DES=Erneuere Trigger und sende Daten, bitte warten!\Tabelle #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DEA=Erneuere Trigger und sende Daten, bitte warten!\Tabelle #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Text002_L@1117300003 : TextConst 'DEU=Erneuere Trigger, bitte warten!\Tabelle #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Rebuild trigger, please wait!\Table #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ESP=Renew triggers, please wait! \ Table;FRA=Renew triggers, please wait! \ Table;ITA=Renew triggers, please wait! \ Table;DES=Erneuere Trigger, bitte warten!\Tabelle #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DEA=Erneuere Trigger, bitte warten!\Tabelle #1##############\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Count_L@1117300004 : Integer;
+      Index_L@1117300005 : Integer;
+    BEGIN
+      TransferTableRelationHeader_LT.RESET;
+
+      IF NOT RebuildOnly_P THEN
+        Window_G.OPEN(Text001_L)
+      ELSE
+        Window_G.OPEN(Text002_L);
+
+      Count_L := TransferTableRelationHeader_LT.COUNT;
+      IF TransferTableRelationHeader_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          Index_L := Index_L + 1;
+          Window_G.UPDATE(1,TransferTableRelationHeader_LT."Table Name");
+          Window_G.UPDATE(2,ROUND(Index_L / Count_L * 10000,1));
+          RebuildTableTrigger(TransferTableRelationHeader_LT."Table No.",RebuildOnly_P);
+        UNTIL TransferTableRelationHeader_LT.NEXT = 0;
+      END;
+
+      Window_G.CLOSE;
+    END;
+
+    PROCEDURE CreateTriggerInfo@1117300075(GetStatusOnly_P@1117300001 : Boolean);
+    BEGIN
+      IF GetStatusOnly_P THEN
+        SQLCommand('EXEC [dbo].[TD_CreateTriggerInfo] 1,''' + COMPANYNAME + '''','','')
+      ELSE
+        SQLCommand('EXEC [dbo].[TD_CreateTriggerInfo] 0,''' + COMPANYNAME + '''','','');
+    END;
+
+    PROCEDURE SQLCommand@1117300074(SQLQuery1_P@1117300001 : Text[1000];SQLQuery2_P@1117300000 : Text[1000];SQLQuery3_P@1117300003 : Text[1000]);
+    VAR
+      TransferTableSQLQueryQueue_LT@1117300002 : Record 5053725;
+    BEGIN
+      TransferTableSQLQueryQueue_LT.INIT;
+      TransferTableSQLQueryQueue_LT."Query Part 1" := COPYSTR(SQLQuery1_P, 1, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 2" := COPYSTR(SQLQuery1_P, 251, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 3" := COPYSTR(SQLQuery1_P, 501, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 4" := COPYSTR(SQLQuery1_P, 751, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 5" := COPYSTR(SQLQuery2_P, 1, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 6" := COPYSTR(SQLQuery2_P, 251, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 7" := COPYSTR(SQLQuery2_P, 501, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 8" := COPYSTR(SQLQuery2_P, 751, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 9" := COPYSTR(SQLQuery3_P, 1, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 10" := COPYSTR(SQLQuery3_P, 251, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 11" := COPYSTR(SQLQuery3_P, 501, 250);
+      TransferTableSQLQueryQueue_LT."Query Part 12" := COPYSTR(SQLQuery3_P, 751, 250);
+      TransferTableSQLQueryQueue_LT.INSERT(FALSE);
+    END;
+
+    PROCEDURE SwitchAllTrigger@1117300076(Status_P@1117300000 : 'Disable,Enable');
+    BEGIN
+      IF Status_P = Status_P::Disable THEN BEGIN
+        SQLCommand('EXEC [dbo].[TD_SwitchAllTriggers] 0,''' + COMPANYNAME + '''','','')
+      END ELSE BEGIN
+        SQLCommand('EXEC [dbo].[TD_SwitchAllTriggers] 1,''' + COMPANYNAME + '''','','')
+      END;
+    END;
+
+    PROCEDURE InitializeRelationFieldDatatype@1117300012();
+    VAR
+      TransferTableRelationLine_LT@1117300001 : Record 5053722;
+      Field_LT@1117300000 : Record 2000000041;
+    BEGIN
+      IF TransferTableRelationLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF Field_LT.GET(TransferTableRelationLine_LT."Source Table No.",TransferTableRelationLine_LT."Source Field No.") THEN
+            TransferTableRelationLine_LT."Source Field Data Type" := FORMAT(Field_LT.Type);
+          IF Field_LT.GET(TransferTableRelationLine_LT."Destination Table No.",TransferTableRelationLine_LT."Destination Field No.") THEN
+            TransferTableRelationLine_LT."Destination Field Data Type" := FORMAT(Field_LT.Type);
+          TransferTableRelationLine_LT.MODIFY;
+        UNTIL TransferTableRelationLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DropRelationTrigger@1117300079(SourceTableName_P@1117300000 : Text[50];DestTableName_P@1117300001 : Text[50]);
+    BEGIN
+      SQLCommand('EXEC [TD_DropRelationTrigger] ''' + SourceTableName_P + ''',''' + DestTableName_P + ''',''' + COMPANYNAME + '''','','');
+    END;
+
+    BEGIN
+    {
+
+      TC100006
+      TC100008
+      TC100009
+      TC100017
+      TC100058
+      TC100068
+      TC100112
+      TC100120
+      TC100177
+      TC100210
+      TC100274
+    }
+    END.
+  }
+}
+

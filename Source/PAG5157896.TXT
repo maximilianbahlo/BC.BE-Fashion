@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=OPP12.00;
+    Version List=OPP12.00,CH,FR,NL;
   }
   PROPERTIES
   {

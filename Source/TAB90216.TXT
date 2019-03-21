@@ -1,0 +1,35 @@
+﻿OBJECT Table 90216 Source Company LookUp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.03.17;
+    Time=11:51:46;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Quell Mandant;
+               ENU=Source Company];
+    LookupPageID=Page90225;
+    DrillDownPageID=Page90225;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Company Name        ;Text50        ;CaptionML=DEU=Mandantenname }
+  }
+  KEYS
+  {
+    {    ;Company Name                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

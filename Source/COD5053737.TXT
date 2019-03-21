@@ -1,0 +1,243 @@
+﻿OBJECT Codeunit 5053737 POS Global Blue Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.08.18;
+    Time=12:23:27;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+
+            CASE TaxFreeTransaction_GT."Transaction Status" OF
+              TaxFreeTransaction_GT."Transaction Status"::Request: ProceedRequest;
+              TaxFreeTransaction_GT."Transaction Status"::Response: ProceedResponse;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TaxFreeTransaction_GT@50002 : Record 5053734;
+
+    PROCEDURE TaxFreePossible@50014(Receipt_PT@50000 : Record 5053252) : Boolean;
+    BEGIN
+    END;
+
+    PROCEDURE BuildRequest@50009(TaxFreeSetup_PT@50001 : Record 5053735;TaxFreeTransaction_PT@50000 : Record 5053734;Receipt_PT@50002 : Record 5053252) : Text;
+    BEGIN
+
+      CASE TaxFreeTransaction_PT."Transaction Type" OF
+        TaxFreeTransaction_PT."Transaction Type"::Configuration: EXIT(BuildConfigurationRequest(TaxFreeTransaction_PT));
+        TaxFreeTransaction_PT."Transaction Type"::Eligibility: EXIT(BuildEligibilityRequest(TaxFreeTransaction_PT));
+        TaxFreeTransaction_PT."Transaction Type"::Issue: EXIT(BuildIssueRequest(TaxFreeTransaction_PT));
+        TaxFreeTransaction_PT."Transaction Type"::Reissue: EXIT(BuildReissueRequest(TaxFreeTransaction_PT));
+        TaxFreeTransaction_PT."Transaction Type"::Reprint: EXIT(BuildLastReprintRequest(TaxFreeTransaction_PT));
+        TaxFreeTransaction_PT."Transaction Type"::Void: EXIT(BuildVoidRequest(TaxFreeTransaction_PT));
+      END;
+    END;
+
+    PROCEDURE BuildConfigurationRequest@50004(TaxFreeTransaction_PT@50001 : Record 5053734) : Text;
+    VAR
+      XmlMgt_LC@50000 : Codeunit 5053736;
+    BEGIN
+
+      XmlMgt_LC.Init('Message');
+      XmlMgt_LC.AddElement('ConfigRequest');
+      EXIT(XmlMgt_LC.GetXml2);
+    END;
+
+    PROCEDURE BuildEligibilityRequest@50002(TaxFreeTransaction_PT@50001 : Record 5053734) : Text;
+    VAR
+      XmlMgt_LC@50000 : Codeunit 5053736;
+    BEGIN
+
+      XmlMgt_LC.Init('Message');
+      XmlMgt_LC.AddElement('EDRequest');
+      XmlMgt_LC.AddElement4('EDRequest', 'CreditCard', TaxFreeTransaction_PT."Request Card No.");
+      XmlMgt_LC.AddElement4('EDRequest', 'CountryCode', TaxFreeTransaction_PT."Request Country Code");
+      XmlMgt_LC.AddElement4('EDRequest', 'GrossAmount', TaxFreeTransaction_PT."Request Amount");
+      EXIT(XmlMgt_LC.GetXml2);
+    END;
+
+    PROCEDURE BuildIssueRequest@50011(TaxFreeTransaction_PT@50001 : Record 5053734) : Text;
+    VAR
+      XmlMgt_LC@50000 : Codeunit 5053736;
+    BEGIN
+
+      XmlMgt_LC.Init('Message');
+      EXIT(XmlMgt_LC.GetXml2);
+    END;
+
+    PROCEDURE BuildLastReprintRequest@50003(TaxFreeTransaction_PT@50001 : Record 5053734) : Text;
+    VAR
+      XmlMgt_LC@50000 : Codeunit 5053736;
+    BEGIN
+
+      XmlMgt_LC.Init('Message');
+      XmlMgt_LC.AddElement('ReprintRequest');
+      EXIT(XmlMgt_LC.GetXml2);
+    END;
+
+    PROCEDURE BuildReissueRequest@50008(TaxFreeTransaction_PT@50001 : Record 5053734) : Text;
+    VAR
+      XmlMgt_LC@50000 : Codeunit 5053736;
+    BEGIN
+
+      XmlMgt_LC.Init('Message');
+      XmlMgt_LC.AddElement('ReissueRequest');
+      XmlMgt_LC.AddElement4('ReissueRequest', 'GrossAmount', TaxFreeTransaction_PT."Request Amount");
+      XmlMgt_LC.AddElement4('ReissueRequest', 'DocID', TaxFreeTransaction_PT."Request Document No.");
+      EXIT(XmlMgt_LC.GetXml2);
+    END;
+
+    PROCEDURE BuildVoidRequest@50001(TaxFreeTransaction_PT@50001 : Record 5053734) : Text;
+    VAR
+      XmlMgt_LC@50000 : Codeunit 5053736;
+    BEGIN
+
+      XmlMgt_LC.Init('Message');
+      XmlMgt_LC.AddElement('VoidRequest');
+      XmlMgt_LC.AddElement4('VoidRequest', 'GrossAmount', TaxFreeTransaction_PT."Request Amount");
+      XmlMgt_LC.AddElement4('VoidRequest', 'DocID', TaxFreeTransaction_PT."Request Document No.");
+      XmlMgt_LC.AddElement4('VoidRequest', 'CreditNoteNumber', '');
+      EXIT(XmlMgt_LC.GetXml2);
+    END;
+
+    PROCEDURE BuildCommand@50005(TaxFreeTransaction_PT@50000 : Record 5053734) : Text;
+    VAR
+      RequestFunction_L@50001 : Text;
+    BEGIN
+
+      CASE TaxFreeTransaction_PT."Transaction Type" OF
+        TaxFreeTransaction_PT."Transaction Type"::Configuration: EXIT('IssueCheque');
+        TaxFreeTransaction_PT."Transaction Type"::Eligibility: EXIT('EligibilityDetection');
+        TaxFreeTransaction_PT."Transaction Type"::Issue: EXIT('IssueCheque');
+        TaxFreeTransaction_PT."Transaction Type"::Reissue: EXIT('ReissueCheque');
+        TaxFreeTransaction_PT."Transaction Type"::Reprint: EXIT('ReprintCeque');
+        TaxFreeTransaction_PT."Transaction Type"::Void: EXIT('VoidCheque');
+      END;
+    END;
+
+    PROCEDURE ProceedRequestData@50006(VAR TaxFreeTransaction_PT@50000 : Record 5053734) : Boolean;
+    VAR
+      GlobalBlueMgt_LC@50001 : Codeunit 5053737;
+    BEGIN
+
+      GlobalBlueMgt_LC.SetTransaction(TaxFreeTransaction_PT);
+      IF GlobalBlueMgt_LC.RUN THEN;
+      GlobalBlueMgt_LC.GetTransaction(TaxFreeTransaction_PT);
+      TaxFreeTransaction_PT.MODIFY(TRUE);
+
+      EXIT(TaxFreeTransaction_PT.GetResponse <> '');
+    END;
+
+    PROCEDURE ProceedResponseData@50013(VAR TaxFreeTransaction_PT@50000 : Record 5053734) : Boolean;
+    VAR
+      GlobalBlueMgt_LC@50001 : Codeunit 5053737;
+    BEGIN
+
+      GlobalBlueMgt_LC.SetTransaction(TaxFreeTransaction_PT);
+      IF GlobalBlueMgt_LC.RUN THEN;
+      GlobalBlueMgt_LC.GetTransaction(TaxFreeTransaction_PT);
+      TaxFreeTransaction_PT.MODIFY(TRUE);
+
+      EXIT((TaxFreeTransaction_PT."Response Code" = '0') AND TaxFreeTransaction_PT."Response Successfully");
+    END;
+
+    PROCEDURE SetTransaction@50007(TaxFreeTransaction_PT@50000 : Record 5053734);
+    BEGIN
+
+      TaxFreeTransaction_GT := TaxFreeTransaction_PT;
+    END;
+
+    PROCEDURE GetTransaction@50012(VAR TaxFreeTransaction_PT@50000 : Record 5053734);
+    BEGIN
+
+      TaxFreeTransaction_PT := TaxFreeTransaction_GT;
+    END;
+
+    LOCAL PROCEDURE ProceedRequest@50018();
+    BEGIN
+
+      TaxFreeTransaction_GT.SetResponse(CallGBI1COM(TaxFreeTransaction_GT."Transaction Command", TaxFreeTransaction_GT.GetRequest));
+    END;
+
+    LOCAL PROCEDURE ProceedResponse@50019();
+    VAR
+      XmlMgt_LC@50000 : Codeunit 5053736;
+    BEGIN
+
+      XmlMgt_LC.SetXml(XmlMgt_LC.RemoveDeclaration(TaxFreeTransaction_GT.GetResponse));
+
+      IF XmlMgt_LC.CheckXmlTag('ResponseCode') THEN
+        TaxFreeTransaction_GT."Response Code" := XmlMgt_LC.GetXmlValue('ResponseCode');
+      IF XmlMgt_LC.CheckXmlTag('ResponseMessage') THEN
+        TaxFreeTransaction_GT."Response Message" := XmlMgt_LC.GetXmlValue('ResponseMessage');
+
+      IF TaxFreeTransaction_GT."Response Code" = '0' THEN BEGIN
+        CASE TaxFreeTransaction_GT."Transaction Type" OF
+          TaxFreeTransaction_GT."Transaction Type"::Configuration: TaxFreeTransaction_GT."Response Successfully" := TRUE;
+          TaxFreeTransaction_GT."Transaction Type"::Eligibility:
+          BEGIN
+            IF XmlMgt_LC.CheckXmlTag('AmountIsEligible') THEN
+              TaxFreeTransaction_GT."Response Successfully" := (XmlMgt_LC.GetXmlValue('AmountIsEligible') = 'TRUE');
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CallGBI1COM@50000(Function_P@50005 : Text;Request_P@50004 : Text) : Text;
+    VAR
+      Assembly_LD@50000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Reflection.Assembly" RUNONCLIENT;
+      Type_LD@50001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type" RUNONCLIENT;
+      Binder_LD@50008 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Reflection.Binder" RUNONCLIENT;
+      Activator_LD@50002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Activator" RUNONCLIENT;
+      BindingFlags_LD@50003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Reflection.BindingFlags" RUNONCLIENT;
+      Array_LD@50007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      ArrayType_LD@50006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type" RUNONCLIENT;
+    BEGIN
+
+      Assembly_LD := Assembly_LD.LoadFile(GetI1Path);
+      IF NOT ISNULL(Assembly_LD) THEN BEGIN
+        Type_LD := Assembly_LD.GetType('GBI1COM.I1COM');
+        IF NOT ISNULL(Type_LD) THEN BEGIN
+          ArrayType_LD := ArrayType_LD.GetType('System.Object', FALSE);
+          Array_LD := Array_LD.CreateInstance(ArrayType_LD, 1);
+          Array_LD.SetValue(Request_P, 0);
+
+          EXIT(Type_LD.InvokeMember(Function_P, BindingFlags_LD.InvokeMethod, Binder_LD, Activator_LD.CreateInstance(Type_LD), Array_LD));
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetI1Path@50010() : Text;
+    VAR
+      RegistryKey_LD@50001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.Microsoft.Win32.RegistryKey" RUNONCLIENT;
+      RegistryHive_LD@50000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.Microsoft.Win32.RegistryHive" RUNONCLIENT;
+      RegistryView_LD@50003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.Microsoft.Win32.RegistryView" RUNONCLIENT;
+      String_LD@50002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+    BEGIN
+
+      RegistryKey_LD := RegistryKey_LD.OpenBaseKey(RegistryHive_LD.LocalMachine, RegistryView_LD.Registry64);
+      IF NOT ISNULL(RegistryKey_LD  ) THEN BEGIN
+        RegistryKey_LD := RegistryKey_LD.OpenSubKey('SOFTWARE\Wow6432Node\Classes\CLSID\{5FA4F560-1379-3961-B8E9-A497134EBFC3}\InprocServer32');
+        IF NOT ISNULL(RegistryKey_LD) THEN BEGIN
+          String_LD := RegistryKey_LD.GetValue('CodeBase');
+          IF NOT ISNULL(String_LD) THEN
+            EXIT(String_LD.Replace('file:///', ''));
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100309
+    }
+    END.
+  }
+}
+

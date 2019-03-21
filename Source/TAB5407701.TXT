@@ -1,0 +1,48 @@
+﻿OBJECT Table 5407701 GLN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR('Verboten!');
+             END;
+
+    CaptionML=[DEU=GLN;
+               ENU=GLN];
+    LookupPageID=Page5407752;
+    DrillDownPageID=Page5407752;
+  }
+  FIELDS
+  {
+    { 1   ;   ;GLN                 ;Text13        ;CaptionML=[DEU=GLN;
+                                                              ENU=GLN];
+                                                   NotBlank=Yes }
+    { 10  ;   ;No. of GLN Participants;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("GLN Participants" WHERE (GLN=FIELD(GLN)));
+                                                   CaptionML=[DEU=Anzahl GLN Teilnehmer;
+                                                              ENU=No. of GLN Participants];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 325 ;   ;Alternative Export Path;Text250    ;CaptionML=[DEU=Alternativer Exportpfad;
+                                                              ENU=Alternative Export Path] }
+  }
+  KEYS
+  {
+    {    ;GLN                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

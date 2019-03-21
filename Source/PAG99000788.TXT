@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=09.12.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN12.00,KBS;
   }
   PROPERTIES
   {
@@ -15,12 +15,18 @@
     LinksAllowed=No;
     SourceTable=Table99000772;
     DelayedInsert=Yes;
+    SourceTableView=WHERE(Base BOM=CONST(Yes));
     DataCaptionFields=Production BOM No.;
     PageType=ListPart;
     AutoSplitKey=Yes;
     OnNewRecord=BEGIN
                   Type := xRec.Type;
+                  "Base BOM" := TRUE;  // Fashion
                 END;
+
+    OnInsertRecord=BEGIN
+                     "Base BOM" := TRUE;  // Fashion
+                   END;
 
     ActionList=ACTIONS
     {
@@ -66,13 +72,25 @@
                 ToolTipML=[DEU=Gibt den Typ der Fert.-Stücklistenzeile an.;
                            ENU=Specifies the type of production BOM line.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr=Type }
+                SourceExpr=Type;
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Item Category Code";
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr="No." }
+                SourceExpr="No.";
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
+
+    { 5079201;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -85,7 +103,9 @@
                 ToolTipML=[DEU=Gibt eine Beschreibung der Fert.-Stücklistenzeile an.;
                            ENU=Specifies a description of the production BOM line.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr=Description }
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie das Feld "Menge" berechnet wird.;
@@ -122,23 +142,41 @@
                 SourceExpr=Weight;
                 Visible=FALSE }
 
+    { 5079203;2;Field     ;
+                SourceExpr="Will Be Provided" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Ingredient Vendor No.";
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Ingredient Vendor Item No.";
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente benötigt werden, um den übergeordneten Artikel herzustellen.;
                            ENU=Specifies how many units of the component are required to produce the parent item.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr="Quantity per" }
+                SourceExpr="Quantity per";
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr="Unit of Measure Code" }
+                SourceExpr="Unit of Measure Code";
+                Style=Strong;
+                StyleExpr=ControlEmphasize_G }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
                            ENU=Specifies the percentage of the item that you expect to be scrapped in the production process.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr="Scrap %" }
+                SourceExpr="Scrap %";
+                Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verbindungscode an.;
@@ -191,6 +229,8 @@
   }
   CODE
   {
+    VAR
+      ControlEmphasize_G@5079208 : Boolean INDATASET;
 
     LOCAL PROCEDURE ShowComment@1();
     VAR
@@ -228,7 +268,16 @@
       CLEAR(ProdBOMWhereUsed);
     END;
 
+    LOCAL PROCEDURE BaseBOMEmphasizeFormat_FN@5079200();
     BEGIN
+      ControlEmphasize_G := "Base BOM"  // Fashion
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 KBS Feld 5407830 "Will Be Provided"
+      beterna CLI 09.12.2018 Feld "Product Group" im Zuge Upgrade BC 130 CU1 gelöscht
+    }
     END.
   }
 }

@@ -1,0 +1,48 @@
+﻿OBJECT Page 5053453 Demoscopic Queries SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:36:25;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    MultipleNewLines=No;
+    LinksAllowed=No;
+    SourceTable=Table5053317;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=No;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Answer Code" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

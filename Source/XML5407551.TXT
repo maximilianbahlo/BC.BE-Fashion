@@ -1,0 +1,226 @@
+﻿OBJECT XMLport 5407551 Contact Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontaktexport;
+               ENU=Contact Export];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Contact Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{B9ADB017-365C-4E43-AB2D-78EF9BD7E8D3}];  ;contacts            ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{2CAB5290-2B7E-4E20-882B-A266FB059F1B}];1 ;contact             ;Element ;Table   ;
+                                                  SourceTable=Table5050;
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@50000 : TextConst 'DEU=Exportiere Kontakte:;ENU=Export Contacts:';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := Contact.GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog(Contact.COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             Contact_LT@5079200 : Record 5050;
+                                                                             ContactBusinessRelation_LT@5079201 : Record 5054;
+                                                                           BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+                                                                             // todo
+                                                                             {
+                                                                             Contact_LT.GET(Contact."No.");
+                                                                             Contact_LT."Sent to Webshop" := TRUE;
+                                                                             Contact_LT.MODIFY;
+                                                                             }
+
+                                                                             ContactBusinessRelation_LT.RESET;
+                                                                             ContactBusinessRelation_LT.SETCURRENTKEY("Link to Table","No.");
+                                                                             ContactBusinessRelation_LT.SETRANGE("Link to Table",ContactBusinessRelation_LT."Link to Table"::Customer);
+                                                                             ContactBusinessRelation_LT.SETRANGE("Contact No.",Contact."No.");
+                                                                             //Prüfen ob Unternehmen ein Debitor hat!
+                                                                             IF ContactBusinessRelation_LT.ISEMPTY THEN BEGIN
+                                                                               ContactBusinessRelation_LT.SETRANGE("Contact No.",Contact."Company No.");
+                                                                             END;
+                                                                             IF ContactBusinessRelation_LT.FINDFIRST THEN BEGIN
+                                                                               Customer_GT.GET(ContactBusinessRelation_LT."No.");
+                                                                             END;
+                                                                           END;
+                                                                            }
+
+    { [{5E1EE2E8-C116-456F-9119-52FDDCFF7254}];2 ;no                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Contact::No. }
+
+    { [{016511B8-F714-4454-B2E3-F45F75C0F52C}];2 ;name                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::Name }
+
+    { [{02698B37-DEC5-4640-B210-00C17D1DBB05}];2 ;name2               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::Name 2 }
+
+    { [{7CA613E1-2CD2-4996-A7A2-BE518D31689E}];2 ;address             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::Address }
+
+    { [{6976F4DF-72EE-4FAE-9EC4-69DBDCA7E086}];2 ;address2            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::Address 2 }
+
+    { [{64F8D246-0E78-4E49-A02F-B3B243D1B81D}];2 ;postCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Contact::Post Code }
+
+    { [{063084C6-6651-4CE6-8655-7544C07B44E4}];2 ;city                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::City }
+
+    { [{1CBAB3CD-6FB2-45F9-8981-A4D134F32668}];2 ;county              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::County }
+
+    { [{B3B1F387-FD25-441C-A2FE-1B88D24C7BBD}];2 ;country             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Contact::Country/Region Code }
+
+    { [{809A57B4-DEAF-4EC0-BD05-CDC43F9CAC36}];2 ;phoneNo             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::Phone No. }
+
+    { [{824C2107-D1EA-42C2-95FE-BCB3B6B96AE1}];2 ;email               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::E-Mail }
+
+    { [{12BE9083-28C6-4BD4-A886-4DD3E69D343D}];2 ;firstName           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::First Name }
+
+    { [{E5555A27-E6C1-4BA5-A2CB-1130C287D934}];2 ;surname             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::Surname }
+
+    { [{88961624-D788-4D17-A04B-F8D7EDB2899B}];2 ;salutationCode      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Contact::Salutation Code }
+
+    { [{C1F12B5F-072F-405D-A3DA-AD05394C35E5}];2 ;companyName         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Contact::Company Name }
+
+    { [{76D0FC40-43A7-4009-9D9F-8272EABAA880}];2 ;ShiptoAddress       ;Element ;Table   ;
+                                                  SourceTable=Table222;
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         IF Customer_GT."No." = '' THEN
+                                                                           currXMLport.BREAK; //STATT Skip
+
+                                                                         "Ship-to Address".SETRANGE("Customer No.",Customer_GT."No.");
+                                                                       END;
+                                                                        }
+
+    { [{9F5C13B7-D1F7-437E-B2EF-C6F821F7979D}];3 ;shipToCode          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Ship-to Address::Code }
+
+    { [{BC68EFCC-ADC9-4F3F-8480-D80AC6D19FC7}];3 ;shipToName          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::Name }
+
+    { [{615652D7-BD20-4555-8AF7-C317E44A3216}];3 ;shipToName2         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::Name 2 }
+
+    { [{68B59DF0-7E81-49E1-8CE0-5B418AABF7A5}];3 ;shipToAddress       ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::Address }
+
+    { [{D951EF4B-4BA3-4610-AB21-91B60DAB4D36}];3 ;shipToAddress2      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::Address 2 }
+
+    { [{B1E62879-83D9-4EBF-88E8-A3E5603C71E8}];3 ;shipToCity          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::City }
+
+    { [{59842865-6F9A-4478-B886-A98D1F1203B7}];3 ;shipToPhone         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::Phone No. }
+
+    { [{4F490D01-2EFF-4F62-899C-5FA9E20A9EE3}];3 ;shipToTelex         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::Telex No. }
+
+    { [{7F91F1FD-0059-4FEB-84D5-9F77DA6DFA6E}];3 ;shipToCountryRegion ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Ship-to Address::Country/Region Code }
+
+    { [{762A222C-0AB7-44C1-AFDC-BC4B755A9189}];3 ;shipToPostCode      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Ship-to Address::Post Code }
+
+    { [{7F41638F-665E-4E29-8225-0B6D4EED593C}];3 ;shipToCounty        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::County }
+
+    { [{2954811A-4574-4BCB-AE1E-F40223EB1F3F}];3 ;shipToEmail         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::E-Mail }
+
+    { [{1A86ECB2-F3C9-4C6F-9668-27683EB18FEE}];3 ;shipToHomepage      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Ship-to Address::Home Page }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      DialogMgt_GC@5079202 : Codeunit 5232540;
+      WebshopMgt_GC@5079201 : Codeunit 5407541;
+      WebshopChannel_G@5079200 : Code[10];
+      Customer_GT@5079204 : Record 18;
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

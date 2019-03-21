@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,OPP12.00;
+    Version List=NAVW113.00,NAVDACH13.00,OPP12.00,FN7.02,IC;
   }
   PROPERTIES
   {
@@ -331,6 +331,10 @@
                                                    CaptionML=[DEU=Belegeingangsdatum;
                                                               ENU=Document Entrance Date];
                                                    Description=TAX }
+    { 5232600;;IC Transaction No.  ;Integer       ;CaptionML=[DEU=IC Transaktionsnr.;
+                                                              ENU=IC Transaction No.];
+                                                   Description=FN IC;
+                                                   Editable=No }
   }
   KEYS
   {

@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN9.02,Scan,WHS;
   }
   PROPERTIES
   {
@@ -57,6 +57,18 @@
                                  ShowBinContents;
                                END;
                                 }
+      { 5079210 ;2   ;Action    ;
+                      AccessByPermission=TableData 7302=R;
+                      CaptionML=[DEU=&Lagerplatzinhaltsübersicht Kommissionierzone;
+                                 ENU=&Bin Contents List Picking Zone];
+                      Image=BinContent;
+                      OnAction=VAR
+                                 BinContent_LT@5079200 : Record 7302;
+                               BEGIN
+                                 // Fashion WHS 14.03.16
+                                 BinContent_LT.ShowBinContentsForZone_FN("Location Code","Item No.","Variant Code");
+                               END;
+                                }
       { 1900295504;2 ;Action    ;
                       Name=ItemTrackingLines;
                       ShortCutKey=Shift+Ctrl+I;
@@ -86,6 +98,22 @@
                                  TESTFIELD("Source Type",DATABASE::"Sales Line");
                                  ATOSalesLine.GET("Source Subtype","Source No.","Source Line No.");
                                  ATOLink.ShowAsm(ATOSalesLine);
+                               END;
+                                }
+      { 5079211 ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerplatzbuchungen;
+                                 ENU=Whse. Entries];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=WarehouseRegisters;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 WarehouseShipmentHeader_LT@5079201 : Record 7320;
+                                 WhseShipmentMDE_LC@5079200 : Codeunit 5407678;
+                               BEGIN
+                                 IF NOT WarehouseShipmentHeader_LT.GET("No.") THEN
+                                   CLEAR(WarehouseShipmentHeader_LT);
+                                 WhseShipmentMDE_LC.ShowWarehouseEntriesForWhseShipment(WarehouseShipmentHeader_LT."Shipping No.","Item No.","Variant Code","Location Code");
                                END;
                                 }
     }
@@ -137,6 +165,10 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
+    { 5079201;2;Field     ;
+                SourceExpr="Item No. 2";
+                Editable=false }
+
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -149,6 +181,30 @@
                            ENU=Specifies the description of the item in the line.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Description }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 5079234;2;Field     ;
+                SourceExpr=Size;
+                Editable=FALSE }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Size Sequence";
+                Visible=FALSE }
+
+    { 5079236;2;Field     ;
+                SourceExpr=Colour;
+                Editable=FALSE }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="EAN-Code";
+                Visible=FALSE;
+                Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel in der Zeile geliefert werden.;
@@ -176,11 +232,20 @@
                            END;
                             }
 
+    { 5232650;2;Field     ;
+                SourceExpr="Zone for Picking";
+                Visible=false;
+                Editable=false }
+
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Regalnummer des Artikels zu Informationszwecken an.;
                            ENU=Specifies the shelf number of the item for informational use.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Sales Order Outst. Qty.";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
@@ -267,6 +332,58 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Picked (Base)";
                 Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Quantity for manual Package";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079249;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity in Package" }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Unit Price" }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Line Discount %" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Inv. Discount Amount" }
+
+    { 5079240;2;Field     ;
+                SourceExpr=Amount }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Amount Qty. to Ship" }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Amount (LCY) Qty. to Ship" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Line Discount Amount" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Line Amount" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Gross Sales Price (LCY)" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="VAT Clause Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Suggested Retail Price" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Currency Code Sug. Ret. Price" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Customer Price Group" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die zugehörige Lageraktivität, z.B. eine Kommissionierung, abgeschlossen sein muss, um die Lieferung der Artikel zum Lieferdatum sicherzustellen.;
@@ -431,7 +548,22 @@
       CurrPage.UPDATE;
     END;
 
+    LOCAL PROCEDURE CommentOnPush@5079200();
+    VAR
+      SalesCommentLine_LT@5079210 : Record 44;
     BEGIN
+      // Fashion...
+      SalesCommentLine_LT.ShowSalesComment_FN(SalesCommentLine_LT."Document Type"::Order,"Source No.","Source Line No.");
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion WHS div. Felder eingeblendet
+      Fashion Scan div. Felder eingeblendet
+
+      Fashion WHS 14.03.16, Fkt. Button "&Lagerplatzinhaltsübersicht Kommissionierzone"
+    }
     END.
   }
 }

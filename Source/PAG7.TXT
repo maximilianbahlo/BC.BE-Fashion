@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.04;
   }
   PROPERTIES
   {
@@ -152,6 +152,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Currency Code" }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Zeilenrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if a line discount will be calculated when the sales price is offered.];
@@ -209,6 +212,9 @@
     END;
 
     BEGIN
+    {
+      Fashion FL 26.09.14 Feld "Currency Code" eingeblendet
+    }
     END.
   }
 }

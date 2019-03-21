@@ -1,0 +1,167 @@
+﻿OBJECT Codeunit 5232534 DotNetSpeechFunctions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SpeakCompanyIndicatorText@1117300000 : Boolean;
+      WaveFileName@1117300001 : Text[1024];
+      SpeechRate@1117300002 : Integer;
+      SpeechVolume@1117300003 : Integer;
+      VoiceName@1117300006 : Text[30];
+      VoiceGender@1117300004 : ' ,Male,Female,Neutral';
+      VoiceAge@1117300005 : ' ,Child,Teen,Adult,Senior';
+
+    PROCEDURE SpeakText@1117300000(TextToSpeak@1117300004 : Variant;LanguageCode@1117300009 : Code[10]) UsedVoiceName : Text[1024];
+    VAR
+      CompanyInformation@1117300012 : Record 79;
+      Language@1117300008 : Record 8;
+      ActiveSession@5079200 : Record 2000000110;
+      dnSpeechSynthesizer@1117300003 : DotNet "'System.Speech, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Speech.Synthesis.SpeechSynthesizer" RUNONCLIENT;
+      dnVoiceGender@1117300001 : DotNet "'System.Speech, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Speech.Synthesis.VoiceGender" RUNONCLIENT;
+      dnVoiceAge@1117300002 : DotNet "'System.Speech, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Speech.Synthesis.VoiceAge" RUNONCLIENT;
+      dnCultureInfo@1117300005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo" RUNONCLIENT;
+      SystemIndicatorText@1117300013 : Text[1024];
+      SystemIndicatorStyle@1117300014 : 'Standard,AccentRed,AccentLightBlue,AccentGreen,AccentBrown,Accent5,Accent6,Accent7,Accent8,Accent9';
+      LanguageID@1117300011 : Integer;
+      VoiceAlternate@1117300010 : Integer;
+      Text001@1117300006 : TextConst 'DEU=Sie arbeiten im Mandant %1 in Datenbank %2.;ENU=You are working in company %1 in database %2.';
+    BEGIN
+      IF SpeakCompanyIndicatorText THEN BEGIN
+        IF FORMAT(TextToSpeak) = '' THEN BEGIN
+          CompanyInformation.GET;
+          CompanyInformation.GetSystemIndicator(SystemIndicatorText,SystemIndicatorStyle);
+          IF SystemIndicatorText <> '' THEN
+            TextToSpeak := SystemIndicatorText
+          ELSE BEGIN
+            //beterna CLI 18.11.2018...
+      //      Session.SETRANGE("My Session",TRUE);
+      //      Session.FINDFIRST;
+      //      TextToSpeak := CONVERTSTR(STRSUBSTNO(Text001,COMPANYNAME,Session."Database Name"),'-',' ');
+            ActiveSession.SETRANGE(ActiveSession."Server Instance ID",SERVICEINSTANCEID);
+            ActiveSession.SETRANGE("Session ID",SESSIONID);
+            ActiveSession.FINDFIRST;
+            TextToSpeak := CONVERTSTR(STRSUBSTNO(Text001,COMPANYNAME,ActiveSession."Database Name"),'-',' ');
+            // ...beterna CLI 18.11.2018
+          END;
+        END;
+        SpeakCompanyIndicatorText := FALSE;
+      END;
+
+      IF FORMAT(TextToSpeak) = '' THEN
+        EXIT;
+
+      IF LanguageCode <> '' THEN
+        LanguageID := Language.GetLanguageID(LanguageCode)
+      ELSE
+        LanguageID := GLOBALLANGUAGE;
+       dnCultureInfo := dnCultureInfo.CultureInfo(LanguageID);
+
+      dnSpeechSynthesizer := dnSpeechSynthesizer.SpeechSynthesizer; //Constructor
+      IF (SpeechRate <> 0) AND (ABS(SpeechRate) <= 10) THEN
+        dnSpeechSynthesizer.Rate := SpeechRate
+      ELSE
+        dnSpeechSynthesizer.Rate := -3; //speech speed (range [-10:10])
+      IF SpeechVolume <> 0 THEN
+        dnSpeechSynthesizer.Volume := SpeechVolume
+      ELSE
+        dnSpeechSynthesizer.Volume := 100;
+      dnSpeechSynthesizer.SetOutputToNull;
+      IF WaveFileName <> '' THEN
+        dnSpeechSynthesizer.SetOutputToWaveFile(WaveFileName)
+      ELSE
+        dnSpeechSynthesizer.SetOutputToDefaultAudioDevice;
+
+      IF VoiceName <> '' THEN BEGIN
+        dnSpeechSynthesizer.SelectVoice(VoiceName);
+        UsedVoiceName := dnSpeechSynthesizer.Voice.Name;
+      END;
+      IF UsedVoiceName = '' THEN BEGIN
+        //Die nachfolgenden Wahlmöglichkeiten sind abhängig von den im System installierten Sprachausgabe-Stimmen
+        IF VoiceGender <> VoiceGender::" " THEN
+          dnVoiceGender := VoiceGender
+        ELSE
+          dnVoiceGender := 0;             //Enum: 0=NotSet,1=Male,2=Female,3=Neutral
+        //alternative Zuweisung setzt Initialisierung von dnVoiceGender voraus (für nachfolgende Verwendung von GetType() nötig)
+        //dnVoiceGender := dnVoiceGender.Parse(dnVoiceGender.GetType,'Female');
+        IF VoiceAge > 0 THEN BEGIN
+       //    dnVoiceAge := VoiceAge;
+          CASE TRUE OF
+            (VoiceAge <= 0) :
+              dnVoiceAge := 0;
+            (VoiceAge <= 10) :
+              dnVoiceAge := 10;
+            (VoiceAge <= 15) :
+              dnVoiceAge := 15;
+            (VoiceAge <= 30) :
+              dnVoiceAge := 30;
+            (VoiceAge <= 65) :
+              dnVoiceAge := 65;
+          END;
+        END ELSE
+          dnVoiceAge := 0;                //Enum: 0=NotSet,10=Child,15=Teen,30=Adult,65=Senior
+        VoiceAlternate := 0;
+
+        dnSpeechSynthesizer.SelectVoiceByHints(dnVoiceGender,dnVoiceAge,VoiceAlternate,dnCultureInfo);
+      END;
+      //zurück melden, welche Stimme mit den angegebenen Merkmalen gefunden wurde bzw. genutzt wird.
+      UsedVoiceName := dnSpeechSynthesizer.Voice.Name;
+
+      dnSpeechSynthesizer.Speak(FORMAT(TextToSpeak));
+      dnSpeechSynthesizer.Dispose;
+    END;
+
+    PROCEDURE SetSpeakCompanyIndicatorText@1117300001();
+    BEGIN
+      SpeakCompanyIndicatorText := TRUE;
+    END;
+
+    PROCEDURE SetWaveFileName@1117300002(FileName@1117300000 : Text[1024]);
+    BEGIN
+      WaveFileName := FileName;
+    END;
+
+    PROCEDURE SetSpeechRate@1117300003(Rate@1117300000 : Integer);
+    BEGIN
+      SpeechRate := Rate;
+    END;
+
+    PROCEDURE SetSpeechVolume@1117300004(Volume@1117300000 : Integer);
+    BEGIN
+      SpeechVolume := Volume;
+    END;
+
+    PROCEDURE SetVoiceName@1117300007(Name@1117300000 : Text[30]);
+    BEGIN
+      VoiceName := Name;
+    END;
+
+    PROCEDURE SetVoiceGender@1117300005(Gender@1117300000 : Integer);
+    BEGIN
+      VoiceGender := Gender;
+    END;
+
+    PROCEDURE SetVoiceAge@1117300006(Age@1117300000 : Integer);
+    BEGIN
+      VoiceAge := Age;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 18.11.1208 Session ersetzt durch Active Session
+    }
+    END.
+  }
+}
+

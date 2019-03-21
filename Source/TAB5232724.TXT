@@ -1,0 +1,60 @@
+﻿OBJECT Table 5232724 Fashion Document Source Tables
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,FDOC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Dokument Herkunfstabellen;
+               ENU=Fashion Document Source Tables];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Source Table No.    ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Herkunftstabelle;
+                                                              ENU=Source Table No.];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 2   ;   ;Path per Record Key ;Boolean       ;CaptionML=[DEU=Dateipfad pro Datensatz;
+                                                              ENU=Path per Record Key] }
+    { 3   ;   ;Document Storage Type;Option       ;CaptionML=[DEU=Dateianhang-Speicherungsart;
+                                                              ENU=Attachment Storage Type];
+                                                   OptionCaptionML=[DEU=Eingebettet,Extern,,Hyperlink;
+                                                                    ENU=Embedded,Disk File,,Hyperlink];
+                                                   OptionString=Embedded,Disk File,,Hyperlink }
+    { 4   ;   ;Path for Attachments;Text250       ;CaptionML=[DEU=Dateipfad für Anhang;
+                                                              ENU=Path for Attachments] }
+    { 5   ;   ;Save with original file name;Boolean;
+                                                   CaptionML=[DEU=Speichern mit Originaldateinamen;
+                                                              ENU=Save with original file name] }
+    { 6   ;   ;Show Colour Code    ;Boolean       ;CaptionML=[DEU=Anzeige Farbcode;
+                                                              ENU=Show Colour Code] }
+    { 7   ;   ;Show Output Sequence;Boolean       ;CaptionML=[DEU=Anzeige Ausgabereihenfolge;
+                                                              ENU=Show Output Sequence] }
+    { 10  ;   ;Use Media on Source Table;Boolean  ;CaptionML=[DEU=Media-Feld der Herkunftstabelle verwenden;
+                                                              ENU=Use Media on Source Table] }
+    { 11  ;   ;Delete Tenant Media Blob;Boolean   ;CaptionML=[DEU=Lösche Tenant Media Blob;
+                                                              ENU=Delete Tenant Media Blob] }
+  }
+  KEYS
+  {
+    {    ;Source Table No.                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Neu erstellt für FDOC
+      beterna DAN 29.03.18 Storage Type um Link erweitert
+    }
+    END.
+  }
+}
+

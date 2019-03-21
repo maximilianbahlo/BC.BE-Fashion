@@ -1,0 +1,576 @@
+﻿OBJECT Page 5053481 POS Campaign Archive Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:41:14;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassenkampagnen Archiv Karte;
+               ENU=POS Campaign Archive Card;
+               ESP=campañas de efectivo Archivo Mapa;
+               FRA=campagnes de trésorerie Archive Carte;
+               ITA=campagne di cassa Archivio Mappa;
+               DES=Kassenkampagnen Archiv Karte;
+               DEA=Kassenkampagnen Archiv Karte];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053387;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+                 ResetEditable();
+                 SetEditable();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       Confirm_G := FALSE;
+
+                       ResetEditable();
+                       SetEditable();
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 64600   ;    ;ActionContainer;
+                      Name=Aktion;
+                      CaptionML=[DEU=Kampagnenartikel;
+                                 ENU=Campaign items;
+                                 ESP=elementos de la campaña;
+                                 FRA=articles de campagne;
+                                 ITA=elementi della campagna;
+                                 DES=Kampagnenartikel;
+                                 DEA=Kampagnenartikel];
+                      ActionContainerType=ActionItems }
+      { 1117300063;1 ;Action    ;
+                      Name=Insert Campaign;
+                      CaptionML=[DEU=Kampagne wiederherstellen;
+                                 ENU=Insert Campaign;
+                                 ESP=restaurar la campaña;
+                                 FRA=restaurer la campagne;
+                                 ITA=il ripristino della campagna;
+                                 DES=Kampagne wiederherstellen;
+                                 DEA=Kampagne wiederherstellen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSCampaignManagement_LC@1117300000 : Codeunit 5053272;
+                               BEGIN
+                                 POSCampaignManagement_LC.StartInsert(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300059;1;Group  ;
+                Name=Archive;
+                CaptionML=[DEU=Archiv;
+                           ENU=Archive;
+                           ESP=archivo;
+                           FRA=archives;
+                           ITA=archivio;
+                           DES=Archiv;
+                           DEA=Archiv];
+                GroupType=Group }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Archived at" }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="Export From Archive" }
+
+    { 1117300062;2;Field  ;
+                SourceExpr=ID }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Campaign No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Campaign Type";
+                OnValidate=VAR
+                             Text001_L@1117300000 : TextConst 'DEU=Möchten Sie den Kampagnentyp wirklich ändern? Einrichtungen gehen verloren!;ENU=Do you want to change the campaign type? Config will be lost!;ESP=¿De verdad cambiar el tipo de campaña?;FRA=Souhaitez-vous vraiment changer le type de campagne?;ITA=Vuoi cambiare davvero il tipo di campagna?;DES=Möchten Sie den Kampagnentyp wirklich ändern? Einrichtungen gehen verloren!;DEA=Möchten Sie den Kampagnentyp wirklich ändern? Einrichtungen gehen verloren!';
+                           BEGIN
+                             IF (xRec."Campaign Type" > 0) AND NOT Confirm_G THEN BEGIN
+                               IF NOT CONFIRM(Text001_L,FALSE) THEN BEGIN
+                                 "Campaign Type" := xRec."Campaign Type";
+                                 Confirm_G := TRUE;  // notwendig da sonst Trigger 2mal durchlaufen wird (doppelteltes Confirm)
+                                 CurrPage.UPDATE(TRUE);
+                               END ELSE BEGIN
+                                 ResetEditable();
+                                 SetEditable();
+                                 ResetFields();
+                               END;
+                             END ELSE BEGIN
+                                 ResetEditable();
+                                 SetEditable();
+                                 ResetFields();
+                             END;
+
+                             CurrPage.UPDATE();
+                           END;
+                            }
+
+    { 1117300033;2;Field  ;
+                SourceExpr=Status }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Valid From Date" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Valid From Time" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Valid To Date" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Valid To Time" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Valid from No. of parts" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Valid from total" }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Discount Reason" }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Buy m";
+                Editable=Editable_Buy_G;
+                OnValidate=VAR
+                             Text001_L@1117300000 : TextConst 'DEU=Wert darf nicht 0 sein!;ENU=The value don''t  be 0!;ESP=El valor no puede ser 0!;FRA=La valeur ne peut être 0!;ITA=Il valore non può essere 0!;DES=Wert darf nicht 0 sein!;DEA=Wert darf nicht 0 sein!';
+                           BEGIN
+                             IF xRec."Buy m" <> "Buy m" THEN
+                               IF ("Campaign Type" = "Campaign Type"::"m For n") AND ("Buy m" = 0) THEN
+                                 ERROR(Text001_L);
+                           END;
+                            }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Pay n" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr=Registering }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Receipt Text 1";
+                Editable=Editable_ReceiptText_G }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Receipt Text 2";
+                Editable=Editable_ReceiptText_G }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Discount %";
+                Editable=Editable_Discount_G }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Reduce Amount";
+                Editable=Editable_Reduce_G }
+
+    { 1117300048;2;Field  ;
+                Name=Daily;
+                SourceExpr=Daily }
+
+    { 1117300016;1;Group  ;
+                Name=Kundenfilter;
+                CaptionML=[DEU=Kundenfilter;
+                           ENU=Customer Filter;
+                           ESP=filtros clientes;
+                           FRA=filtres clients;
+                           ITA=filtri clienti;
+                           DES=Kundenfilter;
+                           DEA=Kundenfilter];
+                GroupType=Group }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Cust Card Obligation" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Contact Filter" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Customer Filter" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Customer Disc. Group Filter" }
+
+    { 1117300011;1;Group  ;
+                Name=Filter;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter;
+                           ESP=Filter;
+                           FRA=Filter;
+                           ITA=Filter;
+                           DES=Filter;
+                           DEA=Filter];
+                GroupType=Group }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Season Filter" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Division Filter" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Main Waregroup Filter" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Item Category Filter" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Vendor Filter" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Reduction Type Filter" }
+
+    { 1117300021;1;Group  ;
+                Name=Filter 2;
+                CaptionML=[DEU=Filter2;
+                           ENU=Filter 2;
+                           ESP=filter2;
+                           FRA=filtre2;
+                           ITA=Filter2;
+                           DES=Filter2;
+                           DEA=Filter2];
+                Visible=false;
+                GroupType=Group }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="FDim1 Filter" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="FDim2 Filter" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="FDim3 Filter" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="FDim4 Filter" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="FDim5 Filter" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="FDim6 Filter" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="FDim7 Filter" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="FDim8 Filter" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="FDim9 Filter" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="FDim10 Filter" }
+
+    { 1117300020;1;Part   ;
+                Name=SubPage Disc;
+                CaptionML=[DEU=Kassenstaffelrabatte;
+                           ENU=Campaign Scale Discount;
+                           ESP=descuentos por cantidad de efectivo;
+                           FRA=rabais de quantité en espèces;
+                           ITA=sconti di quantità Cash;
+                           DES=Kassenstaffelrabatte;
+                           DEA=Kassenstaffelrabatte];
+                SubPageView=SORTING(Campaign No.,From Value)
+                            ORDER(Ascending);
+                SubPageLink=Campaign No.=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053482;
+                Visible=Visible_ScaleDisc_G;
+                PartType=Page }
+
+    { 1117300049;1;Part   ;
+                Name=SubPage Red;
+                CaptionML=[DEU=Kassenstaffelrabatte;
+                           ENU=Campaign Scale Discount;
+                           ESP=descuentos por cantidad de efectivo;
+                           FRA=rabais de quantité en espèces;
+                           ITA=sconti di quantità Cash;
+                           DES=Kassenstaffelrabatte;
+                           DEA=Kassenstaffelrabatte];
+                SubPageView=SORTING(Campaign No.,From Value)
+                            ORDER(Ascending);
+                SubPageLink=Campaign No.=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053486;
+                Visible=Visible_ScaleRed_G;
+                PartType=Page }
+
+    { 1117300056;1;Part   ;
+                Name=SubPage Coupon;
+                CaptionML=[DEU=Kassenstaffelrabatte;
+                           ENU=Campaign Scale Discount;
+                           ESP=descuentos por cantidad de efectivo;
+                           FRA=rabais de quantité en espèces;
+                           ITA=sconti di quantità Cash;
+                           DES=Kassenstaffelrabatte;
+                           DEA=Kassenstaffelrabatte];
+                SubPageView=SORTING(Campaign No.,From Value)
+                            ORDER(Ascending);
+                SubPageLink=Campaign No.=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053487;
+                Visible=Visible_ScaleCoupon_G;
+                PartType=Page }
+
+    { 1117300058;1;Part   ;
+                Name=SubPage AddItem;
+                CaptionML=[DEU=Kassenstaffelrabatte;
+                           ENU=Campaign Scale Discount;
+                           ESP=descuentos por cantidad de efectivo;
+                           FRA=rabais de quantité en espèces;
+                           ITA=sconti di quantità Cash;
+                           DES=Kassenstaffelrabatte;
+                           DEA=Kassenstaffelrabatte];
+                SubPageView=SORTING(Campaign No.,From Value)
+                            ORDER(Ascending);
+                SubPageLink=Campaign No.=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053488;
+                Visible=Visible_ScaleAddItem_G;
+                PartType=Page }
+
+    { 1117300034;1;Part   ;
+                Name=SubPage1;
+                CaptionML=[DEU=Zugeordnete Lagerorte;
+                           ENU=Locations assigned;
+                           ESP=lugares de almacenamiento asignadas;
+                           FRA=Assigned emplacements de stockage;
+                           ITA=posizioni di memoria assegnati;
+                           DES=Zugeordnete Lagerorte;
+                           DEA=Zugeordnete Lagerorte];
+                SubPageView=SORTING(Location Code,Campaign,ID);
+                SubPageLink=Campaign=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053489;
+                Visible=Visible_LocationAssig_G;
+                PartType=Page }
+
+    { 1117300039;1;Part   ;
+                Name=SubPage2;
+                CaptionML=[DEU=Zugeordnete Artikel;
+                           ENU=Item Assigned;
+                           ESP=artículos relacionados;
+                           FRA=articles connexes;
+                           ITA=articoli correlati;
+                           DES=Zugeordnete Artikel;
+                           DEA=Zugeordnete Artikel];
+                SubPageLink=Campaign=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053483;
+                Visible=Visible_ItemAssig_G;
+                PartType=Page }
+
+    { 1117300046;1;Part   ;
+                Name=SubPage3;
+                CaptionML=[DEU=Zugeordnete Marken;
+                           ENU=Brands assigned;
+                           ESP=Versiones;
+                           FRA=Tags associés;
+                           ITA=Versioni;
+                           DES=Zugeordnete Marken;
+                           DEA=Zugeordnete Marken];
+                SubPageLink=Campaign=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053484;
+                Visible=Visible_ItemAssig_G;
+                PartType=Page }
+
+    { 1117300047;1;Part   ;
+                Name=SubPage4;
+                CaptionML=[DEU=Zugeordnete Preise;
+                           ENU=Prices Assigned;
+                           ESP=Los precios asignados;
+                           FRA=prix Assigned;
+                           ITA=prezzi Assigned;
+                           DES=Zugeordnete Preise;
+                           DEA=Zugeordnete Preise];
+                SubPageLink=POS Campaign=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053485;
+                Visible=Visible_Price_G;
+                PartType=Page }
+
+    { 1117300035;1;Part   ;
+                Name=SubPage5;
+                CaptionML=[DEU=Zugeordnete Ressourcen;
+                           ENU=Resources assigned;
+                           ESP=recursos asignados;
+                           FRA=ressources affectées;
+                           ITA=risorse assegnate;
+                           DES=Zugeordnete Ressourcen;
+                           DEA=Zugeordnete Ressourcen];
+                SubPageView=SORTING(Service Code,Campaign,ID);
+                SubPageLink=Campaign=FIELD(Campaign No.),
+                            ID=FIELD(ID);
+                PagePartID=Page5053469;
+                Visible=Visible_Service_G;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      Visible_Price_G@1117300007 : Boolean;
+      Visible_Service_G@1117300006 : Boolean;
+      Visible_ScaleDisc_G@1117300005 : Boolean;
+      Visible_ScaleRed_G@1117300008 : Boolean;
+      Visible_ScaleCoupon_G@1117300009 : Boolean;
+      Visible_ScaleAddItem_G@1117300010 : Boolean;
+      Visible_ItemAssig_G@1117300015 : Boolean;
+      Visible_LocationAssig_G@1117300016 : Boolean;
+      Editable_Buy_G@1117300004 : Boolean;
+      Editable_ReceiptText_G@1117300003 : Boolean;
+      Editable_Reduce_G@1117300002 : Boolean;
+      Editable_Discount_G@1117300001 : Boolean;
+      Editable_Usage_G@1117300014 : Boolean;
+      Confirm_G@1117300000 : Boolean;
+
+    PROCEDURE ResetFields@1117300000();
+    VAR
+      CampaignScaleDiscount_LT@1117300000 : Record 5053398;
+      ItemAssignedPOSCampaign_LT@1117300001 : Record 5053399;
+      BrandsAssignedPOSCampaign_LT@1117300002 : Record 5053394;
+      PricesAssignedPOSCampaign_LT@1117300003 : Record 5053393;
+    BEGIN
+
+      IF xRec."Campaign Type" <> "Campaign Type" THEN BEGIN
+        IF "Campaign Type" = "Campaign Type"::"m For n" THEN
+          VALIDATE("Buy m",2)
+        ELSE BEGIN
+          VALIDATE("Buy m",0);
+          VALIDATE("Pay n",0);
+        END;
+        VALIDATE("Discount %",0);
+        VALIDATE("Reduce Amount",0);
+
+        CampaignScaleDiscount_LT.RESET();
+        CampaignScaleDiscount_LT.SETRANGE("Campaign No.","Campaign No.");
+        IF CampaignScaleDiscount_LT.FINDSET() THEN
+          CampaignScaleDiscount_LT.DELETEALL();
+
+        ItemAssignedPOSCampaign_LT.RESET();
+        ItemAssignedPOSCampaign_LT.SETRANGE(Campaign,"Campaign No.");
+        IF ItemAssignedPOSCampaign_LT.FINDSET() THEN
+          ItemAssignedPOSCampaign_LT.DELETEALL();
+
+        BrandsAssignedPOSCampaign_LT.RESET();
+        BrandsAssignedPOSCampaign_LT.SETRANGE(Campaign,"Campaign No.");
+        IF BrandsAssignedPOSCampaign_LT.FINDSET() THEN
+          BrandsAssignedPOSCampaign_LT.DELETEALL();
+
+        PricesAssignedPOSCampaign_LT.RESET();
+        PricesAssignedPOSCampaign_LT.SETRANGE("POS Campaign","Campaign No.");
+        IF PricesAssignedPOSCampaign_LT.FINDSET() THEN
+          PricesAssignedPOSCampaign_LT.DELETEALL();
+
+      END;
+    END;
+
+    PROCEDURE SetEditable@1117300008();
+    BEGIN
+
+      CASE "Campaign Type" OF
+        "Campaign Type"::Discount : BEGIN
+          Editable_Usage_G := TRUE;
+          Visible_ScaleDisc_G := TRUE;
+          Visible_ItemAssig_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+        END;
+        "Campaign Type"::Reduction : BEGIN
+          Editable_Usage_G := TRUE;
+          Visible_ScaleRed_G := TRUE;
+          Visible_ItemAssig_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+        END;
+        "Campaign Type"::Coupon : BEGIN
+          Editable_Usage_G := TRUE;
+          Visible_ScaleCoupon_G := TRUE;
+          Visible_ItemAssig_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+        END;
+        "Campaign Type"::Addition : BEGIN
+          Editable_Usage_G := TRUE;
+          Visible_ItemAssig_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+          Visible_ScaleAddItem_G := TRUE;
+        END;
+        "Campaign Type"::"m For n" : BEGIN
+          Editable_Buy_G := TRUE;
+          Editable_ReceiptText_G := TRUE;
+          Editable_Usage_G := TRUE;
+          Visible_ItemAssig_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+        END;
+        "Campaign Type"::"Line Discount", "Campaign Type"::"Best Line Discount" : BEGIN
+          Editable_Discount_G := TRUE;
+          Editable_ReceiptText_G := TRUE;
+          Editable_Usage_G := TRUE;
+          Visible_ItemAssig_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+          Visible_Service_G := TRUE;
+        END;
+        "Campaign Type"::"Line Reduce", "Campaign Type"::"Best Line Reduce" : BEGIN
+          Editable_Reduce_G := TRUE;
+          Editable_ReceiptText_G := TRUE;
+          Editable_Usage_G := TRUE;
+          Visible_ItemAssig_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+        END;
+        "Campaign Type"::"Price Campaign" : BEGIN
+          Editable_ReceiptText_G := TRUE;
+          Editable_Usage_G := TRUE;
+          Visible_Price_G := TRUE;
+          Visible_LocationAssig_G := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE ResetEditable@1117300003();
+    BEGIN
+
+      Editable_Buy_G := FALSE;
+      Editable_Discount_G := FALSE;
+      Editable_Reduce_G := FALSE;
+      Editable_ReceiptText_G := FALSE;
+      Editable_Usage_G := FALSE;
+
+      Visible_ScaleDisc_G := FALSE;
+      Visible_ScaleRed_G := FALSE;
+      Visible_ScaleCoupon_G := FALSE;
+      Visible_Price_G := FALSE;
+      Visible_ScaleAddItem_G := FALSE;
+      Visible_ItemAssig_G := FALSE;
+      Visible_LocationAssig_G := FALSE;
+      Visible_Service_G := FALSE;
+    END;
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

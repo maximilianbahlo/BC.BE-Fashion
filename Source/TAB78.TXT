@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN10.03,SAL;
   }
   PROPERTIES
   {
@@ -45,6 +45,9 @@
                                                    CaptionML=[DEU=Berichtsbezeichnung;
                                                               ENU=Report Caption];
                                                    Editable=No }
+    { 5232727;;Printer Path        ;Text250       ;CaptionML=[DEU=Drucker Pfad;
+                                                              ENU=Printer Path];
+                                                   Description=FN SAL }
   }
   KEYS
   {
@@ -57,6 +60,9 @@
   {
 
     BEGIN
+    {
+      BEDAV FN SAL - Feld "Printer Path" für direkte Ansteuerung ZPL-Druck
+    }
     END.
   }
 }

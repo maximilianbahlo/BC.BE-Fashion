@@ -1,0 +1,89 @@
+﻿OBJECT Page 5407787 VERPAC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=VERPAC;
+               ENU=VERPAC];
+    SourceTable=Table5079492;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079216 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079217 ;1   ;Action    ;
+                      Name=OUT DESADV;
+                      CaptionML=[DEU=OUT DESADV;
+                                 ENU=OUT DESADV];
+                      RunObject=Page 5079496;
+                      Promoted=Yes;
+                      Image=Document;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Record Key" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Hierarchical ID No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="No. of packages per hierarchy" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Packing Type" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Total Net Weight" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Total Gross Weight" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Measuring Unit Weight" }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Length }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Width }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Height }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Measuring Unit of Dimensions" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Label Indicator Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="First ID NVE" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Last ID NVE" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

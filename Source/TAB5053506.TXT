@@ -1,0 +1,198 @@
+﻿OBJECT Table 5053506 POS Form Input Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.05.18;
+    Time=18:04:27;
+    Version List=BE.POS 10.00 SIL,UPDATE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Form Input Info;
+               ENU=POS Form Input Info;
+               ESP=POS Form Input Info;
+               FRA=POS Form Input Info;
+               ITA=POS Form Input Info;
+               DES=POS Form Input Info;
+               DEA=POS Form Input Info];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Masked              ;Boolean       ;CaptionML=[DEU=Maskiert;
+                                                              ENU=Masked];
+                                                   Description=TC100269 }
+    { 501 ;   ;Label1              ;Text50        ;CaptionML=[DEU=Label1;
+                                                              ENU=Label1;
+                                                              ESP=Label1;
+                                                              FRA=Label1;
+                                                              ITA=Label1;
+                                                              DES=Label1;
+                                                              DEA=Label1] }
+    { 502 ;   ;Label2              ;Text50        ;CaptionML=[DEU=Label2;
+                                                              ENU=Label2;
+                                                              ESP=Label2;
+                                                              FRA=Label2;
+                                                              ITA=Label2;
+                                                              DES=Label2;
+                                                              DEA=Label2] }
+    { 503 ;   ;Label3              ;Text50        ;CaptionML=[DEU=Label3;
+                                                              ENU=Label3;
+                                                              ESP=Label3;
+                                                              FRA=Label3;
+                                                              ITA=Label3;
+                                                              DES=Label3;
+                                                              DEA=Label3] }
+    { 504 ;   ;Label4              ;Text50        ;CaptionML=[DEU=Label4;
+                                                              ENU=Label4;
+                                                              ESP=Label4;
+                                                              FRA=Label4;
+                                                              ITA=Label4;
+                                                              DES=Label4;
+                                                              DEA=Label4] }
+    { 505 ;   ;Label5              ;Text50        ;CaptionML=[DEU=Label5;
+                                                              ENU=Label5;
+                                                              ESP=Label5;
+                                                              FRA=Label5;
+                                                              ITA=Label5;
+                                                              DES=Label5;
+                                                              DEA=Label5] }
+    { 506 ;   ;Label6              ;Text50        ;CaptionML=[DEU=Label6;
+                                                              ENU=Label6;
+                                                              ESP=Label6;
+                                                              FRA=Label6;
+                                                              ITA=Label6;
+                                                              DES=Label6;
+                                                              DEA=Label6] }
+    { 507 ;   ;Label7              ;Text50        ;CaptionML=[DEU=Label7;
+                                                              ENU=Label7;
+                                                              ESP=Label7;
+                                                              FRA=Label7;
+                                                              ITA=Label7;
+                                                              DES=Label7;
+                                                              DEA=Label7] }
+    { 508 ;   ;Label8              ;Text50        ;CaptionML=[DEU=Label8;
+                                                              ENU=Label8;
+                                                              ESP=Label8;
+                                                              FRA=Label8;
+                                                              ITA=Label8;
+                                                              DES=Label8;
+                                                              DEA=Label8] }
+    { 509 ;   ;Label9              ;Text50        ;CaptionML=[DEU=Label9;
+                                                              ENU=Label9;
+                                                              ESP=Label9;
+                                                              FRA=Label9;
+                                                              ITA=Label9;
+                                                              DES=Label9;
+                                                              DEA=Label9] }
+    { 510 ;   ;Label10             ;Text50        ;CaptionML=[DEU=Label10;
+                                                              ENU=Label10;
+                                                              ESP=Label10;
+                                                              FRA=Label10;
+                                                              ITA=Label10;
+                                                              DES=Label10;
+                                                              DEA=Label10] }
+    { 551 ;   ;Font Color Label1   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label1;
+                                                              ENU=FontColour Label1;
+                                                              ESP=ColorFuente Etiqueta1;
+                                                              FRA=CouleurPolice Label1;
+                                                              ITA=Colore font etichetta1;
+                                                              DES=Schriftfarbe Label1;
+                                                              DEA=Schriftfarbe Label1] }
+    { 552 ;   ;Font Color Label2   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label2;
+                                                              ENU=FontColour Label2;
+                                                              ESP=ColorFuente Etiqueta2;
+                                                              FRA=CouleurPolice Label2;
+                                                              ITA=Colore font etichetta2;
+                                                              DES=Schriftfarbe Label2;
+                                                              DEA=Schriftfarbe Label2] }
+    { 553 ;   ;Font Color Label3   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label3;
+                                                              ENU=FontColour Label3;
+                                                              ESP=ColorFuente Etiqueta3;
+                                                              FRA=CouleurPolice Label3;
+                                                              ITA=Colore font etichetta3;
+                                                              DES=Schriftfarbe Label3;
+                                                              DEA=Schriftfarbe Label3] }
+    { 554 ;   ;Font Color Label4   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label4;
+                                                              ENU=FontColour Label4;
+                                                              ESP=ColorFuente Etiqueta4;
+                                                              FRA=CouleurPolice Label4;
+                                                              ITA=Colore font etichetta4;
+                                                              DES=Schriftfarbe Label4;
+                                                              DEA=Schriftfarbe Label4] }
+    { 555 ;   ;Font Color Label5   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label5;
+                                                              ENU=FontColour Label5;
+                                                              ESP=ColorFuente Etiqueta5;
+                                                              FRA=CouleurPolice Label5;
+                                                              ITA=Colore font etichetta5;
+                                                              DES=Schriftfarbe Label5;
+                                                              DEA=Schriftfarbe Label5] }
+    { 556 ;   ;Font Color Label6   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label6;
+                                                              ENU=FontColour Label6;
+                                                              ESP=ColorFuente Etiqueta6;
+                                                              FRA=CouleurPolice Label6;
+                                                              ITA=Colore font etichetta6;
+                                                              DES=Schriftfarbe Label6;
+                                                              DEA=Schriftfarbe Label6] }
+    { 557 ;   ;Font Color Label7   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label7;
+                                                              ENU=FontColour Label7;
+                                                              ESP=ColorFuente Etiqueta7;
+                                                              FRA=CouleurPolice Label7;
+                                                              ITA=Colore font etichetta7;
+                                                              DES=Schriftfarbe Label7;
+                                                              DEA=Schriftfarbe Label7] }
+    { 558 ;   ;Font Color Label8   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label8;
+                                                              ENU=FontColour Label8;
+                                                              ESP=ColorFuente Etiqueta8;
+                                                              FRA=CouleurPolice Label8;
+                                                              ITA=Colore font etichetta8;
+                                                              DES=Schriftfarbe Label8;
+                                                              DEA=Schriftfarbe Label8] }
+    { 559 ;   ;Font Color Label9   ;Text30        ;CaptionML=[DEU=Schriftfarbe Label9;
+                                                              ENU=FontColour Label9;
+                                                              ESP=ColorFuente Etiqueta9;
+                                                              FRA=CouleurPolice Label9;
+                                                              ITA=Colore font etichetta9;
+                                                              DES=Schriftfarbe Label9;
+                                                              DEA=Schriftfarbe Label9] }
+    { 560 ;   ;Font Color Label10  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label10;
+                                                              ENU=FontColour Label10;
+                                                              ESP=ColorFuente Etiqueta10;
+                                                              FRA=CouleurPolice Label10;
+                                                              ITA=Colore font etichetta10;
+                                                              DES=Schriftfarbe Label10;
+                                                              DEA=Schriftfarbe Label10] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100269
+    }
+    END.
+  }
+}
+

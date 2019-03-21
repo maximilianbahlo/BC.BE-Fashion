@@ -1,0 +1,3060 @@
+﻿OBJECT Codeunit 90201 SQL Migration Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE "---SQL---"@5079227();
+    BEGIN
+    END;
+
+    PROCEDURE ScriptExecuteScalarBool@5079274(Query_P@5079204 : Text) : Boolean;
+    VAR
+      SqlConnection_LDN@5079210 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Object_LDN@5079209 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      SqlCommand_LDN@5079208 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Result_L@5079202 : Boolean;
+      InStream_L@5079201 : InStream;
+      BigText_L@5079203 : BigText;
+      Cnt_L@5079211 : Integer;
+      Text_L@5079212 : Text;
+    BEGIN
+      SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+      SqlConnection_LDN.Open;
+
+      SqlCommand_LDN := SqlConnection_LDN.CreateCommand;            // Initialisieren des Kommandos
+      SqlCommand_LDN.CommandTimeout := SqlConnection_LDN.ConnectionTimeout;
+      Object_LDN := Object_LDN.Object;
+
+      SqlCommand_LDN.CommandText := Query_P;                        // Zuweisung
+
+      IF NOT EVALUATE(Result_L ,SqlCommand_LDN.ExecuteScalar) THEN  // Ausführung eines Selects
+        Result_L := FALSE;
+
+      SqlConnection_LDN.Close;                                      // Beenden der Verbindung
+
+      EXIT(Result_L);
+    END;
+
+    PROCEDURE ScriptExecuteScalarInt@5079287(Query_P@5079204 : Text) : Integer;
+    VAR
+      SqlConnection_LDN@5079210 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Object_LDN@5079209 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      SqlCommand_LDN@5079208 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Result_L@5079202 : Integer;
+      InStream_L@5079201 : InStream;
+      BigText_L@5079203 : BigText;
+      Cnt_L@5079211 : Integer;
+      Text_L@5079212 : Text;
+    BEGIN
+      SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+      SqlConnection_LDN.Open;
+
+      SqlCommand_LDN := SqlConnection_LDN.CreateCommand;            // Initialisieren des Kommandos
+      SqlCommand_LDN.CommandTimeout := SqlConnection_LDN.ConnectionTimeout;
+      Object_LDN := Object_LDN.Object;
+
+      SqlCommand_LDN.CommandText := Query_P;                        // Zuweisung
+
+      IF NOT EVALUATE(Result_L ,SqlCommand_LDN.ExecuteScalar) THEN  // Ausführung eines Selects
+        Result_L := 0;
+
+      SqlConnection_LDN.Close;                                      // Beenden der Verbindung
+
+      EXIT(Result_L);
+    END;
+
+    PROCEDURE ScriptExecuteNonQuery@5079277(Query_P@5079204 : Text);
+    VAR
+      SqlConnection_LDN@5079207 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      SqlCommand_LDN@5079200 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Object_LDN@5079205 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      Result_L@5079201 : Variant;
+    BEGIN
+      SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+      SqlConnection_LDN.Open;
+
+      SqlCommand_LDN := SqlConnection_LDN.CreateCommand;            // Initialisieren des Kommandos
+      SqlCommand_LDN.CommandTimeout := SqlConnection_LDN.ConnectionTimeout;
+      Object_LDN := Object_LDN.Object;
+
+      SqlCommand_LDN.CommandText := Query_P;                        // Zuweisung
+
+      Result_L := SqlCommand_LDN.ExecuteNonQuery;                   //Ausführung eines Befehls
+      SqlConnection_LDN.Close;                                      // Beenden der Verbindung
+    END;
+
+    PROCEDURE GetSqlConnection@5079281(VAR SqlConnection_PDN@5079200 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection");
+    BEGIN
+      SqlConnection_PDN := SqlConnection_PDN.SqlConnection(ConnectionString);
+      SqlConnection_PDN.Open;
+    END;
+
+    PROCEDURE ScriptExecuteNonQueryBatch@5079283(VAR SqlConnection_PDN@5079206 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";Query_P@5079204 : Text) : Boolean;
+    VAR
+      SqlCommand_LDN@5079200 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Object_LDN@5079205 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      Result_L@5079202 : Boolean;
+      InStream_L@5079201 : InStream;
+      BigText_L@5079203 : BigText;
+      Cnt_L@5079211 : Integer;
+      Text_L@5079212 : Text;
+    BEGIN
+      SqlCommand_LDN := SqlConnection_PDN.CreateCommand;            // Initialisieren des Kommandos
+      SqlCommand_LDN.CommandTimeout := SqlConnection_PDN.ConnectionTimeout;
+      Object_LDN := Object_LDN.Object;
+
+      SqlCommand_LDN.CommandText := Query_P;                        // Zuweisung
+
+      SqlCommand_LDN.ExecuteNonQuery;                               //Ausführung eines Befehls
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CloseSqlConnection@5079282(VAR SqlConnection_PDN@5079200 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection");
+    BEGIN
+      SqlConnection_PDN.Close;                                      // Beenden der Verbindung
+    END;
+
+    PROCEDURE GetTriggerStat@5079201(TableId_P@5079200 : Integer;Company_P@5079210 : Text) : Boolean;
+    VAR
+      Status_L@5079205 : Text[30];
+      Dialog_L@5079204 : Dialog;
+      MaxCnt_L@5079203 : BigInteger;
+      Query_L@5079202 : Text[500];
+      Object_LT@5079201 : Record 2000000001;
+      TableNo_L@5079211 : Code[10];
+    BEGIN
+      //BEDAV LB ROP 01.12.15 ...
+      TableNo_L := FORMAT(TableId_P);
+      IF Object_LT.GET(Object_LT.Type::Table,'',TableId_P) THEN BEGIN
+        IF Company_P = '' THEN
+          Company_P := COMPANYNAME;
+
+        Query_L := STRSUBSTNO('SELECT is_disabled FROM sys.triggers tr inner join sys.objects obj on tr.parent_id = obj.object_id '
+                 + 'where obj.type = '''+ 'U' + ''''
+                 + ' and obj.name = '''+ CONVERTSTR(Company_P,'.','_') + '$'+CONVERTSTR(CONVERTSTR(Object_LT.Name,'/','_'),'.','_')+''''
+                 + ' and tr.name like ''%MaintainLog_TG''');
+
+        EXIT(NOT ScriptExecuteScalarBool(Query_L));
+      END;
+      //... BEDAV LB ROP 01.12.15
+    END;
+
+    PROCEDURE EnableTriggerForLogTbl@5079204(TableId_P@5079200 : Integer);
+    VAR
+      SqlConnection_LDN@5079206 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Status_L@5079205 : Text[30];
+      Dialog_L@5079204 : Dialog;
+      MaxCnt_L@5079203 : BigInteger;
+      Query_L@5079202 : Text[500];
+      Object_LT@5079201 : Record 2000000001;
+      Result_L@5079209 : Boolean;
+      TableNo_L@5079211 : Code[10];
+      Company_LT@5079212 : Record 2000000006;
+      DialogMgt_LC@5079213 : Codeunit 5232540;
+      Company_L@5079210 : Text;
+    BEGIN
+      //BEDAV LB ROP 01.12.15 ...
+      TableNo_L := FORMAT(TableId_P);
+      IF Object_LT.GET(Object_LT.Type::Table,'',TableId_P) THEN BEGIN
+        IF Company_LT.FINDSET THEN BEGIN
+          DialogMgt_LC.OpenDialog(Company_LT.COUNT,'Trigger werden aktiviert');
+          GetSqlConnection(SqlConnection_LDN);
+          REPEAT
+            DialogMgt_LC.UpdateDialog(1);
+            Company_L := CONVERTSTR(Company_LT.Name,'.','_');
+            Query_L := STRSUBSTNO('Enable Trigger ['+ Company_L + '$' + CONVERTSTR(CONVERTSTR(Object_LT.Name,'/','_'),'.','_')
+                                  + '$' + 'MaintainLog_TG' + ']' +' on ' + '[' + Company_L + '$' + CONVERTSTR(CONVERTSTR(Object_LT.Name,'/','_'),'.','_') + ']');
+            ScriptExecuteNonQueryBatch(SqlConnection_LDN,Query_L);
+
+          UNTIL Company_LT.NEXT = 0;
+          CloseSqlConnection(SqlConnection_LDN);
+          DialogMgt_LC.CloseDialog;
+        END;
+      END;
+      //... BEDAV LB ROP 01.12.15
+    END;
+
+    PROCEDURE DisableTriggerForLogTbl@5079205(TableId_P@5079210 : Integer);
+    VAR
+      SqlConnection_LDN@5079206 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Status_L@5079205 : Text[30];
+      Dialog_L@5079204 : Dialog;
+      MaxCnt_L@5079203 : BigInteger;
+      Query_L@5079202 : Text[500];
+      Object_LT@5079201 : Record 2000000001;
+      Result_L@5079200 : Boolean;
+      TableNo_L@5079211 : Code[10];
+      Company_LT@5079213 : Record 2000000006;
+      DialogMgt_LC@5079212 : Codeunit 5232540;
+      Company_L@5079209 : Text;
+    BEGIN
+      //BEDAV LB ROP 01.12.15 ...
+      TableNo_L := FORMAT(TableId_P);
+      IF Object_LT.GET(Object_LT.Type::Table,'',TableId_P) THEN BEGIN
+        IF Company_LT.FINDSET THEN BEGIN
+          DialogMgt_LC.OpenDialog(Company_LT.COUNT,'Trigger werden deaktiviert');
+          GetSqlConnection(SqlConnection_LDN);
+          REPEAT
+            DialogMgt_LC.UpdateDialog(1);
+            Company_L := CONVERTSTR(Company_LT.Name,'.','_');
+            Query_L := STRSUBSTNO('Disable Trigger ['+ Company_L + '$' + CONVERTSTR(CONVERTSTR(Object_LT.Name,'/','_'),'.','_')
+                                  + '$' + 'MaintainLog_TG' + ']' +' on ' + '[' + Company_L + '$' + CONVERTSTR(CONVERTSTR(Object_LT.Name,'/','_'),'.','_') + ']');
+            ScriptExecuteNonQueryBatch(SqlConnection_LDN,Query_L);
+
+          UNTIL Company_LT.NEXT = 0;
+          CloseSqlConnection(SqlConnection_LDN);
+          DialogMgt_LC.CloseDialog;
+        END;
+      END;
+      //... BEDAV LB ROP 01.12.15
+    END;
+
+    PROCEDURE UpdSrcColFromDestTbl@5079202(SourceDB_P@5079205 : Text[50];SourceCompany_P@5079203 : Text[50];DestCompany_P@5079202 : Text[50];SourceObj_P@5079201 : Text[50];DestObj_P@5079200 : Text[50]);
+    VAR
+      Object_LT@5079206 : Record 2000000001;
+      SqlConnection_LDN@5079218 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Object_LDN@5079217 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      SqlCommand_LDN@5079216 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Status_L@5079215 : Text[30];
+      Dialog_L@5079214 : Dialog;
+      MaxCnt_L@5079213 : BigInteger;
+      Query_L@5079212 : Text[1024];
+      Result_L@5079210 : Integer;
+      TableNo_L@5079209 : Code[10];
+      Company_LT@5079208 : Record 2000000006;
+      DialogMgt_LC@5079207 : Codeunit 5232540;
+      Company_L@5079204 : Text;
+      DatabaseName_L@5079211 : Text;
+      DestObj_L@5079220 : Text[50];
+      FieldMapping_LT@5079221 : Record 90200;
+      Cnt_L@5079222 : Integer;
+      Text001_L@5079223 : TextConst 'DEU="Es wurden %1 Datensätze angepasst! "';
+      Debug_L@5079224 : Boolean;
+      Server_L@5079219 : Text;
+    BEGIN
+      IF SourceDB_P = '' THEN EXIT;
+      IF SourceObj_P = '' THEN EXIT;
+      IF DestObj_P  = '' THEN EXIT;
+
+      //Debug_L := TRUE;
+
+      DestObj_L := DestObj_P;
+
+      //Speziell für das Änderungsprotokoll
+      IF STRPOS(DestObj_P,'_LogTbl') > 0 THEN
+        DestObj_P := DELSTR(DestObj_P,STRPOS(DestObj_P,'_LogTbl'));
+
+      //Object_LT.RESET;
+      //Object_LT.SETCURRENTKEY(Type,Name);
+      //Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+      //Object_LT.SETRANGE(Name,DestObj_P);
+      //IF Object_LT.ISEMPTY THEN EXIT;
+
+      //FieldMapping_LT.RESET;
+      //FieldMapping_LT.SETRANGE(Zielmandant,DestCompany_P);
+      //FieldMapping_LT.SETRANGE(Quellmandant,SourceCompany_P);
+      ////FieldMapping_LT.SETRANGE(Quelltabellenname,SourceObj_P);
+      //FieldMapping_LT.SETFILTER(Quellfeldname,'<>%1','');
+      //IF FieldMapping_LT.FINDSET THEN
+      //  Cnt_L := FieldMapping_LT.COUNT;
+
+      // Die aktuelle DB
+      //DatabaseName_L := OMApplicationSettings_LC.DatabaseName;
+      GetServerName(Server_L,DatabaseName_L);
+
+      //// Erstellen von Instanzen
+      IF NOT Debug_L THEN BEGIN
+        SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+        SqlConnection_LDN.Open;
+      END;
+
+      // Die aktuelle DB
+      // IF NOT Debug_L THEN BEGIN ???
+      //  DatabaseName_L := OMApplicationSettings_LC.DatabaseName;
+      // END;
+
+      //Initialisieren des Kommandos
+      IF NOT Debug_L THEN BEGIN
+        SqlCommand_LDN := SqlConnection_LDN.CreateCommand;
+        Object_LDN := Object_LDN.Object;
+      END;
+
+      DialogMgt_LC.OpenDialog(1,'Spalten werden geschrieben ');
+      SourceCompany_P := CONVERTSTR(SourceCompany_P,'.','_');
+      DestCompany_P := CONVERTSTR(DestCompany_P,'.','_');
+      SourceObj_P :=   CONVERTSTR(CONVERTSTR(SourceObj_P,'.','_'),'/','_');
+      DestObj_P :=   CONVERTSTR(CONVERTSTR(DestObj_P,'.','_'),'/','_');
+      DestObj_L :=   CONVERTSTR(CONVERTSTR(DestObj_L,'.','_'),'/','_');
+
+      //Abfrage der Ergebnisse
+      Query_L := 'select count(*) from [dbo].[FieldMapping] where Zielmandant = ' +''''+ DestCompany_P +''''+ ' and Zieltabellenname = ' + '''' + DestObj_L +'''' + ' and Quellfeldname != ' + '''' + ''''  ;
+
+      //Zuweisung
+      IF NOT Debug_L THEN BEGIN
+        SqlCommand_LDN.CommandText := Query_L;
+      END;
+
+      //Ausführung eines Selects
+      IF NOT Debug_L THEN BEGIN
+        Cnt_L := SqlCommand_LDN.ExecuteScalar;
+      END;
+
+      Query_L := ' Update FM set Quellfeldname  = col.name';
+      Query_L := Query_L + ' from [' + SourceDB_P +'].dbo.syscolumns col inner join [' + SourceDB_P +'].sys.objects sobj on sobj.object_id = col.id ';
+      Query_L := Query_L + ' inner join ['+ DatabaseName_L +'].dbo.FieldMapping FM on FM.Zielfeldname = col.name collate SQL_Latin1_General_CP850_CS_AS ';
+      Query_L := Query_L + ' where col.xtype != ' +''''+'189'+'''';
+      Query_L := Query_L + ' and sobj.type = ' +''''+ 'U'  +'''';
+      Query_L := Query_L + ' and sobj.name = ' +''''+ SourceCompany_P +'$'+ SourceObj_P +'''';
+      Query_L := Query_L + ' and FM.Quellfeldname = ' +''''+'''';
+
+      IF Debug_L THEN BEGIN
+        MESSAGE(Query_L + '\' + FORMAT(STRLEN(Query_L)));
+      END;
+      //Zuweisung
+      IF NOT Debug_L THEN BEGIN
+        SqlCommand_LDN.CommandText := Query_L;
+      END;
+
+      //Ausführung eines Befehls
+      IF NOT Debug_L THEN BEGIN
+        SqlCommand_LDN.ExecuteNonQuery;
+      END;
+
+      //Abfrage der Ergebnisse
+      Query_L := 'select count(*) from [dbo].[FieldMapping] where Zielmandant = ' +''''+ DestCompany_P +''''+ ' and Zieltabellenname = ' + '''' + DestObj_L +'''' + ' and Quellfeldname != ' + '''' + ''''  ;
+
+      //Zuweisung
+      IF NOT Debug_L THEN BEGIN
+        SqlCommand_LDN.CommandText := Query_L;
+      END;
+
+      //Ausführung eines Selects
+      IF NOT Debug_L THEN BEGIN
+        Result_L := SqlCommand_LDN.ExecuteScalar;
+      END;
+
+
+      DialogMgt_LC.CloseDialog;
+
+      //Beenden der Verbindung
+      IF NOT Debug_L THEN BEGIN
+        SqlConnection_LDN.Close;
+      END;
+
+      //FieldMapping_LT.RESET;
+      //FieldMapping_LT.SETRANGE(Zielmandant,DestCompany_P);
+      //FieldMapping_LT.SETRANGE(Quellmandant,SourceCompany_P);
+      //FieldMapping_LT.SETRANGE(Quelltabellenname,SourceObj_P);
+      //FieldMapping_LT.SETFILTER(Quellfeldname,'<>%1','');
+      IF GUIALLOWED THEN
+        MESSAGE(STRSUBSTNO(Text001_L,Result_L - Cnt_L));
+    END;
+
+    PROCEDURE GetLogStatInfoPerTbl@5079203(TableId_P@5079200 : Integer;Debug_P@5079221 : Boolean);
+    VAR
+      SqlConnection_LDN@5079210 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Object_LDN@5079209 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      SqlCommand_LDN@5079208 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Status_L@5079207 : Text[30];
+      Dialog_L@5079206 : Dialog;
+      MaxCnt_L@5079205 : BigInteger;
+      Query_L@5079204 : Text[500];
+      QueryTbl_L@5079211 : Text[500];
+      QueryViews_L@5079222 : Text[500];
+      QueryTriggerStat_L@5079223 : Text[500];
+      Object_LT@5079203 : Record 2000000001;
+      Result_L@5079202 : Boolean;
+      TableNo_L@5079201 : Code[10];
+      Company_LT@5079212 : Record 2000000006;
+      DialogMgt_LC@5079213 : Codeunit 5232540;
+      Company_L@5079214 : Text;
+      SQLObjName_L@5079215 : Text;
+      ResultStr_L@5079216 : Text;
+      Text001_L@5079217 : TextConst 'DEU=" %1 | %2 | %3 |  %4"';
+      CntTbl_L@5079218 : Integer;
+      CntVw_L@5079219 : Integer;
+      CntTr_L@5079220 : Integer;
+    BEGIN
+      TableNo_L := FORMAT(TableId_P);
+
+      //Anz:Tbl
+      //Anz:Trigger
+      //Anz:Views
+
+      IF Object_LT.GET(Object_LT.Type::Table,'',TableId_P) THEN BEGIN
+        IF NOT Debug_P THEN BEGIN
+          SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+          SqlConnection_LDN.Open;
+        END;
+
+        //Initialisieren des Kommandos
+        IF NOT Debug_P THEN BEGIN
+          SqlCommand_LDN := SqlConnection_LDN.CreateCommand;
+          Object_LDN := Object_LDN.Object;
+        END;
+
+        SQLObjName_L := CONVERTSTR(CONVERTSTR(Object_LT.Name,'/','_'),'.','_');
+
+        IF Company_LT.FINDSET THEN BEGIN
+          ResultStr_L := Object_LT.Name;
+          DialogMgt_LC.OpenDialog(Company_LT.COUNT,'Trigger werden aktiviert');
+          REPEAT
+            DialogMgt_LC.UpdateDialog(1);
+            IF STRLEN(ResultStr_L) > 0 THEN
+              ResultStr_L :=  ResultStr_L +  '\';
+
+            ResultStr_L := ResultStr_L + Company_LT.Name + ': ';
+            Company_L := CONVERTSTR(Company_LT.Name,'.','_');
+
+
+            Query_L := STRSUBSTNO('SELECT count(*) FROM sys.triggers tr inner join sys.objects obj on tr.parent_id = obj.object_id '
+                                  +'where obj.type = '''+ 'U' + ''''
+                                  +' and obj.name = '''+ Company_L + '$'+SQLObjName_L +''''
+                                  +' and tr.name like ''%MaintainLog_TG''');
+
+            QueryTriggerStat_L := STRSUBSTNO('SELECT is_disabled FROM sys.triggers tr inner join sys.objects obj on tr.parent_id = obj.object_id '
+                      +'where obj.type = '''+ 'U' + ''''
+                      +' and obj.name = '''+ Company_L + '$'+SQLObjName_L+''''
+                      +' and tr.name like ''%MaintainLog_TG''');
+
+
+            QueryTbl_L := STRSUBSTNO('SELECT count(*) FROM sys.objects obj '
+                                  +'where obj.type = '''+ 'U' + ''''
+                                  +' and obj.name = '''+ Company_L + '$'+SQLObjName_L + ' _LogTbl'+'''');
+
+            QueryViews_L := STRSUBSTNO('SELECT count(*) FROM sys.objects obj '
+                                  +'where obj.type = '''+ 'V' + ''''
+                                  +' and obj.name = '''+ Company_L + '$'+SQLObjName_L + ' _LogVw'+'''');
+
+
+
+
+            //Ausgabe zur Kontrolle
+            IF Debug_P THEN BEGIN
+              MESSAGE(QueryTriggerStat_L);
+            END;
+
+            //Zuweisung und Ausführung eines Selects
+            IF NOT Debug_P THEN BEGIN
+              SqlCommand_LDN.CommandText := Query_L;
+              CntTr_L := SqlCommand_LDN.ExecuteScalar;
+              SqlCommand_LDN.CommandText := QueryTbl_L;
+              CntTbl_L := SqlCommand_LDN.ExecuteScalar;
+              SqlCommand_LDN.CommandText := QueryViews_L;
+              CntVw_L := SqlCommand_LDN.ExecuteScalar;
+              IF CntTr_L =  1 THEN BEGIN
+                SqlCommand_LDN.CommandText := QueryTriggerStat_L;
+                Result_L := SqlCommand_LDN.ExecuteScalar;
+              END;
+            END;
+
+            //
+            IF NOT Debug_P THEN BEGIN
+
+            END;
+
+            IF NOT Debug_P THEN BEGIN
+              ResultStr_L :=  ResultStr_L + '\'+ STRSUBSTNO(Text001_L,CntTbl_L,CntVw_L,CntTr_L,NOT(Result_L)) + '\' + '-----------------';
+            END;
+
+          UNTIL Company_LT.NEXT = 0;
+        END;
+        DialogMgt_LC.CloseDialog;
+
+        //Beenden der Verbindung
+        IF NOT Debug_P THEN BEGIN
+          SqlConnection_LDN.Close;
+        END;
+
+        IF NOT Debug_P THEN BEGIN
+          MESSAGE(ResultStr_L);
+        END;
+
+
+      END;
+    END;
+
+    PROCEDURE DelLogObjPerTbl@5079207(TableId_P@5079200 : Integer;Debug_P@5079221 : Boolean);
+    VAR
+      SqlConnection_LDN@5079210 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Object_LDN@5079209 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      SqlCommand_LDN@5079208 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Status_L@5079207 : Text[30];
+      Dialog_L@5079206 : Dialog;
+      MaxCnt_L@5079205 : BigInteger;
+      Query_L@5079204 : Text[500];
+      QueryTbl_L@5079211 : Text[500];
+      QueryViews_L@5079222 : Text[500];
+      QueryTriggerStat_L@5079223 : Text[500];
+      Object_LT@5079203 : Record 2000000001;
+      Result_L@5079202 : Boolean;
+      TableNo_L@5079201 : Code[10];
+      Company_LT@5079212 : Record 2000000006;
+      DialogMgt_LC@5079213 : Codeunit 5232540;
+      Company_L@5079214 : Text;
+      SQLObjName_L@5079215 : Text;
+      ResultStr_L@5079216 : Text;
+      Text001_L@5079217 : TextConst 'DEU=" %1 | %2 | %3 |  %4"';
+      CntTbl_L@5079218 : Integer;
+      CntVw_L@5079219 : Integer;
+      CntTr_L@5079220 : Integer;
+    BEGIN
+      TableNo_L := FORMAT(TableId_P);
+
+      //Anz:Tbl
+      //Anz:Trigger
+      //Anz:Views
+
+      IF Object_LT.GET(Object_LT.Type::Table,'',TableId_P) THEN BEGIN
+        IF NOT Debug_P THEN BEGIN
+          SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+          SqlConnection_LDN.Open;
+        END;
+
+        //Initialisieren des Kommandos
+        IF NOT Debug_P THEN BEGIN
+          SqlCommand_LDN := SqlConnection_LDN.CreateCommand;
+          Object_LDN := Object_LDN.Object;
+        END;
+
+        SQLObjName_L := CONVERTSTR(CONVERTSTR(Object_LT.Name,'/','_'),'.','_');
+
+        IF Company_LT.FINDSET THEN BEGIN
+          ResultStr_L := Object_LT.Name;
+          DialogMgt_LC.OpenDialog(Company_LT.COUNT,'Trigger werden aktiviert');
+          REPEAT
+            DialogMgt_LC.UpdateDialog(1);
+            IF STRLEN(ResultStr_L) > 0 THEN
+              ResultStr_L :=  ResultStr_L +  '\';
+
+            ResultStr_L := ResultStr_L + Company_LT.Name + ': ';
+            Company_L := CONVERTSTR(Company_LT.Name,'.','_');
+
+
+            Query_L := STRSUBSTNO('SELECT count(*) FROM sys.triggers tr inner join sys.objects obj on tr.parent_id = obj.object_id '
+                                  +'where obj.type = '''+ 'U' + ''''
+                                  +' and obj.name = '''+ Company_L + '$'+SQLObjName_L +''''
+                                  +' and tr.name like ''%MaintainLog_TG''');
+
+            QueryTriggerStat_L := STRSUBSTNO('SELECT is_disabled FROM sys.triggers tr inner join sys.objects obj on tr.parent_id = obj.object_id '
+                      +'where obj.type = '''+ 'U' + ''''
+                      +' and obj.name = '''+ Company_L + '$'+SQLObjName_L+''''
+                      +' and tr.name like ''%MaintainLog_TG''');
+
+
+            QueryTbl_L := STRSUBSTNO('SELECT count(*) FROM sys.objects obj '
+                                  +'where obj.type = '''+ 'U' + ''''
+                                  +' and obj.name = '''+ Company_L + '$'+SQLObjName_L + ' _LogTbl'+'''');
+
+            QueryViews_L := STRSUBSTNO('SELECT count(*) FROM sys.objects obj '
+                                  +'where obj.type = '''+ 'V' + ''''
+                                  +' and obj.name = '''+ Company_L + '$'+SQLObjName_L + ' _LogVw'+'''');
+
+
+
+
+            //Ausgabe zur Kontrolle
+            IF Debug_P THEN BEGIN
+              MESSAGE(QueryTriggerStat_L);
+            END;
+
+            //Zuweisung und Ausführung eines Selects
+            IF NOT Debug_P THEN BEGIN
+              SqlCommand_LDN.CommandText := Query_L;
+              CntTr_L := SqlCommand_LDN.ExecuteScalar;
+              SqlCommand_LDN.CommandText := QueryTbl_L;
+              CntTbl_L := SqlCommand_LDN.ExecuteScalar;
+              SqlCommand_LDN.CommandText := QueryViews_L;
+              CntVw_L := SqlCommand_LDN.ExecuteScalar;
+            END;
+
+            IF CntTbl_L = 1 THEN BEGIN
+              QueryTbl_L := 'Drop Table ' + '[' +Company_L + '$' +  SQLObjName_L + ' _LogTbl' + ']';
+              IF NOT Debug_P THEN BEGIN
+                SqlCommand_LDN.CommandText := QueryTbl_L;
+                SqlCommand_LDN.ExecuteNonQuery;
+              END;
+            END;
+
+            IF CntVw_L = 1 THEN BEGIN
+              QueryViews_L := 'Drop View ' + '[' +Company_L + '$' +  SQLObjName_L + ' _LogVw' + ']';
+              IF NOT Debug_P THEN BEGIN
+                SqlCommand_LDN.CommandText := QueryViews_L;
+                SqlCommand_LDN.ExecuteNonQuery;
+              END;
+            END;
+
+            IF CntTr_L = 1 THEN BEGIN
+              Query_L := 'Drop Trigger ' + '[' + Company_L + '$' +  SQLObjName_L + '$' + 'MaintainLog_TG'+ ']';
+              IF NOT Debug_P THEN BEGIN
+                SqlCommand_LDN.CommandText := Query_L;
+                SqlCommand_LDN.ExecuteNonQuery;
+              END;
+            END;
+
+          UNTIL Company_LT.NEXT = 0;
+        END;
+        DialogMgt_LC.CloseDialog;
+
+        //Beenden der Verbindung
+        IF NOT Debug_P THEN BEGIN
+          SqlConnection_LDN.Close;
+        END;
+      END;
+    END;
+
+    PROCEDURE ConnectionString@5079206() : Text;
+    VAR
+      SQLMigrationSetup_LT@5079200 : Record 90203;
+      DatabaseName_L@5079203 : Text;
+      ServerName_L@5079204 : Text;
+      Text001_L@5079205 : TextConst 'DEU=Das ist keine SQL Datenbank;ENU=This is not an SQL database';
+      Text002_L@5079201 : TextConst 'DEU=Die Datenmigration ist deaktiviert.\\Prüfen Sie den "Hauptschalter" in Tabelle %1.';
+    BEGIN
+      // ServerName_L := OMApplicationSettings_LC.ServerInstanceName;
+      // DatabaseName_L := OMApplicationSettings_LC.DatabaseName;
+      GetServerName(ServerName_L,DatabaseName_L);
+
+      IF ServerName_L = '' THEN
+        ERROR(Text001_L);
+      SQLMigrationSetup_LT.GET;
+
+      IF NOT SQLMigrationSetup_LT."Main Switch" THEN
+        ERROR(Text002_L,SQLMigrationSetup_LT.TABLECAPTION);
+
+      IF SQLMigrationSetup_LT."SQL Connection Timeout" = 0 THEN
+        SQLMigrationSetup_LT."SQL Connection Timeout" := 15;
+
+      EXIT('Server=' + ServerName_L +
+           ';Database=' + DatabaseName_L +
+           ';Trusted_Connection=True;' +
+           'Connection Timeout=' + FORMAT(SQLMigrationSetup_LT."SQL Connection Timeout"));
+    END;
+
+    PROCEDURE GetTblCountSrc@5079209(Company_P@5079202 : Text;TableName_P@5079213 : Text[250]) : Integer;
+    VAR
+      SQLMigrationSetup_LT@5079200 : Record 90203;
+      Status_L@5079209 : Text[30];
+      Dialog_L@5079208 : Dialog;
+      MaxCnt_L@5079207 : BigInteger;
+      Query_L@5079206 : Text[500];
+      Object_LT@5079205 : Record 2000000001;
+      Result_L@5079204 : Integer;
+      TableNo_L@5079203 : Code[10];
+      Company_L@5079214 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Empty_L@5079216 : Variant;
+      DataPerComp_L@5079217 : Boolean;
+    BEGIN
+      SQLMigrationSetup_LT.GET;
+      SQLMigrationSetup_LT.TESTFIELD("SQL Source DB");
+      SQLMigrationSetup_LT.TESTFIELD("SQL Source Server");
+
+      IF Company_P <> '' THEN
+        DataPerComp_L := FALSE;
+
+      IF NOT DataPerComp_L THEN BEGIN
+        Query_L := STRSUBSTNO('SELECT count(*) FROM '
+                + SQLMigrationSetup_LT."SQL Source Server" +'.' + SQLMigrationSetup_LT."SQL Source DB"
+                +'.dbo.['+ CONVERTSTR(Company_P,'.','_') + '$'+CONVERTSTR(CONVERTSTR(TableName_P,'/','_'),'.','_')+ ']'
+                +' where 1=1 '
+                +'' );
+      END ELSE BEGIN
+        Query_L := STRSUBSTNO('SELECT count(*) FROM '+SQLMigrationSetup_LT."SQL Source Server" +'.' + SQLMigrationSetup_LT."SQL Source DB"
+                +'.dbo.['+CONVERTSTR(CONVERTSTR(TableName_P,'/','_'),'.','_')+ ']'
+                +' where 1=1 ');
+      END;
+
+      ScriptExecuteScalarBool(Query_L);
+
+      EXIT(Result_L);
+    END;
+
+    PROCEDURE GetTblCount@5079211(TableID_P@5079200 : Integer;Company_P@5079202 : Text;TableName_P@5079213 : Text[250]) : Integer;
+    VAR
+      MigrationSetupBeck_LT@5079201 : Record 90203;
+      SqlConnection_LDN@5079212 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Object_LDN@5079211 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      SqlCommand_LDN@5079210 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Status_L@5079209 : Text[30];
+      Dialog_L@5079208 : Dialog;
+      MaxCnt_L@5079207 : BigInteger;
+      Query_L@5079206 : Text[500];
+      Object_LT@5079205 : Record 2000000001;
+      Result_L@5079204 : Integer;
+      TableNo_L@5079203 : Code[10];
+      Company_L@5079214 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Empty_L@5079216 : Variant;
+      DataPerComp_L@5079217 : Boolean;
+    BEGIN
+      IF TableID_P = 0 THEN
+        EXIT;
+
+      TableNo_L := FORMAT(TableID_P);
+      IF Company_P = '' THEN
+        Company_L := COMPANYNAME
+      ELSE
+        Company_L :=Company_P;
+
+      SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+      SqlConnection_LDN.Open;
+
+      //Initialisieren des Kommandos
+      SqlCommand_LDN := SqlConnection_LDN.CreateCommand;
+      Object_LDN := Object_LDN.Object;
+
+      Query_L := STRSUBSTNO('SELECT count(*) FROM '
+                +'sys.tables o '
+                +' where o.type = '''+ 'U' + ''''
+                +' and upper(o.name) = upper('''+ CONVERTSTR(Company_L,'.','_') + '$'+CONVERTSTR(CONVERTSTR(TableName_P,'/','_'),'.','_')+'''' +')');
+
+      SqlCommand_LDN.CommandText := Query_L;
+      Result_L := SqlCommand_LDN.ExecuteScalar;
+
+      IF Result_L = 0 THEN BEGIN
+        //Ohne Company
+        Query_L := STRSUBSTNO('SELECT count(*) FROM '
+                  +'sys.tables o '
+                  +' where o.type = '''+ 'U' + ''''
+                  +' and upper(o.name) = upper('''+CONVERTSTR(CONVERTSTR(TableName_P,'/','_'),'.','_')+'''' +')');
+
+        ScriptExecuteScalarBool(Query_L);
+        Result_L := SqlCommand_LDN.ExecuteScalar;
+
+        IF Result_L > 0 THEN
+          DataPerComp_L := TRUE;
+      END;
+      IF Result_L = 0 THEN
+        EXIT(Result_L);
+
+      IF NOT DataPerComp_L THEN BEGIN
+        Query_L := STRSUBSTNO('SELECT count(*) FROM '
+                  +'dbo.['+ CONVERTSTR(Company_L,'.','_') + '$'+CONVERTSTR(CONVERTSTR(TableName_P,'/','_'),'.','_')+ ']'
+                  +' where 1=1 '  );
+      END ELSE BEGIN
+        //Ohne Company
+        Query_L := STRSUBSTNO('SELECT count(*) FROM '
+                  +'dbo.['+CONVERTSTR(CONVERTSTR(TableName_P,'/','_'),'.','_')+ ']'
+                  +' where 1=1 '  );
+      END;
+
+      //Zuweisung
+      SqlCommand_LDN.CommandText := Query_L;
+
+      //Ausführung eines Selects
+      Result_L := SqlCommand_LDN.ExecuteScalar;
+
+        //Beenden der Verbindung
+      SqlConnection_LDN.Close;
+      EXIT(Result_L);
+    END;
+
+    PROCEDURE UpdateTableMappingNoOfRecords@5079214();
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Anzahl Datensätze wird aktualisiert.\#1###########################;ENU=Count Records.\#1###########################';
+      Dialog_L@5079200 : Dialog;
+      Text002_L@5079201 : TextConst 'DEU=Quell-Datenbank;ENU=Source Database';
+      Text003_L@5079202 : TextConst 'DEU=Ziel-Datenbank;ENU=Target Database';
+    BEGIN
+      IF GUIALLOWED THEN
+        Dialog_L.OPEN(Text001_L);
+      IF GUIALLOWED THEN
+        Dialog_L.UPDATE(1,Text002_L);
+      UpdateTableMappingNoOfRecordsSrc_SQL;
+      IF GUIALLOWED THEN
+        Dialog_L.UPDATE(1,Text003_L);
+      UpdateTableMappingNoOfRecordsTarget_SQL;
+      IF GUIALLOWED THEN
+        Dialog_L.CLOSE;
+    END;
+
+    PROCEDURE UpdateTableMappingNoOfRecordsSrc_SQL@5079215() : Boolean;
+    VAR
+      SQLMigrationSetup_LT@5079200 : Record 90203;
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      SQLMigrationSetup_LT.GET;
+      SQLMigrationSetup_LT.TESTFIELD("SQL Source DB");
+      SQLMigrationSetup_LT.TESTFIELD("SQL Source Server");
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'Update M set M.[No_ of Records - Source] = I.rows '
+                +' from '+SQLMigrationSetup_LT."SQL Source Server"+'.'+ SQLMigrationSetup_LT."SQL Source DB" +'.dbo.'+'sysobjects o, '
+                + SQLMigrationSetup_LT."SQL Source Server"+'.'+ SQLMigrationSetup_LT."SQL Source DB" +'.dbo.'+'sysindexes I ,'
+                + 'dbo.TableMapping M '
+                + ' where  o.id = I.id '
+                + ' and  o.type = '''+ 'U' + ''''
+                + ' and I.indid = 1 '
+                + ' and M.[Migration Status] <> 1 '  // Script errichten
+                + ' and M.[Migration Status] <> 3 '  // Daten löschen
+                + ' and M.[Migration Status] <> 5 '  // Daten migrieren
+                + ' and o.name = '
+                + ' case when M.[Source Data per Company] = 1'
+                + ' Then M.[SQL Source Company]' + '+' + '''' + '$' + '''' + '+' + 'M.[Source Table Name]'
+                + ' else ' + 'M.[Source Table Name] end '
+                + ' collate Latin1_General_100_CS_AS ';
+
+      ScriptExecuteNonQuery(Query_L);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateTableMappingNoOfRecordsTarget_SQL@5079217() : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'Update M set M.[No_ of Records - Target] = I.rows from sysobjects o, sysindexes I ,'
+                + 'dbo.TableMapping M '
+                + ' where  o.id = I.id '
+                + ' and  o.type = '''+ 'U' + ''''
+                + ' and I.indid = 1 '
+                + ' and M.[Migration Status] <> 1 '  // Script errichten
+                + ' and M.[Migration Status] <> 3 '  // Daten löschen
+                + ' and M.[Migration Status] <> 5 '  // Daten migrieren
+                + ' and o.name = '
+                + ' case when M.[Target Data per Company] = 1'
+                + ' Then M.[SQL Target Company]' + '+' + '''' + '$' + '''' + '+' + 'M.[Target Table Name]'
+                + ' else ' + 'M.[Target Table Name] end ';
+
+      ScriptExecuteNonQuery(Query_L);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateTableMappingCheckNoOfRecords_SQL@5079216() : Boolean;
+    VAR
+      SQLMigrationSetup_LT@5079200 : Record 90203;
+      SqlConnection_LDN@5079211 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      Object_LDN@5079210 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+      SqlCommand_LDN@5079201 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Status_L@5079209 : Text[30];
+      Dialog_L@5079208 : Dialog;
+      MaxCnt_L@5079207 : BigInteger;
+      Query_L@5079206 : Text;
+      Object_LT@5079205 : Record 2000000001;
+      Result_L@5079204 : Integer;
+      TableNo_L@5079203 : Code[10];
+      Company_L@5079214 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Empty_L@5079216 : Variant;
+      DataPerComp_L@5079217 : Boolean;
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+       GetServerName(Server_L,DatabaseName_L);
+
+       SqlConnection_LDN := SqlConnection_LDN.SqlConnection(ConnectionString);
+       SqlConnection_LDN.Open;
+
+       //Initialisieren des Kommandos
+       SqlCommand_LDN := SqlConnection_LDN.CreateCommand;
+       Object_LDN := Object_LDN.Object;
+
+
+      Query_L := 'Update M set M.[No_ of Records - identicatal] = case when M.[No_ of Records - Source] = M.[No_ of Records - Target] then 1 else 0 end '
+                +' from dbo.TableMapping M ';
+
+      ScriptExecuteNonQuery(Query_L);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateSourceCompanies_SQL@5079220(SourceServer_P@5079218 : Text;SourceDatabase_P@5079213 : Text) : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'INSERT INTO dbo.[Source Company] ';
+      Query_L := Query_L + '([SQL Source DB],[Company Name]) ';
+      Query_L := Query_L + 'select N''' + SourceDatabase_P + ''', c.[Name] ';
+      Query_L := Query_L + 'from ' + SourceServer_P +  '.[' + SourceDatabase_P + '].dbo.[Company] as c ';
+      Query_L := Query_L + 'left join dbo.[Source Company] as SC on ';
+      Query_L := Query_L + 'SC.[Company Name] = c.[Name] collate Latin1_General_100_CS_AS and ';
+      Query_L := Query_L + 'SC.[SQL Source DB] = N''' + SourceDatabase_P + ''' where SC.[Company Name] is NULL';
+
+      ScriptExecuteNonQuery(Query_L);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateDbProperties_SQL@5079245(SourceServer_P@5079201 : Text;SourceDatabase_P@5079200 : Text);
+    BEGIN
+      UpdateSourceDbProperties_SQL(SourceServer_P,SourceDatabase_P);
+      UpdateTargetDbProperties_SQL;
+    END;
+
+    PROCEDURE UpdateSourceDbProperties_SQL@5079244(SourceServer_P@5079218 : Text;SourceDatabase_P@5079213 : Text) : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'update dbo.[SQL Migration Setup] ';
+      Query_L := Query_L + 'set[Source Database Version No] = Prop.databaseversionno, ';
+      Query_L := Query_L + '[Source invalid Identifier Chr_] = Prop.invalididentifierchars ';
+      Query_L := Query_L + 'from ' + SourceServer_P +  '.[' + SourceDatabase_P + '].[dbo].[$ndo$dbproperty] as Prop ';
+      Query_L := Query_L + 'where [Code] = '''' ';
+
+      //MESSAGE(Query_L);
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateTargetDbProperties_SQL@5079254() : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'update dbo.[SQL Migration Setup] ';
+      Query_L := Query_L + 'set[Target Database Version No] = Prop.databaseversionno, ';
+      Query_L := Query_L + '[Target invalid Identifier Chr_] = Prop.invalididentifierchars ';
+      Query_L := Query_L + 'from dbo.[$ndo$dbproperty] as Prop ';
+      Query_L := Query_L + 'where [Code] = '''' ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateSourceTables_SQL@5079218(SourceServer_P@5079218 : Text;SourceDatabase_P@5079213 : Text;SourceCompany_P@5079205 : Text) : Boolean;
+    VAR
+      Query_L@5079200 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      CreateGetSourceDataPerCompany_SQL(SourceServer_P,SourceDatabase_P);
+      CreateGetSourceSqlTableName_SQL(SourceCompany_P);
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'INSERT INTO dbo.[Source Table] ';
+      Query_L += '([SQL Source DB],[ID],[Name],[Data per Company],[Modified],[BLOB Size],[Object Date],[Object Time],[Version List],[SQL Table Name],[Insertion Timestamp],[Update Timestamp]) ';
+      Query_L += 'select N''' + SourceDatabase_P + ''', o.[ID], o.[Name], dbo.GetSourceDataPerCompany(o.Name), o.[Modified], o.[BLOB Size], o.[Date], o.[Time], o.[Version List], ';
+      Query_L += 'dbo.GetSourceSqlTableName(o.Name), CURRENT_TIMESTAMP, CURRENT_TIMESTAMP ';
+      Query_L += 'from ' + SourceServer_P + '.[' + SourceDatabase_P + '].dbo.[Object] as o ';
+      Query_L += 'left join dbo.[Source Table] as ST on ST.[ID] = o.[ID] and ST.[SQL Source DB] = N''' + SourceDatabase_P + ''' ';
+      Query_L += 'where o.[Type] = 1 and ST.[ID] is NULL';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateTargetTables_SQL@5079228(TargetCompanyName_P@5079205 : Text) : Boolean;
+    VAR
+      Query_L@5079200 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+      TargetTable_LT@5079217 : Record 90208;
+      SqlTabName_L@5079203 : Text;
+    BEGIN
+      CreateGetTargetDataPerCompany_SQL;
+      CreateGetTargetSqlTableName_SQL(TargetCompanyName_P);
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'INSERT INTO dbo.[Target Table] ';
+      Query_L := Query_L + '([ID],[Name],[Data per Company],[Modified],[BLOB Size],[Object Date],[Object Time],[Version List],[SQL Table Name],[Insertion Timestamp],[Update Timestamp])';
+      Query_L := Query_L + 'select o.[ID], o.[Name], dbo.GetTargetDataPerCompany(o.Name), o.[Modified], o.[BLOB Size], o.[Date], o.[Time], o.[Version List], ';
+      Query_L := Query_L + 'dbo.GetTargetSqlTableName(o.Name), CURRENT_TIMESTAMP, CURRENT_TIMESTAMP ';
+      Query_L := Query_L + 'from dbo.[Object] as o ';
+      Query_L := Query_L + 'left join dbo.[Target Table] as ST on ST.[ID] = o.[ID] ';
+      Query_L := Query_L + 'where o.[Type] = 1 and ST.[ID] is NULL';
+
+      ScriptExecuteNonQuery(Query_L);
+
+      IF TargetTable_LT.FINDSET(TRUE) THEN REPEAT
+        SqlTabName_L := ConvertStringSQL(TargetTable_LT.Name);
+        IF TargetTable_LT."Data per Company" AND (TargetCompanyName_P <> '') THEN
+          SqlTabName_L := ConvertStringSQL(TargetCompanyName_P) + '$' + SqlTabName_L;
+        IF TargetTable_LT."SQL Table Name" <> SqlTabName_L THEN BEGIN
+          TargetTable_LT."SQL Table Name" := SqlTabName_L;
+          TargetTable_LT.MODIFY;
+        END;
+      UNTIL TargetTable_LT.NEXT=0;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateSourceFields_SQL@5079226(SourceServer_P@5079218 : Text;SourceDatabase_P@5079213 : Text) : Boolean;
+    VAR
+      Query_L@5079200 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      CreateGetSearchFieldName_SQL;
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'INSERT INTO dbo.[Source Table Field] ';
+      Query_L += '([SQL Source DB],[Table No_],[Column ID],[Name],[System Type ID],[System Type Name],[Max_ Length],[Insertion Timestamp],[Collation Name],[Search Name],[Auto Increment]) ';
+      Query_L += 'select N''' + SourceDatabase_P + ''', SrcTab.[ID], Col.column_id, Col.name, Col.system_type_id, SysType.name, ';
+      Query_L += 'case when SysType.name = ''nvarchar'' then (Col.max_length / 2) else Col.max_length end, CURRENT_TIMESTAMP, isnull(SysType.collation_name,''''), dbo.GetSearchFieldName(Col.name), Col.is_identity ';
+      Query_L += 'from ' + SourceServer_P + '.[' + SourceDatabase_P + '].sys.columns as Col ';
+      Query_L += 'inner join ' + SourceServer_P + '.[' + SourceDatabase_P + '].sys.tables as Tab on ';
+      Query_L += 'Tab.[object_id] = Col.[object_id] ';
+      Query_L += 'inner join dbo.[Source Table] as SrcTab on ';
+      Query_L += 'Col.object_id = Tab.object_id and ';
+      Query_L += 'SrcTab.[SQL Table Name] COLLATE SQL_Latin1_General_CP850_CS_AS = Tab.name and ';
+      Query_L += 'SrcTab.[SQL Source DB] = N''' + SourceDatabase_P + ''' ';
+      Query_L += 'inner join ' + SourceServer_P + '.[' + SourceDatabase_P + '].sys.types as SysType on ';
+      Query_L += 'Col.system_type_id = SysType.system_type_id and ';
+      Query_L += 'Col.system_type_id = SysType.user_type_id and ';
+      Query_L += 'SysType.system_type_id != 189 ';
+      Query_L += 'left join dbo.[Source Table Field] as STF on ';
+      Query_L += 'STF.[Table No_] = SrcTab.[ID] and ';
+      Query_L += 'STF.[SQL Source DB] = N''' + SourceDatabase_P + ''' and STF.[Column ID] = Col.column_id ';
+      Query_L += 'where STF.[Table No_] is NULL ';
+
+      MESSAGE(Query_L);
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateTargetFields_SQL@5079246() : Boolean;
+    VAR
+      Query_L@5079200 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'INSERT INTO dbo.[Target Table Field] ';
+      Query_L := Query_L + '([Table No_],[Column ID],[Name],[System Type ID],[System Type Name],[Max_ Length],[Insertion Timestamp],[Collation Name],[Auto Increment]) ';
+      Query_L := Query_L + 'select TargetTab.[ID], Col.column_id, Col.name, Col.system_type_id, SysType.name, ';
+      Query_L := Query_L + 'case when SysType.name = ''nvarchar'' then (Col.max_length / 2) else Col.max_length end, CURRENT_TIMESTAMP, isnull(SysType.collation_name,''''), Col.is_identity ';
+      Query_L := Query_L + 'from sys.columns as Col ';
+      Query_L := Query_L + 'inner join sys.tables as Tab on ';
+      Query_L := Query_L + 'Tab.[object_id] = Col.[object_id] ';
+      Query_L := Query_L + 'inner join dbo.[Target Table] as TargetTab on ';
+      Query_L := Query_L + 'Col.object_id = Tab.object_id and ';
+      Query_L := Query_L + 'TargetTab.[SQL Table Name] COLLATE SQL_Latin1_General_CP850_CS_AS = Tab.name ';
+      Query_L := Query_L + 'inner join sys.types as SysType on ';
+      Query_L := Query_L + 'Col.system_type_id = SysType.system_type_id and ';
+      Query_L := Query_L + 'Col.system_type_id = SysType.user_type_id and ';
+      Query_L := Query_L + 'SysType.system_type_id != 189 ';
+      Query_L := Query_L + 'left join dbo.[Target Table Field] as TTF on ';
+      Query_L := Query_L + 'TTF.[Table No_] = TargetTab.[ID] and ';
+      Query_L := Query_L + 'TTF.[Column ID] = Col.column_id ';
+      Query_L := Query_L + 'where TTF.[Table No_] is NULL ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateUnusedSourceTables_SQL@5079250() : Boolean;
+    VAR
+      Query_L@5079200 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+      SQLMigrationSetup_LT@5079203 : Record 90203;
+    BEGIN
+      SQLMigrationSetup_LT.GET;
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'Delete  FROM dbo.[Unused Source Table]; ';
+      Query_L += 'INSERT INTO dbo.[Unused Source Table] ';
+      Query_L += '([SQL Source DB],[ID],[Name],[Data per Company],[Modified],[BLOB Size],[Object Date],[Object Time],[Version List],';
+      Query_L += '[SQL Table Name],[Insertion Timestamp],[Update Timestamp],[No_ of Records]) ';
+      Query_L += 'SELECT Tbl.[SQL Source DB],Tbl.[ID],Tbl.[Name],Tbl.[Data per Company],Tbl.[Modified],Tbl.[BLOB Size],Tbl.[Object Date],';
+      Query_L += 'Tbl.[Object Time],Tbl.[Version List],Tbl.[SQL Table Name],Tbl.[Insertion Timestamp],Tbl.[Update Timestamp],Ind.[rows] ';
+      Query_L += 'From dbo.[Source Table] as Tbl ';
+
+      Query_L += 'inner join ' + SQLMigrationSetup_LT."SQL Source Server" + '.' + SQLMigrationSetup_LT."SQL Source DB" + '.dbo.' + 'sysobjects as SysObj on ';
+      Query_L += 'SysObj.type = ''' + 'U' + ''' ';
+      Query_L += 'and SysObj.name = Tbl.[SQL Table Name] collate Latin1_General_100_CS_AS ';
+
+      Query_L += 'inner join ' + SQLMigrationSetup_LT."SQL Source Server" + '.' + SQLMigrationSetup_LT."SQL Source DB" + '.dbo.' + 'sysindexes Ind on ';
+      Query_L += ' SysObj.id = Ind.id ';
+      Query_L += ' and Ind.indid = 1 ';
+
+      Query_L += 'where Tbl.[ID] < 2000000000 and NOT EXISTS(select * from dbo.[TableMapping] as TabMap where Tbl.[ID] = TabMap.[Source Table No_]) ';
+      Query_L += 'and NOT EXISTS(select * from dbo.[Excluded Source Table] as ExTab where Tbl.[ID] = ExTab.[ID]) ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckCreateAddLinkServer_SQL@5079210(SourceServer_P@5079203 : Text) : Boolean;
+    VAR
+      Query_L@5079200 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'if (select COUNT(*) as LinkSrvCount from master.sys.servers as Srv where Srv.is_linked = 1 and Srv.name = N''';
+      Query_L += SourceServer_P + ''' and Srv.product = N''SQL Server'' and Srv.data_source = N''' + SourceServer_P + ''') = 0  ';
+      Query_L += 'begin EXEC master.dbo.sp_addlinkedserver @server = N''' + SourceServer_P + ''', @srvproduct=N''SQL Server'' ';
+      Query_L += 'EXEC master.dbo.sp_addlinkedsrvlogin @rmtsrvname=N''' + SourceServer_P + ''',@useself=N''True'',@locallogin=NULL,@rmtuser=NULL,@rmtpassword=NULL end ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateGlobalDimensionSetup@5079265();
+    VAR
+      SQLMigrationSetup_LT@5079200 : Record 90203;
+      SQLMigCompanyMapping_LT@5079202 : Record 90218;
+      SourceCompany_L@5079203 : Text;
+      ToChar_L@5079201 : Text;
+    BEGIN
+      SQLMigrationSetup_LT.GET;
+
+      IF SQLMigrationSetup_LT."Source invalid Identifier Chr." <> '' THEN
+        ToChar_L := PADSTR('',STRLEN(SQLMigrationSetup_LT."Source invalid Identifier Chr."),'_');
+
+      SQLMigCompanyMapping_LT.SETRANGE("Build Dimension Sets",TRUE);
+      IF SQLMigCompanyMapping_LT.FINDSET THEN REPEAT
+        SourceCompany_L := SQLMigCompanyMapping_LT."Source Company";
+
+        IF ToChar_L <> '' THEN
+          SourceCompany_L := CONVERTSTR(SourceCompany_L,SQLMigrationSetup_LT."Source invalid Identifier Chr.",ToChar_L);
+
+        UpdateGlobalDimPerCompany_SQL(
+          SQLMigrationSetup_LT."SQL Source Server",
+          SQLMigrationSetup_LT."SQL Source DB",
+          SourceCompany_L,
+          SQLMigCompanyMapping_LT."Source Company");
+
+      UNTIL SQLMigCompanyMapping_LT.NEXT=0;
+    END;
+
+    LOCAL PROCEDURE UpdateGlobalDimPerCompany_SQL@5079261(SourceServer_P@5079201 : Text;SQLSourceDB_P@5079209 : Text;SqlSourceCompany_P@5079210 : Text;SourceCompanyName_P@5079200 : Text) : Boolean;
+    VAR
+      Query_L@5079205 : Text;
+      Server_L@5079203 : Text;
+      DatabaseName_L@5079202 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'Update cm set cm.[Global Dimension 1 Code] = gls.[Global Dimension 1 Code], cm.[Global Dimension 2 Code] = gls.[Global Dimension 2 Code]'
+               + ' from ' + SourceServer_P + '.' + SQLSourceDB_P + '.dbo.[' + SqlSourceCompany_P + '$General Ledger Setup] as gls, '
+               + 'dbo.[SQL Mig_ Company Mapping] cm '
+               + ' where cm.[Source Company] = ''' + SourceCompanyName_P + ''' and gls.[Primary Key] = '''' '
+               + ' collate Latin1_General_100_CS_AS ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateDimensionValues_SQL@5079263(SourceServer_P@5079201 : Text;SQLSourceDB_P@5079209 : Text;SqlSourceCompany_P@5079210 : Text;SqlTargetCompany_P@5079200 : Text) : Boolean;
+    VAR
+      Query_L@5079205 : Text;
+      Server_L@5079203 : Text;
+      DatabaseName_L@5079202 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'insert into dbo.[' + SqlTargetCompany_P + '$Dimension Value] ';
+      Query_L += '([Dimension Code],[Code],[Name],[Dimension Value Type],[Totaling],[Blocked],[Consolidation Code],';
+      Query_L += '[Indentation],[Global Dimension No_],[Map-to IC Dimension Code],[Map-to IC Dimension Value Code]) ';
+      Query_L += 'select od.[Dimension Code],od.[Code],od.[Name],od.[Dimension Value Type],od.[Totaling],od.[Blocked],';
+      Query_L += 'od.[Consolidation Code],od.[Indentation],od.[Global Dimension No_],od.[Map-to IC Dimension Code],od.[Map-to IC Dimension Value Code] ';
+      Query_L += 'from ' + SourceServer_P + '.' + SQLSourceDB_P + '.dbo.[' + SqlSourceCompany_P + '$Dimension Value] as od ';
+      Query_L += 'left join dbo.[' + SqlTargetCompany_P + '$Dimension Value] as nd on ';
+      Query_L += 'nd.[Code] = od.[Code] collate Latin1_General_100_CS_AS and ';
+      Query_L += 'nd.[Dimension Code] = od.[Dimension Code] collate Latin1_General_100_CS_AS where nd.[Code] is Null';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE RestoreDeletedDimensionValues_SQL@5079264(SqlTargetCompany_P@5079200 : Text;DimensionCode_P@5079211 : Code[20];DimensionNo_P@5079212 : Integer;TargetCompanyName_P@5079201 : Text) : Boolean;
+    VAR
+      Query_L@5079205 : Text;
+      Server_L@5079203 : Text;
+      DatabaseName_L@5079202 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'insert into dbo.[' + SqlTargetCompany_P + '$Dimension Value] ';
+      Query_L += '([Dimension Code],[Code],[Name],[Dimension Value Type],[Totaling],[Blocked],[Consolidation Code],';
+      Query_L += '[Indentation],[Global Dimension No_],[Map-to IC Dimension Code],[Map-to IC Dimension Value Code]) ';
+      Query_L += 'select DISTINCT N''' + DimensionCode_P + ''',ds.[Dimension ' + FORMAT(DimensionNo_P) + '],''geloeschter Dimensionswert'',0,N'''',1,N'''',0,1,N'''',N'''' ';
+      Query_L += 'from [SQL Mig_ Dimensionset] as ds ';
+      Query_L += 'left join dbo.[' + SqlTargetCompany_P + '$Dimension Value] as nd on ';
+      Query_L += 'nd.[Code] = ds.[Dimension ' + FORMAT(DimensionNo_P) + '] and nd.[Dimension Code] = N''' + DimensionCode_P + ''' ';
+      Query_L += 'where nd.[Code] is Null and ds.[Dimension ' + FORMAT(DimensionNo_P) + '] != N'''' and ds.[Target Company] = N''' + TargetCompanyName_P + ''' ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateDimensionCombinations_SQL@5079262(SourceServer_P@5079201 : Text;SQLSourceDB_P@5079209 : Text;SqlSourceCompany_P@5079210 : Text;TargetCompanyName_P@5079200 : Text) : Boolean;
+    VAR
+      Query_L@5079205 : Text;
+      Server_L@5079203 : Text;
+      DatabaseName_L@5079202 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'insert into dbo.[SQL Mig_ Dimensionset] ([Target Company],[Dimension 1],[Dimension 2],[Dimension Set ID]) ';
+      Query_L += 'select DISTINCT ''' + TargetCompanyName_P + ''', gle.[Global Dimension 1 Code], gle.[Global Dimension 2 Code], 0 ';
+      Query_L += 'from ' + SourceServer_P + '.' + SQLSourceDB_P + '.dbo.[' + SqlSourceCompany_P + '$G_L Entry] as gle ';
+      Query_L += 'left join dbo.[SQL Mig_ Dimensionset] as MigDim on  MigDim.[Target Company] = ''' + TargetCompanyName_P + ''' and ';
+      Query_L += 'MigDim.[Dimension 1] = gle.[Global Dimension 1 Code] collate Latin1_General_100_CS_AS and ';
+      Query_L += 'MigDim.[Dimension 2] = gle.[Global Dimension 2 Code] collate Latin1_General_100_CS_AS where MigDim.[Target Company] is Null ';
+      Query_L += 'and ((gle.[Global Dimension 2 Code] != '''') or (gle.[Global Dimension 1 Code]) != '''') ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "---DeleteSqlFunc---"@5079229();
+    BEGIN
+    END;
+
+    PROCEDURE DeleteSqlFunction_SQL@5079230(FuctionNameToDelete_P@5079213 : Text) : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'IF OBJECT_ID (N''' + FuctionNameToDelete_P + ''', N''FN'') IS NOT NULL ';
+      Query_L := Query_L + 'DROP FUNCTION ' + FuctionNameToDelete_P + '; ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DeleteGetSourceDataPerCompany_SQL@5079222() : Boolean;
+    VAR
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+    BEGIN
+      EXIT(DeleteSqlFunction_SQL('dbo.GetSourceDataPerCompany'));
+    END;
+
+    PROCEDURE DeleteGetTargetDataPerCompany_SQL@5079232() : Boolean;
+    VAR
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+    BEGIN
+      EXIT(DeleteSqlFunction_SQL('dbo.GetTargetDataPerCompany'));
+    END;
+
+    PROCEDURE DeleteGetSourceSqlTableName_SQL@5079236() : Boolean;
+    VAR
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+    BEGIN
+      EXIT(DeleteSqlFunction_SQL('dbo.GetSourceSqlTableName'));
+    END;
+
+    PROCEDURE DeleteGetTargetSqlTableName_SQL@5079240() : Boolean;
+    VAR
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+    BEGIN
+      EXIT(DeleteSqlFunction_SQL('dbo.GetTargetSqlTableName'));
+    END;
+
+    PROCEDURE DeleteGetSearchFieldName_SQL@5079249() : Boolean;
+    VAR
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+    BEGIN
+      EXIT(DeleteSqlFunction_SQL('dbo.GetSearchFieldName'));
+    END;
+
+    PROCEDURE "---CreateSqlFunc---"@5079219();
+    BEGIN
+    END;
+
+    PROCEDURE CreateGetSearchFieldName_SQL@5079251() : Boolean;
+    VAR
+      SQLMigrationSetup_LT@5079200 : Record 90203;
+      Query_L@5079205 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+      Loop_L@5079213 : Integer;
+    BEGIN
+      SQLMigrationSetup_LT.GET;
+      IF SQLMigrationSetup_LT."Target invalid Identifier Chr." = '' THEN
+        EXIT;
+
+      DeleteGetSearchFieldName_SQL;
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'CREATE FUNCTION dbo.GetSearchFieldName(@FieldName nvarchar(100)) ';
+      Query_L := Query_L + 'RETURNS nvarchar(100) ';
+      Query_L := Query_L + 'AS ';
+      Query_L := Query_L + 'BEGIN ';
+
+      FOR Loop_L := 1 TO STRLEN(SQLMigrationSetup_LT."Target invalid Identifier Chr.") DO
+        IF FORMAT(SQLMigrationSetup_LT."Target invalid Identifier Chr."[Loop_L]) <> '''' THEN
+          Query_L := Query_L + 'SET @FieldName = REPLACE(@FieldName, ''' + FORMAT(SQLMigrationSetup_LT."Target invalid Identifier Chr."[Loop_L]) + ''',''_''); ';
+
+      Query_L := Query_L + 'RETURN(@FieldName); ';
+      Query_L := Query_L + 'END;';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CreateGetSourceDataPerCompany_SQL@5079223(SourceServer_P@5079218 : Text;SourceDatabase_P@5079213 : Text) : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      DeleteGetSourceDataPerCompany_SQL;
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'CREATE FUNCTION dbo.GetSourceDataPerCompany(@TableName nvarchar(50)) ';
+      Query_L := Query_L + 'RETURNS int ';
+      Query_L := Query_L + 'AS ';
+      Query_L := Query_L + 'BEGIN ';
+      Query_L := Query_L + 'DECLARE @IsDataPerCompany int; ';
+      Query_L := Query_L + 'SET @TableName = REPLACE(@TableName, ''.'',''_''); ';
+      Query_L := Query_L + 'SET @TableName = REPLACE(@TableName, ''/'',''_''); ';
+      Query_L := Query_L + 'SET @IsDataPerCompany = (select count(*) as thisCount ';
+      Query_L := Query_L + 'where NOT EXISTS(select * from ' + SourceServer_P + '.[' + SourceDatabase_P + '].sys.tables as Tab ';
+      Query_L := Query_L + 'where Tab.[name] = @TableName)); ';
+      Query_L := Query_L + 'RETURN(@IsDataPerCompany); ';
+      Query_L := Query_L + 'END;';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CreateGetTargetDataPerCompany_SQL@5079231() : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      DeleteGetTargetDataPerCompany_SQL;
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'CREATE FUNCTION dbo.GetTargetDataPerCompany(@TableName nvarchar(50)) ';
+      Query_L := Query_L + 'RETURNS int ';
+      Query_L := Query_L + 'AS ';
+      Query_L := Query_L + 'BEGIN ';
+      Query_L := Query_L + 'DECLARE @IsDataPerCompany int; ';
+      Query_L := Query_L + 'SET @TableName = REPLACE(@TableName, ''.'',''_''); ';
+      Query_L := Query_L + 'SET @TableName = REPLACE(@TableName, ''/'',''_''); ';
+      Query_L := Query_L + 'SET @IsDataPerCompany = (select count(*) as thisCount ';
+      Query_L := Query_L + 'where NOT EXISTS(select * from sys.tables as Tab ';
+      Query_L := Query_L + 'where Tab.[Name] = @TableName)); ';
+      Query_L := Query_L + 'RETURN(@IsDataPerCompany); ';
+      Query_L := Query_L + 'END;';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CreateGetSourceSqlTableName_SQL@5079238(SourceCompany_P@5079219 : Text) : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      DeleteGetSourceSqlTableName_SQL;
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'CREATE FUNCTION dbo.GetSourceSqlTableName(@TableName nvarchar(100)) ';
+      Query_L := Query_L + 'RETURNS nvarchar(100) ';
+      Query_L := Query_L + 'AS ';
+      Query_L := Query_L + 'BEGIN ';
+      Query_L := Query_L + 'DECLARE @IsDataPerCompany int; ';
+      Query_L := Query_L + 'DECLARE @TableNameWithComp nvarchar(100); ';
+      Query_L := Query_L + 'SET @IsDataPerCompany = dbo.GetSourceDataPerCompany(@TableName); ';
+      Query_L := Query_L + 'SET @TableName = REPLACE(REPLACE(@TableName, ' + '''.''' + ', ' + '''_''' + '), ' + '''/''' + ', ' + '''_''' + ');';
+      Query_L := Query_L + 'SET @TableNameWithComp = N''' + SourceCompany_P + '$'' + @TableName; ';
+      Query_L := Query_L + 'RETURN( CASE WHEN @IsDataPerCompany = 1 THEN @TableNameWithComp WHEN @IsDataPerCompany = 0 THEN @TableName END); ';
+      Query_L := Query_L + 'END; ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CreateGetTargetSqlTableName_SQL@5079241(TargetCompany_P@5079219 : Text) : Boolean;
+    VAR
+      Query_L@5079206 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+    BEGIN
+      DeleteGetTargetSqlTableName_SQL;
+
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L := 'CREATE FUNCTION dbo.GetTargetSqlTableName(@TableName nvarchar(100)) ';
+      Query_L := Query_L + 'RETURNS nvarchar(100) ';
+      Query_L := Query_L + 'AS ';
+      Query_L := Query_L + 'BEGIN ';
+      Query_L := Query_L + 'DECLARE @IsDataPerCompany int; ';
+      Query_L := Query_L + 'DECLARE @TableNameWithComp nvarchar(100); ';
+      Query_L := Query_L + 'SET @IsDataPerCompany = dbo.GetTargetDataPerCompany(@TableName); ';
+      Query_L := Query_L + 'SET @TableName = REPLACE(REPLACE(@TableName, ' + '''.''' + ', ' + '''_''' + '), ' + '''/''' + ', ' + '''_''' + ');';
+      Query_L := Query_L + 'SET @TableNameWithComp = N''' + TargetCompany_P + '$'' + @TableName; ';
+      Query_L := Query_L + 'RETURN( CASE WHEN @IsDataPerCompany = 1 THEN @TableNameWithComp WHEN @IsDataPerCompany = 0 THEN @TableName END); ';
+      Query_L := Query_L + 'END; ';
+
+      ScriptExecuteNonQuery(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "---TableMapping---"@5079221();
+    BEGIN
+    END;
+
+    PROCEDURE ParameterValidateTargetTableNo@19014820(VAR SQLMigrParameter_PTT@5079203 : TEMPORARY Record 90204);
+    VAR
+      SQLMigrationMgt_LC@5079201 : Codeunit 90201;
+      SourceTable_LT@5079200 : Record 90205;
+      TargetTable_LT@5079202 : Record 90208;
+    BEGIN
+      WITH SQLMigrParameter_PTT DO BEGIN
+        TargetTable_LT.RESET;
+        TargetTable_LT.SETRANGE(ID,"Target Table ID");
+        IF NOT TargetTable_LT.FINDFIRST THEN
+          CLEAR(TargetTable_LT);
+
+        "Target Table Name" := SQLMigrationMgt_LC.ConvertStringSQL(TargetTable_LT.Name);
+        "Target Data per Company" := TargetTable_LT."Data per Company";
+
+        IF "Source Table ID" = 0 THEN BEGIN
+          SourceTable_LT.RESET;
+          SourceTable_LT.SETRANGE(ID,"Target Table ID");
+          IF SourceTable_LT.FINDFIRST THEN BEGIN
+            IF TargetTable_LT.Name = SourceTable_LT.Name THEN BEGIN
+              "Source Table ID" := SourceTable_LT.ID;
+              "Source Table Name" := SQLMigrationMgt_LC.ConvertStringSQL(SourceTable_LT.Name);
+              "Source Data per Company" := SourceTable_LT."Data per Company";
+            END;
+          END;
+          IF "Source Table ID" = 0 THEN BEGIN
+            SourceTable_LT.RESET;
+            SourceTable_LT.SETRANGE(Name,TargetTable_LT.Name);
+            IF SourceTable_LT.FINDFIRST THEN BEGIN
+              "Source Table ID" := SourceTable_LT.ID;
+              "Source Table Name" := SQLMigrationMgt_LC.ConvertStringSQL(SourceTable_LT.Name);
+              "Source Data per Company" := SourceTable_LT."Data per Company";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ParameterValidateSourceTableNo@5079247(VAR SQLMigrParameter_PTT@5079202 : TEMPORARY Record 90204);
+    VAR
+      SQLMigrationMgt_LC@5079201 : Codeunit 90201;
+      SQLMigrationSetup_LT@5079203 : Record 90203;
+      SourceTable_LT@1117300000 : Record 90205;
+      TargetTable_LT@5079200 : Record 90208;
+    BEGIN
+      WITH SQLMigrParameter_PTT DO BEGIN
+        SQLMigrationSetup_LT.GET;
+        SourceTable_LT.RESET;
+        SourceTable_LT.SETRANGE("SQL Source DB",SQLMigrationSetup_LT."Source Server Database");
+        SourceTable_LT.SETRANGE(ID,"Source Table ID");
+        IF NOT SourceTable_LT.FINDFIRST THEN
+          CLEAR(SourceTable_LT);
+
+        "Source Table Name" := SQLMigrationMgt_LC.ConvertStringSQL(SourceTable_LT.Name);
+        "Source Data per Company" := SourceTable_LT."Data per Company";
+
+        IF "Target Table ID" = 0 THEN BEGIN
+          TargetTable_LT.RESET;
+          TargetTable_LT.SETRANGE(ID,"Source Table ID");
+          IF TargetTable_LT.FINDFIRST THEN BEGIN
+            IF TargetTable_LT.Name = SourceTable_LT.Name THEN BEGIN
+              "Target Table ID" := TargetTable_LT.ID;
+              "Target Table Name" := SQLMigrationMgt_LC.ConvertStringSQL(TargetTable_LT.Name);
+              "Target Data per Company":= TargetTable_LT."Data per Company";
+            END;
+          END;
+          IF "Target Table ID" = 0 THEN BEGIN
+            TargetTable_LT.RESET;
+            TargetTable_LT.SETRANGE(Name,SourceTable_LT.Name);
+            IF TargetTable_LT.FINDFIRST THEN BEGIN
+              "Target Table ID" := TargetTable_LT.ID;
+              "Target Table Name" := SQLMigrationMgt_LC.ConvertStringSQL(TargetTable_LT.Name);
+              "Target Data per Company":= TargetTable_LT."Data per Company";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateObjectData@5079234(SourceCompany_P@5079204 : Text;TargetCompany_P@5079203 : Text;ShowDialog_P@5079200 : Boolean);
+    VAR
+      SQLMigrationSetup_LT@5079205 : Record 90203;
+      SourceCompany_LT@5079207 : Record 90206;
+      SourceCompanyLookUp_LT@5079206 : Record 90216;
+      Dia_L@5079201 : Dialog;
+      Text001_L@5079202 : TextConst 'DEU=Objektdaten aktualisieren...\#1#######################;ENU=Update Object Data...\#1#######################';
+    BEGIN
+      IF NOT GUIALLOWED THEN
+        ShowDialog_P := FALSE;
+      IF ShowDialog_P THEN
+        Dia_L.OPEN(Text001_L);
+      SQLMigrationSetup_LT.GET;
+      SQLMigrationSetup_LT.TESTFIELD("Source Server");
+      SQLMigrationSetup_LT.TESTFIELD("Target Server");
+      IF SQLMigrationSetup_LT."Source Server" <> SQLMigrationSetup_LT."Target Server" THEN BEGIN
+        IF ShowDialog_P THEN
+          Dia_L.UPDATE(1,'Check Linked Server');
+        CheckCreateAddLinkServer_SQL(SQLMigrationSetup_LT."Source Server");
+      END;
+      IF ShowDialog_P THEN
+        Dia_L.UPDATE(1,'Database Properties');
+      UpdateDbProperties_SQL(SQLMigrationSetup_LT."SQL Source Server",SQLMigrationSetup_LT."Source Server Database");
+      IF ShowDialog_P THEN
+        Dia_L.UPDATE(1,'Source Companies');
+      UpdateSourceCompanies_SQL(SQLMigrationSetup_LT."SQL Source Server",SQLMigrationSetup_LT."Source Server Database");
+      IF ShowDialog_P THEN
+        Dia_L.UPDATE(1,'Source Tables');
+      UpdateSourceTables_SQL(SQLMigrationSetup_LT."SQL Source Server",
+                                                SQLMigrationSetup_LT."Source Server Database",
+                                                SourceCompany_P);
+      IF ShowDialog_P THEN
+        Dia_L.UPDATE(1,'Source Fields');
+      UpdateSourceFields_SQL(SQLMigrationSetup_LT."SQL Source Server",SQLMigrationSetup_LT."Source Server Database");
+      IF ShowDialog_P THEN
+        Dia_L.UPDATE(1,'Target Tables');
+      UpdateTargetTables_SQL(TargetCompany_P);
+      IF ShowDialog_P THEN
+        Dia_L.UPDATE(1,'Target Fields');
+      UpdateTargetFields_SQL;
+      IF ShowDialog_P THEN
+        Dia_L.UPDATE(1,'Global Dimension per Company');
+      UpdateGlobalDimensionSetup;
+
+      IF NOT SourceCompany_LT.ISEMPTY THEN BEGIN
+        SourceCompany_LT.FINDSET;
+        REPEAT
+          IF NOT SourceCompanyLookUp_LT.GET(SourceCompany_LT."Company Name") THEN BEGIN
+            SourceCompanyLookUp_LT.INIT;
+            SourceCompanyLookUp_LT."Company Name" := SourceCompany_LT."Company Name";
+            SourceCompanyLookUp_LT.INSERT;
+          END;
+        UNTIL SourceCompany_LT.NEXT=0;
+      END;
+
+      IF ShowDialog_P THEN
+        Dia_L.CLOSE;
+    END;
+
+    PROCEDURE TabMap_CreateAllTables@50000(SQLMigrParameter_PTT@5079200 : TEMPORARY Record 90204;SourceDatabase_P@50004 : Text);
+    BEGIN
+      TabMap_CreateTableRange(SQLMigrParameter_PTT,SourceDatabase_P,1,49999);
+      TabMap_CreateTableRange(SQLMigrParameter_PTT,SourceDatabase_P,5005270,5005363);
+      TabMap_CreateTableRange(SQLMigrParameter_PTT,SourceDatabase_P,5079200,5079499);
+      TabMap_CreateTableRange(SQLMigrParameter_PTT,SourceDatabase_P,5138632,5138731);
+      TabMap_CreateTableRange(SQLMigrParameter_PTT,SourceDatabase_P,5232532,5232731);
+      TabMap_CreateTableRange(SQLMigrParameter_PTT,SourceDatabase_P,5401507,5407820);
+    END;
+
+    LOCAL PROCEDURE TabMap_CreateTableRange@5079242(SQLMigrParameter_PTT@5079205 : TEMPORARY Record 90204;SourceDatabase_P@5079200 : Text;FromTableNo@5079203 : Integer;ToTableNo@5079204 : Integer);
+    VAR
+      Object_LT@5079207 : Record 2000000001;
+    BEGIN
+      Object_LT.RESET;
+      Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+      Object_LT.SETRANGE(ID,FromTableNo,ToTableNo);
+      Object_LT.FINDSET;
+      REPEAT
+        SQLMigrParameter_PTT."Target Table ID" := Object_LT.ID;
+        SQLMigrParameter_PTT."Target Table Name" := Object_LT.Name;
+        CreateTableMapping(SourceDatabase_P,SQLMigrParameter_PTT);
+      UNTIL Object_LT.NEXT = 0;
+    END;
+
+    PROCEDURE TabMap_CreateTablesWithFilter@5079243(SQLMigrParameter_PTT@5079200 : TEMPORARY Record 90204;SourceDatabase_P@50004 : Text);
+    VAR
+      TargetTable_LT@5079201 : Record 90208;
+      FilterPage_L@5079202 : FilterPageBuilder;
+      Dialog_L@5079203 : Dialog;
+      LastUpdate_L@5079204 : DateTime;
+      Text001_L@5079205 : TextConst 'DEU=Tabellenmapping errichten...\#1########################;ENU=Create Table Mapping...\#1########################';
+      Text002_L@5079206 : TextConst 'DEU=Wollen Sie %1 Tabellen in das Mapping übernehmen?;ENU=Do you want to transfer %1 tables into the mapping?';
+      Text003_L@5079207 : TextConst 'DEU=Filter zur Errichtung von Tabellenmappings';
+    BEGIN
+      FilterPage_L.ADDTABLE(TargetTable_LT.TABLENAME,90208);
+      FilterPage_L.ADDFIELD(TargetTable_LT.TABLENAME,TargetTable_LT.ID);
+      FilterPage_L.ADDFIELD(TargetTable_LT.TABLENAME,TargetTable_LT.Name);
+      FilterPage_L.ADDFIELD(TargetTable_LT.TABLENAME,TargetTable_LT."Data per Company");
+      FilterPage_L.ADDFIELD(TargetTable_LT.TABLENAME,TargetTable_LT.Modified);
+      FilterPage_L.ADDFIELD(TargetTable_LT.TABLENAME,TargetTable_LT."Object Date");
+      FilterPage_L.ADDFIELD(TargetTable_LT.TABLENAME,TargetTable_LT."Version List");
+      FilterPage_L.ADDFIELD(TargetTable_LT.TABLENAME,TargetTable_LT."Insertion Timestamp");
+      FilterPage_L.PAGECAPTION(Text003_L);
+
+      IF NOT FilterPage_L.RUNMODAL THEN
+        EXIT;
+
+      TargetTable_LT.SETVIEW(FilterPage_L.GETVIEW(TargetTable_LT.TABLENAME));
+
+      IF TargetTable_LT.FINDSET THEN BEGIN
+        IF NOT CONFIRM(Text002_L,TRUE,TargetTable_LT.COUNT) THEN
+          EXIT;
+        LastUpdate_L := CURRENTDATETIME;
+        Dialog_L.OPEN(Text001_L);
+        REPEAT
+          IF (CURRENTDATETIME - LastUpdate_L) > 200 THEN BEGIN
+            Dialog_L.UPDATE(1,FORMAT(TargetTable_LT.ID) + ' ' + TargetTable_LT.Name);
+            LastUpdate_L := CURRENTDATETIME;
+          END;
+          IF TargetTable_LT.ID < 2000000000 THEN BEGIN
+            SQLMigrParameter_PTT."Target Table ID" := TargetTable_LT.ID;
+            SQLMigrParameter_PTT."Target Table Name" := TargetTable_LT.Name;
+            SQLMigrParameter_PTT."Target Data per Company" := TargetTable_LT."Data per Company";
+            SQLMigrParameter_PTT."Source Table ID" := 0;
+            SQLMigrParameter_PTT."Source Table Name" := '';
+            SQLMigrParameter_PTT."Source Data per Company" := FALSE;
+            ParameterValidateTargetTableNo(SQLMigrParameter_PTT);
+            CreateTableMapping(SourceDatabase_P,SQLMigrParameter_PTT);
+          END;
+        UNTIL TargetTable_LT.NEXT = 0;
+        Dialog_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE CreateTableMapping@5079224(SourceDatabase_P@5079206 : Text;SQLMigrParameter_PTT@5079207 : TEMPORARY Record 90204);
+    VAR
+      TableMapping_LT@5079200 : Record 90201;
+    BEGIN
+      IF NOT TableMapping_LT.GET(SQLMigrParameter_PTT."Target Company",SQLMigrParameter_PTT."Target Table ID",0) THEN BEGIN
+        TableMapping_LT.INIT;
+        TableMapping_LT."Source Server Database" := SourceDatabase_P;
+
+        TableMapping_LT.VALIDATE("Target Company",SQLMigrParameter_PTT."Target Company");
+        TableMapping_LT."Target Table No." := SQLMigrParameter_PTT."Target Table ID";
+        TableMapping_LT."Part No." := 0;
+        TableMapping_LT."Target Table Name" := ConvertStringSQL(SQLMigrParameter_PTT."Target Table Name");
+
+        TableMapping_LT.VALIDATE("Source Company",SQLMigrParameter_PTT."Source Company");
+        TableMapping_LT."Source Table No." := SQLMigrParameter_PTT."Source Table ID";
+        TableMapping_LT."Source Table Name" := ConvertStringSQL(SQLMigrParameter_PTT."Source Table Name");
+
+        TableMapping_LT."Master Data Table" := SQLMigrParameter_PTT."Master Data Table";
+        TableMapping_LT."Entry Table" := SQLMigrParameter_PTT."Entry Table";
+        TableMapping_LT."Operative Table" := SQLMigrParameter_PTT."Operative Table";
+        TableMapping_LT."Use Field Mapping" := SQLMigrParameter_PTT."Use Field Mapping";
+        TableMapping_LT."Create Script" := SQLMigrParameter_PTT."Create Script";
+
+        TableMapping_LT."Source Data per Company" := SQLMigrParameter_PTT."Source Data per Company";
+        TableMapping_LT."Target Data per Company" := SQLMigrParameter_PTT."Target Data per Company";
+
+        TableMapping_LT."Container Code" := SQLMigrParameter_PTT."Container Code";
+
+        TableMapping_LT.INSERT(TRUE);
+
+      END;
+    END;
+
+    PROCEDURE ShowUnusedSourceTables@5079256();
+    VAR
+      Dia_L@5079200 : Dialog;
+      Text001_L@5079201 : TextConst 'DEU=Aktualisiere ungenutzte Quell-Tabellen...;ENU=Update unused tables...';
+    BEGIN
+      IF GUIALLOWED THEN
+        Dia_L.OPEN(Text001_L);
+      UpdateUnusedSourceTables_SQL;
+      IF GUIALLOWED THEN
+        Dia_L.CLOSE;
+      PAGE.RUN(90209);
+    END;
+
+    PROCEDURE UpdateFieldMappingCheck@5079213();
+    VAR
+      TableMapping_LT@5079200 : Record 90201;
+      FilterPage_L@5079201 : FilterPageBuilder;
+      Text001_L@5079202 : TextConst 'DEU=Filter zur Prüfung der Feldmappings';
+    BEGIN
+      FilterPage_L.ADDTABLE(TableMapping_LT.TABLENAME,90201);
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Target Company");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Target Table No.");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Source Company");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Source Table No.");
+      FilterPage_L.PAGECAPTION(Text001_L);
+
+      IF NOT FilterPage_L.RUNMODAL THEN
+        EXIT;
+
+      TableMapping_LT.SETVIEW(FilterPage_L.GETVIEW(TableMapping_LT.TABLENAME));
+      UpdateFieldMappingCheckForTableMapping(TableMapping_LT);
+    END;
+
+    PROCEDURE UpdateFieldMappingCheckForTableMapping@5079208(VAR TableMapping_PT@5079200 : Record 90201);
+    VAR
+      Dia_L@5079201 : Dialog;
+      Text001_L@5079202 : TextConst 'DEU=Feldmapping prüfen...\#1########################;ENU=Check Field Mapping...\#1########################';
+    BEGIN
+      IF TableMapping_PT.ISEMPTY THEN
+        EXIT;
+      IF GUIALLOWED THEN
+        Dia_L.OPEN(Text001_L);
+      TableMapping_PT.FINDSET(TRUE);
+      REPEAT
+        IF GUIALLOWED THEN
+          Dia_L.UPDATE(1,FORMAT(TableMapping_PT."Target Table No.")  + ' - ' + TableMapping_PT."Target Table Name");
+        CheckFieldMappings(TableMapping_PT);
+        TableMapping_PT.MODIFY;
+      UNTIL TableMapping_PT.NEXT=0;
+      IF GUIALLOWED THEN
+        Dia_L.CLOSE;
+    END;
+
+    PROCEDURE SetFieldMappingType@5079253();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Filter zur Aktualisierung der Feldmapping-Art';
+      TableMapping_LT@5079202 : Record 90201;
+      FilterPage_L@5079201 : FilterPageBuilder;
+    BEGIN
+      FilterPage_L.ADDTABLE(TableMapping_LT.TABLENAME,90201);
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Target Company");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Target Table No.");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Source Company");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Source Table No.");
+      FilterPage_L.PAGECAPTION(Text001_L);
+
+      IF NOT FilterPage_L.RUNMODAL THEN
+        EXIT;
+
+      TableMapping_LT.SETVIEW(FilterPage_L.GETVIEW(TableMapping_LT.TABLENAME));
+      SetFieldMappingTypeForTableMapping(TableMapping_LT);
+    END;
+
+    PROCEDURE SetFieldMappingTypeForTableMapping@5079252(VAR TableMapping_PT@5079200 : Record 90201);
+    VAR
+      FieldMapping_LT@5079205 : Record 90200;
+      Dia_L@5079201 : Dialog;
+      Text001_L@5079202 : TextConst 'DEU=Feldmapping-Art ändern...\#1########################;ENU=Change Field Mapping Type...\#1########################';
+      SQLMigrsetFieldMapType_LTT@5079203 : TEMPORARY Record 90210;
+    BEGIN
+      IF TableMapping_PT.ISEMPTY THEN
+        EXIT;
+
+      SQLMigrsetFieldMapType_LTT.INIT;
+      SQLMigrsetFieldMapType_LTT.Key := 'DEFAULT';
+      SQLMigrsetFieldMapType_LTT."F. Map. Type Source missing" := SQLMigrsetFieldMapType_LTT."F. Map. Type Source missing"::Initialize;
+      SQLMigrsetFieldMapType_LTT."F. Map. Type Target missing" := SQLMigrsetFieldMapType_LTT."F. Map. Type Target missing"::Skip;
+      SQLMigrsetFieldMapType_LTT."F. Map. Type Name not ident." := SQLMigrsetFieldMapType_LTT."F. Map. Type Name not ident."::Migrate;
+      SQLMigrsetFieldMapType_LTT.INSERT;
+
+      // SQLMigrsetFieldMapType_LP.SETRECORD(SQLMigrsetFieldMapType_LTT);
+      // IF SQLMigrsetFieldMapType_LP.RUNMODAL = ACTION::Yes THEN
+      //  SQLMigrsetFieldMapType_LP.GETRECORD(SQLMigrsetFieldMapType_LTT)
+      // ELSE
+      //  EXIT;
+
+      IF PAGE.RUNMODAL(PAGE::"SQL Migr. set Field Map. Type",SQLMigrsetFieldMapType_LTT) <> ACTION::LookupOK THEN
+        EXIT;
+
+      IF GUIALLOWED THEN
+        Dia_L.OPEN(Text001_L);
+      TableMapping_PT.FINDSET;
+      REPEAT
+        IF GUIALLOWED THEN
+          Dia_L.UPDATE(1,FORMAT(TableMapping_PT."Target Table No.")  + ' - ' + TableMapping_PT."Target Table Name");
+        FieldMapping_LT.RESET;
+        FieldMapping_LT.SETRANGE("Target Company",TableMapping_PT."Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.",TableMapping_PT."Target Table No.");
+        IF FieldMapping_LT.FINDSET(TRUE) THEN REPEAT
+          IF (FieldMapping_LT."Source Field Name" <> '') AND (FieldMapping_LT."Target Field Name" <> '') THEN BEGIN
+            IF (FieldMapping_LT."Source Field Name" <> FieldMapping_LT."Target Field Name") AND
+               (FieldMapping_LT."Field Mapping Type" <> SQLMigrsetFieldMapType_LTT."F. Map. Type Name not ident.") THEN BEGIN
+              FieldMapping_LT."Field Mapping Type" := SQLMigrsetFieldMapType_LTT."F. Map. Type Name not ident.";
+              FieldMapping_LT.MODIFY;
+            END;
+          END ELSE BEGIN
+            IF (FieldMapping_LT."Source Field Name" = '') AND
+              (FieldMapping_LT."Field Mapping Type" <> SQLMigrsetFieldMapType_LTT."F. Map. Type Source missing") THEN BEGIN
+              FieldMapping_LT."Field Mapping Type" := SQLMigrsetFieldMapType_LTT."F. Map. Type Source missing";
+              FieldMapping_LT.MODIFY;
+            END;
+            IF (FieldMapping_LT."Target Field Name" = '') AND
+                (FieldMapping_LT."Field Mapping Type" <> SQLMigrsetFieldMapType_LTT."F. Map. Type Target missing") THEN BEGIN
+              FieldMapping_LT."Field Mapping Type" := SQLMigrsetFieldMapType_LTT."F. Map. Type Target missing";
+              FieldMapping_LT.MODIFY;
+            END;
+          END;
+        UNTIL FieldMapping_LT.NEXT=0;
+      UNTIL TableMapping_PT.NEXT=0;
+      IF GUIALLOWED THEN
+        Dia_L.CLOSE;
+    END;
+
+    PROCEDURE SetMigrationType@5079258(VAR TableMapping_PT@5079200 : Record 90201);
+    VAR
+      OptionString_L@5079201 : Text;
+      OptionNo_L@5079202 : Integer;
+      Text001_L@5079203 : TextConst 'DEU=Wählen Sie die neue Mapping Art für die markierten Tabellen Mappings:;ENU=Select the new mapping type for the selected tables Mappings:';
+    BEGIN
+      IF TableMapping_PT.ISEMPTY THEN
+        EXIT;
+
+      OptionString_L :=
+        FORMAT(TableMapping_PT."Mapping Type"::Manual) + ',' +
+        FORMAT(TableMapping_PT."Mapping Type"::"No Migration") + ',' +
+        FORMAT(TableMapping_PT."Mapping Type"::"SQL-Script") + ',' +
+        FORMAT(TableMapping_PT."Mapping Type"::SSIS);
+
+      OptionNo_L := STRMENU(OptionString_L,3,Text001_L);
+
+      TableMapping_PT.MODIFYALL("Mapping Type",OptionNo_L - 1,TRUE);
+    END;
+
+    PROCEDURE CopyMappingToTargetCompany@5079200();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Wählen Sie den Filter für die Kopierfunktion...;ENU=Select the filter for the copy function ...';
+      FromTableMapping_LT@5079201 : Record 90201;
+      ToTableMapping_LT@5079211 : Record 90201;
+      FromCompany_LT@5079203 : Record 2000000006;
+      ToCompany_LT@5079204 : Record 2000000006;
+      NewSourceCompany_LT@5079216 : Record 90216;
+      FromFieldMapping_LT@5079212 : Record 90200;
+      ToFieldMapping_LT@5079213 : Record 90200;
+      FilterPage_L@5079202 : FilterPageBuilder;
+      Text002_L@5079205 : TextConst 'DEU=Von Ziel-;ENU=From Target-';
+      Text003_L@5079206 : TextConst 'DEU=Nach Ziel-;ENU=To Target-';
+      Text004_L@5079207 : TextConst 'DEU=Wollen Sie %1 Tabellen Mapping inkl. Feld Mapping vom Ziel-Mandanten %2 nach Ziel-Mandant %3 kopieren?;ENU=Do you want to copy %1 table mappings including field mapping from target company %2 to target company %3?';
+      FromMappingCount_L@5079208 : Integer;
+      Text005_L@5079209 : TextConst 'DEU=Keine Mappings im Filter.;ENU=No mappings in the filter.';
+      Text006_L@5079210 : TextConst 'DEU=Wählen Sie unterschiedliche Mandanten für die Kopierfunktion.;ENU=Choose different clients for the copy function.';
+      Dia_L@5079214 : Dialog;
+      Text007_L@5079215 : TextConst 'DEU=Mappings werden kopiert...                       .\#1##########################;ENU=Mappings are copied...                         .\ # 1 ##########################';
+      Text008_L@5079217 : TextConst 'DEU="Neuer ";ENU="New "';
+    BEGIN
+      FilterPage_L.ADDTABLE(Text002_L + FromCompany_LT.TABLECAPTION,2000000006);
+      FilterPage_L.ADDFIELD(Text002_L + FromCompany_LT.TABLECAPTION,FromCompany_LT.Name);
+      FilterPage_L.ADDTABLE(Text003_L + ToCompany_LT.TABLECAPTION,2000000006);
+      FilterPage_L.ADDFIELD(Text003_L + ToCompany_LT.TABLECAPTION,ToCompany_LT.Name);
+      FilterPage_L.ADDTABLE(Text008_L + NewSourceCompany_LT.TABLECAPTION,90216);
+      FilterPage_L.ADDFIELD(Text008_L + NewSourceCompany_LT.TABLECAPTION,NewSourceCompany_LT."Company Name");
+      FilterPage_L.ADDTABLE(FromTableMapping_LT.TABLECAPTION,90201);
+      FilterPage_L.ADDFIELD(FromTableMapping_LT.TABLECAPTION,FromTableMapping_LT."Target Table No.");
+      FilterPage_L.ADDFIELD(FromTableMapping_LT.TABLECAPTION,FromTableMapping_LT."Source Table No.");
+      FilterPage_L.ADDFIELD(FromTableMapping_LT.TABLECAPTION,FromTableMapping_LT."Source Company");
+      FilterPage_L.PAGECAPTION(Text001_L);
+
+      IF NOT FilterPage_L.RUNMODAL THEN
+        EXIT;
+
+      FromTableMapping_LT.SETVIEW(FilterPage_L.GETVIEW(FromTableMapping_LT.TABLECAPTION));
+      FromMappingCount_L := FromTableMapping_LT.COUNT;
+      IF FromMappingCount_L = 0 THEN
+        ERROR(Text005_L);
+      FromCompany_LT.SETVIEW(FilterPage_L.GETVIEW(Text002_L + FromCompany_LT.TABLECAPTION));
+      ToCompany_LT.SETVIEW(FilterPage_L.GETVIEW(Text003_L + ToCompany_LT.TABLECAPTION));
+      FromCompany_LT.FINDFIRST;
+      ToCompany_LT.FINDFIRST;
+      NewSourceCompany_LT.SETVIEW(FilterPage_L.GETVIEW(Text008_L + NewSourceCompany_LT.TABLECAPTION));
+      NewSourceCompany_LT.FINDFIRST;
+
+      IF ToCompany_LT.Name = FromCompany_LT.Name THEN
+        ERROR(Text006_L);
+
+      IF NOT CONFIRM(Text004_L,TRUE,FromMappingCount_L,FromCompany_LT.Name,ToCompany_LT.Name) THEN
+        EXIT;
+      Dia_L.OPEN(Text007_L);
+      FromTableMapping_LT.FINDSET;
+      REPEAT
+        Dia_L.UPDATE(1,FORMAT(FromTableMapping_LT."Target Table No.") + ' - ' + FromTableMapping_LT."Target Table Name");
+        IF FromTableMapping_LT."Target Data per Company" THEN BEGIN
+          IF NOT ToTableMapping_LT.GET(ToCompany_LT.Name,FromTableMapping_LT."Target Table No.",FromTableMapping_LT."Part No.") THEN BEGIN
+            ToTableMapping_LT.INIT;
+            ToTableMapping_LT := FromTableMapping_LT;
+            ToTableMapping_LT.VALIDATE("Target Company",ToCompany_LT.Name);
+            ToTableMapping_LT.VALIDATE("Source Company",NewSourceCompany_LT."Company Name");
+            ToTableMapping_LT."Target Tbl. Deleted Start" := 0DT;
+            ToTableMapping_LT."Target Tbl. Deleted End" := 0DT;
+            ToTableMapping_LT."Target Tbl. Migration Start" := 0DT;
+            ToTableMapping_LT."Target Tbl. Migration End" := 0DT;
+            ToTableMapping_LT."Field Mapping Check" := 0;
+            ToTableMapping_LT."Mapping Error Text" := '';
+            ToTableMapping_LT."Migration Error" := FALSE;
+            ToTableMapping_LT."Error Area" := '';
+            ToTableMapping_LT."Error Message" := '';
+            ToTableMapping_LT."Migration Status" := 0;
+            ToTableMapping_LT.INSERT;
+            IF FromTableMapping_LT."Part No." = 0 THEN BEGIN
+              FromFieldMapping_LT.RESET;
+              FromFieldMapping_LT.SETRANGE("Target Company",FromTableMapping_LT."Target Company");
+              FromFieldMapping_LT.SETRANGE("Target Table No.",FromTableMapping_LT."Target Table No.");
+              IF NOT FromFieldMapping_LT.ISEMPTY THEN BEGIN
+                FromFieldMapping_LT.FINDSET;
+                REPEAT
+                  ToFieldMapping_LT.INIT;
+                  ToFieldMapping_LT := FromFieldMapping_LT;
+                  ToFieldMapping_LT."Target Company" := ToCompany_LT.Name;
+                  ToFieldMapping_LT."Source Company" := NewSourceCompany_LT."Company Name";
+                  ToFieldMapping_LT.INSERT(TRUE);
+                UNTIL FromFieldMapping_LT.NEXT=0;
+              END;
+            END;
+          END;
+        END;
+      UNTIL FromTableMapping_LT.NEXT=0;
+      Dia_L.CLOSE;
+    END;
+
+    PROCEDURE TableMappingCreatePart@5079268(TableMapping_PT@5079200 : Record 90201);
+    VAR
+      Text001_L@5079201 : TextConst 'DEU=Tabellenmapping %1 %2 für Teildatenübernahme kopieren?;ENU=Copy table mapping %1 %2 for partial data migration?';
+      LastTableMapping_LT@5079202 : Record 90201;
+      NewTableMapping_LT@5079203 : Record 90201;
+    BEGIN
+      IF NOT CONFIRM(Text001_L,TRUE,TableMapping_PT."Target Table No.",TableMapping_PT."Target Table Name") THEN
+        EXIT;
+
+      LastTableMapping_LT.SETRANGE("Target Company",TableMapping_PT."Target Company");
+      LastTableMapping_LT.SETRANGE("Target Table No.",TableMapping_PT."Target Table No.");
+      LastTableMapping_LT.FINDLAST;
+
+      NewTableMapping_LT.INIT;
+      NewTableMapping_LT := TableMapping_PT;
+      NewTableMapping_LT."Part No." := LastTableMapping_LT."Part No." + 1;
+      NewTableMapping_LT."Keep Target Table" := TRUE;
+      NewTableMapping_LT."Migration Error" := FALSE;
+      NewTableMapping_LT."Error Area" := '';
+      NewTableMapping_LT."Error Message" := '';
+      NewTableMapping_LT."Migration Status" := NewTableMapping_LT."Migration Status"::" ";
+      NewTableMapping_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE DeleteFieldsForTableMapping@5079269(TableMapping_PT@5079200 : Record 90201);
+    VAR
+      SourceTableField_LT@5079201 : Record 90202;
+      TargetTableField_LT@5079202 : Record 90207;
+      Text001_L@5079203 : TextConst 'DEU=Wollen Sie die Quell- und Zielfelder für Tabelle %1 - %2 löschen?;ENU=Do you want to delete the source and target fields for table %1 -%2?';
+    BEGIN
+      IF NOT CONFIRM(Text001_L,TRUE,TableMapping_PT."Target Table No.",TableMapping_PT."Target Table Name") THEN
+        EXIT;
+      SourceTableField_LT.SETRANGE("SQL Source DB",TableMapping_PT."Source Server Database");
+      SourceTableField_LT.SETRANGE("Table No.",TableMapping_PT."Source Table No.");
+      IF NOT SourceTableField_LT.ISEMPTY THEN
+        SourceTableField_LT.DELETEALL;
+
+      TargetTableField_LT.SETRANGE("Table No.",TableMapping_PT."Target Table No.");
+      IF NOT TargetTableField_LT.ISEMPTY THEN
+        TargetTableField_LT.DELETEALL;
+    END;
+
+    PROCEDURE "---FieldMapping---"@5079233();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckFieldMappings@5079255(VAR TableMapping_PT@5079200 : Record 90201);
+    VAR
+      SQLMigrationSetup_LT@5079202 : Record 90203;
+      FieldMapping_LT@5079201 : Record 90200;
+      SourceTableField_LT@5079203 : Record 90202;
+      TargetTableField_LT@5079204 : Record 90207;
+      Text001_L@5079205 : TextConst 'DEU=Quell-Feld "%1" existiert nicht;ENU=Source field "%1" does not exist';
+      Text002_L@5079206 : TextConst 'DEU=Ziel-Feld "%1" existiert nicht;ENU=Target field "%1" does not exist';
+    BEGIN
+      WITH TableMapping_PT DO BEGIN
+        "Use Field Mapping" := FALSE;
+        "Field Mapping Check" := "Field Mapping Check"::" ";
+        "Mapping Error Text" := '';
+
+        IF "Source Table No." = 0 THEN
+          EXIT;
+        "Use Field Mapping" := TRUE;
+
+        FieldMapping_LT.SETRANGE("Target Company","Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.","Target Table No.");
+        IF FieldMapping_LT.ISEMPTY THEN BEGIN
+          SQLMigrationSetup_LT.GET;
+          UpdateFieldMappingForTableMapping(TableMapping_PT,SQLMigrationSetup_LT."Source Server Database");
+        END;
+
+        FieldMapping_LT.RESET;
+        FieldMapping_LT.SETRANGE("Target Company","Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.","Target Table No.");
+        FieldMapping_LT.SETRANGE("Field Mapping Type",FieldMapping_LT."Field Mapping Type"::Check);
+        IF NOT FieldMapping_LT.ISEMPTY THEN BEGIN
+          "Field Mapping Check" := "Field Mapping Check"::"To Check";
+          "Mapping Error Text" := COPYSTR(FieldMapping_LT.FIELDCAPTION(FieldMapping_LT."Field Mapping Type"),1,MAXSTRLEN("Mapping Error Text"));
+          EXIT;
+        END;
+
+        FieldMapping_LT.RESET;
+        FieldMapping_LT.SETRANGE("Target Company","Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.","Target Table No.");
+        FieldMapping_LT.SETRANGE("Field Mapping Type",FieldMapping_LT."Field Mapping Type"::Expression);
+        FieldMapping_LT.SETRANGE("T-SQL Expression",'');
+        IF NOT FieldMapping_LT.ISEMPTY THEN BEGIN
+          "Field Mapping Check" := "Field Mapping Check"::"To Check";
+          "Mapping Error Text" := COPYSTR(FieldMapping_LT.FIELDCAPTION(FieldMapping_LT."T-SQL Expression"),1,MAXSTRLEN("Mapping Error Text"));
+          EXIT;
+        END;
+
+        FieldMapping_LT.RESET;
+        FieldMapping_LT.SETRANGE("Target Company","Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.","Target Table No.");
+        FieldMapping_LT.SETRANGE("Field Mapping Type",FieldMapping_LT."Field Mapping Type"::Datamapping);
+        FieldMapping_LT.SETRANGE("Data Mapping Code",'');
+        IF NOT FieldMapping_LT.ISEMPTY THEN BEGIN
+          "Field Mapping Check" := "Field Mapping Check"::"To Check";
+          "Mapping Error Text" := COPYSTR(FieldMapping_LT.FIELDCAPTION(FieldMapping_LT."Data Mapping Code"),1,MAXSTRLEN("Mapping Error Text"));
+          EXIT;
+        END;
+
+        FieldMapping_LT.RESET;
+        FieldMapping_LT.SETRANGE("Target Company","Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.","Target Table No.");
+        IF NOT FieldMapping_LT.ISEMPTY THEN BEGIN
+          FieldMapping_LT.FINDSET;
+          REPEAT
+            IF FieldMapping_LT."Source Field Name" <> '' THEN BEGIN
+              SourceTableField_LT.RESET;
+              SourceTableField_LT.SETCURRENTKEY("Table No.",Name);
+              SourceTableField_LT.SETRANGE("SQL Source DB",TableMapping_PT."Source Server Database");
+              SourceTableField_LT.SETRANGE("Table No.",TableMapping_PT."Source Table No.");
+              SourceTableField_LT.SETRANGE(Name,FieldMapping_LT."Source Field Name");
+              IF SourceTableField_LT.ISEMPTY THEN BEGIN
+                "Field Mapping Check" := "Field Mapping Check"::"To Check";
+                "Mapping Error Text" := COPYSTR(STRSUBSTNO(Text001_L,FieldMapping_LT."Source Field Name"),1,MAXSTRLEN("Mapping Error Text"));
+                EXIT;
+              END;
+            END;
+            IF FieldMapping_LT."Target Field Name" <> '' THEN BEGIN
+              TargetTableField_LT.RESET;
+              TargetTableField_LT.SETCURRENTKEY(Name);
+              TargetTableField_LT.SETRANGE("Table No.",TableMapping_PT."Target Table No.");
+              TargetTableField_LT.SETRANGE(Name,FieldMapping_LT."Target Field Name");
+              IF TargetTableField_LT.ISEMPTY THEN BEGIN
+                "Field Mapping Check" := "Field Mapping Check"::"To Check";
+                "Mapping Error Text" := COPYSTR(STRSUBSTNO(Text002_L,FieldMapping_LT."Target Field Name"),1,MAXSTRLEN("Mapping Error Text"));
+                EXIT;
+              END;
+            END;
+          UNTIL FieldMapping_LT.NEXT=0;
+        END;
+
+        IF "Mapping Error Text" = '' THEN
+          "Field Mapping Check" := "Field Mapping Check"::Checked
+        ELSE
+          "Field Mapping Check" := "Field Mapping Check"::"To Check";
+      END;
+    END;
+
+    PROCEDURE CheckSetFieldMappingType@5079235(VAR FieldMapping_PT@5079200 : Record 90200;ShowError_P@5079201 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Geben Sie ein Quellfeld an.';
+      Text002_L@5079203 : TextConst 'DEU=Geben Sie ein Zielfeld an.';
+    BEGIN
+      WITH FieldMapping_PT DO BEGIN
+        IF ("Source Field Name" = '') AND ("Target Field Name" = '') THEN BEGIN
+          "Field Mapping Type" := "Field Mapping Type"::Check;
+          EXIT(FALSE);
+        END;
+
+        IF ("Source Field Name" = '') AND
+           ("Field Mapping Type" IN ["Field Mapping Type"::Migrate,"Field Mapping Type"::Skip,"Field Mapping Type"::Datamapping]) THEN BEGIN
+          IF NOT ShowError_P THEN BEGIN
+            "Field Mapping Type" := "Field Mapping Type"::Check;
+            EXIT(FALSE);
+          END ELSE
+            ERROR(Text001_L);
+        END;
+
+        IF ("Target Field Name" = '') AND
+           ("Field Mapping Type" IN ["Field Mapping Type"::Migrate,
+                                     "Field Mapping Type"::Initialize,
+                                     "Field Mapping Type"::Expression,
+                                     "Field Mapping Type"::Datamapping]) THEN BEGIN
+          IF NOT ShowError_P THEN BEGIN
+            "Field Mapping Type" := "Field Mapping Type"::Check;
+            EXIT(FALSE);
+          END ELSE
+            ERROR(Text002_L);
+        END;
+
+        IF ("Target Field Name" = "Source Field Name") AND
+           CheckFieldTypeAndLength(FieldMapping_PT) THEN BEGIN
+          IF ("Field Mapping Type" <> "Field Mapping Type"::Skip) AND
+             ("Field Mapping Type" <> "Field Mapping Type"::Expression) AND
+             ("Field Mapping Type" <> "Field Mapping Type"::Datamapping) THEN
+            "Field Mapping Type" := "Field Mapping Type"::Migrate;
+        END;
+
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CheckFieldTypeAndLength@5079239(VAR FieldMapping_PT@5079200 : Record 90200) TypeAndLengthOk_R : Boolean;
+    BEGIN
+      WITH FieldMapping_PT DO BEGIN
+        TypeAndLengthOk_R := "Source Max. Length" <= "Target Max. Length";
+        IF TypeAndLengthOk_R THEN BEGIN
+          IF NOT ((STRPOS("Source System Type Name",'varchar') > 0) AND
+                  (STRPOS("Target System Type Name",'varchar') > 0)) THEN
+          TypeAndLengthOk_R := "Source System Type Name" = "Target System Type Name";
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateFieldMapping@5079237();
+    VAR
+      SQLMigrationSetup_LT@5079209 : Record 90203;
+      TableMapping_LT@5079201 : Record 90201;
+      Dialog_L@5079202 : Dialog;
+      LastUpdate_L@5079203 : DateTime;
+      Text001_L@5079204 : TextConst 'DEU=Feldnmapping aktualisieren...\#1########################;ENU=Update Field Mapping...\#1########################';
+      FilterPage_L@5079207 : FilterPageBuilder;
+      Text002_L@5079200 : TextConst 'DEU=Filter zur Aktualisierung der Feldmappings';
+    BEGIN
+      FilterPage_L.ADDTABLE(TableMapping_LT.TABLENAME,90201);
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Target Company");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Target Table No.");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Source Company");
+      FilterPage_L.ADDFIELD(TableMapping_LT.TABLENAME,TableMapping_LT."Source Table No.");
+      FilterPage_L.PAGECAPTION(Text002_L);
+
+      IF NOT FilterPage_L.RUNMODAL THEN
+        EXIT;
+
+      TableMapping_LT.SETVIEW(FilterPage_L.GETVIEW(TableMapping_LT.TABLENAME));
+      IF TableMapping_LT.FINDSET THEN BEGIN
+        LastUpdate_L := CURRENTDATETIME;
+        Dialog_L.OPEN(Text001_L);
+        SQLMigrationSetup_LT.GET;
+        REPEAT
+          IF (CURRENTDATETIME - LastUpdate_L) > 200 THEN BEGIN
+            Dialog_L.UPDATE(1,FORMAT(TableMapping_LT."Target Table No.") + ' ' + TableMapping_LT."Target Table Name");
+            LastUpdate_L := CURRENTDATETIME;
+          END;
+          UpdateFieldMappingForTableMapping(TableMapping_LT,SQLMigrationSetup_LT."Source Server Database");
+        UNTIL TableMapping_LT.NEXT=0;
+        Dialog_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE UpdateFieldMappingForTableMapping@5079260(TableMapping_PT@5079200 : Record 90201;SourceServerDatabase_P@5079206 : Text);
+    VAR
+      TableMapping_LT@5079201 : Record 90201;
+      FieldMapping_LT@5079204 : Record 90200;
+      TargetTableField_LT@5079203 : Record 90207;
+      SourceTableField_LT@5079202 : Record 90202;
+      LineNo_L@5079205 : Integer;
+    BEGIN
+      TableMapping_LT := TableMapping_PT;
+      IF (TableMapping_LT."Target Table No." = 0) OR (TableMapping_LT."Source Table No." = 0) THEN
+        EXIT;
+
+      FieldMapping_LT.RESET;
+      FieldMapping_LT.SETRANGE("Target Company",TableMapping_LT."Target Company");
+      FieldMapping_LT.SETRANGE("Target Table No.",TableMapping_LT."Target Table No.");
+      IF NOT FieldMapping_LT.ISEMPTY THEN BEGIN
+        FieldMapping_LT.FINDLAST;
+        LineNo_L := FieldMapping_LT."Line No.";
+      END ELSE
+        LineNo_L := 0;
+
+      TargetTableField_LT.RESET;
+      TargetTableField_LT.SETRANGE("Table No.",TableMapping_LT."Target Table No.");
+      IF TargetTableField_LT.FINDSET THEN REPEAT
+        FieldMapping_LT.RESET;
+        FieldMapping_LT.SETRANGE("Target Company",TableMapping_LT."Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.",TableMapping_LT."Target Table No.");
+        FieldMapping_LT.SETRANGE("Source Company",TableMapping_LT."Source Company");
+        FieldMapping_LT.SETRANGE("Source Table No.",TableMapping_LT."Source Table No.");
+        FieldMapping_LT.SETRANGE("Target Field Name",TargetTableField_LT.Name);
+        IF FieldMapping_LT.ISEMPTY THEN BEGIN
+          LineNo_L += 10000;
+          FieldMapping_LT.RESET;
+          FieldMapping_LT.INIT;
+          FieldMapping_LT."Target Company" := TableMapping_LT."Target Company";
+          FieldMapping_LT."Target Table No." := TableMapping_LT."Target Table No.";
+          FieldMapping_LT."Line No." := LineNo_L;
+          FieldMapping_LT."Source Company" := TableMapping_LT."Source Company";
+          FieldMapping_LT."Source Table No." := TableMapping_LT."Source Table No.";
+          FieldMapping_LT.VALIDATE("Target Field Name",TargetTableField_LT.Name);
+
+          SourceTableField_LT.RESET;
+          SourceTableField_LT.SETCURRENTKEY("Table No.","Search Name");
+          SourceTableField_LT.SETRANGE("SQL Source DB",SourceServerDatabase_P);
+          SourceTableField_LT.SETRANGE("Table No.",TableMapping_LT."Source Table No.");
+          SourceTableField_LT.SETRANGE("Search Name",TargetTableField_LT.Name);
+          IF NOT SourceTableField_LT.ISEMPTY THEN BEGIN
+            SourceTableField_LT.FINDFIRST;
+            FieldMapping_LT.VALIDATE("Source Field Name",SourceTableField_LT.Name);
+          END;
+
+          FieldMapping_LT.INSERT(TRUE);
+        END;
+      UNTIL TargetTableField_LT.NEXT=0;
+
+      SourceTableField_LT.RESET;
+      SourceTableField_LT.SETRANGE("SQL Source DB",SourceServerDatabase_P);
+      SourceTableField_LT.SETRANGE("Table No.",TableMapping_LT."Source Table No.");
+      IF SourceTableField_LT.FINDSET THEN REPEAT
+        FieldMapping_LT.RESET;
+        FieldMapping_LT.SETRANGE("Target Company",TableMapping_LT."Target Company");
+        FieldMapping_LT.SETRANGE("Target Table No.",TableMapping_LT."Target Table No.");
+        FieldMapping_LT.SETRANGE("Source Company",TableMapping_LT."Source Company");
+        FieldMapping_LT.SETRANGE("Source Table No.",TableMapping_LT."Source Table No.");
+        FieldMapping_LT.SETRANGE("Source Field Name",SourceTableField_LT.Name);
+        IF FieldMapping_LT.ISEMPTY THEN BEGIN
+          LineNo_L += 10000;
+          FieldMapping_LT.RESET;
+          FieldMapping_LT.INIT;
+          FieldMapping_LT."Target Company" := TableMapping_LT."Target Company";
+          FieldMapping_LT."Target Table No." := TableMapping_LT."Target Table No.";
+          FieldMapping_LT."Line No." := LineNo_L;
+          FieldMapping_LT."Source Company" := TableMapping_LT."Source Company";
+          FieldMapping_LT."Source Table No." := TableMapping_LT."Source Table No.";
+          FieldMapping_LT.VALIDATE("Source Field Name",SourceTableField_LT.Name);
+          FieldMapping_LT.INSERT(TRUE);
+        END;
+      UNTIL SourceTableField_LT.NEXT=0;
+    END;
+
+    PROCEDURE CheckInitValue@5079248(FieldMapping_LT@5079200 : Record 90200);
+    VAR
+      Text001_L@5079201 : TextConst 'DEU=Für Datentyp %1 sind keine optionalen initialen Werte vorgesehen.';
+      Field_LT@5079202 : Record 2000000041;
+      Int_L@5079203 : Integer;
+      Text002_L@5079204 : TextConst 'DEU="Es sind ""0"" oder ""1"" für ""Nein"" oder ""Ja"" in einem Feld mit dem Typ Boolean erlaubt. "';
+      Text003_L@5079205 : TextConst 'DEU=Optionale Initialisierungswerte sind nur für die Feld Mappingarten %1 und %2 möglich.';
+      Dec_L@5079206 : Decimal;
+      Text004_L@5079207 : TextConst 'DEU=Die Länge %1 der Zeichenkette ist zu lang.\Maximal sind %2 Zeichen in diesem Feld möglich.';
+      Text005_L@5079208 : TextConst 'DEU=Für Feldtyp %1 sind keine optionalen initialen Werte vorgesehen.';
+      Txt_L@5079209 : Text;
+      Text006_L@5079210 : TextConst 'DEU=Zeichenketten entweder mit Hochhokomma einfassen oder ohne Hochkomma eingeben.';
+    BEGIN
+      WITH FieldMapping_LT DO BEGIN
+        IF "Init Value" = '' THEN
+          EXIT;
+
+        IF NOT ("Field Mapping Type" IN ["Field Mapping Type"::Initialize,"Field Mapping Type"::Skip]) THEN
+          ERROR(Text003_L,"Field Mapping Type"::Initialize,"Field Mapping Type"::Skip);
+
+        CASE "Target System Type Name" OF
+          'nvarchar','varchar' :    // Text, Code
+            BEGIN
+              IF "Init Value" = '''' THEN
+                ERROR(Text006_L);
+              IF ("Init Value"[1] = '''') AND ("Init Value"[STRLEN("Init Value")] <> '''') THEN
+                ERROR(Text006_L);
+              IF ("Init Value"[1] <> '''') AND ("Init Value"[STRLEN("Init Value")] = '''') THEN
+                ERROR(Text006_L);
+              Txt_L := "Init Value";
+              IF Txt_L[1] = '''' THEN
+                Txt_L := COPYSTR(Txt_L,2);
+              IF Txt_L = '''' THEN
+                Txt_L := '';
+              IF Txt_L <> '' THEN
+                IF Txt_L[STRLEN(Txt_L)] = '''' THEN
+                  Txt_L := COPYSTR(Txt_L,2);
+              IF STRLEN(Txt_L) > "Target Max. Length" THEN
+                ERROR(Text004_L,STRLEN(Txt_L),"Target Max. Length");
+              Field_LT.SETRANGE(TableNo,"Target Table No.");
+              Field_LT.SETFILTER(FieldName,CONVERTSTR("Target Field Name",'_','?'));
+              IF Field_LT.FINDFIRST THEN BEGIN
+                CASE Field_LT.Type OF
+                  Field_LT.Type::Code, Field_LT.Type::Text : {OK} ;
+                ELSE
+                  ERROR(Text005_L,Field_LT.Type);
+                END;
+              END;
+            END;
+      //    'decimal' :               // Dezimal
+      //      BEGIN
+      //        EVALUATE(Dec_L,"Init Value");
+      //        Field_LT.SETRANGE(TableNo,"Target Table No.");
+      //        Field_LT.SETFILTER(FieldName,CONVERTSTR("Target Field Name",'_','?'));
+      //        IF Field_LT.FINDFIRST THEN BEGIN
+      //
+      //        END;
+      //      END;
+          'tinyint' :               // Boolean
+            BEGIN
+              EVALUATE(Int_L,"Init Value");
+              Field_LT.SETRANGE(TableNo,"Target Table No.");
+              Field_LT.SETFILTER(FieldName,CONVERTSTR("Target Field Name",'_','?'));
+              IF Field_LT.FINDFIRST THEN BEGIN
+                IF Field_LT.Type = Field_LT.Type::Boolean THEN BEGIN
+                  IF (Int_L < 0) OR (Int_L > 1) THEN
+                    ERROR(Text002_L);
+                END;
+              END;
+            END;
+          'int' :                   // Option, Integer
+            BEGIN
+              EVALUATE(Int_L,"Init Value");
+              Field_LT.SETRANGE(TableNo,"Target Table No.");
+              Field_LT.SETFILTER(FieldName,CONVERTSTR("Target Field Name",'_','?'));
+              IF Field_LT.FINDFIRST THEN BEGIN
+                CASE Field_LT.Type OF
+                  Field_LT.Type::Option :
+                    BEGIN
+                      Txt_L := SELECTSTR(Int_L + 1,Field_LT.OptionString);
+                    END;
+                  Field_LT.Type::Integer : {OK} ;
+                ELSE
+                  ERROR(Text005_L,Field_LT.Type);
+                END;
+              END;
+            END;
+        ELSE
+          ERROR(Text001_L,"Target System Type Name");
+        END;
+      END;
+    END;
+
+    PROCEDURE AssignDataMappingCode@5079259(VAR FieldMapping_PT@5079200 : Record 90200);
+    VAR
+      SQLMigDataMapping_LT@5079202 : Record 90214;
+      FilterPage_L@5079201 : FilterPageBuilder;
+      Text001_L@5079203 : TextConst 'DEU=Wählen Sie ein Daten Mapping Code für die Zuordnung der Feld Mapping.;ENU=Select a data mapping code for mapping the field mapping.';
+      Text002_L@5079204 : TextConst 'DEU=%1 Feld Mappings wurde der Daten Mapping Code %2 zugeordnet.;ENU=%1 Field mappings the data mapping code %2 was assigned.';
+      FielMapCount_L@5079205 : Integer;
+      Text003_L@5079206 : TextConst 'DEU=Wollen Sie %1 Feld Mappings den Daten Mapping Code %2 zuordnen?;ENU=Do you want to map data Mapping Code %2 to %1 field mappings?';
+    BEGIN
+      IF FieldMapping_PT.ISEMPTY THEN
+        EXIT;
+      FilterPage_L.ADDTABLE(SQLMigDataMapping_LT.TABLENAME,90214);
+      FilterPage_L.ADDFIELD(SQLMigDataMapping_LT.TABLENAME,SQLMigDataMapping_LT.Code);
+      FilterPage_L.PAGECAPTION(Text001_L);
+
+      IF NOT FilterPage_L.RUNMODAL THEN
+        EXIT;
+
+      SQLMigDataMapping_LT.SETVIEW(FilterPage_L.GETVIEW(SQLMigDataMapping_LT.TABLENAME));
+      SQLMigDataMapping_LT.FINDFIRST;
+      SQLMigDataMapping_LT.TESTFIELD(Code);
+
+      FielMapCount_L := FieldMapping_PT.COUNT;
+      IF NOT CONFIRM(Text003_L,TRUE,FielMapCount_L,SQLMigDataMapping_LT.Code) THEN
+        EXIT;
+
+      FieldMapping_PT.SETFILTER("Source Field Name",'<>%1','');
+      FieldMapping_PT.MODIFYALL("Field Mapping Type",FieldMapping_PT."Field Mapping Type"::Datamapping,TRUE);
+      FieldMapping_PT.MODIFYALL("Data Mapping Code",SQLMigDataMapping_LT.Code,TRUE);
+
+      MESSAGE(Text002_L,FielMapCount_L,SQLMigDataMapping_LT.Code);
+    END;
+
+    PROCEDURE CheckFieldTableRelation@5079266();
+    VAR
+      SQLMigFieldRelationCheck_LT@5079200 : Record 90219;
+      Field_LT@5079201 : Record 2000000041;
+      RealtedField_LT@5079202 : Record 2000000041;
+      Dia_L@5079203 : Dialog;
+      Text001_L@5079204 : TextConst 'DEU=Feldrelationen werden geprüft...                       .\#1##########################;ENU=Check Field Relations...                       .\#1##########################';
+      Text002_L@5079205 : TextConst 'DEU=Feld für Relation nicht vorhanden;ENU=Field for relation not available';
+      Text003_L@5079206 : TextConst 'DEU=Feldlänge nicht identisch;ENU=Field length not identical';
+      Text004_L@5079207 : TextConst 'DEU=Feld für Relation nicht vorhanden;ENU=Field for relation not available';
+      Text005_L@5079208 : TextConst 'DEU=Feld für Relation disabled;ENU=Field for relation not enabled';
+      Text006_L@5079209 : TextConst 'DEU=Feld / Tabelle nicht vorhanden;ENU=Field / table not available';
+    BEGIN
+      Dia_L.OPEN(Text001_L);
+      SQLMigFieldRelationCheck_LT.DELETEALL;
+      Field_LT.FINDSET;
+      REPEAT
+        IF (Field_LT.RelationTableNo > 0) AND (Field_LT.Class = Field_LT.Class::Normal) THEN BEGIN
+          Dia_L.UPDATE(1,FORMAT(Field_LT.TableNo) + ' -  ' + Field_LT.TableName);
+          IF Field_LT.RelationFieldNo > 0 THEN BEGIN
+            IF RealtedField_LT.GET(Field_LT.RelationTableNo,Field_LT.RelationFieldNo) THEN BEGIN
+              IF RealtedField_LT.Len <> Field_LT.Len THEN BEGIN
+                SQLMigFieldRelationCheck_LT.INIT;
+                SQLMigFieldRelationCheck_LT."Table No." := Field_LT.TableNo;
+                SQLMigFieldRelationCheck_LT."Field No." := Field_LT."No.";
+                SQLMigFieldRelationCheck_LT."Table Name" := Field_LT.TableName;
+                SQLMigFieldRelationCheck_LT."Field Name" := Field_LT.FieldName;
+                SQLMigFieldRelationCheck_LT."Type Name" := Field_LT."Type Name";
+                SQLMigFieldRelationCheck_LT.Length := Field_LT.Len;
+                SQLMigFieldRelationCheck_LT."Relation Length" := RealtedField_LT.Len;
+                SQLMigFieldRelationCheck_LT."Relation Table No." := RealtedField_LT.TableNo;
+                SQLMigFieldRelationCheck_LT."Relation Field No." := RealtedField_LT."No.";
+                SQLMigFieldRelationCheck_LT."Relation Table Name" := RealtedField_LT.TableName;
+                SQLMigFieldRelationCheck_LT."Relation Field Name" := RealtedField_LT.FieldName;
+                SQLMigFieldRelationCheck_LT."Relation Type Name" := RealtedField_LT."Type Name";
+                SQLMigFieldRelationCheck_LT."Error Text" := Text003_L;
+                CASE TRUE OF
+                  SQLMigFieldRelationCheck_LT.Length > SQLMigFieldRelationCheck_LT."Relation Length" :
+                    SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Longer;
+                  SQLMigFieldRelationCheck_LT.Length < SQLMigFieldRelationCheck_LT."Relation Length" :
+                    SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Shorter;
+                END;
+                SQLMigFieldRelationCheck_LT.INSERT;
+              END ELSE BEGIN
+                IF NOT RealtedField_LT.Enabled THEN BEGIN
+                  SQLMigFieldRelationCheck_LT.INIT;
+                  SQLMigFieldRelationCheck_LT."Table No." := Field_LT.TableNo;
+                  SQLMigFieldRelationCheck_LT."Field No." := Field_LT."No.";
+                  SQLMigFieldRelationCheck_LT."Table Name" := Field_LT.TableName;
+                  SQLMigFieldRelationCheck_LT."Field Name" := Field_LT.FieldName;
+                  SQLMigFieldRelationCheck_LT."Type Name" := Field_LT."Type Name";
+                  SQLMigFieldRelationCheck_LT.Length := Field_LT.Len;
+                  SQLMigFieldRelationCheck_LT."Relation Length" := RealtedField_LT.Len;
+                  SQLMigFieldRelationCheck_LT."Relation Table No." := RealtedField_LT.TableNo;
+                  SQLMigFieldRelationCheck_LT."Relation Field No." := RealtedField_LT."No.";
+                  SQLMigFieldRelationCheck_LT."Relation Table Name" := RealtedField_LT.TableName;
+                  SQLMigFieldRelationCheck_LT."Relation Field Name" := RealtedField_LT.FieldName;
+                  SQLMigFieldRelationCheck_LT."Relation Type Name" := RealtedField_LT."Type Name";
+                  SQLMigFieldRelationCheck_LT."Error Text" := Text005_L;
+                  CASE TRUE OF
+                    SQLMigFieldRelationCheck_LT.Length > SQLMigFieldRelationCheck_LT."Relation Length" :
+                      SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Longer;
+                    SQLMigFieldRelationCheck_LT.Length < SQLMigFieldRelationCheck_LT."Relation Length" :
+                      SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Shorter;
+                  END;
+                  SQLMigFieldRelationCheck_LT.INSERT;
+                END;
+              END;
+            END ELSE BEGIN
+              SQLMigFieldRelationCheck_LT.INIT;
+              SQLMigFieldRelationCheck_LT."Table No." := Field_LT.TableNo;
+              SQLMigFieldRelationCheck_LT."Field No." := Field_LT."No.";
+              SQLMigFieldRelationCheck_LT."Table Name" := Field_LT.TableName;
+              SQLMigFieldRelationCheck_LT."Field Name" := Field_LT.FieldName;
+              SQLMigFieldRelationCheck_LT."Type Name" := Field_LT."Type Name";
+              SQLMigFieldRelationCheck_LT.Length := Field_LT.Len;
+              SQLMigFieldRelationCheck_LT."Relation Table No." := Field_LT.RelationTableNo;
+              SQLMigFieldRelationCheck_LT."Relation Field No." := Field_LT.RelationFieldNo;
+              SQLMigFieldRelationCheck_LT."Relation Table Name" := '';
+              SQLMigFieldRelationCheck_LT."Relation Field Name" := '';
+              SQLMigFieldRelationCheck_LT."Relation Type Name" := '';
+              SQLMigFieldRelationCheck_LT."Error Text" := Text002_L;
+              SQLMigFieldRelationCheck_LT.INSERT;
+            END;
+          END ELSE BEGIN
+            RealtedField_LT.RESET;
+            RealtedField_LT.SETRANGE(TableNo,Field_LT.RelationTableNo);
+            RealtedField_LT.SETRANGE(Class,RealtedField_LT.Class::Normal);
+            RealtedField_LT.SETRANGE(Enabled,TRUE);
+            IF RealtedField_LT.FINDFIRST THEN BEGIN
+              IF RealtedField_LT.Len <> Field_LT.Len THEN BEGIN
+                SQLMigFieldRelationCheck_LT.INIT;
+                SQLMigFieldRelationCheck_LT."Table No." := Field_LT.TableNo;
+                SQLMigFieldRelationCheck_LT."Field No." := Field_LT."No.";
+                SQLMigFieldRelationCheck_LT."Table Name" := Field_LT.TableName;
+                SQLMigFieldRelationCheck_LT."Field Name" := Field_LT.FieldName;
+                SQLMigFieldRelationCheck_LT."Type Name" := Field_LT."Type Name";
+                SQLMigFieldRelationCheck_LT.Length := Field_LT.Len;
+                SQLMigFieldRelationCheck_LT."Relation Length" := RealtedField_LT.Len;
+                SQLMigFieldRelationCheck_LT."Relation Table No." := RealtedField_LT.TableNo;
+                SQLMigFieldRelationCheck_LT."Relation Field No." := RealtedField_LT."No.";
+                SQLMigFieldRelationCheck_LT."Relation Table Name" := RealtedField_LT.TableName;
+                SQLMigFieldRelationCheck_LT."Relation Field Name" := RealtedField_LT.FieldName;
+                SQLMigFieldRelationCheck_LT."Relation Type Name" := RealtedField_LT."Type Name";
+                SQLMigFieldRelationCheck_LT."Error Text" := Text003_L;
+                CASE TRUE OF
+                  SQLMigFieldRelationCheck_LT.Length > SQLMigFieldRelationCheck_LT."Relation Length" :
+                    SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Longer;
+                  SQLMigFieldRelationCheck_LT.Length < SQLMigFieldRelationCheck_LT."Relation Length" :
+                    SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Shorter;
+                END;
+                SQLMigFieldRelationCheck_LT.INSERT;
+              END ELSE BEGIN
+                IF NOT RealtedField_LT.Enabled THEN BEGIN
+                  SQLMigFieldRelationCheck_LT.INIT;
+                  SQLMigFieldRelationCheck_LT."Table No." := Field_LT.TableNo;
+                  SQLMigFieldRelationCheck_LT."Field No." := Field_LT."No.";
+                  SQLMigFieldRelationCheck_LT."Table Name" := Field_LT.TableName;
+                  SQLMigFieldRelationCheck_LT."Field Name" := Field_LT.FieldName;
+                  SQLMigFieldRelationCheck_LT."Type Name" := Field_LT."Type Name";
+                  SQLMigFieldRelationCheck_LT.Length := Field_LT.Len;
+                  SQLMigFieldRelationCheck_LT."Relation Length" := RealtedField_LT.Len;
+                  SQLMigFieldRelationCheck_LT."Relation Table No." := RealtedField_LT.TableNo;
+                  SQLMigFieldRelationCheck_LT."Relation Field No." := RealtedField_LT."No.";
+                  SQLMigFieldRelationCheck_LT."Relation Table Name" := RealtedField_LT.TableName;
+                  SQLMigFieldRelationCheck_LT."Relation Field Name" := RealtedField_LT.FieldName;
+                  SQLMigFieldRelationCheck_LT."Relation Type Name" := RealtedField_LT."Type Name";
+                  SQLMigFieldRelationCheck_LT."Error Text" := Text005_L;
+                  CASE TRUE OF
+                    SQLMigFieldRelationCheck_LT.Length > SQLMigFieldRelationCheck_LT."Relation Length" :
+                      SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Longer;
+                    SQLMigFieldRelationCheck_LT.Length < SQLMigFieldRelationCheck_LT."Relation Length" :
+                      SQLMigFieldRelationCheck_LT.Compare := SQLMigFieldRelationCheck_LT.Compare::Shorter;
+                  END;
+                  SQLMigFieldRelationCheck_LT.INSERT;
+                END;
+              END;
+            END ELSE BEGIN
+              SQLMigFieldRelationCheck_LT.INIT;
+              SQLMigFieldRelationCheck_LT."Table No." := Field_LT.TableNo;
+              SQLMigFieldRelationCheck_LT."Field No." := Field_LT."No.";
+              SQLMigFieldRelationCheck_LT."Table Name" := Field_LT.TableName;
+              SQLMigFieldRelationCheck_LT."Field Name" := Field_LT.FieldName;
+              SQLMigFieldRelationCheck_LT."Type Name" := Field_LT."Type Name";
+              SQLMigFieldRelationCheck_LT.Length := Field_LT.Len;
+              SQLMigFieldRelationCheck_LT."Relation Table No." := Field_LT.RelationTableNo;
+              SQLMigFieldRelationCheck_LT."Relation Field No." := 0;
+              SQLMigFieldRelationCheck_LT."Relation Table Name" := '';
+              SQLMigFieldRelationCheck_LT."Relation Field Name" := '';
+              SQLMigFieldRelationCheck_LT."Relation Type Name" := '';
+              SQLMigFieldRelationCheck_LT."Error Text" := Text006_L;
+              SQLMigFieldRelationCheck_LT.INSERT;
+            END;
+          END;
+        END;
+      UNTIL Field_LT.NEXT=0;
+      Dia_L.CLOSE;
+    END;
+
+    PROCEDURE LookUpSqlExpressions@5079267(VAR FieldMapping_LT@5079201 : Record 90200);
+    VAR
+      SQLMigTSQLExpression_LTT@5079200 : TEMPORARY Record 90221;
+      LineNo_P@5079202 : Integer;
+    BEGIN
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := '%SRC_SRV%';
+      SQLMigTSQLExpression_LTT.Description := 'Server';
+      SQLMigTSQLExpression_LTT.Example := '[BV-SQL2]';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := '%SRC_T<id>%';
+      SQLMigTSQLExpression_LTT.Description := 'Andere Quell-Tabelle';
+      SQLMigTSQLExpression_LTT.Example := '%SRC_T27% für Artikeltabelle 27 "Item"';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'Tbl';
+      SQLMigTSQLExpression_LTT.Description := 'Aktuelle Quell-Tabelle';
+      SQLMigTSQLExpression_LTT.Example := 'Tbl.[Item No_]  für Artikelnummer';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := '%DIM_SET_ID%';
+      SQLMigTSQLExpression_LTT.Description := 'DimensionSet-ID';
+      SQLMigTSQLExpression_LTT.Example := '%DIM_SET_ID%';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := '%NEW_DIM_SET_ID%';
+      SQLMigTSQLExpression_LTT.Description := 'Neue DimensionSet-ID (z.B. Umlagerung)';
+      SQLMigTSQLExpression_LTT.Example := '%NEW_DIM_SET_ID%';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := '%ROW_NUMBER%';
+      SQLMigTSQLExpression_LTT.Description := 'Laufende Nr.';
+      SQLMigTSQLExpression_LTT.Example := 'ROW_NUMBER() OVER(ORDER BY [Tbl].[No_]) AS Zeilennr_';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'case when Tbl.[] =  then 0 else Tbl.[] end';
+      SQLMigTSQLExpression_LTT.Description := 'Bedingung wenn - Felder dieser Tabelle';
+      SQLMigTSQLExpression_LTT.Example := 'case when Tbl.[Replenishment System] = 2 then 0 else Tbl.[Replenishment System] end';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'case when Tbl.[] !=  then 0 else Tbl.[] end';
+      SQLMigTSQLExpression_LTT.Description := 'Bedingung wenn nicht - Felder dieser Tabelle';
+      SQLMigTSQLExpression_LTT.Example := 'case when Tbl.[Replenishment System] != 2 then 0 else Tbl.[Replenishment System] end';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'SELECT case when OtherTab.[] =  then  when OtherTab.[] =  then  when OtherTab.[] =  then  else  end From %SRC_T <OtherTabNumber> % AS OtherTab where OtherTab.[] = Tbl.[]';
+      SQLMigTSQLExpression_LTT.Description := 'Bedingung wenn - Felder andere Tabelle';
+      SQLMigTSQLExpression_LTT.Example :=
+      'SELECT case when ILE.[Prod_ Order No_] != '' then 1 when ILE.[Transfer Order No_] != '' then 2 when ILE.[Service Order No_] != '' then 3 else 0 end From %SRC_T32% AS ILE where ILE.[Entry No_] = Tbl.[Entry No_]';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'ROUND(Tbl.[], )';
+      SQLMigTSQLExpression_LTT.Description := 'Runden - zweiter Parameter ist Anzahl Nachkommastellen';
+      SQLMigTSQLExpression_LTT.Example := 'ROUND(Tbl.[Outstanding Amount (LCY)] / (1 + Tbl.[VAT _] / 100),2)';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'len(Tbl.[])';
+      SQLMigTSQLExpression_LTT.Description := 'String Länge';
+      SQLMigTSQLExpression_LTT.Example := 'len(Tbl.[Next Counting Period])';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := '01.01.1753';
+      SQLMigTSQLExpression_LTT.Description := 'leeres Datum - 0D';
+      SQLMigTSQLExpression_LTT.Example := '01.01.1753';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'charindex('' '',Tbl.[])';
+      SQLMigTSQLExpression_LTT.Description := 'Stringposition Substring - STRPOS';
+      SQLMigTSQLExpression_LTT.Example := 'charindex(''..'',Tbl.[Next Counting Period])   - sucht .. im Feld "Next Counting Period" und gibt die Position als Integer zurück';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      LineNo_P += 1;
+      SQLMigTSQLExpression_LTT.INIT;
+      SQLMigTSQLExpression_LTT."Line No." := LineNo_P;
+      SQLMigTSQLExpression_LTT.Expression := 'left(Tbl.[], )';
+      SQLMigTSQLExpression_LTT.Description := 'String rechts abschneiden - COPYSTR';
+      SQLMigTSQLExpression_LTT.Example := 'left(Tbl.[Next Counting Period],10)    - gibt Teilstring mit max. 10 Zeichen zurück';
+      SQLMigTSQLExpression_LTT.INSERT;
+
+      IF PAGE.RUNMODAL(0,SQLMigTSQLExpression_LTT) = ACTION::LookupOK THEN
+        FieldMapping_LT."T-SQL Expression" += SQLMigTSQLExpression_LTT.Expression;
+    END;
+
+    PROCEDURE "--DataMapping---"@5079270();
+    BEGIN
+    END;
+
+    PROCEDURE CheckDataMappingForSourceTable@5079272(FieldMapping_PT@5079203 : Record 90200;SourceServer_P@5079205 : Text;SourceDatabase_P@5079206 : Text) : Boolean;
+    VAR
+      Query_L@5079200 : Text;
+      Text001_L@5079215 : TextConst 'DEU=Mandant noch nicht betrachtet';
+      Server_L@5079202 : Text;
+      DatabaseName_L@5079212 : Text;
+      SourceTable_LT@5079207 : Record 90205;
+      SQLMigNewDataMapValue_LT@5079208 : Record 90222;
+      SQLMigDataMapping_LT@5079209 : Record 90214;
+    BEGIN
+      SourceTable_LT.GET(SourceDatabase_P,FieldMapping_PT."Source Table No.");
+
+      SQLMigDataMapping_LT.GET(FieldMapping_PT."Data Mapping Code");
+
+      SQLMigNewDataMapValue_LT.SETRANGE("Target Company",FieldMapping_PT."Target Company");
+      SQLMigNewDataMapValue_LT.SETRANGE("Target Table No.",FieldMapping_PT."Target Table No.");
+      SQLMigNewDataMapValue_LT.SETRANGE("Line No.",FieldMapping_PT."Line No.");
+      SQLMigNewDataMapValue_LT.SETRANGE("Data Mapping Code",FieldMapping_PT."Data Mapping Code");
+      IF NOT SQLMigNewDataMapValue_LT.ISEMPTY THEN BEGIN
+        SQLMigNewDataMapValue_LT.DELETEALL;
+        COMMIT;
+      END;
+      GetServerName(Server_L,DatabaseName_L);
+
+      Query_L :=  'insert into dbo.[SQL Mig_ New Data Map_ Value] ';
+      Query_L += '([Target Company],[Target Table No_],[Line No_],[Data Mapping Code],[Old Value],[New Value]) ';
+      Query_L += 'select DISTINCT N''' + FieldMapping_PT."Target Company" + ''', ';
+      Query_L += FORMAT(FieldMapping_PT."Target Table No.") + ', ';
+      Query_L += FORMAT(FieldMapping_PT."Line No.") + ', ';
+      Query_L += 'N''' + FieldMapping_PT."Data Mapping Code" + ''', ';
+      Query_L += ' ValE.[' + FieldMapping_PT."Source Field Name" +  '] , ';
+      Query_L += 'left(ValE.[' + FieldMapping_PT."Source Field Name" +  '],' + FORMAT(SQLMigDataMapping_LT."Relation Length") + ') ';
+      Query_L += 'from [' + SourceServer_P + '].[' + SourceDatabase_P + '].dbo.[' + SourceTable_LT."SQL Table Name" + '] as ValE ';
+      Query_L += 'left join  dbo.[SQL Mig_ Data Mapping Value] as DatMap on ';
+      Query_L += 'DatMap.[Old Value] = ValE.[' + FieldMapping_PT."Source Field Name" +  '] collate SQL_Latin1_General_CP850_CS_AS and ';
+      Query_L += 'DatMap.[Data Mapping Code] = ''' + FieldMapping_PT."Data Mapping Code" + ''' ';
+      Query_L += 'where ValE.[' + FieldMapping_PT."Source Field Name" +  '] != '''' and ';
+      Query_L += 'DatMap.[Data Mapping Code] is null ';
+
+      ScriptExecuteScalarBool(Query_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "---Misc---"@5079225();
+    BEGIN
+    END;
+
+    PROCEDURE ConvertString@1119402000(Text_P@1119402000 : Text[100]) : Text[100];
+    BEGIN
+      Text_P := CONVERTSTR(Text_P,'Σ','ä');
+      Text_P := CONVERTSTR(Text_P,'ⁿ','ü');
+      Text_P := CONVERTSTR(Text_P,'÷','ö');
+      Text_P := CONVERTSTR(Text_P,'─','Ä');
+      Text_P := CONVERTSTR(Text_P,'┴','Ü');
+      Text_P := CONVERTSTR(Text_P,'╓','Ö');
+      Text_P := CONVERTSTR(Text_P,'▀','ß');
+      Text_P := CONVERTSTR(Text_P,'º','⌡');
+      Text_P := CONVERTSTR(Text_P,'░','°');
+      Text_P := CONVERTSTR(Text_P,'┤','∩');
+      EXIT(Text_P);
+    END;
+
+    PROCEDURE ConvertStringSQL@1117300000(Text_P@1119402000 : Text[100]) : Text[100];
+    BEGIN
+      Text_P := CONVERTSTR(Text_P,'Σ','ä');
+      Text_P := CONVERTSTR(Text_P,'ⁿ','ü');
+      Text_P := CONVERTSTR(Text_P,'÷','ö');
+      Text_P := CONVERTSTR(Text_P,'─','Ä');
+      Text_P := CONVERTSTR(Text_P,'┴','Ü');
+      Text_P := CONVERTSTR(Text_P,'╓','Ö');
+      Text_P := CONVERTSTR(Text_P,'▀','ß');
+      Text_P := CONVERTSTR(Text_P,'º','⌡');
+      Text_P := CONVERTSTR(Text_P,'░','°');
+      Text_P := CONVERTSTR(Text_P,'┤','∩');
+      Text_P := CONVERTSTR(Text_P,'.','_');
+      Text_P := CONVERTSTR(Text_P,'/','_');
+      EXIT(Text_P);
+    END;
+
+    PROCEDURE GetServerName@5079212(VAR MyServerName_P@5079200 : Text;VAR MyDatabaseName_P@5079201 : Text);
+    VAR
+      Text001_L@5079204 : TextConst 'DEU=Server nicht gefunden';
+      SQLMigrationSetup_LT@5079205 : Record 90203;
+      ActiveSession_LT@5079206 : Record 2000000110;
+    BEGIN
+      // beterna CLI 18.11.18...
+      // CLEAR(Session_LT);
+      // Session_LT.SETRANGE("My Session",TRUE);
+      // Session_LT.FINDFIRST;
+      // MyDatabaseName_P := Session_LT."Database Name";
+      CLEAR(ActiveSession_LT);
+      ActiveSession_LT.SETRANGE("Server Instance ID",SERVICEINSTANCEID);
+      ActiveSession_LT.SETRANGE("Session ID",SESSIONID);
+      ActiveSession_LT.FINDFIRST;
+      MyDatabaseName_P := ActiveSession_LT."Database Name";
+      // ...beterna CLI 18.11.18
+
+      SQLMigrationSetup_LT.GET;
+      SQLMigrationSetup_LT.TESTFIELD("Target Server");
+      MyServerName_P := SQLMigrationSetup_LT."Target Server";
+    END;
+
+    PROCEDURE ShowTargetData@62304(VAR TableMapping_PT@5079200 : Record 90201);
+    VAR
+      Text001_L@5079201 : TextConst 'DEU=Keine LookUp Page für Tabelle %1 %2  gefunden.';
+    BEGIN
+      WITH TableMapping_PT DO BEGIN
+        IF "Target Table No." = 0 THEN
+          EXIT;
+        IF "Lookup Page No." = 0 THEN BEGIN
+          "Lookup Page No." := GetLookUpPageID("Target Table No.");
+          MODIFY;
+        END;
+        IF "Lookup Page No." = 0 THEN BEGIN
+          MESSAGE(Text001_L,"Target Table No.","Target Table Name");
+          EXIT;
+        END;
+
+        IF TableMapping_PT."Target Company" IN ['',COMPANYNAME] THEN
+          PAGE.RUN("Lookup Page No.")
+        ELSE
+          HYPERLINK(GETURL(CLIENTTYPE::Current,TableMapping_PT."Target Company",OBJECTTYPE::Page,"Lookup Page No."));
+      END;
+    END;
+
+    LOCAL PROCEDURE GetLookUpPageID@1117300014(TableId_P@62301 : Integer) Return : Integer;
+    VAR
+      ObjectMetadata_LT@62300 : Record 2000000071;
+      Stream_L@1117300003 : InStream;
+      Input_L@62302 : Text[1024];
+    BEGIN
+      CASE TableId_P OF
+        79      : EXIT(1);        // Company Information
+        98      : EXIT(118);      // General Ledger Setup
+        242     : EXIT(279);      // Source Code Setup
+        311     : EXIT(459);      // Sales & Receivables Setup
+        312     : EXIT(460);      // Purchases & Payables Setup
+        313     : EXIT(461);      // Inventory Setup
+        314     : EXIT(462);      // Resources Setup
+        315     : EXIT(463);      // Jobs Setup
+        402     : EXIT(592);      // Change Log Setup
+        743     : EXIT(743);      // VAT Report Setup
+        905     : EXIT(905);      // Assembly Setup
+        1108    : EXIT(1113);     // Cost Accounting Setup
+        5079    : EXIT(5094);     // Marketing Setup
+        5603    : EXIT(5607);     // FA Setup
+        5719    : EXIT(5732);     // Nonstock Item Setup
+        5769    : EXIT(5775);     // Warehouse Setup
+        5813    : EXIT(5826);     // Inventory Posting Setup
+        5911    : EXIT(5919);     // Service Mgt. Setup
+        5079200 : EXIT(5079200);  // Fashion Setup
+      END;
+
+      IF NOT ObjectMetadata_LT.GET(ObjectMetadata_LT."Object Type"::Table,TableId_P) THEN
+        EXIT;
+      ObjectMetadata_LT.CALCFIELDS(Metadata);
+      CLEAR(Stream_L);
+      ObjectMetadata_LT.Metadata.CREATEINSTREAM(Stream_L);
+      WHILE Stream_L.READ(Input_L) > 0 DO BEGIN
+        IF STRPOS(Input_L,'LookupFormID="') > 0 THEN BEGIN
+          Input_L := COPYSTR(Input_L,STRPOS(Input_L,'LookupFormID="') + STRLEN('LookupFormID="'));
+          Input_L := COPYSTR(Input_L,1,STRPOS(Input_L,'"')-1);
+          EVALUATE(Return,Input_L);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAttribute@1117300020(VAR Node_L@1117300000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";AttName_P@1117300001 : Text;VAR AttValue_P@1117300002 : Text) : Boolean;
+    VAR
+      Att_L@1117300003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlAttribute";
+    BEGIN
+      Att_L := Node_L.SelectSingleNode(STRSUBSTNO('@%1',AttName_P));
+      IF ISNULL(Att_L) THEN
+        EXIT(FALSE);
+      AttValue_P := Att_L.Value;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE FindNodeListNs@63022(XMLRootNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";NodePath@1001 : Text[250];VAR NodeList_P@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";VAR XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";InitDefaultNs_P@63001 : Boolean) : Boolean;
+    VAR
+      XMLNaMgr@62300 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
+    BEGIN
+      IF ISNULL(XMLRootNode) THEN
+        EXIT(FALSE);
+
+      XMLNaMgr := XMLNaMgr.XmlNamespaceManager(XMLNameTable);
+      IF InitDefaultNs_P THEN
+        XMLNaMgr.AddNamespace('a','urn:schemas-microsoft-com:dynamics:NAV:MetaObjects');
+      XMLNaMgr.AddNamespace('xsi','http://www.w3.org/2001/XMLSchema-instance');
+      XMLNaMgr.AddNamespace('xsd','http://www.w3.org/2001/XMLSchema');
+
+      NodeList_P := XMLRootNode.SelectNodes(NodePath,XMLNaMgr);
+
+      IF ISNULL(NodeList_P) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ExcludeSourceTable@5079257(VAR UnusedSourceTable_PT@5079200 : Record 90209);
+    VAR
+      ExcludedSourceTable_LT@5079201 : Record 90211;
+    BEGIN
+      IF UnusedSourceTable_PT.FINDSET THEN BEGIN
+        REPEAT
+          IF ExcludedSourceTable_LT.GET(UnusedSourceTable_PT."SQL Source DB",UnusedSourceTable_PT.ID) THEN
+            ExcludedSourceTable_LT.DELETE;
+          ExcludedSourceTable_LT.INIT;
+          ExcludedSourceTable_LT.TRANSFERFIELDS(UnusedSourceTable_PT);
+          ExcludedSourceTable_LT.INSERT;
+        UNTIL UnusedSourceTable_PT.NEXT=0;
+        UnusedSourceTable_PT.DELETEALL(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetTableRelations@63000(TableNo_P@5079205 : Integer);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      XMLNameTable@5079208 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      ParentNode_L@5079203 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      XMLDOMMgt_LC@5079207 : Codeunit 6224;
+      SQLMigTargetFieldRelation_LT@5079202 : Record 90220;
+      ObjectMetadata_LT@5079200 : Record 2000000071;
+      Stream_L@1117300003 : InStream;
+      ID_L@1117300005 : Text;
+      i_L@63005 : Integer;
+      FieldNo_L@5079201 : Integer;
+      RelFieldNo_L@5079204 : Integer;
+      RelTableNo_L@5079206 : Integer;
+    BEGIN
+      IF NOT ObjectMetadata_LT.GET(ObjectMetadata_LT."Object Type"::Table,TableNo_P) THEN
+        EXIT;
+
+      CLEAR(Stream_L);
+      ObjectMetadata_LT.CALCFIELDS(Metadata);
+      ObjectMetadata_LT.Metadata.CREATEINSTREAM(Stream_L);
+
+      CLEAR(XML_L);
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'/a:MetaTable/a:Fields/a:Field/a:TableRelations',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParentNode_L := Node_L.ParentNode;
+
+          GetAttribute(ParentNode_L,'ID',ID_L);
+          EVALUATE(FieldNo_L,ID_L);
+
+          GetAttribute(Node_L,'TableID',ID_L);
+          EVALUATE(RelTableNo_L,ID_L);
+
+          GetAttribute(Node_L,'FieldID',ID_L);
+          EVALUATE(RelFieldNo_L,ID_L);
+
+          GetAttribute(Node_L,'TableName',ID_L);
+
+          IF NOT SQLMigTargetFieldRelation_LT.GET(TableNo_P,FieldNo_L,RelTableNo_L,RelFieldNo_L) THEN BEGIN
+            SQLMigTargetFieldRelation_LT.INIT;
+            SQLMigTargetFieldRelation_LT."Table No." := TableNo_P;
+            SQLMigTargetFieldRelation_LT."Field No." := FieldNo_L;
+            SQLMigTargetFieldRelation_LT."Relation Table No." := RelTableNo_L;
+            SQLMigTargetFieldRelation_LT."Relation Field No." := RelFieldNo_L;
+            SQLMigTargetFieldRelation_LT."Relation Table Name" := ID_L;
+            SQLMigTargetFieldRelation_LT.INSERT;
+          END;
+
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "---Mail---"@5079271();
+    BEGIN
+    END;
+
+    PROCEDURE CreateandSendMail@5079273(TableMapping_PT@5079200 : Record 90201);
+    VAR
+      SQLMigrationSetup_LT@5079222 : Record 90203;
+      SMTPMail_LC@5079203 : Codeunit 400;
+      RecipientMailAdress_L@5079205 : Text;
+      SenderMailAdress_L@5079208 : Text;
+      Subject_L@5079204 : Text;
+      Text001_L@5079206 : TextConst 'DEU=FEHLER bei Migration - T%1 %2;ENU=Migration Error - T%1 %2';
+      Text002_L@5079207 : TextConst 'DEU=Migration Mandant %1;ENU=Migration Company %1';
+      SenderName_L@5079210 : Text;
+      Text003_L@5079211 : TextConst 'DEU=Bei Tablemapping Ziel-T<b>%1 "%2"</b> ist ein Fehler aufgetreten.;ENU=An Error  occurred at TableMapping %1 %2.';
+      Text004_L@5079201 : TextConst 'DEU=ERFOGREICH MIGRIERT - T%1 %2;ENU=Tablemapping finished - T%1 %2';
+      Text005_L@5079212 : TextConst 'DEU=Das Tablemapping <b>%1 %2</b> wurde fertig gestellt.;ENU=The Tablemapping %1 %2 is finished.';
+      Text006_L@5079202 : TextConst 'DEU=Bei Tablemapping Ziel-T%1 %2 Teil %3 ist ein Fehler aufgetreten.;ENU=An Error occurred at TableMapping %1 %2 part %3.';
+      Text007_L@5079213 : TextConst 'DEU=Das Tablemapping %1 %2 Teil %3 wurde fertig gestellt.;ENU=The Tablemapping %1 %2 part %3 is finished.';
+      Text008_L@5079214 : TextConst 'DEU=Die Zeitdauer für das Löschen der Daten betrug %1.;ENU=The time to delete the data was %1.';
+      Text009_L@5079215 : TextConst 'DEU=Die Zeitdauer für die Übertragung der Daten betrug %1.;ENU=The time for transfer of the data was %1.';
+      Break_L@5079216 : Text;
+      TempDuration_L@5079217 : Duration;
+      Text010_L@5079218 : TextConst 'DEU=Fehlermeldung:;ENU=Error Message:';
+      Text011_L@5079219 : TextConst 'DEU=Anzahl Datensätze Quelle: %1;ENU=Source Record Count: %1';
+      Text012_L@5079220 : TextConst 'DEU=Start der Migration: %1;ENU=Start Migration: %1';
+      Text013_L@5079221 : TextConst 'DEU=Abbruch der Migration: %1;ENU=Migration Error: %1';
+      Text014_L@5079209 : TextConst 'DEU=Status der Migration: %1;ENU=Migration Status: %1';
+    BEGIN
+      SQLMigrationSetup_LT.GET;
+      IF NOT SQLMigrationSetup_LT."Send E-Mail" THEN
+        EXIT;
+
+      CLEAR(SMTPMail_LC);
+      CLEAR(Subject_L);
+      CLEAR(RecipientMailAdress_L);
+      CLEAR(SenderName_L);
+
+      Break_L := '<br>';
+
+      //SenderMailAdress_L := SQLMigrationSetup_LT.???;
+
+      SenderName_L := STRSUBSTNO(Text002_L,TableMapping_PT."SQL Target Company");
+
+      IF TableMapping_PT."Migration Error" THEN BEGIN
+        Subject_L := STRSUBSTNO(Text001_L,TableMapping_PT."Target Table No.",TableMapping_PT."Target Table Name");
+        GetMailAdresses(SQLMigrationSetup_LT,RecipientMailAdress_L,SenderMailAdress_L);
+
+        SMTPMail_LC.CreateMessage(SenderName_L,SenderMailAdress_L,RecipientMailAdress_L,Subject_L,'',TRUE);
+
+        IF TableMapping_PT."Part No." = 0 THEN
+          SMTPMail_LC.AppendBody(STRSUBSTNO(Text003_L,TableMapping_PT."Target Table No.",
+                                                      TableMapping_PT."Target Table Name") + Break_L + Break_L)
+        ELSE
+          SMTPMail_LC.AppendBody(STRSUBSTNO(Text006_L,TableMapping_PT."Target Table No.",
+                                                      TableMapping_PT."Target Table Name",
+                                                      TableMapping_PT."Part No.") + Break_L + Break_L);
+
+        SMTPMail_LC.AppendBody(Text010_L + Break_L + TableMapping_PT."Error Message" + Break_L + Break_L);
+
+        SMTPMail_LC.AppendBody(STRSUBSTNO(Text014_L,FORMAT(TableMapping_PT."Migration Status")) + Break_L);
+        SMTPMail_LC.AppendBody(STRSUBSTNO(Text011_L,TableMapping_PT."No. of Records - Source") + Break_L);
+        SMTPMail_LC.AppendBody(STRSUBSTNO(Text012_L,TableMapping_PT."Target Tbl. Migration Start") + Break_L);
+        SMTPMail_LC.AppendBody(STRSUBSTNO(Text013_L,CURRENTDATETIME) + Break_L + Break_L);
+
+        TempDuration_L := TableMapping_PT."Target Tbl. Deleted End" - TableMapping_PT."Target Tbl. Deleted Start";
+        SMTPMail_LC.AppendBody(STRSUBSTNO(Text008_L,FORMAT(TempDuration_L)) + Break_L);
+        SMTPMail_LC.Send();
+      END ELSE BEGIN
+        IF TableMapping_PT."Send E-Mail" AND (TableMapping_PT."Migration Status" = TableMapping_PT."Migration Status"::Finished) THEN BEGIN
+          Subject_L := STRSUBSTNO(Text004_L,TableMapping_PT."Target Table No.",TableMapping_PT."Target Table Name");;
+          GetMailAdresses(SQLMigrationSetup_LT,RecipientMailAdress_L,SenderMailAdress_L);
+
+          SMTPMail_LC.CreateMessage(SenderName_L,SenderMailAdress_L,RecipientMailAdress_L,Subject_L,'',TRUE);
+
+          IF TableMapping_PT."Part No." = 0 THEN
+            SMTPMail_LC.AppendBody(STRSUBSTNO(Text005_L,TableMapping_PT."Target Table No.",
+                                                        TableMapping_PT."Target Table Name") + Break_L + Break_L)
+          ELSE
+            SMTPMail_LC.AppendBody(STRSUBSTNO(Text007_L,TableMapping_PT."Target Table No.",
+                                                        TableMapping_PT."Target Table Name",
+                                                        TableMapping_PT."Part No.") + Break_L + Break_L);
+
+          TempDuration_L := TableMapping_PT."Target Tbl. Migration End" - TableMapping_PT."Target Tbl. Migration Start";
+
+          SMTPMail_LC.AppendBody(STRSUBSTNO(Text009_L,FORMAT(TempDuration_L)) + Break_L);
+          SMTPMail_LC.Send();
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetMailAdresses@5079275(SQLMigrationSetup_PT@5079202 : Record 90203;VAR RecipientMailAdress_P@5079201 : Text;VAR SenderMailAdress_P@5079200 : Text);
+    BEGIN
+      IF (SQLMigrationSetup_PT."E-Mail Address" <> '') OR (SQLMigrationSetup_PT."E-Mail Address 2" <> '')
+      THEN BEGIN
+        IF SQLMigrationSetup_PT."E-Mail Address" <> '' THEN BEGIN
+          RecipientMailAdress_P := SQLMigrationSetup_PT."E-Mail Address";
+          IF SenderMailAdress_P = '' THEN
+            SenderMailAdress_P := SQLMigrationSetup_PT."E-Mail Address";
+        END;
+        IF SQLMigrationSetup_PT."E-Mail Address 2" <> '' THEN BEGIN
+          IF RecipientMailAdress_P = '' THEN
+            RecipientMailAdress_P := SQLMigrationSetup_PT."E-Mail Address 2"
+          ELSE
+            RecipientMailAdress_P := RecipientMailAdress_P + '; ' + SQLMigrationSetup_PT."E-Mail Address 2";
+          IF SenderMailAdress_P = '' THEN
+            SenderMailAdress_P := SQLMigrationSetup_PT."E-Mail Address 2";
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 18.11.18 Session durch Active Session ersetzt
+    }
+    END.
+  }
+}
+

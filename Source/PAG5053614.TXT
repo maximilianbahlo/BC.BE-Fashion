@@ -1,0 +1,595 @@
+﻿OBJECT Page 5053614 POS Inventory Matrix Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.04.18;
+    Time=09:07:14;
+    Version List=BE.POS 10.00 SIL,WC,FN;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053702;
+    DataCaptionFields=Item No.;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             "Field 20Editable" := TRUE;
+             "Field 19Editable" := TRUE;
+             "Field 18Editable" := TRUE;
+             "Field 17Editable" := TRUE;
+             "Field 16Editable" := TRUE;
+             "Field 15Editable" := TRUE;
+             "Field 14Editable" := TRUE;
+             "Field 13Editable" := TRUE;
+             "Field 12Editable" := TRUE;
+             "Field 11Editable" := TRUE;
+             "Field 10Editable" := TRUE;
+             "Field 9Editable" := TRUE;
+             "Field 8Editable" := TRUE;
+             "Field 7Editable" := TRUE;
+             "Field 6Editable" := TRUE;
+             "Field 5Editable" := TRUE;
+             "Field 4Editable" := TRUE;
+             "Field 3Editable" := TRUE;
+             "Field 2Editable" := TRUE;
+             "Field 1Editable" := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       CLEAR(SizeCaption);
+                       SetFieldsEditable;
+                       OnAfterGetCurrRecord_fn;
+                       LineTypeOnFormat;
+                       TextOnFormat;
+                       TotalQuantityOnFormat;
+                       FieldsOnFormat;
+                       StyleTxt_G := SetStyle(Rec);
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           InventoryMatrix_LTT@71000 : TEMPORARY Record 5053702;
+                         BEGIN
+                           InventoryMatrix_LTT.COPY(Rec,TRUE);
+                           IF InventoryMatrix_LTT.GET("Size Line No.") THEN
+                             ShowSize(InventoryMatrix_LTT);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300000;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300002;1 ;Action    ;
+                      CaptionML=[DEU=Details anzeigen;
+                                 ENU=Show Details];
+                      Image=ViewDetails;
+                      OnAction=BEGIN
+                                 ShowDetails;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Total Quantity }
+
+    { 1140000;2;Field     ;
+                SourceExpr="Item No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140004;2;Field     ;
+                SourceExpr="Item No. 2";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140012;2;Field     ;
+                SourceExpr="Item Description";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140010;2;Field     ;
+                SourceExpr="Size Run";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140002;2;Field     ;
+                SourceExpr=Colour;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140006;2;Field     ;
+                SourceExpr="Colour Description";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                Width=4;
+                SourceExpr="Location Code";
+                Editable=FALSE }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Location Name" }
+
+    { 42  ;2   ;Field     ;
+                SourceExpr="Line Type";
+                Editable=FALSE;
+                StyleExpr=StyleTxt_G }
+
+    { 48  ;2   ;Field     ;
+                SourceExpr=Text;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TextEmphasize }
+
+    { 46  ;2   ;Field     ;
+                DecimalPlaces=0:3;
+                BlankZero=Yes;
+                SourceExpr="Total Quantity";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr="Total QuantityEmphasize" }
+
+    { 4   ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 1";
+                CaptionClass=GetCaptionClassValue(1);
+                Editable="Field 1Editable";
+                StyleExpr=StyleTxt_G }
+
+    { 6   ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 2";
+                CaptionClass=GetCaptionClassValue(2);
+                Editable="Field 2Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 8   ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 3";
+                CaptionClass=GetCaptionClassValue(3);
+                Editable="Field 3Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 10  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 4";
+                CaptionClass=GetCaptionClassValue(4);
+                Editable="Field 4Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 12  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 5";
+                CaptionClass=GetCaptionClassValue(5);
+                Editable="Field 5Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 14  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 6";
+                CaptionClass=GetCaptionClassValue(6);
+                Editable="Field 6Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 16  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 7";
+                CaptionClass=GetCaptionClassValue(7);
+                Editable="Field 7Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 18  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 8";
+                CaptionClass=GetCaptionClassValue(8);
+                Editable="Field 8Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 20  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 9";
+                CaptionClass=GetCaptionClassValue(9);
+                Editable="Field 9Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 22  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 10";
+                CaptionClass=GetCaptionClassValue(10);
+                Editable="Field 10Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 24  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 11";
+                CaptionClass=GetCaptionClassValue(11);
+                Editable="Field 11Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 26  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 12";
+                CaptionClass=GetCaptionClassValue(12);
+                Editable="Field 12Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 28  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 13";
+                CaptionClass=GetCaptionClassValue(13);
+                Editable="Field 13Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 30  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 14";
+                CaptionClass=GetCaptionClassValue(14);
+                Editable="Field 14Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 32  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 15";
+                CaptionClass=GetCaptionClassValue(15);
+                Editable="Field 15Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 34  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 16";
+                CaptionClass=GetCaptionClassValue(16);
+                Editable="Field 16Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 36  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 17";
+                CaptionClass=GetCaptionClassValue(17);
+                Editable="Field 17Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 38  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 18";
+                CaptionClass=GetCaptionClassValue(18);
+                Editable="Field 18Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 40  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 19";
+                CaptionClass=GetCaptionClassValue(19);
+                Editable="Field 19Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+    { 50  ;2   ;Field     ;
+                Width=6;
+                SourceExpr="Field 20";
+                CaptionClass=GetCaptionClassValue(20);
+                Editable="Field 20Editable";
+                Style=None;
+                StyleExpr=StyleTxt_G }
+
+  }
+  CODE
+  {
+    VAR
+      SizeCaption@1117300000 : ARRAY [20] OF Code[20];
+      CreateInventoryMatrix_GC@1140001 : Codeunit 5053273;
+      ItemsWithInventoryOnly_G@1140002 : Boolean;
+      StartDateKeepinStockQtyEditabl@19079593 : Boolean INDATASET;
+      "Line TypeEmphasize"@19027511 : Boolean INDATASET;
+      TextEmphasize@19040092 : Boolean INDATASET;
+      "Total QuantityEmphasize"@19002786 : Boolean INDATASET;
+      FieldEmphasize@19034437 : Boolean INDATASET;
+      "Field 1Editable"@19069683 : Boolean INDATASET;
+      "Field 2Editable"@19079027 : Boolean INDATASET;
+      "Field 3Editable"@19065779 : Boolean INDATASET;
+      "Field 4Editable"@19007411 : Boolean INDATASET;
+      "Field 5Editable"@19040243 : Boolean INDATASET;
+      "Field 6Editable"@19034163 : Boolean INDATASET;
+      "Field 7Editable"@19020915 : Boolean INDATASET;
+      "Field 8Editable"@19074035 : Boolean INDATASET;
+      "Field 9Editable"@19019571 : Boolean INDATASET;
+      "Field 10Editable"@19013564 : Boolean INDATASET;
+      "Field 11Editable"@19014585 : Boolean INDATASET;
+      "Field 12Editable"@19019958 : Boolean INDATASET;
+      "Field 13Editable"@19020987 : Boolean INDATASET;
+      "Field 14Editable"@19009464 : Boolean INDATASET;
+      "Field 15Editable"@19010485 : Boolean INDATASET;
+      "Field 16Editable"@19015810 : Boolean INDATASET;
+      "Field 17Editable"@19016887 : Boolean INDATASET;
+      "Field 18Editable"@19021220 : Boolean INDATASET;
+      "Field 19Editable"@19022241 : Boolean INDATASET;
+      "Field 20Editable"@19002108 : Boolean INDATASET;
+      StyleTxt_G@50000 : Text;
+
+    PROCEDURE CallInventoryMatrixCreation@1117300001(VAR InventoryMatrix_PT@1117300001 : Record 5053702;ShowInventory_P@1140004 : Boolean;ShowSale_P@1140003 : Boolean;ShowPurchase_P@1140002 : Boolean;ShowSalesOrder_P@1140001 : Boolean;ShowPurchaseOrder_P@1140000 : Boolean;ShowKeepInStockQty_P@1140006 : Boolean);
+    VAR
+      CreateInventoryMatrix_LC@1117300000 : Codeunit 5053273;
+    BEGIN
+      CreateInventoryMatrix_LC.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
+      CreateInventoryMatrix_LC.StartCreateMatrix(InventoryMatrix_PT,Rec,ShowInventory_P,ShowSale_P,ShowPurchase_P,
+                                                 ShowSalesOrder_P,ShowPurchaseOrder_P,ShowKeepInStockQty_P);
+    END;
+
+    PROCEDURE ShowSize@1117300004(InvMatrix@1117300003 : Record 5053702);
+    BEGIN
+      IF InvMatrix."Line Type" <> InvMatrix."Line Type"::Size THEN
+        EXIT;
+
+      CLEAR(SizeCaption);
+      SizeCaption[1] := InvMatrix."Field 1";
+      SizeCaption[2] := InvMatrix."Field 2";
+      SizeCaption[3] := InvMatrix."Field 3";
+      SizeCaption[4] := InvMatrix."Field 4";
+      SizeCaption[5] := InvMatrix."Field 5";
+      SizeCaption[6] := InvMatrix."Field 6";
+      SizeCaption[7] := InvMatrix."Field 7";
+      SizeCaption[8] := InvMatrix."Field 8";
+      SizeCaption[9] := InvMatrix."Field 9";
+      SizeCaption[10] :=InvMatrix."Field 10";
+      SizeCaption[11] :=InvMatrix."Field 11";
+      SizeCaption[12] :=InvMatrix."Field 12";
+      SizeCaption[13] :=InvMatrix."Field 13";
+      SizeCaption[14] :=InvMatrix."Field 14";
+      SizeCaption[15] :=InvMatrix."Field 15";
+      SizeCaption[16] :=InvMatrix."Field 16";
+      SizeCaption[17] :=InvMatrix."Field 17";
+      SizeCaption[18] :=InvMatrix."Field 18";
+      SizeCaption[19] :=InvMatrix."Field 19";
+      SizeCaption[20] :=InvMatrix."Field 20";
+    END;
+
+    PROCEDURE DeleteTmpLines@1140000();
+    BEGIN
+      RESET;
+      IF NOT ISEMPTY THEN BEGIN
+        DELETEALL;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    PROCEDURE GetTmpRec@1140001(VAR InventoryMatrix_PT@1140000 : Record 5053702);
+    BEGIN
+      InventoryMatrix_PT.DELETEALL;
+      RESET;
+      IF FIND('-') THEN BEGIN
+        REPEAT
+          InventoryMatrix_PT.INIT;
+          InventoryMatrix_PT.TRANSFERFIELDS(Rec);
+          InventoryMatrix_PT.INSERT;
+        UNTIL NEXT = 0;
+      END;
+      InventoryMatrix_PT.RESET;
+    END;
+
+    PROCEDURE GetTmpRecSingle@1140003(VAR InventoryMatrix_PT@1140000 : Record 5053702);
+    BEGIN
+      InventoryMatrix_PT := Rec;
+    END;
+
+    PROCEDURE CheckIfLineTypeEditable@1140002(VAR InventoryMatrix_PT@1140000 : Record 5053702) : Boolean;
+    BEGIN
+      IF InventoryMatrix_PT."Line Type" <> InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities" THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE SetItemsWithInventoryOnly@1140010(ItemsWithInventoryOnly_P@1140000 : Boolean);
+    BEGIN
+      ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
+    END;
+
+    PROCEDURE ColourForLineType@1117300006() : Integer;
+    BEGIN
+      CASE "Line Type" OF
+        "Line Type"::Inventory :
+          EXIT(0);                       // Black
+        "Line Type"::Sale :
+          EXIT(16711680);                // Blue
+        "Line Type"::"Purch. Order" :
+          EXIT(255);                     // Red
+        "Line Type"::Purchase :
+          EXIT(32768);                   // Green
+      END;
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@1119402005();
+    VAR
+      Editable_L@1119402000 : Boolean;
+      LineEditable_L@1119402001 : Boolean;
+    BEGIN
+      LineEditable_L := CheckIfLineTypeEditable(Rec);
+
+      IF "Line No." = 0 THEN
+        EXIT;
+
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 1"));
+      "Field 1Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 2"));
+      "Field 2Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 3"));
+      "Field 3Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 4"));
+      "Field 4Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 5"));
+      "Field 5Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 6"));
+      "Field 6Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 7"));
+      "Field 7Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 8"));
+      "Field 8Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 9"));
+      "Field 9Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 10"));
+      "Field 10Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 11"));
+      "Field 11Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 12"));
+      "Field 12Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 13"));
+      "Field 13Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 14"));
+      "Field 14Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 15"));
+      "Field 15Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 16"));
+      "Field 16Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 17"));
+      "Field 17Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 18"));
+      "Field 18Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 19"));
+      "Field 19Editable" := Editable_L;
+      Editable_L := LineEditable_L AND
+        CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec,Rec,FIELDNO("Field 20"));
+      "Field 20Editable" := Editable_L;
+    END;
+
+    PROCEDURE ShowDetails@1117300000();
+    VAR
+      SalesLine_LT@1117300003 : Record 37;
+      PurchaseLine_LT@1117300002 : Record 39;
+      SalesLines_LF@1117300001 : Page 516;
+      PurchaseLines_LF@1117300000 : Page 518;
+      Text001_L@1117300004 : TextConst 'DEU=Zeilenart muss Auftrag oder Bestellung sein.;ENU=Line Type must be Sales Order or Purchase.';
+      FashionManagement_LC@50000 : Codeunit 5053553;
+    BEGIN
+      IF "Line Type" = "Line Type"::"Sales Order" THEN BEGIN
+        SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETRANGE("No.","Item No.");
+        // TC100212 +++
+        //SalesLine_LT.SETRANGE(Colour,Colour);
+        //SalesLine_LT.SETRANGE("Size Run","Size Run");
+        FashionManagement_LC.InventoryMatrix_Add_SalesLine_Filter(SalesLine_LT, Colour, "Size Run");
+        // TC100212 ---
+        SalesLine_LT.SETRANGE("Location Code","Location Code");
+        SalesLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+        SalesLine_LT.SETFILTER("Shipment Date",GETFILTER("Date Filter Sales Order"));
+        SalesLines_LF.SETTABLEVIEW(SalesLine_LT);
+        SalesLines_LF.RUNMODAL;
+      END ELSE IF "Line Type" = "Line Type"::"Purch. Order" THEN BEGIN
+        PurchaseLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+        PurchaseLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        PurchaseLine_LT.SETRANGE("No.","Item No.");
+        // TC100212 +++
+        //PurchaseLine_LT.SETRANGE(Colour,Colour);
+        //PurchaseLine_LT.SETRANGE("Size Run","Size Run");
+        FashionManagement_LC.InventoryMatrix_Add_PurchaseLine_Filter(PurchaseLine_LT, Colour, "Size Run");
+        // TC100212 ---
+        PurchaseLine_LT.SETRANGE("Location Code","Location Code");
+        PurchaseLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+        PurchaseLine_LT.SETFILTER(PurchaseLine_LT."Expected Receipt Date",GETFILTER("Date Filter Sales Order"));
+        PurchaseLines_LF.SETTABLEVIEW(PurchaseLine_LT);
+        PurchaseLines_LF.RUNMODAL;
+      END ELSE
+        ERROR(Text001_L);
+    END;
+
+    LOCAL PROCEDURE OnAfterGetCurrRecord_fn@19077479();
+    BEGIN
+      CurrPage.EDITABLE(CheckIfLineTypeEditable(Rec));
+
+      IF "Line Type" = "Line Type"::"Keep in Stock Quantities" THEN
+        StartDateKeepinStockQtyEditabl := TRUE
+      ELSE
+        StartDateKeepinStockQtyEditabl := FALSE;
+    END;
+
+    LOCAL PROCEDURE LineTypeOnFormat@19027272();
+    BEGIN
+      IF "Line Type" = "Line Type"::Size THEN
+        "Line TypeEmphasize" := TRUE
+      ELSE
+        "Line TypeEmphasize" := FALSE;
+    END;
+
+    LOCAL PROCEDURE TextOnFormat@19030625();
+    BEGIN
+      IF "Line Type" = "Line Type"::Size THEN
+        TextEmphasize := TRUE
+      ELSE
+        TextEmphasize := FALSE;
+    END;
+
+    LOCAL PROCEDURE TotalQuantityOnFormat@19013623();
+    BEGIN
+      "Total QuantityEmphasize" := TRUE;
+    END;
+
+    LOCAL PROCEDURE FieldsOnFormat@19079265();
+    BEGIN
+      CASE "Line Type" OF
+        "Line Type"::Size : FieldEmphasize := TRUE;
+      ELSE
+        FieldEmphasize := FALSE;
+      END;
+    END;
+
+    PROCEDURE GetCaptionClassValue@50000(FieldNo_P@50000 : Integer) : Text;
+    BEGIN
+      IF SizeCaption[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(SizeCaption[FieldNo_P]);
+    END;
+
+    BEGIN
+    {
+      TC100212
+    }
+    END.
+  }
+}
+

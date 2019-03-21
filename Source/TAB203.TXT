@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN11.01;
   }
   PROPERTIES
   {
@@ -133,6 +133,23 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5079200;;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   Description=FN }
+    { 5079201;;Total Price Gross   ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag Brutto;
+                                                              ENU=Total Price Gross];
+                                                   Description=FN }
+    { 5079202;;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verk.-/Einkäufercode;
+                                                              ENU=Salespers./Purch. Code];
+                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5079335;;Sale Time           ;Time          ;CaptionML=[DEU=Verkaufszeit;
+                                                              ENU=Sale Time];
+                                                   Description=FN }
+    { 5079336;;Cash Register No.   ;Code10        ;CaptionML=[DEU=Kassennr.;
+                                                              ENU=Cash Register No.];
+                                                   Description=FN }
   }
   KEYS
   {
@@ -141,7 +158,11 @@
     {    ;Entry Type,Chargeable,Unit of Measure Code,Resource No.,Posting Date;
                                                    SumIndexFields=Quantity,Total Cost,Total Price,Quantity (Base) }
     {    ;Entry Type,Chargeable,Unit of Measure Code,Resource Group No.,Posting Date;
-                                                   SumIndexFields=Quantity,Total Cost,Total Price,Quantity (Base) }
+                                                   SumIndexFields=Quantity,Total Cost,Total Price,Quantity (Base);
+                                                   SIFTLevelsToMaintain=[{Entry Type,Chargeable,Unit of Measure Code,Resource Group No.},
+                                                                         {Entry Type,Chargeable,Unit of Measure Code,Resource Group No.,Posting Date:Year},
+                                                                         {Entry Type,Chargeable,Unit of Measure Code,Resource Group No.,Posting Date:Month},
+                                                                         {Entry Type,Chargeable,Unit of Measure Code,Resource Group No.,Posting Date:Day}] }
     {    ;Document No.,Posting Date                }
     {    ;Order Type,Order No.,Order Line No.,Entry Type;
                                                    SumIndexFields=Quantity }
@@ -207,6 +228,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    }
     END.
   }
 }

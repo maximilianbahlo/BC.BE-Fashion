@@ -1,0 +1,391 @@
+﻿OBJECT Codeunit 5053722 POS Webservice Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.03.18;
+    Time=17:45:33;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Amt@1117300000 : Decimal;
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TableInstanceMgt_GC@1117300003 : Codeunit 5053348;
+      CodeunitWebMgt_GC@1117300000 : Codeunit 5053407;
+      Window_G@1117300001 : Dialog;
+      Text001_G@1117300002 : TextConst 'DEU=Limitdaten werden ermittelt...;ENU="Limit data are determined... ";ESP=Limitar datos se determinan ...;FRA=Limiter les données sont déterminées ...;ITA=dati limite sono determinati ...;DES=Limitdaten werden ermittelt...;DEA=Limitdaten werden ermittelt...';
+
+    PROCEDURE GetCustomerInformation@1117300002(Code_P@1117300000 : Code[20];VAR SelectionLimit_R@1117300001 : Decimal;VAR SelectionAllowed_R@1117300002 : Boolean;VAR InvoiceAllowed_R@1117300003 : Boolean;VAR Balance_R@1117300004 : Decimal;VAR CreditLimit_R@1117300005 : Decimal;VAR SelectionBalance_R@1117300006 : Decimal) Result_R : Boolean;
+    BEGIN
+      SelectionLimit_R := 0;
+      SelectionAllowed_R := FALSE;
+      InvoiceAllowed_R := FALSE;
+      Balance_R := 0;
+      CreditLimit_R := 0;
+      SelectionBalance_R := 0;
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('customer_P', Code_P);
+        CodeunitWebMgt_GC.SetParam('selectionLimit_P', SelectionLimit_R);
+        CodeunitWebMgt_GC.SetParam('selectionAllowed_P', SelectionAllowed_R);
+        CodeunitWebMgt_GC.SetParam('invoiceAllowed_P', InvoiceAllowed_R);
+        CodeunitWebMgt_GC.SetParam('balance_P', Balance_R);
+        CodeunitWebMgt_GC.SetParam('creditLimit_P', CreditLimit_R);
+        CodeunitWebMgt_GC.SetParam('selectionBalance_P', SelectionBalance_R);
+
+        Window_G.OPEN('#1#####', Text001_G);
+        CodeunitWebMgt_GC.CallFunction('GetCustomerInformation');
+        Window_G.CLOSE;
+
+        CodeunitWebMgt_GC.GetParam_Decimal('selectionLimit_P', SelectionLimit_R);
+        CodeunitWebMgt_GC.GetParam_Boolean('selectionAllowed_P', SelectionAllowed_R);
+        CodeunitWebMgt_GC.GetParam_Boolean('invoiceAllowed_P', InvoiceAllowed_R);
+        CodeunitWebMgt_GC.GetParam_Decimal('balance_P', Balance_R);
+        CodeunitWebMgt_GC.GetParam_Decimal('creditLimit_P', CreditLimit_R);
+        CodeunitWebMgt_GC.GetParam_Decimal('selectionBalance_P', SelectionBalance_R);
+        EXIT(NOT CheckLastErrorText);
+      END;
+    END;
+
+    PROCEDURE InsertCustomer@1117300000(Location_P@1117300001 : Code[10];Pos_P@1117300002 : Code[10];Prename_P@1117300003 : Text;Surname_P@1117300004 : Text;Address_P@1117300005 : Text;PostCode_P@1117300006 : Code[20];City_P@1117300007 : Text;Birthday_P@1117300011 : Date;PhoneNo_P@1117300008 : Text;EMail_P@1117300009 : Text;Country_P@1117300010 : Code[10];VAR Code_R@1117300012 : Code[20]) : Boolean;
+    BEGIN
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('location_P', Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P', Pos_P);
+        CodeunitWebMgt_GC.SetParam('name_P', Prename_P);
+        CodeunitWebMgt_GC.SetParam('name2_P', Surname_P);
+        CodeunitWebMgt_GC.SetParam('address_P', Address_P);
+        CodeunitWebMgt_GC.SetParam('address2_P', '');
+        CodeunitWebMgt_GC.SetParam('city_P', City_P);
+        CodeunitWebMgt_GC.SetParam('postCode_P', PostCode_P);
+        CodeunitWebMgt_GC.SetParam('phoneNo_P', PhoneNo_P);
+        CodeunitWebMgt_GC.SetParam('mail_P', EMail_P);
+        CodeunitWebMgt_GC.SetParam('region_P', Country_P);
+        EXIT(CodeunitWebMgt_GC.CallFunction_Code('InsertCustomer', Code_R));
+      END;
+    END;
+
+    PROCEDURE VoucherNoAvailable@1117300003(VoucherNo_P@1117300000 : Code[20];Location_P@1117300002 : Code[10];Pos_P@1117300001 : Code[10];ProcessNo_P@1117300005 : Integer;ReceiptNo_P@1117300004 : Integer;ReceiptLineNo_P@1117300003 : Integer) Result_R : Boolean;
+    BEGIN
+      // @VoucherNoAvailable
+
+      IF LoadConnectionData(FALSE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('voucherNo_P',VoucherNo_P);
+        CodeunitWebMgt_GC.SetParam('location_P',Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P',Pos_P);
+        CodeunitWebMgt_GC.SetParam('processNo_P',ProcessNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P',ReceiptNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptLineNo_P',ReceiptLineNo_P);
+
+        CodeunitWebMgt_GC.CallFunction_Boolean('VoucherNoAvailable',Result_R);
+      END;
+    END;
+
+    PROCEDURE ChargeVoucher@1117300005(VoucherNo_P@1117300000 : Code[20];Location_P@1117300006 : Code[10];Pos_P@1117300005 : Code[10];ReceiptMode_P@1117300002 : Integer;SalesPerson_P@1117300004 : Code[10];ReceiptNo_P@1117300003 : Code[20];ReceiptLineNo_P@1117300008 : Integer;PosProcessNo_P@1117300007 : Integer) Result_R : Boolean;
+    BEGIN
+      // @ChargeVoucher
+
+      IF LoadConnectionData(FALSE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('voucherNo_P',VoucherNo_P);
+        CodeunitWebMgt_GC.SetParam('location_P',Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P',Pos_P);
+        CodeunitWebMgt_GC.SetParam('receiptMode_P',ReceiptMode_P);
+        CodeunitWebMgt_GC.SetParam('salesPerson_P',SalesPerson_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P',ReceiptNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptLineNo_P',ReceiptLineNo_P);
+        CodeunitWebMgt_GC.SetParam('posProcessNo_P',PosProcessNo_P);
+
+        CodeunitWebMgt_GC.CallFunction_Boolean('ChargeVoucher',Result_R);
+      END;
+    END;
+
+    PROCEDURE SellVoucher@1117300006(VoucherNo_P@1117300002 : Code[20];Location_P@1117300001 : Code[10];POS_P@1117300000 : Code[10];ReceiptMode_P@1117300003 : Integer;ProcessNo_P@1117300006 : Integer;ReceiptNo_P@1117300005 : Integer;ReceiptLineNo_P@1117300004 : Integer;Amount_P@1117300007 : Decimal) Result_R : Boolean;
+    BEGIN
+      // @SellVoucher
+
+      IF LoadConnectionData(FALSE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('voucherNo_P',VoucherNo_P);
+        CodeunitWebMgt_GC.SetParam('location_P',Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P',POS_P);
+        CodeunitWebMgt_GC.SetParam('receiptMode_P',ReceiptMode_P);
+        CodeunitWebMgt_GC.SetParam('processNo_P',ProcessNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P',ReceiptNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptLineNo_P',ReceiptLineNo_P);
+        CodeunitWebMgt_GC.SetParam('amount_P',Amount_P);
+
+        CodeunitWebMgt_GC.CallFunction_Boolean('SellVoucher',Result_R);
+      END;
+    END;
+
+    PROCEDURE ResetVoucher@1117300007(VoucherNo_P@1117300002 : Code[20];Location_P@1117300001 : Code[10];POS_P@1117300000 : Code[10];ProcessNo_P@1117300005 : Integer;ReceiptNo_P@1117300004 : Integer;ReceiptLineNo_P@1117300003 : Integer) Result_R : Boolean;
+    BEGIN
+      // @ResetVoucher
+
+      IF LoadConnectionData(FALSE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('voucherNo_P',VoucherNo_P);
+        CodeunitWebMgt_GC.SetParam('location_P',Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P',POS_P);
+        CodeunitWebMgt_GC.SetParam('processNo_P',ProcessNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P',ReceiptNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptLineNo_P',ReceiptLineNo_P);
+
+        CodeunitWebMgt_GC.CallFunction_Boolean('ResetVoucher',Result_R);
+      END;
+    END;
+
+    PROCEDURE RedeemVoucher@1117300014(VoucherNo_P@1117300000 : Code[20];Location_P@1117300007 : Code[10];POS_P@1117300006 : Code[10];Amount_P@1117300003 : Decimal;SalesPerson_P@1117300002 : Code[10];ReceiptNo_P@1117300001 : Code[20];ProcessNo_P@1117300008 : Integer;ReceiptLineNo_P@1117300004 : Integer;Redeemed_P@50000 : Boolean) Result_R : Boolean;
+    BEGIN
+      // @RedeemVoucher
+
+      IF LoadConnectionData(FALSE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('voucherNo_P',VoucherNo_P);
+        CodeunitWebMgt_GC.SetParam('location_P',Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P',POS_P);
+        CodeunitWebMgt_GC.SetParam('amount_P',Amount_P);
+        CodeunitWebMgt_GC.SetParam('salesPerson_P',SalesPerson_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P',ReceiptNo_P);
+        CodeunitWebMgt_GC.SetParam('processNo_P',ProcessNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptLineNo_P',ReceiptLineNo_P);
+        CodeunitWebMgt_GC.SetParam('redeemed_P',Redeemed_P); // TC100081
+
+        CodeunitWebMgt_GC.CallFunction_Boolean('RedeemVoucher',Result_R);
+      END;
+    END;
+
+    PROCEDURE SetOrderStatus@1117300010(OrderNo_P@1117300002 : Code[20]) Result_R : Boolean;
+    BEGIN
+      // @SetOrderStatus
+      // TC100019
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('orderNo_P',OrderNo_P);
+
+        CodeunitWebMgt_GC.CallFunction('RegisterOnlineOrder');
+      END;
+    END;
+
+    PROCEDURE GetRetoureData@1117300009(Location_P@1117300001 : Code[10];POS_P@1117300002 : Code[10];Receipt_P@1117300003 : Integer) Result_R : BigInteger;
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+    BEGIN
+      // TC100059
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('clientLocation_P', CashRegisterSetup_LT.Location);
+        CodeunitWebMgt_GC.SetParam('clientPOS_P', CashRegisterSetup_LT.POS);
+        CodeunitWebMgt_GC.SetParam('location_P', Location_P);
+        CodeunitWebMgt_GC.SetParam('pOS_P', POS_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P', Receipt_P);
+
+        CodeunitWebMgt_GC.CallFunction_BigInteger('GetReceiptDataRetoure', Result_R);
+      END;
+    END;
+
+    PROCEDURE GetInvoiceData@50002(Barcode_P@1117300001 : Code[20]) Result_R : BigInteger;
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+    BEGIN
+      // TC100059
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('clientLocation_P', CashRegisterSetup_LT.Location);
+        CodeunitWebMgt_GC.SetParam('clientPOS_P', CashRegisterSetup_LT.POS);
+        CodeunitWebMgt_GC.SetParam('invoiceNo_P', Barcode_P);
+
+        CodeunitWebMgt_GC.CallFunction_BigInteger('GetReceiptDataInvoice', Result_R);
+      END;
+    END;
+
+    PROCEDURE ConfirmDeliveryToStore@50000(No_P@50001 : Code[20]) Result_R : Boolean;
+    VAR
+      CashRegisterSetup_LT@50000 : Record 5053250;
+    BEGIN
+      // TC100068
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('no_P', No_P);
+        CodeunitWebMgt_GC.CallFunction_Boolean('ConfirmDeliveryToStore', Result_R);
+      END;
+    END;
+
+    PROCEDURE GetOrderNoFromReceiptNo@50003(Location_P@50003 : Code[20];POS_P@50002 : Code[10];ReceiptNo_P@50001 : Integer) Result_R : Code[20];
+    VAR
+      CashRegisterSetup_LT@50000 : Record 5053250;
+    BEGIN
+      // TC100068
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('location_P', Location_P);
+        CodeunitWebMgt_GC.SetParam('pOS_P', POS_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P', ReceiptNo_P);
+        CodeunitWebMgt_GC.CallFunction_Code('GetOrderNoFromReceiptNo', Result_R);
+      END;
+    END;
+
+    PROCEDURE GetReceiptXmlData@50001(Location_P@50000 : Code[10];Pos_P@50001 : Code[10];Process_P@50003 : Integer;Receipt_P@50002 : Integer;VAR Xml_R@50004 : Text;VAR ReceiptType_R@50005 : Integer) Result_R : Boolean;
+    BEGIN
+      // TC100073
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('location_P', Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P', Pos_P);
+        CodeunitWebMgt_GC.SetParam('process_P', Process_P);
+        CodeunitWebMgt_GC.SetParam('receipt_P', Receipt_P);
+        CodeunitWebMgt_GC.SetParam('receiptType_P', 0);
+        Result_R := CodeunitWebMgt_GC.CallFunction_Text('GetReceiptSlipXml', Xml_R);
+        CodeunitWebMgt_GC.GetParam_Integer('receiptType_P', ReceiptType_R);
+      END;
+    END;
+
+    PROCEDURE CheckForTaxFreeReceipt@50004(Location_P@1117300003 : Code[10];Pos_P@1117300004 : Code[10];ProcessNo_P@1117300005 : Integer;ReceiptNo_P@1117300006 : Integer;VAR Barcode_R@1117300007 : Code[20]) Result_R : Boolean;
+    BEGIN
+      // TC100073
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('location_P', Location_P);
+        CodeunitWebMgt_GC.SetParam('pos_P', Pos_P);
+        CodeunitWebMgt_GC.SetParam('processNo_P', ProcessNo_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P', ReceiptNo_P);
+        CodeunitWebMgt_GC.SetParam('barcode_P', '');
+        CodeunitWebMgt_GC.CallFunction_Boolean('CheckTaxFreeReceipt', Result_R);
+        CodeunitWebMgt_GC.GetParam_Code('barcode_P', Barcode_R);
+      END;
+    END;
+
+    PROCEDURE GetSelectionData@50005(Location_P@1117300001 : Code[10];POS_P@1117300002 : Code[10];Receipt_P@1117300003 : Integer;Barcode_P@50000 : Code[20]) Result_R : BigInteger;
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+    BEGIN
+      // TC100086
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset;
+        CodeunitWebMgt_GC.SetParam('clientLocation_P', CashRegisterSetup_LT.Location);
+        CodeunitWebMgt_GC.SetParam('clientPOS_P', CashRegisterSetup_LT.POS);
+        CodeunitWebMgt_GC.SetParam('location_P', Location_P);
+        CodeunitWebMgt_GC.SetParam('pOS_P', POS_P);
+        CodeunitWebMgt_GC.SetParam('receiptNo_P', Receipt_P);
+        CodeunitWebMgt_GC.SetParam('orderNo_P', Barcode_P);
+
+        CodeunitWebMgt_GC.CallFunction_BigInteger('GetReceiptDataSelection', Result_R);
+      END;
+    END;
+
+    LOCAL PROCEDURE "########################"@1117300001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE LoadConnectionData@1117300008(ShowError_P@1117300002 : Boolean) Result_R : Boolean;
+    VAR
+      CashRegisterSetupII_LT@1117300001 : Record 5053261;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+
+      TableInstanceMgt_LC.GetCashRegisterSetupII(CashRegisterSetupII_LT);
+
+      // TC100073 +++
+      //Result_R := CodeunitWebMgt_GC.Connect(CashRegisterSetupII_LT."WS-Server",
+      Result_R := CodeunitWebMgt_GC.Connect2(CashRegisterSetupII_LT."WS-Server",
+      // TC100073 ---
+                                            CashRegisterSetupII_LT."WS-Port",
+                                            CashRegisterSetupII_LT."WS-NavServer",
+                                            CashRegisterSetupII_LT."WS-Company",
+                                            CashRegisterSetupII_LT."WS-Codeunit",
+                                            CashRegisterSetupII_LT."WS User",
+                                            // TC100073 +++
+                                            //CashRegisterSetupII_LT."WS Password");
+                                            CashRegisterSetupII_LT."WS Password",
+                                            CashRegisterSetupII_LT."WS-SSL");
+                                            // TC100073 ---
+
+      // TC100083 +++
+      //IF NOT Result_R THEN
+      IF NOT Result_R AND ShowError_P THEN
+      // TC100083 ---
+        CheckLastErrorText;
+    END;
+
+    LOCAL PROCEDURE CheckLastErrorText@1117300004() : Boolean;
+    VAR
+      Error_L@1117300000 : Text;
+    BEGIN
+      Error_L := CodeunitWebMgt_GC.GetLastErrorText;
+
+      IF Error_L <> '' THEN
+        MESSAGE(Error_L);
+
+      EXIT(Error_L <> '');
+    END;
+
+    LOCAL PROCEDURE "#######POS TAX FREE########"@1117300011();
+    BEGIN
+    END;
+
+    PROCEDURE GetReceiptTAXFreeAmount@1117300012(VATReceiptID_P@1117300000 : Code[20];CurrentReceiptID_P@1117300001 : Code[20]) Result_R : Decimal;
+    BEGIN
+      // @GetReceiptTAXFreeAmount()
+      // TC100174
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset();
+        CodeunitWebMgt_GC.SetParam('vATReceiptID_P', VATReceiptID_P);
+        CodeunitWebMgt_GC.SetParam('currentReceiptID_P', CurrentReceiptID_P);
+        CodeunitWebMgt_GC.CallFunction_Decimal('GetReceiptTAXFreeAmount', Result_R);
+      END;
+    END;
+
+    PROCEDURE SetStatusTaxFree@1117300013(VATReceiptID_P@1117300001 : Code[20];CurrentReceiptID_P@1117300000 : Code[20]) Result_R : Boolean;
+    BEGIN
+      // @SetStatusTaxFree()
+      // TC100174
+
+      IF LoadConnectionData(TRUE) THEN BEGIN
+        CodeunitWebMgt_GC.Reset();
+        CodeunitWebMgt_GC.SetParam('vATReceiptID_P', VATReceiptID_P);
+        CodeunitWebMgt_GC.SetParam('currentReceiptID_P', CurrentReceiptID_P);
+        CodeunitWebMgt_GC.CallFunction_Boolean('SetStatusTaxFree', Result_R);
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100019
+      TC100059
+      TC100068
+      TC100073
+      TC100081
+      TC100083
+      TC100086
+      TC100174
+    }
+    END.
+  }
+}
+

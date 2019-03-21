@@ -1,0 +1,83 @@
+﻿OBJECT Page 5232593 Translation Language Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Übersetzung - Sprachauswahl;
+               ENU=Translation Language Selection];
+    SourceTable=Table5232591;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300012;1 ;ActionGroup;
+                      CaptionML=[DEU=Überse&tzung;
+                                 ENU=&Translation] }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Alle konfigurierten Sprachen eintragen;
+                                 ENU=Insert all configured languages];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 InsertAllLanguages;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code;
+                OnValidate=BEGIN
+                             CodeOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           WinLang@1117300000 : Record 2000000045;
+                         BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"Windows Languages",WinLang) = ACTION::LookupOK THEN BEGIN
+                             VALIDATE(Code,WinLang."Abbreviated Name");
+                             CurrPage.UPDATE;
+                           END;
+                         END;
+                          }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Name }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Windows Language ID";
+                Visible=FALSE }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Language Two Letter Code";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CodeOnAfterValidate@19050293();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

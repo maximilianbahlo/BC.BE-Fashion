@@ -1,0 +1,1707 @@
+﻿OBJECT Page 5053610 POS Web Touchscreen
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.03.18;
+    Time=17:52:25;
+    Version List=BE.POS 10.00 SIL,WC,WCF;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Touchscreen-Kasse;
+               ENU=Touchscreen-POS;
+               ESP=Pedido pantalla táctil;
+               FRA=Touchscreen Commander;
+               HUN=ÉrintΣképernyΣ Pénztár;
+               ITA=Touchscreen Checkout;
+               NLD=touchscreen Afrekenen;
+               DES=Touchscreen-Kasse;
+               DEA=Touchscreen-Kasse];
+    OnInit=BEGIN
+
+             // TC100176 +++
+             MaxReceiptRollCount_G := 20;
+             MaxFunctionBtnRowCount_G := 5;
+             MaxFunctionBtnColCount_G := 4;
+             // TC100176 ---
+           END;
+
+    OnOpenPage=VAR
+                 CashRegisterSetup_LT@1117300000 : Record 5053250;
+                 Text001_L@65601 : TextConst 'DEU=LIVE-POS erst ab %1 nutzbar!;ENU=LIVE-POS erst ab %1 nutzbar!';
+                 Text002_L@65602 : TextConst 'DEU=TEST-POS nur bis zum %1 nutzbar!;ENU=TEST-POS nur bis zum %1 nutzbar!';
+                 Wcf_LP@50000 : Page 5053542;
+                 Json_L@50002 : Text;
+                 Status_L@50003 : Text;
+                 Code_L@50004 : Text;
+                 Message_L@50005 : Text;
+               BEGIN
+
+                 TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+                 Management_GC.LockSession(TRUE);
+                 // TC100079 +++
+                 // TC100128 +++
+                 //FormFunction_GC.POSFormRun(CashRegisterSetup_LT);
+                 //Json_L := Wcf_LP.ExecuteSingleCommand(WcfManagement_GC.GetUriAvailable(), '');
+                 //IF WcfManagement_GC.GetDefaultResultValues(Json_L, Status_L, Code_L, Message_L) THEN BEGIN
+                 //  WcfAvailable_G := Status_L = WcfManagement_GC.GetWcfStatusOk();
+                 //END;
+                 InitializeWcf(CashRegisterSetup_LT);
+                 // TC100128 ---
+
+                 // TC100091 +++
+                 //IF WcfAvailable_G THEN BEGIN
+                 //  FormFunction_GC.POSFormRun(CashRegisterSetup_LT);
+                 //END;
+                 FormFunction_GC.POSFormRun(CashRegisterSetup_LT);
+                 // TC100091 ---
+                 // TC100079 ---
+               END;
+
+    OnClosePage=VAR
+                  CashRegisterSetup_LT@50000 : Record 5053250;
+                  Wcf_LP@50001 : Page 5053542;
+                  WcfManagement_LC@50002 : Codeunit 5053540;
+                BEGIN
+
+                  Management_GC.LockSession(FALSE);
+                  // TC100079 +++
+                  TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+                  FormFunction_GC.POSFormClose(CashRegisterSetup_LT);
+                  // TC100079 ---
+
+                  CleanUpWcf(CashRegisterSetup_LT); // TC100128
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                Name=Web;
+                ControlAddIn=[Beterna.Bepos.Web.INavWebWrapper;PublicKeyToken=54bef7455254d997] }
+
+  }
+  CODE
+  {
+    VAR
+      WebStyle_GT@65600 : Record 5053701;
+      TableInstanceMgt_GC@1117300006 : Codeunit 5053348;
+      HtmlManagement_GC@1117300003 : Codeunit 5053721;
+      LookupManagement_GC@1117300010 : Codeunit 5053723;
+      PageControl_GC@1117300004 : Codeunit 5053293;
+      FormFunction_GC@1117300000 : Codeunit 5053281;
+      Management_GC@1117300009 : Codeunit 5053250;
+      ConstantManagement_GC@1117300005 : Codeunit 5053725;
+      WcfManagement_GC@50002 : Codeunit 5053540;
+      DisplayManagement_GC@50005 : Codeunit 5053269;
+      ScanField_G@1117300001 : Text;
+      CurrReceiptLine_G@1117300002 : Integer;
+      CurrRollLine_G@1117300007 : Integer;
+      Semaphore_G@1117300008 : Boolean;
+      Text001_G@50000 : TextConst 'DEU=Der BE-POS Windows Dienst ist nicht verfübar. Bitte stellen Sie sicher, dass der BE-POS Windows Dienst installiert und gestartet wurde.;ENU=The BE-POS windows service is not available. Please be sure, that the BE-POS windows service is installed and running.;DES=Der BE-POS Windows Dienst ist nicht verfübar. Bitte stellen Sie sicher, dass der BE-POS Windows Dienst installiert und gestartet wurde.;DEA=Der BE-POS Windows Dienst ist nicht verfübar. Bitte stellen Sie sicher, dass der BE-POS Windows Dienst installiert und gestartet wurde.';
+      WcfAvailable_G@50001 : Boolean;
+      JsonManagement_GC@50003 : Codeunit 5053738;
+      ScanfieldSemaphore_G@50004 : Boolean;
+      PosState_G@50006 : 'None,CleanUp';
+      RemainingWcfCommands_G@50007 : Integer;
+      ReceiptRollCount_G@50013 : Integer;
+      MaxReceiptRollCount_G@50008 : Integer;
+      MaxFunctionBtnColCount_G@50010 : Integer;
+      MaxFunctionBtnRowCount_G@50011 : Integer;
+      Utility_G@50009 : Codeunit 5053330;
+      ReceiptRoll_GT@50012 : Record 5053257;
+
+    LOCAL PROCEDURE Build@1117300000();
+    VAR
+      Cell_L@1117300000 : Text;
+    BEGIN
+
+      Cell_L := LayoutCell + '0';
+      AddDiv(ControlAddIn, LayoutFrame, '');
+      SetGridDefinition(LayoutFrame, '100%', '100%');
+      SetColumnDefinition(LayoutFrame, '33.3% 33.3% 33.3%');
+      SetRowDefinition(LayoutFrame, '5% 23.75% 23.75% 23.75% 23.75%');
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(LayoutFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 1, 1, 1, 3);
+      SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '5px');
+      BuildStatusFrame(Cell_L);
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(LayoutFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 2, 1, 3, 1);
+      SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '5px');
+      BuildReceiptFrame(Cell_L);
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(LayoutFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 2, 2, 2, 2);
+      SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '5px');
+      BuildFunctionFrame(Cell_L);
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(LayoutFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 5, 1, 1, 1);
+      SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '5px');
+      BuildInputFrame(Cell_L);
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(LayoutFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 4, 2, 2, 1);
+      SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '5px');
+      BuildInfoFrame(Cell_L);
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(LayoutFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 4, 3, 2, 1);
+      SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '5px');
+      BuildDigitFrame(Cell_L);
+    END;
+
+    LOCAL PROCEDURE BuildStatusFrame@1117300004(Parent_P@1117300000 : Text);
+    VAR
+      Col_L@1117300003 : Integer;
+      Cell_L@1117300001 : Text;
+      Label_L@1117300002 : Text;
+    BEGIN
+
+      Cell_L := StatusCell + FORMAT(Col_L);
+      Label_L := StatusLabel + FORMAT(Col_L);
+
+      AddDiv(Parent_P, StatusFrame, '');
+      SetGridDefinition(StatusFrame, '100%', '100%');
+      SetColumnDefinition(StatusFrame, '25% 25% 25% 25%');
+      SetRowDefinition(StatusFrame, '100%');
+
+      FOR Col_L := 1 TO 4 DO BEGIN
+        Cell_L := INCSTR(Cell_L);
+        AddDiv(StatusFrame, Cell_L, '');
+        SetGridPosition(Cell_L, 1, Col_L, 1, 1);
+        Label_L := INCSTR(Label_L);
+        AddLabel(Cell_L, Label_L, Label);
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildReceiptFrame@1117300005(Parent_P@1117300005 : Text);
+    VAR
+      Cell_L@1117300000 : Text;
+      Label_L@50001 : Text;
+      Row_L@1117300001 : Integer;
+      Col_L@1117300002 : Integer;
+      Position_L@50000 : Integer;
+    BEGIN
+      // TC100176
+
+      Cell_L := ReceiptCell + FORMAT(Row_L);
+      Label_L := ReceiptLabel + FORMAT(Row_L);
+
+      AddDiv(Parent_P, ReceiptFrame, '');
+      SetGridDefinition(ReceiptFrame, '100%', '100%');
+      SetColumnDefinition(ReceiptFrame, '25% 25% 25% 25%');
+      SetRowDefinition(ReceiptFrame, '90% 10%');
+
+      AddDiv(ReceiptFrame, ReceiptRoll, '');
+      SetGridPosition(ReceiptRoll, 1, 1, 1, 4);
+      SetGridDefinition(ReceiptRoll, '100%', '100%');
+      SetColumnDefinition(ReceiptRoll, '70% 30%');
+      SetRowDefinition(ReceiptRoll, Utility_G.PADSTR2('', (STRLEN(FORMAT(100 / MaxReceiptRollCount_G)) + 2) * MaxReceiptRollCount_G, FORMAT(100 / MaxReceiptRollCount_G) + '% ', '='));
+
+      //AddEvent(ReceiptRoll, 'mousewheel', 'wheelDelta');
+
+      FOR Row_L := 1 TO MaxReceiptRollCount_G DO BEGIN
+        FOR Col_L := 1 TO 2 DO BEGIN
+          Cell_L := INCSTR(Cell_L);
+          AddDiv(ReceiptRoll, Cell_L, '');
+          SetRowDefinition(Cell_L, '100%');
+          SetGridPosition(Cell_L, Row_L, Col_L, 1, 1);
+
+          CASE Col_L OF
+            1: SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '0px 0px 0px 1px');
+            2: SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '0px 1px 0px 0px');
+          END;
+
+          Position_L += 1;
+          CASE (Position_L) OF
+            1: SetProperty(Cell_L, HtmlManagement_GC.PROP_BORDERRADIUS, '10px 0px 0px 0px');
+            2: SetProperty(Cell_L, HtmlManagement_GC.PROP_BORDERRADIUS, '0px 10px 0px 0px');
+            MaxReceiptRollCount_G * 2: SetProperty(Cell_L, HtmlManagement_GC.PROP_BORDERRADIUS, '0px 0px 10px 0px');
+            MaxReceiptRollCount_G * 2 - 1: SetProperty(Cell_L, HtmlManagement_GC.PROP_BORDERRADIUS, '0px 0px 0px 10px');
+          END;
+
+          Label_L := INCSTR(Label_L);
+          AddLabel(Cell_L, Label_L, '');
+          AddEvent(Label_L, HtmlManagement_GC.EV_CLICK, EntryNoReceiptLine);
+        END;
+      END;
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(ReceiptFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 2, 1, 1, 1);
+      AddButton(Cell_L, ReceiptScrollUp, '');
+      AddEvent(ReceiptScrollUp, HtmlManagement_GC.EV_CLICK, '');
+      AddImage(ReceiptScrollUp, CREATEGUID, HtmlManagement_GC.IMG_UP, '80%', '60%', '');
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(ReceiptFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 2, 2, 1, 1);
+      AddButton(Cell_L, ReceiptScrollDown, '');
+      AddEvent(ReceiptScrollDown, HtmlManagement_GC.EV_CLICK, '');
+      AddImage(ReceiptScrollDown, CREATEGUID, HtmlManagement_GC.IMG_DOWN, '80%', '60%', '');
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(ReceiptFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 2, 3, 1, 1);
+      SetProperty(Cell_L, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_RIGHT);
+      AddImage(Cell_L, ChangeImage, HtmlManagement_GC.IMG_CHANGE, '100%', '50%', '');
+
+      Cell_L := INCSTR(Cell_L);
+      AddDiv(ReceiptFrame, Cell_L, '');
+      SetGridPosition(Cell_L, 2, 4, 1, 1);
+      AddLabel(Cell_L, ReceiptAmount, Label);
+    END;
+
+    LOCAL PROCEDURE BuildFunctionFrame@1117300001(Parent_P@1117300007 : Text);
+    VAR
+      Row_L@1117300002 : Integer;
+      Col_L@1117300001 : Integer;
+      Cell_L@1117300003 : Text;
+      Button_L@1117300000 : Text;
+    BEGIN
+
+      Cell_L := FunctionCell + '0';
+      Button_L := FunctionButton + '0';
+
+      AddDiv(Parent_P, FunctionFrame, '');
+      SetGridDefinition(FunctionFrame, '100%', '100%');
+
+      // TC100176 +++
+      //SetColumnDefinition(FunctionFrame, '25% 25% 25% 25%');
+      //SetRowDefinition(FunctionFrame, '20% 20% 20% 20% 20%');
+      SetColumnDefinition(FunctionFrame, Utility_G.PADSTR2('', (STRLEN(FORMAT(100 / MaxFunctionBtnColCount_G)) + 2) * MaxFunctionBtnColCount_G, FORMAT(100 / MaxFunctionBtnColCount_G) + '% ', '='));
+      SetRowDefinition(FunctionFrame, Utility_G.PADSTR2('', (STRLEN(FORMAT(100 / MaxFunctionBtnRowCount_G)) + 2) * MaxFunctionBtnRowCount_G, FORMAT(100 / MaxFunctionBtnRowCount_G) + '% ', '='));
+      // TC100176 ---
+
+      FOR Row_L := 1 TO MaxFunctionBtnRowCount_G DO BEGIN
+        FOR Col_L := 1 TO MaxFunctionBtnColCount_G DO BEGIN
+          Cell_L := INCSTR(Cell_L);
+          AddDiv(FunctionFrame, Cell_L, '');
+          SetGridPosition(Cell_L, Row_L, Col_L, 1, 1);
+          //SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '1px'); // TC100176
+
+          Button_L := INCSTR(Button_L);
+          AddButton(Cell_L, Button_L, Button);
+          AddEvent(Button_L, HtmlManagement_GC.EV_CLICK, FunctionNo);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildInputFrame@1117300113(Parent_P@1117300003 : Text);
+    VAR
+      Row_L@1117300002 : Integer;
+      Cell_L@1117300001 : Text;
+      Label_L@1117300000 : Text;
+    BEGIN
+
+      Cell_L := InputCell + '0';
+
+      AddDiv(Parent_P, InputFrame, '');
+      SetGridDefinition(InputFrame, '100%', '100%');
+      SetColumnDefinition(InputFrame, '100%');
+      SetRowDefinition(InputFrame, '50% 50%');
+
+      FOR Row_L := 1 TO 2 DO BEGIN
+        Cell_L := INCSTR(Cell_L);
+        AddDiv(InputFrame, Cell_L, '');
+        SetGridPosition(Cell_L, Row_L, 1, 1, 1);
+        SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '5px');
+
+        CASE Row_L OF
+          1:
+          BEGIN
+            AddLabel(Cell_L, Status, Label);
+          END;
+          2:
+          BEGIN
+            AddInput(Cell_L, Scanfield, HtmlManagement_GC.TYPE_TEXT, Input);
+            AddEvent(Scanfield, HtmlManagement_GC.EV_CHANGE, HtmlManagement_GC.ATTR_VALUE);
+            AddEvent(Scanfield, HtmlManagement_GC.EV_KEYDOWN, HtmlManagement_GC.ATTR_VALUE);
+            AddEvent(Scanfield, HtmlManagement_GC.EV_KEYUP, HtmlManagement_GC.ATTR_KEYCODE);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildInfoFrame@1117300029(Parent_P@1117300003 : Text);
+    VAR
+      Row_L@1117300004 : Integer;
+      Cell_L@1117300001 : Text;
+      Label_L@1117300000 : Text;
+    BEGIN
+
+      Cell_L := InfoCell + '0';
+      Label_L := InfoLabel + '0';
+
+      AddDiv(Parent_P, InfoFrame, '');
+      SetGridDefinition(InfoFrame, '100%', '100%');
+      SetColumnDefinition(InfoFrame, '100%');
+      SetRowDefinition(InfoFrame, '10% 10% 10% 10% 10% 10% 10% 10% 10% 10%');
+
+      FOR Row_L := 1 TO 10 DO BEGIN
+        Cell_L := INCSTR(Cell_L);
+        AddDiv(InfoFrame, Cell_L, '');
+        SetGridPosition(Cell_L, Row_L, 1, 1, 1);
+
+        Label_L := INCSTR(Label_L);
+        AddLabel(Cell_L, Label_L, Label);
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildDigitFrame@1117300014(Parent_P@1117300000 : Text);
+    VAR
+      Row_L@1117300004 : Integer;
+      Col_L@1117300005 : Integer;
+      Table_L@1117300006 : Text;
+      Line_L@1117300003 : Text;
+      Cell_L@1117300002 : Text;
+      Button_L@1117300001 : Text;
+    BEGIN
+
+      Cell_L := DigitCell + '0';
+      Button_L := DigitButton + '0';
+
+      AddDiv(Parent_P, DigitFrame, '');
+      SetGridDefinition(DigitFrame, '100%', '100%');
+      SetColumnDefinition(DigitFrame, '25% 25% 25% 25%');
+      SetRowDefinition(DigitFrame, '25% 25% 25% 25%');
+
+      FOR Row_L := 1 TO 4 DO BEGIN
+        FOR Col_L := 1 TO 4 DO BEGIN
+          IF (Col_L < 4) OR ((Col_L = 4) AND (Row_L MOD 2 <> 0)) THEN BEGIN
+            Cell_L := INCSTR(Cell_L);
+            AddDiv(DigitFrame, Cell_L, '');
+            IF Col_L = 4 THEN
+              SetGridPosition(Cell_L, Row_L, Col_L, 2, 1)
+            ELSE
+              SetGridPosition(Cell_L, Row_L, Col_L, 1, 1);
+            //SetProperty(Cell_L, HtmlManagement_GC.PROP_MARGIN, '1px'); // TC100176
+
+            Button_L := INCSTR(Button_L);
+            AddButton(Cell_L, Button_L, Button);
+            IF (Row_L = 1) AND (Col_L = 4) THEN
+              // TC100176 +++
+              //AddImage(Button_L, LookupImage, HtmlManagement_GC.IMG_LOUPE, Image, '70%', '50%');
+              AddImage(Button_L, LookupImage, HtmlManagement_GC.IMG_LOUPE, '60%', '80%', '');
+              // TC100176 ---
+
+            AddEvent(Button_L, HtmlManagement_GC.EV_CLICK, HtmlManagement_GC.ATTR_TEXTCONTENT);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE Init@65606();
+    VAR
+      Blob_LT@1117300001 : Record 99008535;
+      Utility_LC@1117300002 : Codeunit 5053330;
+    BEGIN
+
+      TableInstanceMgt_GC.GetWebStyle(WebStyle_GT);
+
+      WebStyle_GT.CALCFIELDS("Background Image");
+      IF WebStyle_GT."Background Image".HASVALUE THEN BEGIN
+        Blob_LT.DELETEALL;
+        Blob_LT.Blob := WebStyle_GT."Background Image";
+        Blob_LT.INSERT;
+        Utility_LC.Convert2Base64(Blob_LT);
+        SetBackgroundImgBase64(LayoutFrame, Utility_LC.Convert2Base64(Blob_LT), 'center', 'cover');
+      END ELSE BEGIN
+        SetProperty(LayoutFrame, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Background Color");
+      END;
+
+      InitStatusFrame;
+      InitReceiptFrame;
+      InitFunctionFrame;
+      InitInputFrame;
+      InitInfoFrame;
+      InitDigitFrame;
+    END;
+
+    LOCAL PROCEDURE InitStatusFrame@65605();
+    VAR
+      Label_L@1117300000 : Text;
+      Col_L@1117300001 : Integer;
+    BEGIN
+
+      SetProperty(StatusFrame, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Status Frame Back Color");
+
+      Label_L := StatusLabel + FORMAT(Col_L);
+      FOR Col_L := 1 TO 4 DO BEGIN
+        Label_L := INCSTR(Label_L);
+        SetProperty(Label_L, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Status Frame Font");
+        SetProperty(Label_L, HtmlManagement_GC.PROP_FONTSIZE, FORMAT(WebStyle_GT."Status Frame Font Size"));
+        SetProperty(Label_L, HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Status Frame Font Color");
+        SetLabelStyle(Label_L);
+
+        CASE Col_L OF
+          1, 2: SetProperty(Label_L, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_LEFT);
+          3, 4: SetProperty(Label_L, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_RIGHT);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InitReceiptFrame@65604();
+    VAR
+      Row_L@1117300003 : Integer;
+      Col_L@1117300004 : Integer;
+      Label_L@1117300002 : Text;
+    BEGIN
+      // TC100176
+
+      Label_L := ReceiptLabel + FORMAT(Row_L);
+
+      SetProperty(ReceiptRoll, HtmlManagement_GC.PROP_BORDER, '0.25px solid black');
+      SetProperty(ReceiptRoll, HtmlManagement_GC.PROP_BORDERRADIUS, '10px');
+
+      FOR Row_L := 1 TO MaxReceiptRollCount_G DO BEGIN
+        FOR Col_L := 1 TO 2 DO BEGIN
+          Label_L := INCSTR(Label_L);
+          SetLabelStyle(Label_L);
+          CASE Col_L OF
+            1: SetProperty(Label_L, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_LEFT);
+            2: SetProperty(Label_L, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_RIGHT);
+          END;
+          SetProperty(Label_L, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Receipt Frame Font");
+          SetProperty(Label_L, HtmlManagement_GC.PROP_FONTSIZE, FORMAT(WebStyle_GT."Receipt Frame Font Size"));
+          SetProperty(Label_L, HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Receipt Frame Font Color");
+        END;
+      END;
+
+      SetButtonStyle(ReceiptScrollUp);
+      SetProperty(ReceiptScrollUp, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Function Frame Back Color");
+
+      SetButtonStyle(ReceiptScrollDown);
+      SetProperty(ReceiptScrollDown, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Function Frame Back Color");
+
+      SetProperty(ChangeImage, HtmlManagement_GC.PROP_ALIGN, HtmlManagement_GC.ALIGN_RIGHT);
+      SetProperty(ChangeImage, HtmlManagement_GC.PROP_VISIBILITY, HtmlManagement_GC.VIS_HIDDEN);
+
+      SetLabelStyle(ReceiptAmount);
+      SetProperty(ReceiptAmount, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_RIGHT);
+      SetProperty(ReceiptAmount, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Receipt Frame Font");
+      SetProperty(ReceiptAmount, HtmlManagement_GC.PROP_COLOR, FORMAT(WebStyle_GT."Receipt Frame Font Color"));
+      SetProperty(ReceiptAmount, HtmlManagement_GC.PROP_FONTSIZE, '200%');
+
+      CurrReceiptLine_G := 0;
+    END;
+
+    LOCAL PROCEDURE InitFunctionFrame@65603();
+    VAR
+      Button_L@1117300001 : Text;
+      Btn_L@1117300000 : Integer;
+    BEGIN
+
+      Button_L := FunctionButton + FORMAT(Btn_L);
+
+      FOR Btn_L := 1 TO MaxFunctionBtnColCount_G * MaxFunctionBtnRowCount_G DO BEGIN
+        Button_L := INCSTR(Button_L);
+        SetProperty(Button_L, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Function Frame Font");
+        SetProperty(Button_L, HtmlManagement_GC.PROP_FONTSIZE, FORMAT(WebStyle_GT."Function Frame Font Size"));
+        SetProperty(Button_L, HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Function Frame Font Color");
+        SetProperty(Button_L, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Function Frame Back Color");
+        SetButtonStyle(Button_L);
+      END;
+    END;
+
+    LOCAL PROCEDURE InitInputFrame@65602();
+    VAR
+      Btn_L@1117300000 : Integer;
+      Button_L@1117300001 : Text;
+    BEGIN
+
+      SetLabelStyle(Status);
+      SetProperty(Status, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_LEFT);
+      SetProperty(Status, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Input Frame Font");
+      SetProperty(Status, HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Input Frame Font Color");
+      SetProperty(Status, HtmlManagement_GC.PROP_FONTSIZE, FORMAT(WebStyle_GT."Input Frame Font Size"));
+
+      ScanField_G := '';
+      SetProperty(Scanfield, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_LEFT);
+      SetProperty(Scanfield, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Input Frame Font");
+      SetProperty(Scanfield, HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Input Frame Font Color");
+      SetProperty(Scanfield, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Input Frame Back Color");
+      SetProperty(Scanfield, HtmlManagement_GC.PROP_FONTSIZE, FORMAT(WebStyle_GT."Input Frame Font Size"));
+      SetInputStyle(Scanfield);
+    END;
+
+    LOCAL PROCEDURE InitInfoFrame@65601();
+    VAR
+      Row_L@1117300000 : Integer;
+      Label_L@1117300001 : Text;
+    BEGIN
+
+      Label_L := InfoLabel + FORMAT(Row_L);
+
+      FOR Row_L := 1 TO 10 DO BEGIN
+        Label_L := INCSTR(Label_L);
+        SetProperty(Label_L, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Info Frame Font");
+        SetProperty(Label_L, HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Info Frame Font Color");
+        SetProperty(Label_L, HtmlManagement_GC.PROP_FONTSIZE, FORMAT(WebStyle_GT."Info Frame Font Size"));
+        SetLabelStyle(Label_L);
+
+        IF Row_L = 1 THEN
+          SetProperty(Label_L, HtmlManagement_GC.PROP_FONTSIZE, '200%');
+      END;
+    END;
+
+    LOCAL PROCEDURE InitDigitFrame@65600();
+    VAR
+      Btn_L@1117300000 : Integer;
+      Button_L@1117300001 : Text;
+    BEGIN
+
+      Button_L := DigitButton + FORMAT(Btn_L);
+
+      FOR Btn_L := 1 TO 14 DO BEGIN
+        Button_L := INCSTR(Button_L);
+        SetProperty(Button_L, HtmlManagement_GC.PROP_FONTFAMILY, WebStyle_GT."Digit Frame Font");
+        SetProperty(Button_L, HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Digit Frame Font Color");
+        SetProperty(Button_L, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Digit Frame Back Color");
+        SetProperty(Button_L, HtmlManagement_GC.PROP_FONTSIZE, FORMAT(WebStyle_GT."Digit Frame Font Size"));
+        SetButtonStyle(Button_L);
+
+        CASE Btn_L OF
+          1: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '7');
+          2: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '8');
+          3: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '9');
+          5: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '4');
+          6: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '5');
+          7: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '6');
+          8: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '1');
+          9: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '2');
+          10: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '3');
+          11: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, 'OK');
+          12: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '0');
+          13: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, ConstantManagement_GC.GetConstant(2));
+          14: SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, 'X');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE Reset@1117300015();
+    VAR
+      WebStyle_LT@1117300000 : Record 5053701;
+    BEGIN
+
+      TableInstanceMgt_GC.GetWebStyle(WebStyle_LT);
+
+      ResetStatusFrame;
+      ResetReceiptFrame;
+      ResetFunctionFrame;
+      ResetInputFrame;
+      ResetInfoFrame;
+    END;
+
+    LOCAL PROCEDURE ResetStatusFrame@1117300021();
+    VAR
+      Label_L@1117300000 : Text;
+      Col_L@1117300001 : Integer;
+    BEGIN
+
+      Label_L := StatusLabel + FORMAT(Col_L);
+      FOR Col_L := 1 TO 4 DO BEGIN
+        Label_L := INCSTR(Label_L);
+        SetAttribute(Label_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '');
+      END;
+    END;
+
+    LOCAL PROCEDURE ResetReceiptFrame@1117300011();
+    BEGIN
+      // TC100176
+
+      ResetReceiptRoll;
+
+      SetProperty(ChangeImage, HtmlManagement_GC.PROP_VISIBILITY, HtmlManagement_GC.VIS_HIDDEN);
+      SetAttribute(ReceiptAmount, HtmlManagement_GC.ATTR_TEXTCONTENT, '');
+      CurrReceiptLine_G := 0;
+    END;
+
+    LOCAL PROCEDURE ResetFunctionFrame@1117300034();
+    VAR
+      Button_L@1117300001 : Text;
+      Btn_L@1117300000 : Integer;
+    BEGIN
+
+      Button_L := FunctionButton + FORMAT(Btn_L);
+
+      FOR Btn_L := 1 TO MaxFunctionBtnColCount_G * MaxFunctionBtnRowCount_G DO BEGIN
+        Button_L := INCSTR(Button_L);
+        SetAttribute(Button_L, FunctionNo, '');
+        SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '');
+        SetProperty(Button_L, HtmlManagement_GC.PROP_BACKGROUND, WebStyle_GT."Function Frame Back Color");
+      END;
+    END;
+
+    LOCAL PROCEDURE ResetInputFrame@1117300033();
+    VAR
+      Btn_L@1117300000 : Integer;
+      Button_L@1117300001 : Text;
+    BEGIN
+
+      SetAttribute(Status, HtmlManagement_GC.ATTR_TEXTCONTENT, '');
+      SetAttribute(Scanfield, HtmlManagement_GC.ATTR_VALUE, '');
+      ScanField_G := '';
+    END;
+
+    LOCAL PROCEDURE ResetInfoFrame@1117300032();
+    VAR
+      Row_L@1117300000 : Integer;
+      Label_L@1117300001 : Text;
+    BEGIN
+
+      Label_L := InfoLabel + FORMAT(Row_L);
+
+      FOR Row_L := 1 TO 10 DO BEGIN
+        Label_L := INCSTR(Label_L);
+        SetAttribute(Label_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '');
+      END;
+    END;
+
+    LOCAL PROCEDURE ResetReceiptRoll@50019();
+    VAR
+      Label_L@50001 : Text;
+      Row_L@50000 : Integer;
+    BEGIN
+      // TC100176
+
+      IF CurrRollLine_G > 0 THEN BEGIN
+        SetProperty(ReceiptCell + FORMAT(CurrRollLine_G * 2), HtmlManagement_GC.PROP_BACKGROUND, '');
+        SetProperty(ReceiptCell + FORMAT(CurrRollLine_G * 2 - 1), HtmlManagement_GC.PROP_BACKGROUND, '');
+        SetProperty(ReceiptLabel + FORMAT(CurrRollLine_G * 2), HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Receipt Frame Font Color");
+        SetProperty(ReceiptLabel + FORMAT(CurrRollLine_G * 2 - 1), HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Receipt Frame Font Color");
+      END;
+
+      Label_L := ReceiptLabel + FORMAT(Row_L);
+      FOR Row_L := 1 TO MaxReceiptRollCount_G * 2 DO BEGIN
+        Label_L := INCSTR(Label_L);
+        SetAttribute(Label_L, HtmlManagement_GC.ATTR_TEXTCONTENT, '');
+        SetAttribute(Label_L, EntryNoReceiptLine, '');
+      END;
+    END;
+
+    LOCAL PROCEDURE Update@1117300092();
+    VAR
+      Receipt_LT@1117300000 : Record 5053252;
+      FormTableInfo_LT@1117300005 : Record 5053502;
+      FormButtonInfo_LT@1117300004 : Record 5053503;
+      FormInputInfo_LT@1117300002 : Record 5053506;
+      FormLabelInfo_LT@1117300001 : Record 5053504;
+    BEGIN
+
+      // TC100176 +++
+      CLEAR(ReceiptRoll_GT);
+      // TC100176 ---
+
+      TableInstanceMgt_GC.GetReceipt(Receipt_LT);
+      TableInstanceMgt_GC.GetReceiptRoll(ReceiptRoll_GT); // TC100176
+      TableInstanceMgt_GC.GetFormTableInfo(FormTableInfo_LT);
+      TableInstanceMgt_GC.GetFormButtonInfo(FormButtonInfo_LT);
+      TableInstanceMgt_GC.GetFormInputInfo(FormInputInfo_LT);
+      TableInstanceMgt_GC.GetFormLabelInfo(FormLabelInfo_LT);
+
+      // TC100176 +++
+      WHILE HandleScrollDown DO;
+      // TC100176 ---
+
+      UpdateStatusFrame(Receipt_LT);
+      UpdateReceiptFrame(FormTableInfo_LT, FormInputInfo_LT); // TC100176
+      UpdateFunctionFrame(FormButtonInfo_LT);
+      UpdateInputFrame(FormInputInfo_LT);
+      UpdateInfoFrame(FormLabelInfo_LT);
+    END;
+
+    LOCAL PROCEDURE UpdateWithJson@50003();
+    VAR
+      JsonManagement_LC@50000 : Codeunit 5053738;
+    BEGIN
+      // TC100096
+
+      JsonManagement_LC.StartObject;
+      JsonManagement_LC.AddElement('update');
+      JsonManagement_LC.StartArray;
+      JsonManagement_LC.Add(JsonManagement_GC.ToString);
+      JsonManagement_LC.EndArray;
+      JsonManagement_LC.EndObject;
+
+      CurrPage.Web.Update(JsonManagement_LC.ToString);
+      JsonManagement_GC.Reset;
+    END;
+
+    LOCAL PROCEDURE UpdateStatusFrame@1117300006(Receipt_PT@1117300004 : Record 5053252);
+    VAR
+      Management_LC@1117300005 : Codeunit 5053250;
+      VersionInfo_L@1117300000 : Text;
+      ReceiptInfo_L@1117300003 : Text;
+      DatabaseInfo_L@1117300001 : Text;
+      UserInfo_L@1117300002 : Text;
+    BEGIN
+
+      VersionInfo_L := 'BE-POS Cloud';
+
+      ReceiptInfo_L := STRSUBSTNO('%1 - %2 - %3 - %4', Receipt_PT.Location, Receipt_PT.POS, Receipt_PT."POS Process No.", Receipt_PT."Receipt No.");
+      IF Receipt_PT."Salesperson Code" <> '' THEN
+        ReceiptInfo_L := STRSUBSTNO('%1 - %2', ReceiptInfo_L, Receipt_PT."Salesperson Code");
+
+      DatabaseInfo_L := STRSUBSTNO('%1 | %2 | %3', Management_LC.GetServerName, Management_LC.GetDatabaseName, Management_LC.GetCompanyName);
+      UserInfo_L := Management_LC.GetUserName;
+
+      SetAttribute(StatusLabel + '1', HtmlManagement_GC.ATTR_TEXTCONTENT, VersionInfo_L);
+      SetAttribute(StatusLabel + '2', HtmlManagement_GC.ATTR_TEXTCONTENT, ReceiptInfo_L);
+      SetAttribute(StatusLabel + '3', HtmlManagement_GC.ATTR_TEXTCONTENT, DatabaseInfo_L);
+      SetAttribute(StatusLabel + '4', HtmlManagement_GC.ATTR_TEXTCONTENT, UserInfo_L);
+    END;
+
+    LOCAL PROCEDURE UpdateReceiptFrame@1117300009(FormTableInfo_PT@1117300006 : Record 5053502;FormInputInfo_PT@1117300005 : Record 5053506);
+    BEGIN
+      // TC100176
+
+      IF FormTableInfo_PT."Show Change Icon" THEN
+        SetProperty(ChangeImage, HtmlManagement_GC.PROP_VISIBILITY, HtmlManagement_GC.VIS_VISIBLE);
+
+      SetAttribute(ReceiptAmount, HtmlManagement_GC.ATTR_TEXTCONTENT, FormInputInfo_PT.Label8);
+
+      // TC100163 +++
+      IF NOT WebStyle_GT."Force Style" THEN
+      // TC100163 ---
+      SetProperty(ReceiptAmount, HtmlManagement_GC.PROP_COLOR, FormInputInfo_PT."Font Color Label8");
+    END;
+
+    LOCAL PROCEDURE UpdateFunctionFrame@1117300007(VAR FormButtonInfo_PT@1117300007 : Record 5053503);
+    VAR
+      Button_L@1117300002 : Text;
+      Color_L@1117300001 : Text;
+      Text_L@1117300000 : Text;
+      Utility_LC@65601 : Codeunit 5053330;
+      Blob_LT@65600 : Record 99008535;
+    BEGIN
+
+      REPEAT
+        Button_L := FunctionButton + FORMAT(FormButtonInfo_PT.Position + 1);
+
+        IF FormButtonInfo_PT."Show Picture" THEN BEGIN
+          FormButtonInfo_PT.CALCFIELDS("Button Picture");
+          IF FormButtonInfo_PT."Button Picture".HASVALUE THEN BEGIN
+            Blob_LT.DELETEALL;
+            Blob_LT.Blob := FormButtonInfo_PT."Button Picture";
+            Blob_LT.INSERT;
+            Utility_LC.Convert2Base64(Blob_LT);
+            SetBackgroundImgBase64(Button_L, Utility_LC.Convert2Base64(Blob_LT), 'center', '100% 100%');
+          END;
+        END ELSE BEGIN
+          Text_L := FormButtonInfo_PT."Caption Line 1";
+          IF FormButtonInfo_PT."Caption Line 2" <> '' THEN
+            Text_L += ' ' + FormButtonInfo_PT."Caption Line 2";
+          Color_L := FormButtonInfo_PT.Colour;
+
+          SetAttribute(Button_L, HtmlManagement_GC.ATTR_TEXTCONTENT, Text_L);
+          IF Color_L <> '' THEN
+            SetProperty(Button_L, HtmlManagement_GC.PROP_BACKGROUND, Color_L);
+        END;
+
+        SetAttribute(Button_L, FunctionNo, FORMAT(FormButtonInfo_PT."Button No."));
+      UNTIL FormButtonInfo_PT.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateInputFrame@1117300020(FormInputInfo_PT@1117300000 : Record 5053506);
+    BEGIN
+
+      SetAttribute(Status, HtmlManagement_GC.ATTR_TEXTCONTENT, FormInputInfo_PT.Label9);
+
+      // TC100163 +++
+      IF NOT WebStyle_GT."Force Style" THEN
+      // TC100163 ---
+      SetProperty(Status, HtmlManagement_GC.PROP_COLOR, FormInputInfo_PT."Font Color Label9");
+
+      SetAttribute(Scanfield, HtmlManagement_GC.ATTR_VALUE, ScanField_G);
+    END;
+
+    LOCAL PROCEDURE UpdateInfoFrame@1117300019(FormLabelInfo_PT@1117300000 : Record 5053504);
+    BEGIN
+
+      SetAttribute(InfoLabel + '1', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label1);
+      SetAttribute(InfoLabel + '2', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label2);
+      SetAttribute(InfoLabel + '3', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label3);
+      SetAttribute(InfoLabel + '4', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label4);
+      SetAttribute(InfoLabel + '5', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label5);
+      SetAttribute(InfoLabel + '6', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label6);
+      SetAttribute(InfoLabel + '7', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label7);
+      SetAttribute(InfoLabel + '8', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label8);
+      SetAttribute(InfoLabel + '9', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label9);
+      SetAttribute(InfoLabel + '10', HtmlManagement_GC.ATTR_TEXTCONTENT, FormLabelInfo_PT.Label10);
+
+      // TC100163 +++
+      IF NOT WebStyle_GT."Force Style" THEN BEGIN
+      // TC100163 ---
+      SetProperty(InfoLabel + '1', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label1");
+      SetProperty(InfoLabel + '2', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label2");
+      SetProperty(InfoLabel + '3', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label3");
+      SetProperty(InfoLabel + '4', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label4");
+      SetProperty(InfoLabel + '5', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label5");
+      SetProperty(InfoLabel + '6', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label6");
+      SetProperty(InfoLabel + '7', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label7");
+      SetProperty(InfoLabel + '8', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label8");
+      SetProperty(InfoLabel + '9', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label9");
+      SetProperty(InfoLabel + '10', HtmlManagement_GC.PROP_COLOR, FormLabelInfo_PT."Font Color Label10");
+      // TC100163 +++
+      END;
+      // TC100163 ---
+    END;
+
+    LOCAL PROCEDURE UpdateReceiptRoll@50009();
+    VAR
+      Col_L@50002 : Integer;
+      Cell_L@50001 : Text;
+      Label_L@50000 : Text;
+    BEGIN
+      // TC100176
+
+      Label_L := ReceiptLabel + FORMAT(Col_L);
+      ReceiptRollCount_G := 0;
+
+      REPEAT
+        FOR Col_L := 1 TO 2 DO BEGIN
+          Label_L := INCSTR(Label_L);
+
+          // TC100163 +++
+          IF NOT WebStyle_GT."Force Style" THEN
+          // TC100163 ---
+          SetProperty(Label_L, HtmlManagement_GC.PROP_COLOR, GetColorFromReceiptRoll(ReceiptRoll_GT));
+
+          CASE Col_L OF
+            1: SetAttribute(Label_L, HtmlManagement_GC.ATTR_TEXTCONTENT, ReceiptRoll_GT.Column2);
+            2: SetAttribute(Label_L, HtmlManagement_GC.ATTR_TEXTCONTENT, ReceiptRoll_GT.Column3);
+          END;
+
+          CurrReceiptLine_G := ReceiptRoll_GT."Entry No. Receipt Line";
+          SetAttribute(Label_L, EntryNoReceiptLine, FORMAT(CurrReceiptLine_G));
+        END;
+        ReceiptRollCount_G += 1;
+      UNTIL (ReceiptRoll_GT.NEXT = 0) OR (ReceiptRollCount_G = MaxReceiptRollCount_G);
+    END;
+
+    LOCAL PROCEDURE Handle@1117300002(Control_P@1117300002 : Text;Event_P@1117300001 : Text;Data_P@1117300000 : Text);
+    VAR
+      No_L@1117300003 : Integer;
+    BEGIN
+
+      CASE Event_P OF
+        HtmlManagement_GC.EV_KEYUP:
+        BEGIN
+          CASE Control_P OF
+            Scanfield:
+              CASE Data_P OF
+                '13': HandleDigitEvent(DigitButton + '11', '')
+              END;
+          END;
+        END;
+        HtmlManagement_GC.EV_CHANGE,
+        HtmlManagement_GC.EV_KEYDOWN:
+        BEGIN
+          CASE Control_P OF
+            Scanfield: HandleInputEvent(Data_P);
+          END;
+        END;
+        HtmlManagement_GC.EV_CLICK:
+        BEGIN
+          IF (STRPOS(Control_P, ReceiptLabel) > 0) THEN BEGIN
+            HandleReceiptEvent(Control_P, Data_P);
+
+          // TC100176 +++
+          END ELSE IF (STRPOS(Control_P, ReceiptScrollUp) > 0) THEN BEGIN
+            HandleScrollUp;
+          END ELSE IF (STRPOS(Control_P, ReceiptScrollDown) > 0) THEN BEGIN
+            HandleScrollDown;
+          // TC100176 ---
+
+          END ELSE IF (STRPOS(Control_P, FunctionButton) > 0) THEN BEGIN
+            HandleFunctionEvent(Control_P, Data_P);
+
+          END ELSE IF STRPOS(Control_P, DigitButton) > 0 THEN BEGIN
+            HandleDigitEvent(Control_P, Data_P);
+          END;
+        END;
+      END;
+
+      SetFocus(Scanfield);
+
+      // TC100096 +++
+      UpdateWithJson;
+      // TC100096 ---
+    END;
+
+    LOCAL PROCEDURE HandleReceiptEvent@1117300078(Control_P@1117300000 : Text;Data_P@1117300001 : Text);
+    BEGIN
+      // TC100176
+
+      IF CurrRollLine_G > 0 THEN BEGIN
+        SetProperty(ReceiptCell + FORMAT(CurrRollLine_G * 2), HtmlManagement_GC.PROP_BACKGROUND, '');
+        SetProperty(ReceiptCell + FORMAT(CurrRollLine_G * 2 - 1), HtmlManagement_GC.PROP_BACKGROUND, '');
+        SetProperty(ReceiptLabel + FORMAT(CurrRollLine_G * 2), HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Receipt Frame Font Color");
+        SetProperty(ReceiptLabel + FORMAT(CurrRollLine_G * 2 - 1), HtmlManagement_GC.PROP_COLOR, WebStyle_GT."Receipt Frame Font Color");
+      END;
+
+      IF EVALUATE(CurrReceiptLine_G, Data_P) THEN BEGIN
+        IF EVALUATE(CurrRollLine_G , DELSTR(Control_P, 1, STRLEN(ReceiptLabel))) THEN BEGIN
+          IF CurrRollLine_G  MOD 2 <> 0 THEN
+            CurrRollLine_G  += 1;
+          CurrRollLine_G  /= 2;
+
+          SetProperty(ReceiptCell + FORMAT(CurrRollLine_G * 2), HtmlManagement_GC.PROP_BACKGROUND, HtmlManagement_GC.COL_DODGERBLUE);
+          SetProperty(ReceiptCell + FORMAT(CurrRollLine_G * 2 - 1), HtmlManagement_GC.PROP_BACKGROUND, HtmlManagement_GC.COL_DODGERBLUE);
+          SetProperty(ReceiptLabel + FORMAT(CurrRollLine_G * 2), HtmlManagement_GC.PROP_COLOR, HtmlManagement_GC.COL_WHITE);
+          SetProperty(ReceiptLabel + FORMAT(CurrRollLine_G * 2 - 1), HtmlManagement_GC.PROP_COLOR, HtmlManagement_GC.COL_WHITE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE HandleFunctionEvent@1117300010(Control_P@1117300001 : Text;Data_P@1117300000 : Text);
+    VAR
+      Button_L@1117300002 : Integer;
+    BEGIN
+
+      IF EVALUATE(Button_L, Data_P) THEN BEGIN
+        PageControl_GC.SetEvent(0);
+        PageControl_GC.SetButton(Button_L);
+        PageControl_GC.SetReceiptLine(CurrReceiptLine_G);
+        Proceed;
+      END;
+    END;
+
+    LOCAL PROCEDURE HandleInputEvent@1117300013(Data_P@1117300000 : Text);
+    BEGIN
+
+      ScanField_G := Data_P;
+    END;
+
+    LOCAL PROCEDURE HandleDigitEvent@1117300012(Control_P@1117300000 : Text;Data_P@1117300001 : Text);
+    VAR
+      No_L@1117300002 : Integer;
+      Value_L@1117300003 : Text;
+    BEGIN
+
+      IF (EVALUATE(No_L, Data_P)) OR ((Data_P = ConstantManagement_GC.GetConstant(2)) AND (STRPOS(ScanField_G, Data_P) = 0)) THEN BEGIN
+        ScanField_G += Data_P;
+        SetAttribute(Scanfield, HtmlManagement_GC.ATTR_VALUE, ScanField_G);
+      END ELSE BEGIN
+        CASE Control_P OF
+          DigitButton + '4':
+          BEGIN
+            Value_L := LookupManagement_GC.EvaluateLookupStatus();
+            IF Value_L <> '' THEN BEGIN
+              PageControl_GC.SetEvent(1);
+              PageControl_GC.SetInput(Value_L);
+              PageControl_GC.SetReceiptLine(CurrReceiptLine_G);
+              Proceed;
+            END;
+          END;
+          DigitButton + '11':
+          BEGIN
+            IF ScanField_G <> '' THEN BEGIN
+              PageControl_GC.SetEvent(1);
+              PageControl_GC.SetInput(ScanField_G);
+              PageControl_GC.SetReceiptLine(CurrReceiptLine_G);
+              Proceed;
+            END;
+          END;
+          DigitButton + '14':
+          BEGIN
+            ScanField_G := '';
+            SetAttribute(Scanfield, HtmlManagement_GC.ATTR_VALUE, ScanField_G);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE HandleScrollUp@50014();
+    BEGIN
+      // TC100176
+
+      IF ReceiptRollCount_G <> MaxReceiptRollCount_G THEN
+        ReceiptRollCount_G -= 1;
+      ReceiptRoll_GT.NEXT(-(MaxReceiptRollCount_G + ReceiptRollCount_G));
+
+      ResetReceiptRoll;
+      UpdateReceiptRoll;
+    END;
+
+    LOCAL PROCEDURE HandleScrollDown@50016() : Boolean;
+    BEGIN
+      // TC100176
+
+      IF ReceiptRoll_GT.NEXT = 0 THEN
+        EXIT(FALSE)
+      ELSE
+        ReceiptRoll_GT.NEXT(-1);
+
+      ResetReceiptRoll;
+      UpdateReceiptRoll;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE Proceed@1117300016();
+    VAR
+      CashRegisterSetup_LT@1117300001 : Record 5053250;
+      ReceiptSlip_LT@65600 : Record 5053292;
+      Error_L@5079200 : Boolean;
+    BEGIN
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      PageControl_GC.SetPosFormFunc(FormFunction_GC);
+      PageControl_GC.SetCashRegister(CashRegisterSetup_LT);
+
+      IF NOT Semaphore_G THEN BEGIN
+        Semaphore_G := TRUE;
+        COMMIT;
+        CLEARLASTERROR();
+        Error_L := NOT PageControl_GC.RUN();
+        Semaphore_G := FALSE;
+        IF Error_L THEN
+          ERROR(GETLASTERRORTEXT);
+        COMMIT();
+      END;
+
+      PageControl_GC.ResetParams();
+
+      // TC100079 +++
+      UpdateWcf(CashRegisterSetup_LT);
+      // TC100079 ---
+
+      Reset;
+      Update;
+    END;
+
+    LOCAL PROCEDURE "######################1"@1117300173();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE AddDiv@1117300035(Parent_P@1117300001 : Text;Name_P@1117300000 : Text;Class_P@50000 : Text);
+    BEGIN
+
+      AppendChild(Parent_P, Name_P, HtmlManagement_GC.ELEM_DIVISION); // TC100096
+      //CurrPage.HtmlControlBox.SetAttribute(Name_P, HtmlManagement_GC.ATTR_CLASSNAME, Class_P); // TC100096
+    END;
+
+    LOCAL PROCEDURE AddInput@1117300041(Parent_P@1117300005 : Text;Name_P@1117300000 : Text;Type_P@1117300002 : Text;Class_P@1117300001 : Text);
+    BEGIN
+
+      AppendChild(Parent_P, Name_P, HtmlManagement_GC.ELEM_INPUT); // TC100096
+      SetAttribute(Name_P, HtmlManagement_GC.ATTR_TYPE, Type_P); // TC100096
+    END;
+
+    LOCAL PROCEDURE AddLabel@1117300042(Parent_P@1117300004 : Text;Name_P@1117300007 : Text;Class_P@1117300000 : Text);
+    BEGIN
+
+      AppendChild(Parent_P, Name_P, HtmlManagement_GC.ELEM_LABEL); // TC100096
+    END;
+
+    LOCAL PROCEDURE AddButton@1117300025(Parent_P@1117300002 : Text;Name_P@1117300001 : Text;Class_P@1117300000 : Text);
+    BEGIN
+
+      AppendChild(Parent_P, Name_P, HtmlManagement_GC.ELEM_BUTTON); // TC100096
+    END;
+
+    LOCAL PROCEDURE AddImage@1117300124(Parent_P@1117300000 : Text;Name_P@1117300001 : Text;Source_P@1117300002 : Text;Height_P@1117300004 : Text;Width_P@1117300005 : Text;Class_P@1117300003 : Text);
+    BEGIN
+
+      AppendChild(Parent_P, Name_P, HtmlManagement_GC.ELEM_IMAGE);
+      CurrPage.Web.SetImageResource(Name_P, HtmlManagement_GC.ATTR_SOURCE, Source_P, FALSE);
+      SetProperty(Name_P, HtmlManagement_GC.PROP_HEIGHT, Height_P);
+      SetProperty(Name_P, HtmlManagement_GC.PROP_WIDTH, Width_P);
+    END;
+
+    LOCAL PROCEDURE AddEvent@1117300022(Name_P@1117300000 : Text;Event_P@1117300001 : Text;MonitoringAttr_P@1117300002 : Text);
+    BEGIN
+
+      CurrPage.Web.AddEvent(Name_P, Event_P, MonitoringAttr_P);
+    END;
+
+    LOCAL PROCEDURE "######################2"@1117300089();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE AppendChild@50015(Parent_P@50000 : Text;Node_P@50001 : Text;Type_P@50002 : Text);
+    BEGIN
+
+      CurrPage.Web.AppendChild(Parent_P, Node_P, Type_P);
+    END;
+
+    LOCAL PROCEDURE SetAttribute@1117300008(Node_P@1117300000 : Text;Name_P@1117300001 : Text;Value_P@1117300002 : Variant);
+    BEGIN
+
+      // TC100096 +++
+      //CurrPage.Web.SetAttribute(Node_P, Name_P, Value_P);
+      JsonManagement_GC.StartObject;
+      JsonManagement_GC.AddElement2('name', Node_P);
+      JsonManagement_GC.AddElement2('attribute', Name_P);
+      JsonManagement_GC.AddElement2('value', FORMAT(Value_P));
+      JsonManagement_GC.EndObject;
+      // TC100096 ---
+    END;
+
+    LOCAL PROCEDURE SetProperty@1117300030(Node_P@1117300000 : Text;Name_P@1117300001 : Text;Value_P@1117300002 : Variant);
+    BEGIN
+
+      // TC100096 +++
+      //CurrPage.Web.SetProperty(Node_P, Name_P, Value_P);
+      JsonManagement_GC.StartObject;
+      JsonManagement_GC.AddElement2('name', Node_P);
+      JsonManagement_GC.AddElement2('property', Name_P);
+      JsonManagement_GC.AddElement2('value', FORMAT(Value_P));
+      JsonManagement_GC.EndObject;
+      // TC100096 ---
+    END;
+
+    LOCAL PROCEDURE SetGridDefinition@1117300193(Node_P@1117300000 : Text;Height_P@1117300001 : Text;Width_P@1117300002 : Text);
+    BEGIN
+      // TC100096
+
+      SetProperty(Node_P, HtmlManagement_GC.PROP_DISPLAY, HtmlManagement_GC.DISP_GRID);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_HEIGHT, Height_P);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_WIDTH, Width_P);
+    END;
+
+    LOCAL PROCEDURE SetColumnDefinition@1117300187(Node_P@1117300001 : Text;Definition_P@1117300000 : Text);
+    BEGIN
+      // TC100096
+
+      SetProperty(Node_P, HtmlManagement_GC.GRID_COLS, Definition_P);
+    END;
+
+    LOCAL PROCEDURE SetRowDefinition@1117300188(Node_P@1117300000 : Text;Definition_P@1117300001 : Text);
+    BEGIN
+      // TC100096
+
+      SetProperty(Node_P, HtmlManagement_GC.GRID_ROWS, Definition_P);
+    END;
+
+    LOCAL PROCEDURE SetGridPosition@1117300189(Node_P@1117300000 : Text;Row_P@1117300001 : Integer;Col_P@1117300002 : Integer;RowSpan_P@1117300003 : Integer;ColSpan_P@1117300004 : Integer);
+    BEGIN
+      // TC100096
+
+      SetProperty(Node_P, HtmlManagement_GC.GRID_ROW, Row_P);
+      SetProperty(Node_P, HtmlManagement_GC.GRID_ROWSPAN, RowSpan_P);
+      SetProperty(Node_P, HtmlManagement_GC.GRID_COL, Col_P);
+      SetProperty(Node_P, HtmlManagement_GC.GRID_COLSPAN, ColSpan_P);
+    END;
+
+    LOCAL PROCEDURE SetBackgroundImg@1117300024(Node_P@1117300000 : Text;Image_P@1117300001 : Text);
+    BEGIN
+
+      CurrPage.Web.SetImageResource(Node_P, HtmlManagement_GC.PROP_BACKGROUNDIMAGE, Image_P, TRUE);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDREPEAT, 'no-repeat');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDATTACHMENT, 'fixed');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDPOSITION, 'center');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDSIZE, 'cover');
+    END;
+
+    LOCAL PROCEDURE SetBackgroundImgBase64@1117300088(Node_P@1117300000 : Text;Base64Data_P@1117300001 : Text;Position_P@1117300002 : Text;Size_P@1117300003 : Text);
+    BEGIN
+      // TC100096
+      CurrPage.Web.SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDIMAGE, 'url(" data:image/png;base64,' + Base64Data_P + '")');
+      CurrPage.Web.SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDREPEAT, 'no-repeat');
+      CurrPage.Web.SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDPOSITION, Position_P);
+      CurrPage.Web.SetProperty(Node_P, HtmlManagement_GC.PROP_BACKGROUNDSIZE, Size_P);
+    END;
+
+    LOCAL PROCEDURE SetFocus@1117300044(Control_P@1117300000 : Text);
+    BEGIN
+
+      CurrPage.Web.SetFocus(Control_P);
+    END;
+
+    LOCAL PROCEDURE "######################3"@1117300087();
+    BEGIN
+    END;
+
+    PROCEDURE EntryNoReceiptLine@1117300205() : Text;
+    BEGIN
+
+      EXIT('entryNoReceiptLine');
+    END;
+
+    LOCAL PROCEDURE FunctionNo@1117300066() : Text;
+    BEGIN
+
+      EXIT('functionNo');
+    END;
+
+    LOCAL PROCEDURE Scanfield@1117300036() : Text;
+    BEGIN
+
+      EXIT('scanfield');
+    END;
+
+    LOCAL PROCEDURE Status@1117300080() : Text;
+    BEGIN
+
+      EXIT('status');
+    END;
+
+    LOCAL PROCEDURE LookupImage@1117300037() : Text;
+    BEGIN
+
+      EXIT('lookupImage');
+    END;
+
+    LOCAL PROCEDURE ChangeImage@1117300130() : Text;
+    BEGIN
+
+      EXIT('changeImage');
+    END;
+
+    PROCEDURE ControlAddIn@1117300086() : Text;
+    BEGIN
+
+      EXIT('controlAddIn');
+    END;
+
+    LOCAL PROCEDURE ReceiptRoll@1117300175() : Text;
+    BEGIN
+
+      EXIT('receiptRoll');
+    END;
+
+    LOCAL PROCEDURE ReceiptScrollUp@1117300216() : Text;
+    BEGIN
+
+      EXIT('receiptScrollUp');
+    END;
+
+    LOCAL PROCEDURE ReceiptScrollDown@1117300028() : Text;
+    BEGIN
+
+      EXIT('receiptScrollDown');
+    END;
+
+    LOCAL PROCEDURE ReceiptAmount@1117300217() : Text;
+    BEGIN
+
+      EXIT('receiptAmount');
+    END;
+
+    LOCAL PROCEDURE "######################4"@1117300174();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE Table@1117300038() : Text;
+    BEGIN
+
+      EXIT('table');
+    END;
+
+    LOCAL PROCEDURE Row@1117300048() : Text;
+    BEGIN
+
+      EXIT('row');
+    END;
+
+    LOCAL PROCEDURE Cell@1117300050() : Text;
+    BEGIN
+
+      EXIT('cell');
+    END;
+
+    LOCAL PROCEDURE Label@1117300051() : Text;
+    BEGIN
+
+      EXIT('label');
+    END;
+
+    LOCAL PROCEDURE Button@1117300052() : Text;
+    BEGIN
+
+      EXIT('button');
+    END;
+
+    LOCAL PROCEDURE Input@1117300054() : Text;
+    BEGIN
+
+      EXIT('input');
+    END;
+
+    LOCAL PROCEDURE Image@1117300056() : Text;
+    BEGIN
+
+      EXIT('image');
+    END;
+
+    LOCAL PROCEDURE "######################5"@1117300172();
+    BEGIN
+    END;
+
+    PROCEDURE LayoutFrame@1117300047() : Text;
+    BEGIN
+
+      EXIT('layoutFrame');
+    END;
+
+    PROCEDURE LayoutCell@1117300162() : Text;
+    BEGIN
+
+      EXIT('layoutCell');
+    END;
+
+    PROCEDURE StatusFrame@1117300076() : Text;
+    BEGIN
+
+      EXIT('statusFrame');
+    END;
+
+    PROCEDURE StatusCell@1117300074() : Text;
+    BEGIN
+
+      EXIT('statusCell');
+    END;
+
+    PROCEDURE StatusLabel@1117300073() : Text;
+    BEGIN
+
+      EXIT('statusLabel');
+    END;
+
+    PROCEDURE ReceiptFrame@1117300063() : Text;
+    BEGIN
+
+      EXIT('receiptFrame');
+    END;
+
+    PROCEDURE ReceiptCell@1117300061() : Text;
+    BEGIN
+
+      EXIT('receiptCell');
+    END;
+
+    LOCAL PROCEDURE ReceiptLabel@1117300090() : Text;
+    BEGIN
+
+      EXIT('receiptRollLabel');
+    END;
+
+    PROCEDURE FunctionFrame@1117300068() : Text;
+    BEGIN
+
+      EXIT('functionFrame');
+    END;
+
+    PROCEDURE FunctionCell@1117300065() : Text;
+    BEGIN
+
+      EXIT('functionCell');
+    END;
+
+    PROCEDURE FunctionButton@1117300064() : Text;
+    BEGIN
+
+      EXIT('functionButton');
+    END;
+
+    PROCEDURE InputFrame@1117300017() : Text;
+    BEGIN
+
+      EXIT('inputFrame');
+    END;
+
+    PROCEDURE InputCell@1117300031() : Text;
+    BEGIN
+
+      EXIT('inputCell');
+    END;
+
+    PROCEDURE InputLabel@1117300163() : Text;
+    BEGIN
+
+      EXIT('inputLabel');
+    END;
+
+    PROCEDURE InputButton@1117300026() : Text;
+    BEGIN
+
+      EXIT('inputButton');
+    END;
+
+    PROCEDURE InfoFrame@1117300018() : Text;
+    BEGIN
+
+      EXIT('infoFrame');
+    END;
+
+    PROCEDURE InfoCell@1117300023() : Text;
+    BEGIN
+
+      EXIT('infoCell');
+    END;
+
+    PROCEDURE InfoLabel@1117300003() : Text;
+    BEGIN
+
+      EXIT('infoLabel');
+    END;
+
+    PROCEDURE DigitFrame@1117300128() : Text;
+    BEGIN
+
+      EXIT('digitFrame');
+    END;
+
+    PROCEDURE DigitCell@1117300127() : Text;
+    BEGIN
+
+      EXIT('digitCell');
+    END;
+
+    PROCEDURE DigitButton@1117300126() : Text;
+    BEGIN
+
+      EXIT('digitButton');
+    END;
+
+    LOCAL PROCEDURE "######################6"@1117300027();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetColorFromReceiptRoll@1117300039(ReceiptRoll_PT@1117300000 : Record 5053257) : Text;
+    BEGIN
+
+      CASE ReceiptRoll_PT."Line Colour" OF
+        ReceiptRoll_PT."Line Colour"::black: EXIT(HtmlManagement_GC.COL_BLACK);
+        ReceiptRoll_PT."Line Colour"::blue: EXIT(HtmlManagement_GC.COL_DODGERBLUE);
+        ReceiptRoll_PT."Line Colour"::green: EXIT(HtmlManagement_GC.COL_LIMEGREEN);
+        ReceiptRoll_PT."Line Colour"::red: EXIT(HtmlManagement_GC.COL_CRIMSON);
+      END;
+    END;
+
+    LOCAL PROCEDURE "######################7"@1117300040();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetButtonStyle@1117300043(Node_P@1117300000 : Text);
+    BEGIN
+
+      SetProperty(Node_P, HtmlManagement_GC.PROP_WIDTH, '100%');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_HEIGHT, '100%');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_BORDERRADIUS, '10px');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_FONTWEIGHT, HtmlManagement_GC.FW_BOLD);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_CENTER);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_CURSOR, 'pointer');
+
+      // TC100176 +++
+      SetProperty(Node_P, HtmlManagement_GC.PROP_MARGIN, '1px');
+      // TC100176 ---
+
+      SetProperty(Node_P, HtmlManagement_GC.PROP_BOXSHADOW, 'inset 1px 1px 2px rgba(255,255,255,0.3), ' +
+                                                            'inset 3px 15px 45px rgba(255,255,255,0.1), ' +
+                                                            'inset -1px -1px 2px rgba(0,0,0,0.5), ' +
+                                                            'inset -3px -15px 45px rgba(0,0,0,0.2), ' +
+                                                            '1px 5px 30px -4px rgba(0,0,0,1)');
+    END;
+
+    LOCAL PROCEDURE SetLabelStyle@1117300045(Node_P@1117300000 : Text);
+    BEGIN
+
+      SetProperty(Node_P, HtmlManagement_GC.PROP_WIDTH, '100%');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_HEIGHT, '100%');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_FONTWEIGHT, HtmlManagement_GC.FW_BOLD);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_DISPLAY, HtmlManagement_GC.DISP_BLOCK);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_TEXTALIGN, HtmlManagement_GC.ALIGN_CENTER);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_OVERFLOW, HtmlManagement_GC.OVER_HIDDEN);
+      SetProperty(Node_P, HtmlManagement_GC.PROP_TEXTOVERFLOW, 'ellipsis');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_WHITESPACE, 'nowrap');
+    END;
+
+    LOCAL PROCEDURE SetInputStyle@1117300046(Node_P@1117300000 : Text);
+    BEGIN
+
+      SetProperty(Node_P, HtmlManagement_GC.PROP_WIDTH, '100%');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_HEIGHT, '100%');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_BORDERRADIUS, '10px');
+      SetProperty(Node_P, HtmlManagement_GC.PROP_FONTWEIGHT, HtmlManagement_GC.FW_BOLD);
+    END;
+
+    LOCAL PROCEDURE "######################8"@1117300049();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessWcf@65609(CashRegisterSetup_PT@65600 : Record 5053250);
+    VAR
+      WcfCommandQueue_LT@65601 : Record 5053539;
+      BaseAddress_L@50000 : Text;
+    BEGIN
+      // TC100079
+      // TC100130
+      BaseAddress_L := WcfManagement_GC.GetBaseAddress();
+      WcfCommandQueue_LT.SETRANGE(Location, CashRegisterSetup_PT.Location);
+      WcfCommandQueue_LT.SETRANGE(POS, CashRegisterSetup_PT.POS);
+      IF WcfCommandQueue_LT.FINDSET() THEN BEGIN
+        REPEAT
+          Send(BaseAddress_L + WcfCommandQueue_LT.Uri, WcfCommandQueue_LT.GetRequest());
+        UNTIL WcfCommandQueue_LT.NEXT() = 0;
+        WcfCommandQueue_LT.DELETEALL();
+        COMMIT; // BGF00011
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateWcf@50001(CashRegisterSetup_PT@50000 : Record 5053250);
+    VAR
+      ReceiptPrint_LC@50001 : Codeunit 5053254;
+    BEGIN
+      // TC100079
+
+      // TC100128 +++
+      //AppendWcfDeviceControl(CashRegisterSetup_PT); // Fkt. entfernt
+      DisplayManagement_GC.Update();
+      ReceiptPrint_LC.OpenDrawerByDeviceControl(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      // TC100128 ---
+      ProcessWcf(CashRegisterSetup_PT);
+    END;
+
+    LOCAL PROCEDURE Send@50000(Url_P@50000 : Text;Data_P@50001 : Text);
+    BEGIN
+
+      CurrPage.Web.Send(Url_P, Data_P);
+    END;
+
+    LOCAL PROCEDURE ProcessTimeoutEnd@50005(CallerId_P@50000 : Text);
+    BEGIN
+
+      // TC100102
+      //CASE LOWERCASE(CallerId_P) OF
+        // Momentan nicht in Verwendung
+      //END;
+    END;
+
+    LOCAL PROCEDURE InitializeWcf@50002(CashRegisterSetup_PT@50001 : Record 5053250);
+    VAR
+      WcfCommandQueue_LT@50000 : Record 5053539;
+      WcfManagement_LC@50002 : Codeunit 5053540;
+    BEGIN
+      // TC100128
+
+      WcfAvailable_G := FALSE;
+      // Übriggebliebene Anweisungen zuerst verarbeiten
+      WcfCommandQueue_LT.SETRANGE(Location, CashRegisterSetup_PT.Location);
+      WcfCommandQueue_LT.SETRANGE(POS, CashRegisterSetup_PT.POS);
+      IF NOT WcfCommandQueue_LT.ISEMPTY() THEN BEGIN
+        WcfCommandQueue_LT.Execute();
+        WcfManagement_GC.CleanUpWcfCommandQueue(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      END;
+
+      // Befehle für WCF-Verfügbarkeit und Kundenanzeige hinzufügen
+      WcfCommandQueue_LT.AppendCommand2(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS, WcfManagement_GC.GetUriAvailable(), '', TRUE, '');
+      DisplayManagement_GC.Open();
+      DisplayManagement_GC.Update();
+
+      // Alle Befehle verarbeiten
+      WcfCommandQueue_LT.RESET();
+      WcfCommandQueue_LT.SETRANGE(Location, CashRegisterSetup_PT.Location);
+      WcfCommandQueue_LT.SETRANGE(POS, CashRegisterSetup_PT.POS);
+      WcfCommandQueue_LT.Execute();
+
+      // WCF-Verfügbarkeit auswerten
+      IF WcfCommandQueue_LT.FINDFIRST() THEN BEGIN
+        WcfAvailable_G := WcfCommandQueue_LT.Status = WcfManagement_GC.GetWcfStatusOk();
+      END;
+      WcfManagement_GC.CleanUpWcfCommandQueue(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+    END;
+
+    LOCAL PROCEDURE CleanUpWcf@50004(CashRegisterSetup_PT@50000 : Record 5053250);
+    VAR
+      WcfCommandQueue_LT@50001 : Record 5053539;
+    BEGIN
+      // TC100128
+
+      // Befehle für Kundenanzeige hinzufügen
+      DisplayManagement_GC.Close();
+      // Alle Befehle verarbeiten
+      WcfCommandQueue_LT.SETRANGE(Location, CashRegisterSetup_PT.Location);
+      WcfCommandQueue_LT.SETRANGE(POS, CashRegisterSetup_PT.POS);
+      WcfCommandQueue_LT.Execute();
+      WcfManagement_GC.CleanUpWcfCommandQueue(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+    END;
+
+    EVENT Web@-1117300001::OnControlReady@11();
+    VAR
+      CashRegisterSetup_LT@50000 : Record 5053250;
+    BEGIN
+
+      // TC100079 +++
+      IF NOT WcfAvailable_G THEN BEGIN
+        MESSAGE(Text001_G);
+        // TC100091 +++
+        //CurrPage.CLOSE();
+        //EXIT;
+        // TC100091 ---
+      END;
+      // TC100079 ---
+
+      Build;
+      Init;
+      Reset;
+      Update;
+
+      // TC100096 +++
+      UpdateWithJson;
+      // TC100096 ---
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+      UpdateWcf(CashRegisterSetup_LT);
+
+      SetFocus(Scanfield);
+    END;
+
+    EVENT Web@-1117300001::OnHtmlControlEvent@12(control@50002 : Text;name@50001 : Text;data@50000 : Text);
+    BEGIN
+
+      Handle(control, name, data);
+    END;
+
+    EVENT Web@-1117300001::OnWcfControlEvent@13(data@50000 : Text);
+    BEGIN
+
+      // TC100079
+      WcfManagement_GC.ShowDefaultResultValues(data);
+    END;
+
+    EVENT Web@-1117300001::OnTimeoutEnd@14(callerId@50000 : Text);
+    BEGIN
+
+      // TC100102
+      ProcessTimeoutEnd(callerId);
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+      TC100079
+      TC100082
+      TC100088
+      TC100091
+      TC100096
+      TC100102
+      TC100128
+      TC100130
+      BGF00011
+      TC100163
+      TC100165
+      TC100176
+    }
+    END.
+  }
+}
+

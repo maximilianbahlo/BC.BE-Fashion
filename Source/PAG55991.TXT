@@ -1,0 +1,86 @@
+﻿OBJECT Page 55991 Anwendungsobjekte
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.01.09;
+    Time=10:43:04;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table55991;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Projekt;
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Art }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Nummer }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr=Bezeichnung }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Versions Liste" }
+
+    { 1000000000;2;Field  ;
+                SourceExpr=Lizenziert }
+
+    { 24  ;2   ;Field     ;
+                SourceExpr=Bemerkung }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Source-Table der Page";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="Table-Name";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Table benötigt" }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr=Benötigt }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="letztes Änd.-Datum" }
+
+    { 22  ;2   ;Field     ;
+                SourceExpr=neu }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr=Programmteil;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=Verkaufsmodul;
+                Visible=FALSE }
+
+    { 21  ;1   ;Field     ;
+                SourceExpr=COUNT;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

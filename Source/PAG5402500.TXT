@@ -1,0 +1,42 @@
+﻿OBJECT Page 5402500 BEM Right
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.03.16;
+    Time=14:19:23;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BE.Mobile Rechte;
+               ENU=BE.Mobile rights];
+    SourceTable=Table5402500;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Permission Mandatory" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

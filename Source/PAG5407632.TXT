@@ -1,0 +1,730 @@
+﻿OBJECT Page 5407632 Master Data Visibility Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatensichtbarkeitsmatrix;
+               ENU=Master Data Visibility Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407629;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnInit=BEGIN
+             MasterDataToolkit_GC.TestCompany();
+           END;
+
+    OnOpenPage=BEGIN
+                 MasterDataToolkit_GC.TestCompany();
+
+                 {
+
+                 RESET;
+                 FILTERGROUP(2);
+                 SETFILTER("Table No.",MasterDataVisibilityMatrix_LT.GETFILTER("Table No."));
+                 SETFILTER(Database,MasterDataVisibilityMatrix_LT.GETFILTER(Database));
+                 FILTERGROUP(0);
+
+
+                 IF MasterDataVisibilityMatrix_LT.FINDSET(FALSE,FALSE) THEN
+                 }
+                 MasterDataVisibilityMatrix_GT.COPYFILTERS(Rec);
+                 InitRec();
+               END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407620 : Record 2000000001;
+                     BEGIN
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                          Object_LT.CALCFIELDS(Object_LT.Caption);
+                          TableCaption_G := Object_LT.Caption;
+                       END;
+                     END;
+
+    OnModifyRecord=VAR
+                     MasterDataVisibilityMatrix_LT@5407620 : Record 5407629;
+                   BEGIN
+                     {// RK 05.06.2012...
+                     MasterDataVisibilityMatrix_LT.SETRANGE(Database,Database);
+                     MasterDataVisibilityMatrix_LT.SETRANGE("Table No.","Table No.");
+                     MasterDataVisibilityMatrix_LT.SETRANGE("PK Field Value","PK Field Value");
+                     MasterDataVisibilityMatrix_LT.SETRANGE("PK Field Value 2","PK Field Value 2");
+
+                     // Showfelder von temporärer Tabelle auf echte übertragen
+                     IF MasterDataVisibilityMatrix_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+                     }
+                     MasterDataVisibilityMatrix_LT.LOCKTABLE;
+                     IF MasterDataVisibilityMatrix_LT.GET(Database,"Table No.","PK Field Value","PK Field Value 2") THEN BEGIN
+                       MasterDataVisibilityMatrix_LT.Company_1 := Company_1;
+                       MasterDataVisibilityMatrix_LT.Company_2 := Company_2;
+                       MasterDataVisibilityMatrix_LT.Company_3 := Company_3;
+                       MasterDataVisibilityMatrix_LT.Company_4 := Company_4;
+                       MasterDataVisibilityMatrix_LT.Company_5 := Company_5;
+                       MasterDataVisibilityMatrix_LT.Company_6 := Company_6;
+                       MasterDataVisibilityMatrix_LT.Company_7 := Company_7;
+                       MasterDataVisibilityMatrix_LT.Company_8 := Company_8;
+                       MasterDataVisibilityMatrix_LT.Company_9 := Company_9;
+                       MasterDataVisibilityMatrix_LT.Company_10 := Company_10;
+                       MasterDataVisibilityMatrix_LT.Company_11 := Company_11;
+                       MasterDataVisibilityMatrix_LT.Company_12 := Company_12;
+                       MasterDataVisibilityMatrix_LT.Company_13 := Company_13;
+                       MasterDataVisibilityMatrix_LT.Company_14 := Company_14;
+                       MasterDataVisibilityMatrix_LT.Company_15 := Company_15;
+                       MasterDataVisibilityMatrix_LT.Company_16 := Company_16;
+                       MasterDataVisibilityMatrix_LT.Company_17 := Company_17;
+                       MasterDataVisibilityMatrix_LT.Company_18 := Company_18;
+                       MasterDataVisibilityMatrix_LT.Company_19 := Company_19;
+                       MasterDataVisibilityMatrix_LT.Company_20 := Company_20;
+                       MasterDataVisibilityMatrix_LT.Company_21 := Company_21;
+                       MasterDataVisibilityMatrix_LT.Company_22 := Company_22;
+                       MasterDataVisibilityMatrix_LT.Company_23 := Company_23;
+                       MasterDataVisibilityMatrix_LT.Company_24 := Company_24;
+                       MasterDataVisibilityMatrix_LT.Company_25 := Company_25;
+                       MasterDataVisibilityMatrix_LT.Company_26 := Company_26;
+                       MasterDataVisibilityMatrix_LT.Company_27 := Company_27;
+                       MasterDataVisibilityMatrix_LT.Company_28 := Company_28;
+                       MasterDataVisibilityMatrix_LT.Company_29 := Company_29;
+                       MasterDataVisibilityMatrix_LT.Company_30 := Company_30;
+                       MasterDataVisibilityMatrix_LT.Company_31 := Company_31;
+                       MasterDataVisibilityMatrix_LT.Company_32 := Company_32;
+                       MasterDataVisibilityMatrix_LT.Company_33 := Company_33;
+                       MasterDataVisibilityMatrix_LT.Company_34 := Company_34;
+                       MasterDataVisibilityMatrix_LT.Company_35 := Company_35;
+                       MasterDataVisibilityMatrix_LT.Company_36 := Company_36;
+                       MasterDataVisibilityMatrix_LT.Company_37 := Company_37;
+                       MasterDataVisibilityMatrix_LT.Company_38 := Company_38;
+                       MasterDataVisibilityMatrix_LT.Company_39 := Company_39;
+                       MasterDataVisibilityMatrix_LT.Company_40 := Company_40;
+                       MasterDataVisibilityMatrix_LT.Company_41 := Company_41;
+                       MasterDataVisibilityMatrix_LT.Company_42 := Company_42;
+                       MasterDataVisibilityMatrix_LT.Company_43 := Company_43;
+                       MasterDataVisibilityMatrix_LT.Company_44 := Company_44;
+                       MasterDataVisibilityMatrix_LT.Company_45 := Company_45;
+                       MasterDataVisibilityMatrix_LT.Company_46 := Company_46;
+                       MasterDataVisibilityMatrix_LT.Company_47 := Company_47;
+                       MasterDataVisibilityMatrix_LT.Company_48 := Company_48;
+                       MasterDataVisibilityMatrix_LT.Company_49 := Company_49;
+                       MasterDataVisibilityMatrix_LT.Company_50 := Company_50;
+                       MasterDataVisibilityMatrix_LT.MODIFY;
+                     END
+                     // ...RK 05.06.2012
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5407688 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5407689 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5407687 ;2   ;Action    ;
+                      CaptionML=[DEU=Aktiviere markierte;
+                                 ENU=Activate Marked];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MasterDataVisibilityMatrix_LT@5407620 : Record 5407629;
+                               BEGIN
+                                 MasterDataVisibilityMatrix_LT.COPYFILTERS(Rec);
+                                 CurrPage.SETSELECTIONFILTER(MasterDataVisibilityMatrix_LT);
+                                 MasterDataToolkit_GC.UpdateVisibilityMatrix(MasterDataVisibilityMatrix_LT,"Table No.",Database,TRUE,TRUE);
+                                 InitRec();
+                               END;
+                                }
+      { 5407686 ;2   ;Action    ;
+                      CaptionML=[DEU=Deaktiviere markierte;
+                                 ENU=Deactivate Marked];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Stop;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MasterDataVisibilityMatrix_LT@5407620 : Record 5407629;
+                               BEGIN
+                                 MasterDataVisibilityMatrix_LT.COPYFILTERS(Rec);
+                                 CurrPage.SETSELECTIONFILTER(MasterDataVisibilityMatrix_LT);
+                                 MasterDataToolkit_GC.UpdateVisibilityMatrix(MasterDataVisibilityMatrix_LT,"Table No.",Database,FALSE,TRUE);
+                                 InitRec();
+                               END;
+                                }
+      { 5407685 ;2   ;Action    ;
+                      CaptionML=[DEU=Aktiviere gefilterte;
+                                 ENU=Activate Filtered];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MasterDataVisibilityMatrix_LT@5407620 : Record 5407629;
+                               BEGIN
+                                 MasterDataVisibilityMatrix_LT.COPYFILTERS(Rec);
+                                 MasterDataToolkit_GC.UpdateVisibilityMatrix(MasterDataVisibilityMatrix_LT,"Table No.",Database,TRUE,FALSE);
+                                 InitRec();
+                               END;
+                                }
+      { 5407684 ;2   ;Action    ;
+                      CaptionML=[DEU=Deaktiviere gefilterte;
+                                 ENU=Deactivate Filtered];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MasterDataVisibilityMatrix_LT@5407620 : Record 5407629;
+                               BEGIN
+                                 MasterDataVisibilityMatrix_LT.COPYFILTERS(Rec);
+                                 MasterDataToolkit_GC.UpdateVisibilityMatrix(MasterDataVisibilityMatrix_LT,"Table No.",Database,FALSE,FALSE);
+                                 InitRec();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407683;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407682;1;Group     ;
+                GroupType=Repeater }
+
+    { 5407681;2;Field     ;
+                SourceExpr=Database;
+                Editable=false }
+
+    { 5407680;2;Field     ;
+                SourceExpr="Table No.";
+                Editable=FALSE }
+
+    { 5407679;2;Field     ;
+                SourceExpr="Table Name";
+                Editable=FALSE }
+
+    { 5407678;2;Field     ;
+                Name=Table Caption;
+                CaptionML=[DEU=Tabellenbezeichnung;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Editable=FALSE }
+
+    { 5407677;2;Field     ;
+                SourceExpr="PK Field Value";
+                CaptionClass=PKFieldCaptions_G[1];
+                Editable=FALSE }
+
+    { 5407676;2;Field     ;
+                SourceExpr="PK Field Value 2";
+                CaptionClass=PKFieldCaptions_G[2];
+                Visible="PKFieldValue2Visible_G";
+                Editable=FALSE }
+
+    { 5407675;2;Field     ;
+                SourceExpr=Description_1;
+                CaptionClass=DescCaptions_G[1];
+                Visible=Description_1Visible_G }
+
+    { 5407674;2;Field     ;
+                SourceExpr=Description_2;
+                CaptionClass=DescCaptions_G[2];
+                Visible=Description_2Visible_G }
+
+    { 5407673;2;Field     ;
+                SourceExpr=Description_3;
+                CaptionClass=DescCaptions_G[3];
+                Visible=Description_3Visible_G }
+
+    { 5407672;2;Field     ;
+                SourceExpr=Filter_1;
+                CaptionClass=FilterCaptions_G[1];
+                Visible=Filter_1Visible_G }
+
+    { 5407671;2;Field     ;
+                SourceExpr=Filter_2;
+                CaptionClass=FilterCaptions_G[2];
+                Visible=Filter_2Visible_G }
+
+    { 5407670;2;Field     ;
+                SourceExpr=Filter_3;
+                CaptionClass=FilterCaptions_G[3];
+                Visible=Filter_3Visible_G }
+
+    { 5407669;2;Field     ;
+                SourceExpr=Company_1;
+                CaptionClass=CompanyCaptions_G[1];
+                Visible=Company_1Visible_G }
+
+    { 5407668;2;Field     ;
+                SourceExpr=Company_2;
+                CaptionClass=CompanyCaptions_G[2];
+                Visible=Company_2Visible_G }
+
+    { 5407667;2;Field     ;
+                SourceExpr=Company_3;
+                CaptionClass=CompanyCaptions_G[3];
+                Visible=Company_3Visible_G }
+
+    { 5407666;2;Field     ;
+                SourceExpr=Company_4;
+                CaptionClass=CompanyCaptions_G[4];
+                Visible=Company_4Visible_G }
+
+    { 5407665;2;Field     ;
+                SourceExpr=Company_5;
+                CaptionClass=CompanyCaptions_G[5];
+                Visible=Company_5Visible_G }
+
+    { 5407664;2;Field     ;
+                SourceExpr=Company_6;
+                CaptionClass=CompanyCaptions_G[6];
+                Visible=Company_6Visible_G }
+
+    { 5407663;2;Field     ;
+                SourceExpr=Company_7;
+                CaptionClass=CompanyCaptions_G[7];
+                Visible=Company_7Visible_G }
+
+    { 5407662;2;Field     ;
+                SourceExpr=Company_8;
+                CaptionClass=CompanyCaptions_G[8];
+                Visible=Company_8Visible_G }
+
+    { 5407661;2;Field     ;
+                SourceExpr=Company_9;
+                CaptionClass=CompanyCaptions_G[9];
+                Visible=Company_9Visible_G }
+
+    { 5407660;2;Field     ;
+                SourceExpr=Company_10;
+                CaptionClass=CompanyCaptions_G[10];
+                Visible=Company_10Visible_G }
+
+    { 5407659;2;Field     ;
+                SourceExpr=Company_11;
+                CaptionClass=CompanyCaptions_G[11];
+                Visible=Company_11Visible_G }
+
+    { 5407658;2;Field     ;
+                SourceExpr=Company_12;
+                CaptionClass=CompanyCaptions_G[12];
+                Visible=Company_12Visible_G }
+
+    { 5407657;2;Field     ;
+                SourceExpr=Company_13;
+                CaptionClass=CompanyCaptions_G[13];
+                Visible=Company_13Visible_G }
+
+    { 5407656;2;Field     ;
+                SourceExpr=Company_14;
+                CaptionClass=CompanyCaptions_G[14];
+                Visible=Company_14Visible_G }
+
+    { 5407655;2;Field     ;
+                SourceExpr=Company_15;
+                CaptionClass=CompanyCaptions_G[15];
+                Visible=Company_15Visible_G }
+
+    { 5407654;2;Field     ;
+                SourceExpr=Company_16;
+                CaptionClass=CompanyCaptions_G[16];
+                Visible=Company_16Visible_G }
+
+    { 5407653;2;Field     ;
+                SourceExpr=Company_17;
+                CaptionClass=CompanyCaptions_G[17];
+                Visible=Company_17Visible_G }
+
+    { 5407652;2;Field     ;
+                SourceExpr=Company_18;
+                CaptionClass=CompanyCaptions_G[18];
+                Visible=Company_18Visible_G }
+
+    { 5407651;2;Field     ;
+                SourceExpr=Company_19;
+                CaptionClass=CompanyCaptions_G[19];
+                Visible=Company_19Visible_G }
+
+    { 5407650;2;Field     ;
+                SourceExpr=Company_20;
+                CaptionClass=CompanyCaptions_G[20];
+                Visible=Company_20Visible_G }
+
+    { 5407649;2;Field     ;
+                SourceExpr=Company_29;
+                CaptionClass=CompanyCaptions_G[29];
+                Visible=Company_29Visible_G }
+
+    { 5407648;2;Field     ;
+                SourceExpr=Company_30;
+                CaptionClass=CompanyCaptions_G[30];
+                Visible=Company_30Visible_G }
+
+    { 5407647;2;Field     ;
+                SourceExpr=Company_31;
+                CaptionClass=CompanyCaptions_G[31];
+                Visible=Company_31Visible_G }
+
+    { 5407646;2;Field     ;
+                SourceExpr=Company_32;
+                CaptionClass=CompanyCaptions_G[32];
+                Visible=Company_32Visible_G }
+
+    { 5407645;2;Field     ;
+                SourceExpr=Company_33;
+                CaptionClass=CompanyCaptions_G[33];
+                Visible=Company_33Visible_G }
+
+    { 5407644;2;Field     ;
+                SourceExpr=Company_34;
+                CaptionClass=CompanyCaptions_G[34];
+                Visible=Company_34Visible_G }
+
+    { 5407643;2;Field     ;
+                SourceExpr=Company_35;
+                CaptionClass=CompanyCaptions_G[35];
+                Visible=Company_35Visible_G }
+
+    { 5407642;2;Field     ;
+                SourceExpr=Company_36;
+                CaptionClass=CompanyCaptions_G[36];
+                Visible=Company_36Visible_G }
+
+    { 5407641;2;Field     ;
+                SourceExpr=Company_37;
+                CaptionClass=CompanyCaptions_G[37];
+                Visible=Company_37Visible_G }
+
+    { 5407640;2;Field     ;
+                SourceExpr=Company_38;
+                CaptionClass=CompanyCaptions_G[38];
+                Visible=Company_38Visible_G }
+
+    { 5407639;2;Field     ;
+                SourceExpr=Company_39;
+                CaptionClass=CompanyCaptions_G[39];
+                Visible=Company_39Visible_G }
+
+    { 5407638;2;Field     ;
+                SourceExpr=Company_40;
+                CaptionClass=CompanyCaptions_G[40];
+                Visible=Company_40Visible_G }
+
+    { 5407637;2;Field     ;
+                SourceExpr=Company_41;
+                CaptionClass=CompanyCaptions_G[41];
+                Visible=Company_41Visible_G }
+
+    { 5407636;2;Field     ;
+                SourceExpr=Company_42;
+                CaptionClass=CompanyCaptions_G[42];
+                Visible=Company_42Visible_G }
+
+    { 5407635;2;Field     ;
+                SourceExpr=Company_43;
+                CaptionClass=CompanyCaptions_G[43];
+                Visible=Company_43Visible_G }
+
+    { 5407634;2;Field     ;
+                SourceExpr=Company_44;
+                CaptionClass=CompanyCaptions_G[44];
+                Visible=Company_44Visible_G }
+
+    { 5407633;2;Field     ;
+                SourceExpr=Company_45;
+                CaptionClass=CompanyCaptions_G[45];
+                Visible=Company_45Visible_G }
+
+    { 5407632;2;Field     ;
+                SourceExpr=Company_46;
+                CaptionClass=CompanyCaptions_G[46];
+                Visible=Company_46Visible_G }
+
+    { 5407631;2;Field     ;
+                SourceExpr=Company_47;
+                CaptionClass=CompanyCaptions_G[47];
+                Visible=Company_47Visible_G }
+
+    { 5407630;2;Field     ;
+                SourceExpr=Company_48;
+                CaptionClass=CompanyCaptions_G[48];
+                Visible=Company_48Visible_G }
+
+    { 5407629;2;Field     ;
+                SourceExpr=Company_49;
+                CaptionClass=CompanyCaptions_G[49];
+                Visible=Company_49Visible_G }
+
+    { 5407628;2;Field     ;
+                SourceExpr=Company_50;
+                CaptionClass=CompanyCaptions_G[50];
+                Visible=Company_50Visible_G }
+
+    { 5407627;2;Field     ;
+                SourceExpr=Company_21;
+                CaptionClass=CompanyCaptions_G[21];
+                Visible=Company_21Visible_G }
+
+    { 5407626;2;Field     ;
+                SourceExpr=Company_22;
+                CaptionClass=CompanyCaptions_G[22];
+                Visible=Company_22Visible_G }
+
+    { 5407625;2;Field     ;
+                SourceExpr=Company_23;
+                CaptionClass=CompanyCaptions_G[23];
+                Visible=Company_23Visible_G }
+
+    { 5407624;2;Field     ;
+                SourceExpr=Company_24;
+                CaptionClass=CompanyCaptions_G[24];
+                Visible=Company_24Visible_G }
+
+    { 5407623;2;Field     ;
+                SourceExpr=Company_25;
+                CaptionClass=CompanyCaptions_G[25];
+                Visible=Company_25Visible_G }
+
+    { 5407622;2;Field     ;
+                SourceExpr=Company_26;
+                CaptionClass=CompanyCaptions_G[26];
+                Visible=Company_26Visible_G }
+
+    { 5407621;2;Field     ;
+                SourceExpr=Company_27;
+                CaptionClass=CompanyCaptions_G[27];
+                Visible=Company_27Visible_G }
+
+    { 5407620;2;Field     ;
+                SourceExpr=Company_28;
+                CaptionClass=CompanyCaptions_G[28];
+                Visible=Company_28Visible_G }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataVisibilityMatrix_GT@5407621 : Record 5407629;
+      MasterDataToolkit_GC@5407684 : Codeunit 5407620;
+      CompanyCaptions_G@5407683 : ARRAY [70] OF Text[50];
+      PKFieldCaptions_G@5407682 : ARRAY [2] OF Text[50];
+      FilterCaptions_G@5407676 : ARRAY [3] OF Text[50];
+      DescCaptions_G@5407680 : ARRAY [3] OF Text[50];
+      TableCaption_G@5407620 : Text[80] INDATASET;
+      PKFieldValue2Visible_G@5407681 : Boolean INDATASET;
+      Description_1Visible_G@5407679 : Boolean INDATASET;
+      Description_2Visible_G@5407678 : Boolean INDATASET;
+      Description_3Visible_G@5407677 : Boolean INDATASET;
+      Filter_1Visible_G@5407675 : Boolean INDATASET;
+      Filter_2Visible_G@5407674 : Boolean INDATASET;
+      Filter_3Visible_G@5407673 : Boolean INDATASET;
+      CompanyVisible_G@5407672 : ARRAY [50] OF Boolean;
+      Company_1Visible_G@5407671 : Boolean INDATASET;
+      Company_2Visible_G@5407670 : Boolean INDATASET;
+      Company_3Visible_G@5407669 : Boolean INDATASET;
+      Company_4Visible_G@5407668 : Boolean INDATASET;
+      Company_5Visible_G@5407667 : Boolean INDATASET;
+      Company_6Visible_G@5407666 : Boolean INDATASET;
+      Company_7Visible_G@5407665 : Boolean INDATASET;
+      Company_8Visible_G@5407664 : Boolean INDATASET;
+      Company_9Visible_G@5407663 : Boolean INDATASET;
+      Company_10Visible_G@5407662 : Boolean INDATASET;
+      Company_11Visible_G@5407661 : Boolean INDATASET;
+      Company_12Visible_G@5407660 : Boolean INDATASET;
+      Company_13Visible_G@5407659 : Boolean INDATASET;
+      Company_14Visible_G@5407658 : Boolean INDATASET;
+      Company_15Visible_G@5407657 : Boolean INDATASET;
+      Company_16Visible_G@5407656 : Boolean INDATASET;
+      Company_17Visible_G@5407655 : Boolean INDATASET;
+      Company_18Visible_G@5407654 : Boolean INDATASET;
+      Company_19Visible_G@5407653 : Boolean INDATASET;
+      Company_20Visible_G@5407652 : Boolean INDATASET;
+      Company_21Visible_G@5407651 : Boolean INDATASET;
+      Company_22Visible_G@5407650 : Boolean INDATASET;
+      Company_23Visible_G@5407649 : Boolean INDATASET;
+      Company_24Visible_G@5407648 : Boolean INDATASET;
+      Company_25Visible_G@5407647 : Boolean INDATASET;
+      Company_26Visible_G@5407646 : Boolean INDATASET;
+      Company_27Visible_G@5407645 : Boolean INDATASET;
+      Company_28Visible_G@5407644 : Boolean INDATASET;
+      Company_29Visible_G@5407643 : Boolean INDATASET;
+      Company_30Visible_G@5407642 : Boolean INDATASET;
+      Company_31Visible_G@5407641 : Boolean INDATASET;
+      Company_32Visible_G@5407640 : Boolean INDATASET;
+      Company_33Visible_G@5407639 : Boolean INDATASET;
+      Company_34Visible_G@5407638 : Boolean INDATASET;
+      Company_35Visible_G@5407637 : Boolean INDATASET;
+      Company_36Visible_G@5407636 : Boolean INDATASET;
+      Company_37Visible_G@5407635 : Boolean INDATASET;
+      Company_38Visible_G@5407634 : Boolean INDATASET;
+      Company_39Visible_G@5407633 : Boolean INDATASET;
+      Company_40Visible_G@5407632 : Boolean INDATASET;
+      Company_41Visible_G@5407631 : Boolean INDATASET;
+      Company_42Visible_G@5407630 : Boolean INDATASET;
+      Company_43Visible_G@5407629 : Boolean INDATASET;
+      Company_44Visible_G@5407628 : Boolean INDATASET;
+      Company_45Visible_G@5407627 : Boolean INDATASET;
+      Company_46Visible_G@5407626 : Boolean INDATASET;
+      Company_47Visible_G@5407625 : Boolean INDATASET;
+      Company_48Visible_G@5407624 : Boolean INDATASET;
+      Company_49Visible_G@5407623 : Boolean INDATASET;
+      Company_50Visible_G@5407622 : Boolean INDATASET;
+
+    PROCEDURE UpdateCompanyCaptions@5407621(MasterDataVisibilityMatrix_P@5407620 : Record 5407629);
+    VAR
+      MasterDataRelationHead_LT@5407624 : Record 5407625;
+      MasterDataCompanys_LT@5407623 : Record 5407632;
+      MasterDataVisibilitySetup_LT@5407621 : Record 5407634;
+      i_L@5407622 : Integer;
+    BEGIN
+      MasterDataCompanys_LT.SETFILTER(Alias,'<>%1',0);
+      MasterDataCompanys_LT.SETRANGE(Database,MasterDataVisibilityMatrix_P.Database);
+
+      MasterDataRelationHead_LT.SETRANGE("Table No.",MasterDataVisibilityMatrix_P."Table No.");
+      MasterDataRelationHead_LT.SETRANGE(Database,MasterDataVisibilityMatrix_P.Database);
+
+      IF MasterDataCompanys_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          MasterDataRelationHead_LT.SETRANGE(Company,MasterDataCompanys_LT.Name);
+
+          IF NOT MasterDataRelationHead_LT.ISEMPTY THEN BEGIN
+            CompanyVisible_G[MasterDataCompanys_LT.Alias] := TRUE;
+            CompanyCaptions_G[MasterDataCompanys_LT.Alias] := MasterDataCompanys_LT.Name;
+          END;
+          MasterDataRelationHead_LT.SETRANGE(Company);
+        UNTIL MasterDataCompanys_LT.NEXT = 0;
+      END;
+
+      Company_1Visible_G := CompanyVisible_G[1];
+      Company_2Visible_G := CompanyVisible_G[2];
+      Company_3Visible_G := CompanyVisible_G[3];
+      Company_4Visible_G := CompanyVisible_G[4];
+      Company_5Visible_G := CompanyVisible_G[5];
+      Company_6Visible_G := CompanyVisible_G[6];
+      Company_7Visible_G := CompanyVisible_G[7];
+      Company_8Visible_G := CompanyVisible_G[8];
+      Company_9Visible_G := CompanyVisible_G[9];
+      Company_10Visible_G := CompanyVisible_G[10];
+      Company_11Visible_G := CompanyVisible_G[11];
+      Company_12Visible_G := CompanyVisible_G[12];
+      Company_13Visible_G := CompanyVisible_G[13];
+      Company_14Visible_G := CompanyVisible_G[14];
+      Company_15Visible_G := CompanyVisible_G[15];
+      Company_16Visible_G := CompanyVisible_G[16];
+      Company_17Visible_G := CompanyVisible_G[17];
+      Company_18Visible_G := CompanyVisible_G[18];
+      Company_19Visible_G := CompanyVisible_G[19];
+      Company_20Visible_G := CompanyVisible_G[20];
+      Company_21Visible_G := CompanyVisible_G[21];
+      Company_22Visible_G := CompanyVisible_G[22];
+      Company_23Visible_G := CompanyVisible_G[23];
+      Company_24Visible_G := CompanyVisible_G[24];
+      Company_25Visible_G := CompanyVisible_G[25];
+      Company_26Visible_G := CompanyVisible_G[26];
+      Company_27Visible_G := CompanyVisible_G[27];
+      Company_28Visible_G := CompanyVisible_G[28];
+      Company_29Visible_G := CompanyVisible_G[29];
+      Company_30Visible_G := CompanyVisible_G[30];
+      Company_31Visible_G := CompanyVisible_G[31];
+      Company_32Visible_G := CompanyVisible_G[32];
+      Company_33Visible_G := CompanyVisible_G[33];
+      Company_34Visible_G := CompanyVisible_G[34];
+      Company_35Visible_G := CompanyVisible_G[35];
+      Company_36Visible_G := CompanyVisible_G[36];
+      Company_37Visible_G := CompanyVisible_G[37];
+      Company_38Visible_G := CompanyVisible_G[38];
+      Company_39Visible_G := CompanyVisible_G[39];
+      Company_40Visible_G := CompanyVisible_G[40];
+      Company_41Visible_G := CompanyVisible_G[41];
+      Company_42Visible_G := CompanyVisible_G[42];
+      Company_43Visible_G := CompanyVisible_G[43];
+      Company_44Visible_G := CompanyVisible_G[44];
+      Company_45Visible_G := CompanyVisible_G[45];
+      Company_46Visible_G := CompanyVisible_G[46];
+      Company_47Visible_G := CompanyVisible_G[47];
+      Company_48Visible_G := CompanyVisible_G[48];
+      Company_49Visible_G := CompanyVisible_G[49];
+      Company_50Visible_G := CompanyVisible_G[50];
+
+      IF MasterDataVisibilitySetup_LT.GET(MasterDataVisibilityMatrix_P."Table No.") THEN BEGIN
+        MasterDataVisibilitySetup_LT.CALCFIELDS("PK Field Caption 1","PK Field Caption 2",
+                                                "Description Field Caption 1","Description Field Caption 2","Description Field Caption 3",
+                                                "Filter Field Caption 1","Filter Field Caption 2","Filter Field Caption 3");
+
+        PKFieldValue2Visible_G := MasterDataVisibilitySetup_LT."PK Field No. 2" <> 0;
+
+        PKFieldCaptions_G[1] := MasterDataVisibilitySetup_LT."PK Field Caption 1";
+        PKFieldCaptions_G[2] := MasterDataVisibilitySetup_LT."PK Field Caption 2";
+
+        Description_1Visible_G := MasterDataVisibilitySetup_LT."Description Field No. 1" <> 0;
+        Description_2Visible_G := MasterDataVisibilitySetup_LT."Description Field No. 2" <> 0;
+        Description_3Visible_G := MasterDataVisibilitySetup_LT."Description Field No. 3" <> 0;
+
+        DescCaptions_G[1] := MasterDataVisibilitySetup_LT."Description Field Caption 1";
+        DescCaptions_G[2] := MasterDataVisibilitySetup_LT."Description Field Caption 2";
+        DescCaptions_G[3] := MasterDataVisibilitySetup_LT."Description Field Caption 3";
+
+        Filter_1Visible_G := MasterDataVisibilitySetup_LT."Filter Field No. 1" <> 0;
+        Filter_2Visible_G := MasterDataVisibilitySetup_LT."Filter Field No. 2" <> 0;
+        Filter_3Visible_G := MasterDataVisibilitySetup_LT."Filter Field No. 3" <> 0;
+
+        FilterCaptions_G[1] := MasterDataVisibilitySetup_LT."Filter Field Caption 1";
+        FilterCaptions_G[2] := MasterDataVisibilitySetup_LT."Filter Field Caption 2";
+        FilterCaptions_G[3] := MasterDataVisibilitySetup_LT."Filter Field Caption 3";
+      END;
+    END;
+
+    PROCEDURE InitRec@5407620();
+    VAR
+      MasterDataVisibilityMatrix_LT@5407624 : Record 5407629;
+      Count_L@5407623 : Integer;
+      Index_L@5407622 : Integer;
+      Window_L@5407621 : Dialog;
+      ShowProgress_L@5407620 : Boolean;
+    BEGIN
+      // RK 05.06.2012...
+      RESET;
+      DELETEALL;
+
+      MasterDataVisibilityMatrix_LT.COPYFILTERS(MasterDataVisibilityMatrix_GT);
+
+      MasterDataToolkit_GC.TestCompany();
+      Count_L := MasterDataVisibilityMatrix_LT.COUNT;
+      Index_L := 0;
+      ShowProgress_L := Count_L > 100;
+      IF ShowProgress_L THEN BEGIN
+        Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+      END;
+
+      IF MasterDataVisibilityMatrix_LT.FINDSET THEN
+        REPEAT
+          TRANSFERFIELDS(MasterDataVisibilityMatrix_LT);
+          INSERT;
+          IF ShowProgress_L THEN BEGIN
+            Index_L := Index_L + 1;
+            IF Index_L MOD 100 = 0 THEN
+              Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+          END;
+        UNTIL MasterDataVisibilityMatrix_LT.NEXT = 0;
+
+      UpdateCompanyCaptions(Rec);
+
+
+      IF ShowProgress_L THEN
+        Window_L.CLOSE;
+      // ...RK 05.06.2012
+    END;
+
+    BEGIN
+    {
+      BEDAV RK 05.06.2012 Visibility Matrix View in temporären Rec laden (performance)
+      BEDAV RK 08.01.2013 Neues Caption-Konzept (nun multilanguage)
+    }
+    END.
+  }
+}
+

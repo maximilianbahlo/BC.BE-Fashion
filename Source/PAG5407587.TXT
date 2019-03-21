@@ -1,0 +1,442 @@
+﻿OBJECT Page 5407587 Webshop Document Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopbelegsarchiv;
+               ENU=Webshop Document Archive];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407562;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnAfterGetCurrRecord=BEGIN
+                           CurrPage.WebshopDocHeaderFactbox.PAGE.SetDocHeader("No.");
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079281 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 50089   ;1   ;Action    ;
+                      CaptionML=[DEU=&Zielbeleg anzeigen;
+                                 ENU=&Show Document];
+                      Promoted=No;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopMgt_LC@50000 : Codeunit 5407541;
+                               BEGIN
+                                 CLEAR(WebshopMgt_LC);
+                                 WebshopMgt_LC.ShowDocuments(Rec);
+                               END;
+                                }
+      { 5079213 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079212 ;1   ;Action    ;
+                      CaptionML=[DEU=Archiv löschen u. in Container übertragen;
+                                 ENU=Delete Archive an move to container];
+                      Image=Undo;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopDocumentImportMgt_LC@63000 : Codeunit 5407552;
+                               BEGIN
+                                 //BEDAV SF 03.09.15
+                                 CLEAR(WebshopDocumentImportMgt_LC);
+                                 WebshopDocumentImportMgt_LC.UndoArchive(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Warning }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Import Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Import Time" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Event No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Order Change";
+                Visible=True }
+
+    { 5079282;2;Field     ;
+                CaptionML=[DEU=orderID;
+                           ENU=orderID];
+                SourceExpr=orderId }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Document created" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Document Creation Date" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Document Creation Time" }
+
+    { 58  ;1   ;Part      ;
+                Name=WebshopDocumentsLinesArchive;
+                CaptionML=[DEU=Webshopbelegzeilen;
+                           ENU=Webshop Document Lines Archive];
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407588;
+                PartType=Page }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=umgewandelte Daten;
+                           ENU=Converted Data] }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Webshop Channel Code" }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Test Order" }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="registered Customer" }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Order Type" }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Order Date" }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Order Time" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Warhouse Shipment Date" }
+
+    { 50018;2  ;Group     ;
+                CaptionML=[DEU=Auftragswerte;
+                           ENU=Order Values];
+                GroupType=Group }
+
+    { 50021;3  ;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 50020;3  ;Field     ;
+                SourceExpr="Sub Total" }
+
+    { 50072;3  ;Field     ;
+                SourceExpr="Lines Total to pay" }
+
+    { 50019;3  ;Field     ;
+                SourceExpr="VAT Amount" }
+
+    { 50017;3  ;Field     ;
+                SourceExpr="Shipping Cost" }
+
+    { 50043;3  ;Field     ;
+                SourceExpr="Payment Cost" }
+
+    { 50015;3  ;Field     ;
+                CaptionML=[DEU=Zeilensumme (NAV);
+                           ENU=Lines Total];
+                SourceExpr="Lines Total" }
+
+    { 50016;3  ;Field     ;
+                SourceExpr="Total Amount" }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Gift Wrapped" }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Customer No." }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Country/Region Code" }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Ship-to Country/Region Code" }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Shipping Method ID" }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Shipping Agent Code" }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Shipping Agent Service Code" }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Payment Method ID" }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Language Code" }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Ship-to Code" }
+
+    { 50085;1  ;Group     ;
+                CaptionML=[DEU=Auftragsdaten;
+                           ENU=Order Data];
+                GroupType=Group }
+
+    { 50084;2  ;Field     ;
+                SourceExpr=webshopChannel }
+
+    { 50083;2  ;Field     ;
+                SourceExpr=subclient }
+
+    { 50082;2  ;Field     ;
+                SourceExpr=customerIP }
+
+    { 50081;2  ;Field     ;
+                SourceExpr=orderType }
+
+    { 50080;2  ;Field     ;
+                SourceExpr=orderDate }
+
+    { 50079;2  ;Field     ;
+                SourceExpr=adChannel }
+
+    { 50078;2  ;Field     ;
+                SourceExpr=adMedia }
+
+    { 50077;2  ;Field     ;
+                SourceExpr=customerComment }
+
+    { 50076;2  ;Field     ;
+                SourceExpr=shippingMethodId }
+
+    { 50075;2  ;Field     ;
+                SourceExpr=language }
+
+    { 50074;2  ;Field     ;
+                SourceExpr=subtotal }
+
+    { 50073;2  ;Field     ;
+                SourceExpr=tax }
+
+    { 50071;2  ;Field     ;
+                SourceExpr=shippingCosts }
+
+    { 50087;2  ;Field     ;
+                SourceExpr=paymentCosts }
+
+    { 50070;2  ;Field     ;
+                SourceExpr=totalAmount }
+
+    { 50044;2  ;Field     ;
+                SourceExpr=currency }
+
+    { 50042;2  ;Field     ;
+                SourceExpr=paymentMethodId }
+
+    { 50041;2  ;Field     ;
+                SourceExpr=transactionId }
+
+    { 5079215;2;Field     ;
+                SourceExpr=warhouseShipmentDate }
+
+    { 1906801201;1;Group  ;
+                Name=Auftragsadresse;
+                CaptionML=[DEU=Auftragsadresse;
+                           ENU=Order Data];
+                GroupType=Group }
+
+    { 50040;2  ;Field     ;
+                SourceExpr=customerNo }
+
+    { 50039;2  ;Field     ;
+                SourceExpr=contactNo }
+
+    { 50038;2  ;Field     ;
+                SourceExpr=salutation }
+
+    { 50037;2  ;Field     ;
+                SourceExpr=title }
+
+    { 50036;2  ;Field     ;
+                SourceExpr=name }
+
+    { 50035;2  ;Field     ;
+                SourceExpr=name2 }
+
+    { 50034;2  ;Field     ;
+                SourceExpr=street }
+
+    { 50033;2  ;Field     ;
+                SourceExpr=housenumber }
+
+    { 50032;2  ;Field     ;
+                SourceExpr=addressSecondLine }
+
+    { 50031;2  ;Field     ;
+                SourceExpr=zip }
+
+    { 50030;2  ;Field     ;
+                SourceExpr=city }
+
+    { 50029;2  ;Field     ;
+                SourceExpr=iso_country }
+
+    { 50028;2  ;Field     ;
+                SourceExpr=state }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=email }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=phone }
+
+    { 1119402044;1;Group  ;
+                CaptionML=[DEU=Rechnungsadresse;
+                           ENU=Billing Address] }
+
+    { 50069;2  ;Field     ;
+                SourceExpr="customerNo (Billing)" }
+
+    { 50068;2  ;Field     ;
+                SourceExpr="contactNo (Billing)" }
+
+    { 50067;2  ;Field     ;
+                SourceExpr="salutation (Billing)" }
+
+    { 50066;2  ;Field     ;
+                SourceExpr="title (Billing)" }
+
+    { 50065;2  ;Field     ;
+                SourceExpr="name (Billing)" }
+
+    { 50064;2  ;Field     ;
+                SourceExpr="name2 (Billing)" }
+
+    { 50063;2  ;Field     ;
+                SourceExpr="street (Billing)" }
+
+    { 50062;2  ;Field     ;
+                SourceExpr="housenumber (Billing)" }
+
+    { 50061;2  ;Field     ;
+                SourceExpr="addressSecondLine (Billing)" }
+
+    { 50060;2  ;Field     ;
+                SourceExpr="zip (Billing)" }
+
+    { 50059;2  ;Field     ;
+                SourceExpr="city (Billing)" }
+
+    { 50058;2  ;Field     ;
+                SourceExpr="iso_country (Billing)" }
+
+    { 50057;2  ;Field     ;
+                SourceExpr="state (Billing)" }
+
+    { 50056;2  ;Field     ;
+                SourceExpr="email (Billing)" }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="phone (Billing)" }
+
+    { 1907468901;1;Group  ;
+                CaptionML=[DEU=Lieferadresse;
+                           ENU=Shipping Address] }
+
+    { 50055;2  ;Field     ;
+                SourceExpr="salutation (Shipping)" }
+
+    { 50054;2  ;Field     ;
+                SourceExpr="title (Shipping)" }
+
+    { 50053;2  ;Field     ;
+                SourceExpr="name (Shipping)" }
+
+    { 50052;2  ;Field     ;
+                SourceExpr="name2 (Shipping)" }
+
+    { 50051;2  ;Field     ;
+                SourceExpr="street (Shipping)" }
+
+    { 50049;2  ;Field     ;
+                SourceExpr="housenumber (Shipping)" }
+
+    { 50050;2  ;Field     ;
+                SourceExpr="addressSecondLine (Shipping)" }
+
+    { 50048;2  ;Field     ;
+                SourceExpr="zip (Shipping)" }
+
+    { 50047;2  ;Field     ;
+                SourceExpr="city (Shipping)" }
+
+    { 50046;2  ;Field     ;
+                SourceExpr="iso_country (Shipping)" }
+
+    { 50045;2  ;Field     ;
+                SourceExpr="state (Shipping)" }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="phone (Shipping)" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 50086;1  ;Part      ;
+                Name=WebshopDocHeaderFactbox;
+                CaptionML=[DEU=Webshopbelegdetail;
+                           ENU=Webshop Order Detail];
+                PagePartID=Page5407606;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Diese Funktion kann im Ansichtmodus nicht ausgeführt werden.;ENU=Unable to execute this function while in view only mode.';
+      Text001@1015 : TextConst 'DEU=Möchten Sie %1 in allen verknüpften Datensätzen im Lager ändern?;ENU=Do you want to change %1 in all related records in the warehouse?';
+      Text002@1011 : TextConst 'DEU=Die Verarbeitung wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The update has been interrupted to respect the warning.';
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

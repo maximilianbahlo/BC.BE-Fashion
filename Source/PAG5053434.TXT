@@ -1,0 +1,79 @@
+﻿OBJECT Page 5053434 Change-Withdrawal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:32:40;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Wechselgeldentnahme;
+               ENU=Change-Withdrawal;
+               ESP=cambio toma;
+               FRA=Modifier la prise;
+               ITA=cambiamento in;
+               DES=Wechselgeldentnahme;
+               DEA=Wechselgeldentnahme];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5053253;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location;
+                Editable=False }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS;
+                Editable=False }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Process No.";
+                Editable=False }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Date;
+                Editable=False }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Change-Withdrawal" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="New Change-Withdrawal" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

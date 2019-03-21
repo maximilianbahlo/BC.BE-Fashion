@@ -1,0 +1,82 @@
+﻿OBJECT Codeunit 5232658 Scan Information Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,WHS ---PROTOTYP ALT---;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetBinInformation@5232650(LocationFilter_P@5232650 : Text[100];ZoneFilter_P@5232654 : Text[100];BinFilter_P@5232651 : Text[100];InitializeTempRec_P@5232655 : Boolean;VAR Bin_PT@5232652 : Record 7354);
+    VAR
+      Bin_LT@5232653 : Record 7354;
+    BEGIN
+      //Bin_PT --> muss ein TEMP REC sein!!!!...........................
+
+      //Übergabe der anzuzeigenden Records
+      //werden weitere informative Felder im Bin_PT benötigt, dann müssen diese hier zur Laufzeit im TEMP Felder integriert werden...
+
+      IF InitializeTempRec_P THEN
+        Bin_PT.DELETEALL;
+
+      Bin_LT.RESET;
+      IF LocationFilter_P = '' THEN
+        Bin_LT.SETRANGE("Location Code",LocationFilter_P)
+      ELSE
+        Bin_LT.SETFILTER("Location Code",LocationFilter_P);
+      Bin_LT.SETFILTER("Zone Code",ZoneFilter_P);
+      Bin_LT.SETFILTER(Code,BinFilter_P);
+      IF Bin_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          Bin_PT := Bin_LT;
+          Bin_PT.INSERT;
+        UNTIL Bin_LT.NEXT = 0;
+    END;
+
+    PROCEDURE GetItemVariantInformation@5232651(ItemFilter_P@5232650 : Text[100];VariantFilter_P@5232651 : Text[100];ColourFilter_P@5232652 : Text[100];SizeRunFilter_P@5232653 : Text[100];SizeFilter_P@5232654 : Text[100];InitializeTempRec_P@5232658 : Boolean;VAR ItemVariant_PT@5232655 : Record 5401);
+    VAR
+      Item_LT@5232657 : Record 27;
+      ItemVariant_LT@5232656 : Record 5401;
+    BEGIN
+      //Item Variant --> muss ein TEMP REC sein!!!!...........................
+
+      //Übergabe der anzuzeigenden Records
+      //werden weitere informative Felder im ItemVariant_PT benötigt, dann müssen diese hier zur Laufzeit im TEMP Felder integriert werden...
+
+      IF InitializeTempRec_P THEN
+        ItemVariant_PT.DELETEALL;
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETFILTER("Item No.",ItemFilter_P);
+      ItemVariant_LT.SETFILTER(Code,VariantFilter_P);
+      ItemVariant_LT.SETFILTER("Size Run",SizeRunFilter_P);
+      ItemVariant_LT.SETFILTER(Size,SizeFilter_P);
+      ItemVariant_LT.SETFILTER(Colour,ColourFilter_P);
+      IF ItemVariant_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF Item_LT."No." <> ItemVariant_LT."Item No." THEN
+            Item_LT.GET(ItemVariant_LT."Item No.");
+
+          ItemVariant_PT := ItemVariant_LT;
+          ItemVariant_PT.Description := Item_LT.Description;
+          ItemVariant_PT."Description 2" := Item_LT."Description 2";
+          ItemVariant_PT.INSERT;
+        UNTIL ItemVariant_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      !!!! PROTOTYP!!!! --> aktuell NUR Verwendung um über BE.Mobile Stellplätze zuzuordnen!!!!!!!!!
+    }
+    END.
+  }
+}
+

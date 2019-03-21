@@ -1,0 +1,358 @@
+﻿OBJECT Page 5053736 Tax Free Customer Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.03.18;
+    Time=18:02:42;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tax-Free Kundendaten;
+               ENU=Tax-Free Customer-Data];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053252;
+    PageType=Document;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 1117300005;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300006;1 ;Action    ;
+                      Name=LoadData;
+                      CaptionML=[DEU=Kundensuche;
+                                 ENU=Customer search];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CustomerContact;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+
+                                 TaxFreeCustomer_GC.LoadDataFromWebservice(CustomerCodeFilter_G, PremierPassFilter_G, PassportFilter_G, DiplomatCardFilter_G, VisaFilter_G, TouristDocumentFilter_G);
+                                 Initialize;
+                                 Update;
+                               END;
+                                }
+      { 50003   ;1   ;Action    ;
+                      Name=ResetData;
+                      CaptionML=[DEU=Zurücksetzen;
+                                 ENU=Reset;
+                                 DES=Zurücksetzen;
+                                 DEA=Zurücksetzen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+
+                                 Initialize;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 50000;1  ;Group     ;
+                Name=WebserviceFilter;
+                CaptionML=[DEU=Webservicefilter;
+                           ENU=Webservice filter;
+                           DES=Webservicefilter;
+                           DEA=Webservicefilter];
+                GroupType=Group }
+
+    { 50012;2  ;Field     ;
+                CaptionML=[DEU=Kunden-ID;
+                           ENU=Customer-ID];
+                SourceExpr=CustomerCodeFilter_G }
+
+    { 50011;2  ;Field     ;
+                CaptionML=[DEU=Premier Pass ID;
+                           ENU=Premier Pass ID];
+                SourceExpr=PremierPassFilter_G }
+
+    { 50010;2  ;Field     ;
+                CaptionML=[DEU=Reisepass-ID;
+                           ENU=Passport];
+                SourceExpr=PassportFilter_G }
+
+    { 50009;2  ;Field     ;
+                CaptionML=[DEU=Diplomaten-ID;
+                           ENU=Diplomat-ID];
+                SourceExpr=DiplomatCardFilter_G }
+
+    { 50008;2  ;Field     ;
+                CaptionML=[DEU=Visum-ID;
+                           ENU=Visum-ID];
+                SourceExpr=VisaFilter_G }
+
+    { 50007;2  ;Field     ;
+                CaptionML=[DEU=Touristendokument-ID;
+                           ENU=Tourist Document ID];
+                SourceExpr=TouristDocumentFilter_G }
+
+    { 50001;1  ;Group     ;
+                Name=PremierPass;
+                CaptionML=[DEU=Premier Pass;
+                           ENU=Premier Pass;
+                           DES=Premier Pass;
+                           DEA=Premier Pass];
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                CaptionML=[DEU=QR-Code;
+                           ENU=QR-Code;
+                           DES=QR-Code;
+                           DEA=QR-Code];
+                SourceExpr=QRCode_G;
+                OnValidate=BEGIN
+
+                             TaxFreeCustomer_GC.LoadDataFromQRCode(QRCode_G);
+                             Initialize;
+                             Update;
+                             PremierPassFilter_G := TaxFreeCustomer_GC.GetPremierPass;
+                           END;
+                            }
+
+    { 1117300001;1;Group  ;
+                Name=CustomerData;
+                CaptionML=[DEU=Kundendaten;
+                           ENU=Customer Data;
+                           DES=Kundendaten;
+                           DEA=Kundendaten];
+                GroupType=Group }
+
+    { 1117300007;2;Field  ;
+                CaptionML=[DEU=Premiumpass-ID;
+                           ENU=Premier Pass ID];
+                SourceExpr=PremierPass_G }
+
+    { 1117300021;2;Field  ;
+                CaptionML=[DEU=Geschlecht;
+                           ENU=Gender];
+                OptionCaptionML=[DEU=Männlich,Weiblich;
+                                 ENU=Male,Female];
+                SourceExpr=Gender_G }
+
+    { 1117300011;2;Field  ;
+                CaptionML=[DEU=Titel;
+                           ENU=Title];
+                SourceExpr=Title_G }
+
+    { 1117300002;2;Field  ;
+                CaptionML=[DEU=Vorname;
+                           ENU=First Name];
+                SourceExpr=FirstName_G }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Nachname;
+                           ENU=Last Name];
+                SourceExpr=LastName_G }
+
+    { 1117300012;2;Field  ;
+                CaptionML=[DEU=Geburtstag;
+                           ENU=Birthday];
+                SourceExpr=Birthday_G }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Alter;
+                           ENU=Age];
+                SourceExpr=Age_G;
+                MinValue=0;
+                MaxValue=150 }
+
+    { 1117300013;2;Field  ;
+                CaptionML=[DEU=Nationalität;
+                           ENU=Nationality];
+                SourceExpr=Nationality_G }
+
+    { 1117300015;2;Field  ;
+                CaptionML=[DEU=Mobilnr.;
+                           ENU=Mobile-No.];
+                SourceExpr=Mobile_G }
+
+    { 1117300017;2;Field  ;
+                CaptionML=[DEU=E-Mail;
+                           ENU=E-Mail];
+                SourceExpr=Mail_G }
+
+    { 1117300010;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 1;
+                           ENU=Customer Address 1];
+                SourceExpr=CustomerAddress1_G }
+
+    { 1117300009;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 2;
+                           ENU=Customer Address 2];
+                SourceExpr=CustomerAddress2_G }
+
+    { 1117300008;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 3;
+                           ENU=Customer Address 3];
+                SourceExpr=CustomerAddress3_G }
+
+    { 1117300020;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 4;
+                           ENU=Customer Address 4];
+                SourceExpr=CustomerAddress4_G }
+
+    { 1117300022;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 5;
+                           ENU=Customer Address 5];
+                SourceExpr=CustomerAddress5_G }
+
+    { 1117300023;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 6;
+                           ENU=Customer Address 6];
+                SourceExpr=CustomerAddress6_G }
+
+    { 1117300014;2;Field  ;
+                CaptionML=[DEU=ZIP-Code;
+                           ENU=ZIP-Code];
+                SourceExpr=ZIP_G }
+
+    { 1117300016;2;Field  ;
+                CaptionML=[DEU=Land;
+                           ENU=Country];
+                SourceExpr=Country_G }
+
+    { 1117300018;2;Field  ;
+                CaptionML=[DEU=Herkunftsland;
+                           ENU=Country Of Origin];
+                SourceExpr=OriginCountry_G }
+
+  }
+  CODE
+  {
+    VAR
+      TaxFreeCustomer_GC@50010 : Codeunit 5053734;
+      CustomerCodeFilter_G@50007 : Text;
+      PremierPassFilter_G@50006 : Text;
+      PassportFilter_G@50005 : Text;
+      DiplomatCardFilter_G@50004 : Text;
+      VisaFilter_G@50003 : Text;
+      TouristDocumentFilter_G@50002 : Text;
+      QRCode_G@50000 : Text;
+      Gender_G@1117300015 : 'Male,Female';
+      Title_G@1117300009 : Text;
+      FirstName_G@1117300000 : Text;
+      LastName_G@1117300001 : Text;
+      CustomerCode_G@1117300051 : Text;
+      PremierPass_G@1117300011 : Text;
+      Passport_G@1117300010 : Text;
+      DiplomatCard_G@1117300034 : Text;
+      Visa_G@1117300035 : Text;
+      TouristDocument_G@1117300036 : Text;
+      TouristIdent_G@1117300038 : Text;
+      LoyalityCard_G@1117300050 : Text;
+      CustomerAddress1_G@1117300003 : Text;
+      CustomerAddress2_G@1117300004 : Text;
+      CustomerAddress3_G@1117300005 : Text;
+      CustomerAddress4_G@1117300016 : Text;
+      CustomerAddress5_G@1117300017 : Text;
+      CustomerAddress6_G@1117300018 : Text;
+      VisitAddress1_G@1117300042 : Text;
+      VisitAddress2_G@1117300043 : Text;
+      VisitAddress3_G@1117300044 : Text;
+      VisitAddress4_G@1117300045 : Text;
+      VisitAddress5_G@1117300046 : Text;
+      VisitAddress6_G@1117300047 : Text;
+      IssuedCountry_G@1117300023 : Text;
+      OriginCountry_G@1117300024 : Text;
+      OriginCountryISO_G@1117300025 : Integer;
+      ArrivalDate_G@1117300026 : Date;
+      DepartureDate_G@1117300027 : Date;
+      FinalDestination_G@1117300028 : Text;
+      Country_G@1117300002 : Text;
+      Birthday_G@1117300014 : Date;
+      Mobile_G@1117300012 : Text;
+      Mail_G@1117300013 : Text;
+      ZIP_G@1117300022 : Text;
+      Age_G@1117300030 : Integer;
+      ExitPoint_G@1117300031 : Text;
+      Nationality_G@1117300032 : Text;
+      NearestStore_G@1117300033 : Text;
+      FlightNumber_G@1117300037 : Text;
+      CountryOfBirth_G@1117300039 : Text;
+      CountryOfBirthISO_G@1117300049 : Integer;
+      CityOfBirth_G@1117300040 : Text;
+      Accomodation_G@1117300041 : Text;
+      FiscalCode_G@1117300048 : Text;
+
+    LOCAL PROCEDURE Initialize@50011();
+    BEGIN
+
+      CLEAR(CustomerCodeFilter_G);
+      CLEAR(PremierPassFilter_G);
+      CLEAR(PassportFilter_G);
+      CLEAR(DiplomatCardFilter_G);
+      CLEAR(VisaFilter_G);
+      CLEAR(TouristDocumentFilter_G);
+
+      CLEAR(QRCode_G);
+
+      CLEAR(PremierPass_G);
+      CLEAR(Gender_G);
+      CLEAR(Title_G);
+      CLEAR(FirstName_G);
+      CLEAR(LastName_G);
+      CLEAR(Birthday_G);
+      CLEAR(Age_G);
+      CLEAR(Nationality_G);
+      CLEAR(Mobile_G);
+      CLEAR(Mail_G);
+      CLEAR(CustomerAddress1_G);
+      CLEAR(CustomerAddress2_G);
+      CLEAR(CustomerAddress3_G);
+      CLEAR(CustomerAddress4_G);
+      CLEAR(CustomerAddress5_G);
+      CLEAR(CustomerAddress6_G);
+      CLEAR(ZIP_G);
+      CLEAR(Country_G);
+      CLEAR(OriginCountry_G);
+    END;
+
+    LOCAL PROCEDURE Update@50002();
+    BEGIN
+
+      PremierPass_G := TaxFreeCustomer_GC.GetPremierPass;
+      Gender_G := TaxFreeCustomer_GC.GetGender;
+      Title_G := TaxFreeCustomer_GC.GetTitle;
+      FirstName_G := TaxFreeCustomer_GC.GetFirstName;
+      LastName_G := TaxFreeCustomer_GC.GetLastName;
+      Birthday_G := TaxFreeCustomer_GC.GetBirthday;
+      Age_G := TaxFreeCustomer_GC.GetAge;
+      Nationality_G := TaxFreeCustomer_GC.GetNationality;
+      Mobile_G := TaxFreeCustomer_GC.GetMobile;
+      Mail_G := TaxFreeCustomer_GC.GetMail;
+      CustomerAddress1_G := TaxFreeCustomer_GC.GetCustomerAddress1;
+      CustomerAddress2_G := TaxFreeCustomer_GC.GetCustomerAddress2;
+      CustomerAddress3_G := TaxFreeCustomer_GC.GetCustomerAddress3;
+      CustomerAddress4_G := TaxFreeCustomer_GC.GetCustomerAddress4;
+      CustomerAddress5_G := TaxFreeCustomer_GC.GetCustomerAddress5;
+      CustomerAddress6_G := TaxFreeCustomer_GC.GetCustomerAddress6;
+      ZIP_G := TaxFreeCustomer_GC.GetZIP;
+      Country_G := TaxFreeCustomer_GC.GetCountry;
+      OriginCountry_G := TaxFreeCustomer_GC.GetOriginCountry;
+    END;
+
+    PROCEDURE GetCustomerData@50000() : Text;
+    BEGIN
+
+      EXIT(TaxFreeCustomer_GC.GetDataAsXml);
+    END;
+
+    BEGIN
+    {
+
+      TC100022
+      TC100184
+    }
+    END.
+  }
+}
+

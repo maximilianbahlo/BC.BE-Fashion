@@ -1,0 +1,73 @@
+﻿OBJECT Page 5232584 Fashion Item Detail Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Artikeldetails;
+               ENU=Fashion Item Detail Part];
+    SourceTable=Table27;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402018;1;Group   }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Inventory }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Warehouse Value Sale" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Reduction (Expected)" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Reduction (Actual)" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Qty. on Purch. Order" }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Qty. on Sales Order" }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="No. of Size Runs" }
+
+    { 1119402010;2;Field  ;
+                SourceExpr="No. of Colours" }
+
+    { 1119402016;2;Field  ;
+                CaptionML=[DEU=Größenlauf;
+                           ENU=Used Sizes];
+                SourceExpr=ItemSizesInText_FN("No.") }
+
+    { 1119402012;2;Field  ;
+                SourceExpr="No. of Variants";
+                DrillDownPageID=Item Variants }
+
+    { 1119402014;2;Field  ;
+                SourceExpr="No. of Lots" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV TK 07.12.12: Felder ergänzt
+        Warehouse Value Sale
+        Reduction (Expected)
+        Reduction (Actual)
+    }
+    END.
+  }
+}
+

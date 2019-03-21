@@ -1,0 +1,146 @@
+﻿OBJECT Table 5079206 Size Runs Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Item No.,Size Run;
+    OnInsert=BEGIN
+               Item_GT.GET("Item No.");
+               IF Item_GT."Ident Numbers Type"=Item_GT."Ident Numbers Type"::Default THEN
+                 ERROR(Text001_G);
+             END;
+
+    OnDelete=BEGIN
+               RecRefToCheck_GTR.GETTABLE(Rec);
+               FashCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+             END;
+
+    OnRename=VAR
+               Text001_L@1119402000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Größengänge zugeordnet;
+               ENU=Size Runs Assigned];
+    LookupPageID=Page5079206;
+    DrillDownPageID=Page5079206;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   OnValidate=VAR
+                                                                SizeRunsTotal_LT@5079200 : Record 5079205;
+                                                              BEGIN
+                                                                ValidateSizeRun(Rec,FALSE);
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              ValidateSizeRun(Rec,TRUE);
+                                                            END;
+
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Size Run Group      ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Size Runs Total"."Size Run Group" WHERE (Code=FIELD(Size Run)));
+                                                   CaptionML=[DEU=Größenganggruppe;
+                                                              ENU=Size Run Group];
+                                                   Description=BEDAV USC 11.06.13;
+                                                   Editable=No }
+    { 5   ;   ;Size Run Group Sequence;Integer    ;CaptionML=[DEU=Größenganggruppe Reihenfolge;
+                                                              ENU=Size Run Group Sequence];
+                                                   MinValue=0;
+                                                   Description=BEDAV USC 11.06.13 }
+  }
+  KEYS
+  {
+    {    ;Size Run,Item No.                       ;Clustered=Yes }
+    {    ;Item No.,Size Run                       ;MaintainSIFTIndex=No }
+    {    ;Item No.,Size Run Group Sequence        ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Item_GT@1001 : Record 27;
+      Text001_G@1002 : TextConst 'DEU=Zuordnung von Größengängen zu Standardartikeln ist nicht zulässig.;ENU=It is not allowed to allocate a Size Run to a Default Item.';
+      RecRefToCheck_GTR@1117300001 : RecordRef;
+      FashCheckMgt_GC@1117300000 : Codeunit 5079310;
+
+    PROCEDURE ValidateSizeRun@5079200(VAR SizeRunsAssigned_PT@5079200 : Record 5079206;OnlyLookup_P@5079201 : Boolean);
+    VAR
+      Item_LT@5079208 : Record 27;
+      SizeRunsTotal_LT@5079206 : Record 5079205;
+      ItemCategorySizeRun_LT@5079202 : Record 5079209;
+      ItemCategory_LT@5079203 : Record 5722;
+      Text001_L@5079204 : TextConst 'DEU=Größengang %1 nicht in den Artikelkategorie zugeordnete Größengänge vorhanden!;ENU=Size Run %1 not found!';
+      ShowItemCategorySizeRunsAssigned_L@5079205 : Boolean;
+      Text002_L@5079207 : TextConst 'DEU=Größengang %1 nicht vorhanden!;ENU=Size Run %1 not existing!';
+    BEGIN
+      ShowItemCategorySizeRunsAssigned_L := FALSE;
+
+      IF Item_LT.GET(SizeRunsAssigned_PT."Item No.") THEN
+        IF  ItemCategory_LT.GET(Item_LT."Item Category Code") THEN BEGIN
+          ItemCategorySizeRun_LT.RESET;
+          ItemCategorySizeRun_LT.SETRANGE("Item Category Code",ItemCategory_LT.Code);
+          ShowItemCategorySizeRunsAssigned_L := NOT ItemCategorySizeRun_LT.ISEMPTY;
+        END;
+
+
+      IF ShowItemCategorySizeRunsAssigned_L THEN BEGIN
+        IF OnlyLookup_P THEN BEGIN
+          ItemCategorySizeRun_LT.RESET;
+          ItemCategorySizeRun_LT.FILTERGROUP(2);
+          ItemCategorySizeRun_LT.SETRANGE("Item Category Code",ItemCategory_LT.Code);
+          ItemCategorySizeRun_LT.FILTERGROUP(0);
+          IF PAGE.RUNMODAL(0,ItemCategorySizeRun_LT) = ACTION::LookupOK THEN
+            SizeRunsAssigned_PT.VALIDATE("Size Run",ItemCategorySizeRun_LT."Size Run");
+        END ELSE BEGIN
+           IF NOT ItemCategorySizeRun_LT.GET(ItemCategory_LT.Code,SizeRunsAssigned_PT."Size Run") THEN
+             ERROR(STRSUBSTNO(Text001_L,SizeRunsAssigned_PT."Size Run"));
+
+           SizeRunsTotal_LT.GET(ItemCategorySizeRun_LT."Size Run");
+           SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
+        END;
+      END ELSE BEGIN
+        IF OnlyLookup_P THEN BEGIN
+          SizeRunsTotal_LT.RESET;
+          IF PAGE.RUNMODAL(0,SizeRunsTotal_LT) = ACTION::LookupOK THEN
+            SizeRunsAssigned_PT.VALIDATE("Size Run",SizeRunsTotal_LT.Code);
+        END ELSE BEGIN
+           IF NOT SizeRunsTotal_LT.GET(SizeRunsAssigned_PT."Size Run") THEN
+             ERROR(STRSUBSTNO(Text002_L,SizeRunsAssigned_PT."Size Run"));
+
+           SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV   USC 11.06.13  Felder 4..5 angelegt
+                            Key Item No.,Size Run Group Sequence angelegt
+
+      BEDAV   FL  08.05.14  Fkt. ValidateSizeRun
+                            Wenn der Artikelkategorie Größengänge zugeordnet sind, dann diese verwenden, andernfalls alle Größengänge anzeigen
+      beterna ROP 11.06.18  #1141, Fkt. ValidateSizeRun (Pflege Texte)
+    }
+    END.
+  }
+}
+

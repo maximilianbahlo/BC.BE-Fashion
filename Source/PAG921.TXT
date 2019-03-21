@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.05;
   }
   PROPERTIES
   {
@@ -91,6 +91,9 @@
                 ApplicationArea=#Assembly;
                 SourceExpr="No." }
 
+    { 5079206;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Montagekomponente in der gebuchten Montagezeile an.;
                            ENU=Specifies the description of the assembly component on the posted assembly line.];
@@ -103,6 +106,21 @@
                 ApplicationArea=#Assembly;
                 SourceExpr="Description 2";
                 Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079204;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -191,6 +209,10 @@
   {
 
     BEGIN
+    {
+      Fashion
+      BEDAV SF 20.03.15 Fashion Felder rein
+    }
     END.
   }
 }

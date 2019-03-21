@@ -1,0 +1,552 @@
+﻿OBJECT Table 5138709 Collection Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kollektionszeile;
+               ENU=Collection Line];
+    LookupPageID=Page5138725;
+    DrillDownPageID=Page5138725;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Collection No.      ;Code20        ;TableRelation="Collection Header";
+                                                   CaptionML=[DEU=Kollektion;
+                                                              ENU=Collection] }
+    { 2   ;   ;Source Typ          ;Option        ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Typ];
+                                                   OptionCaptionML=[DEU=Abteilung,Haupwarengruppe,Warengruppe;
+                                                                    ENU=Division,Main Waregroup,Item Category];
+                                                   OptionString=Abteilung,Haupwarengruppe,Warengruppe }
+    { 3   ;   ;Source Code         ;Code20        ;TableRelation=IF (Source Typ=CONST(Abteilung)) Division
+                                                                 ELSE IF (Source Typ=CONST(Haupwarengruppe)) "Main Waregroup"
+                                                                 ELSE IF (Source Typ=CONST(Warengruppe)) "Item Category";
+                                                   OnValidate=VAR
+                                                                ItemCat_LT@1140002 : Record 5722;
+                                                                MainWareGr_LT@1140001 : Record 5079281;
+                                                                Divis_LT@1140000 : Record 5079224;
+                                                              BEGIN
+                                                                IF "Source Code" = '' THEN
+                                                                  "Source Description" := ''
+                                                                ELSE
+                                                                  CASE "Source Typ" OF
+                                                                    0:BEGIN
+                                                                      Divis_LT.GET("Source Code");
+                                                                      "Source Description" := Divis_LT.Description;
+                                                                      END;
+                                                                    1: BEGIN
+                                                                      MainWareGr_LT.GET("Source Code");
+                                                                      "Source Description" := MainWareGr_LT.Description;
+                                                                      END;
+                                                                    2: BEGIN
+                                                                      ItemCat_LT.GET("Source Code");
+                                                                      "Source Description" := ItemCat_LT.Description;
+                                                                    END;
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftsnummer;
+                                                              ENU=Source Code] }
+    { 4   ;   ;Source Description  ;Text30        ;CaptionML=[DEU=Herkunftsart Beschreibung;
+                                                              ENU=Source Description] }
+    { 6   ;   ;Unit Cost           ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Unit Price" <> 0 THEN
+                                                                  "Profit %" := ROUND((1 - "Unit Cost" / "Unit Price") * 100,0.01)
+                                                                ELSE
+                                                                  "Profit %" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=EK-Preis;
+                                                              ENU=Unit Cost] }
+    { 7   ;   ;Unit Price          ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Unit Price" <> 0 THEN
+                                                                  "Profit %" := ROUND((1 - "Unit Cost" / "Unit Price") * 100,0.01)
+                                                                ELSE
+                                                                  "Profit %" := 0;
+
+                                                                "Planed Turnover" := "Planed Quantity of Sales" * "Unit Price";
+                                                              END;
+
+                                                   CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price] }
+    { 8   ;   ;Gross Sales Price   ;Decimal       ;CaptionML=[DEU=Brutto VK-Preis;
+                                                              ENU=Retail Price] }
+    { 9   ;   ;Profit %            ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Profit %" <> 0 THEN
+                                                                  "Unit Price" := ROUND("Unit Cost"/ (1 - "Profit %"/100),0.01)
+                                                                ELSE
+                                                                  "Unit Price" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=DB %;
+                                                              ENU=Profit %] }
+    { 11  ;   ;Planed Quantity of Sales;Decimal   ;OnValidate=BEGIN
+                                                                "Planed Turnover" := "Planed Quantity of Sales" * "Unit Price";
+                                                              END;
+
+                                                   CaptionML=[DEU=Plan VK-Menge;
+                                                              ENU=Planed Quantity of Sales];
+                                                   DecimalPlaces=0:0 }
+    { 13  ;   ;Planed Turnover     ;Decimal       ;CaptionML=[DEU=Plan Umsatz;
+                                                              ENU=Planed Turnover];
+                                                   Editable=No }
+    { 15  ;   ;Buy-from Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Eink. von Kred.-Nr.;
+                                                              ENU=Buy-from Vendor No.] }
+    { 16  ;   ;Buy-from Vendor Name;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Buy-from Vendor No.)));
+                                                   CaptionML=[DEU=Eink. von Name;
+                                                              ENU=Buy-from Vendor Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 20  ;   ;Target Group        ;Code10        ;TableRelation="Target Group";
+                                                   CaptionML=[DEU=Zielgruppe;
+                                                              ENU=Target Group] }
+    { 21  ;   ;Price Level         ;Code10        ;TableRelation="Price Level";
+                                                   CaptionML=[DEU=Preisstufe;
+                                                              ENU=Price Level] }
+    { 98  ;   ;Nos. Items planned  ;Integer       ;OnValidate=BEGIN
+                                                                "Nos. Styles" := "Nos. Items planned" * "Nos. Colours per Item planned";
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzahl geplante Artikel;
+                                                              ENU=Nos. Items planned] }
+    { 99  ;   ;Nos. Colours per Item planned;Integer;
+                                                   InitValue=1;
+                                                   OnValidate=BEGIN
+                                                                "Nos. Styles" := "Nos. Items planned" * "Nos. Colours per Item planned";
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzahl geplante Farben pro Artikel;
+                                                              ENU=Nos. Colours per Item planned];
+                                                   MinValue=1;
+                                                   MaxValue=30 }
+    { 100 ;   ;RGB Value           ;Integer       ;CaptionML=[DEU=RGB Wert;
+                                                              ENU=RGB Value] }
+    { 101 ;   ;Nos. of Items       ;Integer       ;CaptionML=[DEU=Anzahl Artikel;
+                                                              ENU=No. of Item];
+                                                   Description=FlowField CalcFormula;
+                                                   Editable=No }
+    { 102 ;   ;Nos. Styles         ;Integer       ;CaptionML=[DEU=Vorgabe Anzahl Artikeloptionen;
+                                                              ENU=Nos. Styles];
+                                                   Editable=No }
+    { 5079351;;FDim1               ;Code20        ;TableRelation="Fashion Dimension 1";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim1 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim1);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim1);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140000 : Record 5079200;
+                                                              DimensionValue_LT@1140001 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim1);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim1,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 1;
+                                                              ENU=Fashiondimension 1];
+                                                   CaptionClass='12,1,1' }
+    { 5079352;;FDim2               ;Code20        ;TableRelation="Fashion Dimension 2";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim2 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim2);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim2);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim2);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim2,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 2;
+                                                              ENU=Fashiondimension 2];
+                                                   CaptionClass='12,2,1' }
+    { 5079353;;FDim3               ;Code20        ;TableRelation="Fashion Dimension 3";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim3 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim3);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim3);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim3);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim3,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 3;
+                                                              ENU=Fashiondimension 3];
+                                                   CaptionClass='12,3,1' }
+    { 5079354;;FDim4               ;Code20        ;TableRelation="Fashion Dimension 4";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim4 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim4);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim4);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim4);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim4,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 4;
+                                                              ENU=Fashiondimension 4];
+                                                   CaptionClass='12,4,1' }
+    { 5079355;;FDim5               ;Code20        ;TableRelation="Fashion Dimension 5";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim5 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim5);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim5);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim5);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim5,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 5;
+                                                              ENU=Fashiondimension 5];
+                                                   CaptionClass='12,5,1' }
+    { 5079356;;FDim6               ;Code20        ;TableRelation="Fashion Dimension 6";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim6 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim6);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim6);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim6);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim6,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 6;
+                                                              ENU=Fashiondimension 6];
+                                                   CaptionClass='12,6,1' }
+    { 5079357;;FDim7               ;Code20        ;TableRelation="Fashion Dimension 7";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim7 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim7);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim7);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim7);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim7,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 7;
+                                                              ENU=Fashiondimension 7];
+                                                   CaptionClass='12,7,1' }
+    { 5079358;;FDim8               ;Code20        ;TableRelation="Fashion Dimension 8";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim8 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim8);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim8);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim8);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim8,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 8;
+                                                              ENU=Fashiondimension 8];
+                                                   CaptionClass='12,8,1' }
+    { 5079359;;FDim9               ;Code20        ;TableRelation="Fashion Dimension 9";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim9 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim9);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim9);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim9);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim9,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 9;
+                                                              ENU=Fashiondimension 9];
+                                                   CaptionClass='12,9,1' }
+    { 5079360;;FDim10              ;Code20        ;TableRelation="Fashion Dimension 10";
+                                                   OnValidate=VAR
+                                                                FashionSetup_LT@1140001 : Record 5079200;
+                                                                DimensionValue_LT@1140000 : Record 349;
+                                                              BEGIN
+                                                                IF FDim10 <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT."Dimension Code",FashionSetup_LT.FDim10);
+                                                                  DimensionValue_LT.SETRANGE(DimensionValue_LT.Code,FDim10);
+                                                                  DimensionValue_LT.FINDFIRST;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FashionSetup_LT@1140001 : Record 5079200;
+                                                              DimensionValue_LT@1140000 : Record 349;
+                                                            BEGIN
+                                                              FashionSetup_LT.GET;
+                                                              DimensionValue_LT.RESET;
+                                                              DimensionValue_LT.SETRANGE("Dimension Code",FashionSetup_LT.FDim10);
+                                                              IF DimensionValue_LT.FINDFIRST THEN
+                                                                IF PAGE.RUNMODAL(0,DimensionValue_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE(FDim10,DimensionValue_LT.Code);
+                                                            END;
+
+                                                   CaptionML=[DEU=Fashiondimension 10;
+                                                              ENU=Fashiondimension 10];
+                                                   CaptionClass='12,10,1' }
+  }
+  KEYS
+  {
+    {    ;Collection No.,Source Typ,Source Code,Target Group,Price Level;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CreateItemDummies@1140000(CollLine_PT@1140000 : Record 5138709);
+    VAR
+      CollHead_LT@1140011 : Record 5138708;
+      i@1140001 : Integer;
+      k@1140002 : Integer;
+      Item_LT@1140004 : Record 27;
+      NoSeriesMgmt_LC@1140005 : Codeunit 396;
+      NoSeries_L@1140006 : Code[10];
+      Div_LT@1140007 : Record 5079224;
+      MWG_LT@1140008 : Record 5079281;
+      ItemCat_LT@1140009 : Record 5722;
+      Text001_L@1119402000 : TextConst 'DEU=Artikel mit %1 Farben;ENU=Item with %1 colours';
+      NosItemsCreated_L@5079200 : Integer;
+      NosItemsReleased_L@5079201 : Integer;
+    BEGIN
+      // BEDAV USC 29.08.13...
+      // statt:
+      // CollLine_PT.CALCFIELDS(CollLine_PT."Nos. of Items");
+      // IF (CollLine_PT."Nos. Styles" > 0 ) AND (CollLine_PT."Nos. Styles" > CollLine_PT."Nos. of Items") THEN
+        // i := CollLine_PT."Nos. Items planned" - CollLine_PT."Nos. of Items";
+      NosItemsCreated_L := 0;
+      NosItemsReleased_L := 0;
+      CalcCreatedItems(CollLine_PT,NosItemsCreated_L,NosItemsReleased_L);
+      IF (CollLine_PT."Nos. Styles" > 0 ) AND (CollLine_PT."Nos. Styles" > CollLine_PT."Nos. of Items") THEN
+        i := CollLine_PT."Nos. Items planned" - NosItemsCreated_L;
+      // ...BEDAV USC 29.08.13
+
+      CollHead_LT.GET(CollLine_PT."Collection No.");
+      CollHead_LT.TESTFIELD(Season);
+      IF i > 0 THEN BEGIN
+        FOR k := 1 TO i DO BEGIN
+          // Create Item
+          Item_LT.INIT;
+          CASE CollLine_PT."Source Typ" OF
+            CollLine_PT."Source Typ"::Abteilung:
+              BEGIN
+                Div_LT.GET(CollLine_PT."Source Code");
+                Item_LT.Division := Div_LT.Code;
+                Div_LT.TESTFIELD("Def. No. Series");
+                NoSeries_L := Div_LT."Def. No. Series";
+              END;
+            CollLine_PT."Source Typ"::Haupwarengruppe:
+              BEGIN
+                MWG_LT.GET(CollLine_PT."Source Code");
+                Item_LT.Division := MWG_LT.Division;
+                Item_LT."Main Waregroup" := MWG_LT.Code;
+                MWG_LT.TESTFIELD("Def. No. Series");
+                NoSeries_L := MWG_LT."Def. No. Series";
+              END;
+            CollLine_PT."Source Typ"::Warengruppe:
+              BEGIN
+                ItemCat_LT.GET(CollLine_PT."Source Code");
+                Item_LT.VALIDATE("Item Category Code",ItemCat_LT.Code);
+                Item_LT.Division := ItemCat_LT.Division;
+                Item_LT."Main Waregroup" := ItemCat_LT."Main Waregroup";
+                Item_LT.Brand := CollHead_LT."Brand Code";
+                Item_LT."Inventory Posting Group" := ItemCat_LT."Def. Inventory Posting Group";
+                Item_LT."Gen. Prod. Posting Group" := ItemCat_LT."Def. Gen. Prod. Posting Group";
+                Item_LT."VAT Bus. Posting Gr. (Price)" :=  ItemCat_LT."Def. VAT Bus. PostingGr.(Pr.)";
+                Item_LT."VAT Prod. Posting Group" := ItemCat_LT."Def. VAT Prod. Posting Group";
+
+                ItemCat_LT.TESTFIELD("Def. No. Series");
+                NoSeries_L := ItemCat_LT."Def. No. Series";
+              END;
+          END;
+          Item_LT."No." := NoSeriesMgmt_LC.GetNextNo(NoSeries_L,WORKDATE,TRUE);
+          Item_LT."No. Series" := NoSeries_L;
+          Item_LT.VALIDATE(Description,CollLine_PT."Source Description"+' '+FORMAT(k));
+          Item_LT."Description 2" := STRSUBSTNO(Text001_L,FORMAT(CollLine_PT."Nos. Colours per Item planned"));
+          Item_LT."Unit Price" := CollLine_PT."Gross Sales Price";
+          Item_LT."Model Status" := Item_LT."Model Status"::Preparation;
+          Item_LT."Item Type" := Item_LT."Item Type"::Production;
+          Item_LT.Collection := CollLine_PT."Collection No.";
+          Item_LT.Season := CollHead_LT.Season;
+          Item_LT."Target Group" := CollLine_PT."Target Group";
+          Item_LT."Price Level" := CollLine_PT."Price Level";
+
+          Item_LT.FDim1 := CollLine_PT.FDim1;
+          Item_LT.FDim2 := CollLine_PT.FDim2;
+          Item_LT.FDim3 := CollLine_PT.FDim3;
+          Item_LT.FDim4 := CollLine_PT.FDim4;
+          Item_LT.FDim5 := CollLine_PT.FDim5;
+          Item_LT.FDim6 := CollLine_PT.FDim6;
+          Item_LT.FDim7 := CollLine_PT.FDim7;
+          Item_LT.FDim8 := CollLine_PT.FDim8;
+          Item_LT.FDim9 := CollLine_PT.FDim9;
+          Item_LT.FDim10 := CollLine_PT.FDim10;
+          Item_LT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcCreatedItems@1140001(CollLine_PT@1140000 : Record 5138709;VAR NosCreated_P@1117300000 : Integer;VAR NosReleased_P@1117300001 : Integer);
+    VAR
+      Item_LT@1140002 : Record 27;
+    BEGIN
+      Item_LT.RESET;
+      Item_LT.SETCURRENTKEY(Collection);
+      Item_LT.SETRANGE(Collection,CollLine_PT."Collection No.");
+      Item_LT.SETRANGE("Target Group",CollLine_PT."Target Group");
+      Item_LT.SETRANGE("Price Level",CollLine_PT."Price Level");
+      CASE CollLine_PT."Source Typ" OF
+        CollLine_PT."Source Typ"::Abteilung:
+          Item_LT.SETRANGE(Division,CollLine_PT."Source Code");
+        CollLine_PT."Source Typ"::Haupwarengruppe:
+          Item_LT.SETRANGE("Main Waregroup",CollLine_PT."Source Code");
+        CollLine_PT."Source Typ"::Warengruppe:
+          Item_LT.SETRANGE("Item Category Code",CollLine_PT."Source Code");
+      END;
+      NosCreated_P := Item_LT.COUNT;
+      Item_LT.SETFILTER("Model Status",'<>%1',Item_LT."Model Status"::Preparation);
+      NosReleased_P := Item_LT.COUNT;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 29.08.13 Funktion CreateItemDummies repariert
+      BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
+    }
+    END.
+  }
+}
+

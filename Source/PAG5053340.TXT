@@ -1,0 +1,176 @@
+﻿OBJECT Page 5053340 Salespeople/Cashier POS List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:24:58;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Verkäufer/Kassierer POS Übersicht;
+               ENU=Salespeople/Cashier POS List;
+               ESP=Vendedor / cajero POS general;
+               FRA=Vendeur / caissière POS Présentation;
+               ITA=Venditore / cassiere POS Panoramica;
+               DES=Verkäufer/Kassierer POS Übersicht;
+               DEA=Verkäufer/Kassierer POS Übersicht];
+    SourceTable=Table5053305;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300008;  ;ActionContainer;
+                      Name=<Action1117300014>;
+                      ActionContainerType=ActionItems }
+      { 1117300007;1 ;Action    ;
+                      Name=<Action1117300015>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Verkäufer &kopieren;
+                                 ENU=&Copy Salespeople;
+                                 ESP=vendedor;
+                                 FRA=vendeur;
+                                 ITA=venditore;
+                                 DES=Verkäufer &kopieren;
+                                 DEA=Verkäufer &kopieren];
+                      Image=Copy;
+                      OnAction=VAR
+                                 POSBaseDataMgmt_LC@1117300001 : Codeunit 5053262;
+                               BEGIN
+                                 POSBaseDataMgmt_LC.CashierCopy();
+                               END;
+                                }
+      { 1117300009;1 ;Action    ;
+                      Name=<Action1117300009>;
+                      CaptionML=[DEU=Verkäuferrechte &setzen;
+                                 ENU=Set Cashier Rights;
+                                 ESP=los derechos del vendedor;
+                                 FRA=Les droits du vendeur;
+                                 ITA=i diritti del venditore;
+                                 DES=Verkäuferrechte &setzen;
+                                 DEA=Verkäuferrechte &setzen];
+                      RunObject=Page 5053344;
+                      RunPageLink=Code=FIELD(Code),
+                                  Name=FIELD(Name);
+                      Image=Permission }
+      { 1117300010;1 ;Action    ;
+                      Name=<Action1117300016>;
+                      CaptionML=[DEU=Kennwort ändern;
+                                 ENU=Change Password;
+                                 ESP=cambio de contraseña;
+                                 FRA=changement mot de passe;
+                                 ITA=modifica della password;
+                                 DES=Kennwort ändern;
+                                 DEA=Kennwort ändern];
+                      RunObject=Page 5053345;
+                      RunPageLink=Code=FIELD(Code),
+                                  Name=FIELD(Name) }
+      { 1117300011;1 ;Action    ;
+                      CaptionML=[DEU=Kennwort entfernen;
+                                 ENU=Delete Password;
+                                 ESP=Eliminar contraseña;
+                                 FRA=Supprimer mot de passe;
+                                 ITA=Rimuovi password;
+                                 DES=Kennwort entfernen;
+                                 DEA=Kennwort entfernen];
+                      OnAction=VAR
+                                 POSBaseDataMgmt_LC@1117300000 : Codeunit 5053262;
+                               BEGIN
+                                 POSBaseDataMgmt_LC.DeleteCashierPassword(Rec);
+                               END;
+                                }
+      { 5079201 ;1   ;Separator  }
+      { 5079202 ;1   ;Action    ;
+                      CaptionML=[DEU=Verkäufer Bericht;
+                                 ENU=Salesperson Report;
+                                 ESP=vendedores informan;
+                                 FRA=vendeurs rapport;
+                                 ITA=venditori riportano;
+                                 DES=Verkäufer Bericht;
+                                 DEA=Verkäufer Bericht];
+                      RunObject=Report 5053269;
+                      Image=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300013;1;Group  ;
+                CaptionML=[DEU=Verkäufer/Kassierer;
+                           ENU=Salesperson/Cashier;
+                           ESP=Vendedor / cajero;
+                           FRA=Vendeur / caissière;
+                           ITA=Venditore / cassiere;
+                           DES=Verkäufer/Kassierer;
+                           DEA=Verkäufer/Kassierer];
+                GroupType=GridLayout }
+
+    { 1117300001;2;Group  ;
+                Name=Group;
+                CaptionML=[DEU=Verkäufer;
+                           ESP=vendedor;
+                           FRA=vendeur;
+                           ITA=venditore;
+                           DES=Verkäufer;
+                           DEA=Verkäufer];
+                GroupType=Repeater }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Code }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Salesperson Grp." }
+
+    { 1117300003;3;Field  ;
+                SourceExpr=Name }
+
+    { 1117300004;3;Field  ;
+                SourceExpr="First Name" }
+
+    { 1117300005;3;Field  ;
+                SourceExpr="Regular Branch" }
+
+    { 1117300006;3;Field  ;
+                SourceExpr=Blocked }
+
+    { 72301;3  ;Field     ;
+                SourceExpr="Balance of cash" }
+
+    { 72300;3  ;Field     ;
+                ToolTipML=[DEU=Nur bei Kassenabschluss im Backoffice;
+                           ENU=Only for counting in back office;
+                           ESP=Sólo cuando arqueo en el back office;
+                           FRA=Seulement lors de l'encaissement dans le back-office;
+                           ITA=Solo quando incassare nel back office;
+                           DES=Nur bei Kassenabschluss im Backoffice;
+                           DEA=Nur bei Kassenabschluss im Backoffice];
+                SourceExpr="Opening Balance" }
+
+    { 1117300015;2;Group  ;
+                GroupType=Group }
+
+    { 1117300014;3;Part   ;
+                SubPageLink=Code=FIELD(Code);
+                PagePartID=Page5053349;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100230
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

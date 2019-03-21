@@ -1,0 +1,61 @@
+﻿OBJECT Page 5407773 EDI Partner ItemHirarchy Convs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Partner Artikelhierarchieumschlüsselungen;
+               ENU=EDI Partner Item Hierarchy Conversions];
+    SourceTable=Table5407713;
+    DelayedInsert=Yes;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Allocation Type" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Allocation No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="EDI Partner Waregroup" }
+
+    { 5079208;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079207;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079206;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 10.03.2016 : erstellt
+    }
+    END.
+  }
+}
+

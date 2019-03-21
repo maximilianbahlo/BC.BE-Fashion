@@ -1,0 +1,862 @@
+﻿OBJECT Page 5079311 Item Distribution Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,DISTR;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079310;
+    SourceTableView=SORTING(Allocation Type,Distribution No.,Line No.,Line Type);
+    DataCaptionFields=Allocation Type,Distribution No.;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             FieldEditable_G := TRUE;
+             RankingColumnEditable := TRUE;
+             ProposalColumnEditable := TRUE;
+             PackingUnitsColumnVisible := TRUE;
+             RankingColumnVisible := TRUE;
+             NosOfProposalColumnVisible := TRUE;
+             ProposalColumnVisible := TRUE;
+             ShopClassVisibile := TRUE;
+             LotVisible_G := FALSE;
+           END;
+
+    OnOpenPage=BEGIN
+                 FILTERGROUP(2);
+                 SETFILTER("Line Type",'<>' + FORMAT("Line Type"::Size));
+                 FILTERGROUP(0);
+               END;
+
+    OnAfterGetRecord=VAR
+                       Location_LT@1000 : Record 14;
+                       DistribLineSize_LT@1117300000 : Record 5079310;
+                     BEGIN
+                       IF "Ranking Total" <> 0 THEN
+                         "Ranking %" := ROUND((Ranking/"Ranking Total")*100,0.01)
+                       ELSE
+                         "Ranking %" := 0;
+                       Descr_G := '';
+                       CASE "Line Type" OF
+                         "Line Type"::Branch :
+                           BEGIN
+                             IF Location_LT.GET("Location Code") THEN
+                               Descr_G := Text5079201_G + ' ' + Location_LT.Code
+                             ELSE
+                               Descr_G := "Location Code";
+                           END;
+                         "Line Type"::Size,"Line Type"::Blank : Descr_G := '';
+                         "Line Type"::Proposal : Descr_G := Text5079202_G + ' ' + FORMAT("Qty. Proposal");
+                         "Line Type"::Lot : Descr_G := Text5079200_G;
+                         "Line Type"::"Shop Class Proposal" : Descr_G := Text5079203_G + ' ' + "Shop Class Code" + ' ' + Text5079202_G;
+                         ELSE
+                           Descr_G := FORMAT("Line Type");
+                       END;
+
+                       DistribLineSize_LT.RESET;
+                       DistribLineSize_LT.SETRANGE("Allocation Type","Allocation Type");
+                       DistribLineSize_LT.SETRANGE("Distribution No.","Distribution No.");
+                       DistribLineSize_LT.SETRANGE("Line Type",DistribLineSize_LT."Line Type"::Size);
+                       DistribLineSize_LT.SETRANGE("Item No.","Item No.");
+                       DistribLineSize_LT.SETRANGE(Colour,Colour);
+                       DistribLineSize_LT.SETRANGE("Size Run","Size Run");
+                       DistribLineSize_LT.SETRANGE("Attached to","Attached to");
+                       IF DistribLineSize_LT.FIND('-') THEN
+                         ShowSize(DistribLineSize_LT);
+
+                       DirectShipVisible_G := "Allocation Type" = "Allocation Type"::Purchase;
+
+                       // BEDAV DAN #790 ..
+                       SETCURRENTKEY("Distribution No.","Line No.");  //wg. automatischer Spaltensortierung
+                       IF NOT VisibilityProcessed_G THEN
+                         DisplaySizes;
+                       GetDistributionRecRef;
+                       // ..BEDAV DAN #790
+                       SetFieldsEditable;
+                       FieldsOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079257 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079256 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeile;
+                                 ENU=Line] }
+      { 5079246 ;2   ;Action    ;
+                      CaptionML=[DEU=Sollmengen anzeigen;
+                                 ENU=Show Keep in Stock Qty.];
+                      RunObject=Page 5079366;
+                      RunPageView=SORTING(Item No.,Colour,Location Code);
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Colour=FIELD(Colour),
+                                  Size Run=FIELD(Size Run),
+                                  Location Code=FIELD(Location Code) }
+    }
+  }
+  CONTROLS
+  {
+    { 5079252;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079251;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Allocation Type";
+                Visible=FALSE }
+
+    { 5079249;2;Field     ;
+                SourceExpr="Distribution No.";
+                Visible=FALSE }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Line Type";
+                Visible=FALSE }
+
+    { 5079247;2;Field     ;
+                Name=Bezeichnung;
+                CaptionML=[DEU=Bezeichnung;
+                           ENU=Description];
+                SourceExpr=Descr_G;
+                Editable=FALSE }
+
+    { 5079244;2;Field     ;
+                Name=ProposalColumn;
+                SourceExpr="Qty. Proposal";
+                Visible=ProposalColumnVisible;
+                Editable=ProposalColumnEditable;
+                OnValidate=BEGIN
+                             QtyProposalOnAfterValidate;
+                           END;
+                            }
+
+    { 5079243;2;Field     ;
+                Name=NosOfProposalColumn;
+                SourceExpr="Numbers Of Qty. Proposal";
+                Visible=NosOfProposalColumnVisible;
+                OnValidate=BEGIN
+                             NumbersOfQtyProposalOnAfterVal;
+                           END;
+                            }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 5407620;2;Field     ;
+                SourceExpr="Shop Class Code";
+                Visible=ShopClassVisibile;
+                Editable=false }
+
+    { 5079239;2;Field     ;
+                Name=RankingColumn;
+                DecimalPlaces=0:3;
+                SourceExpr=Ranking;
+                Visible=RankingColumnVisible;
+                Editable=RankingColumnEditable;
+                OnValidate=BEGIN
+                             RankingOnAfterValidate;
+                           END;
+                            }
+
+    { 5079238;2;Field     ;
+                Name=RankingTotalColumn;
+                SourceExpr="Ranking Total";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079237;2;Field     ;
+                Name=Ranking%Column;
+                SourceExpr="Ranking %";
+                Visible="Ranking%ColumnVisible" }
+
+    { 5079236;2;Field     ;
+                Name=PackingUnitsColumn;
+                SourceExpr="Packing Units";
+                Visible=PackingUnitsColumnVisible;
+                OnValidate=BEGIN
+                             PackingUnitsOnAfterValidate;
+                           END;
+                            }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Lot Code";
+                Visible=LotVisible_G;
+                Editable=false }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Lot Quantity";
+                Visible=LotVisible_G;
+                Editable=false }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Attached to";
+                Visible=FALSE }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Direct Shipment";
+                Visible=DirectShipVisible_G;
+                Editable=FieldEditable_G AND DirectShipVisible_G }
+
+    { 5079233;2;Field     ;
+                SourceExpr=Stored;
+                Visible=FALSE }
+
+    { 5079253;2;Field     ;
+                SourceExpr="Transfer Order Created" }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Purchase Order Created" }
+
+    { 5079255;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 5079231;2;Field     ;
+                SourceExpr=Colour;
+                Visible=FALSE }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Size Run";
+                Visible=FALSE }
+
+    { 5079229;2;Field     ;
+                Width=8;
+                SourceExpr="Field 1";
+                CaptionClass=GetCaptionClassValue(1);
+                Visible=Field1Visible_G;
+                Editable=Field1Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079228;2;Field     ;
+                Width=8;
+                SourceExpr="Field 2";
+                CaptionClass=GetCaptionClassValue(2);
+                Visible=Field2Visible_G;
+                Editable=Field2Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079227;2;Field     ;
+                Width=8;
+                SourceExpr="Field 3";
+                CaptionClass=GetCaptionClassValue(3);
+                Visible=Field3Visible_G;
+                Editable=Field3Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079226;2;Field     ;
+                Width=8;
+                SourceExpr="Field 4";
+                CaptionClass=GetCaptionClassValue(4);
+                Visible=Field4Visible_G;
+                Editable=Field4Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079225;2;Field     ;
+                Width=8;
+                SourceExpr="Field 5";
+                CaptionClass=GetCaptionClassValue(5);
+                Visible=Field5Visible_G;
+                Editable=Field5Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079224;2;Field     ;
+                Width=8;
+                SourceExpr="Field 6";
+                CaptionClass=GetCaptionClassValue(6);
+                Visible=Field6Visible_G;
+                Editable=Field6Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079223;2;Field     ;
+                Width=8;
+                SourceExpr="Field 7";
+                CaptionClass=GetCaptionClassValue(7);
+                Visible=Field7Visible_G;
+                Editable=Field7Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079222;2;Field     ;
+                Width=8;
+                SourceExpr="Field 8";
+                CaptionClass=GetCaptionClassValue(8);
+                Visible=Field8Visible_G;
+                Editable=Field8Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079221;2;Field     ;
+                Width=8;
+                SourceExpr="Field 9";
+                CaptionClass=GetCaptionClassValue(9);
+                Visible=Field9Visible_G;
+                Editable=Field9Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079220;2;Field     ;
+                Width=8;
+                SourceExpr="Field 10";
+                CaptionClass=GetCaptionClassValue(10);
+                Visible=Field10Visible_G;
+                Editable=Field10Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079219;2;Field     ;
+                Width=8;
+                SourceExpr="Field 11";
+                CaptionClass=GetCaptionClassValue(11);
+                Visible=Field11Visible_G;
+                Editable=Field11Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079218;2;Field     ;
+                Width=8;
+                SourceExpr="Field 12";
+                CaptionClass=GetCaptionClassValue(12);
+                Visible=Field12Visible_G;
+                Editable=Field12Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079217;2;Field     ;
+                Width=8;
+                SourceExpr="Field 13";
+                CaptionClass=GetCaptionClassValue(13);
+                Visible=Field13Visible_G;
+                Editable=Field13Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079216;2;Field     ;
+                Width=8;
+                SourceExpr="Field 14";
+                CaptionClass=GetCaptionClassValue(14);
+                Visible=Field14Visible_G;
+                Editable=Field14Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079215;2;Field     ;
+                Width=8;
+                SourceExpr="Field 15";
+                CaptionClass=GetCaptionClassValue(15);
+                Visible=Field15Visible_G;
+                Editable=Field15Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079214;2;Field     ;
+                Width=8;
+                SourceExpr="Field 16";
+                CaptionClass=GetCaptionClassValue(16);
+                Visible=Field16Visible_G;
+                Editable=Field16Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079213;2;Field     ;
+                Width=8;
+                SourceExpr="Field 17";
+                CaptionClass=GetCaptionClassValue(17);
+                Visible=Field17Visible_G;
+                Editable=Field17Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079212;2;Field     ;
+                Width=8;
+                SourceExpr="Field 18";
+                CaptionClass=GetCaptionClassValue(18);
+                Visible=Field18Visible_G;
+                Editable=Field18Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079211;2;Field     ;
+                Width=8;
+                SourceExpr="Field 19";
+                CaptionClass=GetCaptionClassValue(19);
+                Visible=Field19Visible_G;
+                Editable=Field19Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079210;2;Field     ;
+                Width=8;
+                SourceExpr="Field 20";
+                CaptionClass=GetCaptionClassValue(20);
+                Visible=Field20Visible_G;
+                Editable=Field20Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079209;2;Field     ;
+                Width=8;
+                SourceExpr="Field 21";
+                CaptionClass=GetCaptionClassValue(21);
+                Visible=Field21Visible_G;
+                Editable=Field21Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079208;2;Field     ;
+                Width=8;
+                SourceExpr="Field 22";
+                CaptionClass=GetCaptionClassValue(22);
+                Visible=Field22Visible_G;
+                Editable=Field22Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079207;2;Field     ;
+                Width=8;
+                SourceExpr="Field 23";
+                CaptionClass=GetCaptionClassValue(23);
+                Visible=Field23Visible_G;
+                Editable=Field23Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079206;2;Field     ;
+                Width=8;
+                SourceExpr="Field 24";
+                CaptionClass=GetCaptionClassValue(24);
+                Visible=Field24Visible_G;
+                Editable=Field24Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079205;2;Field     ;
+                Width=8;
+                SourceExpr="Field 25";
+                CaptionClass=GetCaptionClassValue(25);
+                Visible=Field25Visible_G;
+                Editable=Field25Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079204;2;Field     ;
+                Width=8;
+                SourceExpr="Field 26";
+                CaptionClass=GetCaptionClassValue(26);
+                Visible=Field26Visible_G;
+                Editable=Field26Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079203;2;Field     ;
+                Width=8;
+                SourceExpr="Field 27";
+                CaptionClass=GetCaptionClassValue(27);
+                Visible=Field27Visible_G;
+                Editable=Field27Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079202;2;Field     ;
+                Width=8;
+                SourceExpr="Field 28";
+                CaptionClass=GetCaptionClassValue(28);
+                Visible=Field28Visible_G;
+                Editable=Field28Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079201;2;Field     ;
+                Width=8;
+                SourceExpr="Field 29";
+                CaptionClass=GetCaptionClassValue(29);
+                Visible=Field29Visible_G;
+                Editable=Field29Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+    { 5079200;2;Field     ;
+                Width=8;
+                SourceExpr="Field 30";
+                CaptionClass=GetCaptionClassValue(30);
+                Visible=Field30Visible_G;
+                Editable=Field30Editable_G;
+                Style=Strong;
+                StyleExpr=FieldEmphasize_G }
+
+  }
+  CODE
+  {
+    VAR
+      DistributionLine_GRR@5079275 : RecordRef;
+      SizeCaption_G@5079258 : ARRAY [30] OF Code[30];
+      Descr_G@5079257 : Text[80];
+      VisibilityProcessed_G@5079277 : Boolean;
+      NosOfProposalColumnVisible@5079235 : Boolean INDATASET;
+      ProposalColumnVisible@5079236 : Boolean INDATASET;
+      RankingColumnVisible@5079234 : Boolean INDATASET;
+      "Ranking%ColumnVisible"@5079233 : Boolean INDATASET;
+      PackingUnitsColumnVisible@5079232 : Boolean INDATASET;
+      ProposalColumnEditable@5079231 : Boolean INDATASET;
+      RankingColumnEditable@5079230 : Boolean INDATASET;
+      Text5079200_G@5079261 : TextConst 'DEU=Packungseinheit;ENU=Packing Unit';
+      Text5079201_G@5079260 : TextConst 'DEU=Filiale;ENU=Branch';
+      Text5079202_G@5079259 : TextConst 'DEU=Vorschlag;ENU=Proposal';
+      ShopClassVisibile@5407620 : Boolean;
+      Text5079203_G@5407621 : TextConst 'DEU=Filialklasse;ENU=Shop Class';
+      DirectShipVisible_G@5079200 : Boolean;
+      LotVisible_G@5079201 : Boolean;
+      FieldEmphasize_G@5079274 : Boolean INDATASET;
+      FieldEditable_G@5079276 : Boolean;
+      Field1Editable_G@5079273 : Boolean INDATASET;
+      Field2Editable_G@5079272 : Boolean INDATASET;
+      Field3Editable_G@5079271 : Boolean INDATASET;
+      Field4Editable_G@5079270 : Boolean INDATASET;
+      Field5Editable_G@5079269 : Boolean INDATASET;
+      Field6Editable_G@5079268 : Boolean INDATASET;
+      Field7Editable_G@5079267 : Boolean INDATASET;
+      Field8Editable_G@5079266 : Boolean INDATASET;
+      Field9Editable_G@5079265 : Boolean INDATASET;
+      Field10Editable_G@5079264 : Boolean INDATASET;
+      Field11Editable_G@5079263 : Boolean INDATASET;
+      Field12Editable_G@5079262 : Boolean INDATASET;
+      Field13Editable_G@5079256 : Boolean INDATASET;
+      Field14Editable_G@5079255 : Boolean INDATASET;
+      Field15Editable_G@5079254 : Boolean INDATASET;
+      Field16Editable_G@5079253 : Boolean INDATASET;
+      Field17Editable_G@5079252 : Boolean INDATASET;
+      Field18Editable_G@5079251 : Boolean INDATASET;
+      Field19Editable_G@5079250 : Boolean INDATASET;
+      Field20Editable_G@5079249 : Boolean INDATASET;
+      Field21Editable_G@5079248 : Boolean INDATASET;
+      Field22Editable_G@5079247 : Boolean INDATASET;
+      Field23Editable_G@5079246 : Boolean INDATASET;
+      Field24Editable_G@5079245 : Boolean INDATASET;
+      Field25Editable_G@5079244 : Boolean INDATASET;
+      Field26Editable_G@5079243 : Boolean INDATASET;
+      Field27Editable_G@5079242 : Boolean INDATASET;
+      Field28Editable_G@5079241 : Boolean INDATASET;
+      Field29Editable_G@5079240 : Boolean INDATASET;
+      Field30Editable_G@5079239 : Boolean INDATASET;
+      Field1Visible_G@5079238 : Boolean;
+      Field2Visible_G@5079237 : Boolean INDATASET;
+      Field3Visible_G@5079229 : Boolean INDATASET;
+      Field4Visible_G@5079228 : Boolean INDATASET;
+      Field5Visible_G@5079227 : Boolean INDATASET;
+      Field6Visible_G@5079226 : Boolean INDATASET;
+      Field7Visible_G@5079225 : Boolean INDATASET;
+      Field8Visible_G@5079224 : Boolean INDATASET;
+      Field9Visible_G@5079223 : Boolean INDATASET;
+      Field10Visible_G@5079222 : Boolean INDATASET;
+      Field11Visible_G@5079221 : Boolean INDATASET;
+      Field12Visible_G@5079220 : Boolean INDATASET;
+      Field13Visible_G@5079219 : Boolean INDATASET;
+      Field14Visible_G@5079218 : Boolean INDATASET;
+      Field15Visible_G@5079217 : Boolean INDATASET;
+      Field16Visible_G@5079216 : Boolean INDATASET;
+      Field17Visible_G@5079215 : Boolean INDATASET;
+      Field18Visible_G@5079214 : Boolean INDATASET;
+      Field19Visible_G@5079213 : Boolean INDATASET;
+      Field20Visible_G@5079212 : Boolean INDATASET;
+      Field21Visible_G@5079211 : Boolean INDATASET;
+      Field22Visible_G@5079210 : Boolean INDATASET;
+      Field23Visible_G@5079209 : Boolean INDATASET;
+      Field24Visible_G@5079208 : Boolean INDATASET;
+      Field25Visible_G@5079207 : Boolean INDATASET;
+      Field26Visible_G@5079206 : Boolean INDATASET;
+      Field27Visible_G@5079205 : Boolean INDATASET;
+      Field28Visible_G@5079204 : Boolean INDATASET;
+      Field29Visible_G@5079203 : Boolean INDATASET;
+      Field30Visible_G@5079202 : Boolean INDATASET;
+
+    PROCEDURE SetColumnVisible@5079200(TypeOfDistribution_P@1000 : 'Proposal,Packing Unit,Ranking,Shop Class');
+    BEGIN
+      CASE TypeOfDistribution_P OF
+        TypeOfDistribution_P::Proposal:
+        BEGIN
+          ProposalColumnVisible := TRUE;
+          NosOfProposalColumnVisible := TRUE;
+          RankingColumnVisible := FALSE;
+          "Ranking%ColumnVisible" := FALSE;
+          PackingUnitsColumnVisible := FALSE;
+          ShopClassVisibile := FALSE;
+        END;
+        TypeOfDistribution_P::"Packing Unit":
+        BEGIN
+          ProposalColumnVisible := FALSE;
+          NosOfProposalColumnVisible := FALSE;
+          RankingColumnVisible := FALSE;
+          "Ranking%ColumnVisible" := FALSE;
+          PackingUnitsColumnVisible := TRUE;
+          ShopClassVisibile := FALSE;
+        END;
+        TypeOfDistribution_P::Ranking:
+        BEGIN
+          ProposalColumnVisible := FALSE;
+          NosOfProposalColumnVisible := FALSE;
+          RankingColumnVisible := TRUE;
+          "Ranking%ColumnVisible" := FALSE;
+          PackingUnitsColumnVisible := FALSE;
+          ShopClassVisibile := FALSE;
+        END;
+        TypeOfDistribution_P::"Shop Class":
+        BEGIN
+          ProposalColumnVisible := FALSE;
+          NosOfProposalColumnVisible := FALSE;
+          RankingColumnVisible := FALSE;
+          "Ranking%ColumnVisible" := FALSE;
+          PackingUnitsColumnVisible := FALSE;
+          ShopClassVisibile := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE ShowSize@1117300000(SizeRunLine_PT@1117300003 : Record 5079310);
+    BEGIN
+      CLEAR(SizeCaption_G);
+      // SizeCaption_G[1] := '11,' + SizeRunLine_PT."Size Run" + ',' + '1' + ',' + SizeRunLine_PT."Field 1";
+      SizeCaption_G[1] := SizeRunLine_PT."Field 1";
+      SizeCaption_G[2] := SizeRunLine_PT."Field 2";
+      SizeCaption_G[3] := SizeRunLine_PT."Field 3";
+      SizeCaption_G[4] := SizeRunLine_PT."Field 4";
+      SizeCaption_G[5] := SizeRunLine_PT."Field 5";
+      SizeCaption_G[6] := SizeRunLine_PT."Field 6";
+      SizeCaption_G[7] := SizeRunLine_PT."Field 7";
+      SizeCaption_G[8] := SizeRunLine_PT."Field 8";
+      SizeCaption_G[9] := SizeRunLine_PT."Field 9";
+      SizeCaption_G[10] := SizeRunLine_PT."Field 10";
+      SizeCaption_G[11] := SizeRunLine_PT."Field 11";
+      SizeCaption_G[12] := SizeRunLine_PT."Field 12";
+      SizeCaption_G[13] := SizeRunLine_PT."Field 13";
+      SizeCaption_G[14] := SizeRunLine_PT."Field 14";
+      SizeCaption_G[15] := SizeRunLine_PT."Field 15";
+      SizeCaption_G[16] := SizeRunLine_PT."Field 16";
+      SizeCaption_G[17] := SizeRunLine_PT."Field 17";
+      SizeCaption_G[18] := SizeRunLine_PT."Field 18";
+      SizeCaption_G[19] := SizeRunLine_PT."Field 19";
+      SizeCaption_G[20] := SizeRunLine_PT."Field 20";
+      SizeCaption_G[21] := SizeRunLine_PT."Field 21";
+      SizeCaption_G[22] := SizeRunLine_PT."Field 22";
+      SizeCaption_G[23] := SizeRunLine_PT."Field 23";
+      SizeCaption_G[24] := SizeRunLine_PT."Field 24";
+      SizeCaption_G[25] := SizeRunLine_PT."Field 25";
+      SizeCaption_G[26] := SizeRunLine_PT."Field 26";
+      SizeCaption_G[27] := SizeRunLine_PT."Field 27";
+      SizeCaption_G[28] := SizeRunLine_PT."Field 28";
+      SizeCaption_G[29] := SizeRunLine_PT."Field 29";
+      SizeCaption_G[30] := SizeRunLine_PT."Field 30";
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@1119402000();
+    VAR
+      Editable_L@1119402000 : Boolean;
+    BEGIN
+      Editable_L :=
+        NOT ("Line Type" IN ["Line Type"::Size,"Line Type"::Inventory,"Line Type"::Rest,"Line Type"::Blank,"Line Type"::Hold,"Line Type"::Distribute]);
+
+      ProposalColumnEditable := Editable_L;
+      RankingColumnEditable := Editable_L;
+      FieldEditable_G := Editable_L;
+
+      // BEDAV DAN #790 ..
+      Field1Editable_G := CheckFieldEditable(FIELDNO("Field 1")) AND Editable_L;
+      Field2Editable_G := CheckFieldEditable(FIELDNO("Field 2")) AND Editable_L;
+      Field3Editable_G := CheckFieldEditable(FIELDNO("Field 3")) AND Editable_L;
+      Field4Editable_G := CheckFieldEditable(FIELDNO("Field 4")) AND Editable_L;
+      Field5Editable_G := CheckFieldEditable(FIELDNO("Field 5")) AND Editable_L;
+      Field6Editable_G := CheckFieldEditable(FIELDNO("Field 6")) AND Editable_L;
+      Field7Editable_G := CheckFieldEditable(FIELDNO("Field 7")) AND Editable_L;
+      Field8Editable_G := CheckFieldEditable(FIELDNO("Field 8")) AND Editable_L;
+      Field9Editable_G := CheckFieldEditable(FIELDNO("Field 9")) AND Editable_L;
+      Field10Editable_G := CheckFieldEditable(FIELDNO("Field 10")) AND Editable_L;
+      Field11Editable_G := CheckFieldEditable(FIELDNO("Field 11")) AND Editable_L;
+      Field12Editable_G := CheckFieldEditable(FIELDNO("Field 12")) AND Editable_L;
+      Field13Editable_G := CheckFieldEditable(FIELDNO("Field 13")) AND Editable_L;
+      Field14Editable_G := CheckFieldEditable(FIELDNO("Field 14")) AND Editable_L;
+      Field15Editable_G := CheckFieldEditable(FIELDNO("Field 15")) AND Editable_L;
+      Field16Editable_G := CheckFieldEditable(FIELDNO("Field 16")) AND Editable_L;
+      Field17Editable_G := CheckFieldEditable(FIELDNO("Field 17")) AND Editable_L;
+      Field18Editable_G := CheckFieldEditable(FIELDNO("Field 18")) AND Editable_L;
+      Field19Editable_G := CheckFieldEditable(FIELDNO("Field 19")) AND Editable_L;
+      Field20Editable_G := CheckFieldEditable(FIELDNO("Field 20")) AND Editable_L;
+      Field21Editable_G := CheckFieldEditable(FIELDNO("Field 21")) AND Editable_L;
+      Field22Editable_G := CheckFieldEditable(FIELDNO("Field 22")) AND Editable_L;
+      Field23Editable_G := CheckFieldEditable(FIELDNO("Field 23")) AND Editable_L;
+      Field24Editable_G := CheckFieldEditable(FIELDNO("Field 24")) AND Editable_L;
+      Field25Editable_G := CheckFieldEditable(FIELDNO("Field 25")) AND Editable_L;
+      Field26Editable_G := CheckFieldEditable(FIELDNO("Field 26")) AND Editable_L;
+      Field27Editable_G := CheckFieldEditable(FIELDNO("Field 27")) AND Editable_L;
+      Field28Editable_G := CheckFieldEditable(FIELDNO("Field 28")) AND Editable_L;
+      Field29Editable_G := CheckFieldEditable(FIELDNO("Field 29")) AND Editable_L;
+      Field30Editable_G := CheckFieldEditable(FIELDNO("Field 30")) AND Editable_L;
+      // ..BEDAV DAN #790
+    END;
+
+    LOCAL PROCEDURE QtyProposalOnAfterValidate@19016182();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE NumbersOfQtyProposalOnAfterVal@19007922();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE RankingOnAfterValidate@19023391();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE PackingUnitsOnAfterValidate@19029545();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE FieldsOnFormat@19079265();
+    BEGIN
+      IF "Line Type" = "Line Type"::Size THEN
+        FieldEmphasize_G := TRUE
+      ELSE
+        FieldEmphasize_G := FALSE;
+    END;
+
+    PROCEDURE FieldsOnAfterValidate@5079202();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    PROCEDURE GetCaptionClassValue@50001(FieldNo_P@50000 : Integer) : Text;
+    BEGIN
+      IF SizeCaption_G[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(SizeCaption_G[FieldNo_P]);
+    END;
+
+    LOCAL PROCEDURE CheckFieldEditable@5079201(FieldNo_P@5079200 : Integer) : Boolean;
+    VAR
+      Value_L@5079201 : Code[10];
+      Qty_L@5079202 : Decimal;
+    BEGIN
+      IF "Attached to" = 0 THEN
+        EXIT(FALSE);
+
+      Value_L := FORMAT(DistributionLine_GRR.FIELD(FieldNo_P));
+      IF Value_L = '' THEN
+        EXIT(FALSE);
+
+      IF EVALUATE(Qty_L,Value_L) AND (Qty_L > 0) THEN
+        EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetDistributionRecRef@5079204();
+    VAR
+      DistributionLinePurchase_LT@5079200 : Record 5079310;
+    BEGIN
+      IF "Attached to" <> 0 THEN BEGIN
+        DistributionLinePurchase_LT.RESET;
+        DistributionLinePurchase_LT.SETCURRENTKEY("Allocation Type","Distribution No.","Line Type","Line No.");
+        DistributionLinePurchase_LT.SETRANGE("Allocation Type","Allocation Type");
+        DistributionLinePurchase_LT.SETRANGE("Distribution No.","Distribution No.");
+        DistributionLinePurchase_LT.SETRANGE("Attached to","Attached to");
+        DistributionLinePurchase_LT.SETRANGE("Line Type",DistributionLinePurchase_LT."Line Type"::Distribute);
+        DistributionLinePurchase_LT.FINDFIRST;
+        DistributionLine_GRR.GETTABLE(DistributionLinePurchase_LT);
+      END;
+    END;
+
+    PROCEDURE DisplaySizes@5079206();
+    VAR
+      IntegerBuffer_L@1119402001 : Integer;
+      MatrixMgt_LC@1119402000 : Codeunit 5079202;
+      FieldIndex_L@1117300000 : Integer;
+      Index_L@1117300001 : Integer;
+    BEGIN
+      //BEDAV DAN #790 erstellt
+      IntegerBuffer_L := GetMaxSizeRange;
+
+      //QuantityTotalVisible_G := IntegerBuffer_L > 1;
+      Field1Visible_G := IntegerBuffer_L > 0;
+      Field2Visible_G := IntegerBuffer_L > 1;
+      Field3Visible_G := IntegerBuffer_L > 2;
+      Field4Visible_G := IntegerBuffer_L > 3;
+      Field5Visible_G := IntegerBuffer_L > 4;
+      Field6Visible_G := IntegerBuffer_L > 5;
+      Field7Visible_G := IntegerBuffer_L > 6;
+      Field8Visible_G := IntegerBuffer_L > 7;
+      Field9Visible_G := IntegerBuffer_L > 8;
+      Field10Visible_G := IntegerBuffer_L > 9;
+      Field11Visible_G := IntegerBuffer_L > 10;
+      Field12Visible_G := IntegerBuffer_L > 11;
+      Field13Visible_G := IntegerBuffer_L > 12;
+      Field14Visible_G := IntegerBuffer_L > 13;
+      Field15Visible_G := IntegerBuffer_L > 14;
+      Field16Visible_G := IntegerBuffer_L > 15;
+      Field17Visible_G := IntegerBuffer_L > 16;
+      Field18Visible_G := IntegerBuffer_L > 17;
+      Field19Visible_G := IntegerBuffer_L > 18;
+      Field20Visible_G := IntegerBuffer_L > 19;
+      Field21Visible_G := IntegerBuffer_L > 20;
+      Field22Visible_G := IntegerBuffer_L > 21;
+      Field23Visible_G := IntegerBuffer_L > 22;
+      Field24Visible_G := IntegerBuffer_L > 23;
+      Field25Visible_G := IntegerBuffer_L > 24;
+      Field26Visible_G := IntegerBuffer_L > 25;
+      Field27Visible_G := IntegerBuffer_L > 26;
+      Field28Visible_G := IntegerBuffer_L > 27;
+      Field29Visible_G := IntegerBuffer_L > 28;
+      Field30Visible_G := IntegerBuffer_L > 29;
+
+      VisibilityProcessed_G := TRUE;
+    END;
+
+    LOCAL PROCEDURE GetMaxSizeRange@5079207() Max_R : Integer;
+    VAR
+      SizeRunsAssigned_LT@5079200 : Record 5079206;
+      SizesAssigned_LT@5079201 : Record 5079208;
+      IntegerBuffer_L@5079202 : Integer;
+    BEGIN
+      SizeRunsAssigned_LT.RESET;
+      SizeRunsAssigned_LT.SETRANGE("Item No.","Item No.");
+      IF SizeRunsAssigned_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          SizesAssigned_LT.RESET;
+          SizesAssigned_LT.SETRANGE("Size Run",SizeRunsAssigned_LT."Size Run");
+          IntegerBuffer_L := SizesAssigned_LT.COUNT;
+          IF IntegerBuffer_L > Max_R THEN
+            Max_R := IntegerBuffer_L;
+        UNTIL SizeRunsAssigned_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 01.07.14 Variablen und Quellcode optimiert
+    }
+    END.
+  }
+}
+

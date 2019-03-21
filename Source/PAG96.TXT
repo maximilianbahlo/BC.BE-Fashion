@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW113.00,OPP12.00,FN8.02,PROV;
   }
   PROPERTIES
   {
@@ -138,6 +138,16 @@
                                  GetReturnReceipt;
                                END;
                                 }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Matrix Input];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=BEGIN
+                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
+                               END;
+                                }
       { 1907935204;1 ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -240,6 +250,17 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
+      { 5079202 ;2   ;Action    ;
+                      Name=DocCommissionLines;
+                      CaptionML=[DEU=Provisionszeilen;
+                                 ENU=Commission Lines];
+                      Description=FN PROV;
+                      RunObject=Page 5232630;
+                      RunPageLink=Type=CONST(Sale),
+                                  Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Document Line No.=FIELD(Line No.);
+                      RunPageMode=View }
       { 1901458458;2 ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -367,6 +388,14 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
+    { 5079212;2;Field     ;
+                SourceExpr="EAN-Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             EANCodeNoOnAfterValidate;  // Fashion
+                           END;
+                            }
+
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a catalog item.];
@@ -412,6 +441,22 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Return Reason Description";
+                Visible=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Size }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
@@ -938,8 +983,19 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@409();
+    VAR
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       InsertExtendedText(FALSE);
+
+      // Fashion PROV ...
+      IF "Agent No." <> '' THEN BEGIN
+        CurrPage.SAVERECORD;
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+      END;
+      // ... Fashion PROV
+
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
          (xRec."No." <> '')
       THEN
@@ -982,6 +1038,39 @@
       TotalSalesHeader.GET("Document Type","Document No.");
       DocumentTotals.SalesRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalSalesLine);
       CurrPage.UPDATE;
+    END;
+
+    PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE FindLastRecord_FN@5079201();
+    BEGIN
+      // Fashion...
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE EANCodeNoOnAfterValidate@66003();
+    VAR
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
+    BEGIN
+      InsertExtendedText(FALSE);
+
+      // Fashion PROV ...
+      IF "Agent No." <> '' THEN BEGIN
+        CurrPage.SAVERECORD;
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+      END;
+      // ... Fashion PROV
+
+      IF (Type = Type::"Charge (Item)") AND ("EAN-Code" <> xRec."EAN-Code") AND
+         (xRec."EAN-Code" <> '')
+      THEN
+        CurrPage.SAVERECORD;
     END;
 
     LOCAL PROCEDURE UpdateEditableOnRow@19();
@@ -1071,6 +1160,8 @@
 
     BEGIN
     {
+      Fashion PROV
+      BEDAV LT 11.08.15 "Return Reason description"
       -----------------------------------------------------
       (c) gbedv, OPplus, All rights reserved
 

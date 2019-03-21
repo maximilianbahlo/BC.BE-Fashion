@@ -1,0 +1,209 @@
+﻿OBJECT Page 5407507 Scanpage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,Scan;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Scanpage;
+               ENU=Scanpage];
+    SourceTable=Table79;
+    PageType=Worksheet;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Paket,Warenausgang;
+                                ENU=New,Process,Report,Package,Warehouse Shipment];
+    ActionList=ACTIONS
+    {
+      { 5079222 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079220 ;1   ;Action    ;
+                      Name=ControlScan_N;
+                      CaptionML=[DEU=Haupt-Scanmaske;
+                                 ENU=Main Scanpage];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BarCode;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CLEAR(ScanformControlScanning_GP);
+                                 ScanformControlScanning_GP.RUN;
+                               END;
+                                }
+      { 5079221 ;1   ;Action    ;
+                      Name=CreatePackage_N;
+                      CaptionML=[DEU=&Paket erstellen;
+                                 ENU=&Create Package];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewItem;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CLEAR(ScanformCreatePackage_GP);
+                                 ScanformCreatePackage_GP.RUN;
+                               END;
+                                }
+      { 5079219 ;1   ;Action    ;
+                      Name=RetoureScan_N;
+                      CaptionML=[DEU=&Retoure scannen;
+                                 ENU=&Retoure Scanning];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CLEAR(ScanformRetoureScanning_GP);
+                                 ScanformRetoureScanning_GP.RUN;
+                               END;
+                                }
+      { 5079218 ;1   ;Action    ;
+                      Name=PackageWeighing_N;
+                      CaptionML=[DEU=&Paket wiegen;
+                                 ENU=&Weighing Package];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Balance;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CLEAR(ScanformPackageWeighing_GP);
+                                 ScanformPackageWeighing_GP.RUN;
+                               END;
+                                }
+      { 5079217 ;1   ;Action    ;
+                      Name=PackageTracking_N;
+                      CaptionML=[DEU=&Trackingnr. erfassen;
+                                 ENU=Scan &Tracking];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Track;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CLEAR(ScanpagePackageTracking_GP);
+                                 ScanpagePackageTracking_GP.RUN;
+                               END;
+                                }
+      { 5079216 ;1   ;Action    ;
+                      Name=PStatistic_N;
+                      CaptionML=[DEU=&Paket Statistik;
+                                 ENU=&Pack. Statistic];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CLEAR(ScanformPackStatistic_GP);
+                                 ScanformPackStatistic_GP.RUN;
+                               END;
+                                }
+      { 5079200 ;1   ;Action    ;
+                      Name=Statistic_N;
+                      CaptionML=[DEU=&WA Statistik;
+                                 ENU=&WS Statistic];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 CLEAR(ScanformStatistic_GP);
+                                 ScanformStatistic_GP.RUN;
+                               END;
+                                }
+      { 5079215 ;1   ;Action    ;
+                      Name=PostWhse_N;
+                      CaptionML=[DEU=&WA buchen;
+                                 ENU=Post WS];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostedOrder;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 CLEAR(ScanPagePostWhse_GP);
+                                 ScanPagePostWhse_GP.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079214;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079213;1;Group     ;
+                GroupType=Group }
+
+    { 5079212;2;Group     ;
+                GroupType=Group }
+
+    { 5079211;3;Field     ;
+                CaptionML=[DEU=Folgende Scanfunktionen stehen zur Verfügung:;
+                           ENU=The following scan functions are available:];
+                Enabled=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079209;3;Field     ;
+                CaptionML=[DEU=- Kontrollscannen in Pakete des Warenausgangs;
+                           ENU=- Control scanning in packages of goods issue] }
+
+    { 5079210;3;Field     ;
+                CaptionML=[DEU=- Paket für Warenausgang erstellen;
+                           ENU=- Create package for goods issue];
+                Enabled=FALSE;
+                StyleExpr=TRUE }
+
+    { 5079208;3;Field     ;
+                CaptionML=[DEU=- Aus Paket wieder auspacken;
+                           ENU=- Unpack from package] }
+
+    { 5079207;3;Field     ;
+                CaptionML=[DEU=- Paket wiegen;
+                           ENU=- Weigh the package] }
+
+    { 5079206;3;Field     ;
+                CaptionML=[DEU=- Trackingnr. erfassen;
+                           ENU=- Scan Tracking] }
+
+    { 5079205;3;Field     ;
+                CaptionML=[DEU=- Paketstatistik;
+                           ENU=- Package Statistic] }
+
+    { 5079204;3;Field     ;
+                CaptionML=[DEU=- Warenausgangsstatistik;
+                           ENU=- Warehouse Shipment Statistic] }
+
+    { 5079203;3;Field     ;
+                CaptionML=[DEU=- Warenausgang buchen;
+                           ENU=- Post Warehouse Shipment] }
+
+    { 5079202;2;Group     ;
+                GroupType=Group }
+
+    { 5079201;3;Field     ;
+                SourceExpr=Picture;
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      ScanformCreatePackage_GP@5079208 : Page 5407508;
+      ScanformControlScanning_GP@5079207 : Page 5407509;
+      ScanformRetoureScanning_GP@5079206 : Page 5407510;
+      ScanformPackageWeighing_GP@5079205 : Page 5407511;
+      ScanformStatistic_GP@5079204 : Page 5407512;
+      ScanformPackStatistic_GP@5079203 : Page 5407514;
+      ScanformWhseShipPosting_GP@5079202 : Page 5407516;
+      ScanpagePackageTracking_GP@5079201 : Page 5407517;
+      ScanPagePostWhse_GP@5079200 : Page 5407516;
+
+    BEGIN
+    {
+      beterna MTH 07.03.17 Anp. Caption
+    }
+    END.
+  }
+}
+

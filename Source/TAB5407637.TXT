@@ -1,0 +1,55 @@
+﻿OBJECT Table 5407637 MDM Check Fields to set up
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MDM Feldprüfung;
+               ENU=MDM Check Fields to set up];
+    LookupPageID=Page5407642;
+    DrillDownPageID=Page5407642;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Table No.           ;Integer       ;TableRelation="Change Log Setup (Table)";
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   Description=PK }
+    { 11  ;   ;Field No.           ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.));
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.];
+                                                   Description=PK }
+    { 20  ;   ;Table Caption       ;Text100       ;CaptionML=[DEU=Tabellen Caption;
+                                                              ENU=Table Caption] }
+    { 21  ;   ;Table Name          ;Text100       ;CaptionML=[DEU=Tabellen Name;
+                                                              ENU=Table Name] }
+    { 30  ;   ;Field Caption       ;Text100       ;CaptionML=[DEU=Feldbezeichnung;
+                                                              ENU=Field Caption] }
+    { 31  ;   ;Field Name          ;Text100       ;CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name] }
+    { 40  ;   ;Length              ;Integer       ;CaptionML=[DEU=Länge;
+                                                              ENU=Length] }
+    { 50  ;   ;Type                ;Text30        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type] }
+    { 100 ;   ;No MDM Field        ;Boolean       ;CaptionML=[DEU=Nicht MDM relevant;
+                                                              ENU=No MDM Field] }
+  }
+  KEYS
+  {
+    {    ;Table No.,Field No.                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

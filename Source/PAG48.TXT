@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -30,7 +30,8 @@
                       ToolTipML=[DEU=Zeigen Sie den ausgewählten Auftrag an.;
                                  ENU=View the selected sales order.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 42;
+                      Description=FN RunObject Page changed;
+                      RunObject=Page 5079400;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(Document No.);
                       Image=ViewOrder }
@@ -73,17 +74,45 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an.;
+                           ENU=Specifies the document number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
+    { 5232650;2;Field     ;
+                SourceExpr="No. 2" }
+
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
                            ENU=Specifies a description of the entry of the product to be sold. To add a non-transactional text line, fill in the Description field only.];
                 ApplicationArea=#All;
                 SourceExpr=Description }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false }
+
+    { 5232652;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5232655;2;Field     ;
+                SourceExpr=Size }
+
+    { 5232656;2;Field     ;
+                SourceExpr="Location Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
@@ -96,12 +125,6 @@
                            ENU=Specifies the number of the customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer No." }
-
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer an.;
-                           ENU=Specifies the document number.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Document No." }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für den Betrag in dieser Zeile an.;
@@ -170,6 +193,9 @@
   {
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

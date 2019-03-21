@@ -1,0 +1,52 @@
+﻿OBJECT Report 99505 Set Client Configured On/Off
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.12;
+    Time=10:32:24;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table99509;
+               DataItemTableView=SORTING(Session No.);
+               OnAfterGetRecord=BEGIN
+                                  TESTFIELD(Client.Started,FALSE);
+                                  IF Configured THEN
+                                    VALIDATE(Configured,FALSE)
+                                  ELSE
+                                    VALIDATE(Configured,TRUE);
+                                  MODIFY;
+                                END;
+
+               ReqFilterFields=Session No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

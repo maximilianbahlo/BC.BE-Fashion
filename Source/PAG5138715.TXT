@@ -1,0 +1,131 @@
+﻿OBJECT Page 5138715 Property Template Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eigenschaftsvorlagezeile;
+               ENU=Property Template Line];
+    SourceTable=Table5138687;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       PropertyGroupOnFormat;
+                       PropertyGroupDescriptionOnForm;
+                       PropertyGroupDescription2OnFor;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300010;1 ;ActionGroup;
+                      CaptionML=[DEU=&Eigenschaft;
+                                 ENU=&Property] }
+      { 1117300012;2 ;Action    ;
+                      CaptionML=[DEU=Beschreibungen;
+                                 ENU=&Descriptions];
+                      RunObject=Page 5138706;
+                      RunPageLink=Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=Code;
+                Visible=FALSE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Property Group";
+                Style=Strong;
+                StyleExpr="Property GroupEmphasize";
+                OnValidate=BEGIN
+                             PropertyGroupOnAfterValidate;
+                           END;
+                            }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Property Group Description";
+                Style=Strong;
+                StyleExpr=PropertyGroupDescriptionEmphas }
+
+    { 1119402006;2;Field  ;
+                SourceExpr="Property Group Description 2";
+                Style=Strong;
+                StyleExpr=PropertyGroupDescription2Empha }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Property }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1   ;2   ;Field     ;
+                SourceExpr=Type }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Property Class" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      "Property GroupEmphasize"@19018318 : Boolean INDATASET;
+      PropertyGroupDescriptionEmphas@19008232 : Boolean INDATASET;
+      PropertyGroupDescription2Empha@19032591 : Boolean INDATASET;
+
+    LOCAL PROCEDURE PropertyGroupOnAfterValidate@19021670();
+    BEGIN
+      CALCFIELDS("Property Group Description","Property Group Description 2");
+    END;
+
+    LOCAL PROCEDURE PropertyGroupOnFormat@19040943();
+    BEGIN
+      "Property GroupEmphasize" := "Property Group" <> '';
+    END;
+
+    LOCAL PROCEDURE PropertyGroupDescriptionOnForm@19037491();
+    BEGIN
+      PropertyGroupDescriptionEmphas := "Property Group" <> '';
+    END;
+
+    LOCAL PROCEDURE PropertyGroupDescription2OnFor@19068187();
+    BEGIN
+      PropertyGroupDescription2Empha := "Property Group" <> '';
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

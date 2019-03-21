@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN9.01;
   }
   PROPERTIES
   {
@@ -32,10 +32,11 @@
       OpenFromBatch@1012 : Boolean;
 
     [External]
-    PROCEDURE TemplateSelection@1(PageID@1005 : Integer;PageTemplate@1000 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order';RecurringJnl@1001 : Boolean;VAR ItemJnlLine@1004 : Record 83;VAR JnlSelected@1003 : Boolean);
+    PROCEDURE TemplateSelection@1(PageID@1005 : Integer;PageTemplate@1000 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order,FashionSales';RecurringJnl@1001 : Boolean;VAR ItemJnlLine@1004 : Record 83;VAR JnlSelected@1003 : Boolean);
     VAR
       ItemJnlTemplate@1002 : Record 82;
     BEGIN
+      // Fashion: Zusätzlicher OptionsWert für FormTemplate (Verkauf=8) wegen Verkaufs-Buchblatt
       JnlSelected := TRUE;
 
       ItemJnlTemplate.RESET;
@@ -63,7 +64,11 @@
                   Text005 + FORMAT(ItemJnlTemplate.Type,MAXSTRLEN(ItemJnlTemplate.Name) - STRLEN(Text005));
                 ItemJnlTemplate.Description := Text006 + STRSUBSTNO(Text000,ItemJnlTemplate.Type);
               END;
-            ItemJnlTemplate.INSERT;
+            // Fashion... Fehler, wenn Buchblattvorlage mit gleichem Namen aber ohne PageID existiert
+            IF NOT ItemJnlTemplate.INSERT THEN
+              ItemJnlTemplate.MODIFY;
+            // statt: ItemJnlTemplate.INSERT;
+            // ...Fashion
             COMMIT;
           END;
         1:
@@ -313,6 +318,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+        Anp. in Fkt. "TemplateSelection"
+        Fehler, wenn Buchblattvorlage mit geichem Namen aber ohne PageID existiert
+    }
     END.
   }
 }

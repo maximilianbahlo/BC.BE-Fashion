@@ -1,0 +1,147 @@
+﻿OBJECT Table 5053341 POS Besides Journal Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,ERP;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassen Neben Buch.-Blattzeilen;
+               ENU=POS Besides Journal Line;
+               ESP=Además de las líneas del diario de efectivo;
+               FRA=En plus des lignes de journal de trésorerie;
+               ITA=Oltre linee libro di cassa;
+               DES=Kassen Neben Buch.-Blattzeilen;
+               DEA=Kassen Neben Buch.-Blattzeilen];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;TableRelation="POS Process"."POS Process No.";
+                                                   CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Ser. No.            ;Integer       ;CaptionML=[DEU=Lfd.-Nr.;
+                                                              ENU=Ser. No.;
+                                                              ESP=Nº Serv.;
+                                                              FRA=Nº de série;
+                                                              ITA=Num. di serie;
+                                                              DES=Lfd.-Nr.;
+                                                              DEA=Lfd.-Nr.] }
+    { 6   ;   ;Receipt Date        ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Receipt Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 7   ;   ;POS Document No.    ;Code20        ;CaptionML=[DEU=Kassenbelegnummer;
+                                                              ENU=POS Document No.;
+                                                              ESP=Nº documento TPV;
+                                                              FRA=Nº document caisse;
+                                                              ITA=Num. documento POS;
+                                                              DES=Kassenbelegnummer;
+                                                              DEA=Kassenbelegnummer] }
+    { 8   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name;
+                                                              ESP=Name;
+                                                              FRA=Name;
+                                                              ITA=Name;
+                                                              DES=Name;
+                                                              DEA=Name] }
+    { 9   ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY);
+                                                              ESP=Importe (LCY);
+                                                              FRA=Montant DS;
+                                                              ITA=Importo (VL);
+                                                              DES=Betrag (MW);
+                                                              DEA=Betrag (MW)];
+                                                   DecimalPlaces=2:2 }
+    { 10  ;   ;Identification No.  ;Code20        ;CaptionML=[DEU=Kennnummer;
+                                                              ENU=Identification No.;
+                                                              ESP=Nº identificación;
+                                                              FRA=Nº identification;
+                                                              ITA=Num. identificativo;
+                                                              DES=Kennnummer;
+                                                              DEA=Kennnummer] }
+    { 11  ;   ;Account No.         ;Code10        ;CaptionML=[DEU=Kontonummer;
+                                                              ENU=Account No.;
+                                                              ESP=Número cuenta;
+                                                              FRA=Numéro compte;
+                                                              ITA=Numero conto;
+                                                              DES=Kontonummer;
+                                                              DEA=Kontonummer] }
+    { 12  ;   ;Tender              ;Code10        ;CaptionML=[DEU=Zahlungsmittel;
+                                                              ENU=Tender;
+                                                              ESP=Medio pago;
+                                                              FRA=Moyens de paiement;
+                                                              ITA=Mezzo di pagamento;
+                                                              DES=Zahlungsmittel;
+                                                              DEA=Zahlungsmittel] }
+    { 13  ;   ;Cash Account Book Posting;Option   ;CaptionML=[DEU=Kassenbuchbuchung;
+                                                              ENU=Cash Account Book Posting;
+                                                              ESP=Publicación libro de cuentas efectivo;
+                                                              FRA=Comptabilisation livre caisse;
+                                                              ITA=Registrazione libro di cassa;
+                                                              DES=Kassenbuchbuchung;
+                                                              DEA=Kassenbuchbuchung];
+                                                   OptionCaptionML=[DEU=Ausgabe,Einnahme;
+                                                                    ENU=Expenditure,Income;
+                                                                    ESP=Gastos, entradas;
+                                                                    FRA=Dépenses,recettes;
+                                                                    ITA=Uscite,entrate;
+                                                                    DES=Ausgabe,Einnahme;
+                                                                    DEA=Ausgabe,Einnahme];
+                                                   OptionString=Expenditure,Income;
+                                                   Editable=No }
+    { 14  ;   ;Cash to Bank        ;Boolean       ;CaptionML=[DEU=Bar an Bank;
+                                                              ESP=Bar en el Bank;
+                                                              FRA=Bar à la Banque;
+                                                              ITA=Bar presso la Bank;
+                                                              DES=Bar an Bank;
+                                                              DEA=Bar an Bank];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.,Ser. No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

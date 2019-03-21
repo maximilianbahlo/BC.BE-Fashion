@@ -1,0 +1,76 @@
+﻿OBJECT Page 5138646 Planning Document Level Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungsbeleg Ebene;
+               ENU=Planning Document Level];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5138645;
+    PageType=List;
+    OnOpenPage=VAR
+                 PlanDoc_LT@1119402004 : Record 5138642;
+                 PlanDocLevel_LT@1119402003 : Record 5138643;
+                 DocNo_L@1119402002 : Text[30];
+                 vert_L@1119402000 : Integer;
+               BEGIN
+                 FILTERGROUP := 2;
+                 IF NOT EVALUATE(DocNo_L, GETFILTER("Planning Document No.")) THEN
+                   EXIT;
+                 IF NOT EVALUATE(vert_L, GETFILTER("Planning Document Level")) THEN
+                   EXIT;
+                 FILTERGROUP := 0;
+
+                 // ### Ebene in Fenstercaption anzeigen:
+                 IF PlanDocLevel_LT.GET(DocNo_L, vert_L) THEN
+                   CurrPage.CAPTION := CurrPage.CAPTION + ' - ' + PlanDocLevel_LT."Index Description";
+
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Planning Document No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Planning Document Level";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Index Code";
+                Editable=FALSE }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Index Description";
+                Editable=FALSE }
+
+    { 1117300028;2;Field  ;
+                SourceExpr=Active;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

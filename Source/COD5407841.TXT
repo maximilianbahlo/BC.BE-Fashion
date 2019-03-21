@@ -1,0 +1,42 @@
+﻿OBJECT Codeunit 5407841 C_442_SalesPostPrepayments_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,442,OnBeforeSalesInvLineInsert)]
+    LOCAL PROCEDURE OnBeforeSalesInvLineInsert_FN@5079200(VAR SalesInvLine@5079200 : Record 113;SalesInvHeader@5079201 : Record 112;PrepmtInvLineBuffer@5079202 : Record 461);
+    VAR
+      SalesLineFunctions_LC@5079203 : Codeunit 5079401;
+    BEGIN
+      SalesLineFunctions_LC.BeforeInsertInvLineFromPrepayment_FN(SalesInvLine,PrepmtInvLineBuffer);  // beterna USC 02.02.2018
+    END;
+
+    [EventSubscriber(Codeunit,442,OnBeforeSalesCrMemoLineInsert)]
+    LOCAL PROCEDURE OnBeforeSalesCrMemoLineInsert_FN@5079202(VAR SalesCrMemoLine@5079200 : Record 115;SalesCrMemoHeader@5079201 : Record 114;PrepmtInvLineBuffer@5079202 : Record 461);
+    VAR
+      SalesLineFunctions_LC@5079203 : Codeunit 5079401;
+    BEGIN
+      SalesLineFunctions_LC.BeforeInsertCrMemoLineFromPrepayment_FN(SalesCrMemoLine,PrepmtInvLineBuffer);  // beterna USC 02.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      betera USC 02.02.2018 - Objekt angelegt
+    }
+    END.
+  }
+}
+

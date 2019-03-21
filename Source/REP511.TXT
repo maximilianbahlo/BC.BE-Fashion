@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.02,IC;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
                                   HandledInboxTransaction2@1001 : Record 420;
                                   ICCommentLine@1002 : Record 424;
                                   ICPartner@1003 : Record 413;
+                                  ICPostingMgt_LC@5079200 : Codeunit 5232605;
                                 BEGIN
                                   IF "Line Action" = "Line Action"::"No Action" THEN
                                     CurrReport.SKIP;
@@ -47,6 +48,28 @@
                                      ICPartner.GET(InboxTransaction2."IC Partner Code")
                                   THEN
                                     ICPartner.TESTFIELD(Blocked,FALSE);
+
+                                  // Fashion IC...
+                                  CASE TRUE OF
+                                    ICPostingMgt_LC.CheckIfInboxTransIsSalesOrder(InboxTransaction2) :
+                                      ICPostingMgt_LC.UpdateICDocsFromSourceDoc(InboxTransaction2);
+                                    ICPostingMgt_LC.CheckIfInboxTransIsPurchRcpt(InboxTransaction2) :
+                                      ICPostingMgt_LC.CreateWhseRcptFromInboxTrans(InboxTransaction2);
+                                    ICPostingMgt_LC.CheckIfInboxTransIsInvoice(InboxTransaction2) :
+                                      ICPostingMgt_LC.CreatePurchInvFromInboxTrans(InboxTransaction2);
+                                    ICPostingMgt_LC.CheckIfInboxTransIsRetRcpt(InboxTransaction2) :
+                                      ICPostingMgt_LC.CreateRetOrderFromInboxTrans(InboxTransaction2);
+                                    ICPostingMgt_LC.CheckIfInboxTransIsRetShpmt(InboxTransaction2) :
+                                      ICPostingMgt_LC.UndoRetShpmtFromInboxTrans(InboxTransaction2);
+                                    ICPostingMgt_LC.CheckIfInboxTransIsCrMemo(InboxTransaction2) :
+                                      ICPostingMgt_LC.CreatePurchCrMemFromInboxTrans(InboxTransaction2);
+                                    ICPostingMgt_LC.CheckIfInboxTransIsPurchOrder(InboxTransaction2) :
+                                      ICPostingMgt_LC.UpdateICDocsFromDestinationDoc(InboxTransaction2);
+                                  END;
+                                  InboxTransaction2.GET(InboxTransaction2."Transaction No.",InboxTransaction2."IC Partner Code",
+                                    InboxTransaction2."Transaction Source",InboxTransaction2."Document Type");
+                                  // ...Fashion IC
+
                                   HandledInboxTransaction2.TRANSFERFIELDS(InboxTransaction2);
                                   CASE InboxTransaction2."Line Action" OF
                                     InboxTransaction2."Line Action"::Accept:
@@ -422,6 +445,9 @@
     END;
 
     BEGIN
+    {
+      Fashion IC
+    }
     END.
   }
   RDLDATA

@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW113.00,OPP12.00,FN7.02;
   }
   PROPERTIES
   {
@@ -265,6 +265,9 @@
                            ENU=Specifies a text to describe the currency code.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="ISO Code" }
 
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Datum des Wechselkurses;

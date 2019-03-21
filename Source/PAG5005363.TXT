@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH13.00,FN7.05,INV;
   }
   PROPERTIES
   {
@@ -12,10 +12,25 @@
     CaptionML=[DEU=Gebuchte Inventurerfassung;
                ENU=Posted Physical Inventory Recording];
     ApplicationArea=#Basic,#Suite;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table5005356;
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Phys. Invt. Recording;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                 END;
+
     ActionList=ACTIONS
     {
       { 1900000006;0 ;ActionContainer;
@@ -85,6 +100,9 @@
   {
 
     BEGIN
+    {
+      Fashion INV
+    }
     END.
   }
 }

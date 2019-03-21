@@ -9,21 +9,14 @@
   PROPERTIES
   {
     DataPerCompany=No;
-    CaptionML=[DEU=Power BI-Blob;
-               ENU=Power BI Blob];
   }
   FIELDS
   {
-    { 1   ;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
-                                                              ENU=Id] }
-    { 2   ;   ;Blob File           ;BLOB          ;CaptionML=[DEU=Blob-Datei;
-                                                              ENU=Blob File] }
-    { 3   ;   ;Name                ;Text200       ;CaptionML=[DEU=Name;
-                                                              ENU=Name] }
-    { 4   ;   ;Version             ;Integer       ;CaptionML=[DEU=Version;
-                                                              ENU=Version] }
-    { 5   ;   ;GP Enabled          ;Boolean       ;CaptionML=[DEU=Bruttogewinn aktiviert;
-                                                              ENU=GP Enabled] }
+    { 1   ;   ;Id                  ;GUID           }
+    { 2   ;   ;Blob File           ;BLOB           }
+    { 3   ;   ;Name                ;Text200        }
+    { 4   ;   ;Version             ;Integer        }
+    { 5   ;   ;GP Enabled          ;Boolean        }
   }
   KEYS
   {

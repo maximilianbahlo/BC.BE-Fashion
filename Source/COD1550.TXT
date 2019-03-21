@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN11.02;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
+      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       IF RestrictedRecord.FINDFIRST THEN BEGIN
         RestrictedRecord.Details := COPYSTR(RestrictionDetails,1,MAXSTRLEN(RestrictedRecord.Details));
@@ -96,6 +97,7 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
+      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       RestrictedRecord.DELETEALL(TRUE);
     END;
@@ -112,6 +114,7 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
+      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",xRecRef.RECORDID);
       RestrictedRecord.MODIFYALL("Record ID",RecRef.RECORDID);
     END;
@@ -172,6 +175,7 @@
       IF RecRef.ISTEMPORARY THEN
         EXIT;
 
+      RestrictedRecord.SETCURRENTKEY("Record ID"); //FN TK 23.04.2018 #1119 Performance
       RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       IF NOT RestrictedRecord.FINDFIRST THEN
         EXIT;
@@ -444,6 +448,9 @@
     END;
 
     BEGIN
+    {
+      //FN TK 23.04.2018 #1119 Performance
+    }
     END.
   }
 }

@@ -1,0 +1,129 @@
+﻿OBJECT Page 90223 Data Mapping assigned Field
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.04.17;
+    Time=13:44:38;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Daten Mapping zugeordnete Felder;
+               ENU=Data Mapping assigned Field];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table90200;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       IF ("Target Max. Length" <> "Source Max. Length") AND
+                          ("Target Max. Length" > 0) AND
+                          ("Source Max. Length" > 0) THEN BEGIN
+                         IF "Target Max. Length" < "Source Max. Length" THEN
+                           FieldLengthDifferent_G := 'Unfavorable'
+                         ELSE
+                           FieldLengthDifferent_G := 'AttentionAccent';
+                       END ELSE
+                         FieldLengthDifferent_G := 'Standard';
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079215 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079216 ;1   ;Action    ;
+                      CaptionML=DEU=Prüfe fehlende Werte;
+                      OnAction=VAR
+                                 SQLMigrationMgt_LC@5079200 : Codeunit 90201;
+                                 SQLMigrationSetup_LT@5079201 : Record 90203;
+                                 SQLMigNewDataMapValue_LT@5079202 : Record 90222;
+                               BEGIN
+                                 SQLMigrationSetup_LT.GET;
+                                 SQLMigrationMgt_LC.CheckDataMappingForSourceTable(Rec,SQLMigrationSetup_LT."Source Server",SQLMigrationSetup_LT."Source Server Database");
+
+                                 SQLMigNewDataMapValue_LT.SETRANGE("Target Company","Target Company");
+                                 SQLMigNewDataMapValue_LT.SETRANGE("Target Table No.","Target Table No.");
+                                 SQLMigNewDataMapValue_LT.SETRANGE("Line No.","Line No.");
+                                 SQLMigNewDataMapValue_LT.SETRANGE("Data Mapping Code","Data Mapping Code");
+
+                                 PAGE.RUN(90231,SQLMigNewDataMapValue_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Source Company";
+                Editable=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Source Table No.";
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Source Table Name";
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Source Field Name";
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Source System Type Name";
+                Editable=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Source Max. Length";
+                Editable=FALSE;
+                StyleExpr=FieldLengthDifferent_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Target Company";
+                Editable=FALSE }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Target Table No.";
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Target Table Name";
+                Editable=FALSE }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Target Field Name";
+                Editable=FALSE }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Target System Type Name";
+                Editable=FALSE }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Target Max. Length";
+                Editable=FALSE;
+                StyleExpr=FieldLengthDifferent_G }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Data Mapping Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      FieldLengthDifferent_G@5079200 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

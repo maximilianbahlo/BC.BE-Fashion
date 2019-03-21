@@ -2,16 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=09.12.18;
     Time=12:00:00;
     Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    ObsoleteState=Removed;
+    ObsoleteState=Pending;
     ObsoleteReason=Product Groups became first level children of Item Categories.;
     CaptionML=[DEU=Produktgruppe;
                ENU=Product Group];
+    Description=beterna CLI 09.12.2018;
     LookupPageID=Page5731;
   }
   FIELDS
@@ -42,6 +43,9 @@
   {
 
     BEGIN
+    {
+      beterna CLI 09.12.2018 - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung unterdrücken
+    }
     END.
   }
 }

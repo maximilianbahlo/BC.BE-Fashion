@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,OPP12.00;
+    Version List=NAVW113.01,NAVDACH13.01,OPP12.00,FN9.01;
   }
   PROPERTIES
   {
@@ -640,6 +640,7 @@
             GenJnlLine2."Posting Date" := "Posting Date";
             GenJnlLine2."Document Type" := "Document Type";
             GenJnlLine2."Document No." := "Document No.";
+            GenJnlLine2."External Document No." := "External Document No.";  // Fashion
             GenJnlLine2.Description := Description;
             GenJnlLine2."Source Code" := "Source Code";
             GenJnlLine2."Journal Batch Name" := "Journal Batch Name";
@@ -1411,6 +1412,7 @@
       PMT  01.11.08   OPplus Payment
       FA   01.01.17   Fixed Asset
       -----------------------------------------------------
+      Fashion
     }
     END.
   }

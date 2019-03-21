@@ -1,0 +1,79 @@
+﻿OBJECT Codeunit 5138640 Purchase Stat. Entries Mgmt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            RebuildWithSQL();
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE RebuildWithSQL@1000000000();
+    VAR
+      ODBCConnection_L@1000000005 : Automation "{2A75196C-D9EB-4129-B803-931327F72D5C} 2.8:{00000514-0000-0010-8000-00AA006D2EA4}:'Microsoft ActiveX Data Objects 2.8 Library'.Connection";
+      PlanSetup_LT@1000000004 : Record 5138637;
+      ConnectionString_L@1000000003 : Text[100];
+      Text001_L@5079200 : TextConst 'DEU=Berechne Orderstatistik...;ENU=Calculate order statistic...';
+      MSADO_Recordset@5079206 : Automation "{2A75196C-D9EB-4129-B803-931327F72D5C} 2.8:{00000535-0000-0010-8000-00AA006D2EA4}:'Microsoft ActiveX Data Objects 2.8 Library'.Recordset";
+      MSADO_Fields@5079205 : Automation "{2A75196C-D9EB-4129-B803-931327F72D5C} 2.8:{00000564-0000-0010-8000-00AA006D2EA4}:'Microsoft ActiveX Data Objects 2.8 Library'.Fields";
+      MSADO_Field@5079204 : Automation "{2A75196C-D9EB-4129-B803-931327F72D5C} 2.8:{00000569-0000-0010-8000-00AA006D2EA4}:'Microsoft ActiveX Data Objects 2.8 Library'.Field";
+      MSADO_Connection@5079203 : Automation "{2A75196C-D9EB-4129-B803-931327F72D5C} 2.8:{00000514-0000-0010-8000-00AA006D2EA4}:'Microsoft ActiveX Data Objects 2.8 Library'.Connection";
+      Window_L@5079202 : Dialog;
+      ConnectionCreated_L@5079201 : Boolean;
+    BEGIN
+      //### BEDAV ASH 140317...
+
+      EXIT;     //### für Demo deaktiviert, damit generierte Statistikposten nicht gelöscht werden
+
+      Window_L.OPEN(Text001_L);
+
+      PlanSetup_LT.GET();
+
+      //### Abfrage über ODBC-Verbindung
+
+      //### aktuellen Server abfragen:
+      ConnectionString_L := STRSUBSTNO('DRIVER={SQL Server};Server=%1;', PlanSetup_LT."SQL Server");
+      //Server_LT.RESET;
+      //Server_LT.SETRANGE("My Server",TRUE);
+      //Server_LT.FINDFIRST;
+      //ConnectionString_L := STRSUBSTNO('DRIVER={SQL Server};Server=%1;', Server_LT."Server Name");
+
+      //### aktuelle DB abfragen:
+      ConnectionString_L += STRSUBSTNO('Database=%1;', PlanSetup_LT."SQL Database");
+      //Session_LT.RESET;
+      //Session_LT.SETRANGE("My Session", TRUE);
+      //Session_LT.FINDFIRST;
+      //ConnectionString_L += STRSUBSTNO('Database=%1;', Session_LT."Database Name");
+
+      //### User + Passwort:
+      ConnectionString_L += STRSUBSTNO('UID=%1;PWD=%2;', PlanSetup_LT."SQL User", PlanSetup_LT."SQL PW");
+
+      //### ODBC-Verbindung aufbauen:
+      CREATE(ODBCConnection_L, TRUE, TRUE);
+
+      ODBCConnection_L.ConnectionTimeout := 30;
+      ODBCConnection_L.CommandTimeout := 1800;
+      ODBCConnection_L.Open(ConnectionString_L, PlanSetup_LT."SQL User", PlanSetup_LT."SQL PW");
+
+      COMMIT; //### alle Sperren aufheben
+
+      ODBCConnection_L.Execute('EXEC PL_RebuildOrderStatistic');     //### siehe Sportler
+      ODBCConnection_L.Close;
+
+      Window_L.CLOSE;
+      //### ...BEDAV ASH 140317
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

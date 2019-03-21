@@ -1,0 +1,1069 @@
+﻿OBJECT Codeunit 5079261 Order Correction Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KB;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalesHeader_GTT@5079200 : TEMPORARY Record 36;
+      LastCorrectionEntryNo_G@5079201 : Integer;
+
+    PROCEDURE ReleaseDocument@5079234(VAR OrderCorrectionHeader_PT@5079200 : Record 5079261);
+    VAR
+      OrderCorrectionLine_LT@5079201 : Record 5079262;
+      Text001_L@5079202 : TextConst 'DEU=Es gibt nichts freizugeben.;ENU=Nothing to release.';
+    BEGIN
+      WITH OrderCorrectionHeader_PT DO BEGIN
+        IF Status = Status::Released THEN
+          EXIT;
+
+        CASE Type OF
+          Type::Substitute : TESTFIELD("Cancel Reason Code");
+        END;
+
+        OrderCorrectionLine_LT.RESET;
+        OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionHeader_PT."No.");
+        IF NOT OrderCorrectionLine_LT.FINDFIRST THEN
+          ERROR(Text001_L);
+
+        CheckLines(OrderCorrectionHeader_PT);
+
+        Status := Status::Released;
+        MODIFY;
+      END;
+    END;
+
+    PROCEDURE ReopenDocument@5079233(VAR OrderCorrectionHeader_PT@5079200 : Record 5079261);
+    BEGIN
+      WITH OrderCorrectionHeader_PT DO BEGIN
+        IF Status = Status::Open THEN
+          EXIT;
+
+        Status := Status::Open;
+        MODIFY;
+      END;
+    END;
+
+    PROCEDURE GetAllVariantsinCorrectionLine@5079232(VAR OrderCorrectionLine_PT@5079200 : Record 5079262);
+    VAR
+      OrderCorrectionHeader_LT@5079206 : Record 5079261;
+      ItemVariant_LT@5079205 : Record 5401;
+      ItemVariant2_LT@5079204 : Record 5401;
+      OrderCorrectionLine_LT@5079203 : Record 5079262;
+      TempOrderCorrectionLine_LT@5079202 : Record 5079262;
+      Nextcounter_L@5079201 : Integer;
+    BEGIN
+      TempOrderCorrectionLine_LT := OrderCorrectionLine_PT;
+      IF OrderCorrectionLine_PT.DELETE(TRUE) THEN;
+
+      OrderCorrectionHeader_LT.GET(OrderCorrectionLine_PT."Document No.");
+      OrderCorrectionHeader_LT.TESTFIELD(Status,OrderCorrectionHeader_LT.Status::Open);
+
+      OrderCorrectionLine_LT.RESET;
+      OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionLine_PT."Document No.");
+      IF OrderCorrectionLine_LT.FINDLAST THEN
+        Nextcounter_L := OrderCorrectionLine_LT."Line No." + 10000
+      ELSE
+        Nextcounter_L := 10000;
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",TempOrderCorrectionLine_LT."Item No.");
+      IF ItemVariant_LT.FINDSET THEN
+       REPEAT
+         CLEAR(OrderCorrectionLine_LT);
+         OrderCorrectionLine_LT.INIT;
+         OrderCorrectionLine_LT."Document No." := OrderCorrectionHeader_LT."No.";
+         OrderCorrectionLine_LT."Line No." := Nextcounter_L;
+         Nextcounter_L += 10000;
+
+         OrderCorrectionLine_LT.VALIDATE("Item No.",ItemVariant_LT."Item No.");
+         OrderCorrectionLine_LT.VALIDATE("Substitute Item No.",TempOrderCorrectionLine_LT."Substitute Item No.");
+         OrderCorrectionLine_LT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+         //beterna MTH 06.08.18...
+         // in Variant Code - OnValidate() verschoben
+         {
+         OrderCorrectionLine_LT."Substitute Colour" := TempOrderCorrectionLine_LT."Substitute Colour";
+         OrderCorrectionLine_LT."Substitute Size Run" := TempOrderCorrectionLine_LT."Substitute Size Run";
+
+         ItemVariant2_LT.RESET;
+         ItemVariant2_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+         ItemVariant2_LT.SETRANGE("Item No.",TempOrderCorrectionLine_LT."Substitute Item No.");
+         ItemVariant2_LT.SETRANGE("Size Run",TempOrderCorrectionLine_LT."Substitute Size Run");
+         ItemVariant2_LT.SETRANGE(Size,ItemVariant_LT.Size);
+         ItemVariant2_LT.SETRANGE(Colour,TempOrderCorrectionLine_LT.Colour);  // BEDAV USC 06.07.15 korrigiert
+         IF ItemVariant2_LT.FINDFIRST THEN
+           OrderCorrectionLine_LT.VALIDATE("Substitute Size",ItemVariant2_LT.Size);
+         }
+         //...beterna MTH 06.08.18
+         OrderCorrectionLine_LT.INSERT(TRUE);
+       UNTIL ItemVariant_LT.NEXT=0;
+
+      IF OrderCorrectionLine_PT.GET(TempOrderCorrectionLine_LT."Document No.",TempOrderCorrectionLine_LT."Line No.") THEN;
+    END;
+
+    PROCEDURE "---Buffer----"@5079231();
+    BEGIN
+    END;
+
+    PROCEDURE CreateStatisticBuffer@5079230(OrderCorrectionHeader_PT@5079204 : Record 5079261;VAR OrderCorrectionLine_PT@5079203 : Record 5079262;CorrectionDocInfoBuffer_PT@5079202 : Record 5079254;CompressType_P@5079201 : 'Source No.,Source No - Item Variant';ShowForm_P@5079200 : Boolean);
+    VAR
+      SalesHeader_LT@5079213 : Record 36;
+      OrderCorrectionLine_LT@5079212 : Record 5079262;
+      SalesLine_LT@5079211 : Record 37;
+      TransferLine_LT@5079210 : Record 5741;
+      Window_L@5079209 : Dialog;
+      Count1_L@5079208 : Integer;
+      Count2_L@5079207 : Integer;
+      a_L@5079206 : Integer;
+      QuantityToCancel_L@5079205 : Decimal;
+      Text001_L@5079214 : TextConst 'DEU=Zeile #1####### @2@@@@@@@@@@@@@@@@@@@@@@@;ENU=Line #1####### @2@@@@@@@@@@@@@@@@@@@@@@@';
+    BEGIN
+      CorrectionDocInfoBuffer_PT.DELETEALL;
+
+      OrderCorrectionLine_LT.RESET;
+      OrderCorrectionLine_LT.COPYFILTERS(OrderCorrectionLine_PT);
+      OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionHeader_PT."No.");
+      Window_L.OPEN(Text001_L);
+      Count1_L := OrderCorrectionLine_LT.COUNT;
+      Count2_L := Count1_L DIV 100;
+      IF Count2_L = 0 THEN
+        Count2_L := 1;
+      a_L := 0;
+
+      IF OrderCorrectionLine_LT.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          a_L+=1;
+          IF a_L MOD Count2_L = 0 THEN BEGIN
+            Window_L.UPDATE(1,OrderCorrectionLine_LT."Line No.");
+            Window_L.UPDATE(2,ROUND(a_L/Count1_L*9999,1));
+          END;
+
+          IF OrderCorrectionHeader_PT."Process Sales Orders" THEN BEGIN
+            FilterSalesLines(OrderCorrectionHeader_PT,OrderCorrectionLine_LT,SalesLine_LT);
+            IF SalesLine_LT.FINDSET THEN
+              REPEAT
+                IF Decide2CorrectSourceLine(OrderCorrectionHeader_PT.Type,
+                                            DATABASE::"Sales Line",SalesLine_LT."Document Type",
+                                            SalesLine_LT."Document No.",SalesLine_LT."Line No.",
+                                            SalesLine_LT."Outstanding Quantity",
+                                            SalesLine_LT."Shipment Date",
+                                            OrderCorrectionLine_PT."New Shipment Date",
+                                            QuantityToCancel_L)
+                THEN
+                  FillStatisticBuffer(OrderCorrectionLine_LT,CorrectionDocInfoBuffer_PT,CompressType_P,
+                                      DATABASE::"Sales Line",                  //--> Sales Line
+                                      SalesLine_LT."Document Type",
+                                      SalesLine_LT."Document No.",
+                                      0,                                       //--> Customer
+                                      SalesLine_LT."Sell-to Customer No.",
+                                      QuantityToCancel_L);
+             UNTIL SalesLine_LT.NEXT=0;
+           END;
+
+        UNTIL OrderCorrectionLine_LT.NEXT=0;
+      Window_L.CLOSE;
+
+      IF ShowForm_P THEN
+        PAGE.RUN(5079233,CorrectionDocInfoBuffer_PT);
+    END;
+
+    PROCEDURE FillStatisticBuffer@5079229(OrderCorrectionLine_PT@5079208 : Record 5079262;VAR CorrectionDocInfoBuffer_PT@5079207 : Record 5079254;CompressType_P@5079206 : 'Source No.,Source No - Item Variant';DocumentTableNo_P@5079205 : Integer;DocumentType_P@5079204 : Integer;DocumentNo_P@5079203 : Code[20];SourceType_P@5079202 : Integer;SourceNo_P@5079201 : Code[20];OutStandingQty_P@5079200 : Decimal);
+    VAR
+      Customer_LT@5079211 : Record 18;
+      Location_LT@5079210 : Record 14;
+      SalesHeader_LT@5079209 : Record 36;
+      FormatAddress_LC@5079212 : Codeunit 365;
+      Addr_L@5079213 : ARRAY [8] OF Text[50];
+    BEGIN
+      CorrectionDocInfoBuffer_PT.RESET;
+      CorrectionDocInfoBuffer_PT.SETRANGE("Document Table No.",DocumentTableNo_P);
+      CorrectionDocInfoBuffer_PT.SETRANGE("Document Type",DocumentType_P);
+      CorrectionDocInfoBuffer_PT.SETRANGE("Document No.",DocumentNo_P);
+      CorrectionDocInfoBuffer_PT.SETRANGE("Source Type",SourceType_P);
+      CorrectionDocInfoBuffer_PT.SETRANGE("Source No.",SourceNo_P);
+      IF CompressType_P = CompressType_P::"Source No - Item Variant" THEN BEGIN
+        CorrectionDocInfoBuffer_PT.SETRANGE("Item No.",OrderCorrectionLine_PT."Item No.");
+        CorrectionDocInfoBuffer_PT.SETRANGE("Variant Code",OrderCorrectionLine_PT."Variant Code");
+      END;
+      IF CorrectionDocInfoBuffer_PT.FINDSET THEN BEGIN
+        CorrectionDocInfoBuffer_PT."Affected Quantity" += OutStandingQty_P;
+        CorrectionDocInfoBuffer_PT.MODIFY;
+      END ELSE BEGIN
+        CorrectionDocInfoBuffer_PT.INIT;
+        CorrectionDocInfoBuffer_PT."Document Table No." := DocumentTableNo_P;
+        CorrectionDocInfoBuffer_PT."Document Type" := DocumentType_P;
+        CorrectionDocInfoBuffer_PT."Document No." := DocumentNo_P;
+        CorrectionDocInfoBuffer_PT."Source Type" := SourceType_P;
+        CorrectionDocInfoBuffer_PT."Source No." := SourceNo_P;
+        CorrectionDocInfoBuffer_PT."Line Type" := CompressType_P;
+
+        CASE SourceType_P OF
+          0:
+            BEGIN
+              Customer_LT.GET(CorrectionDocInfoBuffer_PT."Source No.");
+              FormatAddress_LC.Customer(Addr_L,Customer_LT);
+            END;
+          1:
+            BEGIN
+              Location_LT.GET(CorrectionDocInfoBuffer_PT."Source No.");
+              LocationAddr(Addr_L,Location_LT);
+            END;
+        END;
+        CorrectionDocInfoBuffer_PT."Source No. Address" := Addr_L[1];
+        CorrectionDocInfoBuffer_PT."Source No. Address 2" := Addr_L[2];
+        CorrectionDocInfoBuffer_PT."Source No. Address 3" := Addr_L[3];
+        CorrectionDocInfoBuffer_PT."Source No. Address 4" := Addr_L[4];
+        CorrectionDocInfoBuffer_PT."Source No. Address 5" := Addr_L[5];
+        CorrectionDocInfoBuffer_PT."Source No. Address 6" := Addr_L[6];
+        CorrectionDocInfoBuffer_PT."Source No. Address 7" := Addr_L[7];
+        CorrectionDocInfoBuffer_PT."Source No. Address 8" := Addr_L[8];
+        CorrectionDocInfoBuffer_PT."Affected Quantity" := OutStandingQty_P;
+
+        IF CompressType_P = CompressType_P::"Source No - Item Variant" THEN BEGIN
+          CorrectionDocInfoBuffer_PT."Item No." := OrderCorrectionLine_PT."Item No.";
+          CorrectionDocInfoBuffer_PT."Variant Code" := OrderCorrectionLine_PT."Variant Code";
+          CorrectionDocInfoBuffer_PT.Colour := OrderCorrectionLine_PT.Colour;
+          CorrectionDocInfoBuffer_PT."Size Run" := OrderCorrectionLine_PT."Size Run";
+          CorrectionDocInfoBuffer_PT.Size := OrderCorrectionLine_PT.Size;
+          CorrectionDocInfoBuffer_PT.Description := OrderCorrectionLine_PT.Description;
+          CorrectionDocInfoBuffer_PT."Description 2" := OrderCorrectionLine_PT."Description 2";
+          CorrectionDocInfoBuffer_PT."Colour Description" := OrderCorrectionLine_PT."Colour Description";
+          CorrectionDocInfoBuffer_PT."Item No. 2" := OrderCorrectionLine_PT."Item No. 2";
+
+          CorrectionDocInfoBuffer_PT."Substitute Item No." := OrderCorrectionLine_PT."Substitute Item No.";
+          CorrectionDocInfoBuffer_PT."Substitute Variant Code" := OrderCorrectionLine_PT."Substitute Variant Code";
+          CorrectionDocInfoBuffer_PT."Substitute Colour" := OrderCorrectionLine_PT."Substitute Colour";
+          CorrectionDocInfoBuffer_PT."Substitute Size Run" := OrderCorrectionLine_PT."Substitute Size Run";
+          CorrectionDocInfoBuffer_PT."Substitute Size" := OrderCorrectionLine_PT."Substitute Size";
+          CorrectionDocInfoBuffer_PT."Substitute Description"  := OrderCorrectionLine_PT."Substitute Item Description";
+          CorrectionDocInfoBuffer_PT."Substitute Description 2" := '';
+          CorrectionDocInfoBuffer_PT."Substitute Colour Description"  := OrderCorrectionLine_PT."Substitute Colour Description";
+          CorrectionDocInfoBuffer_PT."New Shipment Date" := OrderCorrectionLine_PT."New Shipment Date";
+        END;
+        CorrectionDocInfoBuffer_PT.INSERT
+      END;
+
+      CorrectionDocInfoBuffer_PT.RESET;
+    END;
+
+    PROCEDURE ShowDocumentofStatisticBuffer@5079228(VAR OrderCorrectionBuffer_PT@5079200 : Record 5079254);
+    VAR
+      SalesHeader_LT@5079202 : Record 36;
+      TransferHeader_LT@5079201 : Record 5740;
+    BEGIN
+      CASE OrderCorrectionBuffer_PT."Document Table No." OF
+        DATABASE::"Sales Line":
+          BEGIN
+            SalesHeader_LT.RESET;
+            SalesHeader_LT.SETRANGE("Document Type",OrderCorrectionBuffer_PT."Document Type");
+            SalesHeader_LT.SETRANGE("No.",OrderCorrectionBuffer_PT."Document No.");
+            PAGE.RUN(0,SalesHeader_LT);
+          END;
+      END;
+    END;
+
+    PROCEDURE ShowDocumentofCorrEntry@5079227(VAR PostOrderCorrectionEntry_LT@5079200 : Record 5079263);
+    VAR
+      SalesLine_LT@5079202 : Record 37;
+      TransferLine_LT@5079201 : Record 5741;
+    BEGIN
+      CASE PostOrderCorrectionEntry_LT."Source Document Table No." OF
+        DATABASE::"Sales Line":
+          BEGIN
+            SalesLine_LT.RESET;
+            SalesLine_LT.SETRANGE("Document Type",PostOrderCorrectionEntry_LT."Source Document Type");
+            SalesLine_LT.SETRANGE("Document No.",PostOrderCorrectionEntry_LT."Source Document No.");
+            SalesLine_LT.SETRANGE("Line No.",PostOrderCorrectionEntry_LT."Source Document Line No.");
+            PAGE.RUN(0,SalesLine_LT);
+          END;
+      END;
+    END;
+
+    PROCEDURE "---General----"@5079226();
+    BEGIN
+    END;
+
+    PROCEDURE Decide2CorrectSourceLine@5079225(CorrectionType_P@5079208 : 'Substitute,Cancel,New Shipment Date';SourceType_P@5079207 : Integer;DocumentType_P@5079206 : Integer;DocumentNo_P@5079205 : Code[20];DocumentLineNo_P@5079204 : Integer;OutStandingQty_P@5079203 : Decimal;OldShipmentDate_P@5079202 : Date;NewShipmentDate_P@5079201 : Date;VAR QtyToCorrect_P@5079200 : Decimal) CorrectSourceLine_RP : Boolean;
+    VAR
+      WhseShpmtLine_LT@5079210 : Record 7321;
+      SalesLine_LT@5079209 : Record 37;
+    BEGIN
+      CorrectSourceLine_RP := FALSE;
+      QtyToCorrect_P := 0;
+
+      IF OutStandingQty_P = 0 THEN
+        EXIT;
+
+      CASE CorrectionType_P OF
+        CorrectionType_P::"New Shipment Date":
+          BEGIN
+            IF OldShipmentDate_P = NewShipmentDate_P THEN
+              EXIT;
+          END;
+      END;
+
+      WhseShpmtLine_LT.RESET;
+      WhseShpmtLine_LT.SETCURRENTKEY("Source No.","Source Line No.","Source Subtype","Source Type");
+      WhseShpmtLine_LT.SETRANGE("Source Type",SourceType_P);  // BEDAV USC 01.09.14 korrigiert
+      WhseShpmtLine_LT.SETRANGE("Source Subtype",DocumentType_P);
+      WhseShpmtLine_LT.SETRANGE("Source No.",DocumentNo_P);
+      WhseShpmtLine_LT.SETRANGE("Source Line No.",DocumentLineNo_P);
+
+      WhseShpmtLine_LT.CALCSUMS("Qty. Outstanding (Base)");
+      QtyToCorrect_P := OutStandingQty_P - WhseShpmtLine_LT."Qty. Outstanding (Base)";
+
+      IF SourceType_P = DATABASE::"Sales Line" THEN BEGIN
+          SalesLine_LT.GET(DocumentType_P,DocumentNo_P,DocumentLineNo_P);
+          CheckAssocPurchOrder(SalesLine_LT,QtyToCorrect_P);
+      END;
+
+      IF QtyToCorrect_P = 0 THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckAssocPurchOrder@5079224(SalesLine_PT@5079201 : Record 37;VAR QtytoCancel_P@5079200 : Decimal);
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Sie können %1 nicht ändern, da die Auftragszeile zur Bestellung %2, Zeile %3 gehört.;ENU=You cannot change %1 because the order line is associated with purchase order %2 line %3.';
+    BEGIN
+      IF (SalesLine_PT."Purch. Order Line No."       <> 0 ) OR
+       (SalesLine_PT."Special Order Purch. Line No." <> 0 ) THEN
+        QtytoCancel_P := 0;
+    END;
+
+    PROCEDURE GetNewLineNo@5079223(DocumentTableNo_P@5079203 : Integer;DocumentType_P@5079202 : Integer;DocumentNo_P@5079201 : Code[20];DocumentLineNo_P@5079200 : Integer) : Integer;
+    VAR
+      Text001_L@1117300006 : TextConst 'DEU=Zeilennr. konnte nicht ermittelt werden.;ENU=Line No. ist not known.';
+      SalesLine_LT@5079205 : Record 37;
+      TransferLine_LT@5079204 : Record 5741;
+      PurchaseLine_LT@5079206 : Record 39;
+    BEGIN
+      CASE DocumentTableNo_P OF
+        DATABASE::"Sales Line":
+          BEGIN
+            SalesLine_LT.RESET;
+            SalesLine_LT.SETRANGE("Document Type",DocumentType_P);
+            SalesLine_LT.SETRANGE("Document No.",DocumentNo_P);
+            SalesLine_LT.SETFILTER("Line No.",'>%1',DocumentLineNo_P);
+            IF SalesLine_LT.FINDFIRST THEN  // beterna USC 03.07.17 FINDFIRST anstatt FINDSET (#948)
+              EXIT(DocumentLineNo_P + ROUND((SalesLine_LT."Line No." - DocumentLineNo_P) / 2,1))
+            ELSE
+              EXIT(DocumentLineNo_P + 10000);
+          END;
+        // beterna USC 03.07.17 CASE Purchase Line ergänzt (#948)...
+        DATABASE::"Purchase Line":
+          BEGIN
+            PurchaseLine_LT.RESET;
+            PurchaseLine_LT.SETRANGE("Document Type",DocumentType_P);
+            PurchaseLine_LT.SETRANGE("Document No.",DocumentNo_P);
+            PurchaseLine_LT.SETFILTER("Line No.",'>%1',DocumentLineNo_P);
+            IF PurchaseLine_LT.FINDFIRST THEN
+              EXIT(DocumentLineNo_P + ROUND((PurchaseLine_LT."Line No." - DocumentLineNo_P) / 2,1))
+            ELSE
+              EXIT(DocumentLineNo_P + 10000);
+          END;
+        // ...beterna USC 03.07.17
+        ELSE
+          ERROR(Text001_L);
+      END;
+    END;
+
+    PROCEDURE FilterSalesLines@5079222(OrderCorrectionHeader_PT@5079202 : Record 5079261;OrderCorrectionLine_PT@5079201 : Record 5079262;VAR SalesLine_PT@5079200 : Record 37);
+    BEGIN
+      SalesLine_PT.RESET;
+      SalesLine_PT.SETCURRENTKEY("No.","Variant Code");
+      SalesLine_PT.SETRANGE("Document Type",SalesLine_PT."Document Type"::Order);
+      SalesLine_PT.SETRANGE(Type,SalesLine_PT.Type::Item);
+      SalesLine_PT.SETRANGE("No.",OrderCorrectionLine_PT."Item No.");
+      SalesLine_PT.SETRANGE("Variant Code",OrderCorrectionLine_PT."Variant Code");
+      SalesLine_PT.SETFILTER("Outstanding Quantity",'>%1',0);
+
+      SalesLine_PT.SETRANGE("Lot Code",'');
+      SalesLine_PT.SETFILTER("Order Type (variable)",OrderCorrectionHeader_PT."Order Type (variable)");
+      SalesLine_PT.SETFILTER("Sell-to Customer No.",OrderCorrectionHeader_PT."Customer Filter");
+      SalesLine_PT.SETFILTER("Shipment Date",OrderCorrectionHeader_PT."Shipment Date Filter");
+      SalesLine_PT.SETFILTER("Order Season",OrderCorrectionHeader_PT."Order Season");
+      SalesLine_PT.SETFILTER("Agent No.",OrderCorrectionHeader_PT."Agent Filter");
+      SalesLine_PT.SETFILTER("Location Code",OrderCorrectionHeader_PT."Location Filter");
+
+      IF (OrderCorrectionHeader_PT."From Order No." <> '') AND (OrderCorrectionHeader_PT."To Order No." = '') THEN
+        SalesLine_PT.SETFILTER("Document No.",'%1..',OrderCorrectionHeader_PT."From Order No.");
+
+      IF (OrderCorrectionHeader_PT."From Order No." = '') AND (OrderCorrectionHeader_PT."To Order No." <> '') THEN
+        SalesLine_PT.SETFILTER("Document No.",'..%1',OrderCorrectionHeader_PT."To Order No.");
+
+      IF (OrderCorrectionHeader_PT."From Order No." <>'') AND (OrderCorrectionHeader_PT."To Order No." <>'') THEN
+        SalesLine_PT.SETRANGE("Document No.",OrderCorrectionHeader_PT."From Order No.",OrderCorrectionHeader_PT."To Order No.");
+    END;
+
+    PROCEDURE PostDocument@5079221(OrderCorrectionHeader_PT@5079201 : Record 5079261;AskQuestion_P@5079200 : Boolean);
+    VAR
+      SalesHeader_LT@5079202 : Record 36;
+      OrderCorrectionLine_LT@5079214 : Record 5079262;
+      FashionSetup_LT@5079213 : Record 5079200;
+      PostOrderCorrectionHeader_LT@5079212 : Record 5079308;
+      PostOrderCorrectionLine_LT@5079211 : Record 5079309;
+      CorrectionEntry_LT@5079210 : Record 5079263;
+      NoSeriesMgmt_LC@5079209 : Codeunit 396;
+      Window_L@5079208 : Dialog;
+      Count1@5079207 : Integer;
+      Count2@5079206 : Integer;
+      a@5079205 : Integer;
+      QuestionText_L@5079204 : Text[250];
+      EntriesExisting_L@5079203 : Boolean;
+      Text001_L@5079217 : TextConst 'DEU=Wollen Sie den Korrekturbeleg %1 buchen?;ENU=Post Correction Document %1?';
+      Text002_L@5079216 : TextConst 'DEU=Beleg #3########  #1######## @2@@@@@@@@@@@@@@@@@@;ENU=Document #3########  #1######## @2@@@@@@@@@@@@@@@@@@';
+      Text003_L@5079215 : TextConst 'DEU=Beleg %1 buchen & drucken. Fortfahren?;ENU=Post & print document %1. Continue?';
+    BEGIN
+      IF AskQuestion_P THEN BEGIN
+        {
+        IF Print_P THEN
+          QuestionText_L := Text003_L
+        ELSE
+        }
+          QuestionText_L := STRSUBSTNO(Text001_L,OrderCorrectionHeader_PT."No.");
+        IF NOT CONFIRM(QuestionText_L,FALSE) THEN
+          EXIT;
+      END;
+      OrderCorrectionHeader_PT.TESTFIELD(Status,OrderCorrectionHeader_PT.Status::Released);
+      IF OrderCorrectionHeader_PT.Type IN [OrderCorrectionHeader_PT.Type::Substitute,OrderCorrectionHeader_PT.Type::Cancel] THEN
+        OrderCorrectionHeader_PT.TESTFIELD("Cancel Reason Code");
+
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Posted Sales Order Corrections");
+
+      CorrectionEntry_LT.RESET;
+      CorrectionEntry_LT.LOCKTABLE;
+      IF CorrectionEntry_LT.FINDLAST THEN
+        LastCorrectionEntryNo_G := CorrectionEntry_LT."Entry No." + 1
+      ELSE
+        LastCorrectionEntryNo_G := 1;
+
+      // Geb. Korrekturbelegkopf erstellen
+      CLEAR(PostOrderCorrectionHeader_LT);
+      PostOrderCorrectionHeader_LT.INIT;
+      PostOrderCorrectionHeader_LT.TRANSFERFIELDS(OrderCorrectionHeader_PT);
+      PostOrderCorrectionHeader_LT."No. Series" := FashionSetup_LT."Posted Sales Order Corrections";
+      PostOrderCorrectionHeader_LT."No." := NoSeriesMgmt_LC.GetNextNo(FashionSetup_LT."Posted Sales Order Corrections",WORKDATE,TRUE);
+      PostOrderCorrectionHeader_LT."Posting Date" := WORKDATE;
+      PostOrderCorrectionHeader_LT."Correction Document No." := OrderCorrectionHeader_PT."No.";
+      PostOrderCorrectionHeader_LT.INSERT(TRUE);
+
+      CorrTextCopyToPst(OrderCorrectionHeader_PT,PostOrderCorrectionHeader_LT);
+
+      OrderCorrectionHeader_PT."Posted Corr. Document No." := PostOrderCorrectionHeader_LT."No.";
+
+      SalesHeader_GTT.DELETEALL;
+
+      // Korrekturbelegzeile buchen
+      OrderCorrectionLine_LT.RESET;
+      OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionHeader_PT."No.");
+      Window_L.OPEN(Text002_L);
+      Count1 := OrderCorrectionLine_LT.COUNT;
+      Count2 := Count1 DIV 100;
+      IF Count2 = 0 THEN
+        Count2 := 1;
+      a := 0;
+      Window_L.UPDATE(3,OrderCorrectionHeader_PT."No.");
+      IF OrderCorrectionLine_LT.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          a += 1;
+          IF a MOD Count2 = 0 THEN BEGIN
+            Window_L.UPDATE(1,OrderCorrectionLine_LT."Line No.");
+            Window_L.UPDATE(2,ROUND(a/Count1*9999,1));
+          END;
+          EntriesExisting_L := FALSE;
+
+          // Verkaufszeilen korrigieren
+          CorrectSalesLines(OrderCorrectionHeader_PT,OrderCorrectionLine_LT,FALSE,EntriesExisting_L);
+
+          // Geb. Korrekturbelegzeile erstellen
+          PostOrderCorrectionLine_LT.INIT;
+          PostOrderCorrectionLine_LT.TRANSFERFIELDS(OrderCorrectionLine_LT);
+          PostOrderCorrectionLine_LT."Document No." := PostOrderCorrectionHeader_LT."No.";
+          PostOrderCorrectionLine_LT."Posting Date" := PostOrderCorrectionHeader_LT."Posting Date";
+          PostOrderCorrectionLine_LT."Entries Existing" := EntriesExisting_L;
+          PostOrderCorrectionLine_LT.INSERT;
+
+        UNTIL OrderCorrectionLine_LT.NEXT=0;
+      Window_L.CLOSE;
+
+      // Globale Offene Belege wieder freigeben
+      // Achtung: Muss global sein und nicht in den Unterfunktionen, da in einem Korrekturbeleg der gleiche betroffene Beleg enthalten sein
+      //          sein kann. Wenn dieser über IC als VK-/ EK-Beleg in einen anderen Mandanten übertragen wird und mehrfach freigegegeben
+      //          wird, werden jeweils Eingangstransaktionen versendet, welche doppelt jedoch nicht verarbeitet werden können!!!
+      ReleaseGlobalOpenDocuments;
+
+      // Korrekturbeleg löschen
+      OrderCorrectionHeader_PT.DELETE(TRUE);
+
+      {
+      IF Print_P THEN BEGIN
+        PostOrderCorrectionHeader_LT.SETRECFILTER;
+        PrintCorrectionDocument(PostOrderCorrectionHeader_LT,FALSE,TRUE);
+      END;
+      }
+    END;
+
+    PROCEDURE CorrectSalesLines@5079220(OrderCorrectionHeader_PT@5079203 : Record 5079261;OrderCorrectionLine_PT@5079202 : Record 5079262;ShowWindow_P@5079201 : Boolean;VAR EntriesExisting_P@5079200 : Boolean);
+    VAR
+      SalesHeader_LT@5079215 : Record 36;
+      SalesLine_LT@5079214 : Record 37;
+      NewSalesLine_LT@5079213 : Record 37;
+      OldSalesLine_LT@5079212 : Record 37;
+      SourceItem_LT@5079211 : Record 27;
+      NewItem_LT@5079210 : Record 27;
+      ReleaseSalesDocument_LC@5079209 : Codeunit 414;
+      Window_L@5079208 : Dialog;
+      Count1@5079207 : Integer;
+      Count2@5079206 : Integer;
+      a@5079205 : Integer;
+      QuantityToCancel_L@5079204 : Decimal;
+      Text001_L@5079217 : TextConst 'DEU=Korrektur Verkaufszeilen #1######## @2@@@@@@@@@@@@@@@@@@;ENU=Correction Sales Lines #1######## @2@@@@@@@@@@@@@@@@@@';
+      Text002_L@5079216 : TextConst 'DEU=VK-Belege freigeben...;ENU=Release Sales Documents ...';
+    BEGIN
+      IF NOT OrderCorrectionHeader_PT."Process Sales Orders" THEN
+        EXIT;
+
+      FilterSalesLines(OrderCorrectionHeader_PT,OrderCorrectionLine_PT,SalesLine_LT);
+      IF ShowWindow_P THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Count1 := SalesLine_LT.COUNT;
+        Count2 := Count1 DIV 100;
+        IF Count2 = 0 THEN
+          Count2 := 1;
+        a := 0;
+      END;
+
+      IF SalesLine_LT.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          IF ShowWindow_P THEN BEGIN
+            a+=1;
+            IF a MOD Count2 = 0 THEN BEGIN
+              Window_L.UPDATE(1,SalesLine_LT."Document No.");
+              Window_L.UPDATE(2,ROUND(a/Count1*9999,1));
+            END;
+          END;
+          // Ursprungsartikel Prüfung ob Standardartikel
+          SourceItem_LT.GET(OrderCorrectionLine_PT."Item No.");
+          IF SourceItem_LT."Ident Numbers Type" <> SourceItem_LT."Ident Numbers Type"::Default THEN
+            OrderCorrectionLine_PT.TESTFIELD("Variant Code");
+
+          IF Decide2CorrectSourceLine(OrderCorrectionHeader_PT.Type,
+                                      DATABASE::"Sales Line",SalesLine_LT."Document Type",
+                                      SalesLine_LT."Document No.",SalesLine_LT."Line No.",
+                                      SalesLine_LT."Outstanding Quantity",
+                                      SalesLine_LT."Shipment Date",
+                                      OrderCorrectionLine_PT."New Shipment Date",
+                                      QuantityToCancel_L) THEN BEGIN
+
+            OldSalesLine_LT := SalesLine_LT;
+
+            // VK-Auftrag Status zurücksetzen
+            IF NOT SalesHeader_GTT.GET(SalesLine_LT."Document Type",SalesLine_LT."Document No.") THEN BEGIN
+              SalesHeader_LT.GET(SalesLine_LT."Document Type",SalesLine_LT."Document No.");
+              IF SalesHeader_LT.Status <> SalesHeader_LT.Status::Open THEN BEGIN
+                ReleaseSalesDocument_LC.PerformManualReopen(SalesHeader_LT);
+                SalesHeader_GTT := SalesHeader_LT;
+                SalesHeader_GTT.INSERT;
+
+                SalesLine_LT.GET(SalesLine_LT."Document Type",SalesLine_LT."Document No.",SalesLine_LT."Line No.");
+              END;
+            END;
+
+            CASE OrderCorrectionLine_PT.Type OF
+              OrderCorrectionLine_PT.Type::Substitute,
+              OrderCorrectionLine_PT.Type::Cancel:
+                BEGIN
+                  SalesLine_LT.VALIDATE("Canceled Quantity",SalesLine_LT."Canceled Quantity" + QuantityToCancel_L);
+                  SalesLine_LT.VALIDATE("Cancel Reason Code",OrderCorrectionHeader_PT."Cancel Reason Code");
+
+                  IF OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute THEN BEGIN
+                    // Ursprungsartikel Prüfung ob Standardartikel
+                    NewItem_LT.GET(OrderCorrectionLine_PT."Substitute Item No.");
+                    IF NewItem_LT."Ident Numbers Type" <> NewItem_LT."Ident Numbers Type"::Default THEN
+                      OrderCorrectionLine_PT.TESTFIELD("Substitute Variant Code");
+
+                    CLEAR(NewSalesLine_LT);
+                    NewSalesLine_LT.INIT;
+                    NewSalesLine_LT."Document Type" := SalesLine_LT."Document Type";
+                    NewSalesLine_LT."Document No." := SalesLine_LT."Document No.";
+                    NewSalesLine_LT."Line No." := GetNewLineNo(DATABASE::"Sales Line",SalesLine_LT."Document Type",
+                                                               SalesLine_LT."Document No.",SalesLine_LT."Line No.");
+                    NewSalesLine_LT.VALIDATE(Type,SalesLine_LT.Type);
+                    NewSalesLine_LT.VALIDATE("No.",OrderCorrectionLine_PT."Substitute Item No.");
+                    NewSalesLine_LT.VALIDATE("Variant Code",OrderCorrectionLine_PT."Substitute Variant Code");
+                    NewSalesLine_LT.VALIDATE("Location Code",NewSalesLine_LT."Location Code");
+                    NewSalesLine_LT.VALIDATE(Quantity,QuantityToCancel_L);
+                    IF OrderCorrectionHeader_PT."By Substitute Save Price/Disc" THEN BEGIN //BEDAV SF 22.02.16
+                      NewSalesLine_LT.VALIDATE("Unit Price",SalesLine_LT."Unit Price");
+                      NewSalesLine_LT.VALIDATE("Line Discount %",SalesLine_LT."Line Discount %");
+                    END;//BEDAV SF 22.02.16
+                    NewSalesLine_LT.INSERT(TRUE);
+                    CorrTextCopyToSalesItem(OrderCorrectionLine_PT,SalesLine_LT);
+                    CorrTextCopyToSalesSubs(OrderCorrectionLine_PT,NewSalesLine_LT);
+                  END;
+                END;
+              OrderCorrectionLine_PT.Type::"New Shipment Date":
+                BEGIN
+                  UpdateShipmentDateWhseShip(OrderCorrectionLine_PT,DATABASE::"Sales Line",SalesLine_LT."Document Type",
+                                             SalesLine_LT."Document No.",SalesLine_LT."Line No.");
+                  SalesLine_LT.VALIDATE("Shipment Date",OrderCorrectionLine_PT."New Shipment Date");
+                END;
+              OrderCorrectionLine_PT.Type::"Order Text" : CorrTextCopyToSalesItem(OrderCorrectionLine_PT,SalesLine_LT);
+            END;
+
+            IF SalesLine_LT."Unit Price" <> OldSalesLine_LT."Unit Price" THEN
+              SalesLine_LT.VALIDATE("Unit Price",OldSalesLine_LT."Unit Price");
+            IF SalesLine_LT."Line Discount %" <> OldSalesLine_LT."Line Discount %" THEN
+            SalesLine_LT.VALIDATE("Line Discount %",SalesLine_LT."Line Discount %");
+            SalesLine_LT.MODIFY;
+
+            EntriesExisting_P := TRUE;
+
+            // Korrekturposten schreiben
+            CreateCorrectionEntry(OrderCorrectionLine_PT,OrderCorrectionHeader_PT."Posted Corr. Document No.",
+                                  DATABASE::"Sales Line",SalesLine_LT."Document Type",SalesLine_LT."Document No.",
+                                  SalesLine_LT."Line No.",
+                                  NewSalesLine_LT."Line No.",
+                                  0,SalesLine_LT."Sell-to Customer No.",
+                                  OldSalesLine_LT.Quantity,SalesLine_LT."Canceled Quantity" - OldSalesLine_LT."Canceled Quantity",
+                                  SalesLine_LT."Shipment Date");
+          END;
+        UNTIL SalesLine_LT.NEXT=0;
+
+      IF ShowWindow_P THEN
+        Window_L.CLOSE;
+    END;
+
+    PROCEDURE CreateCorrectionEntry@5079219(OrderCorrectionLine_PT@5079211 : Record 5079262;PostedDocumentNo_P@5079210 : Code[20];DocumentTableNo_P@5079209 : Integer;DocumentType_P@5079208 : Option;DocumentNo_P@5079207 : Code[20];DocumentLineNo_P@5079206 : Integer;NewDocumentLineNo_P@5079205 : Integer;SourceType_P@5079204 : 'Customer,Locaton';SourceNo_P@5079203 : Code[20];Qty_P@5079202 : Decimal;CanceldeQty_P@5079201 : Decimal;OldShipmentDate_P@5079200 : Date);
+    VAR
+      PostOrderCorrectionEntry_LT@5079216 : Record 5079263;
+      Customer_LT@5079215 : Record 18;
+      Location_LT@5079214 : Record 14;
+      SalesHeader_LT@5079213 : Record 36;
+      TransferHeader_LT@5079212 : Record 5740;
+    BEGIN
+      CLEAR(PostOrderCorrectionEntry_LT);
+      PostOrderCorrectionEntry_LT.INIT;
+      PostOrderCorrectionEntry_LT."Entry No." := LastCorrectionEntryNo_G;
+      LastCorrectionEntryNo_G += 1;
+
+      PostOrderCorrectionEntry_LT."Posting Date" := OrderCorrectionLine_PT."Posting Date";
+      PostOrderCorrectionEntry_LT.Type := OrderCorrectionLine_PT.Type;
+      PostOrderCorrectionEntry_LT."Item No." := OrderCorrectionLine_PT."Item No.";
+      PostOrderCorrectionEntry_LT.Colour := OrderCorrectionLine_PT.Colour;
+      PostOrderCorrectionEntry_LT."Size Run" := OrderCorrectionLine_PT."Size Run";
+      PostOrderCorrectionEntry_LT.Size := OrderCorrectionLine_PT.Size;
+      PostOrderCorrectionEntry_LT."Variant Code" := OrderCorrectionLine_PT."Variant Code";
+      PostOrderCorrectionEntry_LT.Description := OrderCorrectionLine_PT.Description;
+      PostOrderCorrectionEntry_LT."Description 2" := OrderCorrectionLine_PT."Description 2";
+      PostOrderCorrectionEntry_LT."Substitute Item No." := OrderCorrectionLine_PT."Substitute Item No.";
+      PostOrderCorrectionEntry_LT."Substitute Item No. 2" := OrderCorrectionLine_PT."Substitute Item No. 2";
+      PostOrderCorrectionEntry_LT."Substitute Colour" := OrderCorrectionLine_PT."Substitute Colour";
+      PostOrderCorrectionEntry_LT."Substitute Size Run" := OrderCorrectionLine_PT."Substitute Size Run";
+      PostOrderCorrectionEntry_LT."Substitute Size" := OrderCorrectionLine_PT."Substitute Size";
+      PostOrderCorrectionEntry_LT."Substitute Variant Code" := OrderCorrectionLine_PT."Substitute Variant Code";
+      PostOrderCorrectionEntry_LT."Substitute Item Description" := OrderCorrectionLine_PT."Substitute Item Description";
+      PostOrderCorrectionEntry_LT."Posted Corr. Document No." := PostedDocumentNo_P;
+      PostOrderCorrectionEntry_LT."Posted Corr. Document Line No." := OrderCorrectionLine_PT."Line No.";
+      PostOrderCorrectionEntry_LT."Source Document Table No." := DocumentTableNo_P;
+      PostOrderCorrectionEntry_LT."Source Document Type" := DocumentType_P;
+      PostOrderCorrectionEntry_LT."Source Document No." := DocumentNo_P;
+      PostOrderCorrectionEntry_LT."Source Document Line No." := DocumentLineNo_P;
+      PostOrderCorrectionEntry_LT."Source Document Sub. Line No." := NewDocumentLineNo_P;
+      PostOrderCorrectionEntry_LT."Source Type" := SourceType_P;
+      PostOrderCorrectionEntry_LT."Source No." := SourceNo_P;
+
+      CASE PostOrderCorrectionEntry_LT."Source Document Type" OF
+        PostOrderCorrectionEntry_LT."Source Document Type"::Order:
+          IF SalesHeader_LT.GET(DocumentType_P,DocumentNo_P) THEN BEGIN
+            PostOrderCorrectionEntry_LT."Agent No." := SalesHeader_LT."Agent No.";
+            PostOrderCorrectionEntry_LT."Customer Country" := SalesHeader_LT."Sell-to Country/Region Code";
+          END;
+      END;
+
+      CASE PostOrderCorrectionEntry_LT."Source Type" OF
+        PostOrderCorrectionEntry_LT."Source Type"::Customer:
+          BEGIN
+            IF Customer_LT.GET(PostOrderCorrectionEntry_LT."Source No.") THEN
+              PostOrderCorrectionEntry_LT."Source No. Name" := Customer_LT.Name;
+          END;
+        PostOrderCorrectionEntry_LT."Source Type"::Location:
+          BEGIN
+            IF Location_LT.GET(PostOrderCorrectionEntry_LT."Source No.") THEN
+              PostOrderCorrectionEntry_LT."Source No. Name" := Location_LT.Name;
+          END;
+
+      END;
+      PostOrderCorrectionEntry_LT.Quantity := Qty_P;
+      PostOrderCorrectionEntry_LT."Source Doc. Quantity Canceled" := CanceldeQty_P;
+      PostOrderCorrectionEntry_LT."Shipment Date" := OldShipmentDate_P;
+      PostOrderCorrectionEntry_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE UpdateShipmentDateWhseShip@5079218(OrderCorrectionLine_PT@5079204 : Record 5079262;DocumentTableNo_P@5079203 : Integer;DocumentType_P@5079202 : Integer;DocumentNo_P@5079201 : Code[20];DocumentLineNo_P@5079200 : Integer);
+    VAR
+      WarehouseShipmentLine_LT@5079207 : Record 7321;
+      WarehouseShipmentHeader_LT@5079206 : Record 7320;
+      UpdateLine_L@5079205 : Boolean;
+    BEGIN
+      WarehouseShipmentLine_LT.SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
+      WarehouseShipmentLine_LT.SETRANGE("Source Type",DocumentTableNo_P);
+      WarehouseShipmentLine_LT.SETRANGE("Source Subtype",DocumentType_P);
+      WarehouseShipmentLine_LT.SETRANGE("Source No.",DocumentNo_P);
+      WarehouseShipmentLine_LT.SETRANGE("Source Line No.",DocumentLineNo_P);
+      IF WarehouseShipmentLine_LT.FINDSET THEN
+        REPEAT
+          UpdateLine_L := WarehouseShipmentLine_LT."Shipment Date" <> OrderCorrectionLine_PT."New Shipment Date";
+          IF UpdateLine_L THEN BEGIN
+            WarehouseShipmentLine_LT."Shipment Date" := OrderCorrectionLine_PT."New Shipment Date";
+            WarehouseShipmentLine_LT.MODIFY;
+          END;
+        UNTIL WarehouseShipmentLine_LT.NEXT=0;
+    END;
+
+    PROCEDURE CheckLines@5079217(OrderCorrectionHeader_PT@5079200 : Record 5079261);
+    VAR
+      OrderCorrectionLine_LT@5079201 : Record 5079262;
+    BEGIN
+      OrderCorrectionLine_LT.RESET;
+      OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionHeader_PT."No.");
+      IF OrderCorrectionLine_LT.FINDSET THEN
+        REPEAT
+          OrderCorrectionLine_LT.TESTFIELD("Item No.");
+          OrderCorrectionLine_LT.TESTFIELD(Colour);
+          OrderCorrectionLine_LT.TESTFIELD("Size Run");
+          OrderCorrectionLine_LT.TESTFIELD(Size);
+          OrderCorrectionLine_LT.TESTFIELD("Variant Code");
+
+          CASE OrderCorrectionHeader_PT.Type OF
+            OrderCorrectionHeader_PT.Type::Substitute:
+              BEGIN
+                OrderCorrectionLine_LT.TESTFIELD("Substitute Item No.");
+                OrderCorrectionLine_LT.TESTFIELD("Substitute Colour");
+                OrderCorrectionLine_LT.TESTFIELD("Substitute Size Run");
+                OrderCorrectionLine_LT.TESTFIELD("Substitute Size");
+                OrderCorrectionLine_LT.TESTFIELD("Substitute Variant Code");
+              END;
+            OrderCorrectionHeader_PT.Type::"New Shipment Date":
+              BEGIN
+                OrderCorrectionLine_LT.TESTFIELD("New Shipment Date");
+              END;
+          END;
+        UNTIL OrderCorrectionLine_LT.NEXT=0;
+    END;
+
+    PROCEDURE CheckDoubleLines@5079216(OrderCorrectionLine_PT@5079200 : Record 5079262);
+    VAR
+      OrderCorrectionLine_LT@5079201 : Record 5079262;
+      Text001_L@5079202 : TextConst 'DEU=Es gibt bereits eine Zeile für diese Artikel (%1) Variante (%2).;ENU=Line existing with same Item (%1) Variant (%2).';
+    BEGIN
+      OrderCorrectionLine_LT.RESET;
+      OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionLine_PT."Document No.");
+      OrderCorrectionLine_LT.SETFILTER("Line No.",'<>%1',OrderCorrectionLine_PT."Line No.");
+      OrderCorrectionLine_LT.SETRANGE("Item No.",OrderCorrectionLine_PT."Item No.");
+      OrderCorrectionLine_LT.SETRANGE("Variant Code",OrderCorrectionLine_PT."Variant Code");
+      IF NOT OrderCorrectionLine_LT.ISEMPTY THEN
+        ERROR(Text001_L,OrderCorrectionLine_PT."Item No.",OrderCorrectionLine_PT."Variant Code");
+    END;
+
+    PROCEDURE ReleaseGlobalOpenDocuments@5079215();
+    VAR
+      SalesHeader_LT@5079203 : Record 36;
+      TransferHeader_LT@5079202 : Record 5740;
+      ReleaseSalesDocument_LC@5079201 : Codeunit 414;
+      ReleaseTransferDocument_LC@5079200 : Codeunit 5708;
+    BEGIN
+      SalesHeader_GTT.RESET;
+      IF SalesHeader_GTT.FINDSET THEN REPEAT
+        SalesHeader_LT.GET(SalesHeader_GTT."Document Type",SalesHeader_GTT."No.");
+        ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);  // Offene Auftragsköpfe wieder freigeben
+      UNTIL SalesHeader_GTT.NEXT=0;
+    END;
+
+    PROCEDURE LocationAddr@5079214(VAR AddrArray@5079201 : ARRAY [8] OF Text[50];VAR Location_PT@5079200 : Record 14);
+    VAR
+      FormatAddress_LC@5079202 : Codeunit 365;
+    BEGIN
+      WITH Location_PT DO
+        FormatAddress_LC.FormatAddr(AddrArray,Name,"Name 2",Contact,Address,"Address 2",City,"Post Code",County,"Country/Region Code");
+    END;
+
+    PROCEDURE "---OrderText---"@5079213();
+    BEGIN
+    END;
+
+    PROCEDURE CorrLineTextExistItem@5079212(OrderCorrectionLine_PT@5079200 : Record 5079262) : Boolean;
+    VAR
+      SalesCommentLine_LT@5079201 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079261');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",OrderCorrectionLine_PT."Line No.");
+      EXIT(NOT SalesCommentLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE CorrLineTextShowItem@5079211(OrderCorrectionLine_PT@5079200 : Record 5079262);
+    VAR
+      SalesCommentLine_LT@5079201 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.FILTERGROUP(10);
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079261');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",OrderCorrectionLine_PT."Line No.");
+      SalesCommentLine_LT.FILTERGROUP(0);
+      PAGE.RUN(67,SalesCommentLine_LT);
+    END;
+
+    PROCEDURE CorrLineTextExistSubst@5079210(OrderCorrectionLine_PT@5079201 : Record 5079262) : Boolean;
+    VAR
+      SalesCommentLine_LT@5079200 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079262');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",OrderCorrectionLine_PT."Line No.");
+      EXIT(NOT SalesCommentLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE CorrLineTextShowSubst@5079209(OrderCorrectionLine_PT@5079200 : Record 5079262);
+    VAR
+      SalesCommentLine_LT@5079201 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.FILTERGROUP(10);
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079262');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",OrderCorrectionLine_PT."Line No.");
+      SalesCommentLine_LT.FILTERGROUP(0);
+      PAGE.RUN(67,SalesCommentLine_LT);
+    END;
+
+    PROCEDURE CorrLineTextDelete@5079208(OrderCorrectionLine_PT@5079200 : Record 5079262);
+    VAR
+      SalesCommentLine_LT@5079201 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079261','5079262');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",OrderCorrectionLine_PT."Line No.");
+      IF NOT SalesCommentLine_LT.ISEMPTY THEN
+        SalesCommentLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE PstCorrLineTextShowItem@5079207(PostOrderCorrectionLine_PT@5079200 : Record 5079309);
+    VAR
+      SalesCommentLine_LT@5079201 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.FILTERGROUP(10);
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079308');
+      SalesCommentLine_LT.SETRANGE("No.",PostOrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",PostOrderCorrectionLine_PT."Line No.");
+      SalesCommentLine_LT.FILTERGROUP(0);
+      PAGE.RUN(0,SalesCommentLine_LT);
+    END;
+
+    PROCEDURE PstCorrLineTextShowSubs@5079206(PostOrderCorrectionLine_PT@5079200 : Record 5079309);
+    VAR
+      SalesCommentLine_LT@5079201 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.FILTERGROUP(10);
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079309');
+      SalesCommentLine_LT.SETRANGE("No.",PostOrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",PostOrderCorrectionLine_PT."Line No.");
+      SalesCommentLine_LT.FILTERGROUP(0);
+      PAGE.RUN(0,SalesCommentLine_LT);
+    END;
+
+    PROCEDURE PstCorrLineTextDelete@5079205(PostOrderCorrectionLine_PT@5079200 : Record 5079309);
+    VAR
+      SalesCommentLine_LT@5079201 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079308','5079309');
+      SalesCommentLine_LT.SETRANGE("No.",PostOrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",PostOrderCorrectionLine_PT."Line No.");
+      IF NOT SalesCommentLine_LT.ISEMPTY THEN
+        SalesCommentLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE CorrTextCopyToPst@5079204(OrderCorrectionHeader_PT@5079201 : Record 5079261;PostOrderCorrectionHeader_PT@5079200 : Record 5079308);
+    VAR
+      SalesCommentLine_LT@5079203 : Record 44;
+      PstSalesCommentLine_LT@5079202 : Record 44;
+    BEGIN
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079261','5079262');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionHeader_PT."No.");
+      IF SalesCommentLine_LT.FINDSET THEN
+        REPEAT
+          PstSalesCommentLine_LT.INIT;
+          CASE SalesCommentLine_LT."Source No." OF
+            '5079261' : PstSalesCommentLine_LT."Source No." := '5079308';
+            '5079262' : PstSalesCommentLine_LT."Source No." := '5079309';
+          END;
+          PstSalesCommentLine_LT."No." := PostOrderCorrectionHeader_PT."No.";
+          PstSalesCommentLine_LT."Document Line No." := SalesCommentLine_LT."Document Line No.";
+          PstSalesCommentLine_LT."Line No." := SalesCommentLine_LT."Line No.";
+          PstSalesCommentLine_LT.Comment  := SalesCommentLine_LT.Comment;
+          PstSalesCommentLine_LT."Order Confirmation" := SalesCommentLine_LT."Order Confirmation";
+          PstSalesCommentLine_LT."Delivery Note" := SalesCommentLine_LT."Delivery Note";
+          PstSalesCommentLine_LT.Invoice := SalesCommentLine_LT.Invoice;
+          PstSalesCommentLine_LT."Credit Memo" := SalesCommentLine_LT."Credit Memo";
+          PstSalesCommentLine_LT."Picking Document" := SalesCommentLine_LT."Picking Document";
+          PstSalesCommentLine_LT.INSERT;
+        UNTIL SalesCommentLine_LT.NEXT=0;
+    END;
+
+    PROCEDURE CorrTextCopyToSalesItem@5079203(OrderCorrectionLine_PT@5079201 : Record 5079262;SalesLine_PT@5079200 : Record 37);
+    VAR
+      SalesCommentLine_LT@5079204 : Record 44;
+      NewSalesCommentLine_LT@5079203 : Record 44;
+      LineNo_L@5079202 : Integer;
+    BEGIN
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079261');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",OrderCorrectionLine_PT."Line No.");
+      IF SalesCommentLine_LT.FINDSET THEN BEGIN
+        NewSalesCommentLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+        NewSalesCommentLine_LT.SETRANGE("No.",SalesLine_PT."Document No.");
+        NewSalesCommentLine_LT.SETRANGE("Document Line No.",SalesLine_PT."Line No.");
+        IF NewSalesCommentLine_LT.FINDLAST THEN
+          LineNo_L := NewSalesCommentLine_LT."Line No.";
+        NewSalesCommentLine_LT.RESET;
+        REPEAT
+          LineNo_L += 10000;
+          NewSalesCommentLine_LT.INIT;
+          NewSalesCommentLine_LT."Document Type" := SalesLine_PT."Document Type";
+          NewSalesCommentLine_LT."No." := SalesLine_PT."Document No.";
+          NewSalesCommentLine_LT."Document Line No." := SalesLine_PT."Line No.";
+          NewSalesCommentLine_LT."Line No." := LineNo_L;
+          NewSalesCommentLine_LT.Comment := SalesCommentLine_LT.Comment;
+          NewSalesCommentLine_LT."Order Confirmation" := SalesCommentLine_LT."Order Confirmation";
+          NewSalesCommentLine_LT."Delivery Note" := SalesCommentLine_LT."Delivery Note";
+          NewSalesCommentLine_LT.Invoice := SalesCommentLine_LT.Invoice;
+          NewSalesCommentLine_LT."Credit Memo" := SalesCommentLine_LT."Credit Memo";
+          NewSalesCommentLine_LT."Picking Document" := SalesCommentLine_LT."Picking Document";
+          NewSalesCommentLine_LT.INSERT;
+        UNTIL SalesCommentLine_LT.NEXT=0;
+      END;
+    END;
+
+    PROCEDURE CorrTextCopyToSalesSubs@5079202(OrderCorrectionLine_PT@5079201 : Record 5079262;SalesLine_PT@5079200 : Record 37);
+    VAR
+      SalesCommentLine_LT@5079204 : Record 44;
+      NewSalesCommentLine_LT@5079203 : Record 44;
+      LineNo_L@5079202 : Integer;
+    BEGIN
+      SalesCommentLine_LT.SETRANGE("Source No.",'5079262');
+      SalesCommentLine_LT.SETRANGE("No.",OrderCorrectionLine_PT."Document No.");
+      SalesCommentLine_LT.SETRANGE("Document Line No.",OrderCorrectionLine_PT."Line No.");
+      IF SalesCommentLine_LT.FINDSET THEN BEGIN
+        NewSalesCommentLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+        NewSalesCommentLine_LT.SETRANGE("No.",SalesLine_PT."Document No.");
+        NewSalesCommentLine_LT.SETRANGE("Document Line No.",SalesLine_PT."Line No.");
+        IF NewSalesCommentLine_LT.FINDLAST THEN
+          LineNo_L := NewSalesCommentLine_LT."Line No.";
+        NewSalesCommentLine_LT.RESET;
+        REPEAT
+          LineNo_L += 10000;
+          NewSalesCommentLine_LT.INIT;
+          NewSalesCommentLine_LT."Document Type" := SalesLine_PT."Document Type";
+          NewSalesCommentLine_LT."No." := SalesLine_PT."Document No.";
+          NewSalesCommentLine_LT."Document Line No." := SalesLine_PT."Line No.";
+          NewSalesCommentLine_LT."Line No." := LineNo_L;
+          NewSalesCommentLine_LT.Comment := SalesCommentLine_LT.Comment;
+          NewSalesCommentLine_LT."Order Confirmation" := SalesCommentLine_LT."Order Confirmation";
+          NewSalesCommentLine_LT."Delivery Note" := SalesCommentLine_LT."Delivery Note";
+          NewSalesCommentLine_LT.Invoice := SalesCommentLine_LT.Invoice;
+          NewSalesCommentLine_LT."Credit Memo" := SalesCommentLine_LT."Credit Memo";
+          NewSalesCommentLine_LT."Picking Document" := SalesCommentLine_LT."Picking Document";
+          NewSalesCommentLine_LT.INSERT;
+        UNTIL SalesCommentLine_LT.NEXT=0;
+      END;
+    END;
+
+    PROCEDURE CorrTextSelect@5079201(VAR SalesCommentLine_PT@5079200 : Record 44);
+    VAR
+      StandardText_LT@5079204 : Record 7;
+      ExtTextLine_LT@5079203 : Record 280;
+      SalesCommentLine_LT@5079202 : Record 44;
+      LineNo_L@5079201 : Integer;
+    BEGIN
+      IF PAGE.RUNMODAL(0,StandardText_LT) = ACTION::LookupOK THEN BEGIN
+        LineNo_L := SalesCommentLine_PT."Line No.";
+        SalesCommentLine_PT.Code := StandardText_LT.Code;
+
+        ExtTextLine_LT.SETRANGE("Table Name",ExtTextLine_LT."Table Name"::"Standard Text");
+        ExtTextLine_LT.SETRANGE("No.",StandardText_LT.Code);
+        IF ExtTextLine_LT.FINDSET THEN BEGIN
+          IF SalesCommentLine_PT."Line No." = 0 THEN BEGIN
+            LineNo_L += 10000;
+            SalesCommentLine_PT."Line No." := LineNo_L;
+          END;
+          SalesCommentLine_PT.Comment := ExtTextLine_LT.Text;
+          //SalesCommentLine_PT."Language Code" := GetLngCode(ExtTextLine_LT."Language Code");
+          IF NOT SalesCommentLine_PT.INSERT THEN
+            SalesCommentLine_PT.MODIFY;
+          IF ExtTextLine_LT.NEXT>0 THEN BEGIN
+            REPEAT
+              LineNo_L += 10000;
+              SalesCommentLine_LT.INIT;
+              SalesCommentLine_LT."Document Type" := SalesCommentLine_PT."Document Type";
+              SalesCommentLine_LT."No." := SalesCommentLine_PT."No.";
+              SalesCommentLine_LT."Document Line No." := SalesCommentLine_PT."Document Line No.";
+              SalesCommentLine_LT."Line No." := LineNo_L;
+              SalesCommentLine_LT.Comment := ExtTextLine_LT.Text;
+              SalesCommentLine_LT."Order Confirmation" := SalesCommentLine_PT."Order Confirmation";
+              SalesCommentLine_LT."Delivery Note" := SalesCommentLine_PT."Delivery Note";
+              SalesCommentLine_LT.Invoice := SalesCommentLine_PT.Invoice;
+              SalesCommentLine_LT."Credit Memo" := SalesCommentLine_PT."Credit Memo";
+              SalesCommentLine_LT."Picking Document" := SalesCommentLine_PT."Picking Document";
+              //SalesCommentLine_LT."Language Code" := GetLngCode(ExtTextLine_LT."Language Code");
+              SalesCommentLine_LT.INSERT;
+            UNTIL ExtTextLine_LT.NEXT=0;
+          END;
+        END ELSE BEGIN
+          IF StandardText_LT.Description <> '' THEN
+            SalesCommentLine_PT.Comment := StandardText_LT.Description
+          ELSE
+            SalesCommentLine_PT.Comment := StandardText_LT.Code;
+          IF SalesCommentLine_PT."Line No." = 0 THEN BEGIN
+            LineNo_L += 10000;
+            SalesCommentLine_PT."Line No." := LineNo_L;
+          END;
+          //SalesCommentLine_PT."Language Code" := GetLngCode(ExtTextLine_LT."Language Code");
+          IF NOT SalesCommentLine_PT.INSERT THEN
+            SalesCommentLine_PT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetLngCode@5079200(Input_P@5079200 : Code[10]) : Code[10];
+    BEGIN
+      IF Input_P <> '' THEN
+        EXIT(Input_P);
+      EXIT('DEU');
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+      BEDAV USC 06.07.15 Setrange in GetAllVariantsinCorrectionLine korrigiert
+      BEDAV SF 22.02.16 bei Austausch Preis/Rabatt erhalten lassen
+      beterna USC 03.07.17 in Fkt. GetNewLineNo
+                            - FINDFIRST anstatt FINDSET (#948)
+                            - CASE Purchase Line ergänzt (#948)...
+      beterna MTH 06.08.18 Finden der zugehörigen Variante beim Ersatzartikel
+    }
+    END.
+  }
+}
+

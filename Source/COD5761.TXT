@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN8.02,IC;
   }
   PROPERTIES
   {
@@ -22,9 +22,15 @@
       Text000@1000 : TextConst 'DEU=Möchten Sie den Wareneingang buchen?;ENU=Do you want to post the receipt?';
       WhseReceiptLine@1001 : Record 7317;
       WhsePostReceipt@1002 : Codeunit 5760;
+      IsAutomaticPosting_G@5079200 : Boolean;
 
     LOCAL PROCEDURE Code@1();
     VAR
+      Selection_L@5079206 : Integer;
+      Ship_L@5079201 : Boolean;
+      CreateInvoice_L@5079200 : Boolean;
+      Text001_L@5079202 : TextConst 'DEU=&Liefern,Liefern &und Rechnung errichten;ENU=&Ship,Ship &and Create Invoice';
+      WarehouseReceiptHeader_LT@5079205 : Record 7316;
       HideDialog@1000 : Boolean;
       IsPosted@1001 : Boolean;
     BEGIN
@@ -35,17 +41,45 @@
         EXIT;
 
       WITH WhseReceiptLine DO BEGIN
-        IF FIND THEN
-          IF NOT HideDialog THEN
-            IF NOT CONFIRM(Text000,FALSE) THEN
+        IF FIND THEN BEGIN
+          // Fashion...
+          IF NOT IsAutomaticPosting_G THEN BEGIN  // Fashion IC
+            WarehouseReceiptHeader_LT.GET("No.");
+            IF (WarehouseReceiptHeader_LT."Source Type" <> DATABASE::"Advice Line") AND
+               (WarehouseReceiptHeader_LT."Source Type" <>  DATABASE::"Transfer Line") //BEDAV TK 09.07.2015
+            THEN BEGIN
+              Selection_L := STRMENU(Text001_L,1);
+            END ELSE BEGIN
+              // ..Fashion
+              IF NOT HideDialog THEN
+                IF NOT CONFIRM(Text000,FALSE) THEN
+                  EXIT;
+              // Fashion...
+              Selection_L := 1;
+            END;
+            IF Selection_L = 0 THEN
               EXIT;
+            Ship_L := Selection_L IN [1,2];
+            CreateInvoice_L := Selection_L IN [2];
+          END; //Fashion IC
+        END;
+        WhsePostReceipt.SetCreateInvoice_FN(CreateInvoice_L);
+        // ...Fashion
 
         OnAfterConfirmPost(WhseReceiptLine);
 
         WhsePostReceipt.RUN(WhseReceiptLine);
-        WhsePostReceipt.GetResultMessage;
+
+        IF NOT IsAutomaticPosting_G THEN  // Fashion IC
+          WhsePostReceipt.GetResultMessage;
         CLEAR(WhsePostReceipt);
       END;
+    END;
+
+    PROCEDURE SetIsAutomaticPosting_FN@5079200(IsAutomaticPosting_P@5079200 : Boolean);
+    BEGIN
+      // Fashion IC
+      IsAutomaticPosting_G := IsAutomaticPosting_P;
     END;
 
     [Integration]
@@ -59,6 +93,10 @@
     END;
 
     BEGIN
+    {
+      Fashion IC
+      BEDAV TK 09.07.2015 Wareneingang aus Umlagerungsauftrag bucht keine Rechnung
+    }
     END.
   }
 }

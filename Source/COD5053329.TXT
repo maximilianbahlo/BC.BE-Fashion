@@ -1,0 +1,728 @@
+﻿OBJECT Codeunit 5053329 POS Exception Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.18;
+    Time=19:12:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Const01_G@50003 : TextConst 'DEU=Information;ENU=Information';
+      Const02_G@50004 : TextConst 'DEU=Warnung;ENU=Warning';
+      Const03_G@50005 : TextConst 'DEU=Fehler;ENU=Error';
+      Const04_G@50006 : TextConst 'DEU=Frage;ENU=Question';
+      Const05_G@50007 : TextConst 'DEU=OK;ENU=OK';
+      Const06_G@50008 : TextConst 'DEU=Ja;ENU=Yes';
+      Const07_G@50009 : TextConst 'DEU=Nein;ENU=No';
+      Text001_G@1117300000 : TextConst 'DEU=Für diese Aktion muss sich der Bon im Verkaufsmodus befinden.;ENU=For this action the receipt should be in sales-mode.;ESP=Por esta acción el recibo debe estar en las ventas-mode.;FRA=Pour cette action, la réception devrait être dans les ventes-mode.;ITA=Per questa azione la ricevuta deve essere in vendita-mode.;DES=Für diese Aktion muss sich der Bon im Verkaufsmodus befinden.;DEA=Für diese Aktion muss sich der Bon im Verkaufsmodus befinden.';
+      Text002_G@1117300001 : TextConst 'DEU=Für diese Aktion muss eine Bon-Position ausgewählt werden.;ENU=For this action a receipt-position should be selected.;ESP=Para esta acción una posición de recibo debe ser seleccionado.;FRA=Pour cette action, un accusé de réception en position doit être sélectionnée.;ITA=Per questa azione deve essere selezionata una ricevuta posizione.;DES=For this action a receipt-position should be selected.;DEA=For this action a receipt-position should be selected.';
+      Text003_G@1117300002 : TextConst 'DEU=Verkäufer ''%1'' ist ungültig.;ENU=Salesperson ''%1'' is unknown.;ESP=Vendedor ''%1'' desconocido.;FRA=Salesperson ''%1'' inconnu.;ITA=Venditore ''%1'' sconosciuto.;DES=Verkäufer ''%1'' ist ungültig.;DEA=Verkäufer ''%1'' ist ungültig.';
+      Text004_G@1117300003 : TextConst 'DEU=Verkäufer ''%1'' ist blockiert.;ENU=Salesperson ''%1'' is blocked.;ESP=Vendedor ''%1'' está bloqueada.;FRA=Salesperson ''% 1'' est bloqué.;ITA=Venditore ''%1'' è bloccato.;DES=Verkäufer ''%1'' ist blockiert.;DEA=Verkäufer ''%1'' ist blockiert.';
+      Text005_G@1117300004 : TextConst 'DEU=Aktion nur für Artikel möglich.;ENU=Process for items only.;ESP=sólo es posible para los artículos de la acción.;FRA=Action uniquement pour les articles.;ITA=possibile solo per gli articoli d''azione.;DES=Aktion nur für Artikel möglich.;DEA=Aktion nur für Artikel möglich.';
+      MessageDialog_GD@50000 : DotNet "'Bedav.Bepos.Surface, Version=2.1.3.0, Culture=neutral, PublicKeyToken=b0e20e1e09c641c4'.Bedav.Bepos.Surface.Frame.Message.MessageDialog" RUNONCLIENT;
+      MessageType_GD@50001 : DotNet "'Bedav.Bepos.Surface, Version=2.1.3.0, Culture=neutral, PublicKeyToken=b0e20e1e09c641c4'.Bedav.Bepos.Surface.Frame.Message.MessageType" RUNONCLIENT;
+      MessageResult_GD@50002 : DotNet "'Bedav.Bepos.Surface, Version=2.1.3.0, Culture=neutral, PublicKeyToken=b0e20e1e09c641c4'.Bedav.Bepos.Surface.Frame.Message.MessageResult" RUNONCLIENT;
+
+    PROCEDURE GetException@1117300000(ExceptionNo_P@1117300000 : BigInteger) : Text;
+    BEGIN
+
+      CASE ExceptionNo_P OF
+        1 : EXIT(Text001_G);
+        2 : EXIT(Text002_G);
+        3 : EXIT(Text003_G);
+        4 : EXIT(Text004_G);
+        5 : EXIT(Text005_G);
+      END;
+    END;
+
+    PROCEDURE ShowInformation@50000(Details_P@50000 : Text);
+    BEGIN
+      // TC100111
+
+      ShowInformation3(Const01_G, Details_P, Const05_G);
+    END;
+
+    PROCEDURE ShowInformation2@50029(Title_P@50001 : Text;Details_P@50000 : Text);
+    BEGIN
+      // TC100111
+
+      ShowInformation3(Title_P, Details_P, Const05_G);
+    END;
+
+    PROCEDURE ShowInformation3@50016(Title_P@50001 : Text;Details_P@50000 : Text;Caption_P@50002 : Text);
+    BEGIN
+      // TC100111
+
+      MessageDialog_GD := MessageDialog_GD.MessageDialog(MessageType_GD.Information);
+      MessageDialog_GD.Title := Title_P;
+      MessageDialog_GD.Details := Details_P;
+      MessageDialog_GD.SetCaption(MessageResult_GD.Ok, Caption_P);
+      MessageDialog_GD.ShowDialog;
+    END;
+
+    PROCEDURE ShowInformation4@50012(ExceptionNo_P@50000 : BigInteger);
+    BEGIN
+      // TC100111
+
+      ShowInformation3(Const01_G, GetException(ExceptionNo_P), Const05_G);
+    END;
+
+    PROCEDURE ShowInformation5@50011(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger);
+    BEGIN
+      // TC100111
+
+      ShowInformation3(Title_P, GetException(ExceptionNo_P), Const05_G);
+    END;
+
+    PROCEDURE ShowInformation6@50035(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger;Caption_P@50002 : Text);
+    BEGIN
+      // TC100111
+
+      ShowInformation3(Title_P, GetException(ExceptionNo_P), Caption_P);
+    END;
+
+    PROCEDURE ShowWarning@50042(Details_P@50000 : Text);
+    BEGIN
+      // TC100111
+
+      ShowWarning3(Const02_G, Details_P, Const05_G);
+    END;
+
+    PROCEDURE ShowWarning2@50041(Title_P@50001 : Text;Details_P@50000 : Text);
+    BEGIN
+      // TC100111
+
+      ShowWarning3(Title_P, Details_P, Const05_G);
+    END;
+
+    PROCEDURE ShowWarning3@50040(Title_P@50001 : Text;Details_P@50000 : Text;Caption_P@50002 : Text);
+    BEGIN
+      // TC100111
+
+      MessageDialog_GD := MessageDialog_GD.MessageDialog(MessageType_GD.Warning);
+      MessageDialog_GD.Title := Title_P;
+      MessageDialog_GD.Details := Details_P;
+      MessageDialog_GD.SetCaption(MessageResult_GD.Ok, Caption_P);
+      MessageDialog_GD.ShowDialog;
+    END;
+
+    PROCEDURE ShowWarning4@50039(ExceptionNo_P@50000 : BigInteger);
+    BEGIN
+      // TC100111
+
+      ShowWarning3(Const02_G, GetException(ExceptionNo_P), Const05_G);
+    END;
+
+    PROCEDURE ShowWarning5@50038(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger);
+    BEGIN
+      // TC100111
+
+      ShowWarning3(Title_P, GetException(ExceptionNo_P), Const05_G);
+    END;
+
+    PROCEDURE ShowWarning6@50037(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger;Caption_P@50002 : Text);
+    BEGIN
+      // TC100111
+
+      ShowWarning3(Title_P, GetException(ExceptionNo_P), Caption_P);
+    END;
+
+    PROCEDURE ShowError@50049(Details_P@50000 : Text);
+    BEGIN
+      // TC100111
+
+      ShowError3(Const03_G, Details_P, Const05_G);
+    END;
+
+    PROCEDURE ShowError2@50048(Title_P@50001 : Text;Details_P@50000 : Text);
+    BEGIN
+      // TC100111
+
+      ShowError3(Title_P, Details_P, Const05_G);
+    END;
+
+    PROCEDURE ShowError3@50047(Title_P@50001 : Text;Details_P@50000 : Text;Caption_P@50002 : Text);
+    BEGIN
+      // TC100111
+
+      MessageDialog_GD := MessageDialog_GD.MessageDialog(MessageType_GD.Error);
+      MessageDialog_GD.Title := Title_P;
+      MessageDialog_GD.Details := Details_P;
+      MessageDialog_GD.SetCaption(MessageResult_GD.Ok, Caption_P);
+      MessageDialog_GD.ShowDialog;
+    END;
+
+    PROCEDURE ShowError4@50046(ExceptionNo_P@50000 : BigInteger);
+    BEGIN
+      // TC100111
+
+      ShowError3(Const03_G, GetException(ExceptionNo_P), Const05_G);
+    END;
+
+    PROCEDURE ShowError5@50045(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger);
+    BEGIN
+      // TC000210
+
+      ShowError3(Title_P, GetException(ExceptionNo_P), Const05_G);
+    END;
+
+    PROCEDURE ShowError6@50044(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger;Caption_P@50002 : Text);
+    BEGIN
+      // TC100111
+
+      ShowError3(Title_P, GetException(ExceptionNo_P), Caption_P);
+    END;
+
+    PROCEDURE ShowQuestion@50056(Details_P@50000 : Text) : Boolean;
+    BEGIN
+      // TC100111
+      // TC100152
+
+      EXIT(ShowQuestion3(Const04_G, Details_P, Const06_G, Const07_G));
+    END;
+
+    PROCEDURE ShowQuestion2@50055(Title_P@50001 : Text;Details_P@50000 : Text) : Boolean;
+    BEGIN
+      // TC100111
+      // TC100152
+
+      EXIT(ShowQuestion3(Title_P, Details_P, Const06_G, Const07_G));
+    END;
+
+    PROCEDURE ShowQuestion3@50054(Title_P@50001 : Text;Details_P@50000 : Text;Caption1_P@50002 : Text;Caption2_P@50003 : Text) : Boolean;
+    BEGIN
+      // TC100111
+      // TC100152
+
+      MessageDialog_GD := MessageDialog_GD.MessageDialog(MessageType_GD.Question);
+      MessageDialog_GD.Title := Title_P;
+      MessageDialog_GD.Details := Details_P;
+      MessageDialog_GD.SetCaption(MessageResult_GD.Yes, Caption1_P);
+      MessageDialog_GD.SetCaption(MessageResult_GD.No, Caption2_P);
+      MessageDialog_GD.ShowDialog;
+
+      // TC100152 +++
+      MessageResult_GD := MessageDialog_GD.Result;
+      EXIT(FORMAT(MessageResult_GD) = 'Yes');
+      // TC100152 ---
+    END;
+
+    PROCEDURE ShowQuestion4@50053(ExceptionNo_P@50000 : BigInteger) : Boolean;
+    BEGIN
+      // TC100111
+      // TC100152
+
+      EXIT(ShowQuestion3(Const04_G, GetException(ExceptionNo_P), Const06_G, Const07_G));
+    END;
+
+    PROCEDURE ShowQuestion5@50052(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger) : Boolean;
+    BEGIN
+      // TC100111
+      // TC100152
+
+      EXIT(ShowQuestion3(Title_P, GetException(ExceptionNo_P), Const06_G, Const07_G));
+    END;
+
+    PROCEDURE ShowQuestion6@50051(Title_P@50001 : Text;ExceptionNo_P@50000 : BigInteger;Caption_P@50002 : Text) : Boolean;
+    BEGIN
+      // TC100111
+      // TC100152
+
+      EXIT(ShowQuestion3(Title_P, GetException(ExceptionNo_P), Const06_G, Const07_G));
+    END;
+
+    EVENT MessageDialog_GD@50000::SourceInitialized@215(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::DpiChanged@216(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DpiChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Activated@217(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Deactivated@218(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StateChanged@219(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::LocationChanged@220(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Closing@221(sender@5079201 : Variant;e@5079200 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.CancelEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Closed@222(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ContentRendered@223(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseDoubleClick@224(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseDoubleClick@225(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::TargetUpdated@226(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Data.DataTransferEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::SourceUpdated@227(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Data.DataTransferEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::DataContextChanged@228(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::RequestBringIntoView@229(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.RequestBringIntoViewEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::SizeChanged@230(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.SizeChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Initialized@231(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Loaded@232(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.RoutedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Unloaded@233(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.RoutedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ToolTipOpening@234(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Controls.ToolTipEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ToolTipClosing@235(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Controls.ToolTipEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ContextMenuOpening@236(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Controls.ContextMenuEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ContextMenuClosing@237(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Controls.ContextMenuEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseDown@238(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseDown@239(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseUp@240(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseUp@241(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseLeftButtonDown@242(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseLeftButtonDown@243(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseLeftButtonUp@244(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseLeftButtonUp@245(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseRightButtonDown@246(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseRightButtonDown@247(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseRightButtonUp@248(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseRightButtonUp@249(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseMove@250(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseMove@251(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewMouseWheel@252(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseWheelEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseWheel@253(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseWheelEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseEnter@254(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::MouseLeave@255(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::GotMouseCapture@256(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::LostMouseCapture@257(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.MouseEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::QueryCursor@258(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.QueryCursorEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusDown@259(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusDownEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusDown@260(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusDownEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusUp@261(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusUp@262(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusMove@263(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusMove@264(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusInAirMove@265(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusInAirMove@266(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusEnter@267(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusLeave@268(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusInRange@269(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusInRange@270(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusOutOfRange@271(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusOutOfRange@272(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusSystemGesture@273(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusSystemGestureEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusSystemGesture@274(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusSystemGestureEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::GotStylusCapture@275(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::LostStylusCapture@276(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusButtonDown@277(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::StylusButtonUp@278(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusButtonDown@279(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewStylusButtonUp@280(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.StylusButtonEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewKeyDown@281(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::KeyDown@282(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewKeyUp@283(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::KeyUp@284(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewGotKeyboardFocus@285(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyboardFocusChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::GotKeyboardFocus@286(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyboardFocusChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewLostKeyboardFocus@287(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyboardFocusChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::LostKeyboardFocus@288(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.KeyboardFocusChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewTextInput@289(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TextCompositionEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::TextInput@290(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TextCompositionEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewQueryContinueDrag@291(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.QueryContinueDragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::QueryContinueDrag@292(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.QueryContinueDragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewGiveFeedback@293(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.GiveFeedbackEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::GiveFeedback@294(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.GiveFeedbackEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewDragEnter@295(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::DragEnter@296(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewDragOver@297(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::DragOver@298(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewDragLeave@299(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::DragLeave@300(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewDrop@301(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::Drop@302(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DragEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewTouchDown@303(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::TouchDown@304(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewTouchMove@305(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::TouchMove@306(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::PreviewTouchUp@307(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::TouchUp@308(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::GotTouchCapture@309(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::LostTouchCapture@310(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::TouchEnter@311(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::TouchLeave@312(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.TouchEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsMouseDirectlyOverChanged@313(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsKeyboardFocusWithinChanged@314(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsMouseCapturedChanged@315(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsMouseCaptureWithinChanged@316(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsStylusDirectlyOverChanged@317(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsStylusCapturedChanged@318(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsStylusCaptureWithinChanged@319(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsKeyboardFocusedChanged@320(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::LayoutUpdated@321(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::GotFocus@322(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.RoutedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::LostFocus@323(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.RoutedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsEnabledChanged@324(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsHitTestVisibleChanged@325(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::IsVisibleChanged@326(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::FocusableChanged@327(sender@5079201 : Variant;e@5079200 : DotNet "'WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.DependencyPropertyChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ManipulationStarting@328(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.ManipulationStartingEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ManipulationStarted@329(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.ManipulationStartedEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ManipulationDelta@330(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.ManipulationDeltaEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ManipulationInertiaStarting@331(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.ManipulationInertiaStartingEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ManipulationBoundaryFeedback@332(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.ManipulationBoundaryFeedbackEventArgs");
+    BEGIN
+    END;
+
+    EVENT MessageDialog_GD@50000::ManipulationCompleted@333(sender@5079201 : Variant;e@5079200 : DotNet "'PresentationCore, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Windows.Input.ManipulationCompletedEventArgs");
+    BEGIN
+    END;
+
+    BEGIN
+    {
+
+      TC100111
+      TC100149
+      TC100152
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=09.12.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN12.00;
   }
   PROPERTIES
   {
@@ -300,6 +300,70 @@
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Activated];
                                                    Editable=No }
+    { 5079200;;Items included      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Retail Action Assigned" WHERE (Action=FIELD(No.)));
+                                                   CaptionML=[DEU=Enthaltene Artikel;
+                                                              ENU=Items included];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079201;;Editorial Date      ;Date          ;CaptionML=[DEU=Ausgabedatum;
+                                                              ENU=Editorial Date];
+                                                   Description=FN }
+    { 5079202;;Circulation         ;Integer       ;CaptionML=[DEU=Auflagenhöhe;
+                                                              ENU=Circulation];
+                                                   Description=FN }
+    { 5079203;;Marketing Costs     ;Decimal       ;CaptionML=[DEU=Werbekosten;
+                                                              ENU=Marketing Costs];
+                                                   Description=FN }
+    { 5079204;;Action Type         ;Option        ;CaptionML=[DEU=Aktionsart;
+                                                              ENU=Action Type];
+                                                   OptionCaptionML=[DEU=Thema des Monats,Werbung,Promotion;
+                                                                    ENU=Theme of the month,Advertising,Promotion];
+                                                   OptionString=Theme of the month,Advertising,Promotion;
+                                                   Description=FN }
+    { 5079205;;Price relevant      ;Boolean       ;CaptionML=[DEU=Preisrelevant;
+                                                              ENU=Price relevant];
+                                                   Description=FN }
+    { 5079206;;Matchcode           ;Code20        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Matchcode];
+                                                   Description=FN }
+    { 5079207;;Advertising medium  ;Option        ;CaptionML=[DEU=Werbemittelart;
+                                                              ENU=Advertising Material];
+                                                   OptionCaptionML=[DEU=" ,Prospekt,Direktmailing,Großfläche,Promotion,Anzeige,Radiospot";
+                                                                    ENU=" ,Flyer,Direct mailing,Poster,Promotion,Advertisment,Radio spot"];
+                                                   OptionString=[ ,Flyer,Direct mailing,Poster,Promotion,Advertisment,Radio spot];
+                                                   Description=FN }
+    { 5079208;;Action Reduction %  ;Decimal       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Aktionsreduzierung %;
+                                                              ENU=Action Reduction %];
+                                                   MinValue=0;
+                                                   Description=FN beterna FD 05.09.18 }
+    { 5079209;;Rounded Prices      ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Eckpreise;
+                                                              ENU=Rounded Prices];
+                                                   Description=FN beterna FD 05.09.18 }
+    { 5079210;;No. of Branches     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Campaign Location Schedule" WHERE (Campaign No.=FIELD(No.),
+                                                                                                         Canceled=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl Filialen;
+                                                              ENU=No. of Branches];
+                                                   Description=FN beterna FD 05.09.18;
+                                                   Editable=No }
+    { 5079211;;Status              ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben,Abgeschlossen;
+                                                                    ENU=Open,Released,Finished];
+                                                   OptionString=Open,Released,Finished;
+                                                   Description=FN beterna FD 05.09.18;
+                                                   Editable=No }
+    { 5079212;;Action Price Type   ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Aktionspreisart;
+                                                              ENU=Action Price Type];
+                                                   OptionCaptionML=[DEU=" ,Rabattaktion,Festpreis";
+                                                                    ENU=" ,Discount Action,Fixed Price"];
+                                                   OptionString=[ ,Discount Action,Fixed Price];
+                                                   Description=FN beterna FD 05.09.18 }
   }
   KEYS
   {
@@ -319,6 +383,7 @@
       Campaign@1003 : Record 5071;
       RMCommentLine@1004 : Record 5061;
       CampaignEntry@1005 : Record 5072;
+      RetailAction_GT@5079200 : Record 5079257;
       NoSeriesMgt@1006 : Codeunit 396;
       DimMgt@1007 : Codeunit 408;
       CampaignMgmt@1008 : Codeunit 7030;
@@ -395,6 +460,10 @@
     END;
 
     BEGIN
+    {
+      FN beterna FD 05.09.18  - Erweiterungen aus JF/ML
+                              - Funktionen auf Trigger und Retail Action Mgt. ausgelagert
+    }
     END.
   }
 }

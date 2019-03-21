@@ -1,0 +1,181 @@
+﻿OBJECT Codeunit 90203 SQL Mig. Container Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.04.17;
+    Time=13:47:22;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE StartMigration@5079202(RunCodeUnit_P@5079200 : Integer) : Boolean;
+    VAR
+      Text001_L@5079201 : TextConst;
+    BEGIN
+      IF RunCodeUnit_P <> 0 THEN
+        CODEUNIT.RUN(RunCodeUnit_P)
+      ELSE
+        ERROR(Text001_L);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ResetFailedProcessed@5079203(BuffertableNo_P@5079200 : Integer) : Boolean;
+    VAR
+      BufferTable_LRR@5079201 : RecordRef;
+      Error_LFR@5079202 : FieldRef;
+      ErrorText_LFR@5079203 : FieldRef;
+      Used_LFR@5079204 : FieldRef;
+      Used_L@5079205 : Boolean;
+      Error_L@5079206 : Boolean;
+    BEGIN
+      IF BuffertableNo_P  <> 0 THEN BEGIN
+        BufferTable_LRR.OPEN(BuffertableNo_P);
+        Error_LFR := BufferTable_LRR.FIELD(50000);
+        ErrorText_LFR := BufferTable_LRR.FIELD(50001);
+        Used_LFR := BufferTable_LRR.FIELD(50002);
+        IF BufferTable_LRR.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            Used_L := Used_LFR.VALUE;
+            IF Used_L = TRUE THEN BEGIN
+              Used_LFR.VALUE := FALSE;
+              BufferTable_LRR.MODIFY;
+            END;
+            Error_L := Error_LFR.VALUE;
+            IF Error_L = TRUE THEN BEGIN
+              Error_LFR.VALUE := FALSE;
+              ErrorText_LFR.VALUE := '';
+              BufferTable_LRR.MODIFY;
+            END;
+          UNTIL BufferTable_LRR.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE "---Container---"@5079258();
+    BEGIN
+    END;
+
+    PROCEDURE CreateContainerFromTableMapping@5079259(UnusedSourceTable_PT@5079204 : Record 90209;SourceServerDatabase_P@5079206 : Text;ResetFields_P@5079200 : Boolean;ShowContainer_P@5079201 : Boolean);
+    VAR
+      SQLMigrationTable_LT@5079202 : Record 90213;
+      SQLMigrationRecordType_LT@5079205 : Record 90212;
+      ContainerCode_L@5079203 : Code[30];
+    BEGIN
+      IF UnusedSourceTable_PT.ID = 0 THEN
+        EXIT;
+
+      ContainerCode_L := 'SQL_MIG_T' + FORMAT(UnusedSourceTable_PT.ID);
+
+      IF NOT SQLMigrationTable_LT.GET(ContainerCode_L) THEN BEGIN
+        SQLMigrationTable_LT.INIT;
+        SQLMigrationTable_LT."No." := ContainerCode_L;
+        SQLMigrationTable_LT.Description := UnusedSourceTable_PT.Name;
+        SQLMigrationTable_LT.Processed := FALSE;
+        SQLMigrationTable_LT.VALIDATE("Target Table Name",COPYSTR('MIG ' + UnusedSourceTable_PT.Name,1,30));
+        SQLMigrationTable_LT."Source Table ID" := UnusedSourceTable_PT.ID;
+        SQLMigrationTable_LT."Source Table Name" := UnusedSourceTable_PT.Name;
+        SQLMigrationTable_LT."Source Data per Company" := UnusedSourceTable_PT."Data per Company";
+        SQLMigrationTable_LT."Source Table SQL Name" := UnusedSourceTable_PT."SQL Table Name";
+        SQLMigrationTable_LT.INSERT(TRUE);
+      END;
+
+      SQLMigrationTable_LT.CALCFIELDS("No. of Fields");
+      IF ResetFields_P THEN BEGIN
+        IF SQLMigrationTable_LT."No. of Fields" > 0 THEN BEGIN
+          SQLMigrationRecordType_LT.SETRANGE("Document No.",SQLMigrationTable_LT."No.");
+          SQLMigrationRecordType_LT.DELETEALL;
+        END;
+      END;
+
+      IF ResetFields_P OR (SQLMigrationTable_LT."No. of Fields" = 0) THEN
+        Container_CreateFields(SQLMigrationTable_LT,SourceServerDatabase_P);
+
+      SQLMigrationTable_LT.CreateTabHeaderData;
+      SQLMigrationTable_LT.ExportToTxt;
+      SQLMigrationTable_LT.ImportObject;
+
+      IF ShowContainer_P THEN BEGIN
+        SQLMigrationTable_LT.SETRECFILTER;
+        PAGE.RUN(90215,SQLMigrationTable_LT);
+      END;
+    END;
+
+    PROCEDURE Container_CreateFields@5079201(SQLMigrationTable_PT@5079201 : Record 90213;SourceServerDatabase_P@5079200 : Text);
+    VAR
+      SQLMigrationMgt_LC@5079207 : Codeunit 90201;
+      SQLMigrationRecordType_LT@5079205 : Record 90212;
+      SourceTableField_LT@5079206 : Record 90202;
+      No_L@5079202 : Integer;
+    BEGIN
+      No_L := 1000;
+
+      SQLMigrationRecordType_LT.INIT;
+      SQLMigrationRecordType_LT."Document No." := SQLMigrationTable_PT."No.";
+      SQLMigrationRecordType_LT."Objekt Type" := 1;        //Tabelle
+      SQLMigrationRecordType_LT."Process Type" := '2';
+      SQLMigrationRecordType_LT."Field No." := No_L;
+      SQLMigrationRecordType_LT."Field Name" := 'Migrationszeilennr.';
+      SQLMigrationRecordType_LT."Key Field" := TRUE;
+      SQLMigrationRecordType_LT."NAV Data Type" := 'Integer';
+      SQLMigrationRecordType_LT.INSERT;
+
+      SourceTableField_LT.RESET;
+      SourceTableField_LT.SETRANGE("SQL Source DB",SourceServerDatabase_P);
+      SourceTableField_LT.SETRANGE("Table No.",SQLMigrationTable_PT."Source Table ID");
+      IF SourceTableField_LT.FINDSET THEN REPEAT
+        No_L += 1;
+
+        SQLMigrationRecordType_LT.INIT;
+        SQLMigrationRecordType_LT."Document No." := SQLMigrationTable_PT."No.";
+        SQLMigrationRecordType_LT."Objekt Type" := 1;        //Tabelle
+        SQLMigrationRecordType_LT."Process Type" := '2';
+        SQLMigrationRecordType_LT."Field No." := No_L;
+
+        SQLMigrationRecordType_LT."Field Name" := SourceTableField_LT.Name;
+        SQLMigrationRecordType_LT."System Type Name" := SourceTableField_LT."System Type Name";
+        SQLMigrationRecordType_LT."SQL Max. Length" := SourceTableField_LT."Max. Length";
+
+        CASE SQLMigrationRecordType_LT."System Type Name" OF
+          'varchar','nvarchar' : SQLMigrationRecordType_LT."NAV Data Type" := 'Text';
+          'tinyint' : SQLMigrationRecordType_LT."NAV Data Type" := 'Boolean';
+          'decimal' : SQLMigrationRecordType_LT."NAV Data Type" := 'Decimal';
+          'int' : SQLMigrationRecordType_LT."NAV Data Type" := 'Integer';
+          'int' : SQLMigrationRecordType_LT."NAV Data Type" := 'Integer';
+          'datetime' : SQLMigrationRecordType_LT."NAV Data Type" := 'DateTime';
+          'uniqueidentifier' : SQLMigrationRecordType_LT."NAV Data Type" := 'GUID';
+          'image' : SQLMigrationRecordType_LT."NAV Data Type" := 'BLOB';
+          'bigint' : SQLMigrationRecordType_LT."NAV Data Type" := 'BigInteger';
+          'varbinary' : SQLMigrationRecordType_LT."NAV Data Type" := 'RecordID';
+        END;
+
+        IF SQLMigrationRecordType_LT."NAV Data Type" IN ['Text','Code'] THEN
+          SQLMigrationRecordType_LT."Field Length" := SourceTableField_LT."Max. Length";
+
+        SQLMigrationRecordType_LT.INSERT;
+
+      UNTIL SourceTableField_LT.NEXT=0;
+    END;
+
+    PROCEDURE CreateTableMappingFromContainer@5079200(VAR SQLMigrationTable_PT@5079201 : Record 90213);
+    VAR
+      TableMapping_LT@5079200 : Record 90201;
+    BEGIN
+
+      TableMapping_LT.INIT;
+      TableMapping_LT."Container Code" := SQLMigrationTable_PT."No.";
+      TableMapping_LT.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

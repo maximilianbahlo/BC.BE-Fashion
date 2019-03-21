@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH13.01,FN7.05;
   }
   PROPERTIES
   {
@@ -424,7 +424,7 @@
       PrintJnlLines@1140008 : Boolean;
       Heading@1140009 : Boolean;
       HeaderText@1140010 : Text[30];
-      OldTariffNo@1140011 : Code[10];
+      OldTariffNo@1140011 : Code[20];
       VATIDNo@1140012 : Code[11];
       OriginCountryIntrastatCode@1140016 : Code[10];
       SumTotalWeight@1140013 : Decimal;
@@ -449,6 +449,9 @@
       NoOfRecords_Control1140075CaptionLbl@1147523 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
 
     BEGIN
+    {
+      Fashion OldTariffNo von 10 auf 20 Feldlänge geändert
+    }
     END.
   }
   RDLDATA

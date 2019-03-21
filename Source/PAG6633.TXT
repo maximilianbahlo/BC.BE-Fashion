@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN8.02;
   }
   PROPERTIES
   {
@@ -84,6 +84,25 @@
                            ENU=Specifies a description of the entry.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr="No. 2" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
@@ -168,6 +187,9 @@
   {
 
     BEGIN
+    {
+      BEDAV SF 17.04.15 FN Felder eingeblendet
+    }
     END.
   }
 }

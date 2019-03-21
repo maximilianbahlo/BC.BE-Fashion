@@ -1,0 +1,73 @@
+﻿OBJECT Table 5053723 RFID Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RFID-Puffer;
+               ENU=RFID-Buffer;
+               ESP=RFID-Buffer;
+               FRA=Tampon RFID;
+               ITA=Buffer RFID;
+               DES=RFID-Puffer;
+               DEA=RFID-Puffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Process No.         ;Integer       ;CaptionML=[DEU=Kassenvorgang;
+                                                              ENU=POS Process No.;
+                                                              ESP=Proceso TPV;
+                                                              FRA=Processus caisse;
+                                                              ITA=Processo POS;
+                                                              DES=Kassenvorgang;
+                                                              DEA=Kassenvorgang] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt Number;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;EPC                 ;Text50         }
+    { 6   ;   ;Date                ;Date           }
+    { 7   ;   ;Time                ;Time          ;CaptionML=[DEU=Uhrzeit;
+                                                              ENU=Clock Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Uhrzeit;
+                                                              DEA=Uhrzeit] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Process No.,Receipt No.,EPC;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

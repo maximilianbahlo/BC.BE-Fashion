@@ -4,13 +4,14 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Umlag.-Ausgang;
                ENU=Posted Transfer Shipment];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table5744;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -484,6 +485,9 @@
       IsToCountyVisible@1001 : Boolean;
 
     BEGIN
+    {
+      Fashion BEDAV USC 28.01.15 DeleteAllowed NO
+    }
     END.
   }
 }

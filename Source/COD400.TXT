@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.04,NOT;
   }
   PROPERTIES
   {
@@ -299,6 +299,18 @@
       ApplyDefaultSmtpConnectionSettings(SMTPMailSetupConfig);
     END;
 
+    PROCEDURE "###Fashion###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE SendWithNoError_FN@5079202() : Text;
+    BEGIN
+      // Fashion NOT ...
+      IF NOT TrySend THEN
+        EXIT(STRSUBSTNO(Text003,SendResult));
+      // ... Fashion NOT
+    END;
+
     [External]
     PROCEDURE ApplyOutlookSmtp@34(VAR SMTPMailSetupConfig@1000 : Record 409);
     BEGIN
@@ -406,6 +418,9 @@
     END;
 
     BEGIN
+    {
+      Fashion NOT Benachrichtigung
+    }
     END.
   }
 }

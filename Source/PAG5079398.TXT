@@ -1,0 +1,379 @@
+﻿OBJECT Page 5079398 Price List Whole Sale Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    SourceTable=Table5079393;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             "Size 20Visible" := TRUE;
+             "Size 19Visible" := TRUE;
+             "Size 18Visible" := TRUE;
+             "Size 17Visible" := TRUE;
+             "Size 16Visible" := TRUE;
+             "Size 15Visible" := TRUE;
+             "Size 14Visible" := TRUE;
+             "Size 13Visible" := TRUE;
+             "Size 12Visible" := TRUE;
+             "Size 11Visible" := TRUE;
+             "Size 10Visible" := TRUE;
+             "Size 9Visible" := TRUE;
+             "Size 8Visible" := TRUE;
+             "Size 7Visible" := TRUE;
+             "Size 6Visible" := TRUE;
+             "Size 5Visible" := TRUE;
+             "Size 4Visible" := TRUE;
+             "Size 3Visible" := TRUE;
+             "Size 2Visible" := TRUE;
+             "Size 1Visible" := TRUE;
+             "Size RunVisible" := TRUE;
+             ColourVisible := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       RecalcUnitCostACYOnFormat;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 62  ;2   ;Field     ;
+                SourceExpr="Pos.";
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             PosOnAfterValidate;
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             ItemNoOnAfterValidate;
+                           END;
+                            }
+
+    { 74  ;2   ;Field     ;
+                SourceExpr="Vendor Item No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 1117300050;2;Field  ;
+                SourceExpr=Colour;
+                Visible=ColourVisible }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Size Run";
+                Visible="Size RunVisible" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Size 1";
+                Visible="Size 1Visible" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Size 2";
+                Visible="Size 2Visible" }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Size 3";
+                Visible="Size 3Visible" }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Size 4";
+                Visible="Size 4Visible" }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="Size 5";
+                Visible="Size 5Visible" }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Size 6";
+                Visible="Size 6Visible" }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Size 7";
+                Visible="Size 7Visible" }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Size 8";
+                Visible="Size 8Visible" }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Size 9";
+                Visible="Size 9Visible" }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Size 10";
+                Visible="Size 10Visible" }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Size 11";
+                Visible="Size 11Visible" }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Size 12";
+                Visible="Size 12Visible" }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="Size 13";
+                Visible="Size 13Visible" }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Size 14";
+                Visible="Size 14Visible" }
+
+    { 1117300082;2;Field  ;
+                SourceExpr="Size 15";
+                Visible="Size 15Visible" }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="Size 16";
+                Visible="Size 16Visible" }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="Size 17";
+                Visible="Size 17Visible" }
+
+    { 1117300088;2;Field  ;
+                SourceExpr="Size 18";
+                Visible="Size 18Visible" }
+
+    { 1117300090;2;Field  ;
+                SourceExpr="Size 19";
+                Visible="Size 19Visible" }
+
+    { 1117300092;2;Field  ;
+                SourceExpr="Size 20";
+                Visible="Size 20Visible" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Gen. Prod. Posting Group";
+                Editable=FALSE }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Item Category Code";
+                Editable=FALSE }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Vendor Name" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Colour Description";
+                Visible=FALSE }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Start Date";
+                Visible=FALSE }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Calculation Model" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Exchange Rate (Planned)";
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Direct Unit Cost" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Recalc. Unit Cost (ACY)";
+                Style=Attention;
+                StyleExpr=RecalcUnitCostACYAttention }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="RdCalc.ResellerUnitPrice" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Reseller Unit Price" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Man. Calc. Reseller Unit Price";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Retail rounded Price (smaller)" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Retail rounded Price";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Recalc. Gross Sales Price";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Retail rounded Price (bigger)" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="DIS FOB" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Man. DIS FOB";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="DIS Non EU" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Man. DIS Non EU";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="DIS EU" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Man. DIS EU";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 68  ;2   ;Field     ;
+                SourceExpr="Order Proposal";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                SourceExpr="Unit Price";
+                Visible=FALSE;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      RecalcUnitCostACYAttention@19026957 : Boolean INDATASET;
+      ColourVisible@19045520 : Boolean INDATASET;
+      "Size RunVisible"@19042876 : Boolean INDATASET;
+      "Size 1Visible"@19057115 : Boolean INDATASET;
+      "Size 2Visible"@19050890 : Boolean INDATASET;
+      "Size 3Visible"@19064121 : Boolean INDATASET;
+      "Size 4Visible"@19065328 : Boolean INDATASET;
+      "Size 5Visible"@19068919 : Boolean INDATASET;
+      "Size 6Visible"@19072822 : Boolean INDATASET;
+      "Size 7Visible"@19038757 : Boolean INDATASET;
+      "Size 8Visible"@19015404 : Boolean INDATASET;
+      "Size 9Visible"@19058995 : Boolean INDATASET;
+      "Size 10Visible"@19017278 : Boolean INDATASET;
+      "Size 11Visible"@19074814 : Boolean INDATASET;
+      "Size 12Visible"@19078910 : Boolean INDATASET;
+      "Size 13Visible"@19036030 : Boolean INDATASET;
+      "Size 14Visible"@19072318 : Boolean INDATASET;
+      "Size 15Visible"@19042558 : Boolean INDATASET;
+      "Size 16Visible"@19056062 : Boolean INDATASET;
+      "Size 17Visible"@19013182 : Boolean INDATASET;
+      "Size 18Visible"@19023742 : Boolean INDATASET;
+      "Size 19Visible"@19031102 : Boolean INDATASET;
+      "Size 20Visible"@19024159 : Boolean INDATASET;
+
+    PROCEDURE ShowCard@1117300000();
+    VAR
+      PrLine_LT@1117300000 : Record 5079393;
+    BEGIN
+      PrLine_LT.SETRANGE("Price List Code","Price List Code");
+      PrLine_LT.SETRANGE("Line No.","Line No.");
+      PAGE.RUNMODAL(PAGE::"Price Lists Line as Card",PrLine_LT);
+    END;
+
+    PROCEDURE ShowSizeCulumn@1117300001(WithSizes_P@1117300000 : Boolean);
+    BEGIN
+      IF WithSizes_P THEN BEGIN
+        ColourVisible := TRUE;
+        "Size RunVisible" := TRUE;
+        "Size 1Visible" := TRUE;
+        "Size 2Visible" := TRUE;
+        "Size 3Visible" := TRUE;
+        "Size 4Visible" := TRUE;
+        "Size 5Visible" := TRUE;
+        "Size 6Visible" := TRUE;
+        "Size 7Visible" := TRUE;
+        "Size 8Visible" := TRUE;
+        "Size 9Visible" := TRUE;
+        "Size 10Visible" := TRUE;
+        "Size 11Visible" := TRUE;
+        "Size 12Visible" := TRUE;
+        "Size 13Visible" := TRUE;
+        "Size 14Visible" := TRUE;
+        "Size 15Visible" := TRUE;
+        "Size 16Visible" := TRUE;
+        "Size 17Visible" := TRUE;
+        "Size 18Visible" := TRUE;
+        "Size 19Visible" := TRUE;
+        "Size 20Visible" := TRUE;
+      END ELSE BEGIN
+        ColourVisible := FALSE;
+        "Size RunVisible" := FALSE;
+        "Size 1Visible" := FALSE;
+        "Size 2Visible" := FALSE;
+        "Size 3Visible" := FALSE;
+        "Size 4Visible" := FALSE;
+        "Size 5Visible" := FALSE;
+        "Size 6Visible" := FALSE;
+        "Size 7Visible" := FALSE;
+        "Size 8Visible" := FALSE;
+        "Size 9Visible" := FALSE;
+        "Size 10Visible" := FALSE;
+        "Size 11Visible" := FALSE;
+        "Size 12Visible" := FALSE;
+        "Size 13Visible" := FALSE;
+        "Size 14Visible" := FALSE;
+        "Size 15Visible" := FALSE;
+        "Size 16Visible" := FALSE;
+        "Size 17Visible" := FALSE;
+        "Size 18Visible" := FALSE;
+        "Size 19Visible" := FALSE;
+        "Size 20Visible" := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE PosOnAfterValidate@19063413();
+    BEGIN
+      CurrPage.SAVERECORD;
+    END;
+
+    LOCAL PROCEDURE ItemNoOnAfterValidate@19061248();
+    BEGIN
+      CurrPage.SAVERECORD;
+    END;
+
+    LOCAL PROCEDURE RecalcUnitCostACYOnFormat@19008027();
+    BEGIN
+      IF "Direct Unit Cost">"Recalc. Unit Cost (ACY)" THEN
+        RecalcUnitCostACYAttention := TRUE;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 gelöscht
+    }
+    END.
+  }
+}
+

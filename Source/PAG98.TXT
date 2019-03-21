@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW113.00,OPP12.00,FN7.04,PROV;
   }
   PROPERTIES
   {
@@ -142,6 +142,16 @@
                                  GetReturnShipment;
                                END;
                                 }
+      { 5079305 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matri&xerfassung;
+                                 ENU=Matri&x Input];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=BEGIN
+                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
+                               END;
+                                }
       { 1907935204;1 ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -243,6 +253,17 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
+      { 5079200 ;2   ;Action    ;
+                      Name=DocCommissionLines;
+                      CaptionML=[DEU=Provisionszeilen;
+                                 ENU=Commission Lines];
+                      Description=FN PROV;
+                      RunObject=Page 5232630;
+                      RunPageLink=Type=CONST(Purchase),
+                                  Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Document Line No.=FIELD(Line No.);
+                      RunPageMode=View }
       { 985     ;2   ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -324,6 +345,9 @@
 
                 ShowMandatory=NOT IsCommentLine }
 
+    { 5079205;2;Field     ;
+                SourceExpr="No. 2" }
+
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
                            ENU=Specifies the cross-referenced item number. If you enter a cross reference between yours and your vendor's or customer's item number, then this number will override the standard item number when you enter the cross-reference number on a sales or purchase document.];
@@ -371,6 +395,10 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
+    { 5079206;2;Field     ;
+                SourceExpr="EAN-Code";
+                Visible=FALSE }
+
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a catalog item.];
@@ -416,6 +444,15 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem sich die Artikel in der Zeile befinden.;
@@ -1103,6 +1140,36 @@
       CurrPage.UPDATE;
     END;
 
+    PROCEDURE "####Fashion####"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE FindLastRecord_FN@5079202();
+    BEGIN
+      // Fashion...
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+      // ...Fashion
+    END;
+
+    PROCEDURE GetReturnShipmentHeaders@5079205(PurchCrMemoHeader_PT@5079200 : Record 38);
+    VAR
+      GetPurchReturnShipments_LP@5079202 : Page 5407530;
+      GetReturnShipments_LC@5079201 : Codeunit 6648;
+    BEGIN
+      // Fashion BEDAV USC 28.01.2015...
+      PurchCrMemoHeader_PT.TESTFIELD("Document Type",PurchCrMemoHeader_PT."Document Type"::"Credit Memo");
+      PurchCrMemoHeader_PT.TESTFIELD("Buy-from Vendor No.");
+
+      CLEAR(GetPurchReturnShipments_LP);
+      GetPurchReturnShipments_LP.FillTempRecord(PurchCrMemoHeader_PT);
+      GetPurchReturnShipments_LP.LOOKUPMODE(TRUE);
+      GetPurchReturnShipments_LP.EDITABLE(TRUE);
+      GetPurchReturnShipments_LP.RUN;
+      // ...Fashion BEDAV USC 28.01.2015
+    END;
+
     LOCAL PROCEDURE UpdateEditableOnRow@19();
     BEGIN
       IF Type <> Type::" " THEN
@@ -1150,6 +1217,8 @@
 
     BEGIN
     {
+      Fashion PROV
+      Fashion BEDAV USC 28.01.2015 Rücklieferbelege holen anstatt Rücklieferzeilen holen --> Kennzeichen "vollständig fakturiert" als Filterbare Spalte analog Lieferzeilen holen --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
       -----------------------------------------------------
       (c) gbedv, OPplus, All rights reserved
 

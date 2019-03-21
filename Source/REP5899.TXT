@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.04;
   }
   PROPERTIES
   {
@@ -513,7 +513,10 @@
         VALIDATE("Document No.",NextDocNo);
         VALIDATE("Item No.",ItemNo2);
         "Reason Code" := ItemJnlBatch."Reason Code";
-        "Variant Code" := VariantCode2;
+        // FN BSF 27.01.2015 ...
+        // statt: "Variant Code" := VariantCode2;
+        VALIDATE("Variant Code",VariantCode2);
+        // ... FN BSF 27.01.2015
         "Location Code" := LocationCode2;
         "Source Code" := SourceCodeSetup."Revaluation Journal";
         VALIDATE("Unit Amount",0);

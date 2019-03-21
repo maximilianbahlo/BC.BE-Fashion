@@ -1,0 +1,47 @@
+﻿OBJECT Table 50505 Per. Set Rec. Statement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.04.13;
+    Time=12:29:48;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    LookupPageID=Page50503;
+    DrillDownPageID=Page50503;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Recording No.       ;Integer       ;Editable=No }
+    { 11  ;   ;Working User        ;Code30        ;Editable=No }
+    { 12  ;   ;From Row No.        ;Integer        }
+    { 13  ;   ;Row No.             ;Integer        }
+    { 14  ;   ;EventClass          ;Integer        }
+    { 15  ;   ;SPID                ;Integer        }
+    { 30  ;   ;Statement1          ;Text250        }
+    { 31  ;   ;Statement2          ;Text250        }
+    { 32  ;   ;Statement3          ;Text250        }
+    { 33  ;   ;Statement4          ;Text250        }
+    { 40  ;   ;DatabaseID          ;Integer        }
+    { 50  ;   ;DatabaseName        ;Text50         }
+    { 100 ;   ;Complete Statement  ;BLOB          ;SubType=Memo }
+  }
+  KEYS
+  {
+    {    ;Recording No.,Row No.                   ;Clustered=Yes }
+    {    ;From Row No.                             }
+    {    ;Working User                             }
+    {    ;DatabaseID                               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

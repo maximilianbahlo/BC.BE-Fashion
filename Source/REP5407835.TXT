@@ -1,0 +1,90 @@
+﻿OBJECT Report 5407835 Get Retail Action Items
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=DEU=Artikelaktion Artikel holen;
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 4372;    ;DataItem;                    ;
+               DataItemTable=Table5071;
+               DataItemTableView=SORTING(No.);
+               OnAfterGetRecord=BEGIN
+                                  TESTFIELD(Status,Status::Open);
+
+                                  RetailActionAssigned_GT.RESET;
+                                  RetailActionAssigned_GT.SETRANGE(Action,"No.");
+                                  RetailActionAssigned_GT.SETRANGE(Status,RetailActionAssigned_GT.Status::Released);
+                                  IF NOT RetailActionAssigned_GT.ISEMPTY THEN
+                                    ERROR(Text61700_G,"No.")
+                                  ELSE BEGIN
+                                    RetailActionAssigned_GT.SETRANGE(Status);
+                                    RetailActionAssigned_GT.DELETEALL(TRUE);
+                                  END;
+                                END;
+                                 }
+
+    { 8129;1   ;DataItem;                    ;
+               DataItemTable=Table27;
+               OnPreDataItem=VAR
+                               Text001_L@5079200 : TextConst 'DEU="Artikel übernehmen ";ENU="Get Items "';
+                             BEGIN
+                               DialogMgt_GC.OpenDialog(Item.COUNT,Text001_L);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  RetailActionAssigned_GT.RESET;
+                                  IF NOT RetailActionAssigned_GT.GET("No.",Campaign."No.",'') THEN BEGIN
+                                    RetailActionAssigned_GT.INIT;
+                                    RetailActionAssigned_GT.Action := Campaign."No.";
+                                    RetailActionAssigned_GT.VALIDATE("Item No.","No.");
+                                    RetailActionAssigned_GT.INSERT;
+                                  END;
+
+                                  DialogMgt_GC.UpdateDialog(0);
+                                END;
+
+               OnPostDataItem=BEGIN
+                                DialogMgt_GC.CloseDialog;
+                              END;
+
+               ReqFilterFields=No.,Item Category Code,Season }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      RetailActionAssigned_GT@1117300000 : Record 5079257;
+      Text61700_G@1117300001 : TextConst 'DEU=Die Artikelaktion %1 wurde bereits freigegeben.;ENU=The campaign %1 has already been released.';
+      DialogMgt_GC@5079200 : Codeunit 5232540;
+
+    BEGIN
+    {
+      beterna FD 05.09.18 Objekt angelegt - Übernahme aus ML
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

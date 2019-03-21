@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,FN11.02;
   }
   PROPERTIES
   {
@@ -2556,6 +2556,8 @@
             TransferFromMovWkshLine(WhseWkshLine);
         END;
 
+        OnCreateTempActivityLine_FN(TempWhseActivLine);  // beterna USC 07.09.2017 (#978)
+
         IF (WhseSource = WhseSource::Shipment) AND WhseShptLine."Assemble to Order" THEN
           WhseSource2 := WhseSource::Assembly
         ELSE
@@ -3236,6 +3238,41 @@
         EXIT(STRSUBSTNO(BinIsForReceiveOrShipTxt,BinCode));
     END;
 
+    LOCAL PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE OnCreateTempActivityLine_FN@5079201(VAR WarehouseActivityLine_PT@5079200 : Record 5767);
+    VAR
+      Zone_LT@5079201 : Record 7300;
+      Bin_LT@5079202 : Record 7354;
+    BEGIN
+      //beterna MTH 31.05.18 VAR
+
+      // beterna USC 07.09.2017 (#978)
+      IF WarehouseActivityLine_PT."Item No." <> '' THEN BEGIN
+        WarehouseActivityLine_PT.VALIDATE("Item No.");
+        IF WarehouseActivityLine_PT."Variant Code" <> '' THEN
+          WarehouseActivityLine_PT.VALIDATE("Variant Code");
+      END;
+
+      IF WarehouseActivityLine_PT."Bin Code" <> '' THEN
+        WarehouseActivityLine_PT.VALIDATE("Bin Code");
+
+      IF Bin_LT.GET(WarehouseActivityLine_PT."Location Code",WarehouseActivityLine_PT."Bin Code") THEN BEGIN
+        IF Zone_LT.GET(WarehouseActivityLine_PT."Location Code",Bin_LT."Zone Code") THEN BEGIN
+          WarehouseActivityLine_PT."Zone Code" := Zone_LT.Code;
+          WarehouseActivityLine_PT."Bin Type Code" := Zone_LT."Bin Type Code";
+        END;
+      END;
+
+      //beterna CB MTH 31.05.18...
+      WarehouseActivityLine_PT."Create Date" := WORKDATE;
+      WarehouseActivityLine_PT."Create Time" := TIME;
+      WarehouseActivityLine_PT."Create from user" := USERID;
+      //...beterna CB MTH 31.05.18
+    END;
+
     LOCAL PROCEDURE GetMessageForUnhandledQtyDueToReserv@112() : Text;
     BEGIN
       EXIT(QtyReservedNotFromInventoryTxt);
@@ -3403,6 +3440,11 @@
     END;
 
     BEGIN
+    {
+      BE.Fashion
+      beterna USC 07.09.2017 (#978) Zone und FN-Attribute in Lageraktivität ergänzt
+      beterna MTH 31.05.18 Setzen Variable in Fkt. OnCreateTempActivityLine_FN auf VAR
+    }
     END.
   }
 }

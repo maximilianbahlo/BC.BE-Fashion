@@ -44,8 +44,7 @@
     { 35  ;   ;Symbol Reference    ;BLOB          ;Volatile=Yes;
                                                    CaptionML=[DEU=Symbolreferenz;
                                                               ENU=Symbol Reference] }
-    { 36  ;   ;Schema Hash         ;Integer       ;CaptionML=[DEU=Schemahash;
-                                                              ENU=Schema Hash] }
+    { 36  ;   ;Schema Hash         ;Integer        }
   }
   KEYS
   {

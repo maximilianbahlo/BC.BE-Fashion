@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -93,6 +93,9 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
+    { 5232650;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Lagerplatzpostens an.;
                            ENU=Specifies a description of the warehouse entry.];
@@ -104,6 +107,15 @@
                            ENU=Specifies the variant of the item on the line.];
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5232652;2;Field     ;
+                SourceExpr=Size }
+
+    { 5232653;2;Field     ;
+                SourceExpr=Colour }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Lagerplatzposten an.;
@@ -117,6 +129,18 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)";
                 Visible=FALSE }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Remaining Quantity" }
+
+    { 5232655;2;Field     ;
+                SourceExpr="Remaining Quantity (Base)" }
+
+    { 5232656;2;Field     ;
+                SourceExpr=Open }
+
+    { 5232657;2;Field     ;
+                SourceExpr=Positive }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
@@ -229,6 +253,15 @@
                 SourceExpr="User ID";
                 Visible=FALSE }
 
+    { 5232658;2;Field     ;
+                SourceExpr="Source Type Name" }
+
+    { 5232659;2;Field     ;
+                SourceExpr="To Location Code" }
+
+    { 5232660;2;Field     ;
+                SourceExpr="Registering Time" }
+
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
@@ -253,6 +286,9 @@
   {
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

@@ -1,0 +1,90 @@
+﻿OBJECT Page 5079225 NOS Correction Factor
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,NOS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=NOS Korrekturfaktoren;
+               ENU=NOS Correction Factor];
+    SourceTable=Table5079399;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Division }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Main Waregroup" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Item Category Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Starting Date" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Ending Date" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Correction Factor" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Division Description" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Main Waregroup Decription" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Item Category Description" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOS
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,109 @@
+﻿OBJECT Page 5079441 EDI File Browser
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Datei Browser;
+               ENU=EDI File Browser];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079442;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=VAR
+                 EDIMgt_LC@5079200 : Codeunit 5079459;
+               BEGIN
+                 EDIMgt_LC.UpdateFileBrowser(Rec);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=&EDI Import Pfad einlesen;
+                                 ENU=Read from &EDI Import Path];
+                      Promoted=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EDIMgt_LC@1117300001 : Codeunit 5079459;
+                               BEGIN
+                                 RESET;
+                                 EDIMgt_LC.UpdateFileBrowser(Rec);
+                               END;
+                                }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Dateien importieren;
+                                 ENU=Import files];
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EDIMgt_LC@1117300001 : Codeunit 5079459;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Rec);
+                                 EDIMgt_LC.InitFileImportFromBrowser(Rec);
+                                 EDIMgt_LC.UpdateFileBrowser(Rec);
+                                 RESET;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="File Name" }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Record Key" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Message Name" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="ID Receiver" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="ID Sender" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="For Current Company" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

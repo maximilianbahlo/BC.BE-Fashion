@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,FN8.02;
   }
   PROPERTIES
   {
@@ -191,6 +191,9 @@
                            ENU=Specifies how many units of the item on the line have been posted as invoiced.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Quantity Invoiced" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Posting Date" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

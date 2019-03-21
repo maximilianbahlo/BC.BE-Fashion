@@ -1,0 +1,489 @@
+﻿OBJECT Codeunit 5053263 POS Transfer Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.07.18;
+    Time=14:02:07;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            ImportSalesReport();
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ReceiptRollMgt_GC@50000 : Codeunit 5053280;
+
+    PROCEDURE FillBackslash@1140012(VAR Text_P@1140000 : Text[250]);
+    BEGIN
+      IF COPYSTR(Text_P,1,1) <> '\' THEN
+        Text_P := '\' + Text_P;
+      IF COPYSTR(Text_P,STRLEN(Text_P),1) <> '\' THEN
+        Text_P += '\';
+    END;
+
+    PROCEDURE FillLastBackslash@1117300010(VAR Text_P@1140000 : Text[250]);
+    BEGIN
+      IF COPYSTR(Text_P,STRLEN(Text_P),1) <> '\' THEN
+        Text_P += '\';
+    END;
+
+    PROCEDURE FillDoublePoint@1140014(VAR Text_P@1140000 : Text[250]);
+    BEGIN
+      IF COPYSTR(Text_P,STRLEN(Text_P),1) <> ':' THEN
+        Text_P += ':';
+    END;
+
+    PROCEDURE ImportSalesReport@1117300004();
+    VAR
+      SalesDataXml_LC@1117300009 : Codeunit 5053550;
+    BEGIN
+      // @ImportSalesReport()
+
+      SalesDataXml_LC.Import;
+    END;
+
+    PROCEDURE ReceiptSSISTransferCheck@1117300012(POSReceipt_PT@1117300000 : Record 5053252;ReceiptClose_P@1117300001 : Boolean);
+    VAR
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+      POSReceipt_LT@1117300003 : Record 5053252;
+    BEGIN
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(POSReceipt_PT.Location,POSReceipt_PT.POS);
+
+      // TC100160+++
+      IF CashRegisterSetup_LT."POS Mode" <> CashRegisterSetup_LT."POS Mode"::Replication THEN
+        EXIT;
+
+      // IF NOT CashRegisterSetup_LT."No File Transfer" THEN
+      //  EXIT;
+      // TC100160---
+
+      POSReceipt_LT.RESET;
+      POSReceipt_LT.SETRANGE(Location,POSReceipt_PT.Location);
+      POSReceipt_LT.SETRANGE(POS,POSReceipt_PT.POS);
+      POSReceipt_LT.SETRANGE("POS Process No.",POSReceipt_PT."POS Process No.");
+      IF ReceiptClose_P THEN BEGIN
+        POSReceipt_LT.SETRANGE("Receipt No.",POSReceipt_PT."Receipt No.");
+        IF POSReceipt_LT.FIND('-') THEN
+          ReceiptSSISTransfer(POSReceipt_LT,FALSE);
+      END ELSE BEGIN
+        POSReceipt_LT.SETFILTER("Receipt No.",'<%1',POSReceipt_PT."Receipt No.");
+        POSReceipt_LT.SETRANGE(SQLarchived,FALSE);
+        IF POSReceipt_LT.FIND('-') THEN
+          REPEAT
+            ReceiptSSISTransfer(POSReceipt_LT,TRUE);
+          UNTIL POSReceipt_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ReceiptSSISTransfer@1117300013(POSReceipt_PT@1117300000 : Record 5053252;Filter_P@1117300001 : Boolean);
+    VAR
+      POSReceipt_LT@1117300002 : Record 5053252;
+      POSReceiptLine_LT@1117300003 : Record 5053251;
+      ReceiptRoll_LT@1117300004 : Record 5053257;
+      CouponAssigned_LT@1117300008 : Record 5053264;
+      ReceiptTerminalText_LT@1117300009 : Record 5053269;
+      CampaignCouponAssigned_LT@1117300012 : Record 5053271;
+      LineCampaignAssigned_LT@1117300013 : Record 5053287;
+      POSReceiptLineTrans_LT@1117300005 : Record 5053370;
+      POSReceiptTrans_LT@1117300006 : Record 5053371;
+      ReceiptRollTrans_LT@1117300007 : Record 5053373;
+      CouponAssignedTrans_LT@1117300010 : Record 5053380;
+      ReceiptTerminalTextTrans_LT@1117300011 : Record 5053382;
+      CampaignCouponAssignedTrans_LT@1117300014 : Record 5053289;
+      LineCampaignAssignedTrans_LT@1117300015 : Record 5053288;
+      CashRegisterSetup_LT@50000 : Record 5053250;
+    BEGIN
+      // @ReceiptSSISTransferCheck()
+
+      // TC100160+++
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(POSReceipt_PT.Location,POSReceipt_PT.POS);
+      IF CashRegisterSetup_LT."POS Mode" <> CashRegisterSetup_LT."POS Mode"::Replication THEN
+        EXIT;
+      // TC100160---
+
+      POSReceipt_LT.RESET();
+      POSReceipt_LT.GET(POSReceipt_PT.Location,POSReceipt_PT.POS,
+                        POSReceipt_PT."POS Process No.",POSReceipt_PT."Receipt No.");
+
+      POSReceiptLine_LT.RESET;
+      POSReceiptLine_LT.SETRANGE(Location,POSReceipt_LT.Location);
+      POSReceiptLine_LT.SETRANGE(POS,POSReceipt_LT.POS);
+      POSReceiptLine_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+      POSReceiptLine_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+      IF Filter_P THEN
+        POSReceiptLine_LT.SETRANGE(SQLarchived,FALSE);
+      IF POSReceiptLine_LT.FIND('-') THEN
+        REPEAT
+          POSReceiptLineTrans_LT.RESET();
+          IF NOT POSReceiptLineTrans_LT.GET(POSReceiptLine_LT.Location,POSReceiptLine_LT.POS,
+                                            POSReceiptLine_LT."POS Process No.",
+                                            POSReceiptLine_LT."Receipt No.",POSReceiptLine_LT."Ser. No.")
+          THEN BEGIN
+            POSReceiptLineTrans_LT.INIT;
+            POSReceiptLineTrans_LT.TRANSFERFIELDS(POSReceiptLine_LT);
+            POSReceiptLineTrans_LT.INSERT;
+          END ELSE BEGIN
+            POSReceiptLineTrans_LT.TRANSFERFIELDS(POSReceiptLine_LT);
+            POSReceiptLineTrans_LT.MODIFY;
+          END;
+        UNTIL POSReceiptLine_LT.NEXT = 0;
+
+      // TC100288 +++
+      {
+      ReceiptRoll_LT.RESET;
+      ReceiptRoll_LT.SETRANGE(Location,POSReceipt_LT.Location);
+      ReceiptRoll_LT.SETRANGE(POS,POSReceipt_LT.POS);
+      ReceiptRoll_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+      ReceiptRoll_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+      IF Filter_P THEN
+        ReceiptRoll_LT.SETRANGE(SQLarchived,FALSE);
+      IF ReceiptRoll_LT.FIND('-') THEN
+        REPEAT
+          ReceiptRollTrans_LT.RESET();
+          IF NOT ReceiptRollTrans_LT.GET(ReceiptRoll_LT.Location,ReceiptRoll_LT.POS,
+                                         ReceiptRoll_LT."POS Process No.",
+                                         ReceiptRoll_LT."Receipt No.",ReceiptRoll_LT."Ser. No.")
+          THEN BEGIN
+            ReceiptRollTrans_LT.INIT;
+            ReceiptRollTrans_LT.TRANSFERFIELDS(ReceiptRoll_LT);
+            ReceiptRollTrans_LT.INSERT;
+          END ELSE BEGIN
+            ReceiptRollTrans_LT.TRANSFERFIELDS(ReceiptRoll_LT);
+            ReceiptRollTrans_LT.MODIFY;
+          END;
+        UNTIL ReceiptRoll_LT.NEXT = 0;
+      }
+      ReceiptRollMgt_GC.TransferText(POSReceipt_LT, FALSE, Filter_P);
+      // TC100288 ---
+
+      CouponAssigned_LT.RESET;
+      CouponAssigned_LT.SETRANGE(Location,POSReceipt_LT.Location);
+      CouponAssigned_LT.SETRANGE(POS,POSReceipt_LT.POS);
+      CouponAssigned_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+      CouponAssigned_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+      IF Filter_P THEN
+        CouponAssigned_LT.SETRANGE(SQLarchived,FALSE);
+      IF CouponAssigned_LT.FIND('-') THEN
+        REPEAT
+          CouponAssignedTrans_LT.RESET();
+          IF NOT CouponAssignedTrans_LT.GET(CouponAssigned_LT.Location,CouponAssigned_LT.POS,
+                                            CouponAssigned_LT."POS Process No.",
+                                            CouponAssigned_LT."Receipt No.",CouponAssigned_LT."Line No.")
+          THEN BEGIN
+            CouponAssignedTrans_LT.INIT;
+            CouponAssignedTrans_LT.TRANSFERFIELDS(CouponAssigned_LT);
+            CouponAssignedTrans_LT.INSERT;
+          END ELSE BEGIN
+            CouponAssignedTrans_LT.TRANSFERFIELDS(CouponAssigned_LT);
+            CouponAssignedTrans_LT.MODIFY;
+          END;
+        UNTIL CouponAssigned_LT.NEXT = 0;
+
+      ReceiptTerminalText_LT.RESET;
+      ReceiptTerminalText_LT.SETRANGE(Location,POSReceipt_LT.Location);
+      ReceiptTerminalText_LT.SETRANGE(POS,POSReceipt_LT.POS);
+      ReceiptTerminalText_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+      ReceiptTerminalText_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+      IF Filter_P THEN
+        ReceiptTerminalText_LT.SETRANGE(SQLarchived,FALSE);
+      IF ReceiptTerminalText_LT.FIND('-') THEN
+        REPEAT
+          ReceiptTerminalTextTrans_LT.RESET();
+          IF NOT ReceiptTerminalTextTrans_LT.GET(ReceiptTerminalText_LT.Location,ReceiptTerminalText_LT.POS,
+                                                 ReceiptTerminalText_LT."POS Process No.",
+                                                 ReceiptTerminalText_LT."Receipt No.",ReceiptTerminalText_LT."Line No.")
+          THEN BEGIN
+            ReceiptTerminalTextTrans_LT.INIT;
+            ReceiptTerminalTextTrans_LT.TRANSFERFIELDS(ReceiptTerminalText_LT);
+            ReceiptTerminalTextTrans_LT.INSERT;
+          END ELSE BEGIN
+            ReceiptTerminalTextTrans_LT.TRANSFERFIELDS(ReceiptTerminalText_LT);
+            ReceiptTerminalTextTrans_LT.MODIFY;
+          END;
+        UNTIL ReceiptTerminalText_LT.NEXT = 0;
+
+      CampaignCouponAssigned_LT.RESET;
+      CampaignCouponAssigned_LT.SETRANGE(Location,POSReceipt_LT.Location);
+      CampaignCouponAssigned_LT.SETRANGE(POS,POSReceipt_LT.POS);
+      CampaignCouponAssigned_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+      CampaignCouponAssigned_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+      IF Filter_P THEN
+        CampaignCouponAssigned_LT.SETRANGE(SQLarchived,FALSE);
+      IF CampaignCouponAssigned_LT.FIND('-') THEN
+        REPEAT
+          CampaignCouponAssignedTrans_LT.RESET();
+          IF NOT CampaignCouponAssignedTrans_LT.GET(CampaignCouponAssigned_LT.Location,CampaignCouponAssigned_LT.POS,
+                                                    CampaignCouponAssigned_LT."POS Process No.",
+                                                    CampaignCouponAssigned_LT."Receipt No.",CampaignCouponAssigned_LT."Line No.")
+          THEN BEGIN
+            CampaignCouponAssignedTrans_LT.INIT;
+            CampaignCouponAssignedTrans_LT.TRANSFERFIELDS(CampaignCouponAssigned_LT);
+            CampaignCouponAssignedTrans_LT.INSERT;
+          END ELSE BEGIN
+            CampaignCouponAssignedTrans_LT.TRANSFERFIELDS(CampaignCouponAssigned_LT);
+            CampaignCouponAssignedTrans_LT.MODIFY;
+          END;
+        UNTIL CampaignCouponAssigned_LT.NEXT = 0;
+
+      LineCampaignAssigned_LT.RESET;
+      LineCampaignAssigned_LT.SETRANGE(Location,POSReceipt_LT.Location);
+      LineCampaignAssigned_LT.SETRANGE(POS,POSReceipt_LT.POS);
+      LineCampaignAssigned_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+      LineCampaignAssigned_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+      IF Filter_P THEN
+        LineCampaignAssigned_LT.SETRANGE(SQLarchived,FALSE);
+      IF LineCampaignAssigned_LT.FIND('-') THEN
+        REPEAT
+          LineCampaignAssignedTrans_LT.RESET();
+          IF NOT LineCampaignAssignedTrans_LT.GET(LineCampaignAssigned_LT.Location,LineCampaignAssigned_LT.POS,
+                                                  LineCampaignAssigned_LT."POS Process No.",
+                                                  LineCampaignAssigned_LT."Receipt No.",LineCampaignAssigned_LT."Receipt Line No.",
+                                                  LineCampaignAssigned_LT."Line No.")
+          THEN BEGIN
+            LineCampaignAssignedTrans_LT.INIT;
+            LineCampaignAssignedTrans_LT.TRANSFERFIELDS(LineCampaignAssigned_LT);
+            LineCampaignAssignedTrans_LT.INSERT;
+          END ELSE BEGIN
+            LineCampaignAssignedTrans_LT.TRANSFERFIELDS(LineCampaignAssigned_LT);
+            LineCampaignAssignedTrans_LT.MODIFY;
+          END;
+        UNTIL LineCampaignAssigned_LT.NEXT = 0;
+
+
+      IF NOT (Filter_P AND POSReceipt_LT.SQLarchived) THEN BEGIN
+        POSReceiptTrans_LT.RESET();
+        IF NOT POSReceiptTrans_LT.GET(POSReceipt_LT.Location,POSReceipt_LT.POS,
+                                      POSReceipt_LT."POS Process No.",POSReceipt_LT."Receipt No.")
+        THEN BEGIN
+          POSReceiptTrans_LT.INIT;
+          POSReceiptTrans_LT.TRANSFERFIELDS(POSReceipt_LT);
+          POSReceiptTrans_LT.INSERT;
+        END ELSE BEGIN
+          POSReceiptTrans_LT.TRANSFERFIELDS(POSReceipt_LT);
+          POSReceiptTrans_LT.MODIFY;
+        END;
+        POSReceipt_LT.SQLarchived := TRUE;
+        POSReceipt_LT.MODIFY;
+      END;
+      POSReceiptLine_LT.MODIFYALL(SQLarchived,TRUE);
+      // TC100288 +++
+      //ReceiptRoll_LT.MODIFYALL(SQLarchived,TRUE);
+      // TC100288 ---
+      CouponAssigned_LT.MODIFYALL(SQLarchived,TRUE);
+      ReceiptTerminalText_LT.MODIFYALL(SQLarchived,TRUE);
+      CampaignCouponAssigned_LT.MODIFYALL(SQLarchived,TRUE);
+      LineCampaignAssigned_LT.MODIFYALL(SQLarchived,TRUE);
+      COMMIT();
+    END;
+
+    PROCEDURE POSProcessSSISTransfer@1117300014(POSProcess_PT@1117300002 : Record 5053253);
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      POSProcessTrans_LT@1117300001 : Record 5053372;
+      POSCashierBill_LT@1117300003 : Record 5053361;
+    BEGIN
+      // @ReceiptSSISTransfer()
+
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(POSProcess_PT.Location,POSProcess_PT.POS);
+
+      // TC100160+++
+      IF CashRegisterSetup_LT."POS Mode" <> CashRegisterSetup_LT."POS Mode"::Replication THEN
+        EXIT;
+
+      // IF NOT CashRegisterSetup_LT."No File Transfer" THEN
+      //  EXIT;
+      // TC100160---
+
+      POSProcessTrans_LT.INIT();
+      POSProcessTrans_LT.TRANSFERFIELDS(POSProcess_PT);
+      IF NOT POSProcessTrans_LT.INSERT() THEN
+        POSProcessTrans_LT.MODIFY();
+    END;
+
+    PROCEDURE ReceiptSSISTransferService@1117300015(POSReceipt_PT@1117300002 : Record 5053252);
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      POSReceiptTrans_LT@1117300001 : Record 5053371;
+    BEGIN
+      // @POSProcessSSISTransfer()
+
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(POSReceipt_PT.Location,POSReceipt_PT.POS);
+
+      // TC100160+++
+      IF CashRegisterSetup_LT."POS Mode" <> CashRegisterSetup_LT."POS Mode"::Replication THEN
+        EXIT;
+
+      // IF NOT CashRegisterSetup_LT."No File Transfer" THEN
+      //  EXIT;
+      // TC100160---
+
+      POSReceiptTrans_LT.INIT();
+      POSReceiptTrans_LT.TRANSFERFIELDS(POSReceipt_PT);
+      IF NOT POSReceiptTrans_LT.INSERT() THEN
+        POSReceiptTrans_LT.MODIFY();
+    END;
+
+    PROCEDURE ResetExportSSIS@1117300011(VAR POSProcess_PT@1117300000 : Record 5053253);
+    VAR
+      POSReceipt_LT@1117300011 : Record 5053252;
+      POSReceiptLine_LT@1117300010 : Record 5053251;
+      ReceiptRoll_LT@1117300009 : Record 5053257;
+      POSProcessTrans_LT@1117300001 : Record 5053372;
+      POSReceiptLineTrans_LT@1117300008 : Record 5053370;
+      POSReceiptTrans_LT@1117300007 : Record 5053371;
+      ReceiptRollTrans_LT@1117300006 : Record 5053373;
+      CashRegisterSetup_LT@50000 : Record 5053250;
+    BEGIN
+      // @ResetExportSSIS()
+
+      // TC100160+++
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(POSProcess_PT.Location,POSProcess_PT.POS);
+      IF CashRegisterSetup_LT."POS Mode" <> CashRegisterSetup_LT."POS Mode"::Replication THEN
+        EXIT;
+      // TC100160---
+
+      POSProcessTrans_LT.RESET();
+      IF POSProcessTrans_LT.GET(POSProcess_PT.Location,POSProcess_PT.POS,POSProcess_PT."POS Process No.") THEN
+        POSProcessTrans_LT.DELETE();
+
+      POSProcessTrans_LT.INIT();
+      POSProcessTrans_LT.TRANSFERFIELDS(POSProcess_PT);
+      POSProcessTrans_LT.INSERT();
+
+      POSProcess_PT.SQLarchived := TRUE;
+      POSProcess_PT.MODIFY();
+
+      POSReceipt_LT.RESET();
+      POSReceipt_LT.SETRANGE(Location,POSProcess_PT.Location);
+      POSReceipt_LT.SETRANGE(POS,POSProcess_PT.POS);
+      POSReceipt_LT.SETRANGE("POS Process No.",POSProcess_PT."POS Process No.");
+      IF POSReceipt_LT.FIND('-') THEN BEGIN
+        REPEAT
+          POSReceiptTrans_LT.RESET();
+          IF POSReceiptTrans_LT.GET(POSReceipt_LT.Location,POSReceipt_LT.POS,
+                                    POSReceipt_LT."POS Process No.",POSReceipt_LT."Receipt No.")
+          THEN
+            POSReceiptTrans_LT.DELETE();
+
+          POSReceiptTrans_LT.INIT();
+          POSReceiptTrans_LT.TRANSFERFIELDS(POSReceipt_LT);
+          POSReceiptTrans_LT.INSERT();
+
+          POSReceipt_LT.SQLarchived := TRUE;
+          POSReceipt_LT.MODIFY();
+
+          POSReceiptLine_LT.RESET;
+          POSReceiptLine_LT.SETRANGE(Location,POSReceipt_LT.Location);
+          POSReceiptLine_LT.SETRANGE(POS,POSReceipt_LT.POS);
+          POSReceiptLine_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+          POSReceiptLine_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+          IF POSReceiptLine_LT.FIND('-') THEN BEGIN
+            REPEAT
+              POSReceiptLineTrans_LT.RESET();
+              IF POSReceiptLineTrans_LT.GET(POSReceiptLine_LT.Location,POSReceiptLine_LT.POS,
+                                            POSReceiptLine_LT."POS Process No.",
+                                            POSReceiptLine_LT."Receipt No.",POSReceiptLine_LT."Ser. No.")
+              THEN
+                POSReceiptLineTrans_LT.DELETE();
+
+              POSReceiptLineTrans_LT.INIT();
+              POSReceiptLineTrans_LT.TRANSFERFIELDS(POSReceiptLine_LT);
+              POSReceiptLineTrans_LT.INSERT();
+
+              POSReceiptLine_LT.SQLarchived := TRUE;
+              POSReceiptLine_LT.MODIFY();
+            UNTIL POSReceiptLine_LT.NEXT = 0;
+          END;
+
+          // TC100288 +++
+          {
+          ReceiptRoll_LT.RESET;
+          ReceiptRoll_LT.SETRANGE(Location,POSReceipt_LT.Location);
+          ReceiptRoll_LT.SETRANGE(POS,POSReceipt_LT.POS);
+          ReceiptRoll_LT.SETRANGE("POS Process No.",POSReceipt_LT."POS Process No.");
+          ReceiptRoll_LT.SETRANGE("Receipt No.",POSReceipt_LT."Receipt No.");
+          IF ReceiptRoll_LT.FIND('-') THEN BEGIN
+            REPEAT
+              ReceiptRollTrans_LT.RESET();
+              IF ReceiptRollTrans_LT.GET(ReceiptRoll_LT.Location,ReceiptRoll_LT.POS,
+                                         ReceiptRoll_LT."POS Process No.",
+                                         ReceiptRoll_LT."Receipt No.",ReceiptRoll_LT."Ser. No.")
+              THEN
+                ReceiptRollTrans_LT.DELETE();
+
+              ReceiptRollTrans_LT.INIT();
+              ReceiptRollTrans_LT.TRANSFERFIELDS(ReceiptRoll_LT);
+              ReceiptRollTrans_LT.INSERT();
+
+              ReceiptRoll_LT.SQLarchived := TRUE;
+              ReceiptRoll_LT.MODIFY();
+
+            UNTIL ReceiptRoll_LT.NEXT = 0;
+          END;
+          }
+          ReceiptRollMgt_GC.TransferText(POSReceipt_LT, TRUE, FALSE);
+          // TC100288 ---
+        UNTIL POSReceipt_LT.NEXT = 0;
+        COMMIT();
+      END;
+    END;
+
+    PROCEDURE GetFolderFromString@1117300017(File_P@1117300000 : Text[250]) Result : Text[250];
+    VAR
+      Count@1117300001 : Integer;
+      Reversal_L@1117300002 : Text[250];
+    BEGIN
+      // @GetFolderFromString()
+
+      IF (STRLEN(File_P) > 0) AND (STRPOS(File_P, '\') > 0) THEN BEGIN
+        FOR Count := STRLEN(File_P) DOWNTO 1 DO BEGIN
+          Reversal_L += FORMAT(File_P[Count]);
+        END;
+
+        Reversal_L := DELSTR(Reversal_L, 1, STRPOS(Reversal_L, '\') - 1);
+
+        FOR Count := STRLEN(Reversal_L) DOWNTO 1 DO BEGIN
+          Result += FORMAT(Reversal_L[Count]);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetFileFromString@1117300018(File_P@1117300000 : Text[250]) Result : Text[250];
+    VAR
+      Count@1117300002 : Integer;
+      Reversal_L@1117300001 : Text[250];
+    BEGIN
+      // @GetFileFromString()
+
+      IF (STRLEN(File_P) > 0) AND (STRPOS(File_P, '\') > 0) THEN BEGIN
+        FOR Count := STRLEN(File_P) DOWNTO 1 DO BEGIN
+          Reversal_L += FORMAT(File_P[Count]);
+        END;
+
+        Reversal_L := DELSTR(Reversal_L, STRPOS(Reversal_L, '\'), STRLEN(Reversal_L));
+
+        FOR Count := STRLEN(Reversal_L) DOWNTO 1 DO BEGIN
+          Result += FORMAT(Reversal_L[Count]);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100160
+      TC100288
+    }
+    END.
+  }
+}
+

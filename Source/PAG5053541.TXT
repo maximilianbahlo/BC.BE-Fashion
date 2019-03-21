@@ -1,0 +1,82 @@
+﻿OBJECT Page 5053541 JSON Data SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.10.17;
+    Time=14:59:53;
+    Version List=BE.POS 10.00 SIL,WCF;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=JSON Daten SubPage;
+               ENU=JSON Data SubPage;
+               DES=JSON Daten SubPage;
+               DEA=JSON Daten SubPage];
+    SourceTable=Table5053538;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=BEGIN
+                       Key_G := GetKey();
+                       Value_G := GetValue();
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                IndentationColumnName=Indentation;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Type;
+                Enabled=FALSE }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Schlüssel;
+                           ENU=Key;
+                           DES=Schlüssel;
+                           DEA=Schlüssel];
+                SourceExpr=Key_G }
+
+    { 1117300006;2;Field  ;
+                CaptionML=[DEU=Wert;
+                           ENU=Value;
+                           DES=Wert;
+                           DEA=Wert];
+                SourceExpr=Value_G }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Ser. No." }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Parent Ser. No." }
+
+  }
+  CODE
+  {
+    VAR
+      Key_G@1117300000 : Text;
+      Value_G@1117300001 : Text;
+
+    PROCEDURE Populate@1117300000(Json_P@1117300000 : Text;VAR ErrorMessage_P@1117300001 : Text) Success_R : Boolean;
+    BEGIN
+      DELETEALL();
+      Success_R := Parse(Json_P, ErrorMessage_P);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+
+      TC100039
+      TC100079 (Merge WCF)
+    }
+    END.
+  }
+}
+

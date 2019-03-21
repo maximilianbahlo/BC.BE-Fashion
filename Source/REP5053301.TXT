@@ -1,0 +1,118 @@
+﻿OBJECT Report 5053301 Rebuild Sales Data XML
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.05.18;
+    Time=10:35:57;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   CLEAR(Password_G);
+                 END;
+
+    OnPreReport=BEGIN
+                  IF NOT CreateGenJournal_G AND NOT CreateItemJournal_G THEN
+                    ERROR(Text003_G);
+
+                  IF Password_G <> 'BE-POS' THEN
+                    ERROR(Text001_G);
+                END;
+
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table5053551;
+               OnPostDataItem=VAR
+                                SalesDataXML_LC@50000 : Codeunit 5053550;
+                                Count_L@50001 : Integer;
+                              BEGIN
+                                Count_L := "Data Transfer XML Archive".COUNT;
+                                IF Count_L > 1 THEN
+                                  IF NOT CONFIRM(Text002_G, FALSE, Count_L) THEN
+                                    CurrReport.BREAK;
+
+                                SalesDataXML_LC.Rebuild("Data Transfer XML Archive", CreateGenJournal_G, CreateItemJournal_G, Import_G);
+                              END;
+
+               ReqFilterFields=Location,POS,Line No.,Receipt No.,Receipt Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   "Data Transfer XML Archive".SETRANGE("Receipt Date", TODAY);
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1117300000;;Container;
+                  Name=Filter;
+                  ContainerType=ContentArea }
+
+      { 50000;1  ;Field     ;
+                  Name=Password;
+                  ExtendedDatatype=Masked;
+                  CaptionML=[DEU=Passwort;
+                             ENU=Password;
+                             DES=Passwort;
+                             DEA=Passwort];
+                  SourceExpr=Password_G }
+
+      { 1117300001;1;Field  ;
+                  Name=CreateGenJournal;
+                  CaptionML=[DEU=Erstelle Fibu-Satz;
+                             ENU=Create General Journal;
+                             DES=Erstelle Fibu-Satz;
+                             DEA=Erstelle Fibu-Satz];
+                  SourceExpr=CreateGenJournal_G }
+
+      { 1117300002;1;Field  ;
+                  Name=CreateItemJournal;
+                  CaptionML=[DEU=Erstelle Artikel-Satz;
+                             ENU=Create Item Journal;
+                             DES=Erstelle Artikel-Satz;
+                             DEA=Erstelle Artikel-Satz];
+                  SourceExpr=CreateItemJournal_G }
+
+      { 1117300003;1;Field  ;
+                  Name=Import;
+                  CaptionML=[DEU=Importieren;
+                             ENU=Import;
+                             DES=Importieren;
+                             DEA=Importieren];
+                  SourceExpr=Import_G }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Password_G@50000 : Text;
+      CreateGenJournal_G@1117300000 : Boolean;
+      CreateItemJournal_G@1117300001 : Boolean;
+      Import_G@1117300002 : Boolean;
+      Text001_G@50001 : TextConst 'DEU=Falsches Passwort!;ENU=Wrong password!;DES=Falsches Passwort!;DEA=Falsches Passwort!';
+      Text002_G@50002 : TextConst 'DEU=Es wurden %1 Archivzeilen gefunden. Fortfahren?;ENU=%1 archived record were found. Continue?;DES=Es wurden %1 Archivzeilen gefunden. Fortfahren?;DEA=Es wurden %1 Archivzeilen gefunden. Fortfahren?';
+      Text003_G@50003 : TextConst 'DEU=Sie müssen mindestens eine der Optionen ''Erstelle Fibu-Satz'' oder ''Erstelle Artikel-Satz'' auswählen.;ENU=At least one of the options ''Create General Journal'' or ''Create Item Journal'' has to be selected.;DES=Sie müssen mindestens eine der Optionen ''Erstelle Fibu-Satz'' oder ''Erstelle Artikel-Satz'' auswählen.;DEA=Sie müssen mindestens eine der Optionen ''Erstelle Fibu-Satz'' oder ''Erstelle Artikel-Satz'' auswählen.';
+
+    BEGIN
+    {
+      TC100244
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

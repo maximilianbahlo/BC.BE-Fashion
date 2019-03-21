@@ -1,0 +1,231 @@
+﻿OBJECT Codeunit 5232535 Common Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LastFieldOptionString@1117300001 : Text[1024];
+      LastFieldOptionCaption@1117300000 : Text[1024];
+
+    PROCEDURE GetOptionTextFromValue@1117300000(TableNo@1117300000 : Integer;FieldNo@1117300001 : Integer;OptionValue@1117300002 : Integer) : Text[1024];
+    VAR
+      Rec@1117300003 : RecordRef;
+      FieldRef@1117300004 : FieldRef;
+    BEGIN
+      //MESSAGE(GetOptionTextFromValue(4,12,1)); //Normales Feld
+      //MESSAGE(GetOptionTextFromValue(13,5078,1)); //FlowFilter
+      //MESSAGE(GetOptionTextFromValue(232,21,13)); //FlowField
+      //MESSAGE(GetOptionTextFromValue(2000000009,18,1));
+
+      IF (TableNo = 0) OR (FieldNo = 0) THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        OPEN(TableNo,TRUE);
+        IF NOT FIELDEXIST(FieldNo) THEN
+          EXIT;
+        FieldRef := FIELD(FieldNo);
+      END;
+
+      IF FORMAT(FieldRef.TYPE) <> 'Option' THEN
+        EXIT;
+
+      LastFieldOptionString := FieldRef.OPTIONSTRING;
+      LastFieldOptionCaption := FieldRef.OPTIONCAPTION;
+
+      FieldRef.VALUE := OptionValue;
+      IF FORMAT(FieldRef) <> FORMAT(OptionValue) THEN
+        EXIT(FORMAT(FieldRef));
+    END;
+
+    PROCEDURE GetLastFieldOptionString@1117300001() : Text[1024];
+    BEGIN
+      EXIT(LastFieldOptionString);
+    END;
+
+    PROCEDURE GetLastFieldOptionCaption@1117300002() : Text[1024];
+    BEGIN
+      EXIT(LastFieldOptionCaption);
+    END;
+
+    PROCEDURE GetTableNoFromName@1117300003(TableName@1117300000 : Text[30]) : Integer;
+    VAR
+      ObjectTable@1117300001 : Record 2000000001;
+    BEGIN
+      ObjectTable.SETRANGE(Type,ObjectTable.Type::Table);
+      ObjectTable.SETRANGE("Company Name",'');
+      ObjectTable.SETFILTER(ObjectTable.Name,'@'+TableName);
+      IF ObjectTable.FINDFIRST THEN
+        EXIT(ObjectTable.ID);
+    END;
+
+    PROCEDURE ReportIsBatchJob@1117300084(Object@1119402000 : Record 2000000001) : Boolean;
+    VAR
+      ObjectMetadata@1117300000 : Record 2000000071;
+      ObjectXml@1117300001 : BigText;
+      FileStream@1117300007 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileStream";
+      FileMode@1117300008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileMode";
+      TmpFile@1117300005 : File;
+      OutStream@1117300004 : OutStream;
+      TempFilename@1117300003 : Text[1024];
+      IntByte@1117300002 : Integer;
+      InStream@1119402001 : InStream;
+      BytePos@1119402003 : Integer;
+      Byte@1117300009 : Binary[1];
+    BEGIN
+      IF NOT Object.READPERMISSION THEN
+        EXIT;
+
+      IF Object.Type <> Object.Type::Report THEN
+        EXIT;
+
+      IF NOT Object.FIND THEN
+        EXIT;
+
+      //Ermittlung mit Hilfe der Metadaten
+      IF ObjectMetadata.READPERMISSION THEN
+        IF ObjectMetadata.GET(Object.Type,Object.ID) THEN BEGIN
+          ObjectMetadata.CALCFIELDS(Metadata);
+          IF ObjectMetadata.Metadata.HASVALUE THEN BEGIN
+            ObjectMetadata.Metadata.CREATEINSTREAM(InStream);
+            ObjectXml.READ(InStream);
+            IF ObjectXml.TEXTPOS('<ProcessingOnly>1</ProcessingOnly>') > 0 THEN
+              EXIT(TRUE)
+            ELSE
+              IF ObjectXml.TEXTPOS('<ProcessingOnly>0</ProcessingOnly>') > 0 THEN
+                EXIT(FALSE);
+          END;
+        END;
+
+      //alte binäre Methode
+      Object.CALCFIELDS("BLOB Reference");
+      Object."BLOB Reference".CREATEINSTREAM(InStream);
+
+      IF ISSERVICETIER THEN BEGIN
+        TmpFile.CREATETEMPFILE;
+        TempFilename := TmpFile.NAME;
+        TmpFile.CLOSE;
+        TmpFile.CREATE(TempFilename);
+        TmpFile.CREATEOUTSTREAM(OutStream);
+        COPYSTREAM(OutStream,InStream);
+        TmpFile.CLOSE;
+
+        FileMode := 3; //1= CreateNew, 2 = Create, 3 = Open, 4 = OpenOrCreate, 5 = Truncate, 6 = Append
+        FileStream := FileStream.FileStream(TempFilename,FileMode);
+        WHILE FileStream.Position < FileStream.Length DO BEGIN
+          IntByte := FileStream.ReadByte;
+          CASE IntByte OF
+            37:
+              BytePos := 1;
+            72:
+              IF BytePos = 1 THEN
+                BytePos := 2;
+            4:
+              IF BytePos = 2 THEN
+                BytePos := 3;
+            1:
+              IF BytePos = 4 THEN
+                EXIT(TRUE);
+            ELSE
+              CASE BytePos OF
+                3:
+                  BytePos := 4;
+                4:
+                  EXIT(FALSE);
+                ELSE
+                  BytePos := 0;
+              END;
+          END;
+        END;
+        FileStream.Close;
+        FileStream.Dispose;
+
+        FILE.ERASE(TempFilename);
+      END ELSE BEGIN
+        WHILE NOT InStream.EOS DO BEGIN
+          IF InStream.READ(Byte) = 0 THEN
+            EXIT;
+          CASE Byte[1] OF
+            37:
+              BytePos := 1;
+            72:
+              IF BytePos = 1 THEN
+                BytePos := 2;
+            4:
+              IF BytePos = 2 THEN
+                BytePos := 3;
+            1:
+              IF BytePos = 4 THEN
+                EXIT(TRUE);
+            ELSE
+              CASE BytePos OF
+                3:
+                  BytePos := 4;
+                4:
+                  EXIT(FALSE);
+                ELSE
+                  BytePos := 0;
+              END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetSourceTableFromPage@1117300007(ID@1117300001 : Integer) TableNo : Integer;
+    VAR
+      Object@1117300000 : Record 2000000001;
+      ObjectMetadata@1117300003 : Record 2000000071;
+      ObjectXml@1117300002 : BigText;
+      InStream@1117300004 : InStream;
+      DummyText@1117300005 : Text[30];
+      TextPos@1117300006 : Integer;
+    BEGIN
+      IF NOT Object.READPERMISSION THEN
+        EXIT;
+
+      IF ID = 0 THEN
+        EXIT;
+
+      IF NOT Object.GET(Object.Type::Page,'',ID) THEN
+        EXIT;
+
+      //Ermittlung mit Hilfe der Metadaten
+      IF ObjectMetadata.READPERMISSION THEN
+        IF ObjectMetadata.GET(Object.Type,Object.ID) THEN BEGIN
+          ObjectMetadata.CALCFIELDS(Metadata);
+          IF ObjectMetadata.Metadata.HASVALUE THEN BEGIN
+            ObjectMetadata.Metadata.CREATEINSTREAM(InStream);
+            ObjectXml.READ(InStream);
+
+            TextPos := ObjectXml.TEXTPOS('<SourceObject SourceTable="');
+            IF TextPos > 0 THEN BEGIN
+              ObjectXml.GETSUBTEXT(DummyText,TextPos+27,MAXSTRLEN(DummyText));
+              IF DummyText <> '' THEN BEGIN
+                TextPos := STRPOS(DummyText,'"');
+                IF TextPos > 0 THEN BEGIN
+                  DummyText := COPYSTR(DummyText,1,TextPos-1);
+                  IF DummyText <> '' THEN
+                    IF NOT EVALUATE(TableNo,DummyText) THEN
+                      EXIT(0);
+                END;
+              END;
+            END;
+          END;
+        END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

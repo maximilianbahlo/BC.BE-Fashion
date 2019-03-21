@@ -1,0 +1,68 @@
+﻿OBJECT Page 5053465 Campaign Scale Ln SubP Coup.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:39:55;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassenstaffelrabatte Übersicht;
+               ENU=Campaign Scale Discount SubPage;
+               ESP=Descripción general de efectivo rebajas temporada;
+               FRA=rabais comptant saison Vue d'ensemble;
+               ITA=Cash sconti stagione Panoramica;
+               DES=Kassenstaffelrabatte Übersicht;
+               DEA=Kassenstaffelrabatte Übersicht];
+    SourceTable=Table5053398;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Campaign No.";
+                Visible=False }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="From Value" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Coupon Amount" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Coupon Campaign No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Coupon Picture" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Receipt Text 1" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Receipt Text 2" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

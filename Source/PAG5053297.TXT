@@ -1,0 +1,694 @@
+﻿OBJECT Page 5053297 POS Touchscreen
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.18;
+    Time=11:45:25;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Touchscreen-Kasse;
+               ENU=Touchscreen-POS;
+               ESP=Pedido pantalla táctil;
+               FRA=Touchscreen Commander;
+               HUN=ÉrintΣképernyΣ Pénztár;
+               ITA=Touchscreen Checkout;
+               NLD=touchscreen Afrekenen;
+               DES=Touchscreen-Kasse;
+               DEA=Touchscreen-Kasse];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    DelayedInsert=No;
+    PageType=CardPart;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 Text000_L@1117300000 : TextConst 'DEU=Hallo Welt!;ENU=Hello World!;ESP=¡Hola mundo!;FRA=Bonjour tout le monde!;HUN=Hello világ!;ITA=Ciao mondo!;NLD=Hallo wereld!;DES=Hallo Welt!;DEA=Hallo Welt!';
+                 TransferFilesManagement_LC@1117300009 : Codeunit 5053560;
+                 TableInstanceMgt_LC@1117300008 : Codeunit 5053348;
+                 ReceiptPrint_LC@1117300007 : Codeunit 5053254;
+                 PosManagement_LC@50000 : Codeunit 5053250;
+                 CashRegisterSetupII_LT@1117300006 : Record 5053261;
+                 CashRegisterSetup_LT@1117300005 : Record 5053250;
+                 MissingReports_L@1117300004 : Text;
+                 Bool_L@1117300003 : Boolean;
+                 Text001_L@1117300002 : TextConst 'DEU=Kassierung bereits geöffnet!;ENU=POS already opened!;ESP=Cobro ya está abierta!;FRA=Encaissement déjà ouvert!;HUN=Beváltás már nyitva!;ITA=Incassare già aperta!;NLD=Verzilveren al open!;DES=Kassierung bereits geöffnet!;DEA=Kassierung bereits geöffnet!';
+                 Text002_L@1117300010 : TextConst 'DEU=Kasse nicht aktiv.;ENU=POS is not active.;ESP=Pedido inactivo.;FRA=Commander inactif.;ITA=Checkout inattiva.;DES=Kasse nicht aktiv.;DEA=Kasse nicht aktiv.';
+               BEGIN
+                 // MSC 30.10.2015 Ergänzung Kassen-Add-In Dateitransfer bei Kassenstart OnInit()
+                 IF TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) AND TableInstanceMgt_LC.GetCashRegisterSetupII(CashRegisterSetupII_LT) THEN BEGIN
+                   IF CashRegisterSetupII_LT."Automatic Update" THEN BEGIN
+                     IF PageControl_GT.GetUpdateCounter THEN BEGIN
+                       COMMIT(); // TC100023
+                       IF TransferFilesManagement_LC.RUN THEN BEGIN
+                         PageControl_GT.SetUpdateCounter(TRUE);
+                       END ELSE BEGIN
+                         PageControl_GT.SetUpdateCounter(FALSE);
+                         MESSAGE('%1',GETLASTERRORTEXT);
+                       END;
+                     END;
+                   END;
+
+                   IF NOT CashRegisterSetup_LT."POS active" THEN
+                     ERROR(Text002_L);
+
+                   IF CashRegisterSetup_LT."Print Mode" = CashRegisterSetup_LT."Print Mode"::NavReport THEN BEGIN
+                     IF NOT ReceiptPrint_LC.NecessaryReportsDefinedInReportSelection(MissingReports_L) THEN
+                       ERROR(Text001_G, MissingReports_L);
+                   END;
+                   // TC100300 +++
+                   IF PosManagement_LC.IsInUseAndEmpty(CashRegisterSetup_LT) THEN
+                     ERROR(Text003_G)
+                   // TC100300 ---
+                 END ELSE BEGIN
+                   ERROR(Text002_G);
+                   EXIT;
+                 END;
+
+                 PosManagement_LC.LockSession(TRUE);
+
+                 CLEAR(POS_G);
+                 POS_G.ADDTEXT(Text000_L);
+
+                 DisplayManagement_GC.Open;
+                 DisplayManagement_GC.Update;
+               END;
+
+    OnClosePage=VAR
+                  POSFunctions_LC@1117300000 : Codeunit 5053261;
+                  Bool_L@1117300001 : Boolean;
+                  PosManagement_LC@1117300002 : Codeunit 5053250;
+                BEGIN
+                  IF Connected_G THEN BEGIN
+                    IF NOT POSFunctions_LC.CheckPOSProcessMode(CashRegisterSetup_GT) THEN BEGIN
+                      PosManagement_LC.LockSession(FALSE);
+                      PAGE.RUN(5053297);
+                    END;
+                    PosManagement_LC.LockSession(FALSE);
+                    POSFormFunction_GC.POSFormClose(CashRegisterSetup_GT);
+                  END;
+
+                  DisplayManagement_GC.Close;
+
+                  // TC100050 +++
+                  CurrPage.Interface.Cleanup;
+                  // TC100050 ---
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                Name=Content;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                Name=Interface;
+                SourceExpr=POS_G;
+                ControlAddIn=[Bedav.Pos.Surface;PublicKeyToken=b0e20e1e09c641c4] }
+
+  }
+  CODE
+  {
+    VAR
+      CashRegisterSetup_GT@1117300001 : Record 5053250;
+      POSFormFunction_GC@1117300003 : Codeunit 5053281;
+      PageControl_GT@1117300002 : Codeunit 5053293;
+      Semaphore_G@1117300004 : Boolean;
+      Connected_G@1117300007 : Boolean;
+      POS_G@1117300000 : BigText;
+      Text001_G@1117300005 : TextConst 'DEU=Für die folgenden Bonarten wurden in der Berichtsauswahl keine Berichte definiert: %1;ENU=For the following receipt types were no reports assigned in the report selection: %1;ESP=Para el siguiente Bonarten no hay informes estaban en la selección de informes definidos: %1;FRA=Pour la Bonarten suivante Aucun rapport n''a été dans la sélection du rapport défini: %1;HUN=A következΣ Bonarten nincs jelentések a jelentésben kiválasztás definiált: %1;ITA=Per il seguente Bonarten segnalazioni erano nella selezione rapporto definito: %1;NLD=Voor de volgende Bonarten waren geen meldingen in het rapport selectie gedefinieerd: %1;DES=Für die folgenden Bonarten wurden in der Berichtsauswahl keine Berichte definiert: %1;DEA=Für die folgenden Bonarten wurden in der Berichtsauswahl keine Berichte definiert: %1';
+      Text002_G@1117300006 : TextConst 'DEU=Es wurde kein Kassenstamm initialisiert.;ENU=Cash register was not initialized.;ESP=Se inicializa ninguna tensión en efectivo.;FRA=Il a été initialisé aucune contrainte de trésorerie.;HUN=Ez indítjuk készpénz törzs.;ITA=E ''stato inizializzato senza sforzo contanti.;NLD=Het werd geïnitialiseerd geen contant geld stam.;DES=Es wurde kein Kassenstamm initialisiert.;DEA=Es wurde kein Kassenstamm initialisiert.';
+      DisplayManagement_GC@1117300008 : Codeunit 5053269;
+      ProtocolFunction_GC@1117300009 : Codeunit 5053282;
+      Text003_G@50000 : TextConst 'DEU=Um einen bereits verwendeten Kassenstamm mit einer leeren Datenbank zu nutzen, müssen zuerst die Startwerte ermittelt werden.;ENU=In order to use an already used cash register with an empty database, the start values have to be determined first.;DES=Um einen bereits verwendeten Kassenstamm mit einer leeren Datenbank zu nutzen, müssen zuerst die Startwerte ermittelt werden.;DEA=Um einen bereits verwendeten Kassenstamm mit einer leeren Datenbank zu nutzen, müssen zuerst die Startwerte ermittelt werden.';
+
+    LOCAL PROCEDURE Connect@1117300003() : Boolean;
+    VAR
+      POSStyle_LT@1117300003 : Record 5053705;
+      CashRegisterSetupII_LT@1117300000 : Record 5053261;
+      POSMgmt_LC@5079200 : Codeunit 5053250;
+      Text000_L@1117300097 : TextConst 'DEU=Keine Style-Vorlage vorhanden!;ENU=No POS-Style found!;ESP=Sin estilo plantilla disponible!;FRA=Aucun modèle de style disponibles!;HUN=Nem stílus sablon áll rendelkezésre!;ITA=Nessun modello di stile disponibili!;NLD=Geen stijl template beschikbaar!;DES=Keine Style-Vorlage vorhanden!;DEA=Keine Style-Vorlage vorhanden!';
+      Text001_L@1117300096 : TextConst 'DEU=Kasse wurde nicht initialisiert!;ENU=POS is not initialized!;ESP=Cantidad restante;FRA=Quantité restante;HUN=Maradék mennyiség;ITA=Quantità rimanente;NLD=Rest. hoeveelheid;DES=Kasse wurde nicht initialisiert!;DEA=Kasse wurde nicht initialisiert!';
+      Const001_L@1117300095 : TextConst 'DEU=Artikelnummer;ENU=Item number;ESP=Nº elemento;FRA=Nº article;HUN=Cikkszám;ITA=Num. articolo;NLD=Artikelnr.;DES=Artikelnummer;DEA=Artikelnummer';
+      Const002_L@1117300094 : TextConst 'DEU=Beschreibung;ENU=Description;ESP=Descripción;FRA=Description;HUN=Leírás;ITA=Descrizione;NLD=Beschrijving;DES=Beschreibung;DEA=Beschreibung';
+      Const003_L@50001 : TextConst 'DEU=Kred. Artikelnr.;ENU=Cred. Item No.;ESP=Kred. Artículo no.;FRA=Kred. Article.;HUN=Kred. Cikk nem.;ITA=Kred. Articolo.;NLD=Kred. Artikelnr.;DES=Kred. Artikelnr.;DEA=Kred. Artikelnr.';
+      Const004_L@1117300092 : TextConst 'DEU=Kategorie;ENU=Category;ESP=Categoría;FRA=Catégorie;HUN=Kategória;ITA=Categoria;NLD=Categorie;DES=Kategorie;DEA=Kategorie';
+      Const005_L@1117300091 : TextConst 'DEU=Kundennummer;ENU=Customer number;ESP=Nº cliente;FRA=Nº client;HUN=Vásárló száma;ITA=Num. cliente;NLD=Klantnr.;DES=Kundennummer;DEA=Kundennummer';
+      Const006_L@1117300090 : TextConst 'DEU=Name;ENU=Name;ESP=Name;FRA=Name;HUN=Name;ITA=Name;NLD=Name;DES=Name;DEA=Name';
+      Const007_L@1117300089 : TextConst 'DEU=Adresse;ENU=Address;ESP=Dirección;FRA=Adresse;HUN=Cím;ITA=Indirizzo;NLD=Adres;DES=Adresse;DEA=Adresse';
+      Const008_L@1117300088 : TextConst 'DEU=Ort;ENU=City;ESP=Ciudad;FRA=Ville;HUN=Helység;ITA=Città;NLD=Plaats;DES=Ort;DEA=Ort';
+      Const009_L@1117300087 : TextConst 'DEU=Code;ENU=Code;ESP=Code;FRA=Code;HUN=Code;ITA=Code;NLD=Code;DES=Code;DEA=Code';
+      Const010_L@1117300086 : TextConst 'DEU=Name;ENU=Name;ESP=Name;FRA=Name;HUN=Name;ITA=Name;NLD=Name;DES=Name;DEA=Name';
+      Const011_L@1117300085 : TextConst 'DEU=Vorname;ENU=Prename;ESP=Nombre;FRA=Prénom;HUN=Utónév;ITA=Nome di battesimo;NLD=Voornaam;DES=Vorname;DEA=Vorname';
+      Const012_L@1117300084 : TextConst 'DEU=Stammfiliale;ENU=Master department;ESP=Filial normal;FRA=Succursale de base;HUN=Törzsüzlet;ITA=Filiale regolare;NLD=Regulier filiaal;DES=Stammfiliale;DEA=Stammfiliale';
+      Const013_L@1117300083 : TextConst 'DEU=Code;ENU=Code;ESP=Code;FRA=Code;HUN=Code;ITA=Code;NLD=Code;DES=Code;DEA=Code';
+      Const014_L@1117300082 : TextConst 'DEU=Funktion;ENU=Function;ESP=Función;FRA=Fonction;HUN=Funkció;ITA=Funzione;NLD=Functie;DES=Funktion;DEA=Funktion';
+      Const015_L@1117300081 : TextConst 'DEU=Kontaktummer;ENU=Contact number;ESP=Número de contacto;FRA=Nº contact;HUN=Kapcsolattartó-szám;ITA=Numero contatto;NLD=Contactnummer;DES=Kontaktummer;DEA=Kontaktummer';
+      Const016_L@1117300080 : TextConst 'DEU=Name;ENU=Name;ESP=Name;FRA=Name;HUN=Name;ITA=Name;NLD=Name;DES=Name;DEA=Name';
+      Const017_L@1117300079 : TextConst 'DEU=Adresse;ENU=Address;ESP=Dirección;FRA=Adresse;HUN=Cím;ITA=Indirizzo;NLD=Adres;DES=Adresse;DEA=Adresse';
+      Const018_L@1117300078 : TextConst 'DEU=Ort;ENU=City;ESP=Ciudad;FRA=Ville;HUN=Helység;ITA=Città;NLD=Plaats;DES=Ort;DEA=Ort';
+      Const019_L@1117300077 : TextConst 'DEU=Rabattcode;ENU=Discount code;ESP=Código descuento;FRA=Code réduction;HUN=Engedménykód;ITA=Codice sconto;NLD=Kortingscode;DES=Rabattcode;DEA=Rabattcode';
+      Const020_L@1117300076 : TextConst 'DEU=Rabattgrund;ENU=Discount reason;ESP=Razón descuento;FRA=Motif réduction;HUN=Levonás oka;ITA=Motivazione sconto;NLD=Kortingsreden;DES=Rabattgrund;DEA=Rabattgrund';
+      Const021_L@1117300075 : TextConst 'DEU=Mitarbeiternummer;ENU=Employee number;ESP=Número de empleado;FRA=Nº employé;HUN=Munkatársszám;ITA=Numero dipendente;NLD=Werknemersnummer;DES=Mitarbeiternummer;DEA=Mitarbeiternummer';
+      Const022_L@1117300074 : TextConst 'DEU=Vorname;ENU=First name;ESP=Nombre;FRA=Prénom;HUN=Utónév;ITA=Nome di battesimo;NLD=Voornaam;DES=Vorname;DEA=Vorname';
+      Const023_L@1117300073 : TextConst 'DEU=Nachname;ENU=Last name;ESP=Apellidos;FRA=Nom;HUN=Családnév;ITA=Cognome;NLD=Achternaam;DES=Nachname;DEA=Nachname';
+      Const024_L@1117300072 : TextConst 'DEU=Zählung bestätigen;ENU=Accept Denomination;ESP=Aceptar denominación;FRA=Accepter dénomination;HUN=Fizetés megerosítése;ITA=Accettare denominazione;NLD=Accepteer munteenheid;DES=Zählung bestätigen;DEA=Zählung bestätigen';
+      Const025_L@1117300071 : TextConst 'DEU=Neue Zählung;ENU=New Denomination;ESP=Nueva denominación;FRA=Nouvelle dénomination;HUN=Θj fizetés;ITA=Nuova denominazione;NLD=Nieuwe munteenheid;DES=Neue Zählung;DEA=Neue Zählung';
+      Const026_L@1117300070 : TextConst 'DEU=Zählung abbrechen;ENU=Cancel Denomination;ESP=Cancelar denominación;FRA=Annuler dénomination;HUN=Fizetés megszakítása;ITA=Cancellare denominazione;NLD=Annuleer munteenheid;DES=Zählung abbrechen;DEA=Zählung abbrechen';
+      Const027_L@1117300069 : TextConst 'DEU=,;ENU=.;ESP=.;FRA=.;HUN=,;ITA=.;NLD=.;DES=,;DEA=,';
+      Const028_L@1117300068 : TextConst 'DEU=Benutzercode;ENU=User Code;ESP=Código usuario;FRA=Code utilisateur;HUN=Felhasználókód;ITA=Codice utente;NLD=Gebruikerscode;DES=Benutzercode;DEA=Benutzercode';
+      Const029_L@1117300067 : TextConst 'DEU=Passwort;ENU=Password;ESP=Contraseña;FRA=Mot de passe;HUN=Jelszó;ITA=Password;NLD=Wachtwoord;DES=Passwort;DEA=Passwort';
+      Const030_L@1117300066 : TextConst 'DEU=Keine Daten für diesen Artikel verfügbar!;ENU=No data for this item available !;ESP=¡Ningún dato disponible para este elemento!;FRA=Aucune donnée disponible pour cet article !;HUN=Ehhez az árucikkhez nincsenek adatok!;ITA=Non sono disponibili dati per questo articolo!;NLD=Geen gegevens voor dit artikel beschikbaar!;DES=Keine Daten für diesen Artikel verfügbar!;DEA=Keine Daten für diesen Artikel verfügbar!';
+      Const031_L@1117300065 : TextConst 'DEU=Typ;ENU=Type;ESP=Tipo;FRA=Type;HUN=Típus;ITA=Tipo;NLD=Type;DES=Typ;DEA=Typ';
+      Const032_L@1117300064 : TextConst 'DEU=Wert;ENU=Value;ESP=Valor;FRA=Valeur;HUN=Érték;ITA=Valore;NLD=Waarde;DES=Wert;DEA=Wert';
+      Const033_L@1117300063 : TextConst 'DEU=Beschreibung;ENU=Description;ESP=Descripción;FRA=Description;HUN=Leírás;ITA=Descrizione;NLD=Beschrijving;DES=Beschreibung;DEA=Beschreibung';
+      Const034_L@1117300062 : TextConst 'DEU=Anzahl;ENU=Count;ESP=Número de;FRA=Nombre de;HUN=Darabszám;ITA=Numero di;NLD=Aantal;DES=Anzahl;DEA=Anzahl';
+      Const035_L@1117300061 : TextConst 'DEU=Lagerort;ENU=Location;ESP=Ubicación;FRA=Site;HUN=Tárolási hely;ITA=Ubicazione;NLD=Locatie;DES=Lagerort;DEA=Lagerort';
+      Const036_L@1117300060 : TextConst 'DEU=Kasse;ENU=POS;ESP=TPV;FRA=Caisse;HUN=Pénztár;ITA=POS;NLD=Kassa;DES=Kasse;DEA=Kasse';
+      Const037_L@1117300059 : TextConst 'DEU=Bonnummer;ENU=Receipt No.;ESP=Nº recibo;FRA=Nº bon;HUN=Blokkszám;ITA=Num. scontrino;NLD=Kassabonnr.;DES=Bonnummer;DEA=Bonnummer';
+      Const038_L@1117300058 : TextConst 'DEU=Barcode;ENU=Barcode;ESP=Barcode;FRA=Barcode;HUN=Barcode;ITA=Barcode;NLD=Barcode;DES=Barcode;DEA=Barcode';
+      Const039_L@1117300057 : TextConst 'DEU=Menge;ENU=Quantity;ESP=Cantidad;FRA=Quantité;HUN=Mennyiség;ITA=Quantità;NLD=Hoeveelheid;DES=Menge;DEA=Menge';
+      Const040_L@1117300056 : TextConst 'DEU=Menge retourniert;ENU=Quantity returned;ESP=Cantidad devuelta;FRA=Quantité retournée;HUN=Mennyiség visszáruzva;ITA=Quantità restituita;NLD=Hoeveelheid geretourneerd;DES=Menge retourniert;DEA=Menge retourniert';
+      Const041_L@1117300055 : TextConst 'DEU=Verkäufer;ENU=Salesperson;ESP=Vendedor;FRA=Vendeur;HUN=Eladó;ITA=Addetto alle vendite;NLD=Verkoper;DES=Verkäufer;DEA=Verkäufer';
+      Const042_L@1117300054 : TextConst 'DEU=Soll;ENU=Should;ESP=Débito;FRA=Débit;HUN=Eloírt;ITA=Debito;NLD=Debet;DES=Soll;DEA=Soll';
+      Const043_L@1117300053 : TextConst 'DEU=Ist;ENU=Is;ESP=Crédito;FRA=Crédit;HUN=Tényleges;ITA=Credito;NLD=Credit;DES=Ist;DEA=Ist';
+      Const044_L@1117300052 : TextConst 'DEU=Keine Auswahlen für diesen Kunden verfügbar!;ENU=No selections for this customer available !;ESP=No hay selecciones para este cliente disponible!;FRA=Aucune sélection pour ce client disponible!;HUN=Nincs választás erre a kliens elérhetΣ!;ITA=Nessun selezioni per questo client disponibili!;NLD=Geen selecties voor deze klant beschikbaar!;DES=Keine Auswahlen für diesen Kunden verfügbar!;DEA=Keine Auswahlen für diesen Kunden verfügbar!';
+      Const045_L@1117300051 : TextConst 'DEU=Auswahlen;ENU=Selections;ESP=Selección;FRA=Sélection;HUN=Kiválasztás;ITA=Selezione;NLD=Selectie;DES=Auswahlen;DEA=Auswahlen';
+      Const046_L@1117300050 : TextConst 'DEU=Limits;ENU=Limits;ESP=Limits;FRA=Limits;HUN=Limits;ITA=Limits;NLD=Limits;DES=Limits;DEA=Limits';
+      Const047_L@1117300049 : TextConst 'DEU=Auswahlen erlaubt;ENU=Selection Allowed;ESP=Selección permitida;FRA=Sélection autorisée;HUN=Kiválasztás engedélyezve;ITA=Selezione consentita;NLD=Selectie toegestaan;DES=Auswahlen erlaubt;DEA=Auswahlen erlaubt';
+      Const048_L@1117300048 : TextConst 'DEU=Rechnung erlaubt;ENU=Invoice allowed;ESP=Permite cuenta;FRA=Permet compte;HUN=LehetΣvé teszi figyelembe;ITA=Consente conto;NLD=Hiermee rekening;DES=Rechnung erlaubt;DEA=Rechnung erlaubt';
+      Const049_L@1117300047 : TextConst 'DEU=Auswahllimit;ENU=Selection limit;ESP=Selección Limit;FRA=sélection de limite;HUN=Limit kiválasztása;ITA=Selezione Limite;NLD=Beperk selectie;DES=Auswahllimit;DEA=Auswahllimit';
+      Const050_L@1117300046 : TextConst 'DEU=Balance;ENU=Saldo;ESP=Equilibrio;FRA=Balance;HUN=Egyensúly;ITA=Equilibrio;NLD=Balans;DES=Balance;DEA=Balance';
+      Const051_L@1117300045 : TextConst 'DEU=Kreditlimit;ENU=Credit limit;ESP=Límite de crédito;FRA=Limite de crédit;HUN=Hitelkeret;ITA=Limite di credito;NLD=Kredietlimiet;DES=Kreditlimit;DEA=Kreditlimit';
+      Const052_L@1117300044 : TextConst 'DEU=Auswahl-Saldo;ENU=Selection-Saldo;ESP=Equilibrio Selección;FRA=l''équilibre de sélection;HUN=Válogatás egyensúly;ITA=Equilibrio Selezione;NLD=Selectie balans;DES=Auswahl-Saldo;DEA=Auswahl-Saldo';
+      Const053_L@1117300043 : TextConst 'DEU=EAN;ENU=EAN;ESP=EAN;FRA=EAN;HUN=EAN;ITA=EAN;NLD=EAN;DES=EAN;DEA=EAN';
+      Const054_L@1117300042 : TextConst 'DEU=Reklamationsgrund;ENU=Return Reason;ESP=Razón devolución;FRA=Motif retour;HUN=Reklamáció oka;ITA=Motivazione reso;NLD=Retourreden;DES=Reklamationsgrund;DEA=Reklamationsgrund';
+      Const055_L@1117300041 : TextConst 'DEU=Reklamationsgründe fehlen!;ENU=Enter return reasons!;ESP=Las quejas pueden faltar!;FRA=Les plaintes peuvent être manquants!;HUN=Panaszok hiányozhat!;ITA=I reclami possono mancare!;NLD=Klachten kunnen ontbreken!;DES=Reklamationsgründe fehlen!;DEA=Reklamationsgründe fehlen!';
+      Const056_L@1117300040 : TextConst 'DEU=Farbe;ENU=Color;ESP=Color;FRA=Couleur;HUN=Szín;ITA=Colore;NLD=Kleur;DES=Farbe;DEA=Farbe';
+      Const057_L@1117300039 : TextConst 'DEU=Größengang;ENU=Size Run;ESP=Gama tallas;FRA=Éventail tailles;HUN=Méretfokozat;ITA=Gamma dimensioni;NLD=Maatcombi;DES=Größengang;DEA=Größengang';
+      Const058_L@1117300038 : TextConst 'DEU=Postleitzahl;ENU=Post Code;ESP=Código postal;FRA=Code postal;HUN=Irányítószám;ITA=Codice postale;NLD=Postcode;DES=Postleitzahl;DEA=Postleitzahl';
+      Const059_L@1117300037 : TextConst 'DEU=Telefonnummer;ENU=Phone Number;ESP=Número de teléfono;FRA=Numéro de téléphone;HUN=Telefonszám;ITA=Numero di telefono;NLD=Telefoon nummer;DES=Telefonnummer;DEA=Telefonnummer';
+      Const060_L@1117300036 : TextConst 'DEU=E-Mail;ENU=E-Mail;ESP=E-Mail;FRA=E-Mail;HUN=E-mail;ITA=E-Mail;NLD=E-Mail;DES=E-Mail;DEA=E-Mail';
+      Const061_L@1117300035 : TextConst 'DEU=Land;ENU=Country;ESP=país;FRA=pays;HUN=ország;ITA=paese;NLD=land;DES=Land;DEA=Land';
+      Const062_L@1117300034 : TextConst 'DEU=Es fehlen noch Angaben, bitte komplettieren Sie Ihre Eingabe!;ENU=Still missing parameters, please complete your input!;ESP=Existen datos que siguen desaparecidas, por favor complete su ayuda!;FRA=Il ya des données encore manquantes, s''il vous plaît compléter votre entrée!;HUN=Még mindig vannak hiányzó adatok, kérjük, töltse ki a bemenet!;ITA=Vi sono dati ancora mancanti, si prega di completare il vostro contributo!;NLD=Er zijn nog ontbrekende gegevens, vul dan uw input!;DES=Es fehlen noch Angaben, bitte komplettieren Sie Ihre Eingabe!;DEA=Es fehlen noch Angaben, bitte komplettieren Sie Ihre Eingabe!';
+      Const063_L@1117300033 : TextConst 'DEU=Größe;ENU=Size;ESP=Talla;FRA=Taille;HUN=Méret;ITA=Dimensione;NLD=Maat;DES=Größe;DEA=Größe';
+      Const064_L@1117300032 : TextConst 'DEU=Soll für Artikel ''{0}'', Variante ''{1}'' im Lagerort ''{2}'' ein Auftrag generiert werden?;ENU=Should be a offer created for item ''{0}'', variant ''{1}'' in location ''{2}''?;ESP=Objetivo para el producto ''{0}'', la variante ''{1}'' en el lugar de almacenamiento se generan ''{2}'' un trabajo?;FRA=Cible du produit ''{0}'', variante ''{1}'' dans l''emplacement de stockage ''{2}'' un emploi sont générés?;HUN=Cél, hogy a termék "{0}", változat ''{1}'' a tárolás helyére ''{2}'' munkát keletkezik?;ITA=Obiettivo per il prodotto ''{0}'', la variante ''{1}'' nella posizione di archiviazione ''{2}'' un lavoro vengono generati?;NLD=Doel voor product ''{0}'', variant ''{1}'' in de opslaglocatie ''{2}'' een baan worden gegenereerd?;DES=Soll für Artikel ''{0}'', Variante ''{1}'' im Lagerort ''{2}'' ein Auftrag generiert werden?;DEA=Soll für Artikel ''{0}'', Variante ''{1}'' im Lagerort ''{2}'' ein Auftrag generiert werden?';
+      Const065_L@1117300031 : TextConst 'DEU=Variante;ENU=Variant;ESP=Alternativa;FRA=Variante;HUN=Változatok;ITA=Alternativa;NLD=Alternatief;DES=Variante;DEA=Variante';
+      Const066_L@1117300030 : TextConst 'DEU=Dokumentnr.;ENU=Document No.;ESP=Documentar no.;FRA=Document no.;HUN=Dokumentumban.;ITA=Documento n.;NLD=Document no.;DES=Dokumentnr.;DEA=Dokumentnr.';
+      Const067_L@1117300029 : TextConst 'DEU=Postenart;ENU=Entry Type;ESP=Tipo de entrada;FRA=Type écriture;HUN=Pozíciófajta;ITA=Tipo voce;NLD=Boekingstype;DES=Postenart;DEA=Postenart';
+      Const068_L@1117300028 : TextConst 'DEU=Belegdatum;ENU=Posting Date;ESP=Fecha documento;FRA=Date de document;HUN=Bizonylat dátuma;ITA=Data documento;NLD=Documentdatum;DES=Belegdatum;DEA=Belegdatum';
+      Const069_L@1117300027 : TextConst 'DEU=Restmenge;ENU=Balance Quantity;ESP=Residuo;FRA=Résidu;HUN=Maradvány;ITA=Residuo;NLD=Residu;DES=Restmenge;DEA=Restmenge';
+      Const070_L@1117300026 : TextConst
+        'DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Istmeldung, ,Verbrauch für Montage,Montage-Istmeldung',
+        'ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output',
+        'ESP=Compras, ventas, flujo de entrada, de salida, de transferencia de acciones, de consumo, Istmeldung, de consumo para el montaje, instalación Istmeldung',
+        'FRA=Achat, vente, encaissement, écoulement, transfert de stock, consommation, Istmeldung, la consommation pour l''assemblage, l''installation Istmeldung',
+        'HUN=Beszerzés, értékesítés, beáramlás, kiáramlást, állomány átruházás, a fogyasztás, Istmeldung, fogyasztás összeszerelési, beszerelési Istmeldung',
+        'ITA=Acquisti, vendite, afflusso, deflusso, archivio di trasferimento, di consumo, Istmeldung, il consumo per il montaggio, l''installazione Istmeldung',
+        'NLD=Inkoop, verkoop, instroom, uitstroom, stock overdracht, consumptie, Istmeldung, het verbruik voor de assemblage, de installatie Istmeldung',
+        'DES=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Istmeldung, ,Verbrauch für Montage,Montage-Istmeldung',
+        'DEA=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Istmeldung, ,Verbrauch für Montage,Montage-Istmeldung';
+      Const071_L@1117300025 : TextConst 'DEU=Wechselgeldentnahme;ENU=Change withdrawal;ESP=Absorción;FRA=Fonds de caisse;HUN=Lefölözés;ITA=Assorbimento;NLD=Absorptie;DES=Wechselgeldentnahme;DEA=Wechselgeldentnahme';
+      Const072_L@1117300024 : TextConst 'DEU=Geburtstag;ENU=Birthday;ESP=Cumpleaños;FRA=Anniversaire;HUN=Születésnap;ITA=Compleanno;NLD=Verjaardag;DES=Geburtstag;DEA=Geburtstag';
+      Const073_L@1117300023 : TextConst 'DEU=Anrede;ENU=Salutation;ESP=saludo;FRA=salutation;HUN=köszöntés;ITA=saluto;NLD=begroeting;DES=Anrede;DEA=Anrede';
+      Const074_L@1117300022 : TextConst 'DEU=Straße;ENU=Street;ESP=calle;FRA=rue;HUN=utca;ITA=strada;NLD=straat;DES=Straße;DEA=Straße';
+      Const075_L@1117300021 : TextConst 'DEU=Adresszusatz;ENU=Add. Address;ESP=dirección adicional;FRA=adresse supplémentaire;HUN=további cím;ITA=indirizzo aggiuntivo;NLD=extra adres;DES=Adresszusatz;DEA=Adresszusatz';
+      Const076_L@1117300020 : TextConst 'DEU=Benachrichtigungen;ENU=Informations;ESP=Notificaciones;FRA=Notifications;HUN=Értesítések;ITA=notifiche;NLD=meldingen;DES=Benachrichtigungen;DEA=Benachrichtigungen';
+      Const077_L@1117300019 : TextConst 'DEU=Mobilnummer;ENU=Mobile Number;ESP=número de teléfono móvil;FRA=numéro de téléphone mobile;HUN=mobilszámra;ITA=numero di cellulare;NLD=mobiel nummer;DES=Mobilnummer;DEA=Mobilnummer';
+      Const078_L@1117300018 : TextConst 'DEU=Post;ENU=Post;ESP=Post;FRA=Post;HUN=Post;ITA=Post;NLD=Post;DES=Post;DEA=Post';
+      Const079_L@1117300017 : TextConst 'DEU=SMS;ENU=SMS;ESP=SMS;FRA=SMS;HUN=SMS;ITA=SMS;NLD=SMS;DES=SMS;DEA=SMS';
+      Const080_L@1117300016 : TextConst 'DEU=Telefon;ENU=Phone;ESP=Teléfono;FRA=Téléphone;HUN=Telefon;ITA=Telefono;NLD=Telefoon;DES=Telefon;DEA=Telefon';
+      Const081_L@1117300015 : TextConst 'DEU=,Herr,Frau,Unisex;ENU=,Mr.,Mrs.,Unisex;ESP=,Sr.,Sra.,Unisex;FRA=,Monsieur,Madame,Unisex;HUN=,Mr.,Mrs.,Unisex;ITA=,Mr.,la signora,unisex;NLD=,De heer,mevrouw,Unisex;DES=,Herr,Frau,Unisex;DEA=,Herr,Frau,Unisex';
+      Const082_L@5079207 : TextConst 'DEU=Titel;ENU=Title;ESP=Título;FRA=Titre;HUN=Cím;ITA=Titolo;NLD=Title;DES=Titel;DEA=Titel';
+      Const083_L@1117300110 : TextConst 'DEU=Artikelnummer 2;ENU=Item number 2;ESP=Nº elemento 2;FRA=Nº article 2;HUN=Cikkszám 2;ITA=Num. articolo 2;NLD=Artikelnr. 2;DES=Artikelnummer 2;DEA=Artikelnummer 2';
+      Const084_L@5079205 : TextConst 'DEU=VK-Preis;ENU=Sales Price;ESP=Precio de venta;FRA=Prix de vente;HUN=Eladási ár;ITA=Prezzo di vendita;NLD=Verkoopprijs;DES=VK-Preis;DEA=VK-Preis';
+      Const085_L@5079204 : TextConst 'DEU=Einkäufe;ENU=Purchases;ESP=Las compras;FRA=Achats;HUN=Vásárlások;ITA=Acquisti;NLD=het winkelen;DES=Einkäufe;DEA=Einkäufe';
+      Const086_L@5079203 : TextConst 'DEU=Datum;ENU=Date;ESP=Fecha;FRA=Date;HUN=Dátum;ITA=Data;NLD=Datum;DES=Datum;DEA=Datum';
+      Const087_L@5079202 : TextConst 'DEU=Punktestand;ENU=Points Balance;ESP=puntos de Equilibrio;FRA=Points Solde;HUN=Pont Balance;ITA=punti di equilibrio;NLD=punten Balance;DES=Punktestand;DEA=Punktestand';
+      Const088_L@5079201 : TextConst 'DEU=Bonusgruppe;ENU=Bonus Group;ESP=Grupo extra;FRA=Groupe de Bonus;HUN=Grupo extra;ITA=Bonus Group;NLD=Bonus Group;DES=Bonusgruppe;DEA=Bonusgruppe';
+      Const089_L@5079208 : TextConst 'DEU=Geschlecht;ENU=Gender;ESP=Género;FRA=Le genre;HUN=Nem;ITA=Genere;NLD=Geslacht;DES=Geschlecht;DEA=Geschlecht';
+      Const090_L@1117300098 : TextConst 'DEU=Es sind noch Eingaben notwendig!;ENU=There are still inputs necessary!;ESP=Todavía hay insumos necesarios!;FRA=Il y a des entrées encore nécessaires!;HUN=Vannak még bemenet szükséges!;ITA=Ci sono ingressi ancora necessario!;NLD=Er zijn nog steeds nodig ingangen!;DES=Es sind noch Eingaben notwendig!;DEA=Es sind noch Eingaben notwendig!';
+      Const091_L@1117300099 : TextConst 'DEU=Gutscheine;ENU=Vouchers;ESP=vales;FRA=Pièces justificatives;HUN=Az utalványok;ITA=Buoni;NLD=vouchers;DES=Gutscheine;DEA=Gutscheine';
+      Const092_L@1117300100 : TextConst 'DEU=Betrag;ENU=Amount;ESP=Cantidad;FRA=Montant;HUN=Összeg;ITA=Quantità;NLD=Bedrag;DES=Betrag;DEA=Betrag';
+      Const093_L@1117300101 : TextConst 'DEU=Erstellungsdatum;ENU=Date of issue;ESP=Fecha de emisión;FRA=Date d''Emission;HUN=Kiadás dátuma;ITA=Data di emissione;NLD=Uitgavedatum;DES=Erstellungsdatum;DEA=Erstellungsdatum';
+      Const094_L@1117300102 : TextConst 'DEU=Ablaufdatum;ENU=Expiration Date;ESP=Fecha de caducidad;FRA=Date d''expiration;HUN=Lejárati dátum;ITA=Data di scadenza;NLD=uiterste houdbaarheidsdatum;DES=Ablaufdatum;DEA=Ablaufdatum';
+      Const095_L@1117300104 : TextConst 'DEU=Restbetrag;ENU=Amount left;ESP=cantidad que queda;FRA=Montant gauche;HUN=összeg maradt;ITA=importo a sinistra;NLD=resterende bedrag;DES=Restbetrag;DEA=Restbetrag';
+      Const096_L@1117300103 : TextConst 'DEU=dd.MM.yyyy;ENU=MM/dd/yyyy;ESP=dd/MM/yyyy;FRA=dd/MM/yyyy;HUN=yyyy.MM.dd;ITA=dd/MM/yyyy;NLD=dd.MM.yyyy;DES=dd.MM.yyyy;DEA=dd.MM.yyyy';
+      Const097_L@1117300106 : TextConst 'DEU=Warenträger;ENU=Bin Code;ESP=Código bin;FRA=Code de Bin;HUN=Bin Code;ITA=Codice bin;NLD=Bin Code;DES=Warenträger;DEA=Warenträger';
+      Const098_L@1117300105 : TextConst 'DEU=Übertragen;ENU=Delivered;ESP=Entregado;FRA=Livré;HUN=Megérkezés;ITA=Consegnato;NLD=Geleverd;DES=Übertragen;DEA=Übertragen';
+      Const099_L@1117300108 : TextConst 'DEU=Lieferant;ENU=Vendor;ESP=Vendedor;FRA=Vendeur;HUN=Eladó;ITA=venditore;NLD=Verkoper;DES=Lieferant;DEA=Lieferant';
+      Const100_L@1117300107 : TextConst 'DEU=Lieferantennr.;ENU=Vendor No.;ESP=numero de vendedor;FRA=Numéro de vendeur;HUN=numar furnizor de;ITA=codice fornitore;NLD=vendor nummer;DES=Lieferantennr.;DEA=Lieferantennr.';
+      Const101_L@1117300112 : TextConst 'DEU=Von Lagerort;ENU=From Location;ESP=Localización de;FRA=Lieu de;ITA=da posizione;DES=Von Lagerort;DEA=Von Lagerort';
+      Const102_L@50000 : TextConst 'DEU=Marke;ENU=Brand;ESP=Marca;FRA=Marque;HUN=Márka;ITA=Marca;NLD=Merk;DES=Marke;DEA=Marke';
+      Const103_L@1117300093 : TextConst 'DEU=Von;ENU=From;ESP=De;FRA=De;ITA=Da;DES=Von;DEA=Von';
+      Const104_L@1117300111 : TextConst 'DEU=Bis;ENU=To;ESP=╡;FRA=A;ITA=A;DES=Bis;DEA=Bis';
+      Const105_L@1117300113 : TextConst 'DEU=Dimensionscode;ENU=Dimension Code;ESP=Código de dimensión;FRA=Code de Dimension;ITA=Codice dimensioni;DES=Dimensionscode;DEA=Dimensionscode';
+      Const106_L@1117300114 : TextConst 'DEU=Geschenk,Retoure,Bonus,alter Gutschein,Waren,Webshop,Outfit;ENU=Present,Return,Bonus,Old Voucher,Goods,Webshop,Outfit;ESP=Regalo, de retorno, bonos, vales de edad, mercancía, tienda web, vestimenta;FRA=Cadeaux, retour, prime, vieux bons, marchandises, boutique en ligne, Outfit;ITA=Regalo, ritorno, bonus, vecchi buoni, merce, negozio web, Outfit;DES=Geschenk,Retoure,Bonus,alter Gutschein,Waren,Webshop,Outfit;DEA=Geschenk,Retoure,Bonus,alter Gutschein,Waren,Webshop,Outfit';
+      Const107_L@1117300115 : TextConst 'DEU=Abschöpfung;ENU=Withdrawal;ESP=absorción;FRA=absorption;ITA=assorbimento;DES=Abschöpfung;DEA=Abschöpfung';
+      Const108_L@50003 : TextConst 'DEU=Fehlermeldung;ENU=Error message;DES=Fehlermeldung;DEA=Fehlermeldung';
+      Const109_L@50002 : TextConst 'DEU=Ungültige Eingabe!;ENU=Invalid input!;DES=Ungültige Eingabe!;DEA=Ungültige Eingabe!';
+      Const110_L@50004 : TextConst 'DEU=Identifikation;ENU=Identification;DES=Identifikation;DEA=Identifikation';
+      Const111_L@50005 : TextConst 'DEU=Es wurde keine %1 angegeben, trozdem fortfahren?;ENU=No %1 was specified, proceed anyway?;DES=Es wurde keine %1 angegeben, trozdem fortfahren?;DEA=Es wurde keine %1 angegeben, trozdem fortfahren?';
+      Const112_L@50006 : TextConst 'DEU=Kassiereranmeldung;ENU=Cashier login;DES=Kassiereranmeldung;DEA=Kassiereranmeldung';
+      Const113_L@50007 : TextConst 'DEU=Debitorenvorlage;ENU=Customer template;DES=Debitorenvorlage;DEA=Debitorenvorlage';
+      Const114_L@50008 : TextConst 'DEU=Unterschrift vorhanden;ENU=Signature exists;DES=Unterschrift vorhanden;DEA=Unterschrift vorhanden';
+      Const115_L@50009 : TextConst 'DEU=Handelsbeziehung;ENU=Trade relation;DES=Handelsbeziehung;DEA=Handelsbeziehung';
+      Const116_L@50010 : TextConst 'DEU=Sprache;ENU=Language;DES=Sprache;DEA=Sprache';
+      Const117_L@50011 : TextConst 'DEU=Bundesregion;ENU=County;DES=Bundesregion;DEA=Bundesregion';
+      Error001_L@1117300014 : TextConst 'DEU=Verbindungsaufbau zur Datenbank ist fehlgeschlagen!;ENU=Connection to database failed!;ESP=Conectarse a la base de datos no!;FRA=Connectez-vous à la base de données a échoué!;HUN=Kapcsolódni az adatbázis nem sikerült!;ITA=Connettersi al database danneggiato!;NLD=Verbinding maken met de database mislukt!;DES=Verbindungsaufbau zur Datenbank ist fehlgeschlagen!;DEA=Verbindungsaufbau zur Datenbank ist fehlgeschlagen!';
+      Error002_L@1117300013 : TextConst 'DEU=Es ist ein Lizenzfehler aufgetreten!;ENU=A license error has occured!;ESP=Se ha producido un error de licencia!;FRA=Il y avait une licence d''erreur!;HUN=Hiba engedély!;ITA=Si è verificato un errore di licenza!;NLD=Er is een fout opgetreden licentie!;DES=Es ist ein Lizenzfehler aufgetreten!;DEA=Es ist ein Lizenzfehler aufgetreten!';
+      Error003_L@1117300012 : TextConst 'DEU=Keine Style-Vorlage vorhanden!;ENU=No style template available!;ESP=Sin estilo plantilla disponible!;FRA=Aucun modèle de style disponibles!;HUN=Nem stílus sablon áll rendelkezésre!;ITA=Nessun modello di stile disponibili!;NLD=Geen stijl template beschikbaar!;DES=Keine Style-Vorlage vorhanden!;DEA=Keine Style-Vorlage vorhanden!';
+      Error004_L@1117300109 : TextConst 'DEU=Ihre Lizenz läuft in {0} Tagen ab!;ENU=Your license expires in {0} days!;ESP=Su licencia expira en {0} días!;FRA=Votre licence expire dans {0} jours!;HUN=A licenc lejár: {0} nap!;ITA=La licenza scade nel {0} giorni!;NLD=Uw licentie verloopt in {0} dagen!;DES=Ihre Lizenz läuft in {0} Tagen ab!;DEA=Ihre Lizenz läuft in {0} Tagen ab!';
+      Error005_L@1117300001 : TextConst 'DEU=Keine gültige Lizenz gefunden. Die Kasse ist nur noch {0} Tage bedienbar!;ENU=No valid license found. The POS is only available for {0} days!;ESP=Neniu valida licenco trovita. La POS nur estas disponebla por {0} tagoj!;FRA=Aucune licence valide n''a été trouvée. Le POS n''est disponible que pour {0} jours!;ITA=Nessuna licenza valida trovata. Il POS è disponibile solo per {0} giorni!;DES=Keine gültige Lizenz gefunden. Die Kasse ist nur noch {0} Tage bedienbar!;DEA=Keine gültige Lizenz gefunden. Die Kasse ist nur noch {0} Tage bedienbar!';
+      Header001_L@1117300011 : TextConst 'DEU=Postennr.;ENU=Entry No.;ESP=Nº entrada;FRA=Nº écriture;HUN=Közzétételi szám;ITA=Num. voce;NLD=Boekingsnr.;DES=Postennr.;DEA=Postennr.';
+      Header002_L@1117300010 : TextConst 'DEU=Vorgangsstufe;ENU=Action Type;ESP=Tipo acción;FRA=Type action;HUN=Folyamatlépés;ITA=Tipo azione;NLD=Actietype;DES=Vorgangsstufe;DEA=Vorgangsstufe';
+      Header003_L@1117300009 : TextConst 'DEU=Zeilenart;ENU=Line Type;ESP=Tipo línea;FRA=Type ligne;HUN=Sorfajta;ITA=Tipo riga;NLD=Regeltype;DES=Zeilenart;DEA=Zeilenart';
+      Header004_L@1117300008 : TextConst 'DEU=Kennnummer;ENU=Identification No.;ESP=Nº identificación;FRA=Nº identification;HUN=Jelzoszám;ITA=Num. identificativo;NLD=Identificatienr.;DES=Kennnummer;DEA=Kennnummer';
+      Header005_L@1117300007 : TextConst 'DEU=Name;ENU=Name;ESP=Name;FRA=Name;HUN=Name;ITA=Name;NLD=Name;DES=Name;DEA=Name';
+      Header006_L@1117300006 : TextConst 'DEU=Menge;ENU=Quantity;ESP=Cantidad;FRA=Quantité;HUN=Mennyiség;ITA=Quantità;NLD=Hoeveelheid;DES=Menge;DEA=Menge';
+      Header007_L@1117300005 : TextConst 'DEU=Preis;ENU=Price;ESP=Precio;FRA=Prix;HUN=╡r;ITA=Prezzo;NLD=Prijs;DES=Preis;DEA=Preis';
+      Header008_L@1117300004 : TextConst 'DEU=Betrag;ENU=Amount;ESP=Importe;FRA=Montant;HUN=Összeg;ITA=Importo;NLD=Bedrag;DES=Betrag;DEA=Betrag';
+      Header009_L@1117300002 : TextConst 'DEU=Verkäufercode;ENU=Salesperson Code;ESP=Código vendedor;FRA=Code vendeur;HUN=Eladókód;ITA=Codice addetto alle vendite;NLD=Verkopercode;DES=Verkäufercode;DEA=Verkäufercode';
+    BEGIN
+
+      CashRegisterSetup_GT.RESET();
+      POSMgmt_LC.GetCashRegister(CashRegisterSetup_GT);
+
+      IF POSFormFunction_GC.POSFormRun(CashRegisterSetup_GT) THEN BEGIN
+        POSStyle_LT.RESET();
+        POSStyle_LT.SETRANGE(Code,CashRegisterSetup_GT."Template Code");
+        IF NOT POSStyle_LT.FINDFIRST() THEN
+          ERROR(Text000_L)
+        ELSE BEGIN
+          CurrPage.Interface.AddConstant(Const001_L);
+          CurrPage.Interface.AddConstant(Const002_L);
+          CurrPage.Interface.AddConstant(Const003_L);
+          CurrPage.Interface.AddConstant(Const004_L);
+          CurrPage.Interface.AddConstant(Const005_L);
+          CurrPage.Interface.AddConstant(Const006_L);
+          CurrPage.Interface.AddConstant(Const007_L);
+          CurrPage.Interface.AddConstant(Const008_L);
+          CurrPage.Interface.AddConstant(Const009_L);
+          CurrPage.Interface.AddConstant(Const010_L);
+          CurrPage.Interface.AddConstant(Const011_L);
+          CurrPage.Interface.AddConstant(Const012_L);
+          CurrPage.Interface.AddConstant(Const013_L);
+          CurrPage.Interface.AddConstant(Const014_L);
+          CurrPage.Interface.AddConstant(Const015_L);
+          CurrPage.Interface.AddConstant(Const016_L);
+          CurrPage.Interface.AddConstant(Const017_L);
+          CurrPage.Interface.AddConstant(Const018_L);
+          CurrPage.Interface.AddConstant(Const019_L);
+          CurrPage.Interface.AddConstant(Const020_L);
+          CurrPage.Interface.AddConstant(Const021_L);
+          CurrPage.Interface.AddConstant(Const022_L);
+          CurrPage.Interface.AddConstant(Const023_L);
+          CurrPage.Interface.AddConstant(Const024_L);
+          CurrPage.Interface.AddConstant(Const025_L);
+          CurrPage.Interface.AddConstant(Const026_L);
+          CurrPage.Interface.AddConstant(Const027_L);
+          CurrPage.Interface.AddConstant(Const028_L);
+          CurrPage.Interface.AddConstant(Const029_L);
+          CurrPage.Interface.AddConstant(Const030_L);
+          CurrPage.Interface.AddConstant(Const031_L);
+          CurrPage.Interface.AddConstant(Const032_L);
+          CurrPage.Interface.AddConstant(Const033_L);
+          CurrPage.Interface.AddConstant(Const034_L);
+          CurrPage.Interface.AddConstant(Const035_L);
+          CurrPage.Interface.AddConstant(Const036_L);
+          CurrPage.Interface.AddConstant(Const037_L);
+          CurrPage.Interface.AddConstant(Const038_L);
+          CurrPage.Interface.AddConstant(Const039_L);
+          CurrPage.Interface.AddConstant(Const040_L);
+          CurrPage.Interface.AddConstant(Const041_L);
+          CurrPage.Interface.AddConstant(Const042_L);
+          CurrPage.Interface.AddConstant(Const043_L);
+          CurrPage.Interface.AddConstant(Const044_L);
+          CurrPage.Interface.AddConstant(Const045_L);
+          CurrPage.Interface.AddConstant(Const046_L);
+          CurrPage.Interface.AddConstant(Const047_L);
+          CurrPage.Interface.AddConstant(Const048_L);
+          CurrPage.Interface.AddConstant(Const049_L);
+          CurrPage.Interface.AddConstant(Const050_L);
+          CurrPage.Interface.AddConstant(Const051_L);
+          CurrPage.Interface.AddConstant(Const052_L);
+          CurrPage.Interface.AddConstant(Const053_L);
+          CurrPage.Interface.AddConstant(Const054_L);
+          CurrPage.Interface.AddConstant(Const055_L);
+          CurrPage.Interface.AddConstant(Const056_L);
+          CurrPage.Interface.AddConstant(Const057_L);
+          CurrPage.Interface.AddConstant(Const058_L);
+          CurrPage.Interface.AddConstant(Const059_L);
+          CurrPage.Interface.AddConstant(Const060_L);
+          CurrPage.Interface.AddConstant(Const061_L);
+          CurrPage.Interface.AddConstant(Const062_L);
+          CurrPage.Interface.AddConstant(Const063_L);
+          CurrPage.Interface.AddConstant(Const064_L);
+          CurrPage.Interface.AddConstant(Const065_L);
+          CurrPage.Interface.AddConstant(Const066_L);
+          CurrPage.Interface.AddConstant(Const067_L);
+          CurrPage.Interface.AddConstant(Const068_L);
+          CurrPage.Interface.AddConstant(Const069_L);
+          CurrPage.Interface.AddConstant(Const070_L);
+          CurrPage.Interface.AddConstant(Const071_L);
+          CurrPage.Interface.AddConstant(Const072_L);
+          CurrPage.Interface.AddConstant(Const073_L);
+          CurrPage.Interface.AddConstant(Const074_L);
+          CurrPage.Interface.AddConstant(Const075_L);
+          CurrPage.Interface.AddConstant(Const076_L);
+          CurrPage.Interface.AddConstant(Const077_L);
+          CurrPage.Interface.AddConstant(Const078_L);
+          CurrPage.Interface.AddConstant(Const079_L);
+          CurrPage.Interface.AddConstant(Const080_L);
+          CurrPage.Interface.AddConstant(Const081_L);
+          CurrPage.Interface.AddConstant(Const082_L);
+          CurrPage.Interface.AddConstant(Const083_L);
+          CurrPage.Interface.AddConstant(Const084_L);
+          CurrPage.Interface.AddConstant(Const085_L);
+          CurrPage.Interface.AddConstant(Const086_L);
+          CurrPage.Interface.AddConstant(Const087_L);
+          CurrPage.Interface.AddConstant(Const088_L);
+          CurrPage.Interface.AddConstant(Const089_L);
+          CurrPage.Interface.AddConstant(Const090_L);
+          CurrPage.Interface.AddConstant(Const091_L);
+          CurrPage.Interface.AddConstant(Const092_L);
+          CurrPage.Interface.AddConstant(Const093_L);
+          CurrPage.Interface.AddConstant(Const094_L);
+          CurrPage.Interface.AddConstant(Const095_L);
+          CurrPage.Interface.AddConstant(Const096_L);
+          CurrPage.Interface.AddConstant(Const097_L);
+          CurrPage.Interface.AddConstant(Const098_L);
+          CurrPage.Interface.AddConstant(Const099_L);
+          CurrPage.Interface.AddConstant(Const100_L);
+          CurrPage.Interface.AddConstant(Const101_L);
+          CurrPage.Interface.AddConstant(Const102_L);
+          CurrPage.Interface.AddConstant(Const103_L);
+          CurrPage.Interface.AddConstant(Const104_L);
+          CurrPage.Interface.AddConstant(Const105_L);
+          CurrPage.Interface.AddConstant(Const106_L);
+          CurrPage.Interface.AddConstant(Const107_L); // TC100142
+          CurrPage.Interface.AddConstant(Const108_L); // TC100142
+          CurrPage.Interface.AddConstant(Const109_L); // TC100142
+          CurrPage.Interface.AddConstant(Const110_L); // TC100167
+          CurrPage.Interface.AddConstant(STRSUBSTNO(Const111_L, Const107_L)); // TC100194
+
+          // TC100208 +++
+          CurrPage.Interface.AddConstant(Const112_L);
+          // TC100208 ---
+          CurrPage.Interface.AddConstant(Const113_L); // TC100274
+          // TC100277 +++
+          CurrPage.Interface.AddConstant(Const114_L);
+          CurrPage.Interface.AddConstant(Const115_L);
+          CurrPage.Interface.AddConstant(Const116_L);
+          CurrPage.Interface.AddConstant(Const117_L);
+          // TC100277 ---
+
+          CurrPage.Interface.AddError(Error001_L);
+          CurrPage.Interface.AddError(Error002_L);
+          CurrPage.Interface.AddError(Error003_L);
+          CurrPage.Interface.AddError(Error004_L);
+          CurrPage.Interface.AddError(Error005_L);
+
+          CurrPage.Interface.AddReceiptHeader(Header001_L);
+          CurrPage.Interface.AddReceiptHeader(Header002_L);
+          CurrPage.Interface.AddReceiptHeader(Header003_L);
+          CurrPage.Interface.AddReceiptHeader(Header004_L);
+          CurrPage.Interface.AddReceiptHeader(Header005_L);
+          CurrPage.Interface.AddReceiptHeader(Header006_L);
+          CurrPage.Interface.AddReceiptHeader(Header007_L);
+          CurrPage.Interface.AddReceiptHeader(Header008_L);
+          CurrPage.Interface.AddReceiptHeader(Header009_L);
+
+          CurrPage.Interface.SetVersion('NAV2017');
+          CurrPage.Interface.SetCustomer('STANDARD');
+
+          CashRegisterSetupII_LT.RESET();
+          IF CashRegisterSetupII_LT.GET(CashRegisterSetup_GT.Location,CashRegisterSetup_GT.POS) THEN BEGIN
+            COMMIT();
+            CurrPage.Interface.Connect(CashRegisterSetup_GT.Location,
+                                       CashRegisterSetup_GT.POS,
+                                       CashRegisterSetup_GT."Database User",
+                                       CashRegisterSetup_GT.Password,
+                                       POSMgmt_LC.GetDatabaseServer(),
+                                       POSMgmt_LC.GetDatabaseName(),
+                                       POSMgmt_LC.GetCompanyName(),
+                                       CashRegisterSetupII_LT."Company Name",
+                                       CashRegisterSetup_GT."Template Code",
+                                       CashRegisterSetupII_LT."License Key");
+            Connected_G := TRUE;
+          END ELSE
+            ERROR(Text001_L);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE OnAfterGetInput@1117300001(Update_P@1117300000 : Boolean);
+    VAR
+      Error_L@5079200 : Boolean;
+    BEGIN
+
+      PageControl_GT.SetPosFormFunc(POSFormFunction_GC);
+      PageControl_GT.SetCashRegister(CashRegisterSetup_GT);
+
+      IF NOT Semaphore_G THEN BEGIN
+        Semaphore_G := TRUE;
+        CLEARLASTERROR();
+        // TC100007 +++
+        COMMIT;
+        // TC100007 ---
+        Error_L := NOT PageControl_GT.RUN();
+        Semaphore_G := FALSE;
+        IF Update_P THEN
+          CurrPage.Interface.Update();
+        IF Error_L THEN
+          ERROR(GETLASTERRORTEXT);
+        COMMIT();
+      END;
+
+      PageControl_GT.ResetParams();
+
+      DisplayManagement_GC.Update;
+    END;
+
+    EVENT Interface@-1117300001::OnControlIsReady@20();
+    BEGIN
+
+      Connect();
+    END;
+
+    EVENT Interface@-1117300001::OnButtonClick@17();
+    BEGIN
+
+      PageControl_GT.SetEvent(0);
+      PageControl_GT.SetButton(CurrPage.Interface.Button);
+      PageControl_GT.SetReceiptLine(CurrPage.Interface.ReceiptLine);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnInputChanged@18();
+    BEGIN
+
+      PageControl_GT.SetEvent(1);
+      PageControl_GT.SetInput(CurrPage.Interface.Input);
+      PageControl_GT.SetReceiptLine(CurrPage.Interface.ReceiptLine);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnPasswordChanged@19();
+    BEGIN
+
+      PageControl_GT.SetEvent(2);
+      PageControl_GT.SetSalesperson(CurrPage.Interface.SalespersonCode);
+      PageControl_GT.SetPassword(CurrPage.Interface.Password);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnToolBarEvent@21();
+    BEGIN
+
+      PageControl_GT.SetEvent(3);
+      PageControl_GT.SetToolBar(CurrPage.Interface.ToolBar);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnCashCounting@22();
+    BEGIN
+
+      PageControl_GT.SetEvent(4);
+      PageControl_GT.SetCashCounting(CurrPage.Interface.CashCounting);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnTenderCounting@23();
+    BEGIN
+
+      PageControl_GT.SetEvent(5);
+      PageControl_GT.SetTenderCounting(CurrPage.Interface.TenderCounting);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnReceiptReturn@24();
+    BEGIN
+
+      PageControl_GT.SetEvent(6);
+      PageControl_GT.SetRetoureNo(CurrPage.Interface.RetoureNo);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnSelectionSale@25();
+    BEGIN
+
+      PageControl_GT.SetEvent(7);
+      PageControl_GT.SetSelectionNo(CurrPage.Interface.SelectionNo);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnSigningDone@26();
+    BEGIN
+
+      PageControl_GT.SetEvent(8);
+      PageControl_GT.SetSignResult(CurrPage.Interface.SignResult);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnMainWareItem@28();
+    BEGIN
+
+      PageControl_GT.SetEvent(9);
+      PageControl_GT.SetItem(CurrPage.Interface.Item);
+      PageControl_GT.SetItemVariant(CurrPage.Interface.ItemVariant);
+      PageControl_GT.SetLocation(CurrPage.Interface.Location);
+      PageControl_GT.SetSelectionNo(CurrPage.Interface.SelectionNo);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnFakeCustomer@29();
+    BEGIN
+
+      PageControl_GT.SetEvent(10);
+      PageControl_GT.SetFakeCustomer(CurrPage.Interface.FakeCustomer);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnDemoscopicDone@30();
+    BEGIN
+
+      PageControl_GT.SetEvent(11);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnFilterMaskClosed@31();
+    BEGIN
+
+      PageControl_GT.SetEvent(12);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnReprintReceipt@32();
+    BEGIN
+
+      PageControl_GT.SetEvent(13);
+      PageControl_GT.SetLocation(CurrPage.Interface.Location);
+      PageControl_GT.SetPos(CurrPage.Interface.Pos);
+      PageControl_GT.SetReceipt(CurrPage.Interface.Receipt);
+      OnAfterGetInput(FALSE);
+    END;
+
+    EVENT Interface@-1117300001::OnEReceipt@33();
+    BEGIN
+
+      PageControl_GT.SetEvent(14);
+      PageControl_GT.SetMail(CurrPage.Interface.Mail);
+      OnAfterGetInput(FALSE);
+    END;
+
+    EVENT Interface@-1117300001::OnSetToken@34();
+    BEGIN
+
+      PageControl_GT.SetEvent(15);
+      OnAfterGetInput(FALSE);
+    END;
+
+    EVENT Interface@-1117300001::OnCustomerSale@35();
+    BEGIN
+
+      IF POSFormFunction_GC.CheckCustomerSale(CashRegisterSetup_GT, CurrPage.Interface.Location, CurrPage.Interface.Pos,CurrPage.Interface.Receipt, CurrPage.Interface.Webservice) THEN BEGIN
+        COMMIT;
+        CurrPage.Interface.Update;
+      END;
+    END;
+
+    EVENT Interface@-1117300001::OnShortcut@36();
+    VAR
+      ButtonManagement_LC@1117300000 : Codeunit 5053284;
+    BEGIN
+      // TC100055
+
+      ProtocolFunction_GC.WriteNewProtocol(CashRegisterSetup_GT, 19, CurrPage.Interface.Shortcut, FORMAT(CurrPage.Interface.ReceiptLine), '');
+
+      PageControl_GT.SetEvent(17);
+      PageControl_GT.SetShortcut(CurrPage.Interface.Shortcut);
+      PageControl_GT.SetReceiptLine(CurrPage.Interface.ReceiptLine);
+      OnAfterGetInput(TRUE);
+    END;
+
+    EVENT Interface@-1117300001::OnOnlineReserve@37();
+    BEGIN
+      // TC100019
+
+      // MESSAGE('OnlineReserve: ' + FORMAT(CurrPage.Interface.ReserveNo));
+
+      IF POSFormFunction_GC.CheckOnlineReserve(CashRegisterSetup_GT,CurrPage.Interface.ReserveNo) THEN BEGIN
+        COMMIT();
+        CurrPage.Interface.Update();
+      END;
+    END;
+
+    EVENT Interface@-1117300001::OnCollectiveSale@38();
+    BEGIN
+      // TC100153
+
+      // MESSAGE(FORMAT(CurrPage.Interface.CollectiveNo));
+
+      IF POSFormFunction_GC.CheckCollectiveSale(CashRegisterSetup_GT,CurrPage.Interface.CollectiveNo) THEN BEGIN
+        COMMIT();
+        CurrPage.Interface.Update();
+      END;
+    END;
+
+    EVENT Interface@-1117300001::OnDynamicData@39();
+    VAR
+      DynamicDataResult_LC@50000 : Codeunit 5053592;
+    BEGIN
+      // TC100283
+
+      DynamicDataResult_LC.ProceedResult(CashRegisterSetup_GT);
+      COMMIT();
+      CurrPage.Interface.Update();
+    END;
+
+    BEGIN
+    {
+
+      TC100007
+      TC100019
+      TC100023
+      TC100050
+      TC100055
+      TC100142
+      TC100153
+      TC100167
+      TC100194
+      TC100208
+      TC100274
+      TC100277
+      TC100283
+      TC100300
+    }
+    END.
+  }
+}
+

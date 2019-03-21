@@ -1,0 +1,80 @@
+﻿OBJECT Page 5053316 Cust. No. Postscript Protocol
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053309;
+  }
+  CONTROLS
+  {
+    { 62000;   ;Container ;
+                Name=Cust. No. Postscript Protocol;
+                CaptionML=[DEU=Kunden Nr. Nachtrag Protokoll;
+                           ENU=Cust. No. Postscript Protocol;
+                           ESP=Cliente Nº protocolo de suplementos.;
+                           FRA=Numéro client de protocole de supplément.;
+                           ITA=N. cliente protocollo supplemento.;
+                           DES=Kunden Nr. Nachtrag Protokoll;
+                           DEA=Kunden Nr. Nachtrag Protokoll];
+                ContainerType=ContentArea }
+
+    { 62001;1  ;Group     ;
+                GroupType=Group }
+
+    { 62002;2  ;Group     ;
+                GroupType=Repeater }
+
+    { 62003;3  ;Field     ;
+                SourceExpr=Location }
+
+    { 62004;3  ;Field     ;
+                SourceExpr=POS }
+
+    { 62005;3  ;Field     ;
+                SourceExpr="Process No." }
+
+    { 62006;3  ;Field     ;
+                SourceExpr="Receipt No." }
+
+    { 62007;3  ;Field     ;
+                SourceExpr=Scanfield;
+                Visible=false }
+
+    { 62008;3  ;Field     ;
+                SourceExpr="Cust No.";
+                Visible=false }
+
+    { 62009;3  ;Field     ;
+                SourceExpr="Cont No." }
+
+    { 62010;3  ;Field     ;
+                SourceExpr="Serv Card No.";
+                Visible=false }
+
+    { 62011;3  ;Field     ;
+                SourceExpr="User ID" }
+
+    { 62012;3  ;Field     ;
+                SourceExpr=Date }
+
+    { 62013;3  ;Field     ;
+                SourceExpr=Time }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

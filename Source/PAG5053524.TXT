@@ -1,0 +1,108 @@
+﻿OBJECT Page 5053524 POS SVS Manual Card Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.07.18;
+    Time=18:11:06;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    PageType=Worksheet;
+    OnClosePage=BEGIN
+
+                  Result_G := CheckControls;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 50000;   ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Field     ;
+                Name=PrimaryAccountNo;
+                CaptionML=[DEU=Kartennummer;
+                           ENU=Account Number];
+                SourceExpr=PrimaryAccountNo_G }
+
+    { 50002;1  ;Field     ;
+                Name=PIN;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=PIN;
+                           ENU=PIN];
+                SourceExpr=PIN_G }
+
+  }
+  CODE
+  {
+    VAR
+      PrimaryAccountNo_G@50002 : Text[19];
+      PIN_G@50001 : Text[4];
+      Result_G@50000 : Boolean;
+      Text001_G@50006 : TextConst 'DEU=Die Kartennummer darf nur Ziffern enthalten!;ENU=Account number only contains digits!';
+      Text002_G@50005 : TextConst 'DEU=Die Kartennummer muss 19 Ziffern lang sein!;ENU=Account number must consists of 19 digits.';
+      Text003_G@50004 : TextConst 'DEU=Die PIN darf nur Ziffern enthalten!;ENU=The PIN only contains digits!';
+      Text004_G@50003 : TextConst 'DEU=Die PIN muss 4 Ziffern lang sein!;ENU=PIN must consists of 4 digits!';
+
+    PROCEDURE SetPrimaryAccountNo@50004(Value_P@50000 : Text[19]);
+    BEGIN
+
+      PrimaryAccountNo_G := Value_P;
+    END;
+
+    PROCEDURE GetPrimaryAccountNo@50005() : Text;
+    BEGIN
+
+      EXIT(PrimaryAccountNo_G);
+    END;
+
+    PROCEDURE SetPin@50002(Value_P@50000 : Text[4]);
+    BEGIN
+
+      PIN_G := Value_P;
+    END;
+
+    PROCEDURE GetPin@50003() : Text;
+    BEGIN
+
+      EXIT(PIN_G);
+    END;
+
+    PROCEDURE GetResult@50008() : Boolean;
+    BEGIN
+
+      EXIT(Result_G);
+    END;
+
+    PROCEDURE CheckControls@50010() : Boolean;
+    VAR
+      Temp_L@50000 : BigInteger;
+    BEGIN
+
+      IF STRLEN(PrimaryAccountNo_G) <> MAXSTRLEN(PrimaryAccountNo_G) THEN BEGIN
+        MESSAGE(Text002_G);
+        EXIT(FALSE);
+      END ELSE IF NOT EVALUATE(Temp_L, PrimaryAccountNo_G) THEN BEGIN
+        MESSAGE(Text001_G);
+        EXIT(FALSE);
+      END ELSE IF STRLEN(PIN_G) <> MAXSTRLEN(PIN_G) THEN BEGIN
+        MESSAGE(Text004_G);
+        EXIT(FALSE);
+      END ELSE IF NOT EVALUATE(Temp_L, PIN_G) THEN BEGIN
+        MESSAGE(Text003_G);
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+
+      TC100299
+    }
+    END.
+  }
+}
+

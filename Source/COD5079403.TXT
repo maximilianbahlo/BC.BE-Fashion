@@ -1,0 +1,62 @@
+﻿OBJECT Codeunit 5079403 Purchase Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###PurchaseLine###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeUpdateDirectUnitCost_FN@5079200(VAR PurchaseLine_PT@5079200 : Record 39);
+    BEGIN
+      WITH PurchaseLine_PT DO
+        IF NOT CheckItemExists_FN("No.") THEN BEGIN
+          UpdateUnitCost;
+          UpdateAmounts;
+          EXIT;
+        END;
+    END;
+
+    PROCEDURE AfterUpdateDirectUnitCost_FN@5079204(VAR PurchLine_PT@60600 : Record 39;xPurchLine_PT@60601 : Record 39;CalledByFieldNo_P@60602 : Integer;CurrFieldNo_P@60603 : Integer);
+    BEGIN
+      //beterna MTH 15.05.18 #1134
+      IF (CalledByFieldNo_P = PurchLine_PT.FIELDNO("Return Reason Code" )) AND (NOT PurchLine_PT.ISTEMPORARY) THEN BEGIN
+        //kein Überschreiben der Preise wenn Reklamationsgrund eingetragen
+        PurchLine_PT.VALIDATE("Direct Unit Cost",xPurchLine_PT."Direct Unit Cost");
+        PurchLine_PT.VALIDATE("Line Discount %",xPurchLine_PT."Line Discount %");
+      END;
+    END;
+
+    LOCAL PROCEDURE "###ReturnShipmentLine###"@5079203();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeInsertReturnShptLineFromReturnShptHeader_FN@5079202(VAR ReturnShptLine_PT@5079201 : Record 6651;ReturnShptHeader_PT@5079200 : Record 6650);
+    BEGIN
+      ReturnShptLine_PT."Currency Code Normal" := ReturnShptHeader_PT."Currency Code";  // beterna USC 02.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.2018 - Objekt angelegt
+      beterna USC 01.02.2018 - Quellcode aus T39 in BeforeUpdateDirectUnitCost_FN
+      beterna USC 02.02.2018 - Quellcode aus C90 in BeforeInsertReturnShptLineFromReturnShptHeader_FN
+      beterna MTH 15.05.18 #1134
+    }
+    END.
+  }
+}
+

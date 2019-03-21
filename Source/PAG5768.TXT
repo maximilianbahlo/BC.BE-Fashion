@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN10.06;
   }
   PROPERTIES
   {
@@ -26,6 +26,23 @@
                    EXIT(FindNextAllowedRec(Steps));
                  END;
 
+    OnAfterGetRecord=BEGIN
+                       // Fashion...
+                       IF "No." <> xRec."No." THEN BEGIN
+                         PurchOrder_G := '';
+                         CLEAR(WarehouseRequest_GT);
+                       END;
+                       SETRANGE("No.");
+                       // ...Fashion
+                     END;
+
+    OnNewRecord=BEGIN
+                  // Fashion...
+                  PurchOrder_G := '';
+                  CLEAR(WarehouseRequest_GT);
+                  // ...Fashion
+                END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -44,6 +61,23 @@
                       Image=OpportunitiesList;
                       OnAction=BEGIN
                                  LookupWhseRcptHeader(Rec);
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseDocStatistics_LP@5079200 : Page 5232534;
+                               BEGIN
+                                 // Fashion...
+                                 WhseDocStatistics_LP.CallCalculateValues("No.",DATABASE::"Warehouse Receipt Header");
+                                 WhseDocStatistics_LP.RUNMODAL;
+                                 // ...Fashion
                                END;
                                 }
       { 31      ;2   ;Action    ;
@@ -68,6 +102,17 @@
                       RunPageLink=Whse. Receipt No.=FIELD(No.);
                       Promoted=Yes;
                       Image=PostedReceipts;
+                      PromotedCategory=Process }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Druckauftrag;
+                                 ENU=Printjob];
+                      Description=FN;
+                      RunObject=Page 5079320;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=Document Type=CONST(Whs. Receipt),
+                                  Source Document No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=ViewPage;
                       PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -106,6 +151,29 @@
                                  GetSourceDocInbound@1001 : Codeunit 5751;
                                BEGIN
                                  GetSourceDocInbound.GetSingleInboundDoc(Rec);
+                                 GET("No.");  // Fashion
+                               END;
+                                }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=Bestellung/Avis übernehmen;
+                                 ENU=Assume Purch. Order/Advice];
+                      Description=FN;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetSourceDocument_FN;  // Fashion
+                               END;
+                                }
+      { 5079235 ;2   ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=&Artikel aus Bestellung holen;
+                                 ENU=Get items from order];
+                      Description=FN;
+                      Image=GetLines;
+                      OnAction=BEGIN
+                                 GetOrderLines_FN(Rec);
                                END;
                                 }
       { 24      ;2   ;Separator ;
@@ -152,6 +220,41 @@
                                  CrossDockMgt@1000 : Codeunit 5780;
                                BEGIN
                                  CrossDockMgt.CalculateCrossDockLines(CrossDockOpp,'',"No.","Location Code");
+                               END;
+                                }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Druckauftrag erstellen;
+                                 ENU=Create Printjob];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CreatePrintJob_LC@5079201 : Codeunit 5079245;
+                                 PrintJobHeader_LT@5079200 : Record 5079320;
+                                 Text001_L@5079203 : TextConst 'DEU=Wollen Sie einen Druckauftrag erstellen?;ENU=Would you like to create a printjob?';
+                                 Text002_L@5079202 : TextConst 'DEU=Druckauftrag %1 ist erstellt.;ENU=Printjob %1 created.';
+                               BEGIN
+                                 // Fashion...
+                                 IF NOT CONFIRM(Text001_L) THEN
+                                   EXIT;
+
+                                 CLEAR(CreatePrintJob_LC);
+                                 CreatePrintJob_LC.PrintjobFromWhsReceipt(PrintJobHeader_LT,Rec);
+                                 MESSAGE(Text002_L,PrintJobHeader_LT."No.");
+                                 // ...Fashion
+                               END;
+                                }
+      { 5079234 ;2   ;Action    ;
+                      CaptionML=[DEU=Erstelle Identnummern;
+                                 ENU=Create Ident Numbers];
+                      Image=CreateSerialNo;
+                      OnAction=VAR
+                                 IdentNoMgt_LC@5079200 : Codeunit 5079473;
+                                 Text001_L@5079201 : TextConst 'DEU=Identnummern errichtet.;ENU=Ident Numbers created';
+                               BEGIN
+                                 IdentNoMgt_LC.CreateIdentNoFromWHReceipt(Rec);
+                                 MESSAGE(Text001_L);
                                END;
                                 }
       { 8       ;1   ;ActionGroup;
@@ -204,6 +307,8 @@
                                  WhsePostRcptPrint;
                                END;
                                 }
+      { 5079233 ;0   ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
       { 21      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
@@ -252,6 +357,128 @@
                          END;
                           }
 
+    { 5079231;2;Field     ;
+                SourceExpr="Destination Type" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Destination No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // Fashion BEDAV FD 15.03.16
+                           END;
+
+                ShowMandatory=TRUE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Destination Name" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Shipping Agent Code" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 5079214;2;Field     ;
+                CaptionML=[DEU=Bestellung / Avis;
+                           ENU=Purchase Order / Advice];
+                SourceExpr=PurchOrder_G;
+                OnValidate=BEGIN
+                             ValidatePurchOrder_FN;  // Fashion
+                           END;
+
+                OnLookup=BEGIN
+                           LookUpPurchOrder_FN;  // Fashion
+                         END;
+                          }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Wareneingangs an.;
+                           ENU=Specifies the posting date of the warehouse receipt.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Posting Date" }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lieferungsnummer des Kreditors an. Sie wird im entsprechenden Feld auf dem Herkunftsbeleg bei der Buchung eingefügt.;
+                           ENU=Specifies the vendor's shipment number. It is inserted in the corresponding field on the source document during posting.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Vendor Shipment No.";
+                ShowMandatory=TRUE }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Vendor Invoice No." }
+
+    { 5079216;2;Group     ;
+                CaptionML=[DEU=Avis;
+                           ENU=Advice] }
+
+    { 5079227;3;Field     ;
+                SourceExpr="Create Advice" }
+
+    { 5079218;3;Field     ;
+                SourceExpr="Expected Receipt Date";
+                ShowMandatory=TRUE }
+
+    { 5079219;3;Field     ;
+                SourceExpr="Finish Advice" }
+
+    { 5079229;1;Group     ;
+                CaptionML=[DEU=Avisinformationen;
+                           ENU=Advice Information];
+                GroupType=Group }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Transport Method";
+                Importance=Promoted }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Transport Methode Desc." }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Transport Reference";
+                Importance=Promoted }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Est. Time of Departure ETD" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Port of Departure" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Estimated Time of Arrival ETA" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Port of Arrival" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Bill of Lading No.";
+                Importance=Promoted }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Container Type";
+                Importance=Promoted }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Container No.";
+                Importance=Promoted }
+
+    { 5079209;2;Field     ;
+                SourceExpr="No. of Boxes" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Type of shipment" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Unit Volume" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Weight }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Customs Registration No." }
+
+    { 5079220;1;Group     ;
+                CaptionML=[DEU=Information;
+                           ENU=Information] }
+
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zone an, in der die Artikel des Wareneingangs angeliefert werden, wenn Sie die gesteuerte Einlagerung und Kommissionierung verwenden.;
                            ENU=Specifies the zone in which the items are being received if you are using directed put-away and pick.];
@@ -269,18 +496,6 @@
                            ENU=Specifies the status of the warehouse receipt.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Document Status" }
-
-    { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Buchungsdatum des Wareneingangs an.;
-                           ENU=Specifies the posting date of the warehouse receipt.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Posting Date" }
-
-    { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Lieferungsnummer des Kreditors an. Sie wird im entsprechenden Feld auf dem Herkunftsbeleg bei der Buchung eingefügt.;
-                           ENU=Specifies the vendor's shipment number. It is inserted in the corresponding field on the source document during posting.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Vendor Shipment No." }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
@@ -320,10 +535,23 @@
                 SubPageView=SORTING(No.,Sorting Sequence No.);
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page5769;
-                PartType=Page }
+                PartType=Page;
+                UpdatePropagation=Both }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
+
+    { 5079217;1;Part      ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                ProviderID=97;
+                PartType=Page }
+
+    { 50792018;1;Part     ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page9090;
+                ProviderID=97;
+                PartType=Page }
 
     { 1901796907;1;Part   ;
                 ApplicationArea=#Warehouse;
@@ -348,6 +576,8 @@
   {
     VAR
       WhseDocPrint@1000 : Codeunit 5776;
+      PurchOrder_G@5079200 : Code[20];
+      WarehouseRequest_GT@5079201 : Record 5765;
 
     LOCAL PROCEDURE AutofillQtyToReceive@1();
     BEGIN
@@ -379,7 +609,103 @@
       CurrPage.UPDATE;
     END;
 
+    PROCEDURE "####Fashion####"@5079205();
     BEGIN
+    END;
+
+    PROCEDURE GetOrderLines_FN@5079204(WhseReceiptHeader_PT@5079200 : Record 7316);
+    VAR
+      WhsRecLine_LT@5079201 : Record 7317;
+      PurchLinSel_LP@5079202 : Page 5232542;
+    BEGIN
+      // Fashion...
+      CLEAR(PurchLinSel_LP);
+      PurchLinSel_LP.SetValuesFromWhseReceipt(WhseReceiptHeader_PT);
+      PurchLinSel_LP.LOOKUPMODE(TRUE);
+      PurchLinSel_LP.RUNMODAL;
+      // ...Fashion
+    END;
+
+    PROCEDURE LookUpPurchOrder_FN@5079203();
+    VAR
+      WarehouseRequest_LT@5079200 : Record 5765;
+    BEGIN
+      // Fashion...
+      TESTFIELD("Vendor No.");
+      TESTFIELD("Location Code");
+
+      CLEAR(WarehouseRequest_LT);
+      CLEAR(WarehouseRequest_GT);
+      WarehouseRequest_LT.RESET;
+      WarehouseRequest_LT.FILTERGROUP(2);
+      WarehouseRequest_LT.SETRANGE(Type,WarehouseRequest_LT.Type::Inbound);
+      WarehouseRequest_LT.SETRANGE("Document Status",WarehouseRequest_LT."Document Status"::Released);
+      WarehouseRequest_LT.SETRANGE("Destination Type",WarehouseRequest_LT."Destination Type"::Vendor);
+      WarehouseRequest_LT.SETRANGE("Destination No.","Vendor No.");
+      WarehouseRequest_LT.SETRANGE("Location Code","Location Code");
+      WarehouseRequest_LT.SETRANGE("Currency Code","Currency Code");
+      WarehouseRequest_LT.SETRANGE("Completely Handled",FALSE);
+      WarehouseRequest_LT.FILTERGROUP(0);
+      IF PAGE.RUNMODAL(0,WarehouseRequest_LT) = ACTION::LookupOK THEN BEGIN
+        WarehouseRequest_GT := WarehouseRequest_LT;
+        PurchOrder_G := WarehouseRequest_LT."Source No.";
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE ValidatePurchOrder_FN@5079202();
+    BEGIN
+      // Fashion...
+      CLEAR(WarehouseRequest_GT);
+      IF PurchOrder_G <> '' THEN BEGIN
+        WarehouseRequest_GT.SETRANGE(Type,WarehouseRequest_GT.Type::Inbound);
+        WarehouseRequest_GT.SETRANGE("Source No.",PurchOrder_G);
+        WarehouseRequest_GT.SETRANGE("Document Status",WarehouseRequest_GT."Document Status"::Released);
+        WarehouseRequest_GT.SETRANGE("Destination Type",WarehouseRequest_GT."Destination Type"::Vendor);
+        WarehouseRequest_GT.SETRANGE("Destination No.","Vendor No.");
+        WarehouseRequest_GT.SETRANGE("Location Code","Location Code");
+        WarehouseRequest_GT.SETRANGE("Currency Code","Currency Code");
+        WarehouseRequest_GT.SETRANGE("Completely Handled",FALSE);
+        WarehouseRequest_GT.FINDFIRST;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetSourceDocument_FN@5079201();
+    VAR
+      GetSourceDocuments_LR@5079200 : Report 5753;
+      Text002_L@5079202 : TextConst 'DEU=Wollen Sie die Bestellung %1 in den Wareneingang übernehmen?;ENU=Would you like to transfer the purchase order %1 to the warhouse receipt?';
+      Text003_L@5079201 : TextConst 'DEU=Keine Zeilen gefunden.;ENU=No lines found.';
+    BEGIN
+      // Fashion...
+      IF NOT CONFIRM(STRSUBSTNO(Text002_L,PurchOrder_G)) THEN
+        EXIT;
+
+      WarehouseRequest_GT.SETRECFILTER;
+      IF WarehouseRequest_GT."Source No." <> '' THEN BEGIN
+        CLEAR(GetSourceDocuments_LR);
+        GetSourceDocuments_LR.SetOneCreatedReceiptHeader(Rec);
+        GetSourceDocuments_LR.USEREQUESTPAGE(FALSE);
+        GetSourceDocuments_LR.SETTABLEVIEW(WarehouseRequest_GT);
+        GetSourceDocuments_LR.RUNMODAL;
+        PurchOrder_G := '';
+      END ELSE BEGIN
+        MESSAGE(Text003_L);
+      END;
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion
+
+      BEDAV DP 21.12.15 ShowMandatory ergänzt
+      BEDAV FD 15.03.16 - Avisinformationen ergänzt
+                        - Erfassung der Zuordnung zu Kreditor, Debitor oder Lagerort über "Destination Type" und "Destination No." analog Warenausgang
+      BEDAV FD 18.03.16 - Anordnung FN-Actions
+      BEDAV DAN 22.11.16 UpdatePropagation für SubPage auf Both gesetzt
+      beterna MTH 20.11.17 Fkt. zum Holen von Bestellzeilen -> analog Zeilen-Funktion
+    }
     END.
   }
 }

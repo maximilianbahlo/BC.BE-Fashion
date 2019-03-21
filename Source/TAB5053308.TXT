@@ -1,0 +1,823 @@
+﻿OBJECT Table 5053308 POS Import Journal online POS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.04.18;
+    Time=09:43:35;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnModify=VAR
+               POSImportCard_LP@1117300000 : Page 5053370;
+             BEGIN
+               POSImportCard_LP.UPDATE;
+             END;
+
+    OnDelete=VAR
+               POSGenJournalLine_LT@1117300000 : Record 5053340;
+             BEGIN
+               POSGenJournalLine_LT.RESET;
+               POSGenJournalLine_LT.SETRANGE("POS Document No.","POS Document No.");
+               IF POSGenJournalLine_LT.FINDSET THEN
+                 POSGenJournalLine_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Kasse Importjournal online;
+               ENU=POS Import Journal online;
+               ESP=Diario importación TPV en línea;
+               FRA=Caisse journal importation en ligne;
+               ITA=Registro importazione POS online;
+               DES=Kasse Importjournal online;
+               DEA=Kasse Importjournal online];
+    DrillDownPageID=Page5053371;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 4   ;   ;Clock Time          ;Time          ;CaptionML=[DEU=Uhrzeit;
+                                                              ENU=Clock Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Uhrzeit;
+                                                              DEA=Uhrzeit] }
+    { 5   ;   ;POS Document No.    ;Code20        ;CaptionML=[DEU=Kassenbelegnummer;
+                                                              ENU=POS Document No.;
+                                                              ESP=Nº documento TPV;
+                                                              FRA=Nº document caisse;
+                                                              ITA=Num. documento POS;
+                                                              DES=Kassenbelegnummer;
+                                                              DEA=Kassenbelegnummer] }
+    { 6   ;   ;Created (Date)      ;Date          ;CaptionML=[DEU=Erstellungsdatum;
+                                                              ENU=Created (Date);
+                                                              ESP=Creado (Fecha);
+                                                              FRA=Création (date);
+                                                              ITA=Creato (data);
+                                                              DES=Erstellungsdatum;
+                                                              DEA=Erstellungsdatum] }
+    { 7   ;   ;Created (Time)      ;Time          ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=Created (Time);
+                                                              ESP=Creado (Hora);
+                                                              FRA=Création (heure);
+                                                              ITA=Creato (ora);
+                                                              DES=Erstellungszeit;
+                                                              DEA=Erstellungszeit] }
+    { 8   ;   ;Status              ;Option        ;InitValue=Open;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status;
+                                                              ESP=Estado;
+                                                              FRA=État;
+                                                              ITA=Stato;
+                                                              DES=Status;
+                                                              DEA=Status];
+                                                   OptionCaptionML=[DEU=Offen,Fehlerhaft,Bearbeitet,Buchbar,Prüfen;
+                                                                    ENU=Open,Error,Processed,Postable,Check;
+                                                                    ESP=Abierta, defectuoso, Editado, Reservas, Registro;
+                                                                    FRA=Ouvert, défectueux, Montage, Réservations, Check;
+                                                                    ITA=Open, difettoso, Produzioni, prenotazioni, check;
+                                                                    DES=Offen,Fehlerhaft,Bearbeitet,Buchbar,Prüfen;
+                                                                    DEA=Offen,Fehlerhaft,Bearbeitet,Buchbar,Prüfen];
+                                                   OptionString=Open,Error,Processed,Postable,Check;
+                                                   Editable=Yes }
+    { 11  ;   ;Journal Template Name;Code10       ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname;
+                                                              ENU=Journal Template Name;
+                                                              ESP=Nombre plantilla diario;
+                                                              FRA=Nom modèle journal;
+                                                              ITA=Nome modello registro;
+                                                              DES=Buch.-Blattvorlagenname;
+                                                              DEA=Buch.-Blattvorlagenname] }
+    { 12  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name;
+                                                              ESP=Nombre lote diario;
+                                                              FRA=Nom feuille;
+                                                              ITA=Nome registro;
+                                                              DES=Buch.-Blattname;
+                                                              DEA=Buch.-Blattname] }
+    { 20  ;   ;Date-Filter         ;Date           }
+    { 21  ;   ;Tender-Filter       ;Code20         }
+    { 30  ;   ;No Receipts         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("POS Receipt" WHERE (Location=FIELD(Location),
+                                                                                          POS=FIELD(POS),
+                                                                                          Date=FIELD(Date),
+                                                                                          Receipt Closed=CONST(Yes),
+                                                                                          Reversal=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl Bons;
+                                                              ENU=No. Receipts;
+                                                              ESP=número Bons;
+                                                              FRA=numéro Bons;
+                                                              ITA=numero Bons;
+                                                              DES=Anzahl Bons;
+                                                              DEA=Anzahl Bons];
+                                                   Editable=No }
+    { 31  ;   ;Missing Receipts    ;Integer       ;CaptionML=[DEU=Fehlende BON's;
+                                                              ENU=Missing Receipts:;
+                                                              ESP=BON faltante de;
+                                                              FRA=BON manque de;
+                                                              ITA=Manca BON di;
+                                                              DES=Fehlende BON's;
+                                                              DEA=Fehlende BON's];
+                                                   Editable=No }
+    { 32  ;   ;No. Sales Voucher   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("POS Receipt Line" WHERE (Location=FIELD(Location),
+                                                                                               POS=FIELD(POS),
+                                                                                               Receipt Date=FIELD(Date),
+                                                                                               Action Type=FILTER(Sale),
+                                                                                               Line Type=FILTER(V-No.),
+                                                                                               Reversal=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl verkaufter Gutscheine;
+                                                              ENU=No. sold Voucher:;
+                                                              ESP=Número de artículos vendidos vales;
+                                                              FRA=Nombre d'items vendus coupons;
+                                                              ITA=Numero di articoli venduti buoni;
+                                                              DES=Anzahl verkaufter Gutscheine;
+                                                              DEA=Anzahl verkaufter Gutscheine];
+                                                   Editable=No }
+    { 33  ;   ;Sales Amount Voucher;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                            POS=FIELD(POS),
+                                                                                                            Receipt Date=FIELD(Date),
+                                                                                                            Action Type=CONST(Sale),
+                                                                                                            Line Type=CONST(V-No.)));
+                                                   CaptionML=[DEU=Verkaufsbetrag Gutscheine;
+                                                              ENU=Sales Amount Voucher;
+                                                              ESP=cantidad de ventas Vales;
+                                                              FRA=Montant des ventes Bons;
+                                                              ITA=importo delle vendite Buoni;
+                                                              DES=Verkaufsbetrag Gutscheine;
+                                                              DEA=Verkaufsbetrag Gutscheine];
+                                                   Editable=No }
+    { 34  ;   ;No. POS Process     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("POS Process" WHERE (Location=FIELD(Location),
+                                                                                          POS=FIELD(POS),
+                                                                                          Date=FIELD(Date)));
+                                                   CaptionML=[DEU=Anzahl Kassenvorgänge;
+                                                              ENU=No. POS Process:;
+                                                              ESP=Número de transacciones en efectivo;
+                                                              FRA=Nombre de transactions en espèces;
+                                                              ITA=Numero delle operazioni in contanti;
+                                                              DES=Anzahl Kassenvorgänge;
+                                                              DEA=Anzahl Kassenvorgänge];
+                                                   Editable=No }
+    { 35  ;   ;Balance             ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Gen. Journal Line"."Balance (LCY)" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                  Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                  POS Document No.=FIELD(POS Document No.)));
+                                                   CaptionML=[DEU=Saldo (Buchblatt);
+                                                              ENU=Balance (Journal);
+                                                              ESP=Balance (hoja de papel);
+                                                              FRA=Equilibre (feuille de papier);
+                                                              ITA=Saldo (foglio di carta);
+                                                              DES=Saldo (Buchblatt);
+                                                              DEA=Saldo (Buchblatt)];
+                                                   Editable=No }
+    { 36  ;   ;Product Turnover    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Realised Cross Sales Amount" WHERE (Location=FIELD(Location),
+                                                                                                                           POS=FIELD(POS),
+                                                                                                                           Receipt Date=FIELD(Date),
+                                                                                                                           Action Type=CONST(Sale),
+                                                                                                                           Line Type=FILTER(Idno|EAN Code),
+                                                                                                                           Reversal=CONST(No),
+                                                                                                                           Quantity=FIELD(Quantity Filter),
+                                                                                                                           Parent Item=CONST(No)));
+                                                   CaptionML=[DEU=Umsatz Ware;
+                                                              ENU=Product Turnover;
+                                                              ESP=Facturación producto;
+                                                              FRA=Chiff. d'aff. produit;
+                                                              ITA=Fatturato prodotto;
+                                                              DES=Umsatz Ware;
+                                                              DEA=Umsatz Ware];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 37  ;   ;Quantity Filter     ;Decimal       ;FieldClass=FlowFilter }
+    { 38  ;   ;Turnover Service    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Realised Cross Sales Amount" WHERE (Location=FIELD(Location),
+                                                                                                                           POS=FIELD(POS),
+                                                                                                                           Receipt Date=FIELD(Date),
+                                                                                                                           Action Type=CONST(Sale),
+                                                                                                                           Line Type=FILTER(Service),
+                                                                                                                           Reversal=CONST(No),
+                                                                                                                           Parent Item=CONST(No),
+                                                                                                                           POS Resource Type=CONST(Standard)));
+                                                   CaptionML=[DEU=Umsatz Service;
+                                                              ENU=Turnover Service;
+                                                              ESP=Facturación servicio;
+                                                              FRA=Chiff. d'aff. service;
+                                                              ITA=Fatturato servizio;
+                                                              DES=Umsatz Service;
+                                                              DEA=Umsatz Service];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 39  ;   ;Turnover Voucher    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("POS Receipt Line"."Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                             POS=FIELD(POS),
+                                                                                                             Receipt Date=FIELD(Date),
+                                                                                                             Action Type=CONST(Payment),
+                                                                                                             Identification No. Type=CONST(VoucherNo.),
+                                                                                                             Reversal=CONST(No)));
+                                                   CaptionML=[DEU=Umsatz Gutscheine;
+                                                              ENU=Turnover Voucher;
+                                                              ESP=comprobantes de venta;
+                                                              FRA=bons de vente;
+                                                              ITA=buoni di vendita;
+                                                              DES=Umsatz Gutscheine;
+                                                              DEA=Umsatz Gutscheine];
+                                                   Editable=No }
+    { 40  ;   ;Total Open Item Balance(Day);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                            POS=FIELD(POS),
+                                                                                                            Receipt Date=FIELD(Date),
+                                                                                                            Action Type=CONST(Open Item Balance),
+                                                                                                            Line Type=CONST(Amount),
+                                                                                                            Reversal=CONST(No)));
+                                                   CaptionML=[DEU=Summe OP-Ausgleich (Tag);
+                                                              ENU=Total Open Item Balance(Day);
+                                                              ESP=Balance elemento abierto total (Día);
+                                                              FRA=Total rapproch. postes non soldés (jour);
+                                                              ITA=Saldo voce aperta totale (giorno);
+                                                              DES=Summe OP-Ausgleich (Tag);
+                                                              DEA=Summe OP-Ausgleich (Tag)];
+                                                   Editable=No }
+    { 43  ;   ;Sum Payment Journal ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Gen. Journal Line"."Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                                 POS=FIELD(POS),
+                                                                                                                 POS Document No.=FIELD(POS Document No.),
+                                                                                                                 ActionType=CONST(Payment)));
+                                                   CaptionML=[DEU=Summe Zahlungen Buchblatt;
+                                                              ENU=Sum Payment Journal;
+                                                              ESP=pago de una suma Buchenblatt;
+                                                              FRA=paiements Somme Buchenblatt;
+                                                              ITA=pagamenti in un'unica Buchenblatt;
+                                                              DES=Summe Zahlungen Buchblatt;
+                                                              DEA=Summe Zahlungen Buchblatt];
+                                                   Editable=No }
+    { 44  ;   ;Sum Payment Receipts;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("POS Receipt Line"."Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                             POS=FIELD(POS),
+                                                                                                             Receipt Date=FIELD(Date),
+                                                                                                             Reversal=CONST(No),
+                                                                                                             Cash to Bank=CONST(No),
+                                                                                                             Action Type=CONST(Payment),
+                                                                                                             Invoice Mark=CONST(No)));
+                                                   CaptionML=[DEU=Summe Zahlungen Bons;
+                                                              ENU=Sum Payment Receipts;
+                                                              ESP=pago de una suma Bons;
+                                                              FRA=paiements Somme Bons;
+                                                              ITA=pagamenti in un'unica Bons;
+                                                              DES=Summe Zahlungen Bons;
+                                                              DEA=Summe Zahlungen Bons];
+                                                   Description=TC100222;
+                                                   Editable=No }
+    { 45  ;   ;Balance Paymenttypes;Decimal       ;CaptionML=[DEU=Zahlungen Saldo;
+                                                              ENU=Balance Payment;
+                                                              ESP=balance de pagos;
+                                                              FRA=balance des paiements;
+                                                              ITA=bilancia dei pagamenti;
+                                                              DES=Zahlungen Saldo;
+                                                              DEA=Zahlungen Saldo];
+                                                   Editable=No }
+    { 46  ;   ;SumPaymentJournalPosted;Decimal    ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Gen Journal Log"."Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                               POS=FIELD(POS),
+                                                                                                               POS Document No.=FIELD(POS Document No.),
+                                                                                                               ActionType=CONST(Payment)));
+                                                   CaptionML=[DEU=Summe Zahlungen Buchblatt (gebucht);
+                                                              ENU=Sum Payment Journal (Posted);
+                                                              ESP=pago de una suma Buchenblatt (reservado);
+                                                              FRA=paiements Somme Buchenblatt (réservé);
+                                                              ITA=pagamenti in un'unica Buchenblatt (prenotato);
+                                                              DES=Summe Zahlungen Buchblatt (gebucht);
+                                                              DEA=Summe Zahlungen Buchblatt (gebucht)];
+                                                   Editable=No }
+    { 47  ;   ;Turnover            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Realised Cross Sales Amount" WHERE (Location=FIELD(Location),
+                                                                                                                           POS=FIELD(POS),
+                                                                                                                           Receipt Date=FIELD(Date),
+                                                                                                                           Action Type=CONST(Sale),
+                                                                                                                           Line Type=FILTER(Idno|EAN Code|Service),
+                                                                                                                           Reversal=CONST(No),
+                                                                                                                           Parent Item=CONST(No)));
+                                                   CaptionML=[DEU=Umsatzerlöse;
+                                                              ENU=Turnover;
+                                                              ESP=ingresos;
+                                                              FRA=chiffre d'affaires;
+                                                              ITA=ricavi;
+                                                              DES=Umsatzerlöse;
+                                                              DEA=Umsatzerlöse];
+                                                   Editable=No }
+    { 48  ;   ;Posting Error       ;Boolean       ;CaptionML=[DEU=Fehler bei Buchung;
+                                                              ENU=Posting Error;
+                                                              ESP=reserva de error;
+                                                              FRA=erreur réservation;
+                                                              ITA=Errore di prenotazione;
+                                                              DES=Fehler bei Buchung;
+                                                              DEA=Fehler bei Buchung] }
+    { 49  ;   ;Sum Cash to Bank    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Amount (LCY)" WHERE (POS=FIELD(POS),
+                                                                                                            Location=FIELD(Location),
+                                                                                                            Receipt Date=FIELD(Date),
+                                                                                                            Reversal=CONST(No),
+                                                                                                            Action Type=CONST(Payment),
+                                                                                                            Cash to Bank=CONST(Yes)));
+                                                   CaptionML=[DEU=Summe Abschöpfungen Bons;
+                                                              ENU=Sum Cash to Bank Receipts;
+                                                              ESP=Total de gravámenes Bons;
+                                                              FRA=Total des prélèvements Bons;
+                                                              ITA=Totale prelievi Bons;
+                                                              DES=Summe Abschöpfungen Bons;
+                                                              DEA=Summe Abschöpfungen Bons];
+                                                   Editable=No }
+    { 50  ;   ;Reset Status        ;Boolean       ;CaptionML=[DEU=Status zurückgesetzt;
+                                                              ENU=Reset Status;
+                                                              ESP=Reset estado;
+                                                              FRA=remise à zéro d'état;
+                                                              ITA=ripristino dello stato;
+                                                              DES=Status zurückgesetzt;
+                                                              DEA=Status zurückgesetzt] }
+    { 51  ;   ;Posting Error Text1 ;Text250       ;CaptionML=[DEU=Buchungsfehler Text1;
+                                                              ENU=Posting Error Text1;
+                                                              ESP=errores de contabilidad Texto1;
+                                                              FRA=erreurs comptables Texte1;
+                                                              ITA=errori contabili Text1;
+                                                              DES=Buchungsfehler Text1;
+                                                              DEA=Buchungsfehler Text1] }
+    { 52  ;   ;Posting Error Text2 ;Text250       ;CaptionML=[DEU=Buchungsfehler Text2;
+                                                              ENU=Posting Error Text2;
+                                                              ESP=Texto 2 errores contables;
+                                                              FRA=erreurs comptables Texte2;
+                                                              ITA=errori contabili Testo2;
+                                                              DES=Buchungsfehler Text2;
+                                                              DEA=Buchungsfehler Text2] }
+    { 53  ;   ;Compensation Account;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Cash Register Setup"."Compensation Account" WHERE (Location=FIELD(Location),
+                                                                                                                          POS=FIELD(POS)));
+                                                   CaptionML=[DEU=Fibu Ausgleichskonto;
+                                                              ENU=Compensation Account;
+                                                              ESP=Cuenta compensación;
+                                                              FRA=Compte compensation;
+                                                              ITA=Conto di compensazione;
+                                                              DES=Fibu Ausgleichskonto;
+                                                              DEA=Fibu Ausgleichskonto] }
+    { 54  ;   ;Number of Pieces (ERP);Decimal     ;CaptionML=[DEU=Anzahl Teile (WWS);
+                                                              ENU=Number of Pieces (ERP);
+                                                              ESP=Número de piezas (WWS);
+                                                              FRA=Nombre de pièces (WWS);
+                                                              ITA=Numero di articoli (WWS);
+                                                              DES=Anzahl Teile (WWS);
+                                                              DEA=Anzahl Teile (WWS)];
+                                                   Editable=No }
+    { 55  ;   ;Number of Pieces (POS);Decimal     ;CaptionML=[DEU=Anzahl Teile (POS);
+                                                              ENU=Number of Pieces (POS);
+                                                              ESP=Número de piezas (POS);
+                                                              FRA=Nombre de pièces (POS);
+                                                              ITA=Numero di articoli (POS);
+                                                              DES=Anzahl Teile (POS);
+                                                              DEA=Anzahl Teile (POS)];
+                                                   Editable=No }
+    { 56  ;   ;Number of Pieces (Difference);Decimal;
+                                                   CaptionML=[DEU=Anzahl Teile (Differenz);
+                                                              ENU=Number of Pieces (Difference);
+                                                              ESP=Número de piezas (diferencia);
+                                                              FRA=Nombre de pièces (différence);
+                                                              ITA=Numero di articoli (differenza);
+                                                              DES=Anzahl Teile (Differenz);
+                                                              DEA=Anzahl Teile (Differenz)];
+                                                   Editable=No }
+    { 57  ;   ;Turnover Service without Item;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Realised Cross Sales Amount" WHERE (Location=FIELD(Location),
+                                                                                                                           POS=FIELD(POS),
+                                                                                                                           Receipt Date=FIELD(Date),
+                                                                                                                           Action Type=CONST(Sale),
+                                                                                                                           Line Type=FILTER(Service),
+                                                                                                                           Reversal=CONST(No),
+                                                                                                                           Parent Item=CONST(No),
+                                                                                                                           POS Resource Type=CONST(Item)));
+                                                   CaptionML=[DEU=Umsatz Service (Ware ohne Bestand);
+                                                              ENU=Turnover Service Turnover Service without Item;
+                                                              ESP=Servicio de Impuestos (no bienes en stock);
+                                                              FRA=Revenue Service (marchandises non en stock);
+                                                              ITA=Revenue Service (non merci in azione);
+                                                              DES=Umsatz Service (Ware ohne Bestand);
+                                                              DEA=Umsatz Service (Ware ohne Bestand)];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 58  ;   ;Number of Pieces (Item Jnl);Decimal;OnLookup=VAR
+                                                              ItemJournalLine_LT@1117300000 : Record 83;
+                                                            BEGIN
+                                                              ItemJournalLine_LT.RESET;
+                                                              ItemJournalLine_LT.SETRANGE("Document No.","POS Document No.");
+                                                              IF ItemJournalLine_LT.FINDSET THEN BEGIN
+                                                                  IF (ItemJournalLine_LT."Entry Type" = ItemJournalLine_LT."Entry Type"::Sale) THEN
+                                                                    PAGE.RUNMODAL(519,ItemJournalLine_LT);
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Anzahl Teile (Artikel Buchblatt);
+                                                              ENU=Number of Pieces (Item Journal);
+                                                              ESP=Número de partes (artículo Libro Diario);
+                                                              FRA=Nombre de parties (article Book Journal);
+                                                              ITA=Numero di parti (Articolo Libro ufficiale);
+                                                              DES=Anzahl Teile (Artikel Buchblatt);
+                                                              DEA=Anzahl Teile (Artikel Buchblatt)];
+                                                   Editable=No }
+    { 59  ;   ;Number of Pieces (Item Ledger);Decimal;
+                                                   CaptionML=[DEU=Anzahl Teile (Artikelposten);
+                                                              ENU=Number of Pieces (Item Ledger Entry);
+                                                              ESP=Número de piezas (elementos del artículo);
+                                                              FRA=Nombre de pièces (articles article);
+                                                              ITA=Numero di parti (articoli articolo);
+                                                              DES=Anzahl Teile (Artikelposten);
+                                                              DEA=Anzahl Teile (Artikelposten)];
+                                                   Editable=No }
+    { 60  ;   ;Number of Pieces (Transfer J);Decimal;
+                                                   CaptionML=[DEU=Anzahl Teile (Umlagerungs Buchblatt);
+                                                              ENU=Number of Pieces (Transfer Journal);
+                                                              ESP=Número de piezas (hoja de papel reordenamiento);
+                                                              FRA=Nombre de pièces (feuille de papier réarrangement);
+                                                              ITA=Numero di articoli (foglio di carta riarrangiamento);
+                                                              DES=Anzahl Teile (Umlagerungs Buchblatt);
+                                                              DEA=Anzahl Teile (Umlagerungs Buchblatt)];
+                                                   Editable=No }
+    { 61  ;   ;Number of Pieces (Transfer L);Decimal;
+                                                   CaptionML=[DEU=Anzahl Teile (Umlagerungsposten);
+                                                              ENU=Number of Pieces (Transfer Ledger Entry);
+                                                              ESP=Número de piezas (elementos de transposición);
+                                                              FRA=Nombre de pièces (élément de transfert);
+                                                              ITA=Numero di parti (articoli di riarrangiamento);
+                                                              DES=Anzahl Teile (Umlagerungsposten);
+                                                              DEA=Anzahl Teile (Umlagerungsposten)];
+                                                   Editable=No }
+    { 62  ;   ;Amount (Item Jnl)   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Item Journal Line".Amount WHERE (Document No.=FIELD(POS Document No.),
+                                                                                                     Entry Type=CONST(Sale)));
+                                                   CaptionML=[DEU=Nettobetrag (Artikel Buchblatt) Netto;
+                                                              ENU=Net Amount (Item Journal);
+                                                              ESP=importe neto (Artículo Buchenblatt) Neto;
+                                                              FRA=Montant net (article Buchenblatt) net;
+                                                              ITA=Importo netto (articolo Buchenblatt) netto;
+                                                              DES=Nettobetrag (Artikel Buchblatt) Netto;
+                                                              DEA=Nettobetrag (Artikel Buchblatt) Netto];
+                                                   Editable=No }
+    { 63  ;   ;Amount (Item Ledger);Decimal       ;CaptionML=[DEU=Nettobetrag (Artikelposten);
+                                                              ENU=Net Amount (Item Ledger Entry);
+                                                              ESP=Cantidad Neta (artículos de artículos);
+                                                              FRA=Montant net (articles article);
+                                                              ITA=Importo netto (articoli articolo);
+                                                              DES=Nettobetrag (Artikelposten);
+                                                              DEA=Nettobetrag (Artikelposten)];
+                                                   Editable=No }
+    { 64  ;   ;Amount (Transfer J) ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Item Journal Line".Amount WHERE (Document No.=FIELD(POS Document No.),
+                                                                                                     Entry Type=CONST(Transfer)));
+                                                   CaptionML=[DEU=Nettobetrag (Umlagerungs Buchblatt);
+                                                              ENU=Net Amount (Transfer Journal);
+                                                              ESP=Cantidad Neta (hoja de papel reordenamiento);
+                                                              FRA=Montant net (feuille de papier réarrangement);
+                                                              ITA=Importo netto (foglio di carta riarrangiamento);
+                                                              DES=Nettobetrag (Umlagerungs Buchblatt);
+                                                              DEA=Nettobetrag (Umlagerungs Buchblatt)];
+                                                   Editable=No }
+    { 65  ;   ;Amount (Transfer L) ;Decimal       ;CaptionML=[DEU=Nettobetrag (Umlagerungsposten);
+                                                              ENU=Net Amount (Transfer Ledger Entry);
+                                                              ESP=Cantidad Neta (elementos de transposición);
+                                                              FRA=Montant net (éléments de transposition);
+                                                              ITA=Importo netto (articoli di riarrangiamento);
+                                                              DES=Nettobetrag (Umlagerungsposten);
+                                                              DEA=Nettobetrag (Umlagerungsposten)];
+                                                   Editable=No }
+    { 66  ;   ;Amount (ERP)        ;Decimal       ;CaptionML=[DEU=Nettobetrag (WWS);
+                                                              ENU=Net Amount (ERP);
+                                                              ESP=Cantidad Neta (WWS);
+                                                              FRA=Montant net (WWS);
+                                                              ITA=Importo netto (WWS);
+                                                              DES=Nettobetrag (WWS);
+                                                              DEA=Nettobetrag (WWS)];
+                                                   Editable=No }
+    { 67  ;   ;Amount (POS)        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Net Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                                POS=FIELD(POS),
+                                                                                                                Receipt Date=FIELD(Date),
+                                                                                                                Reversal=CONST(No),
+                                                                                                                Action Type=FILTER(<>Transfer),
+                                                                                                                Line Type=FILTER(Idno|Service)));
+                                                   CaptionML=[DEU=Nettobetrag (POS);
+                                                              ENU=Net Amount (POS);
+                                                              ESP=Cantidad Neta (POS);
+                                                              FRA=Montant net (POS);
+                                                              ITA=Importo netto (POS);
+                                                              DES=Nettobetrag (POS);
+                                                              DEA=Nettobetrag (POS)];
+                                                   Editable=No }
+    { 68  ;   ;Amount (Difference) ;Decimal       ;CaptionML=[DEU=Nettobetrag (Differenz);
+                                                              ENU=Net Amount (Difference);
+                                                              ESP=cantidad neta (diferencia);
+                                                              FRA=Montant net (différence);
+                                                              ITA=Importo netto (differenza);
+                                                              DES=Nettobetrag (Differenz);
+                                                              DEA=Nettobetrag (Differenz)];
+                                                   Editable=No }
+    { 69  ;   ;Number of Pieces (Res J);Decimal   ;CaptionML=[DEU=Anzahl Teile (Ressourcen Buchblatt);
+                                                              ENU=Number of Pieces (Resource Journal);
+                                                              ESP=Número de piezas (hoja libro de recursos);
+                                                              FRA=Nombre de pièces (feuille de livres de ressources);
+                                                              ITA=Numero di articoli (foglio risorsa libro);
+                                                              DES=Anzahl Teile (Ressourcen Buchblatt);
+                                                              DEA=Anzahl Teile (Ressourcen Buchblatt)];
+                                                   Editable=No }
+    { 70  ;   ;Number of Pieces (Res L);Decimal   ;CaptionML=[DEU=Anzahl Teile (Ressourcenposten);
+                                                              ENU=Number of Pieces (Resource Ledger Entry);
+                                                              ESP=Número de piezas (Recurso);
+                                                              FRA=Nombre de pièces (élément de ressource);
+                                                              ITA=Numero di parti (elemento di risorsa);
+                                                              DES=Anzahl Teile (Ressourcenposten);
+                                                              DEA=Anzahl Teile (Ressourcenposten)];
+                                                   Editable=No }
+    { 71  ;   ;Amount (Res J)      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Res. Journal Line"."Total Price" WHERE (Document No.=FIELD(POS Document No.)));
+                                                   CaptionML=[DEU=Nettobetrag (Ressourcen Buchblatt) Netto;
+                                                              ENU=Net Amount (Resource Journal);
+                                                              ESP=importe neto (recurso de hoja de libro) neta;
+                                                              FRA=Montant net (feuille de livre de ressources) net;
+                                                              ITA=Importo netto (risorsa libro foglio) netto;
+                                                              DES=Nettobetrag (Ressourcen Buchblatt) Netto;
+                                                              DEA=Nettobetrag (Ressourcen Buchblatt) Netto];
+                                                   Editable=No }
+    { 72  ;   ;Amount (Res L)      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Res. Ledger Entry"."Total Price" WHERE (Document No.=FIELD(POS Document No.)));
+                                                   CaptionML=[DEU=Nettobetrag (Ressourcenposten);
+                                                              ENU=Net Amount (Resource Ledger Entry);
+                                                              ESP=Cantidad Neta (Recurso);
+                                                              FRA=Montant net (élément de ressource);
+                                                              ITA=Importo netto (voce di risorse);
+                                                              DES=Nettobetrag (Ressourcenposten);
+                                                              DEA=Nettobetrag (Ressourcenposten)];
+                                                   Editable=No }
+    { 73  ;   ;ErrorLines          ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("POS Gen Jnl Error Text" WHERE (POS Document No.=FIELD(POS Document No.),
+                                                                                                     POS Check Error=CONST(No)));
+                                                   CaptionML=[DEU=Fehlerzeilen;
+                                                              ENU=Error Lines;
+                                                              ESP=líneas de error;
+                                                              FRA=lignes d'erreur;
+                                                              ITA=linee di errore;
+                                                              DES=Fehlerzeilen;
+                                                              DEA=Fehlerzeilen];
+                                                   Editable=No }
+    { 74  ;   ;Status checked      ;Boolean       ;CaptionML=[DEU=Status geprüft;
+                                                              ENU=Status checked;
+                                                              ESP=estado desprotegido;
+                                                              FRA=Etat contrôlé;
+                                                              ITA=stato controllato;
+                                                              DES=Status geprüft;
+                                                              DEA=Status geprüft] }
+    { 76  ;   ;Note exist          ;Boolean       ;CaptionML=[DEU=Notiz vorhanden;
+                                                              ENU=Note exist;
+                                                              ESP=nota disponibles;
+                                                              FRA=Note disponible;
+                                                              ITA=nota disponibili;
+                                                              DES=Notiz vorhanden;
+                                                              DEA=Notiz vorhanden] }
+    { 77  ;   ;ErrorLinesPOSCheck  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("POS Gen Jnl Error Text" WHERE (POS Document No.=FIELD(POS Document No.),
+                                                                                                     POS Check Error=CONST(Yes)));
+                                                   CaptionML=[DEU=Fehlerzeilen Kassenprüfung;
+                                                              ENU=Error Lines POS Check;
+                                                              ESP=auditoría línea de error;
+                                                              FRA=vérification Erreur de ligne;
+                                                              ITA=Audit linea di errore;
+                                                              DES=Fehlerzeilen Kassenprüfung;
+                                                              DEA=Fehlerzeilen Kassenprüfung];
+                                                   Editable=No }
+    { 78  ;   ;Additional Table archived;Boolean  ;CaptionML=[DEU=Erweiterte Tabellen archiviert;
+                                                              ENU=Archived Additional Data];
+                                                   Description=TC100135 }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Date,POS Document No.      ;Clustered=Yes }
+    {    ;Status                                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetBalancePaymentType@1117300000();
+    BEGIN
+      CALCFIELDS("Sum Payment Journal",SumPaymentJournalPosted,"Sum Cash to Bank","Sum Payment Receipts");
+      "Balance Paymenttypes" := ("Sum Payment Journal" + SumPaymentJournalPosted) - ("Sum Payment Receipts" - "Sum Cash to Bank");
+    END;
+
+    PROCEDURE CalcQuantity@1117300001();
+    VAR
+      ItemLedgerEntry_LT@1117300000 : Record 32;
+      ItemJournalLine_LT@1117300001 : Record 83;
+      POSReceiptLine_LT@1117300002 : Record 5053251;
+      ResJournalLine_LT@1117300005 : Record 207;
+      ResLedgerEntry_LT@1117300004 : Record 203;
+    BEGIN
+      ItemJournalLine_LT.RESET;
+      ItemJournalLine_LT.SETRANGE("Document No.","POS Document No.");
+      IF ItemJournalLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          CASE ItemJournalLine_LT."Entry Type" OF
+            ItemJournalLine_LT."Entry Type"::Sale : "Number of Pieces (Item Jnl)" += ABS(ItemJournalLine_LT.Quantity);
+            ItemJournalLine_LT."Entry Type"::Transfer : "Number of Pieces (Transfer J)" += ABS(ItemJournalLine_LT.Quantity);
+          END;
+        UNTIL ItemJournalLine_LT.NEXT = 0;
+      END;
+
+      ItemLedgerEntry_LT.RESET;
+      ItemLedgerEntry_LT.SETRANGE("Document No.","POS Document No.");
+      IF ItemLedgerEntry_LT.FINDSET THEN BEGIN
+        REPEAT
+          ItemLedgerEntry_LT.CALCFIELDS("Sales Amount (Actual)"); // TC100010
+          CASE ItemLedgerEntry_LT."Entry Type" OF
+            ItemLedgerEntry_LT."Entry Type"::Sale :
+              BEGIN
+                "Number of Pieces (Item Ledger)" += ABS(ItemLedgerEntry_LT.Quantity);
+                ItemLedgerEntry_LT.CALCFIELDS("Sales Amount (Actual)");
+                "Amount (Item Ledger)" += ItemLedgerEntry_LT."Sales Amount (Actual)";
+              END;
+            ItemLedgerEntry_LT."Entry Type"::Transfer :
+              BEGIN
+                "Number of Pieces (Transfer L)" += ABS(ItemLedgerEntry_LT.Quantity);
+                "Amount (Transfer L)" += ItemLedgerEntry_LT."Sales Amount (Actual)";
+              END;
+          END;
+        UNTIL ItemLedgerEntry_LT.NEXT = 0;
+      END;
+
+      ResJournalLine_LT.RESET;
+      ResJournalLine_LT.SETRANGE("Document No.","POS Document No.");
+      ResJournalLine_LT.SETRANGE("Entry Type",ResJournalLine_LT."Entry Type"::Sale);
+      IF ResJournalLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          "Number of Pieces (Res J)" += ABS(ResJournalLine_LT.Quantity);
+        UNTIL ResJournalLine_LT.NEXT = 0;
+      END;
+
+      ResLedgerEntry_LT.RESET;
+      ResLedgerEntry_LT.SETRANGE("Document No.","POS Document No.");
+      ResLedgerEntry_LT.SETRANGE("Entry Type",ResLedgerEntry_LT."Entry Type"::Sale);
+      IF ResLedgerEntry_LT.FINDSET THEN BEGIN
+        REPEAT
+          "Number of Pieces (Res L)" += ABS(ResLedgerEntry_LT.Quantity);
+        UNTIL ResLedgerEntry_LT.NEXT = 0;
+      END;
+
+
+      POSReceiptLine_LT.RESET;
+      POSReceiptLine_LT.SETRANGE(Location,Location);
+      POSReceiptLine_LT.SETRANGE(POS,POS);
+      POSReceiptLine_LT.SETRANGE("Receipt Date",Date);
+      POSReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      POSReceiptLine_LT.SETFILTER("Line Type",'%1 | %2',POSReceiptLine_LT."Line Type"::Idno,POSReceiptLine_LT."Line Type"::Service);
+      IF POSReceiptLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          "Number of Pieces (POS)" += ABS(POSReceiptLine_LT.Quantity);
+        UNTIL POSReceiptLine_LT.NEXT = 0;
+      END;
+
+
+      "Number of Pieces (ERP)" := "Number of Pieces (Item Jnl)" + "Number of Pieces (Item Ledger)" + "Number of Pieces (Transfer J)" + "Number of Pieces (Transfer L)" + "Number of Pieces (Res J)" + "Number of Pieces (Res L)";
+
+      "Number of Pieces (Difference)" := "Number of Pieces (POS)" - "Number of Pieces (ERP)";
+
+      "Amount (ERP)" := "Amount (Item Jnl)" + "Amount (Item Ledger)" + "Amount (Transfer J)" + "Amount (Transfer L)" + "Amount (Res J)" + "Amount (Res L)" ;
+
+      "Amount (Difference)" := "Amount (POS)" - "Amount (ERP)";
+    END;
+
+    PROCEDURE ValidateStatus@1117300005(ValidateForPosting_P@1117300004 : Boolean;Automatic_P@1117300005 : Boolean);
+    VAR
+      POSGenJnlErrorText_LT@1117300000 : Record 5053347;
+      POSGenJournalLine_LT@1117300002 : Record 5053340;
+      POSSetup_LT@1117300011 : Record 5053260;
+      CashRegisterSetup_LT@50000 : Record 5053250;
+      POSGenJnlCheck_LC@1117300001 : Codeunit 5053350;
+      LineError_L@1117300003 : Boolean;
+      GenJournalBatch_LT@72300 : Record 232;
+      Text001_L@72301 : TextConst 'DEU=Bitte Nummerserie im Buchblattname %1 entfernen!;ENU=Remove No. Series in Journal Batch Name %1!;ESP=Por favor, elimine serie de números en el nombre de la hoja del libro %1!;FRA=S''il vous plaît supprimer le numéro de série dans le nom feuille de livre %1!;ITA=Si prega di rimuovere il numero di serie nella scheda libro nome %1!;DES=Bitte Nummerserie im Buchblattname %1 entfernen!;DEA=Bitte Nummerserie im Buchblattname %1 entfernen!';
+      POSCheck_LC@1117300006 : Codeunit 5053345;
+      Text002_L@1117300007 : TextConst 'DEU=Bitte Kassenprüfungsposten prüfen.;ENU=Please check POS Check Entries.;ESP=Por favor, compruebe comprobar los elementos.;FRA=Vérifiez S''il vous plaît vérifier les articles.;ITA=Controllare Si prega di verificare gli elementi.;DES=Bitte Kassenprüfungsposten prüfen.;DEA=Bitte Kassenprüfungsposten prüfen.';
+      POSFinanceManagement_LT@1117300008 : Codeunit 5053340;
+      SetBalanceforPOSInvoices_LR@1117300009 : Report 5053263;
+      POSImportJournalonlinePOS_LT@1117300010 : Record 5053308;
+    BEGIN
+      IF (NOT ValidateForPosting_P) AND "Status checked" THEN
+        EXIT;
+
+        CLEAR(LineError_L);
+        SetBalancePaymentType();
+        CALCFIELDS(Balance);
+
+        POSGenJnlCheck_LC.DeleteErrorLines(Rec);
+
+        GenJournalBatch_LT.RESET;
+        IF GenJournalBatch_LT.GET("Journal Template Name","Journal Batch Name") THEN
+          IF GenJournalBatch_LT."No. Series" <> '' THEN
+          BEGIN
+            POSGenJnlErrorText_LT.RESET;
+            POSGenJnlErrorText_LT.INIT;
+            POSGenJnlErrorText_LT."POS Document No." := "POS Document No.";
+            POSGenJnlErrorText_LT."Line No." := -1;
+            POSGenJnlErrorText_LT."Error Text" := STRSUBSTNO(Text001_L,"Journal Batch Name");
+            POSGenJnlErrorText_LT.INSERT;
+          END;
+
+        POSFinanceManagement_LT.CompareReceiptGJL(Rec);
+        POSFinanceManagement_LT.GenJnlOfReceiptLnIfExists(Rec,FALSE);     // TC100135
+
+        // TC100011 +++
+        IF CashRegisterSetup_LT.GET(Location,POS) AND CashRegisterSetup_LT."Generate Invoice" THEN BEGIN  // TC100135  Performanceoptimierung
+          POSImportJournalonlinePOS_LT := Rec;
+          POSImportJournalonlinePOS_LT.SETRECFILTER;
+          SetBalanceforPOSInvoices_LR.SETTABLEVIEW(POSImportJournalonlinePOS_LT);
+          SetBalanceforPOSInvoices_LR.SetAutomaticProcess(TRUE);
+          SetBalanceforPOSInvoices_LR.RUNMODAL;
+        END;      // TC100135  Performanceoptimierung
+        // TC100011 ---
+
+        POSGenJournalLine_LT.RESET;
+        POSGenJournalLine_LT.SETRANGE(Amount,0);
+        POSGenJournalLine_LT.DELETEALL;
+
+        POSGenJournalLine_LT.RESET;
+        POSGenJournalLine_LT.SETRANGE("POS Document No.","POS Document No.");
+        IF POSGenJournalLine_LT.FINDSET THEN BEGIN
+          REPEAT
+            CLEAR(POSGenJnlCheck_LC);
+            POSGenJnlCheck_LC.RUN(POSGenJournalLine_LT);
+          UNTIL POSGenJournalLine_LT.NEXT = 0;
+        END
+        ELSE BEGIN
+          Status := Status::Processed;
+          MODIFY(TRUE);
+          EXIT;
+        END;
+
+        POSCheck_LC.DoPosCheck(Rec);
+
+        COMMIT;
+
+        CALCFIELDS(ErrorLines);
+        CALCFIELDS(ErrorLinesPOSCheck);
+        "Status checked" := TRUE;
+
+        CASE TRUE OF
+          (ROUND("Balance Paymenttypes",0.01) <> 0) OR (Balance <> 0) OR (ErrorLines > 0)  : Status := Status::Error;
+          (ErrorLinesPOSCheck > 0) : Status := Status::Check;
+          ELSE
+            Status := Status::Open;
+        END;
+
+        MODIFY(TRUE);
+    END;
+
+    PROCEDURE SetStatusChecked@1117300002(POSGenJournalLine_PT@1117300000 : Record 5053340);
+    BEGIN
+
+      RESET();
+      GET(POSGenJournalLine_PT.Location,POSGenJournalLine_PT.POS,POSGenJournalLine_PT."Posting Date",POSGenJournalLine_PT."POS Document No.");
+      "Status checked"  := FALSE;
+      MODIFY(TRUE);
+    END;
+
+    BEGIN
+    {
+      TC100010
+      TC100011
+      TC100135
+      TC100222
+    }
+    END.
+  }
+}
+

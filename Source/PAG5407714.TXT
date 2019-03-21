@@ -1,0 +1,228 @@
+﻿OBJECT Page 5407714 Weight - Shipmend Packages
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE,Weight;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Pakete;
+               ENU=Packages];
+    SourceTable=Table5079415;
+    SourceTableView=SORTING(Shipment No.);
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 // Initial keine Zeilen anzeigen....
+                 SETRANGE("Shipment No.",'XXXXXXX');
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcWeight_G := GetCalculatedWeight(Rec);
+                       WeightDifference_G := CalcWeightDifference(CalcWeight_G,Weight);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079209 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079210 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Werte pflegen;
+                                 ENU=Maintain Values];
+                      Image=Edit }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU="""Gewicht""";
+                                 ENU="""Weight"""];
+                      Image=Edit;
+                      OnAction=VAR
+                                 PackageHeader@5079200 : Record 5079415;
+                               BEGIN
+                                 UpdateValues(FIELDNO(Weight),FALSE);
+                               END;
+                                }
+      { 5079213 ;2   ;Action    ;
+                      CaptionML=[DEU="""Etikett gedruckt""";
+                                 ENU="""Label Printed"""];
+                      Image=Edit;
+                      OnAction=BEGIN
+                                 UpdateValues(FIELDNO("Label Printed"),FALSE);
+                               END;
+                                }
+      { 5079211 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Werte zurücksetzen;
+                                 ENU=Reset Values];
+                      Image=Cancel }
+      { 5079215 ;2   ;Action    ;
+                      CaptionML=[DEU="""Gewicht""";
+                                 ENU="""Weight"""];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 UpdateValues(FIELDNO(Weight),TRUE);
+                               END;
+                                }
+      { 5079214 ;2   ;Action    ;
+                      CaptionML=[DEU="""Etikett gedruckt""";
+                                 ENU="""Label Printed"""];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 UpdateValues(FIELDNO("Label Printed"),TRUE);
+                               END;
+                                }
+      { 5079216 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      Image=Print }
+      { 5079219 ;2   ;Action    ;
+                      CaptionML=[DEU=Paketinhaltsliste;
+                                 ENU=Package Content List];
+                      Image=Print;
+                      OnAction=BEGIN
+                                 PrintPackageContentLists;
+                               END;
+                                }
+      { 5079217 ;2   ;Action    ;
+                      CaptionML=[DEU=Standard Etikett;
+                                 ENU=Base Label];
+                      Image=Print;
+                      OnAction=BEGIN
+                                 PrintDefaultLabel(Rec,TRUE);
+                               END;
+                                }
+      { 5079218 ;2   ;Action    ;
+                      CaptionML=[DEU=Zusteller / Zustellertransportart Etikett;
+                                 ENU=" Single Label (Shipping Agent)"];
+                      Image=Print;
+                      OnAction=BEGIN
+                                 PrintShippingAgentLabel(Rec,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079201;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079200;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Tracking ID" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Weight }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Package was weighted";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Label Printed";
+                Editable=false }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Label Printed at Date";
+                Importance=Additional;
+                Visible=false;
+                Editable=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Label Printed from User";
+                Importance=Additional;
+                Visible=false;
+                Editable=false }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Shipping Unit";
+                Visible=false;
+                Editable=false }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Shipping Unit Description" }
+
+    { 5079222;2;Field     ;
+                CaptionML=[DEU=Berechnetes Gewicht;
+                           ENU=Calculated Weight];
+                DecimalPlaces=2:2;
+                BlankZero=Yes;
+                SourceExpr=CalcWeight_G;
+                Editable=false }
+
+    { 5079223;2;Field     ;
+                CaptionML=[DEU=Gewichtsabweichung;
+                           ENU=Weight Difference];
+                SourceExpr=WeightDifference_G;
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      WeightDifference_G@5079200 : Decimal;
+      CalcWeight_G@5079201 : Decimal;
+
+    PROCEDURE FilterLines@1117300001(WarehouseShipmentHeaderNo@1117300000 : Code[20];PackageNo_P@1117300001 : Code[20]);
+    BEGIN
+      RESET;
+      IF WarehouseShipmentHeaderNo ='' THEN
+        SETRANGE("Shipment No.",'XXXXXXX')  //keines anzeigen
+      ELSE
+        SETRANGE("Shipment No.",WarehouseShipmentHeaderNo);
+
+      IF FIND('-') THEN;
+
+      IF PackageNo_P <> '' THEN BEGIN
+        IF GET(PackageNo_P) THEN;
+      END;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE UpdateValues@1119402000(FieldNo_P@5079201 : Integer;ResetValues_P@5079202 : Boolean);
+    VAR
+      PackageHeader_LT@5079200 : Record 5079415;
+    BEGIN
+      PackageHeader_LT.RESET;
+      CurrPage.SETSELECTIONFILTER(PackageHeader_LT);
+      PackageHeader_LT.UpdateGeneralValues(PackageHeader_LT,FieldNo_P,ResetValues_P);
+    END;
+
+    PROCEDURE UpdatePage@1119402001();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE PrintPackageContentLists@5079200();
+    VAR
+      PackageHeader_LT@5079200 : Record 5079415;
+      WarehouseShipmentHeader_LT@5079201 : Record 7320;
+      Text001_L@5079202 : TextConst 'DEU=Paketinhaltsliste für markierte Zeilen drucken. Fortfahren?;ENU=Print Package Content List for marked lines. Continue?';
+    BEGIN
+      IF NOT CONFIRM(Text001_L,FALSE) THEN
+        EXIT;
+
+      CLEAR(PackageHeader_LT);
+      PackageHeader_LT.RESET;
+      CurrPage.SETSELECTIONFILTER(PackageHeader_LT);
+      IF PackageHeader_LT.ISEMPTY THEN
+        EXIT;
+
+      IF PackageHeader_LT.FIND('-') THEN BEGIN
+        IF NOT WarehouseShipmentHeader_LT.GET(PackageHeader_LT."Shipment No.") THEN
+          CLEAR(WarehouseShipmentHeader_LT);
+        REPEAT
+          PackageHeader_LT.PrintPackageContentList(WarehouseShipmentHeader_LT,PackageHeader_LT,FALSE);
+        UNTIL PackageHeader_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

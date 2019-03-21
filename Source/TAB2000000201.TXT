@@ -10,15 +10,11 @@
   {
     DataPerCompany=No;
     ReplicateData=No;
-    CaptionML=[DEU=NAV-App-Einstellung;
-               ENU=NAV App Setting];
   }
   FIELDS
   {
-    { 1   ;   ;App ID              ;GUID          ;CaptionML=[DEU=App-ID;
-                                                              ENU=App ID] }
-    { 2   ;   ;Allow HttpClient Requests;Boolean  ;CaptionML=[DEU=HttpClient-Anfragen zulassen;
-                                                              ENU=Allow HttpClient Requests] }
+    { 1   ;   ;App ID              ;GUID           }
+    { 2   ;   ;Allow HttpClient Requests;Boolean   }
   }
   KEYS
   {

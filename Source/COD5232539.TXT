@@ -1,0 +1,523 @@
+﻿OBJECT Codeunit 5232539 PowerShellCmd Runner
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            IF NOT SyncTenant('','',SyncMode_G::CheckOnly,TRUE) THEN BEGIN
+              IF GetAppVersionMajorNo >= 8 THEN BEGIN
+                IF ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) THEN
+                  ErrorMsg_G := '';
+                IF CONFIRM(Text001_G,FALSE,FORMAT(ErrorMsg_G)) THEN
+                  SyncTenant('','',SyncMode_G::ForceSync,TRUE);
+              END;
+              GetExecutionLog;
+            END ELSE
+              MESSAGE(Text002_G);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      NameValueBuffer_GTT@1117300001 : TEMPORARY Record 823;
+      DotNetFunctions_GC@1117300006 : Codeunit 5232533;
+      DotNetDialogFunctions_GC@1117300003 : Codeunit 5232532;
+      PowerShellRunner_G@1117300000 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerShellRunner";
+      ExecutionLog_G@1117300002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      ErrorMsg_G@1117300004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      Text001_G@1117300005 : TextConst 'DEU=Es ist ein Fehler aufgetreten. Möchten Sie die Synchronisierung mit evtl. Datenverlust forcieren?\\Fehler:\-------\>>>>>>>\\%1\\<<<<<<<;ENU=An error occured. Do You want to force synchronization with possible loss of data?\\Error :\-------\>>>>>>>\\%1\\<<<<<<<';
+      SyncMode_G@1117300007 : 'ForceSync,,Sync,CheckOnly';
+      Text002_G@1117300008 : TextConst 'DEU=OK.;ENU=OK.';
+
+    LOCAL PROCEDURE GetAppVersionMajorNo@1117300073() : Integer;
+    VAR
+      WindowsFormsApplication_L@1117300000 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.Application";
+      String_L@1117300002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      DummyInt_L@1117300001 : Integer;
+    BEGIN
+      String_L := WindowsFormsApplication_L.ProductVersion;
+      IF String_L.IsNullOrEmpty(String_L) THEN
+        EXIT;
+      IF EVALUATE(DummyInt_L,String_L.Substring(0,String_L.IndexOf('.'))) THEN
+        EXIT(DummyInt_L);
+    END;
+
+    LOCAL PROCEDURE GetMgmtAssmblyFileName@1117300010() : Text;
+    VAR
+      FileName_L@1117300000 : Text;
+    BEGIN
+      //'C:\Program Files\Microsoft Dynamics NAV\90\Service\Microsoft.Dynamics.Nav.Management.dll'
+      FileName_L := DotNetFunctions_GC.BuildPath(DotNetFunctions_GC.GetPathFromName(DotNetFunctions_GC.ExecutablePathServer),'Microsoft.Dynamics.Nav.Management.dll');
+      IF DotNetFunctions_GC.FileExistsServer(FileName_L) THEN
+        EXIT(FileName_L);
+    END;
+
+    LOCAL PROCEDURE GetDevToolsAssmblyFileName@1117300005() : Text;
+    VAR
+      FileName_L@1117300000 : Text;
+    BEGIN
+      //'C:\Program Files\Microsoft Dynamics NAV\90\Service\Microsoft.Dynamics.Nav.Model.Tools.dll'
+      FileName_L := DotNetFunctions_GC.BuildPath(DotNetFunctions_GC.GetPathFromName(DotNetFunctions_GC.ExecutablePathServer),'Microsoft.Dynamics.Nav.Model.Tools.dll');
+      IF DotNetFunctions_GC.FileExistsServer(FileName_L) THEN
+        EXIT(FileName_L);
+    END;
+
+    LOCAL PROCEDURE GetCurrSrvcInstanceName@1117300014() : Text;
+    VAR
+      ActiveSession_LT@1117300000 : Record 2000000110;
+    BEGIN
+      IF ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID) THEN
+        EXIT(ActiveSession_LT."Server Instance Name");
+    END;
+
+    LOCAL PROCEDURE GetCurrDatabaseName@1117300016() : Text;
+    VAR
+      ActiveSession_LT@1117300000 : Record 2000000110;
+    BEGIN
+      IF ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID) THEN
+        EXIT(ActiveSession_LT."Database Name");
+    END;
+
+    LOCAL PROCEDURE PreparePwrShellControl@1117300011(FileName_P@1117300000 : Text);
+    BEGIN
+      CLEAR(ErrorMsg_G);
+      CLEAR(ExecutionLog_G);
+      IF NOT ISNULL(PowerShellRunner_G) THEN BEGIN
+        PowerShellRunner_G.ClearLog;
+        EXIT;
+      END;
+      PowerShellRunner_G := PowerShellRunner_G.CreateInSandbox;
+      PowerShellRunner_G.WriteEventOnError := TRUE;
+      IF FileName_P <> '' THEN
+        PowerShellRunner_G.ImportModule(FileName_P);
+    END;
+
+    LOCAL PROCEDURE WaitForCompletion@1117300013();
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Bitte warten.;ENU=Please wait.';
+      Dialog_L@1117300002 : Dialog;
+    BEGIN
+      Dialog_L.OPEN(Text001_L);
+      WHILE NOT PowerShellRunner_G.IsCompleted DO BEGIN
+        SLEEP(1);
+      END;
+      Dialog_L.CLOSE;
+    END;
+
+    LOCAL PROCEDURE ErrorReporting@1117300012(HideMessage_P@1117300000 : Boolean) : Boolean;
+    VAR
+      Errors_L@1117300003 : DotNet "'System.Management.Automation, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Management.Automation.PSDataCollection`1";
+      ArrayList_L@1117300002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList";
+      Success_L@1117300004 : Boolean;
+      i@1117300001 : Integer;
+    BEGIN
+      WaitForCompletion;
+
+      IF NOT ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) OR PowerShellRunner_G.HadErrors THEN BEGIN
+        IF ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) THEN
+          ErrorMsg_G := PowerShellRunner_G.ExceptionMessage;
+        IF ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) THEN BEGIN
+          Errors_L := PowerShellRunner_G.Errors;
+          IF NOT ISNULL(Errors_L) THEN BEGIN
+            ArrayList_L := Errors_L.ReadAll;
+            IF NOT ISNULL(ArrayList_L) THEN BEGIN
+              IF ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) THEN
+                ErrorMsg_G := '';
+              FOR i := 0 TO ArrayList_L.Count-1 DO
+                ErrorMsg_G := FORMAT(ErrorMsg_G) + FORMAT(ArrayList_L.Item(0));
+            END;
+          END;
+        END;
+
+      //  if ErrorMsg_L.IsNullOrEmpty(ErrorMsg_L) then begin
+      //  Todo: $Error auswerten
+      //  end;
+
+        IF NOT HideMessage_P THEN BEGIN
+          IF ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) THEN
+            ErrorMsg_G := PowerShellRunner_G.Log;
+
+          IF NOT ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) THEN
+            MESSAGE(FORMAT(ErrorMsg_G));
+        END;
+
+        Success_L := FALSE;
+      END ELSE
+        Success_L := TRUE;
+
+      ExecutionLog_G := PowerShellRunner_G.Log;
+      EXIT(Success_L);
+    END;
+
+    LOCAL PROCEDURE GetErrorMsg@1117300019();
+    BEGIN
+      IF NOT ErrorMsg_G.IsNullOrEmpty(ErrorMsg_G) THEN
+        MESSAGE(FORMAT(ErrorMsg_G));
+    END;
+
+    LOCAL PROCEDURE GetExecutionLog@1117300020();
+    BEGIN
+      IF NOT ExecutionLog_G.IsNullOrEmpty(ExecutionLog_G) THEN
+        MESSAGE(FORMAT(ExecutionLog_G));
+    END;
+
+    PROCEDURE AddService@1117300000(NewSrvcInstanceName_P@1117300001 : Text;DatabaseSrvName_P@1117300006 : Text;DatabaseSrvInstanceName_P@1117300007 : Text;DatabaseName_P@1117300008 : Text;SrvcAccount_P@1117300009 : Text;MgmtSrvcPort_P@1117300002 : Integer;ClientSrvcPort_P@1117300003 : Integer;SoapSrvcPort_P@1117300004 : Integer;ODataSrvcPort_P@1117300005 : Integer) : Boolean;
+    VAR
+      FileName_L@1117300000 : Text;
+      Success_L@1117300010 : Boolean;
+    BEGIN
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('New-NAVServerInstance');
+      PowerShellRunner_G.AddParameter('ServerInstance',NewSrvcInstanceName_P);
+      PowerShellRunner_G.AddParameter('ManagementServicesPort',FORMAT(MgmtSrvcPort_P));
+      PowerShellRunner_G.AddParameter('ClientServicesPort',FORMAT(ClientSrvcPort_P));
+      PowerShellRunner_G.AddParameter('SOAPServicesPort',FORMAT(SoapSrvcPort_P));
+      PowerShellRunner_G.AddParameter('ODataServicesPort',FORMAT(ODataSrvcPort_P));
+      PowerShellRunner_G.AddParameter('DatabaseServer',DatabaseSrvName_P);
+      PowerShellRunner_G.AddParameter('DatabaseInstance',DatabaseSrvInstanceName_P);
+      PowerShellRunner_G.AddParameter('DatabaseName',DatabaseName_P);
+      PowerShellRunner_G.AddParameter('ServiceAccount',SrvcAccount_P);
+      PowerShellRunner_G.BeginInvoke;
+      WaitForCompletion;
+      IF NOT PowerShellRunner_G.HadErrors THEN
+        Success_L := TRUE;
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    PROCEDURE StartService@1117300002(SrvcInstanceName_P@1117300000 : Text) : Boolean;
+    VAR
+      FileName_L@1117300001 : Text;
+      Success_L@1117300002 : Boolean;
+    BEGIN
+      //für eigenen Service nicht unbedingt sinnvoll. :-)
+      IF SrvcInstanceName_P = '' THEN
+        EXIT;
+      IF IsNavServiceRunning(SrvcInstanceName_P) THEN
+        EXIT;
+
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('Set-NavServerInstance');
+      PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+      PowerShellRunner_G.AddParameter('Start');
+      PowerShellRunner_G.BeginInvoke;
+      WaitForCompletion;
+      IF NOT PowerShellRunner_G.HadErrors THEN
+        Success_L := TRUE;
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    LOCAL PROCEDURE IsNavServiceRunning@1117300004(SrvcInstanceName_P@1117300000 : Text) : Boolean;
+    VAR
+      FileName_L@1117300001 : Text;
+      ResultSet_L@1117300002 : DotNet "'System.Management.Automation, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Management.Automation.PSDataCollection`1";
+      PwrShellObj_L@1117300006 : DotNet "'System.Management.Automation, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Management.Automation.PSObject";
+      XmlElement_L@1117300003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
+      Success_L@1117300004 : Boolean;
+    BEGIN
+      //für eigenen Service nicht unbedingt sinnvoll. :-)
+      IF SrvcInstanceName_P = '' THEN
+        EXIT;
+
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('Get-NAVServerInstance');
+      PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+      PowerShellRunner_G.AddParameter('AsXml');
+      PowerShellRunner_G.AddParameter('ErrorAction','Stop'); //ErrorAction[:{SilentlyContinue | Continue | Inquire | Stop)]
+      PowerShellRunner_G.BeginInvoke;
+      WaitForCompletion;
+      IF PowerShellRunner_G.IsCompleted THEN BEGIN
+        ResultSet_L := PowerShellRunner_G.Results;
+        IF NOT ISNULL(ResultSet_L) THEN BEGIN
+          IF ResultSet_L.Count > 0 THEN BEGIN
+            PwrShellObj_L := ResultSet_L.Item(0);
+            IF NOT ISNULL(PwrShellObj_L) THEN BEGIN
+              XmlElement_L := PwrShellObj_L.BaseObject;
+              IF NOT ISNULL(XmlElement_L) THEN BEGIN
+                XmlElement_L := XmlElement_L.SelectSingleNode('/Instances/ServerInstance/@State');
+                IF NOT ISNULL(XmlElement_L) THEN
+                  IF FORMAT(XmlElement_L.Value) = 'Running' THEN
+                    Success_L := TRUE;
+              END;
+            END;
+          END;
+        END;
+      END;
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    PROCEDURE EnableDebugging@1117300001(SrvcInstanceName_P@1117300000 : Text) : Boolean;
+    VAR
+      FileName_L@1117300001 : Text;
+      Success_L@1117300002 : Boolean;
+    BEGIN
+      IF SrvcInstanceName_P = '' THEN
+        SrvcInstanceName_P := GetCurrSrvcInstanceName;
+      IF SrvcInstanceName_P = '' THEN
+        EXIT;
+
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('Set-NAVServerConfiguration');
+      PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+      PowerShellRunner_G.AddParameter('KeyName','EnableDebugging');
+      PowerShellRunner_G.AddParameter('KeyValue','True');
+      PowerShellRunner_G.BeginInvoke;
+      WaitForCompletion;
+      IF NOT PowerShellRunner_G.HadErrors THEN
+        Success_L := TRUE;
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    PROCEDURE AddNavUser@1117300003(SrvcInstanceName_P@1117300000 : Text;Tenant_P@1117300005 : Text;UserName_P@1117300002 : Text;FullName_P@1117300003 : Text;ProfileId_P@1117300004 : Text;Password_P@1117300006 : Text;LicenseType_P@1117300007 : 'Full,Limited,DeviceOnly,External';PermissionSet_P@1117300008 : Text) : Boolean;
+    VAR
+      FileName_L@1117300001 : Text;
+      Success_L@1117300009 : Boolean;
+    BEGIN
+      IF UserName_P = '' THEN
+        EXIT;
+
+      IF SrvcInstanceName_P = '' THEN
+        SrvcInstanceName_P := GetCurrSrvcInstanceName;
+      IF SrvcInstanceName_P = '' THEN
+        EXIT;
+
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('New-NAVServerUser');
+      PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+      IF Tenant_P <> '' THEN
+        PowerShellRunner_G.AddParameter('Tenant',Tenant_P);
+
+      IF (STRPOS(UserName_P,'\') > 0) OR (STRPOS(UserName_P,'@') > 0) THEN
+        PowerShellRunner_G.AddParameter('WindowsAccount',UserName_P)
+      ELSE BEGIN
+        PowerShellRunner_G.AddParameter('UserName',UserName_P);
+        IF Password_P <> '' THEN
+          PowerShellRunner_G.AddParameter('Password',Password_P) // only avail. if CredentialType = NavUserPassword
+      END;
+
+      IF FullName_P <> '' THEN
+        PowerShellRunner_G.AddParameter('FullName',FullName_P);
+      IF ProfileId_P <> '' THEN
+        PowerShellRunner_G.AddParameter('ProfileId',ProfileId_P);
+
+      //Sid,AuthenticationEmail,AuthenticationKey,ChangePasswordAtNextLogOn,ExpiryDate,ContactEmail,CreateWebServicesKey,WebServicesKeyExpiryDate,
+
+      PowerShellRunner_G.AddParameter('LicenseType',LicenseType_P);
+      PowerShellRunner_G.AddParameter('State',0); //0=Enabled; 1=Disabled
+      PowerShellRunner_G.AddParameter('Force'); //without user confirmation
+      PowerShellRunner_G.BeginInvoke;
+      WaitForCompletion;
+      IF PowerShellRunner_G.HadErrors THEN BEGIN
+        //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+        EXIT;
+      END;
+
+      IF PermissionSet_P <> '' THEN BEGIN
+        PreparePwrShellControl(FileName_L);
+
+        PowerShellRunner_G.AddCommand('New-NAVServerUserPermissionSet');
+        PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+        IF Tenant_P <> '' THEN
+          PowerShellRunner_G.AddParameter('Tenant',Tenant_P);
+        IF (STRPOS(UserName_P,'\') > 0) OR (STRPOS(UserName_P,'@') > 0) THEN
+          PowerShellRunner_G.AddParameter('WindowsAccount',UserName_P)
+        ELSE
+          PowerShellRunner_G.AddParameter('UserName',UserName_P);
+
+        PowerShellRunner_G.AddParameter('PermissionSetId',PermissionSet_P);
+        PowerShellRunner_G.AddParameter('ErrorAction','Continue');
+        PowerShellRunner_G.AddParameter('Force'); //without user confirmation
+        PowerShellRunner_G.BeginInvoke;
+      END;
+      WaitForCompletion;
+      IF NOT PowerShellRunner_G.HadErrors THEN
+        Success_L := TRUE;
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    PROCEDURE MountTenant@1117300015(SrvcInstanceName_P@1117300000 : Text;DatabaseName_P@1117300001 : Text) : Boolean;
+    VAR
+      FileName_L@1117300002 : Text;
+      Success_L@1117300003 : Boolean;
+    BEGIN
+      IF SrvcInstanceName_P = '' THEN
+        EXIT;
+      IF DatabaseName_P = '' THEN
+        EXIT;
+
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('Mount-NAVTenant');
+      PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+      PowerShellRunner_G.AddParameter('Id','default');
+      PowerShellRunner_G.AddParameter('DatabaseName',DatabaseName_P);
+      PowerShellRunner_G.BeginInvoke;
+      WaitForCompletion;
+      IF NOT PowerShellRunner_G.HadErrors THEN
+        Success_L := TRUE;
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    PROCEDURE SyncTenant@1117300008(SrvcInstanceName_P@1117300003 : Text;TenantID_P@1117300002 : Text;Mode_P@1117300001 : 'ForceSync,,Sync,CheckOnly';HideMessage_P@1117300005 : Boolean) : Boolean;
+    VAR
+      FileName_L@1117300000 : Text;
+      Success_L@1117300008 : Boolean;
+    BEGIN
+      IF SrvcInstanceName_P = '' THEN
+        SrvcInstanceName_P := GetCurrSrvcInstanceName;
+      IF SrvcInstanceName_P = '' THEN
+        EXIT;
+
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('Sync-NAVTenant');
+      PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+      IF TenantID_P <> '' THEN
+        PowerShellRunner_G.AddParameter('Tenant',TenantID_P);
+
+      PowerShellRunner_G.AddParameter('Force'); //without user confirmation
+      IF GetAppVersionMajorNo >= 8 THEN
+        PowerShellRunner_G.AddParameter('Mode',Mode_P);
+
+      //IF HideMessage_P THEN //Bei Stop wird auch die Fehlermeldung verhindert
+      //  PowerShellRunner_G.AddParameter('ErrorAction','Stop'); //ErrorAction[:{SilentlyContinue | Continue | Inquire | Stop)]
+      PowerShellRunner_G.AddParameter('ErrorVariable',ErrorMsg_G);
+      PowerShellRunner_G.BeginInvoke;
+
+      Success_L := ErrorReporting(HideMessage_P);
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    PROCEDURE ClearFunctionParams@1117300007();
+    BEGIN
+      NameValueBuffer_GTT.RESET;
+      NameValueBuffer_GTT.DELETEALL;
+    END;
+
+    PROCEDURE AddFunctionParam@1117300006(ParamValue_P@1117300000 : Text);
+    BEGIN
+      NameValueBuffer_GTT.RESET;
+      IF NameValueBuffer_GTT.FINDLAST THEN;
+      NameValueBuffer_GTT.INIT;
+      NameValueBuffer_GTT.ID += 1;
+      NameValueBuffer_GTT.Value := ParamValue_P;
+      NameValueBuffer_GTT.INSERT;
+    END;
+
+    PROCEDURE InvokeCodeunit@1117300009(CodeunitID_P@1117300006 : Integer;FunctionName_P@1117300005 : Text;StringParameter_P@1117300012 : Text;SrvcInstanceName_P@1117300003 : Text;TenantID_P@1117300002 : Text;CompanyName_P@1117300001 : Text;Culture_P@1117300008 : Text;HideMessage_P@1117300009 : Boolean) : Boolean;
+    VAR
+      FileName_L@1117300000 : Text;
+      Success_L@1117300011 : Boolean;
+    BEGIN
+      IF CodeunitID_P = 0 THEN
+        EXIT;
+
+      IF SrvcInstanceName_P = '' THEN
+        SrvcInstanceName_P := GetCurrSrvcInstanceName;
+      IF SrvcInstanceName_P = '' THEN
+        EXIT;
+
+      FileName_L := GetMgmtAssmblyFileName;
+      IF FileName_L = '' THEN
+        EXIT;
+
+      PreparePwrShellControl(FileName_L);
+
+      PowerShellRunner_G.AddCommand('Invoke-NAVCodeunit');
+      PowerShellRunner_G.AddParameter('ServerInstance',SrvcInstanceName_P);
+      IF TenantID_P <> '' THEN
+        PowerShellRunner_G.AddParameter('Tenant',TenantID_P);
+      IF CompanyName_P <> '' THEN
+        PowerShellRunner_G.AddParameter('CompanyName',CompanyName_P);
+      IF Culture_P <> '' THEN
+        PowerShellRunner_G.AddParameter('Language',Culture_P);
+      PowerShellRunner_G.AddParameter('CodeunitId',CodeunitID_P);
+
+      IF FunctionName_P <> '' THEN //ELSE -> OnRun
+        PowerShellRunner_G.AddParameter('MethodName',FunctionName_P);
+
+      IF StringParameter_P <> '' THEN
+        PowerShellRunner_G.AddParameter('Argument',StringParameter_P)
+      ELSE BEGIN
+      //Derzeit wird vom cmdlet "Invoke-NAVCodeunit" leider nur ein einzelner Text-Parameter unterstützt.
+      {
+        NameValueBuffer_GTT.RESET;
+        IF NameValueBuffer_GTT.FINDSET THEN
+          REPEAT
+            PowerShellRunner_G.AddParameter('Argument',NameValueBuffer_GTT.Value);
+          UNTIL NameValueBuffer_GTT.NEXT = 0;
+      }
+      END;
+
+      PowerShellRunner_G.AddParameter('Force'); //without user confirmation
+      //IF HideMessage_P THEN //Bei Stop wird auch die Fehlermeldung verhindert
+      //  PowerShellRunner_G.AddParameter('ErrorAction','Stop'); //ErrorAction[:{SilentlyContinue | Continue | Inquire | Stop)]
+      PowerShellRunner_G.AddParameter('ErrorVariable',ErrorMsg_G);
+      PowerShellRunner_G.BeginInvoke;
+
+      Success_L := ErrorReporting(HideMessage_P);
+
+      //PowerShellRunner_G.Dispose; //Löst leider einen Error aus.
+      EXIT(Success_L);
+    END;
+
+    BEGIN
+    {
+      Von NAV 2016 wird ein "Addin" zum Ausführen von NAV-PowerShell-CmdLets bereitgestellt, welches aber auch in z.B: NAV 2013 R2 funktioniert.
+      Voraussetzung ist nur, dass "C:\Program Files\Microsoft Dynamics NAV\90\Service\Add-ins\PowerShellRunner" in das entsprechende Verzeichnis kopiert wird
+      und danach die betreffenden Dienste neu gestartet werden.
+
+      Ein paar Bugs hat diese noch "junge" Funktion zwar noch, ist aber trotzdem schon recht hilfreich.
+
+      BEDAV CLI 29.08.16 Subtype der DotNet-Variable PowerShellRunner_G (Version = 11.0.0.0) angepasst
+      beterna CLI 18.11.18 Subtype der DotNet-Variable PowerShellRunner_G (Version = 13.0.0.0) angepasst
+    }
+    END.
+  }
+}
+

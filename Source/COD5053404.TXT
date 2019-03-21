@@ -1,0 +1,617 @@
+﻿OBJECT Codeunit 5053404 Adyen COM Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.18;
+    Time=15:46:04;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      AdyenController_GD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.AdyenController" RUNONCLIENT;
+      Text001_G@1117300001 : TextConst 'DEU=Unterschrift;ENU=Signature;DES=Unterschrift;DEA=Unterschrift';
+      Text002_G@1117300002 : TextConst 'DEU=Ist die Unterschrift in Ordnung?;ENU=Is the signature okay?;DES=Ist die Unterschrift in Ordnung?;DEA=Ist die Unterschrift in Ordnung?';
+      Text003_G@1117300003 : TextConst 'DEU=Ist die Unterschrift auf dem Beleg in Ordnung?;ENU=Is the signature on the receipt okay?;DES=Ist die Unterschrift auf dem Beleg in Ordnung?;DEA=Ist die Unterschrift auf dem Beleg in Ordnung?';
+      Text004_G@1117300004 : TextConst 'DEU=Anmeldung am Terminal fehlgeschlagen.;ENU=Login at terminal failed.;DES=Anmeldung am Terminal fehlgeschlagen.;DEA=Anmeldung am Terminal fehlgeschlagen.';
+      LoginData_GD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.ControllerData.LoginData" RUNONCLIENT;
+      TransactionResult_GD@1117300009 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.ControllerData.TransactionResult" RUNONCLIENT;
+      CancelOrRefundResponse_GD@1117300013 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.CancelOrRefundResponse" RUNONCLIENT;
+      ReceiptCollection_GD@1117300012 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.ReceiptCollection" RUNONCLIENT;
+      Utility_GC@1117300017 : Codeunit 5053330;
+      MerchantReference_G@1117300010 : Text;
+      Currency_G@1117300008 : Text;
+      PrintOnPos_G@1117300016 : Boolean;
+      IsDisposed_G@1117300005 : Boolean;
+      LoginOccured_G@1117300007 : Boolean;
+      Text005_G@1117300011 : TextConst 'DEU=Der Vorgang wurde ans Terminal übergeben...;ENU=Operation was handed over to the terminal...;ESP=La operación fue entregado a la terminal ...;FRA=L''opération a été remis à la borne ...;ITA=L''operazione è stata consegnata al terminal ...;DES=Der Vorgang wurde ans Terminal übergeben...;DEA=Der Vorgang wurde ans Terminal übergeben...';
+      Text006_G@1117300014 : TextConst 'DEU=Betrag negativ eingeben!;ENU=Enter Amount negative!;ESP=Introduzca la cantidad es negativa!;FRA=Entrez le montant est négatif!;ITA=Inserire importo è negativo!;DES=Betrag negativ eingeben!;DEA=Betrag negativ eingeben!';
+      Text007_G@1117300015 : TextConst 'DEU=Betrag muss %1 sein!;ENU=Amount must be %1!;ESP=El importe debe ser %1!;FRA=Le montant doit être %1!;ITA=L''importo deve essere %1!;DES=Betrag muss %1 sein!;DEA=Betrag muss %1 sein!';
+      Text008_G@1117300018 : TextConst 'DEU=Die Transaktion ist fehlgeschlagen. %1;ENU=Transaction failed. %1;DES=Die Transaktion ist fehlgeschlagen. %1;DEA=Die Transaktion ist fehlgeschlagen. %1';
+
+    PROCEDURE DoLogin@1117300000(EFTCashRegisterSetup_PT@1117300000 : Record 5053268) : Boolean;
+    BEGIN
+
+      DoLogout();
+      Initialize();
+
+      LoginData_GD := LoginData_GD.LoginData();
+      LoginData_GD.AppId := EFTCashRegisterSetup_PT."Adyen Application ID";
+      LoginData_GD.MerchantAccount := EFTCashRegisterSetup_PT."Adyen Merchant Account";
+      LoginData_GD.Username := EFTCashRegisterSetup_PT."Adyen Username";
+      LoginData_GD.Password := EFTCashRegisterSetup_PT."Adyen Password";
+      LoginData_GD.DeviceAddress := EFTCashRegisterSetup_PT."Adyen Device Address";
+      LoginData_GD.DeviceName := EFTCashRegisterSetup_PT."Adyen Device Name";
+
+      MerchantReference_G := EFTCashRegisterSetup_PT."Adyen Merchant Reference";
+      PrintOnPos_G := EFTCashRegisterSetup_PT."EC-Cash Print on POS";
+      CASE EFTCashRegisterSetup_PT."Adyen Currency Code" OF
+        EFTCashRegisterSetup_PT."Adyen Currency Code"::EUR: Currency_G := 'EUR';
+      END;
+
+      AdyenController_GD.IsTestEnvironment :=  EFTCashRegisterSetup_PT."Adyen Is Testenvironment";
+      AdyenController_GD.TransactionTimeout := EFTCashRegisterSetup_PT."Adyen Transaction Timeout";
+      AdyenController_GD.InternalTimeout := EFTCashRegisterSetup_PT."Adyen Internal Timeout";
+
+      EXIT(CheckLogin());
+    END;
+
+    PROCEDURE DoLogout@1117300001();
+    BEGIN
+      IF NOT IsInitialized() THEN
+        EXIT;
+
+      AdyenController_GD.Logout();
+      AdyenController_GD.Dispose();
+      IsDisposed_G := TRUE;
+      LoginOccured_G := FALSE;
+    END;
+
+    PROCEDURE DoTransaction@1117300012(POSReceipt_PT@1117300003 : Record 5053252;VAR POSReceiptLine_PT@1117300002 : Record 5053251;VAR Tender_PT@1117300001 : Record 5053256;Reversal_P@1117300000 : Boolean) Result_R : Boolean;
+    BEGIN
+      IF (POSReceiptLine_PT."Line Type" <> POSReceiptLine_PT."Line Type"::"Card No.") THEN
+        EXIT;
+      IF NOT CheckLogin() THEN
+        EXIT;
+
+      IF Reversal_P THEN BEGIN
+        IF (POSReceiptLine_PT."Line Type" = POSReceiptLine_PT."Line Type"::"Card No.") THEN BEGIN
+          IF POSReceiptLine_PT."EC-Cash Document No." <> '' THEN BEGIN
+            Result_R := StartReversal(POSReceiptLine_PT);
+          END;
+        END;
+      END ELSE BEGIN
+        IF (POSReceipt_PT."Balance (LCY)#" < 0) AND (POSReceiptLine_PT."Amount (LCY)" < 0) THEN BEGIN
+          MESSAGE(Text006_G);
+          Result_R := FALSE;
+        END ELSE BEGIN
+          IF (POSReceipt_PT."Balance (LCY)#" < 0) AND (ABS(POSReceiptLine_PT."Amount (LCY)") <> ABS(POSReceipt_PT."Balance (LCY)#")) THEN BEGIN
+            MESSAGE(STRSUBSTNO(Text007_G, POSReceipt_PT."Balance (LCY)#"));
+            Result_R := FALSE;
+          END ELSE IF POSReceiptLine_PT."Amount (LCY)" < 0 THEN BEGIN
+            Result_R := StartDebit(POSReceiptLine_PT, Tender_PT);
+          END ELSE IF POSReceiptLine_PT."Amount (LCY)" > 0 THEN BEGIN
+            Result_R := StartCredit(POSReceiptLine_PT);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DoPosClosing@1117300002();
+    BEGIN
+
+      // Antwort von Adyen: "there is no function from the COM library to have this [totals] displayed, we are working on improving it"
+    END;
+
+    PROCEDURE StartDebit@1117300003(VAR POSReceiptLine_PT@1117300001 : Record 5053251;VAR Tender_PT@1117300000 : Record 5053256) Success_R : Boolean;
+    VAR
+      ECCashManagement_LC@1117300006 : Codeunit 5053259;
+      TransactionData_LD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.TransactionData" RUNONCLIENT;
+      TransactionType_LD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.TransactionType" RUNONCLIENT;
+      ErrorMessage_L@1117300003 : Text;
+      Window_L@1117300005 : Dialog;
+    BEGIN
+      IF NOT IsInitialized() THEN
+        EXIT;
+      IF NOT CheckLogin() THEN
+        EXIT;
+
+      TransactionType_LD := TransactionType_LD.Sale;
+      InitializeTransactionData(TransactionData_LD, TransactionType_LD, POSReceiptLine_PT);
+
+      IF NOT AdyenController_GD.ShowTaskWindow THEN
+        Window_L.OPEN(Text005_G);
+      TransactionResult_GD := AdyenController_GD.Transaction(TransactionData_LD);
+      IF NOT AdyenController_GD.ShowTaskWindow THEN
+        Window_L.CLOSE();
+
+      IF NOT ISNULL(TransactionResult_GD) THEN BEGIN
+        Success_R := TransactionResult_GD.Success;
+        ReceiptCollection_GD := TransactionResult_GD.Receipts;
+        IF Success_R THEN BEGIN
+          IF PrintOnPos_G THEN BEGIN
+            WriteReceiptInTable(0);
+            WriteReceiptInTable(1);
+          END;
+          WriteTransactionResults(POSReceiptLine_PT);
+          ECCashManagement_LC.ECZahlungsmittelSchreiben(POSReceiptLine_PT, Tender_PT);
+        END ELSE BEGIN
+          WriteReceiptInTable(2);
+          ErrorMessage_L := TransactionResult_GD.ErrorMessage
+        END;
+      END;
+
+      IF NOT Success_R THEN
+        MESSAGE(Text008_G, ErrorMessage_L);
+    END;
+
+    PROCEDURE StartCredit@1117300004(VAR POSReceiptLine_PT@1117300001 : Record 5053251) Success_R : Boolean;
+    VAR
+      TransactionData_LD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.TransactionData" RUNONCLIENT;
+      TransactionType_LD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.TransactionType" RUNONCLIENT;
+      ErrorMessage_L@1117300003 : Text;
+      Window_L@1117300000 : Dialog;
+    BEGIN
+      IF NOT IsInitialized() THEN
+        EXIT;
+      IF NOT CheckLogin() THEN
+        EXIT;
+
+      TransactionType_LD := TransactionType_LD.Refund;
+      InitializeTransactionData(TransactionData_LD, TransactionType_LD, POSReceiptLine_PT);
+
+      IF NOT AdyenController_GD.ShowTaskWindow THEN
+        Window_L.OPEN(Text005_G);
+      TransactionResult_GD := AdyenController_GD.Transaction(TransactionData_LD);
+      IF NOT AdyenController_GD.ShowTaskWindow THEN
+        Window_L.CLOSE();
+
+      IF NOT ISNULL(TransactionResult_GD) THEN BEGIN
+        Success_R := TransactionResult_GD.Success;
+        ReceiptCollection_GD := TransactionResult_GD.Receipts;
+        IF Success_R THEN BEGIN
+          IF PrintOnPos_G THEN BEGIN
+            WriteReceiptInTable(0);
+            WriteReceiptInTable(1);
+          END;
+          WriteTransactionResults(POSReceiptLine_PT);
+          POSReceiptLine_PT."EC-Cash Re-Credit" := TRUE;
+        END ELSE BEGIN
+          WriteReceiptInTable(2);
+          ErrorMessage_L := TransactionResult_GD.ErrorMessage
+        END;
+      END;
+
+      IF NOT Success_R THEN
+        MESSAGE(Text008_G, ErrorMessage_L);
+    END;
+
+    PROCEDURE StartReversal@1117300005(VAR POSReceiptLine_PT@1117300001 : Record 5053251) Success_R : Boolean;
+    VAR
+      CancelOrRefundData_LD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.CancelOrRefundData" RUNONCLIENT;
+      ErrorMessage_L@1117300002 : Text;
+      Window_L@1117300003 : Dialog;
+    BEGIN
+      IF NOT IsInitialized() THEN
+        EXIT;
+      IF NOT CheckLogin() THEN
+        EXIT;
+
+      CancelOrRefundData_LD := CancelOrRefundData_LD.CancelOrRefundData();
+      CancelOrRefundData_LD.MerchantAccount := LoginData_GD.MerchantAccount;
+      CancelOrRefundData_LD.TenderReference := POSReceiptLine_PT."EC-Cash Document No.";
+      CancelOrRefundData_LD.HandleReceipt := PrintOnPos_G;
+
+      IF NOT AdyenController_GD.ShowTaskWindow THEN
+        Window_L.OPEN(Text005_G);
+      CancelOrRefundResponse_GD := AdyenController_GD.Reversal(CancelOrRefundData_LD);
+      IF NOT AdyenController_GD.ShowTaskWindow THEN
+        Window_L.CLOSE();
+
+      IF NOT ISNULL(CancelOrRefundResponse_GD) THEN BEGIN
+        ReceiptCollection_GD := CancelOrRefundResponse_GD.Receipts;
+        IF (NOT ISNULL(CancelOrRefundResponse_GD.ResultInfo)) THEN BEGIN
+          Success_R := CancelOrRefundResponse_GD.ResultInfo.Success;
+          IF Success_R THEN BEGIN
+            IF PrintOnPos_G THEN BEGIN
+              WriteReceiptInTable(0);
+              WriteReceiptInTable(1);
+            END;
+            WriteCancelOrRefundResults(POSReceiptLine_PT);
+            POSReceiptLine_PT."EC- Cash Reversal" := TRUE;
+          END ELSE BEGIN
+            WriteReceiptInTable(2);
+            IF CancelOrRefundResponse_GD.ResultInfo.ErrorMessage <> '' THEN
+              ErrorMessage_L := CancelOrRefundResponse_GD.ResultInfo.ErrorMessage
+            ELSE
+              ErrorMessage_L := CancelOrRefundResponse_GD.ResultInfo.LibraryResultCode;
+          END;
+        END ELSE BEGIN
+          ErrorMessage_L := CancelOrRefundResponse_GD.Response;
+        END;
+      END;
+
+      IF NOT Success_R THEN
+        MESSAGE(Text008_G, ErrorMessage_L);
+    END;
+
+    LOCAL PROCEDURE Initialize@1117300036();
+    VAR
+      LibraryLogLevel_LD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.LibraryLogLevel" RUNONCLIENT;
+    BEGIN
+      AdyenController_GD := AdyenController_GD.AdyenController();
+      IsDisposed_G := FALSE;
+
+      AdyenController_GD.DisplayDebugConsole := FALSE;
+      AdyenController_GD.LogLevel := LibraryLogLevel_LD.Error;
+      AdyenController_GD.RefreshTerminalRetries := 2;
+      AdyenController_GD.ShowTaskWindow := TRUE;
+
+      AdyenController_GD.SignatureFormCaption := Text001_G;
+      AdyenController_GD.SignatureFormSignatureText := Text002_G;
+      AdyenController_GD.SignatureFormNoImageText := Text003_G;
+    END;
+
+    LOCAL PROCEDURE IsInitialized@1117300041() : Boolean;
+    BEGIN
+      EXIT( (NOT ISNULL(AdyenController_GD)) AND NOT IsDisposed_G);
+    END;
+
+    LOCAL PROCEDURE CheckLogin@1117300014() : Boolean;
+    VAR
+      LoginResult_LD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.ControllerData.LoginResult" RUNONCLIENT;
+    BEGIN
+      IF NOT LoginOccured_G THEN BEGIN
+        LoginResult_LD := AdyenController_GD.Login(LoginData_GD);
+        LoginOccured_G := LoginResult_LD.Success;
+        IF NOT LoginResult_LD.Success THEN
+          MESSAGE('%1 %2', Text004_G, LoginResult_LD.ErrorMessage);
+      END;
+
+      EXIT(LoginOccured_G);
+    END;
+
+    PROCEDURE WriteReceiptInTable@1117300007(Mark_P@1117300000 : Integer);
+    VAR
+      CashRegisterSetup_LT@1117300006 : Record 5053250;
+      POSProcess_LT@1117300005 : Record 5053253;
+      Receipt_LT@1117300004 : Record 5053252;
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      ReceiptTerminalText_LT@1117300010 : Record 5053269;
+      POSManagement_LC@1117300002 : Codeunit 5053250;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+      EFTText_L@1117300011 : Text;
+      Line_L@1117300009 : Integer;
+      MaxLineLength_L@1117300014 : Integer;
+      RemainingLength_L@1117300015 : Integer;
+      SkipLine_L@1117300012 : Boolean;
+      ReceiptLineCollection_LD@1117300007 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.ReceiptLineCollection" RUNONCLIENT;
+      ReceiptLine_LD@1117300008 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.ReceiptLine" RUNONCLIENT;
+    BEGIN
+      IF ISNULL(ReceiptCollection_GD) THEN
+        EXIT;
+      IF NOT POSManagement_LC.GetCashRegister(CashRegisterSetup_LT) THEN
+        EXIT;
+
+      CASE Mark_P OF
+        0:
+         IF ReceiptCollection_GD.FindMerchantReceipt() THEN
+           ReceiptLineCollection_LD := ReceiptCollection_GD.GetMerchantReceipt()
+         ELSE
+           EXIT;
+        1:
+         IF ReceiptCollection_GD.FindCardHolderReceipt() THEN
+           ReceiptLineCollection_LD := ReceiptCollection_GD.GetCardHolderReceipt()
+         ELSE
+           EXIT;
+        2:
+         IF ReceiptCollection_GD.FindMerchantReceipt() THEN
+           ReceiptLineCollection_LD := ReceiptCollection_GD.GetMerchantReceipt()
+         ELSE IF ReceiptCollection_GD.FindCardHolderReceipt() THEN
+           ReceiptLineCollection_LD := ReceiptCollection_GD.GetCardHolderReceipt()
+         ELSE
+           EXIT;
+        ELSE
+          EXIT;
+      END;
+
+      MaxLineLength_L := 40;
+
+      IF ReceiptLineCollection_LD.FindLines() THEN BEGIN
+        POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_LT, POSFormTextInfo_LT, POSProcess_LT, Receipt_LT);
+
+        ReceiptTerminalText_LT.SETRANGE(Location, Receipt_LT.Location);
+        ReceiptTerminalText_LT.SETRANGE(POS, Receipt_LT.POS);
+        ReceiptTerminalText_LT.SETRANGE("POS Process No.", Receipt_LT."POS Process No.");
+        ReceiptTerminalText_LT.SETRANGE("Receipt No.", Receipt_LT."Receipt No.");
+        IF ReceiptTerminalText_LT.FINDLAST THEN BEGIN
+          Line_L := ReceiptTerminalText_LT."Line No.";
+        END ELSE
+          Line_L := 0;
+
+        REPEAT
+          ReceiptLine_LD := ReceiptLineCollection_LD.GetLine();
+          SkipLine_L := STRPOS(LOWERCASE(ReceiptLine_LD.Key), 'image') > 0; // Bilder werden momentan nicht verarbeitet
+          IF NOT SkipLine_L THEN BEGIN
+            Line_L += 1000;
+            IF ReceiptLine_LD.Value = '' THEN BEGIN
+              EFTText_L := Utility_GC.PADSTR2(FORMAT(ReceiptLine_LD.Name), MaxLineLength_L, ' ', '=');
+            END ELSE BEGIN
+              EFTText_L := STRSUBSTNO('%1:%2', FORMAT(ReceiptLine_LD.Name), Utility_GC.PADSTR2(ReceiptLine_LD.Value, MaxLineLength_L - STRLEN(ReceiptLine_LD.Name) - 1, ' ', '<'));
+            END;
+
+            ReceiptTerminalText_LT.INIT();
+            ReceiptTerminalText_LT.Location := Receipt_LT.Location;
+            ReceiptTerminalText_LT.POS := Receipt_LT.POS;
+            ReceiptTerminalText_LT."POS Process No." := Receipt_LT."POS Process No.";
+            ReceiptTerminalText_LT."Receipt No." := Receipt_LT."Receipt No.";
+            ReceiptTerminalText_LT."Line No." := Line_L;
+            ReceiptTerminalText_LT.Mark := Mark_P;
+            ReceiptTerminalText_LT."EFT Text" := COPYSTR(EFTText_L, 1, MAXSTRLEN(ReceiptTerminalText_LT."EFT Text"));
+            ReceiptTerminalText_LT.INSERT(TRUE);
+          END;
+        UNTIL ReceiptLineCollection_LD.NextLine() = 0;
+      END;
+    END;
+
+    PROCEDURE WriteTransactionResults@1117300008(VAR POSReceiptLine_PT@1117300001 : Record 5053251);
+    VAR
+      Date_L@1117300000 : Date;
+      Time_L@1117300002 : Time;
+      Hour_L@1117300004 : Text;
+      Minute_L@1117300005 : Text;
+      Second_L@1117300006 : Text;
+      ExtractedIntegers_L@1117300003 : ARRAY [10] OF Integer;
+    BEGIN
+      IF ISNULL(TransactionResult_GD) THEN
+        EXIT;
+
+      // Anpassung für SignPad: Das SignPad erwartet immer eine gesetzte KTO & BLZ
+      POSReceiptLine_PT."EC-Cash Bank Id" := '0';
+      POSReceiptLine_PT."EC-Cash Bank Code" := '0';
+
+      IF TransactionResult_GD.Success THEN BEGIN
+        POSReceiptLine_PT."EC-Cash Result Code" := '0';
+      END ELSE BEGIN
+        IF TransactionResult_GD.RefusalReason <> '' THEN
+          POSReceiptLine_PT."EC-Cash Result Code" := COPYSTR(FORMAT(TransactionResult_GD.RefusalReason), 1, MAXSTRLEN(POSReceiptLine_PT."EC-Cash Result Code"))
+        ELSE
+          POSReceiptLine_PT."EC-Cash Result Code" := COPYSTR(FORMAT(TransactionResult_GD.ErrorMessage), 1, MAXSTRLEN(POSReceiptLine_PT."EC-Cash Result Code"));
+      END;
+
+      // Zahlart wird aus dem ZVT-Protokoll übernommen: 40 = offline, 50 = no Authorisathion, 60 = online, 70 = PIN-payment
+      IF TransactionResult_GD.SignatureConfirmed THEN BEGIN
+        POSReceiptLine_PT."EC-Cash Sale Type" := '60';
+      END ELSE BEGIN
+        POSReceiptLine_PT."EC-Cash Sale Type" := '70';
+      END;
+
+      IF ExtractIntegers(TransactionResult_GD.Date, ExtractedIntegers_L) >= 3 THEN
+        Date_L := DMY2DATE(ExtractedIntegers_L[1], ExtractedIntegers_L[2], ExtractedIntegers_L[3]);
+
+      IF ExtractIntegers(TransactionResult_GD.Time, ExtractedIntegers_L) >= 3 THEN BEGIN
+        Hour_L := Utility_GC.PADSTR2(FORMAT(ExtractedIntegers_L[1]), 2, '0', '<');
+        Minute_L := Utility_GC.PADSTR2(FORMAT(ExtractedIntegers_L[2]), 2, '0', '<');
+        Second_L := Utility_GC.PADSTR2(FORMAT(ExtractedIntegers_L[3]), 2, '0', '<');
+        EVALUATE(Time_L, STRSUBSTNO('%1:%2:%3',Hour_L, Minute_L, Second_L), 9); // 9 = XML-Format
+      END;
+
+      POSReceiptLine_PT."EC-Cash TerminalID" := TransactionResult_GD.TerminalId;
+      POSReceiptLine_PT."EC-Cash Date" := GetDateText(Date_L);
+      POSReceiptLine_PT."EC-Cash Time" := GetTimeText(Time_L);
+      POSReceiptLine_PT."EC-Cash Document No." := TransactionResult_GD.TenderReference;
+
+      IF TransactionResult_GD.PspReference <> '' THEN BEGIN
+        POSReceiptLine_PT."EC-Cash Traceid" := TransactionResult_GD.PspReference;
+      END ELSE BEGIN
+        POSReceiptLine_PT."EC-Cash Traceid" := TransactionResult_GD.TransactionReference;
+      END;
+
+      POSReceiptLine_PT."EC-Cash Amount" := GetAmountText(TransactionResult_GD.PosAuthAmount, POSReceiptLine_PT."Currency Code");
+      POSReceiptLine_PT."EC-Cash Amount" := CONVERTSTR(POSReceiptLine_PT."EC-Cash Amount", '.', ',');
+
+      CASE LOWERCASE(TransactionResult_GD.PosAuthCurrency) OF
+        'eur': POSReceiptLine_PT."EC-Cash Currency Sign" := '0978';
+        'pln': POSReceiptLine_PT."EC-Cash Currency Sign" := '0985';
+        ELSE POSReceiptLine_PT."EC-Cash Currency Sign" := TransactionResult_GD.PosAuthCurrency;
+      END;
+
+      IF TransactionResult_GD.CardType <> '' THEN BEGIN
+        POSReceiptLine_PT."EC-Cash Card Type" := GetCardTypeIdByCardName(FORMAT(TransactionResult_GD.CardType));
+      END ELSE BEGIN
+        POSReceiptLine_PT."EC-Cash Card Type" := GetCardTypeIdByCardName(FORMAT(TransactionResult_GD.CardSchema));
+      END;
+
+      POSReceiptLine_PT."EC-Cash Expiration Date" := STRSUBSTNO('%1%2', TransactionResult_GD.ExpiryMonth, TransactionResult_GD.ExpiryYear);
+    END;
+
+    PROCEDURE WriteCancelOrRefundResults@1117300027(VAR POSReceiptLine_PT@1117300001 : Record 5053251);
+    BEGIN
+      IF ISNULL(CancelOrRefundResponse_GD) THEN
+        EXIT;
+
+      // Anpassung für SignPad: Das SignPad erwartet immer eine gesetzte KTO & BLZ
+      POSReceiptLine_PT."EC-Cash Bank Id" := '0';
+      POSReceiptLine_PT."EC-Cash Bank Code" := '0';
+
+      IF ISNULL(CancelOrRefundResponse_GD.ResultInfo) THEN BEGIN
+        POSReceiptLine_PT."EC-Cash Result Code" := 'NoResultInfo';
+      END ELSE BEGIN
+        IF CancelOrRefundResponse_GD.ResultInfo.Success THEN BEGIN
+          POSReceiptLine_PT."EC-Cash Result Code" := '0';
+        END ELSE BEGIN
+          POSReceiptLine_PT."EC-Cash Result Code" := COPYSTR(FORMAT(CancelOrRefundResponse_GD.ResultInfo.PedResultCode), 1, MAXSTRLEN(POSReceiptLine_PT."EC-Cash Result Code"));
+        END;
+      END;
+
+      POSReceiptLine_PT."EC-Cash TerminalID" := CancelOrRefundResponse_GD.TerminalId;
+      POSReceiptLine_PT."EC-Cash Date" := GetDateText(TODAY);
+      POSReceiptLine_PT."EC-Cash Time" := GetTimeText(TIME);
+      POSReceiptLine_PT."EC-Cash Document No." := COPYSTR(FORMAT(CancelOrRefundResponse_GD.TenderReference), 1, MAXSTRLEN(POSReceiptLine_PT."EC-Cash Document No."));
+      POSReceiptLine_PT."EC-Cash Traceid" := COPYSTR(FORMAT(CancelOrRefundResponse_GD.PspReference), 1, 30);
+    END;
+
+    LOCAL PROCEDURE InitializeTransactionData@1117300152(VAR TransactionData_PD@1117300003 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.TransactionData" RUNONCLIENT;VAR TransactionType_PD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.TransactionType" RUNONCLIENT;ReceiptLine_PT@1117300002 : Record 5053251);
+    VAR
+      PaymentOption_LD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.PaymentOption" RUNONCLIENT;
+    BEGIN
+      TransactionData_PD := TransactionData_PD.TransactionData();
+      TransactionData_PD.MerchantAccount := LoginData_GD.MerchantAccount;
+      TransactionData_PD.MerchantReference := MerchantReference_G;
+      TransactionData_PD.Type := TransactionType_PD;
+      TransactionData_PD.Amount := GetAmountInteger(ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT."Currency Code");
+      TransactionData_PD.Currency := Currency_G;
+
+      TransactionData_PD.AddPaymentOption(PaymentOption_LD.GetAdditionalData);
+      IF PrintOnPos_G THEN
+        TransactionData_PD.AddPaymentOption(PaymentOption_LD.ReceiptHandler);
+    END;
+
+    PROCEDURE GetCardTypeIdByCardName@1117300010(CardName_P@1117300000 : Text[250]) : Code[30];
+    VAR
+      ECCashCardMapping_LT@1117300001 : Record 5053580;
+      ReceiptLine_LT@1117300002 : Record 5053251;
+    BEGIN
+
+      ECCashCardMapping_LT.INIT;
+      ECCashCardMapping_LT.SETRANGE("Terminal-Type", ECCashCardMapping_LT."Terminal-Type"::ADYENCOM);
+      ECCashCardMapping_LT.SETRANGE("EC-Cash Card Name",UPPERCASE(CardName_P));
+      IF ECCashCardMapping_LT.FINDFIRST THEN
+        EXIT(ECCashCardMapping_LT."EC-Cash Card Type ID");
+
+      EXIT(COPYSTR(CardName_P, 1, MAXSTRLEN(ReceiptLine_LT."EC-Cash Card Type") ));
+    END;
+
+    LOCAL PROCEDURE GetAmountInteger@1117300011(Amount_P@1117300000 : Decimal;CurrencyCode_P@1117300001 : Code[10]) : Integer;
+    VAR
+      RoundingPrecision_L@1117300002 : Decimal;
+    BEGIN
+      RoundingPrecision_L := GetCurrencyPrecision(CurrencyCode_P);
+      EXIT(ABS(Amount_P) / RoundingPrecision_L);
+    END;
+
+    LOCAL PROCEDURE GetAmountText@1117300093(Amount_P@1117300000 : Integer;CurrencyCode_P@1117300001 : Code[10]) : Text;
+    VAR
+      RoundingPrecision_L@1117300002 : Decimal;
+    BEGIN
+      RoundingPrecision_L := GetCurrencyPrecision(CurrencyCode_P);
+      EXIT(FORMAT(ABS(Amount_P) * RoundingPrecision_L, 0, 9)); // 9 = XML-Format
+    END;
+
+    LOCAL PROCEDURE GetCurrencyPrecision@1117300013(CurrencyCode_P@1117300000 : Code[10]) ReturnValue_R : Decimal;
+    VAR
+      Currency_LT@1117300001 : Record 4;
+      GLSetup_LT@1117300002 : Record 98;
+    BEGIN
+      IF Currency_LT.GET(CurrencyCode_P) THEN BEGIN
+        ReturnValue_R := Currency_LT."Amount Rounding Precision";
+      END ELSE BEGIN
+        GLSetup_LT.GET();
+        ReturnValue_R := GLSetup_LT."Amount Rounding Precision";
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDateText@1117300112(Date_P@1117300000 : Date) : Text;
+    BEGIN
+      IF Date_P = 0D THEN
+        EXIT('');
+
+      EXIT(FORMAT(Date_P, 0, '<Month,2><Filler Character,0><Day,2><Filler Character,0>'));
+    END;
+
+    LOCAL PROCEDURE GetTimeText@1117300113(Time_P@1117300000 : Time) : Text;
+    BEGIN
+      IF Time_P = 0T THEN
+        EXIT('');
+
+      EXIT(FORMAT(Time_P, 0, '<Hours24,2><Filler Character,0><Minutes,2><Filler Character,0><Seconds,2><Filler Character,0>'));
+    END;
+
+    LOCAL PROCEDURE ExtractIntegers@1117300117(Text_P@1117300004 : Text;VAR ExtractedIntegers_P@1117300005 : ARRAY [10] OF Integer) IntegerCount_R : Integer;
+    VAR
+      Digits_L@1117300000 : Text;
+      Char_L@1117300003 : Char;
+      Integer_L@1117300001 : Integer;
+      CharIndex_L@1117300002 : Integer;
+      ArrayIndex_L@1117300006 : Integer;
+    BEGIN
+      CLEAR(ExtractedIntegers_P);
+      ArrayIndex_L := 1;
+      FOR CharIndex_L := 1 TO STRLEN(Text_P) DO BEGIN
+        Char_L := Text_P[CharIndex_L];
+        IF Char_L IN ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'] THEN BEGIN
+          Digits_L += FORMAT(Char_L);
+        END ELSE BEGIN
+          IF (Digits_L <> '') AND (EVALUATE(Integer_L, Digits_L)) THEN BEGIN
+            IntegerCount_R += 1;
+            ExtractedIntegers_P[ArrayIndex_L] := Integer_L;
+            ArrayIndex_L += 1;
+            IF ArrayIndex_L > ARRAYLEN(ExtractedIntegers_P) THEN
+              EXIT;
+          END;
+          CLEAR(Digits_L);
+        END;
+      END;
+
+      IF (Digits_L <> '') AND (EVALUATE(Integer_L, Digits_L)) THEN BEGIN
+        IntegerCount_R += 1;
+        ExtractedIntegers_P[ArrayIndex_L] := Integer_L;
+      END;
+    END;
+
+    EVENT AdyenController_GD@1117300000::BeforeLogin@22(sender@1117300001 : Variant;e@1117300000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::AfterLogin@23(sender@1117300001 : Variant;e@1117300000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::AfterInitializeLibrary@24(sender@1117300001 : Variant;e@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.ControllerData.InitializeLibraryInfo");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::AfterRegisterApplication@25(sender@1117300001 : Variant;e@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.ResultInfo");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::AfterRegisterDevice@26(sender@1117300001 : Variant;e@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.Data.RegisterPaymentDeviceResponse");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::BeforeLogout@27(sender@1117300001 : Variant;e@1117300000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::AfterLogout@28(sender@1117300001 : Variant;e@1117300000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::BeforeTransaction@29(sender@1117300001 : Variant;e@1117300000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::AfterTransaction@30(sender@1117300001 : Variant;e@1117300000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    EVENT AdyenController_GD@1117300000::AfterMessageReceived@31(sender@1117300001 : Variant;e@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.AdyenPos.ControllerData.MessageInfo");
+    BEGIN
+    END;
+
+    BEGIN
+    {
+
+      TC100302
+    }
+    END.
+  }
+}
+
