@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP11.00,11;
   }
   PROPERTIES
   {
@@ -407,6 +407,17 @@
                                                               ENU=Get Return Receipt Used] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5157894;;Payment Bank Code   ;Code20        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankkonto Zahlung;
+                                                              ENU=Payment Bank Code];
+                                                   Description=PMT }
+    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                            Account No.=FIELD(Bill-to Customer No.));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -630,6 +641,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.05.12   OPplus Granules
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

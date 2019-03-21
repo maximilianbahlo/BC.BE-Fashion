@@ -1,0 +1,208 @@
+﻿OBJECT Page 5157981 Bank Account Mandates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bankkonto Mandate;
+               ENU=Bank Account Mandates];
+    SourceTable=Table5157913;
+    PageType=List;
+    CardPageID=Bank Account Mandate;
+    ActionList=ACTIONS
+    {
+      { 5157830 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157826 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+P;
+                      CaptionML=[DEU=Mandat drucken;
+                                 ENU=Print Mandate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      OnAction=VAR
+                                 BankAccMandate@5157805 : Record 5157913;
+                                 MandateLetter@5157804 : Report 5157898;
+                                 OPplusPaymentSetup@5157895 : Record 5157892;
+                               BEGIN
+                                 OPplusPaymentSetup.GET;
+                                 BankAccMandate.SETCURRENTKEY("Account Type","Account No.",Code,"Mandate ID");
+                                 BankAccMandate.SETRANGE("Account Type","Account Type");
+                                 BankAccMandate.SETRANGE("Account No.","Account No.");
+                                 BankAccMandate.SETRANGE(Code,Code);
+                                 IF "Mandate ID" <> '' THEN
+                                   BankAccMandate.SETRANGE("Mandate ID","Mandate ID");
+
+                                 IF OPplusPaymentSetup."SEPA DD Mandate Report ID" <> 0 THEN BEGIN
+                                   REPORT.RUNMODAL(OPplusPaymentSetup."SEPA DD Mandate Report ID",TRUE,FALSE,BankAccMandate);
+                                 END ELSE BEGIN
+                                   CLEAR(MandateLetter);
+                                   MandateLetter.SETTABLEVIEW(BankAccMandate);
+                                   MandateLetter.RUN;
+                                 END;
+                               END;
+                                }
+      { 5157828 ;1   ;Action    ;
+                      CaptionML=[DEU=Mandat senden;
+                                 ENU=Send Mandate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=SendEmailPDF;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 PaymentTools@5157802 : Codeunit 5157892;
+                                 OPPLicInfo@5157803 : Codeunit 5158000;
+                               BEGIN
+                                 PaymentTools.SendMandate(Rec,OPPLicInfo.WhatIsMandateReport);
+                               END;
+                                }
+      { 5157819 ;1   ;Action    ;
+                      CaptionML=[DEU=Mandatshistorie;
+                                 ENU=Mandate History];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157983;
+                      RunPageView=SORTING(Mandate ID,Version No.);
+                      RunPageLink=Mandate ID=FIELD(Mandate ID);
+                      Image=History }
+      { 5157827 ;1   ;Action    ;
+                      CaptionML=[DEU=Mandatsbenutzung;
+                                 ENU=Bank Acc. Mandate Usage];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157936;
+                      RunPageView=SORTING(Mandate ID,Entry No.);
+                      RunPageLink=Mandate ID=FIELD(Mandate ID);
+                      Image=ElectronicNumber }
+      { 5157824 ;1   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157933;
+                      RunPageLink=Table Name=CONST(Bank Account Mandat),
+                                  No.=FIELD(Mandate ID);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Visible=FALSE }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No." }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID" }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Date" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=IBAN }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Code" }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Type" }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Frequency" }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Last Used" }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Status" }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Maximum Amount" }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Maximum Usage" }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Valid from Date" }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Valid to Date" }
+
+    { 5157818;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157825;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Table Name,No.,Line No.);
+                SubPageLink=Table Name=CONST(Bank Account Mandat),
+                            No.=FIELD(Mandate ID);
+                PagePartID=Page5157934;
+                PartType=Page }
+
+    { 5157817;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157816;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.10.12   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

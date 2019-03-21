@@ -1,0 +1,1436 @@
+﻿OBJECT Codeunit 5157900 OPplus Clearing SEPA DD
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CompanyInfo@5157823 : Record 79;
+      GLSetup@5157830 : Record 98;
+      PmtSetup@5157831 : Record 5157892;
+      PmtHead@5157807 : Record 5157896;
+      PaymentType@5157806 : Record 5157893;
+      PmtTools@5157803 : Codeunit 5157892;
+      OPPClearing@5157802 : Codeunit 5157893;
+      OPPLicenseInfo@5157809 : Codeunit 5158000;
+      OPPTriggerMgt@5157814 : Codeunit 5158001;
+      Indent@5157832 : Boolean;
+      IX@5157829 : Integer;
+      CRLF@5157828 : Text[2];
+      Stack@5157827 : ARRAY [30] OF Text[40];
+      ActLineNo@5157826 : Integer;
+      TotalLines@5157825 : Integer;
+      Dlg@5157824 : Dialog;
+      Amendments@5157815 : ARRAY [5] OF Text[70];
+      Text027@5157816 : TextConst 'DEU=Zeilen erstellen  #1#######   #2###### @3@@@@@@@@@@@@@;ENU=Creating lines    #1#######   #2###### @3@@@@@@@@@@@@@';
+      Text034@5157819 : TextConst 'DEU=Das %1 %2 ist nicht im Gültigkeitsbereich. Bitte aktualisieren Sie den Zahlungsvorschlag.;ENU=The %1 %2 is not within the valid date range. Please update the Payment Proposal.';
+      Text035@5157818 : TextConst 'DEU=Der Maximalbetrag für das %1 %2 ist überschritten. Bitte aktualisieren Sie den Zahlungsvorschlag.;ENU=The maximum amount for the %1 %2 is exceeded. Please update the Payment Proposal.';
+      Text036@5157817 : TextConst 'DEU=Die maximale Anzahl der Nutzungen (%1) wurde überschritten. Bitte aktualisieren Sie den Zahlungsvorschlag.;ENU=The maximum usage (%1) is exceeded. Please update the Payment Proposal.';
+      IsWebService@5157810 : Boolean;
+      TempBlob@5157804 : TEMPORARY Record 99008535;
+      SEPA_WIDESTRING@5157835 : Integer;
+      SEPA_SHORTSTRING@5157834 : Integer;
+      SEPA_STRING@5157833 : Integer;
+      Extd@5157822 : Boolean;
+      GlobalsGet@5157821 : Boolean;
+      ValueMustNotBeEmptyErr@5157836 : TextConst 'DEU=%1 darf nicht leer sein.;ENU=%1 must not be empty.';
+
+    PROCEDURE SepaFileDD@5157816(PaymentProposal@5157804 : Record 5157895;PmtType@5157803 : Code[10];FileName@5157802 : Text[250];SEPARepeated@5157827 : Boolean) Result : Boolean;
+    VAR
+      SchemaOrdrBankUsed@5157831 : Record 5157912;
+      PmtTransSchemaUsed@5157830 : Record 5157917;
+      B2B@5157823 : Boolean;
+      BankCountryCode@5157821 : Code[10];
+      Amount@5157820 : Decimal;
+      TotalAmount@5157819 : Decimal;
+      TransactionCounter@5157818 : Integer;
+      XS@5157813 : OutStream;
+      NationalCreditorId@5157807 : Text[40];
+      Text2000@5157833 : TextConst 'DEU=%1 darf nicht %2 sein in %3 %4 %5 %6.;ENU=%1 must not be %2  in %3 %4 %5 %6.';
+      Text2001@5157832 : TextConst 'DEU=leer;ENU=empty';
+      SEPADueDays@5157839 : Integer;
+      TargetDays@5157841 : Integer;
+      BankDueDate@5157840 : Date;
+      TargetDueDate@5157842 : Date;
+      BankAccMandate@5157806 : Record 5157913;
+      ClearBankAccMandate@5157869 : Record 5157913;
+      BatchCounter@5157845 : Integer;
+      BatchTxCounter@5157846 : ARRAY [4] OF Integer;
+      BatchTotal@5157847 : ARRAY [4] OF Decimal;
+      ixFRST@5157852 : Integer;
+      ixRCUR@5157853 : Integer;
+      ixOOFF@5157854 : Integer;
+      ixFNAL@5157851 : Integer;
+      SeqTp@5157848 : ARRAY [4] OF Text[30];
+      COR1@5157863 : Boolean;
+      fileCounter@5157856 : Integer;
+      splitFile@5157855 : Boolean;
+      makeFile@5157850 : Boolean;
+      splitFilename@5157849 : Text[255];
+      SEPADue@5157826 : ARRAY [3,4] OF Integer;
+      PmtHeaderMappedCountryCode@5157865 : Code[10];
+      PmtHeaderMappedBenCntryCode@5157864 : Code[10];
+      SHAHash@5157867 : Text[100];
+      TempAmt@5157004 : Decimal;
+      Loops@5157005 : Integer;
+      PaymentIsValid@5157822 : Boolean;
+    BEGIN
+      OPPLicenseInfo.CheckDemand4UpdatePayment;
+      Result := PmtHead.ISEMPTY;
+      IF Result THEN
+        EXIT;
+
+      PaymentType.GET(PmtType);
+
+      PaymentProposal.TESTFIELD("Bal. Account Type",PaymentProposal."Bal. Account Type"::"Bank Account");
+      PaymentProposal.TESTFIELD("Bank IBAN");
+
+      BankCountryCode := COPYSTR(PaymentProposal."Bank IBAN",1,2);
+
+      B2B := PmtType = PmtTools.GetSepaB2B;
+      COR1 := PmtType = PmtTools.GetSepaCor1;
+
+      GlobalsGet := FALSE;
+      GetGlobals;
+      TestGlobals;
+
+      CLEAR(TransactionCounter);
+      CLEAR(TotalAmount);
+
+      ixFRST := 1;
+      ixRCUR := 2;
+      ixFNAL := 3;
+      ixOOFF := 4;
+      SeqTp[ixFRST] := 'FRST';
+      SeqTp[ixRCUR] := 'RCUR';
+      SeqTp[ixFNAL] := 'FNAL';
+      SeqTp[ixOOFF] := 'OOFF';
+      SEPADue[1,ixFRST] := PmtSetup."Adj. DD CORE first payment";
+      SEPADue[1,ixRCUR] := PmtSetup."Adj. DD CORE recurrent payment";
+      SEPADue[1,ixFNAL] := PmtSetup."Adj. DD CORE recurrent payment";
+      SEPADue[1,ixOOFF] := PmtSetup."Adj. DD CORE one-off payment";
+      SEPADue[2,ixFRST] := PmtSetup."Adj. DD B2B";
+      SEPADue[3,ixFRST] := PmtSetup."Adj. DD COR1";
+
+      // First Passing: Test and summarize
+      PmtHead.RESET;
+      PmtHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
+      PmtHead.SETRANGE("Payment Type Code",PmtType);
+      PmtHead.SETFILTER("Payment Amount",'>0');
+
+      IF PmtHead.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          IF DELCHR(PmtHead."Reason Row 1" + PmtHead."Reason Row 2" +
+                    PmtHead."Reason Row 3" + PmtHead."Reason Row 4") = ''
+          THEN
+            ERROR(Text2000,
+              PmtHead.FIELDCAPTION("Reason Row 1"),
+              Text2001,
+              PmtHead.TABLECAPTION,
+              PmtHead."Gen. Journal Template",
+              PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+          PmtHead.CALCFIELDS("Payment Amount");
+          IF PmtHead."Payment Amount" <= 0 THEN
+            ERROR(Text2000,
+              PmtHead.FIELDCAPTION("Payment Amount"),
+              '<= 0',
+              PmtHead.TABLECAPTION,
+              PmtHead."Gen. Journal Template",
+              PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+          TotalAmount += ABS(PmtHead."Payment Amount");
+          TransactionCounter += 1;
+
+          IF PmtHead."Mandate ID" <> '' THEN BEGIN
+            FillBankAccMandateTemp(BankAccMandate,PmtHead);
+            IF PmtHead."Mandate Status" = 'FRST' THEN BEGIN
+              BatchTotal[ixFRST] += ABS(PmtHead."Payment Amount");
+              BatchTxCounter[ixFRST] += 1;
+            END ELSE IF PmtHead."Mandate Status" = 'RCUR' THEN BEGIN
+              BatchTotal[ixRCUR] += ABS(PmtHead."Payment Amount");
+              BatchTxCounter[ixRCUR] += 1;
+            END ELSE IF PmtHead."Mandate Status" = 'FNAL' THEN BEGIN
+              BatchTotal[ixFNAL] += ABS(PmtHead."Payment Amount");
+              BatchTxCounter[ixFNAL] += 1;
+            END ELSE BEGIN
+              BatchTotal[ixOOFF] += ABS(PmtHead."Payment Amount");
+              BatchTxCounter[ixOOFF] += 1;
+            END;
+          END;
+        UNTIL PmtHead.NEXT = 0;
+      END;
+      PmtHead.FINDFIRST;
+
+      // Second Passing: Step 1: Preparation file Export
+      PmtHeaderMappedCountryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Orderer Country/Region Code",TRUE);
+      AssignOrdererSchemaUsed(SchemaOrdrBankUsed,PmtHead,PmtHeaderMappedCountryCode,BankCountryCode);
+
+      Extd := FALSE;
+      IF SchemaOrdrBankUsed."SEPA Extd. Charset" = SchemaOrdrBankUsed."SEPA Extd. Charset"::Yes THEN
+        Extd := TRUE;
+      PaymentIsValid := TRUE;
+
+      IF SchemaOrdrBankUsed.SepaFilePerBatch = SchemaOrdrBankUsed.SepaFilePerBatch::Yes THEN
+        fileCounter := 0
+      ELSE
+        fileCounter := 4;
+      splitFile := fileCounter < 1;
+
+      // save filename parameter for further use
+      splitFilename := COPYSTR(FileName,1,STRLEN(FileName)-4);
+
+
+      REPEAT // until filecounter = 4
+        IF splitFile THEN BEGIN
+          fileCounter += 1;
+          FileName := splitFilename + '_' + SeqTp[fileCounter] + '.xml';
+          makeFile := BatchTxCounter[fileCounter] > 0;
+        END ELSE
+          makeFile := TRUE;
+
+        IF makeFile THEN BEGIN
+
+          TempBlob.INIT;
+          TempBlob.Blob.CREATEOUTSTREAM(XS,TEXTENCODING::UTF8);
+          ActLineNo := 0;
+          TotalLines := PmtHead.COUNT;
+          IF GUIALLOWED THEN BEGIN
+            Dlg.OPEN(Text027);
+            Dlg.UPDATE(1,PmtHead.GETFILTER("Payment Type Code"));
+          END;
+          PmtTools.SetFileEncIsUTF8_16_WS(TRUE);
+          PmtTools.SetFullUnicodeCharset(FALSE);
+          PmtTools.SetCHISOcharset(FALSE);
+          OPPClearing.SetFileEncIsUTF8_16_WS(TRUE);
+          OPPClearing.SetFullUnicodeCharset(FALSE);
+          OPPClearing.SetCHISOcharset(FALSE);
+
+          IF SchemaOrdrBankUsed."Pain Version" < 2 THEN
+            BatchCounter := 4
+          ELSE
+            BatchCounter := 0;
+
+          // Second Passing: Output
+          PmtHead.FINDSET(FALSE);
+          XS.WRITETEXT('<?xml version="1.0" encoding="UTF-8"?>' + CRLF);
+
+          IF SchemaOrdrBankUsed."xsi:schemaLocation" <> '' THEN
+            XS.WRITETEXT(
+              '<Document xmlns=' + SchemaOrdrBankUsed."Document xmlns" +
+              ' xmlns:xsi=' + SchemaOrdrBankUsed."xmlns:xsi" +
+              ' xsi:schemaLocation=' + SchemaOrdrBankUsed."xsi:schemaLocation" + '>')
+          ELSE
+            XS.WRITETEXT(
+              '<Document xmlns=' + SchemaOrdrBankUsed."Document xmlns" +
+              ' xmlns:xsi=' + SchemaOrdrBankUsed."xmlns:xsi" + '>');
+
+          XS.WRITETEXT(CRLF);
+          IF SchemaOrdrBankUsed."Pain Version" > 1 THEN
+            push(XS,'CstmrDrctDbtInitn')
+          ELSE
+            push(XS,'pain.008.001.01');
+
+          // Header
+          IF splitFile THEN
+            GrpHdr(XS,PmtHead,SchemaOrdrBankUsed,SeqTp[fileCounter],BatchTotal[fileCounter],BatchTxCounter[fileCounter],BankCountryCode)
+          ELSE
+            GrpHdr(XS,PmtHead,SchemaOrdrBankUsed,PmtType,TotalAmount,TransactionCounter,BankCountryCode);
+
+          // Batch
+          REPEAT
+            CLEAR(Amendments);
+            IF PaymentProposal."Execution Date" <> 0D THEN
+              BankDueDate := PaymentProposal."Execution Date"
+            ELSE
+              BankDueDate := PaymentProposal."Posting Date";
+
+            IF SchemaOrdrBankUsed."Pain Version" > 1 THEN BEGIN
+              IF splitFile THEN
+                BatchCounter := fileCounter
+              ELSE
+                BatchCounter += 1;
+              IF B2B THEN
+                SEPADueDays := SEPADue[2,ixFRST]
+              ELSE IF COR1 THEN
+                SEPADueDays := SEPADue[3,ixFRST]
+              ELSE
+                SEPADueDays := SEPADue[1,BatchCounter];
+            END ELSE
+              SEPADueDays := 0;
+
+            // SEPA Due in Pmt. File
+            IF SchemaOrdrBankUsed."SEPA Due in Pmt. File" = SchemaOrdrBankUsed."SEPA Due in Pmt. File"::Yes THEN BEGIN
+              IF SEPADueDays > 0 THEN
+                PmtTools.CalcSEPATargetDueDate(BankDueDate,SEPADueDays,TargetDays,TargetDueDate)
+              ELSE
+                TargetDueDate := BankDueDate;
+            END ELSE
+              TargetDueDate := BankDueDate;
+
+
+            IF SchemaOrdrBankUsed."Pain Version" > 1 THEN BEGIN
+              PmtHead.SETRANGE("Mandate Status",SeqTp[BatchCounter]);
+              IF BatchTxCounter[BatchCounter] > 0 THEN BEGIN
+                PmtHead.FINDSET;
+                push(XS,'PmtInf');
+                  cont(XS,'PmtInfId',COPYSTR(PmtTools.SEPA_String(FORMAT(BatchCounter) + '-' + PmtHead."Gen. Journal Batch"),1,SEPA_SHORTSTRING));
+                  cont(XS,'PmtMtd','DD');
+                  IF SchemaOrdrBankUsed.BtchBookg = SchemaOrdrBankUsed.BtchBookg::Yes THEN
+                    cont(XS,'BtchBookg','true')
+                  ELSE
+                    cont(XS,'BtchBookg','false');
+                  cont(XS,'NbOfTxs',FORMAT(BatchTxCounter[BatchCounter]));
+                  cont(XS,'CtrlSum',CONVERTSTR(FORMAT(BatchTotal[BatchCounter],0,'<Integer><Decimals,3>'),',','.'));
+                  PmtTpInf(XS,PmtHead,ClearBankAccMandate,B2B,COR1);
+                  cont(XS,'ReqdColltnDt',FORMAT(TargetDueDate,0,'<year4,4>-<month,2>-<day,2>'));
+                  Cdtr(XS);
+                  CdtrAcct(XS,PmtHead);
+                  CdtrAgt(XS,PmtHead);
+
+                  cont(XS,'ChrgBr','SLEV');
+                  CdtrSchmeId(XS,PmtHead);
+              END;
+            END;
+
+            IF PmtHead.FINDSET(FALSE) THEN BEGIN
+              REPEAT
+                ActLineNo += 1;
+                IF GUIALLOWED THEN BEGIN
+                  Dlg.UPDATE(2,ActLineNo);
+                  Dlg.UPDATE(3,ROUND(ActLineNo / TotalLines * 10000,1));
+                END;
+                PmtHead.CALCFIELDS("Payment Amount");
+                Amount := ABS(PmtHead."Payment Amount");
+
+                Loops := 0;
+                // Split Payment if it is within range
+                IF PaymentType."Min. Amount for Pmt. Split" <> 0 THEN
+                  IF (PaymentType."Min. Amount for Pmt. Split" <= Amount) AND
+                    ((PaymentType."Max. Amount for Pmt. Split" = 0) OR (PaymentType."Max. Amount for Pmt. Split" >= Amount))
+                  THEN BEGIN
+                    Loops := ROUND(Amount / PaymentType."Min. Amount for Pmt. Split",1,'>');
+                    TempAmt := Amount;
+                  END;
+                IF Loops < 1 THEN
+                  Loops := 1;
+
+                REPEAT
+                  Loops -= 1;
+                  IF (PaymentType."Min. Amount for Pmt. Split" <> 0) THEN BEGIN
+                    Amount := PaymentType."Min. Amount for Pmt. Split";
+                    IF TempAmt < Amount THEN
+                      Amount := TempAmt;
+                  END;
+                  PmtHeaderMappedCountryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Orderer Country/Region Code",TRUE);
+                  PmtHeaderMappedBenCntryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Bank Country/Region Code",TRUE);
+                  AssignTransSchemaUsed(PmtTransSchemaUsed,PmtHead,PmtHeaderMappedCountryCode,PmtHeaderMappedBenCntryCode);
+                  CheckPmtHead(PmtHead);
+
+                  PmtHead.CALCFIELDS(Errortext);
+                  IF PmtHead.Errortext <> '' THEN
+                    PaymentIsValid := FALSE;
+
+                  TargetDueDate := GetSepaDueDay(PaymentProposal,PmtHead,SchemaOrdrBankUsed,BankAccMandate,B2B,COR1,SEPARepeated,BankDueDate,NationalCreditorId);
+                  // Batch (B-Level)
+                  IF SchemaOrdrBankUsed."Pain Version" = 1 THEN BEGIN
+                    push(XS,'PmtInf');
+                      cont(XS,'PmtInfId',COPYSTR(PmtTools.SEPA_String(PmtHead."Gen. Journal Batch"),1,SEPA_SHORTSTRING));
+                      cont(XS,'PmtMtd','DD');
+                      PmtTpInf(XS,PmtHead,BankAccMandate,B2B,COR1);
+                      cont(XS,'ReqdColltnDt',FORMAT(TargetDueDate,0,'<year4,4>-<month,2>-<day,2>'));
+                      Cdtr(XS);
+                      CdtrAcct(XS,PmtHead);
+                      CdtrAgt(XS,PmtHead);
+                      cont(XS,'ChrgBr','SLEV');
+                  END;
+                      // Transaction (C-Level)
+                      push(XS,'DrctDbtTxInf');
+                        PmtId(XS,PmtHead,SchemaOrdrBankUsed);
+                        contAttrib(XS,'InstdAmt',CONVERTSTR(FORMAT(Amount,0,'<Integer><Decimals,3>'),',','.'),'Ccy','EUR');
+                        IF SchemaOrdrBankUsed."Pain Version" > 1 THEN
+                          DrctDbtTx2013(XS,PmtHead,SchemaOrdrBankUsed)
+                        ELSE
+                          DrctDbtTx(XS,PmtHead,SchemaOrdrBankUsed,NationalCreditorId);
+                        DbtrAgt(XS,PmtHead);
+                        Dbtr(XS,PmtHead,PmtTransSchemaUsed);
+                        DbtrAcct(XS,PmtHead);
+                        IF BankAccMandate."Mandate On Behalf of Owner" THEN
+                          UltmtDbtr(XS,PmtHead);
+                        RmtInf(XS,PmtHead);
+                      pop(XS);  // </DrctDbtTxInf>
+
+                  PmtTools.CreateBankAccMandateUsage(PaymentProposal,PmtHead,BankAccMandate);
+
+                  IF SchemaOrdrBankUsed."Pain Version" = 1 THEN
+                    pop(XS);  // </PmtInf> painVersion = 1
+
+                  TempAmt := TempAmt - Amount;
+                UNTIL Loops = 0;
+              UNTIL PmtHead.NEXT = 0;
+            END;
+            IF (SchemaOrdrBankUsed."Pain Version" > 1) AND (BatchTxCounter[BatchCounter] > 0) THEN
+              pop(XS);  // </PmtInf> painVersion > 1
+            IF splitFile THEN
+              BatchCounter := 4;
+          UNTIL BatchCounter = 4;
+
+          pop(XS);  // </pain. ...>
+          XS.WRITETEXT('</Document>');
+          IF GUIALLOWED THEN
+            Dlg.CLOSE();
+
+          IF IsWebService THEN BEGIN
+            PmtSetup.TESTFIELD(SepaFilePerBatch,FALSE);
+            PmtSetup.TESTFIELD("Calculate SHA256 Hash",FALSE);
+          END;
+
+          IF PaymentIsValid THEN BEGIN
+            IF NOT IsWebService THEN
+              OPPTriggerMgt.BLOBExportGateway(TempBlob,FileName,PaymentType."File Supplement");
+            IF splitFile AND PmtSetup."Calculate SHA256 Hash" THEN BEGIN
+              PmtTools.CalculateSHA256Hash(FileName,SHAHash);
+              PmtHead.MODIFYALL("SHA-256 Hash Value",SHAHash);
+            END;
+          END;
+        END; // eof makefile
+      UNTIL fileCounter = 4;
+      PmtHead.SETRANGE("Mandate Status");
+      IF PaymentIsValid THEN BEGIN
+        IF (NOT splitFile) AND PmtSetup."Calculate SHA256 Hash" THEN BEGIN
+          PmtTools.CalculateSHA256Hash(FileName,SHAHash);
+          PmtHead.MODIFYALL("SHA-256 Hash Value",SHAHash);
+        END;
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+        EXIT(TRUE);
+      END ELSE
+        EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetSepaDueDay@5157827(PaymentProposal@5157814 : Record 5157895;PmtHead@5157802 : Record 5157896;SchemaOrdrBankUsed@5157804 : Record 5157912;VAR BankAccMandate@5157803 : Record 5157913;B2B@5157805 : Boolean;COR1@5157806 : Boolean;SEPARepeated@5157812 : Boolean;BankDueDate@5157808 : Date;VAR NationalCreditorId@5157811 : Text[40]) : Date;
+    VAR
+      CustBankAccount@5157818 : Record 287;
+      VendBankAccount@5157817 : Record 288;
+      BankAccMandateHistory@5157813 : Record 5157915;
+      TargetDueDate@5157810 : Date;
+      SEPADueDays@5157807 : Integer;
+      TargetDays@5157809 : Integer;
+      OrdererName@5157815 : Text;
+      SenderName@5157816 : Text;
+    BEGIN
+      GetGlobals;
+
+      SenderName := PmtTools.SepaText(PmtSetup."Clearing Sender",SEPA_STRING,Extd);
+      OrdererName := PmtTools.SepaText(CompanyInfo.Name + ' ' + CompanyInfo."Name 2",SEPA_STRING,Extd);
+
+      IF PmtHead."Mandate ID" <> '' THEN BEGIN
+        BankAccMandate.GET(PmtHead."Mandate ID");
+        BankAccMandate.Usage += 1;
+        IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN BEGIN
+          FillBankAccMandateTemp(BankAccMandate,PmtHead);
+          FillCustBankAccFromMandateTemp(CustBankAccount,PmtHead);
+          IF SchemaOrdrBankUsed."Pain Version" = 1 THEN BEGIN
+            IF B2B THEN
+              SEPADueDays := PmtSetup."Adj. DD B2B"
+            ELSE IF COR1 THEN BEGIN
+              SEPADueDays := PmtSetup."Adj. DD COR1";
+            END ELSE BEGIN
+              CASE CustBankAccount."Mandate Frequency" OF
+                CustBankAccount."Mandate Frequency"::"One-off Payment" :
+                  SEPADueDays := PmtSetup."Adj. DD CORE one-off payment";
+                CustBankAccount."Mandate Frequency"::"Recurrent Payment" :
+                  CASE CustBankAccount."Mandate Status" OF
+                    CustBankAccount."Mandate Status"::FRST :
+                      SEPADueDays := PmtSetup."Adj. DD CORE first payment";
+                    CustBankAccount."Mandate Status"::RCUR,CustBankAccount."Mandate Status"::FNAL :
+                      SEPADueDays := PmtSetup."Adj. DD CORE recurrent payment";
+                  END;
+              END;
+            END;
+            // SEPA Due in Pmt. File
+            IF SchemaOrdrBankUsed."SEPA Due in Pmt. File" = SchemaOrdrBankUsed."SEPA Due in Pmt. File"::Yes THEN
+              PmtSetup."SEPA Due in Pmt. File" := TRUE
+            ELSE IF SchemaOrdrBankUsed."SEPA Due in Pmt. File" = SchemaOrdrBankUsed."SEPA Due in Pmt. File"::No THEN
+              PmtSetup."SEPA Due in Pmt. File" := FALSE;
+            IF PmtSetup."SEPA Due in Pmt. File" THEN BEGIN
+              IF SEPADueDays > 0 THEN
+                PmtTools.CalcSEPATargetDueDate(BankDueDate,SEPADueDays,TargetDays,TargetDueDate)
+              ELSE
+                TargetDueDate := BankDueDate;
+            END ELSE
+              TargetDueDate := BankDueDate;
+          END;
+          NationalCreditorId := DELCHR(PmtSetup."Creditor Identifier");
+          IF CustBankAccount."Alt. Creditor Identifier" <> '' THEN
+            NationalCreditorId := DELCHR(CustBankAccount."Alt. Creditor Identifier");
+          IF NOT SEPARepeated THEN BEGIN
+            BankAccMandateHistory.SETRANGE("Mandate ID",PmtHead."Mandate ID");
+            IF NOT BankAccMandateHistory.FINDLAST THEN
+              InsertFirstBankAccMandateHistory(PmtHead,BankAccMandate,BankAccMandateHistory,CustBankAccount.Owner,OrdererName,SenderName,NationalCreditorId);
+            IF BankAccMandate."Mandate On Behalf of Owner" THEN
+              CheckBankAccHistory(BankAccMandateHistory,BankAccMandate,PaymentProposal,
+                PmtHead.Name,OrdererName,SenderName,NationalCreditorId,CustBankAccount.Owner)
+            ELSE
+              CheckBankAccHistory(BankAccMandateHistory,BankAccMandate,PaymentProposal,
+                PmtHead.Name,OrdererName,SenderName,NationalCreditorId,'');
+          END ELSE BEGIN
+            BankAccMandateHistory.SETRANGE("Mandate ID",PmtHead."Mandate ID");
+            IF BankAccMandateHistory.FINDLAST THEN
+              CheckBankAccHistoryRepeated(PmtHead);
+          END;
+        END ELSE IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN BEGIN
+          FillBankAccMandateTemp(BankAccMandate,PmtHead);
+          FillVendBankAccFromMandateTemp(VendBankAccount,PmtHead);
+          IF SchemaOrdrBankUsed."Pain Version" = 1  THEN BEGIN
+            IF B2B THEN
+              SEPADueDays := PmtSetup."Adj. DD B2B"
+            ELSE IF COR1 THEN BEGIN
+              SEPADueDays := PmtSetup."Adj. DD COR1";
+            END ELSE BEGIN
+              CASE VendBankAccount."Mandate Frequency" OF
+                VendBankAccount."Mandate Frequency"::"One-off Payment" :
+                  SEPADueDays := PmtSetup."Adj. DD CORE one-off payment";
+                VendBankAccount."Mandate Frequency"::"Recurrent Payment" :
+                  CASE VendBankAccount."Mandate Status" OF
+                    VendBankAccount."Mandate Status"::FRST :
+                      SEPADueDays := PmtSetup."Adj. DD CORE first payment";
+                    VendBankAccount."Mandate Status"::RCUR,VendBankAccount."Mandate Status"::FNAL :
+                      SEPADueDays := PmtSetup."Adj. DD CORE recurrent payment";
+                  END;
+              END;
+            END;
+            // SEPA Due in Pmt. File
+            IF SchemaOrdrBankUsed."SEPA Due in Pmt. File" = SchemaOrdrBankUsed."SEPA Due in Pmt. File"::Yes THEN
+              PmtSetup."SEPA Due in Pmt. File" := TRUE
+            ELSE IF SchemaOrdrBankUsed."SEPA Due in Pmt. File" = SchemaOrdrBankUsed."SEPA Due in Pmt. File"::No THEN
+              PmtSetup."SEPA Due in Pmt. File" := FALSE;
+
+            IF PmtSetup."SEPA Due in Pmt. File" THEN BEGIN
+              IF SEPADueDays > 0 THEN
+                PmtTools.CalcSEPATargetDueDate(BankDueDate,SEPADueDays,TargetDays,TargetDueDate)
+              ELSE
+                TargetDueDate := BankDueDate;
+            END ELSE
+              TargetDueDate := BankDueDate;
+          END;
+          NationalCreditorId := DELCHR(PmtSetup."Creditor Identifier");
+          IF VendBankAccount."Alt. Creditor Identifier" <> '' THEN
+            NationalCreditorId := DELCHR(VendBankAccount."Alt. Creditor Identifier");
+          IF NOT SEPARepeated THEN BEGIN
+            BankAccMandateHistory.SETRANGE("Mandate ID",PmtHead."Mandate ID");
+            IF NOT BankAccMandateHistory.FINDLAST THEN
+              InsertFirstBankAccMandateHistory(PmtHead,BankAccMandate,BankAccMandateHistory,VendBankAccount.Owner,OrdererName,SenderName,NationalCreditorId);
+            IF BankAccMandate."Mandate On Behalf of Owner" THEN
+              CheckBankAccHistory(BankAccMandateHistory,BankAccMandate,PaymentProposal,
+                PmtHead.Name,OrdererName,SenderName,NationalCreditorId,VendBankAccount.Owner)
+            ELSE
+              CheckBankAccHistory(BankAccMandateHistory,BankAccMandate,PaymentProposal,
+                PmtHead.Name,OrdererName,SenderName,NationalCreditorId,'');
+          END ELSE BEGIN
+            BankAccMandateHistory.SETRANGE("Mandate ID",PmtHead."Mandate ID");
+            IF BankAccMandateHistory.FINDLAST THEN
+              CheckBankAccHistoryRepeated(PmtHead);
+          END;
+        END;
+      END;
+
+      EXIT(TargetDueDate);
+    END;
+
+    LOCAL PROCEDURE InsertFirstBankAccMandateHistory@5157832(PmtHead@5157803 : Record 5157896;BankAccMandate@5157802 : Record 5157913;VAR BankAccMandateHistory@5157805 : Record 5157915;Owner@5157804 : Text;OrdererName@5157808 : Text;SenderName@5157807 : Text;NationalCreditorId@5157806 : Text);
+    BEGIN
+      BankAccMandateHistory.INIT;
+      BankAccMandateHistory."Mandate ID" := BankAccMandate."Mandate ID";
+      BankAccMandateHistory."Version No." := 1;
+      BankAccMandateHistory."Account No." := BankAccMandate."Account No.";
+      BankAccMandateHistory."Account Type" := BankAccMandate."Account Type";
+      BankAccMandateHistory.IBAN := OPPClearing.CreateHash(BankAccMandate.IBAN);
+      BankAccMandateHistory."SWIFT Code" := BankAccMandate."SWIFT Code";
+      BankAccMandateHistory."Mandate Date" := BankAccMandate."Mandate Date";
+      BankAccMandateHistory."Mandate Type" := BankAccMandate."Mandate Type";
+      BankAccMandateHistory."Mandate Frequency" := BankAccMandate."Mandate Frequency";
+      BankAccMandateHistory."Mandate Status" := BankAccMandate."Mandate Status";
+      IF BankAccMandate."Mandate On Behalf of Owner" THEN BEGIN
+        BankAccMandateHistory.Owner := COPYSTR(Owner,1,MAXSTRLEN(BankAccMandateHistory.Owner));
+        BankAccMandateHistory."Mandate On Behalf of Owner" := TRUE;
+      END;
+      BankAccMandateHistory.Name := PmtHead.Name;
+      BankAccMandateHistory.Orderer := COPYSTR(OrdererName,1,MAXSTRLEN(BankAccMandateHistory.Orderer));
+      BankAccMandateHistory.Sender := COPYSTR(SenderName,1,MAXSTRLEN(BankAccMandateHistory.Sender));
+      BankAccMandateHistory.Identifier := COPYSTR(NationalCreditorId,1,MAXSTRLEN(BankAccMandateHistory.Identifier));
+      BankAccMandateHistory.Usage := BankAccMandate.Usage;
+      BankAccMandateHistory."Payment Proposal Name" := PmtHead."Gen. Journal Batch";
+      BankAccMandateHistory."Payment Proposal Date" := TODAY;
+      BankAccMandateHistory.INSERT;
+    END;
+
+    PROCEDURE FillBankAccMandateTemp@5157820(VAR BankAccMandateFill@5157802 : Record 5157913;MandatePmtHead@5157804 : Record 5157896);
+    BEGIN
+      BankAccMandateFill."Mandate ID" := MandatePmtHead."Mandate ID";
+      IF MandatePmtHead."Account Type" = MandatePmtHead."Account Type"::Customer THEN
+        BankAccMandateFill."Account Type" := BankAccMandateFill."Account Type"::Customer
+      ELSE IF MandatePmtHead."Account Type" = MandatePmtHead."Account Type"::Vendor THEN
+        BankAccMandateFill."Account Type" := BankAccMandateFill."Account Type"::Vendor;
+      BankAccMandateFill."Account No." := MandatePmtHead."Account No.";
+      BankAccMandateFill.Name := MandatePmtHead.Name;
+      BankAccMandateFill.Code := MandatePmtHead."Bank Code";
+      BankAccMandateFill.IBAN := MandatePmtHead."Bank IBAN Code";
+      BankAccMandateFill."SWIFT Code" := MandatePmtHead."Bank BIC Code";
+      BankAccMandateFill."Mandate Date" := MandatePmtHead."Mandate Date";
+      BankAccMandateFill."Mandate Type" := MandatePmtHead."Mandate Type";
+      BankAccMandateFill."Alt. Creditor Identifier" := MandatePmtHead."Alt. Creditor Identifier";
+      IF MandatePmtHead."Mandate Status" = 'FRST' THEN
+        BankAccMandateFill."Mandate Status" := BankAccMandateFill."Mandate Status"::FRST
+      ELSE IF MandatePmtHead."Mandate Status" = 'RCUR' THEN
+        BankAccMandateFill."Mandate Status" := BankAccMandateFill."Mandate Status"::RCUR
+      ELSE IF MandatePmtHead."Mandate Status" = 'FNAL' THEN
+        BankAccMandateFill."Mandate Status" := BankAccMandateFill."Mandate Status"::FNAL
+      ELSE IF MandatePmtHead."Mandate Status" = 'OOFF' THEN
+        BankAccMandateFill."Mandate Status" := 0;
+    END;
+
+    PROCEDURE FillCustBankAccFromMandateTemp@5157838(VAR CustBankAccFill@5157803 : Record 287;MandatePmtHead@5157802 : Record 5157896);
+    BEGIN
+      CustBankAccFill."Customer No." := MandatePmtHead."Account No.";
+      CustBankAccFill.Name := MandatePmtHead.Name;
+      CustBankAccFill."Name 2" := MandatePmtHead."Name 2";
+      CustBankAccFill.Address := MandatePmtHead.Address;
+      CustBankAccFill."Address 2" := MandatePmtHead."Address 2";
+      CustBankAccFill."Post Code" := MandatePmtHead."Post Code";
+      CustBankAccFill.City := MandatePmtHead.City;
+      CustBankAccFill."Country/Region Code" := MandatePmtHead."Country/Region Code";
+      CustBankAccFill.Owner := MandatePmtHead."Bank Account Owner";
+      CustBankAccFill."Bank Branch No." := MandatePmtHead."Bank Branch No.";
+      CustBankAccFill."Bank Account No." := MandatePmtHead."Bank Account No.";
+      CustBankAccFill.IBAN := MandatePmtHead."Bank IBAN Code";
+      CustBankAccFill."SWIFT Code" := MandatePmtHead."Bank BIC Code";
+      CustBankAccFill."Mandate ID" := MandatePmtHead."Mandate ID";
+      CustBankAccFill."Mandate Date" := MandatePmtHead."Mandate Date";
+      CustBankAccFill."Mandate Type" := MandatePmtHead."Mandate Type";
+      CustBankAccFill."Alt. Creditor Identifier" := MandatePmtHead."Alt. Creditor Identifier";
+
+      IF MandatePmtHead."Mandate Status" = 'FRST' THEN
+        CustBankAccFill."Mandate Status" := CustBankAccFill."Mandate Status"::FRST
+      ELSE IF MandatePmtHead."Mandate Status" = 'RCUR' THEN
+        CustBankAccFill."Mandate Status" := CustBankAccFill."Mandate Status"::RCUR
+      ELSE IF MandatePmtHead."Mandate Status" = 'FNAL' THEN
+        CustBankAccFill."Mandate Status" := CustBankAccFill."Mandate Status"::FNAL
+      ELSE IF MandatePmtHead."Mandate Status" = 'OOFF' THEN
+        CustBankAccFill."Mandate Status" := 0;
+    END;
+
+    PROCEDURE FillVendBankAccFromMandateTemp@5157846(VAR VendBankAccFill@5157803 : Record 288;MandatePmtHead@5157802 : Record 5157896);
+    BEGIN
+      VendBankAccFill."Vendor No." := MandatePmtHead."Account No.";
+      VendBankAccFill.Name := MandatePmtHead.Name;
+      VendBankAccFill."Name 2" := MandatePmtHead."Name 2";
+      VendBankAccFill.Address := MandatePmtHead.Address;
+      VendBankAccFill."Address 2" := MandatePmtHead."Address 2";
+      VendBankAccFill."Post Code" := MandatePmtHead."Post Code";
+      VendBankAccFill.City := MandatePmtHead.City;
+      VendBankAccFill."Country/Region Code" := MandatePmtHead."Country/Region Code";
+      VendBankAccFill.Owner := MandatePmtHead."Bank Account Owner";
+      VendBankAccFill."Bank Branch No." := MandatePmtHead."Bank Branch No.";
+      VendBankAccFill."Bank Account No." := MandatePmtHead."Bank Account No.";
+      VendBankAccFill.IBAN := MandatePmtHead."Bank IBAN Code";
+      VendBankAccFill."SWIFT Code" := MandatePmtHead."Bank BIC Code";
+      VendBankAccFill."Mandate ID" := MandatePmtHead."Mandate ID";
+      VendBankAccFill."Mandate Date" := MandatePmtHead."Mandate Date";
+      VendBankAccFill."Mandate Type" := MandatePmtHead."Mandate Type";
+      VendBankAccFill."Alt. Creditor Identifier" := MandatePmtHead."Alt. Creditor Identifier";
+      IF MandatePmtHead."Mandate Status" = 'FRST' THEN
+        VendBankAccFill."Mandate Status" := VendBankAccFill."Mandate Status"::FRST
+      ELSE IF MandatePmtHead."Mandate Status" = 'RCUR' THEN
+        VendBankAccFill."Mandate Status" := VendBankAccFill."Mandate Status"::RCUR
+      ELSE IF MandatePmtHead."Mandate Status" = 'FNAL' THEN
+        VendBankAccFill."Mandate Status" := VendBankAccFill."Mandate Status"::FNAL
+      ELSE IF MandatePmtHead."Mandate Status" = 'OOFF' THEN
+        VendBankAccFill."Mandate Status" := 0;
+    END;
+
+    PROCEDURE CheckBankAccHistory@5157837(BankAccMandateHistory@5157802 : Record 5157915;BankAccMandate@5157803 : Record 5157913;PmtProposal@5157811 : Record 5157895;Name@5157805 : Text[50];Orderer@5157806 : Text[100];Sender@5157807 : Text[100];Identifier@5157808 : Text[50];Owner@5157809 : Text[50]) : Boolean;
+    VAR
+      BankAccHistory2@5157804 : Record 5157915;
+      BankAccMandateSWIFT@5157815 : Code[20];
+      BankAccHistorySWIFT@5157816 : Code[20];
+      BankAccMandateIBAN@5157818 : Code[50];
+      BankAccHistoryIBAN@5157817 : Code[50];
+    BEGIN
+      CLEAR(Amendments);
+      BankAccMandateSWIFT := OPPClearing.CreateHash(BankAccMandate."SWIFT Code");
+      BankAccHistorySWIFT := OPPClearing.CreateHash(BankAccMandateHistory."SWIFT Code");
+      BankAccMandateIBAN := OPPClearing.CreateHash(BankAccMandate.IBAN);
+      BankAccHistoryIBAN := OPPClearing.CreateHash(BankAccMandateHistory.IBAN);
+
+      IF (BankAccMandate."Account No." <> BankAccMandateHistory."Account No.") OR
+         (BankAccMandate."Account Type" <> BankAccMandateHistory."Account Type") OR
+         (BankAccMandateIBAN <> BankAccHistoryIBAN) OR
+         (BankAccMandate."Mandate Date" <> BankAccMandateHistory."Mandate Date") OR
+         (BankAccMandate."Mandate Type" <> BankAccMandateHistory."Mandate Type") OR
+         (BankAccMandate."Mandate Frequency" <> BankAccMandateHistory."Mandate Frequency") OR
+         (BankAccMandate."Mandate Status" <> BankAccMandateHistory."Mandate Status") OR
+         (Owner <> BankAccMandateHistory.Owner) OR
+         (Name <> BankAccMandateHistory.Name) OR
+         (Orderer <> BankAccMandateHistory.Orderer) OR
+         (Sender <> BankAccMandateHistory.Sender) OR
+         (Identifier <> BankAccMandateHistory.Identifier)
+      THEN BEGIN
+        BankAccHistory2 := BankAccMandateHistory;
+        BankAccHistory2."Version No." := BankAccMandateHistory."Version No." + 1;
+        BankAccHistory2."Account No." := BankAccMandate."Account No.";
+        BankAccHistory2."Account Type" := BankAccMandate."Account Type";
+        BankAccHistory2.IBAN := OPPClearing.CreateHash(BankAccMandate.IBAN);
+        BankAccHistory2."SWIFT Code" := BankAccMandate."SWIFT Code";
+        BankAccHistory2."Mandate Date" := BankAccMandate."Mandate Date";
+        BankAccHistory2."Mandate Type" := BankAccMandate."Mandate Type";
+        BankAccHistory2."Mandate Frequency" := BankAccMandate."Mandate Frequency";
+        BankAccHistory2."Mandate Status" := BankAccMandate."Mandate Status";
+        BankAccHistory2.Owner := Owner;
+        BankAccHistory2.Name := Name;
+        BankAccHistory2.Orderer := Orderer;
+        BankAccHistory2.Sender := Sender;
+        BankAccHistory2.Identifier := Identifier;
+        BankAccHistory2.Usage := BankAccMandate.Usage;
+        BankAccHistory2."Payment Proposal Name" := PmtProposal."Journal Batch Name";
+        BankAccHistory2."Payment Proposal Date" := TODAY;
+        BankAccHistory2.INSERT;
+
+        IF Owner <> BankAccMandateHistory.Owner THEN
+          Amendments[2] := Owner;
+        IF Identifier <> BankAccMandateHistory.Identifier THEN
+          Amendments[3] := Identifier;
+
+      //  IF BankAccMandateSWIFT <> BankAccHistorySWIFT THEN
+      //    Amendments[4] := BankAccMandate."SWIFT Code"
+      //  ELSE
+        IF BankAccMandateIBAN <> BankAccHistoryIBAN THEN
+          Amendments[5] := DELCHR(BankAccHistoryIBAN);
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CheckBankAccHistoryRepeated@5157831(PmtHeadHistory@5157805 : Record 5157896);
+    VAR
+      BankAccHistory@5157802 : Record 5157915;
+      BankAccHistory2@5157804 : Record 5157915;
+      BankAccHistorySWIFT@5157816 : Code[20];
+      BankAccHistory2SWIFT@5157808 : Code[20];
+      BankAccHistoryIBAN@5157817 : Code[50];
+      BankAccHistory2IBAN@5157809 : Code[50];
+      PmtProposal@5157806 : Record 5157895;
+      VersionFilter@5157807 : Integer;
+    BEGIN
+      CLEAR(Amendments);
+      BankAccHistory.RESET;
+      BankAccHistory2.RESET;
+
+      IF PmtProposal.GET(PmtHeadHistory."Gen. Journal Template",PmtHeadHistory."Gen. Journal Batch") THEN;
+      BankAccHistory.SETRANGE("Mandate ID",PmtHead."Mandate ID");
+      BankAccHistory.SETRANGE("Payment Proposal Name",PmtHeadHistory."Gen. Journal Batch");
+      BankAccHistory.SETRANGE("Payment Proposal Date",PmtProposal."Execution Date");
+      BankAccHistory.SETFILTER("Version No.",'>1');
+      IF BankAccHistory.FINDFIRST THEN BEGIN
+        VersionFilter := BankAccHistory."Version No." - 1;
+        BankAccHistory2.SETRANGE("Mandate ID",PmtHead."Mandate ID");
+        BankAccHistory2.SETRANGE("Mandate ID",BankAccHistory."Mandate ID");
+        BankAccHistory2.SETRANGE("Version No.",VersionFilter);
+        IF BankAccHistory2.FINDFIRST THEN BEGIN
+          BankAccHistorySWIFT := OPPClearing.CreateHash(BankAccHistory."SWIFT Code");
+          BankAccHistory2SWIFT := OPPClearing.CreateHash(BankAccHistory2."SWIFT Code");
+          BankAccHistoryIBAN := OPPClearing.CreateHash(BankAccHistory.IBAN);
+          BankAccHistory2IBAN := OPPClearing.CreateHash(BankAccHistory2.IBAN);
+
+          IF BankAccHistory2.Owner <> BankAccHistory.Owner THEN
+            Amendments[2] := BankAccHistory.Owner;
+          IF BankAccHistory2.Identifier <> BankAccHistory.Identifier THEN
+            Amendments[3] := BankAccHistory.Identifier;
+      //    IF BankAccHistory2SWIFT <> BankAccHistorySWIFT THEN
+      //      Amendments[4] := BankAccHistorySWIFT
+      //    ELSE
+          IF BankAccHistory2IBAN <> BankAccHistoryIBAN THEN
+            Amendments[5] := BankAccHistory2IBAN;
+        END;
+      END;
+    END;
+
+    PROCEDURE cont@5157822(Stream@5157804 : OutStream;Tag@5157802 : Text[30];Text@5157803 : Text[1024]);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * (IX + 1)));
+      Stream.WRITETEXT('<' + Tag + '>' + Text + '</' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE contAttrib@5157821(Stream@5157806 : OutStream;Tag@5157802 : Text[30];Text@5157803 : Text[1024];AttribTag@5157804 : Text[30];AttribValue@5157805 : Text[30]);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * (IX + 1)));
+      Stream.WRITETEXT('<' + Tag + ' ' + AttribTag + '="' + AttribValue + '">' + Text + '</' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE push@5157819(Stream@5157803 : OutStream;Tag@5157802 : Text[30]);
+    BEGIN
+      IX += 1;
+      Stack[IX] := Tag;
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * IX));
+      Stream.WRITETEXT('<' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE pop@5157818(Stream@5157802 : OutStream);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * IX));
+      Stream.WRITETEXT('</' + Stack[IX] + '>') ;
+      IX -= 1;
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE SetWebService@5157867(Flag@5157802 : Boolean);
+    BEGIN
+      IsWebService := Flag;
+    END;
+
+    PROCEDURE GetStream@5157802(VAR NewBlob@5157802 : Record 99008535);
+    BEGIN
+      NewBlob.Blob := TempBlob.Blob;
+    END;
+
+    LOCAL PROCEDURE GetGlobals@5157815();
+    BEGIN
+      IF GlobalsGet THEN
+        EXIT;
+      GlobalsGet := TRUE;
+
+      CompanyInfo.GET;
+      GLSetup.GET;
+      PmtSetup.GET;
+
+
+      Indent := TRUE;
+      SEPA_WIDESTRING := 140;
+      SEPA_STRING := 70;
+      SEPA_SHORTSTRING := 35;
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+      CLEAR(IX);
+      CLEAR(Stack);
+    END;
+
+    LOCAL PROCEDURE TestGlobals@5157813();
+    BEGIN
+      CompanyInfo.TESTFIELD(Name);
+      GLSetup.TESTFIELD("LCY Code");
+      GLSetup.TESTFIELD("Amount Decimal Places");
+      PmtSetup.TESTFIELD("Clearing Sender");
+      PmtSetup.TESTFIELD("Creditor Identifier");
+    END;
+
+    LOCAL PROCEDURE GrpHdr@5157810(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;SchemaOrdrBankUsed@5157805 : Record 5157912;PmtType_SeqType@5157808 : Code[10];TotalAmount@5157807 : Decimal;TransactionCounter@5157804 : Integer;BankCountryCode@5157806 : Code[10]);
+    VAR
+      MsgId@5157802 : Text;
+      CreDtTm@5157810 : Text;
+      NbOfTxs@5157811 : Text;
+      CtrlSum@5157813 : Text;
+      Grpg@5157814 : Text;
+    BEGIN
+      // assign values
+      GetGlobals;
+      MsgId := COPYSTR(DELCHR(PmtType_SeqType) + 'X' +
+                       PmtTools.SEPA_String(PmtHead."Gen. Journal Batch") + 'X' +
+                       PmtTools.MakeMsgIdTimeStamp(TODAY),1,SEPA_SHORTSTRING);
+
+      IF SchemaOrdrBankUsed."Creation Time No Fract. Sec." = SchemaOrdrBankUsed."Creation Time No Fract. Sec."::Yes THEN
+        CreDtTm := DELCHR(OPPClearing.MakeISODateTime(TODAY),'>','.000Z')
+      ELSE
+        CreDtTm:= OPPClearing.MakeISODateTime(TODAY);
+
+      NbOfTxs := FORMAT(TransactionCounter);
+      CtrlSum := CONVERTSTR(FORMAT(TotalAmount,0,'<Integer><Decimals,3>'),',','.');
+
+      Grpg := 'MIXD';
+
+      // write values
+      push(XS,'GrpHdr');
+        cont(XS,'MsgId',MsgId);
+        cont(XS,'CreDtTm',CreDtTm);
+        cont(XS,'NbOfTxs',NbOfTxs);
+        cont(XS,'CtrlSum',CtrlSum);
+
+        IF SchemaOrdrBankUsed."Pain Version" < 2 THEN
+          cont(XS,'Grpg',Grpg);
+
+        InitgPty(XS,PmtHead,SchemaOrdrBankUsed,BankCountryCode);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE InitgPty@5157807(VAR XS@5157802 : OutStream;PmtHead@5157803 : Record 5157896;SchemaOrdrBankUsed@5157805 : Record 5157912;BankCountryCode@5157806 : Code[10]);
+    VAR
+      Nm@5157810 : Text;
+      BkPtyId@5157804 : Text;
+      OthrId@5157812 : Text;
+    BEGIN
+      // assign values
+      GetGlobals;
+
+      Nm := PmtTools.SepaText(PmtSetup."Clearing Sender",SEPA_STRING,Extd);
+      IF SchemaOrdrBankUsed."Pain Version" = 1 THEN
+        IF BankCountryCode = 'AT' THEN
+          BkPtyId := DELCHR(PmtHead."Orderer Bank IBAN Code");
+      IF SchemaOrdrBankUsed."Pain Version" > 1 THEN
+        IF BankCountryCode = 'CH' THEN
+          OthrId := DELCHR(PmtSetup."Creditor Identifier");
+
+      // write values
+      push(XS,'InitgPty');
+        IF BkPtyId <> '' THEN BEGIN
+          push(XS,'Id');
+            push(XS,'OrgId');
+              cont(XS,'BkPtyId',BkPtyId);
+            pop(XS);
+          pop(XS);
+        END ELSE BEGIN
+          cont(XS,'Nm',Nm);
+          IF OthrId <> '' THEN BEGIN
+            push(XS,'Id');
+              push(XS,'OrgId');
+                push(XS,'Othr');
+                  cont(XS,'Id',OthrId);
+                pop(XS);
+              pop(XS);
+            pop(XS);
+          END;
+        END;
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE Cdtr@5157808(VAR XS@5157809 : OutStream);
+    VAR
+      Nm@5157803 : Text;
+    BEGIN
+      GetGlobals;
+      // assign values
+      Nm := PmtTools.SepaText(CompanyInfo.Name + ' ' + CompanyInfo."Name 2",SEPA_STRING,Extd);
+
+      // write values
+      push(XS,'Cdtr');
+        cont(XS,'Nm',Nm);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE CdtrAcct@5157812(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896);
+    VAR
+      IBAN@5157807 : Text;
+    BEGIN
+      // assign values
+      IBAN := DELCHR(PmtHead."Orderer Bank IBAN Code");
+
+      // write values
+      push(XS,'CdtrAcct');
+        push(XS,'Id');
+          cont(XS,'IBAN',IBAN);
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE CdtrAgt@5157817(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896);
+    VAR
+      BIC@5157804 : Text;
+    BEGIN
+      // assign values
+      BIC := DELCHR(PmtHead."Orderer Bank BIC Code");
+
+      // write values
+      push(XS,'CdtrAgt');
+        push(XS,'FinInstnId');
+          IF BIC = '' THEN BEGIN
+            push(XS,'Othr');
+              cont(XS,'Id','NOTPROVIDED');
+            pop(XS);
+          END ELSE
+            cont(XS,'BIC',BIC);
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE CdtrSchmeId@5157853(VAR XS@5157803 : OutStream;PmtHead@5157806 : Record 5157896);
+    VAR
+      BankAccount@5157802 : Record 270;
+      Id@5157804 : Text;
+      Prtry@5157805 : Text;
+    BEGIN
+      GetGlobals;
+      // assign values
+      Id := DELCHR(PmtSetup."Creditor Identifier");
+      BankAccount.GET(PmtHead."Bal. Account No.");
+      IF BankAccount."Alt. Creditor Identifier" <> '' THEN
+        Id := DELCHR(BankAccount."Alt. Creditor Identifier");
+      Prtry := 'SEPA';
+
+      // write values
+      push(XS,'CdtrSchmeId');
+        push(XS,'Id');
+          push(XS,'PrvtId');
+            push(XS,'Othr');
+              cont(XS,'Id',Id);
+              push(XS,'SchmeNm');
+                cont(XS,'Prtry',Prtry);
+              pop(XS);
+            pop(XS);
+          pop(XS);
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE PmtId@5157811(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;SchemaOrdrBankUsed@5157809 : Record 5157912);
+    VAR
+      EndToEndId@5157808 : Text;
+    BEGIN
+      // assign values
+      EndToEndId := OPPClearing.MakeEndToEndId(PmtHead,UPPERCASE(FORMAT(SchemaOrdrBankUsed.EndToEndIdOption)),SchemaOrdrBankUsed.EndToEndTag);
+
+      // write values
+      IF SchemaOrdrBankUsed.EndToEndIdOption <> SchemaOrdrBankUsed.EndToEndIdOption::None THEN BEGIN
+        push(XS,'PmtId');
+          cont(XS,'EndToEndId',EndToEndId);
+        pop(XS);
+      END;
+    END;
+
+    LOCAL PROCEDURE PmtTpInf@5157806(VAR XS@5157803 : OutStream;PmtHead@5157805 : Record 5157896;BankAccMandate@5157809 : Record 5157913;B2B@5157804 : Boolean;Cor1@5157807 : Boolean);
+    VAR
+      SvcLvl@5157802 : Text;
+      LclInstrmCd@5157806 : Text;
+      SeqTp@5157808 : Text;
+    BEGIN
+      SvcLvl := 'SEPA';
+      IF B2B THEN
+        LclInstrmCd := 'B2B'
+      ELSE BEGIN
+        IF Cor1 THEN
+          LclInstrmCd := 'COR1'
+        ELSE
+          LclInstrmCd := 'CORE';
+      END;
+
+      SeqTp := PmtHead."Mandate Status";
+      IF BankAccMandate."Mandate ID" <> '' THEN BEGIN
+        IF BankAccMandate."Mandate Frequency" > 0 THEN BEGIN
+          CASE BankAccMandate."Mandate Status" OF
+            BankAccMandate."Mandate Status"::FRST: SeqTp := 'FRST';
+            BankAccMandate."Mandate Status"::RCUR: SeqTp := 'RCUR';
+            BankAccMandate."Mandate Status"::FNAL: SeqTp := 'FNAL';
+          END;
+        END ELSE
+          SeqTp := 'OOFF';
+      END;
+
+      // write values
+      push(XS,'PmtTpInf');
+        push(XS,'SvcLvl');
+          cont(XS,'Cd',SvcLvl);
+        pop(XS);
+        push(XS,'LclInstrm');
+          cont(XS,'Cd',LclInstrmCd);
+        pop(XS);
+        cont(XS,'SeqTp',SeqTp);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE Amt@5157828(VAR XS@5157803 : OutStream;Amount@5157808 : Decimal);
+    VAR
+      CurrCode@5157807 : Code[10];
+      InstdAmt@5157804 : Text;
+    BEGIN
+      // assign values
+      CurrCode := 'EUR';
+      InstdAmt := CONVERTSTR(FORMAT(Amount,0,'<Integer><Decimals,3>'),',','.');
+
+      // write values
+      push(XS,'Amt');
+        contAttrib(XS,'InstdAmt',InstdAmt,'Ccy',CurrCode);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE DrctDbtTx@5157823(XS@5157805 : OutStream;PmtHead@5157807 : Record 5157896;SchemaOrdrBankUsed@5157804 : Record 5157912;NationalCreditorId@5157806 : Text);
+    VAR
+      MndtId@5157809 : Text;
+      DtOfSgntr@5157802 : Text;
+      CreditorId@5157808 : Text;
+    BEGIN
+      // assign values
+      MndtId := DELCHR(PmtHead."Mandate ID");
+      DtOfSgntr := FORMAT(PmtHead."Mandate Date",0,'<year4,4>-<month,2>-<day,2>');
+      CreditorId := NationalCreditorId;
+
+      // write values
+      push(XS,'DrctDbtTx');
+        push(XS,'MndtRltdInf');
+          cont(XS,'MndtId',MndtId);
+          IF Amendments[1] + Amendments[2] + Amendments[3] + Amendments[4] + Amendments[5] = '' THEN
+            cont(XS,'AmdmntInd','false')
+          ELSE BEGIN
+            cont(XS,'AmdmntInd','true');
+            AmdmntInfDtls(XS,SchemaOrdrBankUsed);
+          END;
+          cont(XS,'DtOfSgntr',DtOfSgntr);
+        pop(XS);
+        push(XS,'CdtrSchmeId');
+          push(XS,'Id');
+            push(XS,'PrvtId');
+              push(XS,'OthrId');
+                cont(XS,'Id',CreditorId);
+                cont(XS,'IdTp','SEPA');
+              pop(XS);
+            pop(XS);
+          pop(XS);
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE DrctDbtTx2013@5157844(VAR XS@5157805 : OutStream;PmtHead@5157804 : Record 5157896;SchemaOrdrBankUsed@5157802 : Record 5157912);
+    VAR
+      MndtId@5157807 : Text;
+      DtOfSgntr@5157808 : Text;
+    BEGIN
+      // assign values
+      MndtId := DELCHR(PmtHead."Mandate ID");
+      DtOfSgntr := FORMAT(PmtHead."Mandate Date",0,'<year4,4>-<month,2>-<day,2>');
+
+      // write values
+      push(XS,'DrctDbtTx');
+        push(XS,'MndtRltdInf');
+          cont(XS,'MndtId',MndtId);
+          cont(XS,'DtOfSgntr',DtOfSgntr);
+          IF Amendments[1] + Amendments[2] + Amendments[3] + Amendments[4] + Amendments[5] = '' THEN
+            cont(XS,'AmdmntInd','false')
+          ELSE BEGIN
+            cont(XS,'AmdmntInd','true');
+            AmdmntInfDtls(XS,SchemaOrdrBankUsed);
+          END;
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE AmdmntInfDtls@5157836(XS@5157802 : OutStream;SchemaOrdrBankUsed@5157803 : Record 5157912);
+    BEGIN
+      push(XS,'AmdmntInfDtls');
+        // Mandate ID Changed
+        IF Amendments[1] <> '' THEN
+          cont(XS,'OrgnlMndtId',Amendments[1]);
+
+        // Name and / or CI Vendor changed
+        IF (Amendments[2] <> '') OR (Amendments[3] <> '') THEN BEGIN
+          push(XS,'OrgnlCdtrSchmeId');
+            IF Amendments[2] <> '' THEN
+              cont(XS,'Nm',PmtTools.SepaText(Amendments[2],SEPA_STRING,Extd));
+            IF Amendments[3] <> '' THEN BEGIN
+              push(XS,'Id');
+                push(XS,'PrvtId');
+                  push(XS,'Othr');
+                    cont(XS,'Id',Amendments[3]);
+                    push(XS,'SchmeNm');
+                      cont(XS,'Prtry','SEPA');
+                    pop(XS);
+                  pop(XS);
+                pop(XS);
+              pop(XS);
+            END;
+          pop(XS);
+        END;
+
+        // Different handling of SMNDA Tag
+        // Old Version -> SWIFT Changed -> No longer in use since IBAN only
+        //IF Amendments[4] <> '' THEN BEGIN
+        //  push(XS,'OrgnlDbtrAgt');
+        //    push(XS,'FinInstnId');
+        //      push(XS,'Othr');
+        //        cont(XS,'Id','SMNDA');
+        //      pop(XS);
+        //    pop(XS);
+        //  pop(XS);
+        //END;
+
+        // New Version -> IBAN Changed
+        IF SchemaOrdrBankUsed."Amendment Version" > 2 THEN BEGIN
+          IF Amendments[5] <> '' THEN BEGIN
+            push(XS,'OrgnlDbtrAcct');
+              push(XS,'Id');
+                push(XS,'Othr');
+                  cont(XS,'Id','SMNDA');
+                pop(XS);
+              pop(XS);
+            pop(XS);
+          END;
+        END ELSE BEGIN
+          IF Amendments[5] <> '' THEN BEGIN
+            push(XS,'OrgnlDbtrAcct');
+              push(XS,'Id');
+                cont(XS,'IBAN',Amendments[5]);
+              pop(XS);
+            pop(XS);
+          END;
+        END;
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE DbtrAgt@5157804(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896);
+    VAR
+      BIC@5157813 : Text;
+      Id@5157802 : Text;
+    BEGIN
+      // assign values
+      BIC := DELCHR(PmtHead."Bank BIC Code");
+      Id := 'NOTPROVIDED';
+
+      // write values
+      push(XS,'DbtrAgt');
+        push(XS,'FinInstnId');
+          IF BIC = '' THEN BEGIN
+            push(XS,'Othr');
+              cont(XS,'Id',Id);
+            pop(XS);
+          END ELSE
+            cont(XS,'BIC',BIC);
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE Dbtr@5157840(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;PmtTransSchemaUsed@5157802 : Record 5157917);
+    VAR
+      Nm@5157804 : Text;
+      TransferAddress@5157806 : Boolean;
+    BEGIN
+      // assign values
+      GetGlobals;
+      IF PmtHead."Bank Account Owner" <> '' THEN
+        Nm := PmtTools.SepaText(PmtHead."Bank Account Owner",SEPA_STRING,Extd)
+      ELSE
+        Nm := PmtTools.SepaText(PmtHead.Name + ' ' + PmtHead."Name 2",SEPA_STRING,Extd);
+
+      TransferAddress := FALSE;
+      IF PmtTransSchemaUsed."Transfer Postal Address" = PmtTransSchemaUsed."Transfer Postal Address"::Yes THEN
+        TransferAddress := TRUE;
+
+      // write values
+      push(XS,'Dbtr');
+        cont(XS,'Nm',Nm);
+        IF TransferAddress THEN
+          OPPClearing.SepaPstlAdr(XS,FALSE,CompanyInfo,PmtHead,Extd,IX,Indent);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE DbtrAcct@5157805(VAR XS@5157805 : OutStream;PmtHead@5157804 : Record 5157896);
+    VAR
+      IBAN@5157806 : Text[50];
+    BEGIN
+      // assign values
+      IBAN := DELCHR(PmtHead."Bank IBAN Code");
+
+      // write values
+      push(XS,'DbtrAcct');
+        push(XS,'Id');
+          cont(XS,'IBAN',IBAN);
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE UltmtDbtr@5157862(VAR XS@5157805 : OutStream;PmtHead@5157804 : Record 5157896);
+    VAR
+      Nm@5157806 : Text;
+    BEGIN
+      // assign values
+      Nm := PmtTools.SepaText(PmtHead.Name + ' ' + PmtHead."Name 2",SEPA_STRING,Extd);
+
+      // write values
+      push(XS,'UltmtDbtr');
+        cont(XS,'Nm',Nm);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE RmtInf@5157829(VAR XS@5157805 : OutStream;PmtHead@5157804 : Record 5157896);
+    VAR
+      Ustrd@5157806 : Text;
+    BEGIN
+      GetGlobals;
+      // assign values
+      IF NOT PmtSetup."Fill SEPA Purpose" THEN
+        Ustrd := PmtTools.SepaText(PmtHead."Reason Row 1" + ' ' + PmtHead."Reason Row 2" + ' ' +
+                                   PmtHead."Reason Row 3" + ' ' + PmtHead."Reason Row 4",SEPA_WIDESTRING,Extd)
+      ELSE
+        Ustrd := PmtTools.SepaText(PADSTR(PmtHead."Reason Row 1",35,' ') + PADSTR(PmtHead."Reason Row 2",35,' ') +
+                                   PADSTR(PmtHead."Reason Row 3",35,' ') + PADSTR(PmtHead."Reason Row 4",35,' '),SEPA_WIDESTRING,Extd);
+
+      // write values
+      push(XS,'RmtInf');
+        cont(XS,'Ustrd',Ustrd);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE AssignOrdererSchemaUsed@5157809(VAR SchemaOrdrBankUsed@5157804 : Record 5157912;PmtHead@5157809 : Record 5157896;PmtHeaderMappedCountryCode@5157802 : Code[10];BankCountrycode@5157805 : Code[10]);
+    VAR
+      SchemaOrdrBank@5157810 : Record 5157912;
+      SchemaOrdrBankFound@5157803 : Boolean;
+    BEGIN
+      GetGlobals;
+
+      WITH SchemaOrdrBankUsed DO BEGIN
+        CASE PmtSetup."SEPA Version SDD" OF
+          PmtSetup."SEPA Version SDD"::"SEPA 3.0 (2016)": "Pain Version" := 3;
+          PmtSetup."SEPA Version SDD"::"SEPA 2.6 (2012)": "Pain Version" := 1;
+          PmtSetup."SEPA Version SDD"::"SEPA 2.7 (2013)": "Pain Version" := 2;
+        ELSE
+          "Pain Version" := 3;
+        END;
+
+        "Amendment Version" :=  "Pain Version";
+
+        OPPClearing.SepaStandardScheme("Pain Version",TRUE,BankCountrycode,"Document xmlns","xsi:schemaLocation","xmlns:xsi");
+        // General Setup
+        IF PmtSetup."SEPA Direct Debit Collection" THEN
+          BtchBookg := BtchBookg::Yes
+        ELSE
+          BtchBookg := BtchBookg::No;
+
+        IF PmtSetup."SEPA Extd. Charset" THEN
+          "SEPA Extd. Charset" := "SEPA Extd. Charset"::Yes
+        ELSE
+          "SEPA Extd. Charset" := "SEPA Extd. Charset"::No;
+
+        CASE PmtSetup.EndToEndIdSDD OF
+          PmtSetup.EndToEndIdSDD::Unique: BEGIN
+            EndToEndIdOption := EndToEndIdOption::Unique;
+            EndToEndTag := DELCHR(PmtSetup.EndToEndTagSDD,'<>');
+          END;
+          PmtSetup.EndToEndIdSDD::None: EndToEndIdOption := EndToEndIdOption::None;
+          PmtSetup.EndToEndIdSDD::Notprovided: EndToEndIdOption := EndToEndIdOption::Notprovided;
+        END;
+
+        IF PmtSetup.SepaFilePerBatch THEN
+          SepaFilePerBatch := SepaFilePerBatch::Yes
+        ELSE
+          SepaFilePerBatch := SepaFilePerBatch::No;
+
+        IF PmtSetup."SEPA Due in Pmt. File" THEN
+          "SEPA Due in Pmt. File" := "SEPA Due in Pmt. File"::Yes
+        ELSE
+          "SEPA Due in Pmt. File" := "SEPA Due in Pmt. File"::No;
+
+        // "ISO Pmt: Group by Currency" := "ISO Pmt: Group by Currency"::" ";
+
+        // "Transfer Postal Address" := "Transfer Postal Address"::No;
+        //"No Postal Address for InitgPty" := "No Postal Address for InitgPty"::No;
+        //"Structured Addresses" := "Structured Addresses"::No;
+
+
+        // InitgPty
+        // "Clearing Sender ID" := '';
+        // "Clearing Means of Ident." := "Clearing Means of Ident."::"Name only";
+        // "InitgPty: Placement ID/Address" := "InitgPty: Placement ID/Address"::"ID+Addr";
+
+        // GrpHdr
+        "Creation Time No Fract. Sec." := "Creation Time No Fract. Sec."::No;
+
+        // CdtrAcc
+        //nicht verwendet
+        //"Exp. Curr. Code Orig. Bank Acc" := "Exp. Curr. Code Orig. Bank Acc"::No;
+
+        // RmtInf
+        //nicht verwendet
+        //"Transfer Customer Reference" := "Transfer Customer Reference"::Yes;
+        //"Format Customer Reference" := "Format Customer Reference"::"CdtrRefInf only";
+        //"Unstruct. and Struct. Ref." := "Unstruct. and Struct. Ref."::No;
+      END;
+
+      SchemaOrdrBankFound := SchemaOrdrBank.GetOrdererScheme(SchemaOrdrBank,PmtHead,PmtHeaderMappedCountryCode);
+
+      IF NOT SchemaOrdrBankFound THEN
+        EXIT;
+
+      SchemaOrdrBank.CopyOrdererScheme(SchemaOrdrBank,SchemaOrdrBankUsed);
+
+      SchemaOrdrBankUsed."Clearing Means of Ident." := SchemaOrdrBank."Clearing Means of Ident.";
+
+      IF SchemaOrdrBankUsed."SEPA Version SCT" = SchemaOrdrBankUsed."SEPA Version SCT"::"SEPA 3.0 (2016)" THEN
+        SchemaOrdrBankUsed."Pain Version" := 3;
+      IF SchemaOrdrBankUsed."SEPA Version SCT" = SchemaOrdrBankUsed."SEPA Version SCT"::"SEPA 2.7 (2013)" THEN
+        SchemaOrdrBankUsed."Pain Version" := 2;
+      IF SchemaOrdrBankUsed."SEPA Version SCT" = SchemaOrdrBankUsed."SEPA Version SCT"::"SEPA 2.6 (2012)" THEN
+        SchemaOrdrBankUsed."Pain Version" := 1;
+
+      IF SchemaOrdrBankUsed."Amendment SMNDA Tag" = SchemaOrdrBankUsed."Amendment SMNDA Tag"::"SEPA 3.0 (2016)" THEN
+        SchemaOrdrBankUsed."Amendment Version" := 3;
+      IF SchemaOrdrBankUsed."Amendment SMNDA Tag" = SchemaOrdrBankUsed."Amendment SMNDA Tag"::"SEPA 2.7 (2013)" THEN
+        SchemaOrdrBankUsed."Amendment Version" := 2;
+      IF SchemaOrdrBankUsed."Amendment SMNDA Tag" = SchemaOrdrBankUsed."Amendment SMNDA Tag"::"SEPA 2.6 (2012)" THEN
+        SchemaOrdrBankUsed."Amendment Version" := 1;
+    END;
+
+    LOCAL PROCEDURE AssignTransSchemaUsed@5157814(VAR PmtTransSchemaUsed@5157804 : Record 5157917;PmtHead@5157809 : Record 5157896;PmtHeaderMappedCountryCode@5157802 : Code[10];PmtHeaderMappedBenCountryCode@5157805 : Code[10]);
+    VAR
+      PmtTransSchema@5157810 : Record 5157917;
+      SchemaPmtTransFound@5157803 : Boolean;
+    BEGIN
+      GetGlobals;
+      WITH PmtTransSchemaUsed DO BEGIN
+        CLEAR(PmtTransSchemaUsed);
+        // preset from orderer scheme
+        "Transfer Postal Address" := "Transfer Postal Address"::" ";
+      END;
+
+      SchemaPmtTransFound := PmtTransSchema.GetTransScheme(PmtTransSchema,PmtHead,PmtHeaderMappedCountryCode,PmtHeaderMappedBenCountryCode);
+
+      IF NOT SchemaPmtTransFound THEN
+        EXIT;
+
+      PmtTransSchema.CopyTransScheme(PmtTransSchema,PmtTransSchemaUsed);
+    END;
+
+    LOCAL PROCEDURE CheckPmtHead@5157835(PmtHead@5157802 : Record 5157896);
+    VAR
+      BankAccMandate@5157804 : Record 5157913;
+    BEGIN
+      IF PmtHead."Orderer Bank IBAN Code" = '' THEN
+        PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Orderer Bank IBAN Code")));
+
+      IF PmtHead."Bank IBAN Code" = '' THEN
+        PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Bank IBAN Code")));
+
+      IF PmtHead."Mandate ID" <> '' THEN BEGIN
+        BankAccMandate.GET(PmtHead."Mandate ID");
+        IF NOT PmtHead.CheckMandateSum(PmtHead) THEN
+          PmtHead.AddError(STRSUBSTNO(Text035,BankAccMandate.TABLECAPTION,BankAccMandate."Mandate ID"));
+        IF NOT PmtHead.CheckMandateUse(PmtHead) THEN
+          PmtHead.AddError(STRSUBSTNO(Text036,BankAccMandate."Maximum Usage"));
+        IF NOT PmtHead.CheckMandateDateValid(PmtHead)THEN
+          PmtHead.AddError(STRSUBSTNO(Text034,BankAccMandate.TABLECAPTION,BankAccMandate."Mandate ID"));
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

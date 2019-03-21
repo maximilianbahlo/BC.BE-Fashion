@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,9 @@
       ErrorEntryNo@1028 : Integer;
       ResultOnDisposal@1029 : Integer;
       Text003@1031 : TextConst 'DEU="%1 = %2 ist für %5 (%3 = %4) bereits vorhanden.";ENU="%1 = %2 already exists for %5 (%3 = %4)."';
+      "+++OPplus+++"@5483220 : Boolean;
+      OPplusTriggerMgt@5483221 : Codeunit 5158001;
+      OPplusLicInfo@5483222 : Codeunit 5158000;
 
     PROCEDURE FAJnlPostLine@11(FAJnlLine@1000 : Record 5621;CheckLine@1001 : Boolean);
     BEGIN
@@ -91,6 +94,9 @@
           EXIT;
         IF "FA Posting Date" = 0D THEN
           "FA Posting Date" := "Posting Date";
+        // gbedv FA ------------------------------------------------- BEGIN
+        IF NOT OPplusLicInfo.IsFA THEN
+        // gbedv FA ------------------------------------------------- END
         IF "Journal Template Name" = '' THEN
           Quantity := 0;
         DuplicateDeprBook.DuplicateGenJnlLine(GenJnlLine,FAAmount);
@@ -117,6 +123,12 @@
           FALedgEntry."VAT Amount" := VATAmount;
           FALedgEntry."Transaction No." := NextTransactionNo;
           FALedgEntry."G/L Entry No." := NextGLEntryNo;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OPplusTriggerMgt.CalcFAPmtDisc(FALedgEntry."Depreciation Book Code",GenJnlLine,
+                                         FAAmount,VATAmount,
+                                         FALedgEntry."Payment Discount Possible %",FALedgEntry."Payment Disc. Possible Gross",
+                                         FALedgEntry."Payment Disc. Possible Net");
+          // gbedv FA ------------------------------------------------- END
           Code;
         END;
       END;
@@ -556,6 +568,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

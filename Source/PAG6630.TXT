@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
 
                  ActivateFields;
 
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 PmtEnabled := OPPLicenseInfo.IsPmt;
+                 // gbedv OPP ------------------------------------------------- END
                  SetDocNoVisible;
                  IF ("No." <> '') AND ("Sell-to Customer No." = '') THEN
                    DocumentIsPosted := (NOT GET("Document Type","No."));
@@ -159,6 +162,17 @@
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
                       Image=ViewComments }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=BEGIN
+                                 // gbedv PMT -------------------------------------------------- BEGIN
+                                 PmtTools.GetSinglePmtFromSalesHeader(Rec);
+                                 // gbedv PMT -------------------------------------------------- END
+                               END;
+                                }
       { 15      ;1   ;ActionGroup;
                       CaptionML=[DEU=Belege;
                                  ENU=Documents];
@@ -946,6 +960,18 @@
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="VAT Bus. Posting Group" }
 
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Bank Code";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
                            ENU=Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.];
@@ -1393,6 +1419,10 @@
       IsBillToCountyVisible@1022 : Boolean;
       IsSellToCountyVisible@1021 : Boolean;
       IsShipToCountyVisible@1020 : Boolean;
+      "+++OPplus+++"@5157803 : Integer;
+      PmtTools@5157802 : Codeunit 5157892;
+      OPPLicenseInfo@5157805 : Codeunit 5158000;
+      PmtEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@11();
     BEGIN
@@ -1495,6 +1525,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.10.12   OPplus Modules
+                      - New Menuitem
+      -----------------------------------------------------
+    }
     END.
   }
 }

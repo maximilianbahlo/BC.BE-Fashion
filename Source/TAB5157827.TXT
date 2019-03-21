@@ -1,0 +1,133 @@
+﻿OBJECT Table 5157827 Payment Provider
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PmtProvProtocol@5157802 : Record 5157828;
+             BEGIN
+               PmtProvProtocol.SETCURRENTKEY("Payment Provider Code");
+               PmtProvProtocol.SETRANGE("Payment Provider Code",Code);
+               PmtProvProtocol.DELETEALL;
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Zahlungsprovider;
+               ENU=Payment Provider];
+    LookupPageID=Page5157962;
+    DrillDownPageID=Page5157962;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;User ID             ;Text50        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=User ID;
+                                                              ENU=User ID] }
+    { 4   ;   ;Password            ;Text50        ;ExtendedDatatype=Masked;
+                                                   DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Passwort;
+                                                              ENU=Password] }
+    { 5   ;   ;Credential          ;Text50        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Credential;
+                                                              ENU=Credential] }
+    { 6   ;   ;Signature           ;BLOB          ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Signature;
+                                                              ENU=Signature] }
+    { 7   ;   ;Type                ;Option        ;OnValidate=VAR
+                                                                PmtInterface@5157802 : Record 5157810;
+                                                              BEGIN
+                                                                IF Type = Type::PayPal THEN
+                                                                  IF NOT PmtInterface.GET(Code) THEN BEGIN
+                                                                    PmtInterface.INIT;
+                                                                    PmtInterface.Code := Code;
+                                                                    PmtInterface."Interface Bank-ID" := 'PAYPAL';
+                                                                    PmtInterface."Created At" := CURRENTDATETIME;
+                                                                    PmtInterface."Created From" := USERID;
+                                                                    PmtInterface.New := TRUE;
+                                                                    PmtInterface.INSERT;
+                                                                    IF GUIALLOWED THEN
+                                                                      MESSAGE(InterfaceCreatedMsg,Code);
+                                                                  END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,PayPal,CAMT,SEPA";
+                                                                    ENU=" ,PayPal,CAMT,SEPA"];
+                                                   OptionString=[ ,PayPal,CAMT,SEPA] }
+    { 8   ;   ;Protocol            ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Protokoll;
+                                                              ENU=Protocol];
+                                                   OptionCaptionML=[DEU=" ,Alle,Fehler";
+                                                                    ENU=" ,All,Error"];
+                                                   OptionString=[ ,All,Error] }
+    { 9   ;   ;Webservice URL      ;Text100       ;OnValidate=BEGIN
+                                                                IF STRLEN("Webservice URL") > 0 THEN
+                                                                  IF COPYSTR("Webservice URL",STRLEN("Webservice URL"),1) <> '/' THEN
+                                                                    IF CONFIRM(NoSlashQst) THEN
+                                                                      "Webservice URL" := "Webservice URL" + '/';
+                                                              END;
+
+                                                   DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Webservice URL;
+                                                              ENU=Webservice URL] }
+    { 10  ;   ;Codeunit Webservice ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Codeunit Webservice;
+                                                              ENU=Codeunit Webservice] }
+    { 15  ;   ;Testmode            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Testmodus;
+                                                              ENU=Testmode] }
+    { 16  ;   ;Request Bank Account List;Boolean  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankkontenliste anfordern;
+                                                              ENU=Request Bank Account List] }
+    { 17  ;   ;Log Streams         ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Log Streams" THEN
+                                                                  TESTFIELD(Protocol,Protocol::All);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Streams speichern;
+                                                              ENU=Log Streams] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Description,Type                    }
+  }
+  CODE
+  {
+    VAR
+      InterfaceCreatedMsg@5157803 : TextConst 'DEU=Es wurde automatisch eine Zahlungsimportschnittstelle mit dem Code %1 angelegt.;ENU=A payment import interface with the code %1 has been created automatically.';
+      NoSlashQst@5157804 : TextConst 'DEU=Es wurde erkannt, dass die eingegebene Adresse nicht mit einem /-Zeichen endet. Soll dies ergänzt werden?;ENU=It was recognized that the input address does not end with a /-sign. Should this be supplemented?';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

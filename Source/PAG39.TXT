@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00,MP;
   }
   PROPERTIES
   {
@@ -131,6 +131,31 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 PmtTools@5157893 : Codeunit 5157892;
+                               BEGIN
+                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
+                               END;
+                                }
+      { 5157807 ;2   ;Action    ;
+                      Name=MPDiscEntry;
+                      CaptionML=[DEU=Mehrstufiges Skonto;
+                                 ENU=Multiple Pmt. Discount];
+                      ApplicationArea=#All;
+                      Image=Discount;
+                      OnAction=VAR
+                                 MPDiscTools@5157802 : Codeunit 5483209;
+                               BEGIN
+                                 // gbedv MP -------------------------------------------------- BEGIN
+                                 MPDiscTools.GetMPDiscEntryFromJnlLine(Rec);
+                                 // gbedv MP -------------------------------------------------- END
                                END;
                                 }
       { 43      ;1   ;ActionGroup;
@@ -1138,6 +1163,11 @@
                 SourceExpr=AccName;
                 Editable=FALSE }
 
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Invoice Entrance Date";
+                Visible=FALSE }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
                            ENU=Specifies a description of the entry.];
@@ -1488,6 +1518,20 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
+    { 5157801;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
+                Visible=FALSE }
+
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Fibu Buch.-Blattzeile automatisch mit einer entsprechenden Zahlung mithilfe der Funktion "Automatisch ausgleichen" ausgeglichen wurde.;
                            ENU=Specifies that the general journal line has been automatically applied with a matching payment using the Apply Automatically function.];
@@ -1775,9 +1819,11 @@
 
     LOCAL PROCEDURE EnableApplyEntriesAction@4();
     BEGIN
+      // gbedv GLOE ------------------------------------------------ BEGIN
       ApplyEntriesActionEnabled :=
-        ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee]) OR
-        ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::Employee]);
+        ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee,"Account Type"::"G/L Account"]) OR
+        ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::Employee,"Bal. Account Type"::"G/L Account"]);
+      // gbedv GLOE ------------------------------------------------ END
     END;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
@@ -2070,6 +2116,15 @@
       // currency code as global variables. This mode is intented to do fast data entry so only ONE document number is shown at a time. User can
       // use next / previous buttons to navigate between different document numbers.
       // By default this page opens up in Simple mode; if users chooses to switch to classic mode (show more columns) then we remember their selection in Journal User Preferences table
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - New Fields added
+                      - New MenuItem on Button Line (Single Payment)
+      -----------------------------------------------------
     }
     END.
   }

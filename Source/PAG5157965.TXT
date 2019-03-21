@@ -1,0 +1,168 @@
+﻿OBJECT Page 5157965 Payment Provider Protocol
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsprovider Protokoll;
+               ENU=Payment Provider Protocol];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157828;
+    PageType=List;
+    OnOpenPage=VAR
+                 PmtProvider@5157802 : Record 5157827;
+               BEGIN
+
+                 ShowPmt := FALSE;
+                 ShowStatement := FALSE;
+
+                 IF GETFILTER("Payment Provider Code") <> '' THEN BEGIN
+                   IF PmtProvider.GET(GETFILTER("Payment Provider Code")) THEN BEGIN
+                     IF PmtProvider.Type IN [PmtProvider.Type::CAMT,PmtProvider.Type::PayPal] THEN
+                       ShowStatement := TRUE;
+                     IF PmtProvider.Type = PmtProvider.Type::SEPA THEN
+                       ShowPmt := TRUE;
+                   END;
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS(Stream);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157813 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157814 ;1   ;Action    ;
+                      Name=Export;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 DoTheExport;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Hier wird der entsprechende Zahlungsprovider angezeigt.;
+                           ENU=This field shows the corresponding payment provider.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Provider Code" }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt die Beschreibung des aktuellen Prozesses.;
+                           ENU=This field shows the description of the process.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Tenant-ID angezeigt.;
+                           ENU=This field shows the tenant ID.];
+                ApplicationArea=#All;
+                SourceExpr="Tenant ID" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Hier wird der jeweilige Mandant angezeigt.;
+                           ENU=This field shows the corresponding company.];
+                ApplicationArea=#All;
+                SourceExpr=Company }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Wenn es sich um einen Kontoauszug handelt, sehen Sie in diesem Feld die entsprechende IBAN.;
+                           ENU=If available you see the corresponding IBAN in this field.];
+                ApplicationArea=#All;
+                SourceExpr=IBAN;
+                Visible=ShowStatement }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Wenn es sich um einen Kontoauszug handelt, sehen Sie in diesem Feld die entsprechende Auszugsnr.;
+                           ENU=If available you see the corresponding Statement No. in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Statement No.";
+                Visible=ShowStatement }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Wenn es sich um einen Kontoauszug handelt, sehen Sie in diesem Feld die Nummer des entsprechenden Zlg.-Import Journals.;
+                           ENU=If available you see the corresponding Pmt. Import Register No. in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Register No.";
+                Visible=ShowStatement }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Wenn es sich um einen Zlg.-Export handelt, sehen Sie in diesem Feld die Nummer des entsprechenden Zahlungsvorschlags.;
+                           ENU=If available you see the corresponding Pmt. Proposal No. in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Proposal";
+                Visible=ShowPmt }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird die Antwort des Providers angezeigt.;
+                           ENU=This field shows the response of the provider.];
+                ApplicationArea=#All;
+                SourceExpr=Response }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Benutzer-ID angezeigt.;
+                           ENU=This field shows the user ID.];
+                ApplicationArea=#All;
+                SourceExpr="User ID" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Hier wird das Datum und die Uhrzeit des Vorgangs angezeigt.;
+                           ENU=This field shows the date and time of the process.];
+                ApplicationArea=#All;
+                SourceExpr="Date/Time" }
+
+    { 5157815;2;Field     ;
+                CaptionML=[DEU=Stream Log;
+                           ENU=Stream Log];
+                ApplicationArea=#All;
+                SourceExpr=Stream.HASVALUE }
+
+  }
+  CODE
+  {
+    VAR
+      ShowStatement@5157802 : Boolean INDATASET;
+      ShowPmt@5157803 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

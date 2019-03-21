@@ -1,0 +1,181 @@
+﻿OBJECT Page 5157910 Payment Proposal Bank View
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsübersicht pro Bank;
+               ENU=Payment Proposal Bank View];
+    InsertAllowed=No;
+    DeleteAllowed=Yes;
+    SourceTable=Table5157896;
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch","Gen. Journal Line");
+                 IF FINDSET(TRUE) THEN
+                   REPEAT
+                     CALCFIELDS("Payment Amount");
+                     "Total Amount" := "Payment Amount";
+                     MODIFY;
+                   UNTIL NEXT = 0;
+
+                 SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch","Total Amount");
+                 IF FINDFIRST THEN;
+                 CurrPage.UPDATE(FALSE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157811 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157809 ;1   ;Action    ;
+                      CaptionML=[DEU=Zlg. auf&teilen;
+                                 ENU=Spli&t payments];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Splitlines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PmtProposal.GET("Gen. Journal Template","Gen. Journal Batch");
+                                 OPplusClearing.SplitPayment(PmtProposal,FALSE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157813;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157812;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Journal Batch";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Editable=FALSE }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                Editable=FALSE }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Search Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Post Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=City;
+                Editable=FALSE }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Errortext;
+                Editable=FALSE }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Orig. Payment Method";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157818;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No." }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Priority }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Currency Code";
+                Editable=FALSE }
+
+    { 5157823;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#All;
+                SourceExpr="Payment Amount";
+                Editable=FALSE }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Amount (LCY)" }
+
+    { 5157808;1;Part      ;
+                CaptionML=[DEU=Beträge pro Bank;
+                           ENU=Amounts per Bank];
+                ApplicationArea=#All;
+                SubPageView=SORTING(No.);
+                SubPageLink=Journal Template Filter=FIELD(Gen. Journal Template),
+                            Journal Batch Filter=FIELD(Gen. Journal Batch);
+                PagePartID=Page5157911;
+                PartType=Page }
+
+    { 5157807;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157805;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157803;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PmtProposal@5157803 : Record 5157895;
+      OPplusClearing@5157802 : Codeunit 5157893;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

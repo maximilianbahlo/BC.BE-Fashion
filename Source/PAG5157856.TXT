@@ -1,0 +1,904 @@
+﻿OBJECT Page 5157856 Apply G/L Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sachpostenausgleich;
+               ENU=Apply G/L Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table17;
+    DataCaptionFields=G/L Account No.;
+    PageType=Worksheet;
+    OnInit=BEGIN
+             AppliestoIDVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF CalcType = CalcType::Direct THEN BEGIN
+                   IF GenJnlLine."Applied Account No." <> '' THEN
+                     GLAccount.GET(GenJnlLine."Applied Account No.")
+                   ELSE
+                     GLAccount.GET("G/L Account No.");
+                   FindApplyingEntry;
+                   IsVisible := TRUE;
+                   IF OPPLicenseInfo.IsOptionTransitGainLoss > 0 THEN
+                     ApplnCurrencyCode := ApplyingGLEntry."Orig. Currency Code"
+                   ELSE BEGIN
+                     ApplnCurrencyCode := '';
+                     IsVisible := FALSE;
+                   END;
+                 END;
+
+                 IF ApplnType = ApplnType::"Applies-to Doc. No." THEN
+                   AppliestoIDVisible := FALSE
+                 ELSE
+                   AppliestoIDVisible := TRUE;
+
+                 GLSetup.GET;
+
+                 IF ApplnType = ApplnType::"Applies-to Doc. No." THEN
+                   CalcApplnAmount;
+                 PostingDone := FALSE;
+               END;
+
+    OnNewRecord=BEGIN
+                  xRec := Rec;
+                  IF ApplnType = ApplnType::"Applies-to Doc. No." THEN
+                    CalcApplnAmount;
+                END;
+
+    OnModifyRecord=BEGIN
+                     GLTools.GLEntryEdit(Rec);
+                     EXIT(FALSE);
+                   END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                         LookupOKOnPush;
+                       IF ApplnType = ApplnType::"Applies-to Doc. No." THEN BEGIN
+                         IF OK AND (ApplyingGLEntry."Posting Date" < "Posting Date") THEN BEGIN
+                           OK := FALSE;
+                           ERROR(
+                             Text006,ApplyingGLEntry."Document Type",ApplyingGLEntry."Document No.",
+                             "Document Type","Document No.");
+                         END;
+                         IF OK THEN BEGIN
+                           IF "Amount to Apply" = 0 THEN
+                             "Amount to Apply" := CalcApplnRemainingAmount("Remaining Amount",Amount,"Original Amount (FCY)","Orig. Currency Code");
+                           GLTools.GLEntryEdit(Rec);
+                         END;
+                       END;
+                       IF (CalcType = CalcType::Direct) AND NOT OK AND NOT PostingDone THEN BEGIN
+                         Rec := ApplyingGLEntry;
+                         "Applying Entry" := FALSE;
+                         "Applies-to ID" := '';
+                         "Amount to Apply" := 0;
+                         GLTools.GLEntryEdit(Rec);
+                       END;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           xRec := Rec;
+                           IF ApplnType = ApplnType::"Applies-to Doc. No." THEN
+                             CalcApplnAmount;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5157815 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157814 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=&Ausgeglichene Posten;
+                                 ENU=Applied E&ntries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157854;
+                      RunPageOnRec=Yes;
+                      Image=Approve }
+      { 5157812 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#All;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 5157811 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Det&aillierte Posten;
+                                 ENU=Detailed &Ledger Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157852;
+                      RunPageView=SORTING(Gen. Ledger Entry No.,Posting Date);
+                      RunPageLink=Gen. Ledger Entry No.=FIELD(Entry No.);
+                      Image=View }
+      { 5157810 ;1   ;ActionGroup;
+                      CaptionML=[DEU=A&usgleich;
+                                 ENU=&Application];
+                      Image=Apply }
+      { 5157809 ;2   ;Action    ;
+                      Name=Set Applies-to ID;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Ausgleichs-ID setzen;
+                                 ENU=Set Applies-to ID];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SelectLineToApply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
+                                   ERROR(Text004);
+
+                                 SetGLApplId;
+                               END;
+                                }
+      { 5157808 ;2   ;Action    ;
+                      Name=Post Application;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Ausgleich buchen;
+                                 ENU=Post Application];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=PostApplication;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF CalcType = CalcType::Direct THEN BEGIN
+                                   IF ApplyingGLEntry."Entry No." <> 0 THEN BEGIN
+                                     Rec := ApplyingGLEntry;
+                                     // Post Application
+                                     IF (OPPLicenseInfo.IsOptionTransitGainLoss = 0) OR (ApplnCurrencyCode = '') THEN BEGIN
+                                       ApplyingAmtLCY := 0;
+                                       AppliedAmtLCY := 0;
+                                     END;
+                                     GLTools.GLEntryApplyPostedEntr(Rec,AppliedAmtLCY + ApplyingAmtLCY);
+                                     PostingDone := TRUE;
+                                     CurrPage.CLOSE;
+                                   END ELSE
+                                     ERROR(Text002);
+                                 END ELSE
+                                   ERROR(Text003);
+                               END;
+                                }
+      { 5157807 ;2   ;Separator  }
+      { 5157806 ;2   ;Action    ;
+                      CaptionML=[DEU=Nur ausgewählte auszugleichende Posten anzeigen;
+                                 ENU=Show Only Selected Entries to Be Applied];
+                      ApplicationArea=#All;
+                      Image=ShowSelected;
+                      OnAction=BEGIN
+                                 ShowAppliedEntries := NOT ShowAppliedEntries;
+                                 IF ShowAppliedEntries THEN BEGIN
+                                   IF CalcType = CalcType::GenJnlLine THEN
+                                     SETRANGE("Applies-to ID",GenJnlLine."Applies-to ID")
+                                   ELSE BEGIN
+                                     GLEntryApplID := USERID;
+                                     IF GLEntryApplID = '' THEN
+                                       GLEntryApplID := '***';
+                                     SETRANGE("Applies-to ID",GLEntryApplID);
+                                   END;
+                                 END ELSE
+                                   SETRANGE("Applies-to ID");
+                               END;
+                                }
+      { 5157805 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157804 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157825;0;Container ;
+                CaptionML=[DEU=Sachpostenausgleich;
+                           ENU=Apply G/L Entries];
+                ContainerType=ContentArea }
+
+    { 5157824;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157823;2;Field     ;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry."Posting Date";
+                Editable=FALSE }
+
+    { 5157822;2;Field     ;
+                CaptionML=[DEU=Belegart;
+                           ENU=Document Type];
+                OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                 ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry."Document Type";
+                Editable=FALSE }
+
+    { 5157821;2;Field     ;
+                CaptionML=[DEU=Belegnr.;
+                           ENU=Document No.];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry."Document No.";
+                Editable=FALSE }
+
+    { 5157820;2;Field     ;
+                CaptionML=[DEU=Sachkontonr.;
+                           ENU=G/L Account No.];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry."G/L Account No.";
+                Editable=FALSE }
+
+    { 5157819;2;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry.Description;
+                Editable=FALSE }
+
+    { 5157818;2;Field     ;
+                CaptionML=[DEU=Währungscode;
+                           ENU=Currency Code];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry."Orig. Currency Code";
+                Editable=FALSE }
+
+    { 5157817;2;Field     ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry.Amount;
+                Editable=FALSE }
+
+    { 5157816;2;Field     ;
+                CaptionML=[DEU=Restbetrag;
+                           ENU=Remaining Amount];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingGLEntry."Remaining Amount";
+                Editable=FALSE }
+
+    { 5157802;2;Field     ;
+                CaptionML=[DEU=Ausgl. Restbetrag;
+                           ENU=Appln. Remaining Amount];
+                ApplicationArea=#All;
+                SourceExpr=ApplyingAmount;
+                Editable=FALSE }
+
+    { 5157830;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Applies-to ID";
+                Visible=AppliestoIDVisible }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type";
+                Editable=FALSE }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="External Document No.";
+                Visible=false;
+                Editable=false }
+
+    { 5157857;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="G/L Account No.";
+                Editable=FALSE }
+
+    { 5157856;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5157855;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Orig. Currency Code";
+                Visible=IsVisible }
+
+    { 5157854;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Original Amount (FCY)";
+                Visible=IsVisible;
+                Editable=FALSE }
+
+    { 5157853;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Amount;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157852;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Remaining Amount";
+                Editable=FALSE }
+
+    { 5157851;2;Field     ;
+                CaptionML=[DEU=Ausgl. Restbetrag;
+                           ENU=Appln. Remaining Amount];
+                ApplicationArea=#All;
+                SourceExpr=CalcApplnRemainingAmount("Remaining Amount",Amount,"Original Amount (FCY)","Orig. Currency Code");
+                AutoFormatType=1;
+                AutoFormatExpr=ApplnCurrencyCode }
+
+    { 5157850;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount to Apply";
+                OnValidate=BEGIN
+                             TESTFIELD(Open,TRUE);
+                             CALCFIELDS("Remaining Amount");
+
+                             IF "Amount to Apply" * "Remaining Amount" < 0 THEN
+                               FIELDERROR("Amount to Apply",STRSUBSTNO(TextSameSign,FIELDCAPTION("Remaining Amount")));
+
+                             IF ABS("Amount to Apply") > ABS("Remaining Amount") THEN
+                               FIELDERROR("Amount to Apply",STRSUBSTNO(TextNotLarger,FIELDCAPTION("Remaining Amount")));
+
+                             GLTools.GLEntryEdit(Rec);
+
+                             IF (xRec."Amount to Apply" = 0) OR (Rec."Amount to Apply" = 0) AND
+                                (ApplnType = ApplnType::"Applies-to ID")
+                             THEN
+                               SetGLApplId;
+
+                             GET("Entry No.");
+
+                             AmounttoApplyOnAfterValidate;
+                           END;
+                            }
+
+    { 5157849;2;Field     ;
+                CaptionML=[DEU=Ausgl. Ausgleichsbetrag;
+                           ENU=Appln. Amount to Apply];
+                ApplicationArea=#All;
+                SourceExpr=CalcApplnAmounttoApply("Amount to Apply",Amount,"Original Amount (FCY)","Orig. Currency Code");
+                AutoFormatType=1;
+                AutoFormatExpr=ApplnCurrencyCode }
+
+    { 5157848;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Open;
+                Editable=FALSE }
+
+    { 5157847;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Positive;
+                Editable=FALSE }
+
+    { 5157846;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code";
+                Editable=FALSE }
+
+    { 5157845;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Code";
+                Editable=FALSE }
+
+    { 5157844;1;Group      }
+
+    { 5157843;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157842;3;Group     ;
+                CaptionML=[DEU=Ausgl. Währung;
+                           ENU=Appln. Currency] }
+
+    { 5157841;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ApplnCurrencyCode;
+                TableRelation=Currency;
+                Editable=FALSE }
+
+    { 5157840;3;Group     ;
+                CaptionML=[DEU=Ausgleichsbetrag;
+                           ENU=Amount to Apply] }
+
+    { 5157839;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(AppliedAmount,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=ApplnCurrencyCode;
+                Editable=FALSE }
+
+    { 5157838;3;Group     ;
+                CaptionML=[DEU=Rundung;
+                           ENU=Rounding] }
+
+    { 5157837;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(ApplnRounding,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=ApplnCurrencyCode;
+                Editable=FALSE }
+
+    { 5157836;3;Group     ;
+                CaptionML=[DEU=Ausgleichsbetrag;
+                           ENU=Applied Amount] }
+
+    { 5157835;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(AppliedAmount + ApplnRounding,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=ApplnCurrencyCode;
+                Editable=FALSE }
+
+    { 5157834;3;Group     ;
+                CaptionML=[DEU=Verfügbarer Betrag;
+                           ENU=Available Amount] }
+
+    { 5157833;4;Field     ;
+                Name=AvailableAmount;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(ApplyingAmount,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=ApplnCurrencyCode;
+                Editable=FALSE }
+
+    { 5157832;3;Group     ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance] }
+
+    { 5157831;4;Field     ;
+                Name=ControlBalance;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(AppliedAmount + ApplyingAmount + ApplnRounding,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=ApplnCurrencyCode;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ApplyingGLEntry@5157835 : TEMPORARY Record 17;
+      AppliedGLEntry@5157834 : Record 17;
+      Currency@5157833 : Record 4;
+      GenJnlLine@5157832 : Record 81;
+      GenJnlLine2@5157831 : Record 81;
+      GLAccount@5157830 : Record 15;
+      GLEntry@5157829 : Record 17;
+      GLSetup@5157828 : Record 98;
+      Navigate@5157827 : Page 344;
+      GenJnlApply@5157826 : Codeunit 225;
+      GenJnlLineApply@5157825 : Boolean;
+      AppliedAmount@5157824 : Decimal;
+      ApplyingAmount@5157823 : Decimal;
+      ApplnDate@5157822 : Date;
+      ApplnCurrencyCode@5157821 : Code[10];
+      ApplnRoundingPrecision@5157820 : Decimal;
+      ApplnRounding@5157819 : Decimal;
+      ApplnType@5157818 : ' ,Applies-to Doc. No.,Applies-to ID';
+      AmountRoundingPrecision@5157817 : Decimal;
+      CalcType@5157816 : 'Direct,GenJnlLine';
+      GLEntryApplID@5157815 : Code[50];
+      ValidExchRate@5157814 : Boolean;
+      DifferentCurrenciesInAppln@5157813 : Boolean;
+      Text002@5157839 : TextConst 'DEU=Sie müssen einen Ausgleichsposten auswählen, bevor Sie den Ausgleich buchen können.;ENU=You must select an applying entry before you can post the application.';
+      ShowAppliedEntries@5157812 : Boolean;
+      Text003@5157838 : TextConst 'DEU=Sie müssen den Ausgleich aus dem Fenster buchen, in dem Sie den Ausgleichsposten eingegeben haben.;ENU=You must post the application from the window where you entered the applying entry.';
+      Text004@5157837 : TextConst 'DEU=Sie können keine Ausgleichs-ID festlegen, während Sie "Ausgleich mit Belegnr." auswählen.;ENU=You are not allowed to set Applies-to ID while selecting Applies-to Doc. No.';
+      OK@5157811 : Boolean;
+      Text006@5157836 : TextConst 'DEU=Sie dürfen keinen Posten auf einen anderen Posten mit früherem Buchungsdatum anwenden und buchen.\\Buchen Sie stattdessen %1 %2, und wenden Sie das Ergebnis dann auf %3 %4 an.;ENU=You are not allowed to apply and post an entry to an entry with an earlier posting date.\\Instead, post %1 %2 and then apply it to %3 %4.';
+      PostingDone@5157810 : Boolean;
+      AppliestoIDVisible@5157809 : Boolean INDATASET;
+      GLTools@5157808 : Codeunit 5157852;
+      OPPLicenseInfo@5157806 : Codeunit 5158000;
+      AppliedAmtLCY@5157805 : Decimal;
+      ApplyingAmtLCY@5157803 : Decimal;
+      IsVisible@5157802 : Boolean INDATASET;
+      TextSameSign@5157807 : TextConst 'DEU=muss dasselbe Vorzeichen haben wie %1;ENU=must have the same sign as %1';
+      TextNotLarger@5157804 : TextConst 'DEU=darf nicht größer sein als %1;ENU=must not be larger than %1';
+
+    PROCEDURE SetGenJnlLine@5157802(NewGenJnlLine@5157803 : Record 81;ApplnTypeSelect@5157802 : Integer);
+    BEGIN
+      GenJnlLine := NewGenJnlLine;
+      GenJnlLineApply := TRUE;
+
+      IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN
+        ApplyingAmount := GenJnlLine.Amount
+      ELSE
+        ApplyingAmount := -GenJnlLine.Amount;
+      IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN
+        ApplyingAmtLCY := GenJnlLine."Amount (LCY)"
+      ELSE
+        ApplyingAmtLCY := -GenJnlLine."Amount (LCY)";
+
+      ApplnDate := GenJnlLine."Posting Date";
+      IF OPPLicenseInfo.IsOptionTransitGainLoss > 0 THEN
+        ApplnCurrencyCode := GenJnlLine."Currency Code"
+      ELSE BEGIN
+        ApplnCurrencyCode := '';
+        ApplyingAmount := ApplyingAmtLCY;
+      END;
+
+      CalcType := CalcType::GenJnlLine;
+
+      CASE ApplnTypeSelect OF
+        GenJnlLine.FIELDNO("Applies-to Doc. No."):
+          ApplnType := ApplnType::"Applies-to Doc. No.";
+        GenJnlLine.FIELDNO("Applies-to ID"):
+          ApplnType := ApplnType::"Applies-to ID";
+      END;
+
+      SetApplyingGLEntry;
+    END;
+
+    PROCEDURE SetGLEntry@5157814(NewGLEntry@5157802 : Record 17);
+    BEGIN
+      Rec := NewGLEntry;
+    END;
+
+    LOCAL PROCEDURE SetApplyingGLEntry@5157810();
+    BEGIN
+      CASE CalcType OF
+        CalcType::Direct:
+          BEGIN
+            IF "Applying Entry" THEN BEGIN
+              IF ApplyingGLEntry."Entry No." <> 0 THEN
+                GLEntry := ApplyingGLEntry;
+              GLTools.GLEntryEdit(Rec);
+              IF "Applies-to ID" = '' THEN
+                SetGLApplId;
+              ApplyingGLEntry := Rec;
+              IF GLEntry."Entry No." <> 0 THEN BEGIN
+                Rec := GLEntry;
+                "Applying Entry" := FALSE;
+                SetGLApplId;
+              END;
+              SETFILTER("Entry No.",'<> %1',ApplyingGLEntry."Entry No.");
+              ApplnDate := ApplyingGLEntry."Posting Date";
+              ApplyingAmount := ApplyingGLEntry."Remaining Amount";
+              ApplyingAmtLCY := ApplyingGLEntry."Remaining Amount";
+              IF OPPLicenseInfo.IsOptionTransitGainLoss > 0 THEN
+                ApplnCurrencyCode := ApplyingGLEntry."Orig. Currency Code"
+              ELSE
+                ApplnCurrencyCode := '';
+            END;
+            CalcApplnAmount;
+          END;
+        CalcType::GenJnlLine:
+          BEGIN
+            ApplyingGLEntry."Entry No." := 1;
+            ApplyingGLEntry."Posting Date" := GenJnlLine."Posting Date";
+            ApplyingGLEntry."Document Type" := GenJnlLine."Document Type";
+            ApplyingGLEntry."Document No." := GenJnlLine."Document No.";
+            ApplyingGLEntry."G/L Account No." := GenJnlLine."Applied Account No.";
+            ApplyingGLEntry.Description := GenJnlLine.Description;
+
+            IF OPPLicenseInfo.IsOptionTransitGainLoss > 0 THEN BEGIN
+              ApplyingGLEntry."Orig. Currency Code" := GenJnlLine."Currency Code";
+              ApplyingGLEntry.Amount := GenJnlLine.Amount;
+              ApplyingGLEntry."Remaining Amount" := GenJnlLine.Amount;
+            END ELSE BEGIN
+              ApplyingGLEntry."Orig. Currency Code" := '';
+              ApplyingGLEntry.Amount := GenJnlLine."Amount (LCY)";
+              ApplyingGLEntry."Remaining Amount" := GenJnlLine."Amount (LCY)";
+            END;
+            CalcApplnAmount;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetGLApplId@5157812();
+    BEGIN
+      IF ApplyingGLEntry."Entry No." <> 0 THEN
+        GenJnlApply.CheckAgainstApplnCurrency(
+          ApplnCurrencyCode,"Orig. Currency Code",GenJnlLine."Account Type"::"G/L Account",TRUE);
+
+      GLEntry.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(GLEntry);
+
+      IF CalcType = CalcType::Direct THEN
+        GLTools.SetApplId(GLEntry,ApplyingGLEntry,AppliedAmount,GLEntryApplID)
+      ELSE
+        GLTools.SetApplId(GLEntry,ApplyingGLEntry,AppliedAmount,GenJnlLine."Applies-to ID");
+
+      CalcApplnAmount;
+    END;
+
+    LOCAL PROCEDURE CalcApplnAmount@5157806();
+    VAR
+      ExchAccGLJnlLine@5157802 : Codeunit 366;
+    BEGIN
+      AppliedAmount := 0;
+      AppliedAmtLCY := 0;
+      DifferentCurrenciesInAppln := FALSE;
+
+      CASE CalcType OF
+        CalcType::Direct:
+          BEGIN
+            FindAmountRounding;
+            GLEntryApplID := USERID;
+            IF GLEntryApplID = '' THEN
+              GLEntryApplID := '***';
+
+            GLEntry := ApplyingGLEntry;
+
+            AppliedGLEntry.SETCURRENTKEY("G/L Account No.",Open,"Posting Date");
+            IF GenJnlLine."Applied Account No." <> '' THEN
+              AppliedGLEntry.SETRANGE("G/L Account No.",GenJnlLine."Applied Account No.")
+            ELSE
+              AppliedGLEntry.SETRANGE("G/L Account No.","G/L Account No.");
+            AppliedGLEntry.SETRANGE(Open,TRUE);
+            AppliedGLEntry.SETRANGE("Applies-to ID",GLEntryApplID);
+
+            IF ApplyingGLEntry."Entry No." <> 0 THEN BEGIN
+              GLEntry.CALCFIELDS("Remaining Amount");
+              AppliedGLEntry.SETFILTER("Entry No.",'<>%1',ApplyingGLEntry."Entry No.");
+            END;
+
+            HandlChosenEntries(0,
+              GLEntry."Remaining Amount",
+              GLEntry."Orig. Currency Code",
+              GLEntry."Posting Date");
+          END;
+
+        CalcType::GenJnlLine:
+          BEGIN
+            FindAmountRounding;
+            IF GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::Customer THEN
+              ExchAccGLJnlLine.RUN(GenJnlLine);
+
+            CASE ApplnType OF
+              ApplnType::"Applies-to Doc. No.":
+                BEGIN
+                  AppliedGLEntry := Rec;
+                  WITH AppliedGLEntry DO BEGIN
+                    CALCFIELDS("Remaining Amount");
+                    IF "Orig. Currency Code" <> ApplnCurrencyCode THEN BEGIN
+                      "Remaining Amount" := CalcApplnRemainingAmount("Remaining Amount",Amount,
+                        "Original Amount (FCY)","Orig. Currency Code");
+                      "Amount to Apply" := CalcApplnAmounttoApply("Amount to Apply",Amount,
+                        "Original Amount (FCY)","Orig. Currency Code");
+                    END;
+
+                    IF "Amount to Apply" <> 0 THEN
+                      AppliedAmount := ROUND("Amount to Apply",AmountRoundingPrecision)
+                    ELSE
+                      AppliedAmount := ROUND("Remaining Amount",AmountRoundingPrecision);
+
+                    IF NOT DifferentCurrenciesInAppln THEN
+                      DifferentCurrenciesInAppln := ApplnCurrencyCode <> "Orig. Currency Code";
+
+                  END;
+                  CheckRounding;
+                END;
+
+              ApplnType::"Applies-to ID":
+                BEGIN
+                  GenJnlLine2 := GenJnlLine;
+                  AppliedGLEntry.SETCURRENTKEY("G/L Account No.",Open,"Posting Date");
+                  IF GenJnlLine."Applied Account No." <> '' THEN
+                    AppliedGLEntry.SETRANGE("G/L Account No.",GenJnlLine."Applied Account No.")
+                  ELSE
+                    AppliedGLEntry.SETRANGE("G/L Account No.","G/L Account No.");
+
+                  AppliedGLEntry.SETRANGE(Open,TRUE);
+                  AppliedGLEntry.SETRANGE("Applies-to ID",GenJnlLine."Applies-to ID");
+
+                  HandlChosenEntries(1,
+                    GenJnlLine2.Amount,
+                    GenJnlLine2."Currency Code",
+                    GenJnlLine2."Posting Date");
+                END;
+            END;
+
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcApplnRemainingAmount@5157808(RemAmount@5157805 : Decimal;Amount@5157804 : Decimal;AmountFCY@5157803 : Decimal;OrigCurrCode@5157802 : Code[10]) : Decimal;
+    VAR
+      ApplnRemainingAmount@5157806 : Decimal;
+    BEGIN
+      ValidExchRate := TRUE;
+      IF ApplnCurrencyCode = '' THEN
+        EXIT(RemAmount);
+      IF OPPLicenseInfo.IsOptionTransitGainLoss = 0 THEN
+        EXIT(RemAmount);
+      IF ApplnCurrencyCode <> OrigCurrCode THEN
+        EXIT(RemAmount);
+
+      IF ApplnDate = 0D THEN
+        ApplnDate := "Posting Date";
+      ApplnRemainingAmount := ROUND(RemAmount / Amount * AmountFCY,AmountRoundingPrecision);
+
+      EXIT(ApplnRemainingAmount);
+    END;
+
+    LOCAL PROCEDURE CalcApplnAmounttoApply@5157811(AmounttoApply@5157805 : Decimal;Amount@5157804 : Decimal;AmountFCY@5157803 : Decimal;OrigCurrCode@5157802 : Code[10]) : Decimal;
+    VAR
+      ApplnAmounttoApply@5157806 : Decimal;
+    BEGIN
+      ValidExchRate := TRUE;
+      IF ApplnCurrencyCode = '' THEN
+        EXIT(AmounttoApply);
+      IF OPPLicenseInfo.IsOptionTransitGainLoss = 0 THEN
+        EXIT(AmounttoApply);
+      IF ApplnCurrencyCode <> OrigCurrCode THEN
+        EXIT(AmounttoApply);
+
+      IF ApplnDate = 0D THEN
+        ApplnDate := "Posting Date";
+      ApplnAmounttoApply := ROUND(AmounttoApply / Amount * AmountFCY,AmountRoundingPrecision);
+
+      EXIT(ApplnAmounttoApply);
+    END;
+
+    LOCAL PROCEDURE FindAmountRounding@5157809();
+    BEGIN
+      IF ApplnCurrencyCode = '' THEN BEGIN
+        Currency.INIT;
+        Currency.Code := '';
+        Currency.InitRoundingPrecision;
+      END ELSE
+        IF ApplnCurrencyCode <> Currency.Code THEN
+          Currency.GET(ApplnCurrencyCode);
+
+      AmountRoundingPrecision := Currency."Amount Rounding Precision";
+    END;
+
+    LOCAL PROCEDURE CheckRounding@5157803();
+    BEGIN
+      ApplnRounding := 0;
+
+      CASE CalcType OF
+        CalcType::GenJnlLine:
+          IF ("Document Type" <> "Document Type"::Payment) AND
+             ("Document Type" <> "Document Type"::Refund)
+          THEN
+            EXIT;
+      END;
+
+      IF ApplnCurrencyCode = '' THEN
+        ApplnRoundingPrecision := GLSetup."Appln. Rounding Precision"
+      ELSE BEGIN
+        IF ApplnCurrencyCode <> "Orig. Currency Code" THEN
+          Currency.GET(ApplnCurrencyCode);
+        ApplnRoundingPrecision := Currency."Appln. Rounding Precision";
+      END;
+
+      IF (ABS((AppliedAmount) + ApplyingAmount) <= ApplnRoundingPrecision) AND DifferentCurrenciesInAppln THEN
+        ApplnRounding := -(AppliedAmount + ApplyingAmount);
+    END;
+
+    LOCAL PROCEDURE GetGLEntry@5157807(VAR GLEntry@5157802 : Record 17);
+    BEGIN
+      GLEntry := Rec;
+    END;
+
+    LOCAL PROCEDURE FindApplyingEntry@5157813();
+    BEGIN
+      IF CalcType = CalcType::Direct THEN BEGIN
+        GLEntryApplID := USERID;
+        IF GLEntryApplID = '' THEN
+          GLEntryApplID := '***';
+
+        GLEntry.SETCURRENTKEY("G/L Account No.","Applies-to ID",Open);
+        IF GenJnlLine."Applied Account No." <> '' THEN
+          GLEntry.SETRANGE("G/L Account No.",GenJnlLine."Applied Account No.")
+        ELSE
+          GLEntry.SETRANGE("G/L Account No.","G/L Account No.");
+        GLEntry.SETRANGE("Applies-to ID",GLEntryApplID);
+        GLEntry.SETRANGE(Open,TRUE);
+        GLEntry.SETRANGE("Applying Entry",TRUE);
+        IF GLEntry.FINDFIRST THEN BEGIN
+          GLEntry.CALCFIELDS("Remaining Amount");
+          ApplyingGLEntry := GLEntry;
+          SETFILTER("Entry No.",'<> %1',GLEntry."Entry No.");
+          ApplyingAmount := GLEntry."Remaining Amount";
+          ApplyingAmtLCY := GLEntry."Remaining Amount";
+          ApplnDate := GLEntry."Posting Date";
+          IF (OPPLicenseInfo.IsOptionTransitGainLoss > 0) AND (GLEntry."Orig. Currency Code" <> '') THEN BEGIN
+            ApplnCurrencyCode := GLEntry."Orig. Currency Code";
+            FindAmountRounding;
+            ApplyingAmount := ROUND(GLEntry."Remaining Amount" /
+              GLEntry.Amount * GLEntry."Original Amount (FCY)",AmountRoundingPrecision);
+          END ELSE
+            ApplnCurrencyCode := '';
+        END;
+        CalcApplnAmount;
+      END;
+    END;
+
+    PROCEDURE HandlChosenEntries@5157815(Type@5157802 : 'Direct,GenJnlLine';CurrentAmount@5157803 : Decimal;CurrencyCode@5157804 : Code[10];"Posting Date"@5157805 : Date);
+    VAR
+      AppliedGLEntryTemp@5157806 : TEMPORARY Record 17;
+    BEGIN
+      IF AppliedGLEntry.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          AppliedGLEntryTemp := AppliedGLEntry;
+          AppliedGLEntryTemp.INSERT;
+        UNTIL AppliedGLEntry.NEXT = 0;
+      END ELSE
+        EXIT;
+
+      REPEAT
+        AppliedGLEntryTemp.CALCFIELDS("Remaining Amount");
+
+        AppliedAmtLCY := AppliedAmtLCY + AppliedGLEntryTemp."Amount to Apply";
+
+        AppliedGLEntryTemp."Remaining Amount" := CalcApplnRemainingAmount(
+          AppliedGLEntryTemp."Remaining Amount",AppliedGLEntryTemp.Amount,
+          AppliedGLEntryTemp."Original Amount (FCY)",AppliedGLEntryTemp."Orig. Currency Code");
+
+        AppliedGLEntryTemp."Amount to Apply" := CalcApplnAmounttoApply(
+          AppliedGLEntryTemp."Amount to Apply",AppliedGLEntryTemp.Amount,
+          AppliedGLEntryTemp."Original Amount (FCY)",AppliedGLEntryTemp."Orig. Currency Code");
+
+        CurrentAmount := CurrentAmount + AppliedGLEntryTemp."Amount to Apply";
+        AppliedAmount := AppliedAmount + AppliedGLEntryTemp."Amount to Apply";
+
+        IF OPPLicenseInfo.IsOptionTransitGainLoss > 0 THEN
+          IF NOT DifferentCurrenciesInAppln THEN
+            DifferentCurrenciesInAppln := ApplnCurrencyCode <> AppliedGLEntryTemp."Orig. Currency Code";
+
+        AppliedGLEntryTemp.DELETE;
+
+      UNTIL NOT AppliedGLEntryTemp.FINDFIRST;
+      CheckRounding;
+    END;
+
+    LOCAL PROCEDURE AmounttoApplyOnAfterValidate@5157805();
+    BEGIN
+      IF ApplnType <> ApplnType::"Applies-to Doc. No." THEN BEGIN
+        CalcApplnAmount;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE LookupOKOnPush@5157804();
+    BEGIN
+      OK := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

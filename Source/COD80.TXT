@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00,11;
   }
   PROPERTIES
   {
@@ -144,7 +144,6 @@
             UpdateLastPostingNos(SalesHeader);
 
             FinalizePosting(SalesHeader,EverythingInvoiced,TempDropShptPostBuffer);
-
             Rec := SalesHeader;
             SynchBOMSerialNo(TempServiceItem2,TempServiceItemComp2);
             IF NOT (InvtPickPutaway OR SuppressCommit) THEN BEGIN
@@ -306,6 +305,11 @@
       PostingPreviewNoTok@1257 : TextConst '@@@={Locked};DEU=***;ENU=***';
       InvPickExistsErr@1069 : TextConst 'DEU=Eine oder mehrere zugehörige Lagerkommissionierungen müssen vor der Buchung der Lieferung registriert werden.;ENU=One or more related inventory picks must be registered before you can post the shipment.';
       InvPutAwayExistsErr@1065 : TextConst 'DEU=Eine oder mehrere zugehörige Lagereinlagerungen müssen vor der Buchung des Wareneingangs registriert werden.;ENU=One or more related inventory put-aways must be registered before you can post the receipt.';
+      "+++OPplus+++"@5157802 : Integer;
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+      OPPTriggerMgt@5157806 : Codeunit 5158001;
+      GlobalSalesLine@5157805 : Record 37;
+      AnalysisTools@5157807 : Codeunit 5157882;
 
     [External]
     PROCEDURE CopyToTempLines@180(SalesHeader@1000 : Record 36;VAR TempSalesLine@1002 : TEMPORARY Record 37);
@@ -1825,6 +1829,9 @@
         DeferralAccount := '';
       END;
 
+      // gbedv OPP -------------------------------------------------- BEGIN
+      GlobalSalesLine := SalesLine;
+      // gbedv OPP -------------------------------------------------- END
       IF SalesSetup."Discount Posting" IN
          [SalesSetup."Discount Posting"::"Invoice Discounts",SalesSetup."Discount Posting"::"All Discounts"]
       THEN BEGIN
@@ -1886,7 +1893,16 @@
           RestoreFAType := TRUE;
           InvoicePostBuffer.Type := InvoicePostBuffer.Type::"G/L Account";
         END;
+        // gbedv FA --------------------------------------------------- BEGIN
+        OPPTriggerMgt.MoveFAErrorEntryNo(InvoicePostBuffer,GlobalSalesLine."FA Error Entry No.");
+        // gbedv FA --------------------------------------------------- END
       END;
+
+      // gbedv EA --------------------------------------------------- BEGIN
+      IF OPPLicenseInfo.GetDocLineSettingSales() THEN
+        IF InvoicePostBuffer.Type IN [InvoicePostBuffer.Type::"Fixed Asset",InvoicePostBuffer.Type::"G/L Account"] THEN
+          InvoicePostBuffer."Fixed Asset Line No." := GlobalSalesLine."Line No.";
+      // gbedv EA --------------------------------------------------- END
 
       TempInvoicePostBuffer.Update(InvoicePostBuffer,InvDefLineNo,DeferralLineNo);
 
@@ -5802,6 +5818,10 @@
       GenJnlLine@1002 : Record 81;
     BEGIN
       WITH GenJnlLine DO BEGIN
+        // gbedv TAX -------------------------------------------------- BEGIN
+        IF OPPLicenseInfo.IsAnalysisLicensed THEN
+          AnalysisTools.UpdateSalesInvPostingBuffer(InvoicePostBuffer,SalesHeader,Currency."Amount Rounding Precision");
+        // gbedv TAX -------------------------------------------------- END;
         InitNewLine(
           SalesHeader."Posting Date",SalesHeader."Document Date",SalesHeader."Posting Description",
           InvoicePostBuffer."Global Dimension 1 Code",InvoicePostBuffer."Global Dimension 2 Code",
@@ -7051,6 +7071,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.09.14   OPplus Modules
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

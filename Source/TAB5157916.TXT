@@ -1,0 +1,73 @@
+﻿OBJECT Table 5157916 Target Calendar
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,11;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=TARGET Kalender;
+               ENU=TARGET Calendar];
+    LookupPageID=Page5157984;
+    DrillDownPageID=Page5157984;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Date                ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 2   ;   ;Day                 ;Text31        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Date."Period Name" WHERE (Period Type=CONST(Date),
+                                                                                                Period Start=FIELD(Date)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tag;
+                                                              ENU=Day];
+                                                   Editable=No }
+    { 3   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Period No.          ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Date."Period No." WHERE (Period Type=CONST(Date),
+                                                                                               Period Start=FIELD(Date)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodennr.;
+                                                              ENU=Period No.];
+                                                   Editable=No }
+    { 5   ;   ;Date Type           ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datumsart;
+                                                              ENU=Date Type];
+                                                   OptionCaptionML=[DEU=,Target Tag,Lastschrift,Überweisung;
+                                                                    ENU=,Target Date,DD Date,Credit Transfer Date];
+                                                   OptionString=,Target Date,DD Date,CT Date }
+    { 6   ;   ;DD / SCT Accomplished;Boolean      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lastschrift / Überweisung durchgeführt;
+                                                              ENU=Direct Debit / Credit Transfer Accomplished] }
+  }
+  KEYS
+  {
+    {    ;Date,Date Type                          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.13   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

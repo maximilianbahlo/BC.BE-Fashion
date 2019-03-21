@@ -1,0 +1,2057 @@
+﻿OBJECT Table 5157803 Application Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,11;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Ausgleichszeile;
+               ENU=Application Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Journal Template Name;Code10       ;TableRelation="Gen. Journal Template";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buch.-Blatt Vorlagenname;
+                                                              ENU=Journal Template Name];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset }
+    { 4   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Account Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Account Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.] }
+    { 5   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date];
+                                                   ClosingDates=Yes }
+    { 6   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 7   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 8   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Original Amount     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprungsbetrag;
+                                                              ENU=Original Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 12  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 13  ;   ;Orig. Remaining Amount;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Restbetrag;
+                                                              ENU=Original Remaining Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 14  ;   ;Orig. Remaining Amt. (LCY);Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Restbetrag (MW);
+                                                              ENU=Orig. Remaining Amt. (LCY)];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 16  ;   ;Appln. Remaining Amount;Decimal    ;OnLookup=VAR
+                                                              GLPageID@5157804 : Integer;
+                                                              CustPageID@5157802 : Integer;
+                                                              VendPageID@5157803 : Integer;
+                                                              GLEntry@5157806 : Record 17;
+                                                              CustEntry@5157807 : Record 21;
+                                                              VendEntry@5157808 : Record 25;
+                                                              Obj@5157805 : Record 2000000001;
+                                                              LicPermission@5157809 : Record 2000000043;
+                                                            BEGIN
+                                                              GLPageID := PAGE::"G/L Entries Dimension Overview";
+                                                              CustPageID := PAGE::"Customer Ledger Entries";
+                                                              VendPageID := PAGE::"Vendor Ledger Entries";
+                                                              IF OPplusVALEnabled THEN BEGIN
+                                                                Obj.SETRANGE(Type,Obj.Type::Page);
+                                                                Obj.SETRANGE(ID,5157874);
+                                                                IF Obj.FINDFIRST THEN
+                                                                  IF LicPermission.GET(LicPermission."Object Type"::Page,Obj.ID) THEN
+                                                                    IF LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes THEN BEGIN
+                                                                      CustPageID := 5157874;
+                                                                      VendPageID := 5157876;
+                                                                    END;
+                                                              END;
+
+                                                              IF "Account Type" = "Account Type"::"G/L Account" THEN BEGIN
+                                                                IF GLEntry.GET("ID Applied-Entry") THEN
+                                                                  PAGE.RUNMODAL(GLPageID,GLEntry);
+                                                              END ELSE IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                                                IF CustEntry.GET("ID Applied-Entry") THEN
+                                                                  PAGE.RUNMODAL(CustPageID,CustEntry);
+                                                              END ELSE BEGIN
+                                                                IF VendEntry.GET("ID Applied-Entry") THEN
+                                                                  PAGE.RUNMODAL(VendPageID,VendEntry);
+                                                              END;
+                                                            END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgl. Restbetrag;
+                                                              ENU=Appln. Remaining Amount];
+                                                   AutoFormatType=1 }
+    { 22  ;   ;Sell-to/Buy-from No.;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verk. an/Eink. von Nr.;
+                                                              ENU=Sell-to/Buy-from No.] }
+    { 23  ;   ;Posting Group       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsgruppe;
+                                                              ENU=Posting Group];
+                                                   Editable=No }
+    { 24  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 25  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 30  ;   ;Payment Discount Allowed;Boolean   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto erlaubt;
+                                                              ENU=Payment Discount Allowed];
+                                                   Editable=No }
+    { 34  ;   ;On Hold             ;Code3         ;OnValidate=VAR
+                                                                CustLedgEntry2@5157802 : Record 21;
+                                                                VendLedgEntry2@5157803 : Record 25;
+                                                              BEGIN
+                                                                IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                                                  IF CustLedgEntry2.GET("ID Applied-Entry") THEN BEGIN
+                                                                    CustLedgEntry2."On Hold" := "On Hold";
+                                                                    CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry2);
+                                                                  END;
+                                                                END ELSE IF "Account Type" = "Account Type"::Vendor THEN
+                                                                  IF VendLedgEntry2.GET("ID Applied-Entry") THEN BEGIN
+                                                                    VendLedgEntry2."On Hold" := "On Hold";
+                                                                    CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry2);
+                                                                  END;
+                                                                MODIFY;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abwarten;
+                                                              ENU=On Hold] }
+    { 35  ;   ;Applies-to Doc. Type;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich-mit Belegart;
+                                                              ENU=Applies-to Doc. Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 36  ;   ;Applies-to Doc. No. ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich-mit Belegnr.;
+                                                              ENU=Applies-to Doc. No.] }
+    { 38  ;   ;Due Date            ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fälligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 39  ;   ;Pmt. Discount Date  ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum;
+                                                              ENU=Pmt. Discount Date] }
+    { 40  ;   ;Payment Discount %  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto %;
+                                                              ENU=Payment Discount %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 48  ;   ;Applies-to ID       ;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichs ID;
+                                                              ENU=Applies-to ID] }
+    { 50  ;   ;Business Unit Code  ;Code20        ;TableRelation="Business Unit";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Konzernmandantencode;
+                                                              ENU=Business Unit Code] }
+    { 51  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buch.-Blatt Name;
+                                                              ENU=Journal Batch Name];
+                                                   NotBlank=Yes }
+    { 62  ;   ;Allow Application   ;Boolean       ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich zulassen;
+                                                              ENU=Allow Application] }
+    { 74  ;   ;Original Currency Factor;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Währungsfaktor;
+                                                              ENU=Original Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   Description=PMT CC }
+    { 76  ;   ;Document Date       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   ClosingDates=Yes }
+    { 77  ;   ;External Document No.;Code35       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 78  ;   ;Source Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Bankkonto,Anlage";
+                                                                    ENU=" ,Customer,Vendor,Bank Account,Fixed Asset"];
+                                                   OptionString=[ ,Customer,Vendor,Bank Account,Fixed Asset] }
+    { 79  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Source Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Source Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Source Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 80  ;   ;Pmt. Discount Possible;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto möglich;
+                                                              ENU=Pmt. Discount possible] }
+    { 81  ;   ;Posting Applied Amount;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu buchender Ausgleichsbetrag;
+                                                              ENU=Posting Applied Amount] }
+    { 82  ;   ;Posting Payment Discount;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu buchender Skontobetrag;
+                                                              ENU=Posting Payment Discount] }
+    { 83  ;   ;Orig. Payment Discount %;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Skonto %;
+                                                              ENU=Orig. Payment Discount %] }
+    { 84  ;   ;ID Applied-Entry    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID Ausgleichsposten;
+                                                              ENU=ID Applied-Entry];
+                                                   Editable=No }
+    { 85  ;   ;Absolute Amount     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Absolutbetrag;
+                                                              ENU=Absolute Amount] }
+    { 86  ;   ;Bank Document No.   ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID Auszugsnr.;
+                                                              ENU=Bank Document No.] }
+    { 87  ;   ;Color               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Color] }
+    { 88  ;   ;Pmt. Disc. % Original;Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto % Original;
+                                                              ENU=Pmt. Disc. % Original];
+                                                   DecimalPlaces=0:5 }
+    { 89  ;   ;Payment Text        ;Text50        ;OnValidate=VAR
+                                                                AppLineDetail2@5157802 : Record 5157804;
+                                                              BEGIN
+                                                                IF AppLineDetail2.GET("Journal Template Name","Journal Batch Name","Journal Line No.","ID Applied-Entry") THEN BEGIN
+                                                                  AppLineDetail2."Payment Text" := "Payment Text";
+                                                                  AppLineDetail2.MODIFY;
+                                                                END;
+                                                                MODIFY;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungstext;
+                                                              ENU=Payment Text] }
+    { 90  ;   ;Pmt. Disc. Given (LCY);Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto gewährt (MW);
+                                                              ENU=Pmt. Disc. Given (LCY)];
+                                                   AutoFormatType=1 }
+    { 91  ;   ;Original Amt. (LCY) ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprungsbetrag (MW);
+                                                              ENU=Original Amt. (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 92  ;   ;Reminder Level      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Reminder/Fin. Charge Entry"."Reminder Level" WHERE (Customer Entry No.=FIELD(ID Applied-Entry),
+                                                                                                                        Type=CONST(Reminder)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mahnstufe;
+                                                              ENU=Reminder Level];
+                                                   Editable=No }
+    { 93  ;   ;Association Sort Code;Code20       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verbandsschlüssel;
+                                                              ENU=Association Sort Code] }
+    { 94  ;   ;Journal Line No.    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buch.-Blatt Zeilennr.;
+                                                              ENU=Journal Line No.] }
+    { 95  ;   ;Entry Comment       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenbemerkung;
+                                                              ENU=Entry Comment];
+                                                   Editable=No }
+    { 96  ;   ;Sales/Purch. (LCY)  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkauf/Einkauf (MW);
+                                                              ENU=Sales/Purch. (LCY)];
+                                                   AutoFormatType=1 }
+    { 97  ;   ;Account Name        ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoname;
+                                                              ENU=Account Name] }
+    { 98  ;   ;Application Amt. 2  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichsbetrag 2;
+                                                              ENU=Application Amt. 2];
+                                                   Editable=No }
+    { 99  ;   ;Pmt. Disc. Tolerance Date;Date     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontotoleranzdatum;
+                                                              ENU=Pmt. Disc. Tolerance Date] }
+    { 100 ;   ;Max. Payment Tolerance;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Zahlungstoleranz;
+                                                              ENU=Max. Payment Tolerance];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 101 ;   ;Appln. Currency Factor;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgl. Währungsfaktor;
+                                                              ENU=Appln. Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0;
+                                                   Description=PMT CC }
+    { 102 ;   ;Posting Applied Amt. (LCY);Decimal ;OnValidate=BEGIN
+                                                                TESTFIELD("Posting Applied Amount");
+                                                                TESTFIELD("Posting Applied Amt. (LCY)");
+                                                                "Appln. Currency Factor" := "Posting Applied Amount" / "Posting Applied Amt. (LCY)";
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu buchender Ausgleichsbetrag (MW);
+                                                              ENU=Posting Applied Amount (LCY)];
+                                                   Description=PMT CC }
+    { 103 ;   ;Posting Payment Disc. (LCY);Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu buchender Skontobetrag (MW);
+                                                              ENU=Posting Payment Discount (LCY)];
+                                                   Description=PMT CC }
+    { 104 ;   ;Appln. Remaining Amt. (LCY);Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgl. Restbetrag (MW);
+                                                              ENU=Appln. Remaining Amount (LCY)];
+                                                   Description=PMT CC;
+                                                   AutoFormatType=1 }
+    { 110 ;   ;Original Applies-to ID;Code50      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Original Ausgleichs ID;
+                                                              ENU=Original Applies-to ID] }
+    { 111 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 112 ;   ;Original Amount (FCY);Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprungsbetrag (FW);
+                                                              ENU=Original Amount (FCY)];
+                                                   Editable=No }
+    { 113 ;   ;Bank Fee Amount     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankgebühren;
+                                                              ENU=Bank Fee Amount] }
+    { 114 ;   ;Currency Gain/Loss Amount;Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kursgewinn/-verlust;
+                                                              ENU=Currency Gain/Loss Amount] }
+    { 115 ;   ;Orig. Currency Code ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Währungscode;
+                                                              ENU=Orig. Currency Code];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Line No.;
+                                                   SumIndexFields=Posting Applied Amount,Posting Payment Discount,Posting Applied Amt. (LCY);
+                                                   Clustered=Yes }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Posting Date,Document No. }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Absolute Amount }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Account Type,Account No. }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Document No.,Posting Date }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Orig. Remaining Amount }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Document Date }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,External Document No. }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Association Sort Code,Document Date }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Due Date,Document No. }
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Pmt. Discount Date,Document No. }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157803 : Record 98;
+      OPplusSetup@5157805 : Record 5157802;
+      GenJnlLineFirst@5157827 : Record 81;
+      OPplusGenJnlBatch@5157809 : Record 232;
+      CurrExchRate@5157806 : Record 330;
+      BankAcc@5157831 : Record 270;
+      GenJnlApply@5157812 : Codeunit 225;
+      OPPLicenseInfo@5157828 : Codeunit 5158000;
+      FillMyExtApplication@5157811 : Codeunit 5157807;
+      FinanceTools@5157818 : Codeunit 5157802;
+      RealPercent@5157826 : Decimal;
+      AppRndPrec@5157820 : Decimal;
+      AppDate@5157810 : Date;
+      AppCurrCode@5157819 : Code[10];
+      CheckDate@5157825 : Boolean;
+      KeepDifference@5157824 : Boolean;
+      UserInput@5157808 : Boolean;
+      GLSetupRead@5157802 : Boolean;
+      Text000@5157807 : TextConst 'DEU=Skonto kann nicht bei Belegart %1 gebucht werden.;ENU=Applied Document Type must not be %1.';
+      Text002@5157814 : TextConst 'DEU=Saldo über Skonto ausgleichen ist nur bis max. %1 zulässig.;ENU=Writing off the remainder as payment discount is limited to %1.';
+      Text020@5157817 : TextConst 'DEU=Ausgleich ist bereits erfasst in Buch.-Blatt Vorlage %1 Buch.-Blatt Name %2 Zeile %3 Beleg %4 %5.;ENU=Application is already registered in Journal Template %1 Journal Batch %2 Line %3 Document %4 %5.';
+      NextLineNo@5157804 : Integer;
+      Text021@5157816 : TextConst 'DEU=Ausgleich ist bereits erfasst in Buch.-Blatt Vorlage %1 Buch.-Blatt Name %2 Zeile %3.;ENU=Application is already registered in Journal Template %1 Journal Batch %2 Line %3.';
+      OPplusSetupRead@5157821 : Boolean;
+      OPplusExtEnabled@5157822 : Boolean;
+      OPplusVALEnabled@5157823 : Boolean;
+      OPplusGLOEEnabled@5157829 : Boolean;
+      Text022@5157830 : TextConst 'DEU=Der Beleg ist bereits in einem Standard Buch.-Blatt zum Ausgleich markiert.;ENU=The document is already marked in a standard journal batch.';
+
+    PROCEDURE TestApplication@5157829();
+    VAR
+      GenJnlLine2@5157802 : Record 81;
+      AppLineDetail2@5157803 : Record 5157804;
+    BEGIN
+      GetGLSetup;
+      IF OPplusSetup."Allow Multiple Payment" THEN
+        EXIT;
+
+      // apply through OPplus
+      GenJnlLine2.RESET;
+      GenJnlLine2.SETCURRENTKEY("ID Applied-Entry");
+      GenJnlLine2.SETRANGE("ID Applied-Entry","ID Applied-Entry");
+      GenJnlLine2.SETRANGE("Applied Account Type","Account Type");
+      IF GenJnlLine2.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF (GenJnlLine2."Journal Template Name" <> "Journal Template Name") OR
+             (GenJnlLine2."Journal Batch Name" <> "Journal Batch Name") OR
+             (GenJnlLine2."Line No." <> "Journal Line No.")
+          THEN
+            ERROR(
+              Text020,
+              GenJnlLine2."Journal Template Name",
+              GenJnlLine2."Journal Batch Name",
+              GenJnlLine2."Line No.",
+              GenJnlLine2."Document Type",
+              GenJnlLine2."Document No.");
+        UNTIL GenJnlLine2.NEXT = 0;
+      AppLineDetail2.SETCURRENTKEY("ID Applied-Entry");
+      AppLineDetail2.SETRANGE("ID Applied-Entry","ID Applied-Entry");
+      AppLineDetail2.SETRANGE("Account Type","Account Type");
+      IF AppLineDetail2.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF (AppLineDetail2."Journal Template Name" <> "Journal Template Name") OR
+             (AppLineDetail2."Journal Batch Name" <> "Journal Batch Name") OR
+             (AppLineDetail2."Line No." <> "Journal Line No.")
+          THEN BEGIN
+            GenJnlLine2.RESET;
+            IF GenJnlLine2.GET(
+               AppLineDetail2."Journal Template Name",
+               AppLineDetail2."Journal Batch Name",
+               AppLineDetail2."Line No.")
+            THEN
+              ERROR(
+                Text020,
+                GenJnlLine2."Journal Template Name",
+                GenJnlLine2."Journal Batch Name",
+                GenJnlLine2."Line No.",
+                GenJnlLine2."Document Type",
+                GenJnlLine2."Document No.")
+            ELSE
+              ERROR(
+                Text021,
+                AppLineDetail2."Journal Template Name",
+                AppLineDetail2."Journal Batch Name",
+                AppLineDetail2."Line No.");
+
+          END;
+        UNTIL AppLineDetail2.NEXT = 0;
+
+      // Apply through NAV Standard
+      GenJnlLine2.RESET;
+      GenJnlLine2.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+      GenJnlLine2.SETRANGE("Account Type","Account Type");
+      GenJnlLine2.SETRANGE("Account No.","Account No.");
+      GenJnlLine2.SETRANGE("Applies-to Doc. Type","Document Type");
+      GenJnlLine2.SETRANGE("Applies-to Doc. No.","Document No.");
+      GenJnlLine2.SETRANGE("ID Applied-Entry",0);
+      IF GenJnlLine2.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF (GenJnlLine2."Journal Template Name" <> "Journal Template Name") OR
+             (GenJnlLine2."Journal Batch Name" <> "Journal Batch Name") OR
+             (GenJnlLine2."Line No." <> "Journal Line No.")
+          THEN
+            ERROR(
+              Text020,
+              GenJnlLine2."Journal Template Name",
+              GenJnlLine2."Journal Batch Name",
+              GenJnlLine2."Line No.",
+              GenJnlLine2."Document Type",
+              GenJnlLine2."Document No.");
+        UNTIL GenJnlLine2.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetGLSetup@5157830();
+    BEGIN
+      IF NOT GLSetupRead THEN BEGIN
+        GLSetup.GET;
+        OPplusSetup.GET;
+      END;
+      GLSetupRead := TRUE;
+    END;
+
+    PROCEDURE CalculatedDiscount@5157819() PmtDiscAmt@5157806 : Decimal;
+    VAR
+      PmtDiscBase@5157802 : Decimal;
+    BEGIN
+      GetGLSetup;
+
+      IF ("Posting Payment Discount" <> 0) OR ("Posting Applied Amount" <> 0) THEN
+        EXIT("Posting Payment Discount");
+      IF GenJnlLineFirst."Posting Date" < "Posting Date" THEN
+        EXIT(0);
+      IF "Application Amt. 2" <> 0 THEN
+        EXIT(0);
+
+      IF RealDiscount("Payment Discount %",RealPercent) = 0 THEN
+        EXIT(0);
+
+      IF GLSetup."Pmt. Disc. Excl. VAT" AND ("Sales/Purch. (LCY)" <> 0) AND ("Orig. Remaining Amt. (LCY)" <> 0) THEN
+        PmtDiscBase := "Sales/Purch. (LCY)" * "Orig. Remaining Amount" / "Orig. Remaining Amt. (LCY)"
+      ELSE
+        PmtDiscBase := "Orig. Remaining Amount";
+
+      IF CheckDate AND NOT UserInput THEN BEGIN
+        IF ("Pmt. Discount Date" >= AppDate) OR ("Pmt. Disc. Tolerance Date" >= AppDate) OR KeepDifference THEN BEGIN
+          IF RealPercent = 0 THEN
+            PmtDiscAmt := "Pmt. Discount Possible"
+          ELSE
+            PmtDiscAmt := ROUND(PmtDiscBase * RealDiscount("Payment Discount %",RealPercent) / 100,0.01);
+        END ELSE
+          PmtDiscAmt := 0;
+      END ELSE BEGIN
+        IF (RealPercent = 0) AND NOT UserInput THEN
+          PmtDiscAmt := "Pmt. Discount Possible"
+        ELSE
+          PmtDiscAmt := ROUND(PmtDiscBase * RealDiscount("Payment Discount %",RealPercent) / 100,0.01);
+      END;
+
+      IF "Currency Code" <> AppCurrCode THEN BEGIN
+        // gbedv - PMT CC
+        IF (AppCurrCode = '') AND (OPPLicenseInfo.IsOptionRateLCYFCY > 0) THEN
+          PmtDiscAmt := PmtDiscAmt / "Original Currency Factor"
+        ELSE IF ("Currency Code" = '') AND (OPPLicenseInfo.IsOptionRateLCYFCY > 0) THEN
+          PmtDiscAmt := PmtDiscAmt * "Appln. Currency Factor"
+        ELSE
+          PmtDiscAmt := CurrExchRate.ExchangeAmtFCYToFCY(AppDate,"Currency Code",AppCurrCode,PmtDiscAmt);
+        // gbedv + PMT CC
+        PmtDiscAmt := ROUND(PmtDiscAmt,AppRndPrec);
+      END ELSE
+        PmtDiscAmt := ROUND(PmtDiscAmt,AppRndPrec);
+    END;
+
+    PROCEDURE CalculatedApplication@5157820() ApplAmt@5157807 : Decimal;
+    VAR
+      TempAmount@5157804 : Decimal;
+    BEGIN
+      IF ("Posting Payment Discount" <> 0) OR ("Posting Applied Amount" <> 0) THEN
+        ApplAmt := "Posting Applied Amount"
+      ELSE BEGIN
+        TempAmount := CalculatedDiscount;
+        ApplAmt := "Appln. Remaining Amount" - TempAmount;
+      END;
+    END;
+
+    PROCEDURE CalculatedApplicationLCY@5157806() ApplAmt@5157807 : Decimal;
+    VAR
+      TempAmount@5157804 : Decimal;
+    BEGIN
+      // gbedv PMT CC -
+      IF ("Posting Payment Discount" <> 0) OR ("Posting Applied Amount" <> 0) THEN
+        ApplAmt := "Posting Applied Amt. (LCY)"
+      ELSE BEGIN
+        TempAmount := CalculatedDiscount;
+        IF "Appln. Currency Factor" <> 0 THEN
+          ApplAmt := ROUND("Appln. Remaining Amount" / "Appln. Currency Factor")
+        ELSE
+          ApplAmt := "Appln. Remaining Amount";
+      END;
+      // gbedv PMT CC +
+    END;
+
+    PROCEDURE CalculatedPercent@5157826() Percent@5157807 : Decimal;
+    BEGIN
+      IF ("Posting Payment Discount" <> 0) OR ("Posting Applied Amount" <> 0) OR UserInput OR ("Application Amt. 2" <> 0) THEN
+        Percent := "Payment Discount %"
+      ELSE
+        Percent := RealDiscount("Payment Discount %",RealPercent);
+    END;
+
+    PROCEDURE CalculatedRemAmount@5157823() @5157807 : Decimal;
+    BEGIN
+      EXIT("Appln. Remaining Amount" - "Posting Applied Amount" - "Posting Payment Discount");
+    END;
+
+    PROCEDURE ApplicationSet@5157821();
+    VAR
+      TmpPmtDiscount@5157802 : Decimal;
+      TmpAppAmt@5157803 : Decimal;
+    BEGIN
+      // check existing application and throw error
+      IF "Original Applies-to ID" <> '' THEN
+        ERROR(Text022);
+      GetGLSetup;
+      TestApplication;
+      IF "Allow Application" THEN BEGIN
+        GenJnlApply.CheckAgainstApplnCurrency(AppCurrCode,"Currency Code","Account Type",TRUE);
+        TmpPmtDiscount := CalculatedDiscount;
+        IF GenJnlLineFirst.Amount + CalculatedRemAmount = 0 THEN
+          TmpPmtDiscount := 0;
+        IF "Application Amt. 2" <> 0 THEN
+          TmpPmtDiscount := 0;
+        TmpAppAmt := "Appln. Remaining Amount" - TmpPmtDiscount;
+        IF KeepDifference THEN BEGIN
+          IF "Pmt. Discount Date" = 0D THEN
+            TmpPmtDiscount := 0
+          ELSE IF CALCDATE(GLSetup."Payment Discount Grace Period","Pmt. Discount Date") < AppDate THEN
+            TmpPmtDiscount := 0;
+        END;
+        ApplicationPost(TmpAppAmt,TmpPmtDiscount);
+      END ELSE
+        ApplicationRemove;
+    END;
+
+    PROCEDURE ApplicationPost@5157825(VAR AppAmt@5157802 : Decimal;VAR PmtDiscAmt@5157803 : Decimal);
+    VAR
+      AppLineDetail2@5157804 : Record 5157804;
+    BEGIN
+      GetGLSetup;
+      IF (ABS(PmtDiscAmt) > 0) AND
+         (NOT("Document Type" IN
+           ["Document Type"::" ","Document Type"::Invoice,"Document Type"::"Credit Memo"]))
+      THEN BEGIN
+        MESSAGE(Text000,"Document Type");
+        EXIT;
+      END;
+
+      IF NOT FinanceTools.CheckApplicationDate(GenJnlLineFirst."Posting Date","Posting Date",PmtDiscAmt,
+                                               AppCurrCode,"Currency Code",FALSE) THEN
+        EXIT;
+
+      "Posting Payment Discount" := PmtDiscAmt;
+      "Posting Applied Amount" := AppAmt;
+      // gbedv - PMT CC
+      IF AppCurrCode = '' THEN
+        "Posting Applied Amt. (LCY)" := AppAmt
+      ELSE
+        "Posting Applied Amt. (LCY)" := ROUND(AppAmt / "Appln. Currency Factor");
+      // gbedv - PMT CC
+      "Applies-to Doc. Type" := "Document Type";
+      "Applies-to Doc. No." := "Document No.";
+      "Allow Application" := FALSE;
+      IF OPplusGenJnlBatch."Color Local Application" <> 0 THEN
+        Color := OPplusGenJnlBatch."Color Local Application"
+      ELSE
+        Color := OPplusSetup."Color Local Application";
+
+      "Payment Discount %" := RealDiscount("Payment Discount %",RealPercent);
+      MODIFY;
+
+      IF NOT AppLineDetail2.GET(
+         GenJnlLineFirst."Journal Template Name",
+         GenJnlLineFirst."Journal Batch Name",
+         GenJnlLineFirst."Line No.",
+         "ID Applied-Entry")
+      THEN BEGIN
+        AppLineDetail2.INIT;
+        AppLineDetail2."Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+        AppLineDetail2."Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+        AppLineDetail2."Line No." := GenJnlLineFirst."Line No.";
+        AppLineDetail2."ID Applied-Entry" := "ID Applied-Entry";
+        AppLineDetail2."Account Type" := "Account Type";
+        AppLineDetail2."Account No." := "Account No.";
+        AppLineDetail2."Source Type" := "Source Type";
+        AppLineDetail2."Source No." := "Source No.";
+        AppLineDetail2."Posting Group" := "Posting Group";
+        AppLineDetail2."Account Name" := "Account Name";
+        AppLineDetail2."External Document No." := "External Document No.";
+        AppLineDetail2.INSERT;
+      END;
+      AppLineDetail2.Amount := -"Posting Applied Amount";
+      AppLineDetail2."Posting Payment Discount" := -"Posting Payment Discount";
+      AppLineDetail2."Pmt. Discount %" := "Payment Discount %";
+      AppLineDetail2."Applies-to Doc. Type" := "Document Type";
+      AppLineDetail2."Applies-to Doc. No." := "Document No.";
+      AppLineDetail2."Payment Text" := "Payment Text";
+      // gbedv - PMT CC
+      AppLineDetail2."Original Currency Factor" := "Original Currency Factor";
+      AppLineDetail2."Original Currency Code" := "Currency Code";
+      IF AppCurrCode = '' THEN
+        AppLineDetail2."Amount (LCY)" := -AppAmt
+      ELSE
+        AppLineDetail2."Amount (LCY)" := -ROUND(AppAmt / "Appln. Currency Factor");
+      AppLineDetail2."Remaining Amount (LCY)" := "Appln. Remaining Amt. (LCY)";
+      // gbedv + PMT CC
+      AppLineDetail2.MODIFY;
+    END;
+
+    LOCAL PROCEDURE ApplicationRemove@5157822();
+    VAR
+      AppLineDetail2@5157803 : Record 5157804;
+    BEGIN
+      // check existing application and throw error
+      TestApplication;
+      IF NOT "Allow Application" THEN BEGIN
+        "Posting Applied Amount" := 0;
+        "Posting Payment Discount" := 0;
+        "Payment Discount %" := "Pmt. Disc. % Original";
+        "Applies-to Doc. Type" := 0;
+        "Applies-to Doc. No." := '';
+        "Allow Application" := TRUE;
+        // gbedv PMT CC -
+        "Posting Applied Amt. (LCY)" := 0;
+        "Posting Payment Disc. (LCY)" := 0;
+        // gbedv PMT CC +
+        Color := 0;
+        IF "Application Amt. 2" <> 0 THEN
+          IF OPplusGenJnlBatch."Color Applied Entry" <> 0 THEN
+            Color := OPplusGenJnlBatch."Color Applied Entry"
+          ELSE
+            Color := OPplusSetup."Color Applied Entry";
+
+        MODIFY;
+        IF AppLineDetail2.GET(
+           GenJnlLineFirst."Journal Template Name",
+           GenJnlLineFirst."Journal Batch Name",
+           GenJnlLineFirst."Line No.",
+           "ID Applied-Entry")
+        THEN
+          AppLineDetail2.DELETE;
+      END;
+    END;
+
+    PROCEDURE BalanceApplication@5157828(VAR BalanceAmount2@5157804 : Decimal);
+    VAR
+      TmpPmtDiscount@5157803 : Decimal;
+      TmpAppAmt@5157805 : Decimal;
+      TmpAmt@5157806 : Decimal;
+      PmtDiscBase@5157802 : Decimal;
+    BEGIN
+      GetGLSetup;
+      TestApplication;
+      IF "Allow Application" THEN BEGIN
+        IF (ABS("Appln. Remaining Amount" - "Pmt. Discount Possible" + BalanceAmount2)
+               <= OPplusSetup."Limit Apply Pmt. Discount") THEN BEGIN
+          IF NOT FinanceTools.CheckApplicationDate(GenJnlLineFirst."Posting Date","Posting Date","Appln. Remaining Amount" - "Pmt. Discount Possible" + BalanceAmount2,
+                                                   AppCurrCode,"Currency Code",FALSE) THEN
+            EXIT;
+          TmpAppAmt := 0 - BalanceAmount2;
+          TmpPmtDiscount := "Appln. Remaining Amount" - TmpAppAmt;
+          GenJnlApply.CheckAgainstApplnCurrency(AppCurrCode,"Currency Code","Account Type",TRUE);
+          ApplicationPost(TmpAppAmt,TmpPmtDiscount);
+        END ELSE BEGIN
+          MESSAGE(Text002,FORMAT(OPplusSetup."Limit Apply Pmt. Discount",0,'<Integer Thousand><Decimals,3>'));
+          EXIT;
+        END;
+      END ELSE
+        IF ABS(BalanceAmount2) <= OPplusSetup."Limit Apply Pmt. Discount" THEN BEGIN
+          IF NOT FinanceTools.CheckApplicationDate(GenJnlLineFirst."Posting Date","Posting Date",BalanceAmount2,
+                                                   AppCurrCode,"Currency Code",FALSE) THEN
+            EXIT;
+          // until n,- payment discount can apply balance amount
+          BalanceAmount2 := BalanceAmount2 - "Posting Applied Amount";
+          "Posting Applied Amount" := 0;
+          "Posting Payment Discount" := 0;
+          // gbedv PMT CC -
+          "Posting Applied Amt. (LCY)" := 0;
+          "Posting Payment Disc. (LCY)" := 0;
+          // gbedv PMT CC +
+          TmpAppAmt := 0 - BalanceAmount2;
+          TmpPmtDiscount := "Appln. Remaining Amount" - TmpAppAmt;
+          GenJnlApply.CheckAgainstApplnCurrency(AppCurrCode,"Currency Code","Account Type",TRUE);
+          ApplicationPost(TmpAppAmt,TmpPmtDiscount);
+        END ELSE BEGIN
+          MESSAGE(Text002,FORMAT(OPplusSetup."Limit Apply Pmt. Discount",0,'<Integer Thousand><Decimals,3>'));
+          EXIT;
+        END;
+      IF GLSetup."Pmt. Disc. Excl. VAT" AND ("Sales/Purch. (LCY)" <> 0) AND ("Orig. Remaining Amt. (LCY)" <> 0) THEN
+        PmtDiscBase := "Sales/Purch. (LCY)" * "Orig. Remaining Amount" / "Orig. Remaining Amt. (LCY)"
+      ELSE
+        PmtDiscBase := "Orig. Remaining Amount";
+
+      IF AppCurrCode = '' THEN
+        "Payment Discount %" :=
+          ROUND("Posting Payment Discount" * 100 / PmtDiscBase,0.01)
+      ELSE BEGIN
+        TmpAmt :=
+          CurrExchRate.ExchangeAmtFCYToFCY(
+            AppDate,AppCurrCode,'',CalculatedDiscount);
+        "Payment Discount %" := ROUND(TmpAmt * 100 / PmtDiscBase,0.01);
+      END;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE CalcApplnAmount@5157827(Amt@5157802 : Decimal;CurrencyCode@5157803 : Code[10]) : Decimal;
+    BEGIN
+      IF (AppCurrCode = CurrencyCode) OR (Amt = 0) THEN
+        EXIT(Amt);
+      // gbedv PMT CC -
+      IF ((CurrencyCode = '') OR (AppCurrCode = '')) AND (OPPLicenseInfo.IsOptionRateLCYFCY > 0) THEN
+        EXIT(ROUND(Amt * "Appln. Currency Factor"))
+      ELSE
+      // gbedv PMT CC +
+        EXIT(CurrExchRate.ExchangeAmtFCYToFCY(AppDate,CurrencyCode,AppCurrCode,Amt));
+    END;
+
+    PROCEDURE RealDiscount@5157824(Percent@5157802 : Decimal;RealDisc@5157803 : Decimal) PmtDiscPct@5157804 : Decimal;
+    BEGIN
+      // if input from user, don't consider "Percent +-"!
+      IF UserInput THEN
+        RealDisc := 0;
+      IF RealDisc <> 0 THEN
+        PmtDiscPct := RealDisc
+      ELSE
+        PmtDiscPct := Percent;
+      IF PmtDiscPct < 0 THEN
+        PmtDiscPct := 0;
+      IF NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo","Document Type"::" "]) THEN
+        PmtDiscPct := 0;
+    END;
+
+    PROCEDURE CustGetLedgEntries@5157810();
+    VAR
+      Cust@5157803 : Record 18;
+      CustLedgEntry2@5157802 : Record 21;
+      ApplicationLine2@5157805 : Record 5157803;
+    BEGIN
+      GetGLSetup;
+      SetupOPplus;
+      Cust.GET(GenJnlLineFirst."Account No.");
+      IF NextLineNo = 0 THEN BEGIN
+        ApplicationLine2.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+        ApplicationLine2.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+        ApplicationLine2.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+        IF ApplicationLine2.FINDLAST THEN
+          NextLineNo := ApplicationLine2."Line No.";
+      END;
+      NextLineNo += 10000;
+      CustLedgEntry2.SETCURRENTKEY("Customer No.",Open,Positive,"Due Date","Currency Code");
+      CustLedgEntry2.SETRANGE("Customer No.",Cust."No.");
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF OPplusExtEnabled THEN
+        IF Cust."Association No." <> '' THEN BEGIN
+          CustLedgEntry2.SETCURRENTKEY("Association No.",Open,"Document Date");
+          CustLedgEntry2.SETRANGE("Customer No.");
+          CustLedgEntry2.SETRANGE("Association No.",Cust."Association No.");
+        END;
+      // gbedv EXT -------------------------------------------------- END
+      IF OPplusSetup."Consider Payment Date" THEN
+        CustLedgEntry2.SETRANGE("Posting Date",0D,AppDate);
+      CustLedgEntry2.SETRANGE(Open,TRUE);
+      IF CustLedgEntry2.FINDSET THEN
+        REPEAT
+          GetCLEntries(CustLedgEntry2);
+        UNTIL CustLedgEntry2.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetCLEntries@5157831(CustLedgEntry2@5157802 : Record 21);
+    VAR
+      Cust@5157803 : Record 18;
+      AppLineDetail2@5157809 : Record 5157804;
+      GenJnlLine2@5157808 : Record 81;
+      GenJnlLine3@5157806 : Record 81;
+      IsApplied2@5157805 : Boolean;
+    BEGIN
+      IsApplied2 := FALSE;
+      INIT;
+      CustLedgEntry2.CALCFIELDS(Amount,"Remaining Amount","Original Amt. (LCY)","Remaining Amt. (LCY)");
+      IF Cust."No." <> CustLedgEntry2."Customer No." THEN
+        Cust.GET(CustLedgEntry2."Customer No.");
+      "Source Type" := "Source Type"::Customer;
+      "Source No." := CustLedgEntry2."Customer No.";
+      "Posting Group" := CustLedgEntry2."Customer Posting Group";
+      "Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+      "Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+      "Journal Line No." := GenJnlLineFirst."Line No.";
+      "Bank Document No." := GenJnlLineFirst."Pmt. Import Entry No.";
+      "Line No." := NextLineNo;
+      "Allow Application" := TRUE;
+      "On Hold" := CustLedgEntry2."On Hold";
+      "Document Type" := CustLedgEntry2."Document Type";
+      "Account Type" := "Account Type"::Customer;
+      "Account No." := CustLedgEntry2."Customer No.";
+      "Document No." := CustLedgEntry2."Document No.";
+      "External Document No." := CustLedgEntry2."External Document No.";
+      "Posting Date" := CustLedgEntry2."Posting Date";
+      "Document Date" := CustLedgEntry2."Document Date";
+      "Pmt. Discount Date" := CustLedgEntry2."Pmt. Discount Date";
+      "Pmt. Disc. Tolerance Date" := CustLedgEntry2."Pmt. Disc. Tolerance Date";
+      "Max. Payment Tolerance" := CustLedgEntry2."Max. Payment Tolerance";
+      Description := COPYSTR(CustLedgEntry2.Description,1,MAXSTRLEN(Description));
+      "Original Amount" := CustLedgEntry2.Amount;
+      "Orig. Remaining Amount" := CustLedgEntry2."Remaining Amount";
+      "Orig. Remaining Amt. (LCY)" := CustLedgEntry2."Remaining Amt. (LCY)";
+      "Pmt. Discount Possible" := CustLedgEntry2."Remaining Pmt. Disc. Possible";
+      "Currency Code" := CustLedgEntry2."Currency Code";
+      "Shortcut Dimension 1 Code" := CustLedgEntry2."Global Dimension 1 Code";
+      "Shortcut Dimension 2 Code" := CustLedgEntry2."Global Dimension 2 Code";
+      "Due Date" := CustLedgEntry2."Due Date";
+      "Sell-to/Buy-from No." := CustLedgEntry2."Sell-to Customer No.";
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF OPplusExtEnabled THEN
+        "Association Sort Code" := Cust."Association Sort Code";
+      // gbedv EXT -------------------------------------------------- END
+      // gbedv VAL -------------------------------------------------- BEGIN
+      IF OPplusVALEnabled THEN BEGIN
+        CustLedgEntry2.CALCFIELDS("Entry Comment");
+        "Entry Comment" := CustLedgEntry2."Entry Comment";
+      END;
+      // gbedv VAL -------------------------------------------------- END
+      // gbedv PMT CC -
+      "Original Currency Factor" := CustLedgEntry2."Original Currency Factor";
+      IF GenJnlLineFirst."Currency Code" = '' THEN
+        "Appln. Currency Factor" := 1
+      ELSE BEGIN
+        "Appln. Currency Factor" := GenJnlLineFirst."Currency Factor";
+        IF (OPPLicenseInfo.IsOptionRateFCYFCY = OPplusSetup."Exch. Rate FCY applies FCY"::"Original Factor") THEN
+          IF (BankAcc."Currency Code" <> '') AND ("Currency Code" = BankAcc."Currency Code") THEN
+            "Appln. Currency Factor" := "Original Currency Factor"
+      END;
+      // gbedv PMT CC +
+      "Appln. Remaining Amount" := CalcApplnAmount(CustLedgEntry2."Remaining Amount","Currency Code");
+      "Appln. Remaining Amount" := ROUND("Appln. Remaining Amount",AppRndPrec);
+      // gbedv PMT CC -
+      IF (GenJnlLineFirst."Currency Code" = '') AND (OPPLicenseInfo.IsOptionRateLCYFCY > 0) THEN
+        "Appln. Remaining Amount" := CustLedgEntry2."Remaining Amt. (LCY)";
+      "Appln. Remaining Amt. (LCY)" := CustLedgEntry2."Remaining Amt. (LCY)";
+      // gbedv PMT CC +
+
+      IF (CustLedgEntry2."Remaining Pmt. Disc. Possible" <> CustLedgEntry2."Original Pmt. Disc. Possible") OR
+         (CustLedgEntry2."Pmt. Disc. Given (LCY)" <> 0)
+      THEN
+        "Payment Discount %" := ROUND(CustLedgEntry2."Remaining Pmt. Disc. Possible" * 100 / CustLedgEntry2."Remaining Amount",0.01)
+      ELSE IF CustLedgEntry2."Original Pmt. Discount %" <> 0 THEN
+        "Payment Discount %" := CustLedgEntry2."Original Pmt. Discount %"
+      ELSE IF CustLedgEntry2."Remaining Amount" <> 0 THEN
+        "Payment Discount %" := ROUND(CustLedgEntry2."Remaining Pmt. Disc. Possible" * 100 / CustLedgEntry2."Remaining Amount",0.01)
+      ELSE
+        "Payment Discount %" := 0;
+      "Pmt. Disc. % Original" := "Payment Discount %";
+      "Pmt. Disc. Given (LCY)" := CustLedgEntry2."Pmt. Disc. Given (LCY)";
+      "Original Amt. (LCY)" := CustLedgEntry2."Original Amt. (LCY)";
+      "Sales/Purch. (LCY)" := CustLedgEntry2."Sales (LCY)";
+
+      "Payment Discount Allowed" := CustLedgEntry2."Pmt. Discount Date" >= AppDate;
+      "ID Applied-Entry" := CustLedgEntry2."Entry No.";
+      "Absolute Amount" := ABS("Orig. Remaining Amount");
+      "Account Name" := Cust.Name;
+
+      // call publisher event
+      OnGetCLEntry(Rec,CustLedgEntry2,AppDate);
+
+      FillMyExtApplication.FillMyAppLineFromCustLedgEntry(Rec,CustLedgEntry2,Cust);
+      CalcApplied;
+
+      "Original Applies-to ID" := CustLedgEntry2."Applies-to ID";
+      // ledger entry applied from NAV standard "ID Applied-Entry" through another journal?
+      IF CustLedgEntry2."Applies-to ID" <> '' THEN
+        IsApplied2 := TRUE;
+      // Ledger Entry already applied through OPplus through another journal?
+      IF NOT IsApplied2 THEN BEGIN
+        GenJnlLine2.SETCURRENTKEY("ID Applied-Entry");
+        GenJnlLine2.SETRANGE("ID Applied-Entry","ID Applied-Entry");
+        GenJnlLine2.SETRANGE("Applied Account Type",GenJnlLine2."Applied Account Type"::Customer);
+        IF GenJnlLine2.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = GenJnlLine2."Journal Template Name") AND
+             (GenJnlLineFirst."Journal Batch Name" = GenJnlLine2."Journal Batch Name") AND
+             (GenJnlLineFirst."Line No." = GenJnlLine2."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+      IF NOT IsApplied2 THEN BEGIN
+        AppLineDetail2.SETCURRENTKEY("ID Applied-Entry");
+        AppLineDetail2.SETRANGE("ID Applied-Entry",CustLedgEntry2."Entry No.");
+        AppLineDetail2.SETRANGE("Account Type",GenJnlLine2."Account Type"::Customer);
+        IF AppLineDetail2.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = AppLineDetail2."Journal Template Name") AND
+             (GenJnlLineFirst."Journal Batch Name" = AppLineDetail2."Journal Batch Name") AND
+             (GenJnlLineFirst."Line No." = AppLineDetail2."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+
+      // Ledger Entry already applied through NAV standard from another journal?
+      IF NOT IsApplied2 THEN BEGIN
+        GenJnlLine3.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+        GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::Customer);
+        GenJnlLine3.SETRANGE("Account No.",CustLedgEntry2."Customer No.");
+        GenJnlLine3.SETRANGE("Applies-to Doc. Type",CustLedgEntry2."Document Type");
+        GenJnlLine3.SETRANGE("Applies-to Doc. No.",CustLedgEntry2."Document No.");
+        GenJnlLine3.SETRANGE("ID Applied-Entry",0);
+        IF GenJnlLine3.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = GenJnlLine3."Journal Template Name") AND
+             (GenJnlLineFirst."Journal Batch Name" = GenJnlLine3."Journal Batch Name") AND
+             (GenJnlLineFirst."Line No." = GenJnlLine3."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+      IF IsApplied2 THEN
+        IF OPplusGenJnlBatch."Color Applied Entry" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Applied Entry"
+        ELSE
+          Color := OPplusSetup."Color Applied Entry";
+
+      AppLineDetail2.RESET;
+      IF AppLineDetail2.GET(
+         GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name",
+         GenJnlLineFirst."Line No.","ID Applied-Entry")
+      THEN BEGIN
+        "Posting Applied Amount" := -AppLineDetail2.Amount;
+        "Posting Payment Discount" := -AppLineDetail2."Posting Payment Discount";
+        "Applies-to Doc. Type" := CustLedgEntry2."Document Type";
+        "Applies-to Doc. No." := CustLedgEntry2."Document No.";
+        "Payment Text" := AppLineDetail2."Payment Text";
+        "Allow Application" := FALSE;
+        // gbedv PMT CC -
+        "Posting Applied Amt. (LCY)" := -AppLineDetail2."Amount (LCY)";
+        // gbedv PMT CC +
+        IF OPplusGenJnlBatch."Color Local Application" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Local Application"
+        ELSE
+          Color := OPplusSetup."Color Local Application";
+        "Payment Discount %" := AppLineDetail2."Pmt. Discount %";
+      END;
+      IF GenJnlLineFirst."ID Applied-Entry" = CustLedgEntry2."Entry No." THEN BEGIN
+        "Posting Applied Amount" := -GenJnlLineFirst.Amount;
+        "Posting Payment Discount" := -GenJnlLineFirst."Posting Payment Discount Amt.";
+        "Applies-to Doc. Type" := CustLedgEntry2."Document Type";
+        "Applies-to Doc. No." := CustLedgEntry2."Document No.";
+        "Allow Application" := FALSE;
+        // gbedv PMT CC -
+        "Posting Applied Amt. (LCY)" := -GenJnlLineFirst."Amount (LCY)";
+        // gbedv PMT CC +
+        IF OPplusGenJnlBatch."Color Local Application" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Local Application"
+        ELSE
+          Color := OPplusSetup."Color Local Application";
+        "Payment Discount %" := GenJnlLineFirst."Posting Payment Discount %";
+        IF NOT AppLineDetail2.GET(
+           GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name",
+           GenJnlLineFirst."Line No.",GenJnlLineFirst."ID Applied-Entry")
+        THEN BEGIN
+          AppLineDetail2.INIT;
+          AppLineDetail2."Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+          AppLineDetail2."Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+          AppLineDetail2."Line No." := GenJnlLineFirst."Line No.";
+          AppLineDetail2."ID Applied-Entry" := GenJnlLineFirst."ID Applied-Entry";
+          AppLineDetail2."Account Type" := "Account Type";
+          AppLineDetail2."Account No." := "Account No.";
+          AppLineDetail2."Source Type" := "Source Type";
+          AppLineDetail2."Source No." := "Source No.";
+          AppLineDetail2."Posting Group" := "Posting Group";
+          AppLineDetail2.Amount := -"Posting Applied Amount";
+          AppLineDetail2."Posting Payment Discount" := -"Posting Payment Discount";
+          AppLineDetail2."Pmt. Discount %" := "Payment Discount %";
+          AppLineDetail2."Applies-to Doc. Type" := "Applies-to Doc. Type";
+          AppLineDetail2."Applies-to Doc. No." := "Applies-to Doc. No.";
+          AppLineDetail2."Account Name" := "Account Name";
+          AppLineDetail2."External Document No." := "External Document No.";
+          // gbedv PMT CC -
+          AppLineDetail2."Amount (LCY)" := -"Posting Applied Amt. (LCY)";
+          // gbedv PMT CC +
+          AppLineDetail2.INSERT;
+        END;
+      END;
+
+      INSERT;
+      NextLineNo := NextLineNo + 10000;
+    END;
+
+    PROCEDURE VendGetLedgEntries@5157811();
+    VAR
+      Vend@5157803 : Record 23;
+      VendLedgEntry2@5157804 : Record 25;
+      ApplicationLine2@5157805 : Record 5157803;
+    BEGIN
+      GetGLSetup;
+      SetupOPplus;
+      Vend.GET(GenJnlLineFirst."Account No.");
+
+      IF NextLineNo = 0 THEN BEGIN
+        ApplicationLine2.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+        ApplicationLine2.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+        ApplicationLine2.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+        IF ApplicationLine2.FINDLAST THEN
+          NextLineNo := ApplicationLine2."Line No.";
+      END;
+      NextLineNo += 10000;
+
+      VendLedgEntry2.SETCURRENTKEY("Vendor No.",Open,Positive,"Due Date","Currency Code");
+      VendLedgEntry2.SETRANGE("Vendor No.",Vend."No.");
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF OPplusExtEnabled THEN
+        IF Vend."Association No." <> '' THEN BEGIN
+          VendLedgEntry2.SETCURRENTKEY("Association No.",Open,"Document Date");
+          VendLedgEntry2.SETRANGE("Vendor No.");
+          VendLedgEntry2.SETRANGE("Association No.",Vend."Association No.");
+        END;
+      // gbedv EXT -------------------------------------------------- END
+      VendLedgEntry2.SETRANGE(Open,TRUE);
+      IF OPplusSetup."Consider Payment Date" THEN
+        VendLedgEntry2.SETRANGE("Posting Date",0D,AppDate);
+      IF VendLedgEntry2.FINDSET THEN
+        REPEAT
+          GetVLEntries(VendLedgEntry2);
+        UNTIL VendLedgEntry2.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetVLEntries@5157832(VendLedgEntry2@5157803 : Record 25);
+    VAR
+      Vend@5157804 : Record 23;
+      AppLineDetail2@5157807 : Record 5157804;
+      GenJnlLine2@5157806 : Record 81;
+      GenJnlLine3@5157805 : Record 81;
+      IsApplied2@5157802 : Boolean;
+    BEGIN
+      IsApplied2 := FALSE;
+      INIT;
+      VendLedgEntry2.CALCFIELDS(Amount,"Remaining Amount","Original Amt. (LCY)","Remaining Amt. (LCY)");
+      IF Vend."No." <> VendLedgEntry2."Vendor No." THEN
+        Vend.GET(VendLedgEntry2."Vendor No.");
+      "Source Type" := "Source Type"::Vendor;
+      "Source No." := VendLedgEntry2."Vendor No.";
+      "Posting Group" := VendLedgEntry2."Vendor Posting Group";
+      "Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+      "Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+      "Journal Line No." := GenJnlLineFirst."Line No.";
+      "Bank Document No." := GenJnlLineFirst."Pmt. Import Entry No.";
+      "Line No." := NextLineNo;
+      "Allow Application" := TRUE;
+      "On Hold" := VendLedgEntry2."On Hold";
+      "Document Type" := VendLedgEntry2."Document Type";
+      "Account Type" := "Account Type"::Vendor;
+      "Account No." := VendLedgEntry2."Vendor No.";
+      "External Document No." := VendLedgEntry2."External Document No.";
+      "Document No." := VendLedgEntry2."Document No.";
+      "Posting Date" := VendLedgEntry2."Posting Date";
+      "Document Date" := VendLedgEntry2."Document Date";
+      "Pmt. Discount Date" := VendLedgEntry2."Pmt. Discount Date";
+      "Pmt. Disc. Tolerance Date" := VendLedgEntry2."Pmt. Disc. Tolerance Date";
+      "Max. Payment Tolerance" := VendLedgEntry2."Max. Payment Tolerance";
+      Description := COPYSTR(VendLedgEntry2.Description,1,MAXSTRLEN(Description));
+      "Original Amount" := VendLedgEntry2.Amount;
+      "Orig. Remaining Amount" := VendLedgEntry2."Remaining Amount";
+      "Orig. Remaining Amt. (LCY)" := VendLedgEntry2."Remaining Amt. (LCY)";
+      "Pmt. Discount Possible" := VendLedgEntry2."Remaining Pmt. Disc. Possible";
+      "Currency Code" := VendLedgEntry2."Currency Code";
+      "Shortcut Dimension 1 Code" := VendLedgEntry2."Global Dimension 1 Code";
+      "Shortcut Dimension 2 Code" := VendLedgEntry2."Global Dimension 2 Code";
+      "Due Date" := VendLedgEntry2."Due Date";
+      "Sell-to/Buy-from No." := VendLedgEntry2."Buy-from Vendor No.";
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF OPplusExtEnabled THEN
+        "Association Sort Code" := Vend."Association Sort Code";
+      // gbedv EXT -------------------------------------------------- END
+      // gbedv VAL -------------------------------------------------- BEGIN
+      IF OPplusVALEnabled THEN BEGIN
+        VendLedgEntry2.CALCFIELDS("Entry Comment");
+        "Entry Comment" := VendLedgEntry2."Entry Comment";
+      END;
+      // gbedv VAL -------------------------------------------------- END
+      // gbedv PMT CC -
+      "Original Currency Factor" := VendLedgEntry2."Original Currency Factor";
+      IF GenJnlLineFirst."Currency Code" = '' THEN
+        "Appln. Currency Factor" := 1
+      ELSE BEGIN
+        "Appln. Currency Factor" := GenJnlLineFirst."Currency Factor";
+        IF (OPPLicenseInfo.IsOptionRateFCYFCY = OPplusSetup."Exch. Rate FCY applies FCY"::"Original Factor") THEN
+          IF (BankAcc."Currency Code" <> '') AND ("Currency Code" = BankAcc."Currency Code") THEN
+            "Appln. Currency Factor" := "Original Currency Factor"
+      END;
+      // gbedv PMT CC +
+      "Appln. Remaining Amount" := CalcApplnAmount(VendLedgEntry2."Remaining Amount","Currency Code");
+      "Appln. Remaining Amount" := ROUND("Appln. Remaining Amount",AppRndPrec);
+      // gbedv PMT CC -
+      IF (GenJnlLineFirst."Currency Code" = '') AND (OPPLicenseInfo.IsOptionRateLCYFCY > 0) THEN
+        "Appln. Remaining Amount" := VendLedgEntry2."Remaining Amt. (LCY)";
+      "Appln. Remaining Amt. (LCY)" := VendLedgEntry2."Remaining Amt. (LCY)";
+      // gbedv PMT CC +
+
+      IF (VendLedgEntry2."Remaining Pmt. Disc. Possible" <> VendLedgEntry2."Original Pmt. Disc. Possible") OR
+         (VendLedgEntry2."Pmt. Disc. Rcd.(LCY)" <> 0)
+      THEN
+        "Payment Discount %" := ROUND(VendLedgEntry2."Remaining Pmt. Disc. Possible" * 100 / VendLedgEntry2."Remaining Amount",0.01)
+      ELSE IF VendLedgEntry2."Original Pmt. Discount %" <> 0 THEN
+        "Payment Discount %" := VendLedgEntry2."Original Pmt. Discount %"
+      ELSE IF VendLedgEntry2."Remaining Amount" <> 0 THEN
+        "Payment Discount %" := ROUND(VendLedgEntry2."Remaining Pmt. Disc. Possible" * 100 / VendLedgEntry2."Remaining Amount",0.01)
+      ELSE
+        "Payment Discount %" := 0;
+      "Pmt. Disc. % Original" := "Payment Discount %";
+      "Pmt. Disc. Given (LCY)" := VendLedgEntry2."Pmt. Disc. Rcd.(LCY)";
+      "Original Amt. (LCY)" := VendLedgEntry2."Original Amt. (LCY)";
+      "Sales/Purch. (LCY)" := VendLedgEntry2."Purchase (LCY)";
+      "Payment Discount Allowed" := VendLedgEntry2."Pmt. Discount Date" >= AppDate;
+      "ID Applied-Entry" := VendLedgEntry2."Entry No.";
+      "Absolute Amount" := ABS("Orig. Remaining Amount");
+      "Account Name" := Vend.Name;
+
+      // call publisher event
+      OnGetVLEntry(Rec,VendLedgEntry2,AppDate);
+
+      FillMyExtApplication.FillMyAppLineFromVendLedgEntry(Rec,VendLedgEntry2,Vend);
+      CalcApplied;
+
+      "Original Applies-to ID" := VendLedgEntry2."Applies-to ID";
+      // Ledger Entry already applied through NAV standard from another journal?
+      IF VendLedgEntry2."Applies-to ID" <> '' THEN
+        IsApplied2 := TRUE;
+      // Ledger Entry already applied through OPplus from another journal?
+      IF NOT IsApplied2 THEN BEGIN
+        GenJnlLine2.SETCURRENTKEY("ID Applied-Entry");
+        GenJnlLine2.SETRANGE("ID Applied-Entry","ID Applied-Entry");
+        GenJnlLine2.SETRANGE("Applied Account Type",GenJnlLine2."Applied Account Type"::Vendor);
+        IF GenJnlLine2.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = GenJnlLine2."Journal Template Name") AND
+             (GenJnlLineFirst."Journal Batch Name" = GenJnlLine2."Journal Batch Name") AND
+             (GenJnlLineFirst."Line No." = GenJnlLine2."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+      IF NOT IsApplied2 THEN BEGIN
+        AppLineDetail2.SETCURRENTKEY("ID Applied-Entry");
+        AppLineDetail2.SETRANGE("ID Applied-Entry",VendLedgEntry2."Entry No.");
+        AppLineDetail2.SETRANGE("Account Type",GenJnlLine2."Account Type"::Vendor);
+        IF AppLineDetail2.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = AppLineDetail2."Journal Template Name") AND
+             (GenJnlLineFirst."Journal Batch Name" = AppLineDetail2."Journal Batch Name") AND
+             (GenJnlLineFirst."Line No." = AppLineDetail2."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+      // Ledger Entry already applied through NAV standard from another journal?
+      IF NOT IsApplied2 THEN BEGIN
+        GenJnlLine3.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+        GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::Vendor);
+        GenJnlLine3.SETRANGE("Account No.",VendLedgEntry2."Vendor No.");
+        GenJnlLine3.SETRANGE("Applies-to Doc. Type",VendLedgEntry2."Document Type");
+        GenJnlLine3.SETRANGE("Applies-to Doc. No.",VendLedgEntry2."Document No.");
+        GenJnlLine3.SETRANGE("ID Applied-Entry",0);
+        IF GenJnlLine3.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = GenJnlLine3."Journal Template Name") AND
+             (GenJnlLineFirst."Journal Batch Name" = GenJnlLine3."Journal Batch Name") AND
+             (GenJnlLineFirst."Line No." = GenJnlLine3."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+      IF IsApplied2 THEN
+        IF OPplusGenJnlBatch."Color Applied Entry" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Applied Entry"
+        ELSE
+          Color := OPplusSetup."Color Applied Entry";
+
+      AppLineDetail2.RESET;
+      IF AppLineDetail2.GET(
+         GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name",
+         GenJnlLineFirst."Line No.","ID Applied-Entry")
+      THEN BEGIN
+        "Posting Applied Amount" := -AppLineDetail2.Amount;
+        "Posting Payment Discount" := -AppLineDetail2."Posting Payment Discount";
+        "Applies-to Doc. Type" := VendLedgEntry2."Document Type";
+        "Applies-to Doc. No." := VendLedgEntry2."Document No.";
+        "Payment Text" := AppLineDetail2."Payment Text";
+        "Allow Application" := FALSE;
+        // gbedv PMT CC -
+        "Posting Applied Amt. (LCY)" := -AppLineDetail2."Amount (LCY)";
+        // gbedv PMT CC +
+        IF OPplusGenJnlBatch."Color Local Application" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Local Application"
+        ELSE
+          Color := OPplusSetup."Color Local Application";
+        "Payment Discount %" := AppLineDetail2."Pmt. Discount %";
+      END;
+
+      IF GenJnlLineFirst."ID Applied-Entry" = VendLedgEntry2."Entry No." THEN BEGIN
+        "Posting Applied Amount" := -GenJnlLineFirst.Amount;
+        "Posting Payment Discount" := -GenJnlLineFirst."Posting Payment Discount Amt.";
+        "Applies-to Doc. Type" := VendLedgEntry2."Document Type";
+        "Applies-to Doc. No." := VendLedgEntry2."Document No.";
+        // gbedv PMT CC -
+        "Posting Applied Amt. (LCY)" := -GenJnlLineFirst."Amount (LCY)";
+        // gbedv PMT CC +
+        "Allow Application" := FALSE;
+        IF OPplusGenJnlBatch."Color Local Application" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Local Application"
+        ELSE
+          Color := OPplusSetup."Color Local Application";
+        "Payment Discount %" := GenJnlLineFirst."Posting Payment Discount %";
+        IF NOT AppLineDetail2.GET(
+           GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name",
+           GenJnlLineFirst."Line No.",GenJnlLineFirst."ID Applied-Entry")
+        THEN BEGIN
+          AppLineDetail2.INIT;
+          AppLineDetail2."Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+          AppLineDetail2."Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+          AppLineDetail2."Line No." := GenJnlLineFirst."Line No.";
+          AppLineDetail2."ID Applied-Entry" := GenJnlLineFirst."ID Applied-Entry";
+          AppLineDetail2."Account Type" := "Account Type";
+          AppLineDetail2."Account No." := "Account No.";
+          AppLineDetail2."Source Type" := "Source Type";
+          AppLineDetail2."Source No." := "Source No.";
+          AppLineDetail2."Posting Group" := "Posting Group";
+          AppLineDetail2.Amount := -"Posting Applied Amount";
+          // gbedv PMT CC -
+          AppLineDetail2."Amount (LCY)" := -"Posting Applied Amt. (LCY)";
+          // gbedv PMT CC +
+          AppLineDetail2."Posting Payment Discount" := -"Posting Payment Discount";
+          AppLineDetail2."Pmt. Discount %" := "Payment Discount %";
+          AppLineDetail2."Applies-to Doc. Type" := "Applies-to Doc. Type";
+          AppLineDetail2."Applies-to Doc. No." := "Applies-to Doc. No.";
+          AppLineDetail2."Account Name" := "Account Name";
+          AppLineDetail2."External Document No." := "External Document No.";
+          AppLineDetail2.INSERT;
+        END;
+      END;
+
+      INSERT;
+      NextLineNo := NextLineNo + 10000;
+    END;
+
+    PROCEDURE CalcApplied@5157815();
+    VAR
+      GenJnlLine2@5157803 : Record 81;
+      AppLineDetail2@5157804 : Record 5157804;
+      AppLineDetail3@5157807 : Record 5157804;
+      AppAmt@5157808 : Decimal;
+      IsApplied@5157805 : Boolean;
+    BEGIN
+      IsApplied := FALSE;
+
+      GenJnlLine2.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+      GenJnlLine2.SETRANGE("Account Type","Account Type");
+      GenJnlLine2.SETRANGE("Account No.","Account No.");
+      GenJnlLine2.SETRANGE("Applies-to Doc. Type","Document Type");
+      GenJnlLine2.SETRANGE("Applies-to Doc. No.","Document No.");
+      IF "ID Applied-Entry" <> 0 THEN
+        GenJnlLine2.SETRANGE("ID Applied-Entry","ID Applied-Entry");
+      AppLineDetail2.SETCURRENTKEY("ID Applied-Entry");
+      AppLineDetail2.SETRANGE("ID Applied-Entry","ID Applied-Entry");
+      AppLineDetail2.SETRANGE("Account Type","Account Type");
+      IF "Document No." <> '' THEN
+        IF GenJnlLine2.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF (GenJnlLine2."Journal Template Name" <> "Journal Template Name") OR
+               (GenJnlLine2."Journal Batch Name" <> "Journal Batch Name") OR
+               (GenJnlLine2."Line No." <> "Journal Line No.")
+            THEN
+              IsApplied := TRUE;
+          UNTIL (GenJnlLine2.NEXT = 0) OR IsApplied;
+
+      IF "ID Applied-Entry" <> 0 THEN
+        IF NOT IsApplied THEN
+          IF AppLineDetail2.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF (AppLineDetail2."Journal Template Name" <> "Journal Template Name") OR
+                 (AppLineDetail2."Journal Batch Name" <> "Journal Batch Name") OR
+                 (AppLineDetail2."Line No." <> "Journal Line No.")
+              THEN
+                IsApplied := TRUE;
+            UNTIL (AppLineDetail2.NEXT = 0) OR IsApplied;
+
+      // cumulate all entries
+      IF IsApplied THEN BEGIN
+
+        // first all applications in journal lines
+        IF "Document No." <> '' THEN
+          IF GenJnlLine2.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              // do not cumulate application line details twice
+              AppLineDetail3.SETRANGE("Journal Template Name",GenJnlLine2."Journal Template Name");
+              AppLineDetail3.SETRANGE("Journal Batch Name",GenJnlLine2."Journal Batch Name");
+              AppLineDetail3.SETRANGE("Line No.",GenJnlLine2."Line No.");
+              IF AppLineDetail3.ISEMPTY THEN BEGIN
+                IF GenJnlLine2."Currency Code" <> AppCurrCode THEN
+                  AppAmt := CurrExchRate.ExchangeAmtFCYToFCY
+                    (GenJnlLine2."Posting Date",
+                    GenJnlLine2."Currency Code",
+                    AppCurrCode,
+                    (GenJnlLine2.Amount + GenJnlLine2."Posting Payment Discount Amt."))
+                ELSE
+                  AppAmt := GenJnlLine2.Amount + GenJnlLine2."Posting Payment Discount Amt.";
+                IF (GenJnlLine2."Journal Template Name" = "Journal Template Name") AND
+                   (GenJnlLine2."Journal Batch Name" = "Journal Batch Name") AND
+                   (GenJnlLine2."Line No." = "Journal Line No.")
+                THEN
+                  AppAmt := 0;
+
+                "Application Amt. 2" += AppAmt;
+                IF GenJnlLine2."Applied Account No." = GenJnlLine2."Account No." THEN
+                  "Appln. Remaining Amount" += AppAmt
+                ELSE
+                  "Appln. Remaining Amount" -= AppAmt;
+              END;
+            UNTIL GenJnlLine2.NEXT = 0;
+
+        // all applications in Application Line Details
+        IF "ID Applied-Entry" <> 0 THEN
+          IF AppLineDetail2.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF GenJnlLine2.GET(
+                 AppLineDetail2."Journal Template Name",
+                 AppLineDetail2."Journal Batch Name",
+                 AppLineDetail2."Line No.")
+              THEN BEGIN
+                IF GenJnlLine2."Currency Code" <> AppCurrCode THEN
+                  AppAmt := CurrExchRate.ExchangeAmtFCYToFCY
+                    (GenJnlLine2."Posting Date",
+                    GenJnlLine2."Currency Code",
+                    AppCurrCode,
+                    (AppLineDetail2.Amount + AppLineDetail2."Posting Payment Discount"))
+                ELSE
+                  AppAmt := AppLineDetail2.Amount + AppLineDetail2."Posting Payment Discount";
+                IF (GenJnlLine2."Journal Template Name" = "Journal Template Name") AND
+                   (GenJnlLine2."Journal Batch Name" = "Journal Batch Name") AND
+                   (GenJnlLine2."Line No." = "Journal Line No.")
+                THEN
+                  AppAmt := 0;
+
+                "Application Amt. 2" += AppAmt;
+                "Appln. Remaining Amount" += AppAmt;
+              END;
+            UNTIL AppLineDetail2.NEXT = 0;
+
+      END;
+    END;
+
+    PROCEDURE DelAppLine@5157807();
+    VAR
+      AppLine2@5157802 : Record 5157803;
+    BEGIN
+      AppLine2.RESET;
+      AppLine2.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.");
+      AppLine2.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+      AppLine2.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+      AppLine2.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+      IF NOT AppLine2.ISEMPTY THEN
+        AppLine2.DELETEALL;
+    END;
+
+    PROCEDURE GetCurrencyCode@5157802() : Code[10];
+    BEGIN
+      EXIT(AppCurrCode);
+    END;
+
+    PROCEDURE SetActData@5157804(NewGenJnlLine@5157802 : Record 81;NewRealPercent@5157804 : Decimal;NewUserInput@5157803 : Boolean;NewCheckDate@5157805 : Boolean;NewKeepDifference@5157806 : Boolean;NewAppDate@5157807 : Date;NewCurrCode@5157808 : Code[10];NewRndPrec@5157809 : Decimal);
+    VAR
+      PmtImportLine@5157810 : Record 5157809;
+      GenJnlLineBank@5157811 : Record 81;
+    BEGIN
+      GenJnlLineFirst := NewGenJnlLine;
+      RealPercent := NewRealPercent;
+      UserInput := NewUserInput;
+      CheckDate := NewCheckDate;
+      KeepDifference := NewKeepDifference;
+      AppDate := NewAppDate;
+      AppCurrCode := NewCurrCode;
+      AppRndPrec := NewRndPrec;
+      OPplusGenJnlBatch.GET(GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name");
+
+      // gbedv PMT CC -
+      CLEAR(BankAcc);
+
+      IF OPPLicenseInfo.IsOptionRateFCYFCY > 0 THEN BEGIN
+        IF GenJnlLineFirst."Pmt. Import Entry No." <> 0 THEN BEGIN
+          IF PmtImportLine.GET(GenJnlLineFirst."Pmt. Import Entry No.") THEN
+            IF PmtImportLine."Import in Acc. Type" = PmtImportLine."Import in Acc. Type"::"Bank Account" THEN
+              IF NOT BankAcc.GET(PmtImportLine."Import in Acc. No.") THEN
+                CLEAR(BankAcc);
+        END;
+        IF BankAcc."No." = '' THEN
+          IF GenJnlLineFirst."Account Type" = GenJnlLineFirst."Account Type"::"Bank Account" THEN BEGIN
+            IF BankAcc.GET(GenJnlLineFirst."Account No.") THEN;
+          END ELSE
+            IF GenJnlLineFirst."Bal. Account Type" = GenJnlLineFirst."Bal. Account Type"::"Bank Account" THEN BEGIN
+              IF BankAcc.GET(GenJnlLineFirst."Bal. Account No.") THEN;
+            END;
+        IF BankAcc."No." = '' THEN BEGIN
+          GenJnlLineBank.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+          GenJnlLineBank.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+          GenJnlLineBank.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+          GenJnlLineBank.SETRANGE("Posting Date",GenJnlLineFirst."Posting Date");
+          GenJnlLineBank.SETRANGE("Document No.",GenJnlLineFirst."Document No.");
+          GenJnlLineBank.SETRANGE("Account Type",GenJnlLineBank."Account Type"::"Bank Account");
+          IF GenJnlLineBank.FINDFIRST THEN
+            IF BankAcc.GET(GenJnlLineBank."Account No.") THEN;
+        END;
+      END;
+      // gbedv PMT CC +
+    END;
+
+    PROCEDURE EntryComment@5157803();
+    VAR
+      CustLedgEntry2@5157802 : Record 21;
+      VendLedgEntry2@5157803 : Record 25;
+      GLEntry2@5157804 : Record 17;
+    BEGIN
+      // gbedv VAL -------------------------------------------------- BEGIN
+      IF "ID Applied-Entry" <> 0 THEN
+        IF "Account Type" = "Account Type"::Customer THEN BEGIN
+          CustLedgEntry2.RESET;
+          CustLedgEntry2.GET("ID Applied-Entry");
+          CustLedgEntry2.SETRANGE("Entry No.","ID Applied-Entry");
+          PAGE.RUNMODAL(PAGE::"Customer Entry Card",CustLedgEntry2);
+          CustLedgEntry2.CALCFIELDS("Entry Comment");
+          "Entry Comment" := CustLedgEntry2."Entry Comment";
+          MODIFY;
+          CustLedgEntry2.RESET;
+        END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+          VendLedgEntry2.RESET;
+          VendLedgEntry2.GET("ID Applied-Entry");
+          VendLedgEntry2.SETRANGE("Entry No.","ID Applied-Entry");
+          PAGE.RUNMODAL(PAGE::"Vendor Entry Card",VendLedgEntry2);
+          VendLedgEntry2.CALCFIELDS("Entry Comment");
+          "Entry Comment" := VendLedgEntry2."Entry Comment";
+          MODIFY;
+          VendLedgEntry2.RESET;
+        END ELSE IF "Account Type" = "Account Type"::"G/L Account" THEN BEGIN
+          GLEntry2.RESET;
+          GLEntry2.GET("ID Applied-Entry");
+          GLEntry2.SETRANGE("Entry No.","ID Applied-Entry");
+          PAGE.RUNMODAL(PAGE::"G/L Entry Card",GLEntry2);
+          GLEntry2.CALCFIELDS("Entry Comment");
+          "Entry Comment" := GLEntry2."Entry Comment";
+          MODIFY;
+          GLEntry2.RESET;
+        END;
+      // gbedv VAL -------------------------------------------------- END
+    END;
+
+    PROCEDURE CustGetCVSettling@5157808(VAR EnableCVSettling2@5157807 : Boolean);
+    VAR
+      Cust@5157810 : Record 18;
+      CustVendLink2@5157808 : Record 5157815;
+      Cust2@5157806 : Record 18;
+      Vend2@5157805 : Record 23;
+      VendTemp@5157804 : TEMPORARY Record 5157999;
+      VendTemp2@5157803 : TEMPORARY Record 5157999;
+      VendLedgEntry2@5157809 : Record 25;
+    BEGIN
+      // gbedv EXT -------------------------------------------------- BEGIN
+      GetGLSetup;
+      Cust.GET(GenJnlLineFirst."Account No.");
+      EnableCVSettling2 := FALSE;
+
+      SetupOPplus;
+      IF (Cust."Association No." <> '') AND OPplusSetup."Search Cust./Vend. over Assoc." THEN BEGIN
+        VendLedgEntry2.SETCURRENTKEY("Association No.",Open,"Document Date");
+        VendLedgEntry2.SETRANGE("Vendor No.");
+        VendLedgEntry2.SETRANGE("Association No.",Cust."Association No.");
+        IF OPplusSetup."Consider Payment Date" THEN
+          VendLedgEntry2.SETRANGE("Posting Date",0D,AppDate);
+        VendLedgEntry2.SETRANGE(Open,TRUE);
+        IF VendLedgEntry2.FINDSET THEN
+          REPEAT
+            GetVLEntries(VendLedgEntry2);
+          UNTIL VendLedgEntry2.NEXT = 0;
+      END ELSE BEGIN
+        CustVendLink2.SETCURRENTKEY("Customer No.","Vendor No.");
+        CustVendLink2.SETRANGE("Customer No.",GenJnlLineFirst."Account No.");
+        CustVendLink2.SETFILTER("Vendor No.",'<>%1','');
+        IF CustVendLink2.FINDSET THEN
+          REPEAT
+            IF Vend2.GET(CustVendLink2."Vendor No.") THEN
+              IF NOT VendTemp.GET(Vend2."No.") THEN BEGIN
+                VendTemp.INIT;
+                VendTemp."No." := Vend2."No.";
+                VendTemp.Code1 := Vend2."Association No.";
+                VendTemp.INSERT;
+              END;
+          UNTIL CustVendLink2.NEXT = 0;
+
+      // possibly add vendors from customer association
+        IF Cust."Association No." <> '' THEN BEGIN
+          Cust2.SETCURRENTKEY("Association No.");
+          Cust2.SETRANGE("Association No.",Cust."Association No.");
+          Cust2.SETFILTER("No.",'<>%1',Cust."No.");
+          IF Cust2.FINDSET THEN
+            REPEAT
+              CustVendLink2.SETRANGE("Customer No.",Cust2."No.");
+              IF CustVendLink2.FINDSET THEN
+                REPEAT
+                  IF NOT VendTemp.GET(CustVendLink2."Vendor No.") THEN
+                    IF Vend2.GET(CustVendLink2."Vendor No.") THEN BEGIN
+                      VendTemp.INIT;
+                      VendTemp."No." := Vend2."No.";
+                      VendTemp.Code1 := Vend2."Association No.";
+                      VendTemp.INSERT;
+                    END;
+                UNTIL CustVendLink2.NEXT = 0;
+            UNTIL Cust2.NEXT = 0;
+        END;
+
+      // possibly add associated vendors
+        Vend2.RESET;
+        Vend2.SETCURRENTKEY("Association No.");
+        IF VendTemp.FINDSET THEN
+          REPEAT
+            IF VendTemp.Code1 <> '' THEN BEGIN
+               Vend2.SETRANGE("Association No.",VendTemp.Code1);
+              Vend2.SETFILTER("No.",'<>%1',VendTemp."No.");
+              IF Vend2.FINDSET(FALSE,FALSE) THEN
+                REPEAT
+                  IF NOT VendTemp2.GET(Vend2."No.") THEN BEGIN
+                    VendTemp2.INIT;
+                    VendTemp2."No." := Vend2."No.";
+                    VendTemp2.Code1 := Vend2."Association No.";
+                    VendTemp2.INSERT;
+                  END;
+                UNTIL Vend2.NEXT = 0;
+            END;
+          UNTIL VendTemp.NEXT = 0;
+
+        IF VendTemp2.FINDSET THEN
+          REPEAT
+            IF NOT VendTemp.GET(VendTemp2."No.") THEN BEGIN
+              VendTemp.INIT;
+              VendTemp := VendTemp2;
+              VendTemp.INSERT;
+            END;
+          UNTIL VendTemp2.NEXT = 0;
+
+        IF VendTemp.FINDSET THEN BEGIN
+          VendLedgEntry2.SETCURRENTKEY("Vendor No.",Open,Positive,"Due Date","Currency Code");
+          REPEAT
+            VendLedgEntry2.SETRANGE("Vendor No.",VendTemp."No.");
+            VendLedgEntry2.SETRANGE(Open,TRUE);
+            IF OPplusSetup."Consider Payment Date" THEN
+              VendLedgEntry2.SETRANGE("Posting Date",0D,AppDate);
+            IF VendLedgEntry2.FINDSET THEN BEGIN
+              REPEAT
+                EnableCVSettling2 := TRUE;
+                GetVLEntries(VendLedgEntry2);
+              UNTIL VendLedgEntry2.NEXT = 0;
+              IF OPplusSetup."Consider Payment Date" THEN
+                VendLedgEntry2.SETRANGE("Posting Date");
+            END;
+          UNTIL VendTemp.NEXT = 0;
+        END;
+      END;
+      // gbedv EXT -------------------------------------------------- END
+    END;
+
+    PROCEDURE VendGetCVSettling@5157809(VAR EnableCVSettling2@5157803 : Boolean);
+    VAR
+      Vend@5157810 : Record 23;
+      CustVendLink2@5157809 : Record 5157815;
+      Cust2@5157808 : Record 18;
+      Vend2@5157807 : Record 23;
+      CustTemp@5157806 : TEMPORARY Record 5157999;
+      CustTemp2@5157805 : TEMPORARY Record 5157999;
+      CustLedgEntry2@5157804 : Record 21;
+    BEGIN
+      // gbedv EXT -------------------------------------------------- BEGIN
+      GetGLSetup;
+      Vend.GET(GenJnlLineFirst."Account No.");
+      EnableCVSettling2 := FALSE;
+
+      SetupOPplus;
+      IF (Vend."Association No." <> '') AND OPplusSetup."Search Cust./Vend. over Assoc." THEN BEGIN
+        CustLedgEntry2.SETCURRENTKEY("Association No.",Open,"Document Date");
+        CustLedgEntry2.SETRANGE("Customer No.");
+        CustLedgEntry2.SETRANGE("Association No.",Vend."Association No.");
+        IF OPplusSetup."Consider Payment Date" THEN
+          CustLedgEntry2.SETRANGE("Posting Date",0D,AppDate);
+        CustLedgEntry2.SETRANGE(Open,TRUE);
+        IF CustLedgEntry2.FINDSET THEN
+          REPEAT
+            GetCLEntries(CustLedgEntry2);
+          UNTIL CustLedgEntry2.NEXT = 0;
+      END ELSE BEGIN
+        CustVendLink2.RESET;
+        CustVendLink2.SETCURRENTKEY("Vendor No.","Customer No.");
+        CustVendLink2.SETRANGE("Vendor No.",GenJnlLineFirst."Account No.");
+        CustVendLink2.SETFILTER("Customer No.",'<>%1','');
+        IF CustVendLink2.FINDSET THEN
+          REPEAT
+            IF Cust2.GET(CustVendLink2."Customer No.") THEN BEGIN
+              IF NOT CustTemp.GET(Cust2."No.") THEN BEGIN
+                CustTemp.INIT;
+                CustTemp."No." := Cust2."No.";
+                CustTemp.Code1 := Cust2."Association No.";
+                CustTemp.INSERT;
+              END;
+            END;
+          UNTIL CustVendLink2.NEXT = 0;
+
+      // possibly add customers from vendor association
+        IF Vend."Association No." <> '' THEN BEGIN
+          Vend2.SETCURRENTKEY("Association No.");
+          Vend2.SETRANGE("Association No.",Vend."Association No.");
+          Vend2.SETFILTER("No.",'<>%1',Vend."No.");
+          IF Vend2.FINDSET THEN
+            REPEAT
+              CustVendLink2.SETRANGE("Vendor No.",Vend2."No.");
+              IF CustVendLink2.FINDSET THEN
+                REPEAT
+                  IF NOT CustTemp.GET(CustVendLink2."Customer No.") THEN BEGIN
+                    IF Cust2.GET(CustVendLink2."Customer No.") THEN BEGIN
+                      CustTemp.INIT;
+                      CustTemp."No." := Cust2."No.";
+                      CustTemp.Code1 := Cust2."Association No.";
+                      CustTemp.INSERT;
+                    END;
+                  END;
+                UNTIL CustVendLink2.NEXT = 0;
+            UNTIL Vend2.NEXT = 0;
+        END;
+
+      // possibly add associated vendors
+        Cust2.RESET;
+        Cust2.SETCURRENTKEY("Association No.");
+        IF CustTemp.FINDSET THEN
+          REPEAT
+            IF CustTemp.Code1 <> '' THEN BEGIN
+               Cust2.SETRANGE("Association No.",CustTemp.Code1);
+              Cust2.SETFILTER("No.",'<>%1',CustTemp."No.");
+              IF Cust2.FINDSET THEN
+                REPEAT
+                  IF NOT CustTemp2.GET(Cust2."No.") THEN BEGIN
+                    CustTemp2.INIT;
+                    CustTemp2."No." := Cust2."No.";
+                    CustTemp2.Code1 := Cust2."Association No.";
+                    CustTemp2.INSERT;
+                  END;
+                UNTIL Cust2.NEXT = 0;
+            END;
+          UNTIL CustTemp.NEXT = 0;
+
+        IF CustTemp2.FINDSET THEN
+          REPEAT
+            IF NOT CustTemp.GET(CustTemp2."No.") THEN BEGIN
+              CustTemp.INIT;
+              CustTemp := CustTemp2;
+              CustTemp.INSERT;
+            END;
+          UNTIL CustTemp2.NEXT = 0;
+
+        IF CustTemp.FINDSET THEN BEGIN
+          CustLedgEntry2.SETCURRENTKEY("Customer No.",Open,Positive,"Due Date","Currency Code");
+          REPEAT
+            CustLedgEntry2.SETRANGE("Customer No.",CustTemp."No.");
+            CustLedgEntry2.SETRANGE(Open,TRUE);
+            IF OPplusSetup."Consider Payment Date" THEN
+              CustLedgEntry2.SETRANGE("Posting Date",0D,AppDate);
+            IF CustLedgEntry2.FINDSET THEN BEGIN
+              REPEAT
+                EnableCVSettling2 := TRUE;
+                GetCLEntries(CustLedgEntry2);
+              UNTIL CustLedgEntry2.NEXT = 0;
+              IF OPplusSetup."Consider Payment Date" THEN
+                CustLedgEntry2.SETRANGE("Posting Date");
+            END;
+          UNTIL CustTemp.NEXT = 0;
+        END;
+      END;
+      // gbedv EXT -------------------------------------------------- END
+    END;
+
+    PROCEDURE GLAccGetLedgEntries@5157812();
+    VAR
+      GLAcc@5157803 : Record 15;
+      GLEntry2@5157804 : Record 17;
+      ApplicationLine2@5157802 : Record 5157803;
+    BEGIN
+      // gbedv GLOE ------------------------------------------------- BEGIN
+      GetGLSetup;
+      SetupOPplus;
+      IF NOT OPplusGLOEEnabled THEN
+        EXIT;
+      GLAcc.GET(GenJnlLineFirst."Applied Account No.");
+      IF NextLineNo = 0 THEN BEGIN
+        ApplicationLine2.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+        ApplicationLine2.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+        ApplicationLine2.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+        IF ApplicationLine2.FINDLAST THEN
+          NextLineNo := ApplicationLine2."Line No.";
+      END;
+      NextLineNo += 10000;
+
+      GLEntry2.SETCURRENTKEY("G/L Account No.",Open,"Posting Date");
+      GLEntry2.SETRANGE(Open,TRUE);
+      IF OPplusSetup."Consider Payment Date" THEN
+        GLEntry2.SETRANGE("Posting Date",0D,AppDate);
+      GLEntry2.SETRANGE("G/L Account No.",GLAcc."No.");
+      IF GenJnlLineFirst."Applied Account Type" = GenJnlLineFirst."Applied Account Type"::"Bank Account" THEN
+        IF GenJnlLineFirst."Applied by" = GenJnlLineFirst."Applied by"::Account THEN
+          GLEntry2.SETRANGE("Source No.",GenJnlLineFirst."Account No.")
+        ELSE
+          GLEntry2.SETRANGE("Source No.",GenJnlLineFirst."Bal. Account No.");
+      IF GLEntry2.FINDSET THEN
+        REPEAT
+          GetGLEntries(GLEntry2);
+        UNTIL GLEntry2.NEXT = 0;
+      // gbedv GLOE ------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE GetGLEntries@5157805(GLEntry2@5157803 : Record 17);
+    VAR
+      GLAcc@5157804 : Record 15;
+      AppLineDetail2@5157807 : Record 5157804;
+      GenJnlLine2@5157806 : Record 81;
+      GenJnlLine3@5157805 : Record 81;
+      IsApplied2@5157802 : Boolean;
+    BEGIN
+      // gbedv GLOE ------------------------------------------------- BEGIN
+      IsApplied2 := FALSE;
+      INIT;
+      GLEntry2.CALCFIELDS("Remaining Amount");
+      IF GLAcc."No." <> GLEntry2."G/L Account No." THEN
+        GLAcc.GET(GLEntry2."G/L Account No.");
+      "Source Type" := "Source Type"::" ";
+      "Source No." := GLEntry2."G/L Account No.";
+      "Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+      "Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+      "Journal Line No." := GenJnlLineFirst."Line No.";
+      "Bank Document No." := GenJnlLineFirst."Pmt. Import Entry No.";
+      "Line No." := NextLineNo;
+      "Allow Application" := TRUE;
+      "Document Type" := GLEntry2."Document Type";
+      "Account Type" := "Account Type"::"G/L Account";
+      "Account No." := GLEntry2."G/L Account No.";
+      "External Document No." := GLEntry2."External Document No.";
+      "Document No." := GLEntry2."Document No.";
+      "Posting Date" := GLEntry2."Posting Date";
+      "Document Date" := GLEntry2."Document Date";
+      Description := COPYSTR(GLEntry2.Description,1,MAXSTRLEN(Description));
+      "Original Amount" := GLEntry2.Amount;
+      "Orig. Remaining Amount" := GLEntry2."Remaining Amount";
+      "Orig. Remaining Amt. (LCY)" := GLEntry2."Remaining Amount";
+      "Appln. Remaining Amount" := GLEntry2."Remaining Amount";
+
+      // gb PMT CC -
+      "Original Amt. (LCY)" := GLEntry2.Amount;
+      "Appln. Currency Factor" := 1;
+      "Orig. Currency Code" := GLEntry2."Orig. Currency Code";
+      "Original Amount (FCY)" := GLEntry2."Original Amount (FCY)";
+      IF (GenJnlLineFirst."Currency Code" <> '') AND (OPPLicenseInfo.IsOptionTransitGainLoss > 0)
+      THEN BEGIN
+        "Currency Code" := GLEntry2."Orig. Currency Code";
+        "Original Amount" := GLEntry2."Original Amount (FCY)";
+        IF GLEntry2."Orig. Currency Code" <> '' THEN BEGIN
+          IF GLEntry2.Amount = GLEntry2."Remaining Amount" THEN
+            "Orig. Remaining Amount" := GLEntry2."Original Amount (FCY)"
+          ELSE
+            "Orig. Remaining Amount" := ROUND(GLEntry2."Remaining Amount" /
+              GLEntry2.Amount * GLEntry2."Original Amount (FCY)");
+        END ELSE
+          "Orig. Remaining Amount" := GLEntry2."Remaining Amount";
+
+        "Appln. Remaining Amt. (LCY)" := GLEntry2."Remaining Amount";
+        "Original Currency Factor" := GLEntry2."Original Amount (FCY)" / GLEntry2.Amount;
+        IF OPPLicenseInfo.IsOptionTransitGainLoss = OPplusSetup."Calc Gain/Loss on G/L Account"::No THEN
+          "Appln. Currency Factor" := GLEntry2."Original Amount (FCY)" / GLEntry2.Amount
+        ELSE
+          "Appln. Currency Factor" := GenJnlLineFirst."Currency Factor";
+        IF "Appln. Currency Factor" = 0 THEN
+          "Appln. Currency Factor" := 1;
+
+        "Appln. Remaining Amount" := CalcApplnAmount("Orig. Remaining Amount","Currency Code");
+        "Appln. Remaining Amount" := ROUND("Appln. Remaining Amount",AppRndPrec);
+      END;
+      // gb PMT CC +
+      "Shortcut Dimension 1 Code" := GLEntry2."Global Dimension 1 Code";
+      "Shortcut Dimension 2 Code" := GLEntry2."Global Dimension 2 Code";
+      // gbedv VAL -------------------------------------------------- BEGIN
+      IF OPplusVALEnabled THEN BEGIN
+        GLEntry2.CALCFIELDS("Entry Comment");
+        "Entry Comment" := GLEntry2."Entry Comment";
+      END;
+      // gbedv VAL -------------------------------------------------- END
+
+      "Payment Discount Allowed" := FALSE;
+      "ID Applied-Entry" := GLEntry2."Entry No.";
+      "Absolute Amount" := ABS("Orig. Remaining Amount");
+      "Account Name" := GLAcc.Name;
+      FillMyExtApplication.FillMyAppLineFromGLEntry(Rec,GLEntry2,GLAcc);
+      CalcApplied;
+
+      // Ledger Entry already applied through NAV standard from another journal?
+      IF GLEntry2."Applies-to ID" <> '' THEN
+        IsApplied2 := TRUE;
+      // Ledger Entry already applied through OPplus from another journal?
+      GenJnlLine2.SETCURRENTKEY("ID Applied-Entry");
+      GenJnlLine2.SETRANGE("ID Applied-Entry","ID Applied-Entry");
+      GenJnlLine2.SETRANGE("Applied Account Type",GenJnlLine2."Applied Account Type"::"G/L Account");
+      IF GenJnlLine2.FINDFIRST THEN
+        IF NOT
+           ((GenJnlLineFirst."Journal Template Name" = GenJnlLine2."Journal Template Name") AND
+            (GenJnlLineFirst."Journal Batch Name" = GenJnlLine2."Journal Batch Name") AND
+            (GenJnlLineFirst."Line No." = GenJnlLine2."Line No."))
+        THEN
+          IsApplied2 := TRUE;
+
+      IF NOT IsApplied2 THEN BEGIN
+        AppLineDetail2.SETCURRENTKEY("ID Applied-Entry");
+        AppLineDetail2.SETRANGE("ID Applied-Entry",GLEntry2."Entry No.");
+        AppLineDetail2.SETRANGE("Account Type",GenJnlLine2."Account Type"::"G/L Account");
+        IF AppLineDetail2.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = AppLineDetail2."Journal Template Name") AND
+              (GenJnlLineFirst."Journal Batch Name" = AppLineDetail2."Journal Batch Name") AND
+              (GenJnlLineFirst."Line No." = AppLineDetail2."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+      // Ledger Entry already applied through NAV standard from another journal?
+      IF NOT IsApplied2 THEN BEGIN
+        GenJnlLine3.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+        GenJnlLine3.SETRANGE("Account Type",GenJnlLine3."Account Type"::"G/L Account");
+        GenJnlLine3.SETRANGE("Account No.",GLEntry2."G/L Account No.");
+        GenJnlLine3.SETRANGE("Applies-to Doc. Type",GLEntry2."Document Type");
+        GenJnlLine3.SETRANGE("Applies-to Doc. No.",GLEntry2."Document No.");
+        GenJnlLine3.SETRANGE("ID Applied-Entry",0);
+        IF GenJnlLine3.FINDFIRST THEN
+          IF NOT
+             ((GenJnlLineFirst."Journal Template Name" = GenJnlLine3."Journal Template Name") AND
+              (GenJnlLineFirst."Journal Batch Name" = GenJnlLine3."Journal Batch Name") AND
+              (GenJnlLineFirst."Line No." = GenJnlLine3."Line No."))
+          THEN
+            IsApplied2 := TRUE;
+      END;
+      IF IsApplied2 THEN
+        IF OPplusGenJnlBatch."Color Applied Entry" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Applied Entry"
+        ELSE
+          Color := OPplusSetup."Color Applied Entry";
+
+      AppLineDetail2.RESET;
+      IF AppLineDetail2.GET(
+           GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name",
+           GenJnlLineFirst."Line No.","ID Applied-Entry")
+      THEN BEGIN
+        "Posting Applied Amount" := -AppLineDetail2.Amount;
+        "Applies-to Doc. Type" := GLEntry2."Document Type";
+        "Applies-to Doc. No." := GLEntry2."Document No.";
+        "Payment Text" := AppLineDetail2."Payment Text";
+        // gbedv PMT CC -
+        "Posting Applied Amt. (LCY)" := -AppLineDetail2."Amount (LCY)";
+        // gbedv PMT CC +
+        "Allow Application" := FALSE;
+        IF OPplusGenJnlBatch."Color Local Application" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Local Application"
+        ELSE
+          Color := OPplusSetup."Color Local Application";
+      END;
+
+      IF GenJnlLineFirst."ID Applied-Entry" = GLEntry2."Entry No." THEN BEGIN
+        IF (GenJnlLineFirst."Currency Code" <> '') AND (OPPLicenseInfo.IsOptionTransitGainLoss > 0)
+        THEN
+          "Posting Applied Amount" := -GenJnlLineFirst.Amount
+        ELSE
+          "Posting Applied Amount" := -GenJnlLineFirst."Amount (LCY)";
+        "Applies-to Doc. Type" := GLEntry2."Document Type";
+        "Applies-to Doc. No." := GLEntry2."Document No.";
+        "Allow Application" := FALSE;
+        // gbedv PMT CC -
+        "Posting Applied Amt. (LCY)" := -GenJnlLineFirst."Amount (LCY)";
+        // gbedv PMT CC +
+        IF OPplusGenJnlBatch."Color Local Application" <> 0 THEN
+          Color := OPplusGenJnlBatch."Color Local Application"
+        ELSE
+          Color := OPplusSetup."Color Local Application";
+        IF NOT AppLineDetail2.GET(
+             GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name",
+             GenJnlLineFirst."Line No.",GenJnlLineFirst."ID Applied-Entry")
+        THEN BEGIN
+          AppLineDetail2.INIT;
+          AppLineDetail2."Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+          AppLineDetail2."Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+          AppLineDetail2."Line No." := GenJnlLineFirst."Line No.";
+          AppLineDetail2."ID Applied-Entry" := GenJnlLineFirst."ID Applied-Entry";
+          AppLineDetail2."Account Type" := "Account Type";
+          AppLineDetail2."Account No." := "Account No.";
+          AppLineDetail2."Source Type" := "Source Type";
+          AppLineDetail2."Source No." := "Source No.";
+          AppLineDetail2."Posting Group" := "Posting Group";
+          AppLineDetail2.Amount := -"Posting Applied Amount";
+          // gbedv PMT CC -
+          AppLineDetail2."Amount (LCY)" := -"Posting Applied Amt. (LCY)";
+          AppLineDetail2."Remaining Amount (LCY)" := ROUND("Posting Applied Amount" /
+            "Orig. Remaining Amount" * "Appln. Remaining Amt. (LCY)");
+          // gbedv PMT CC +
+          AppLineDetail2."Applies-to Doc. Type" := "Applies-to Doc. Type";
+          AppLineDetail2."Applies-to Doc. No." := "Applies-to Doc. No.";
+          AppLineDetail2."Account Name" := "Account Name";
+          AppLineDetail2."External Document No." := "External Document No.";
+          AppLineDetail2.INSERT;
+        END;
+      END;
+
+      INSERT;
+      NextLineNo := NextLineNo + 10000;
+      // gbedv GLOE ------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE SetupOPplus@5157813();
+    BEGIN
+      IF OPplusSetupRead THEN
+        EXIT;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OPplusExtEnabled := OPPLicenseInfo.IsExtended;
+      // gbedv EXT ------------------------------------------------- END
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      OPplusGLOEEnabled := OPPLicenseInfo.IsGLOE;
+      // gbedv GLOE ------------------------------------------------ END
+      // gbedv VAL ------------------------------------------------- BEGIN
+      OPplusVALEnabled := OPPLicenseInfo.IsVaL;
+      // gbedv VAL ------------------------------------------------- END
+      OPplusSetupRead := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowDimensions@5157818();
+    VAR
+      DimMgt@5157802 : Codeunit 408;
+    BEGIN
+      "Dimension Set ID" :=
+        DimMgt.EditDimensionSet2(
+        "Dimension Set ID",STRSUBSTNO('%1 %2 %3',"Journal Template Name","Journal Batch Name","Line No."),
+        "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157814();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetCLEntry@5157816(VAR Rec@5157804 : Record 5157803;CustEntry@5157802 : Record 21;AppDate@5157803 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetVLEntry@5157817(VAR Rec@5157804 : Record 5157803;VendEntry@5157803 : Record 25;AppDate@5157802 : Date);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+      EXT  01.11.08   Extended Application (Extension)
+      VAL  01.11.08   Views and Lists
+      GLOE 01.11.08   Gen.Ledger Open Entries
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

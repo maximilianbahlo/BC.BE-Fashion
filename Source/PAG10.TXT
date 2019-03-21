@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -115,6 +115,22 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Scheme" }
 
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Default Length Branch Code" }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Default Length Account No." }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Default Length IBAN" }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="ISO Bank Code" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -140,6 +156,16 @@
   {
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.02.13   OPplus Granule
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

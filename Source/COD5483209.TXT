@@ -1,0 +1,2241 @@
+﻿OBJECT Codeunit 5483209 Multiple Pmt. Discount Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,MP;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CreateMPDiscError@5157804 : TextConst 'DEU=Sie können keinen Eintrag für mehrstufiges Skonto anlegen, wenn der Posten bereits geschlossen ist.;ENU=As the entry is already closed, you cannot create a multiple pmt. discount entry.';
+      GLSetup@5157803 : Record 98;
+      GLSetupRead@5157802 : Boolean;
+      OPPLicInfo@5157805 : Codeunit 5158000;
+      NoMPEntryErr@5157806 : TextConst 'DEU=Für diesen Datensatz steht kein Mehrstufiger Skontoposten zur Verfügung.;ENU=There is no multiple payment discount entry available for this record.';
+
+    PROCEDURE Validate_PmtTerm@5157803(VAR PaymentTerm@5157802 : Record 3);
+    VAR
+      TextLower@5157803 : TextConst 'DEU=%1 muss kleiner als %2 sein.;ENU=%1 must be lower than %2.';
+      TextBefore@5157804 : TextConst 'DEU=%1 muss vor %2 liegen.;ENU=%1 must be before %2.';
+    BEGIN
+      WITH PaymentTerm DO BEGIN
+        // test % values
+        IF "Discount % 5" > "Discount % 4" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 5"),FIELDCAPTION("Discount % 4"));
+        IF "Discount % 5" > "Discount % 3" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 5"),FIELDCAPTION("Discount % 3"));
+        IF "Discount % 5" > "Discount % 2" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 5"),FIELDCAPTION("Discount % 2"));
+        IF "Discount % 5" > "Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 5"),FIELDCAPTION("Discount %"));
+        IF "Discount % 4" > "Discount % 3" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 4"),FIELDCAPTION("Discount % 3"));
+        IF "Discount % 4" > "Discount % 2" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 4"),FIELDCAPTION("Discount % 2"));
+        IF "Discount % 4" > "Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 4"),FIELDCAPTION("Discount %"));
+        IF "Discount % 3" > "Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 3"),FIELDCAPTION("Discount %"));
+        IF "Discount % 3" > "Discount % 2" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 3"),FIELDCAPTION("Discount % 2"));
+        IF "Discount % 2" > "Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Discount % 2"),FIELDCAPTION("Discount %"));
+
+        // test pmt. discount dates
+        IF (CALCDATE("Discount Date Calculation",TODAY) > CALCDATE("Discount Date Calculation 2",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 2",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation"),FIELDCAPTION("Discount Date Calculation 2"));
+        IF (CALCDATE("Discount Date Calculation",TODAY) > CALCDATE("Discount Date Calculation 3",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 3",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation"),FIELDCAPTION("Discount Date Calculation 3"));
+        IF (CALCDATE("Discount Date Calculation",TODAY) > CALCDATE("Discount Date Calculation 4",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 4",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation"),FIELDCAPTION("Discount Date Calculation 4"));
+        IF (CALCDATE("Discount Date Calculation",TODAY) > CALCDATE("Discount Date Calculation 5",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 5",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation"),FIELDCAPTION("Discount Date Calculation 5"));
+        IF (CALCDATE("Discount Date Calculation 2",TODAY) > CALCDATE("Discount Date Calculation 3",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 3",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation 2"),FIELDCAPTION("Discount Date Calculation 3"));
+        IF (CALCDATE("Discount Date Calculation 2",TODAY) > CALCDATE("Discount Date Calculation 4",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 4",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation 2"),FIELDCAPTION("Discount Date Calculation 4"));
+        IF (CALCDATE("Discount Date Calculation 2",TODAY) > CALCDATE("Discount Date Calculation 5",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 5",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation 2"),FIELDCAPTION("Discount Date Calculation 5"));
+        IF (CALCDATE("Discount Date Calculation 3",TODAY) > CALCDATE("Discount Date Calculation 4",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 4",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation 3"),FIELDCAPTION("Discount Date Calculation 4"));
+        IF (CALCDATE("Discount Date Calculation 3",TODAY) > CALCDATE("Discount Date Calculation 5",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 5",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation 3"),FIELDCAPTION("Discount Date Calculation 5"));
+        IF (CALCDATE("Discount Date Calculation 4",TODAY) > CALCDATE("Discount Date Calculation 5",TODAY)) AND
+           (CALCDATE("Discount Date Calculation 5",TODAY) <> TODAY)
+        THEN
+          ERROR(TextBefore,FIELDCAPTION("Discount Date Calculation 4"),FIELDCAPTION("Discount Date Calculation 5"));
+        IF CALCDATE("Discount Date Calculation 2",TODAY) = TODAY THEN
+          "Discount % 2" := 0;
+        IF CALCDATE("Discount Date Calculation 3",TODAY) = TODAY THEN
+          "Discount % 3" := 0;
+        IF CALCDATE("Discount Date Calculation 4",TODAY) = TODAY THEN
+          "Discount % 4" := 0;
+        IF CALCDATE("Discount Date Calculation 5",TODAY) = TODAY THEN
+          "Discount % 5" := 0;
+      END;
+    END;
+
+    PROCEDURE Validate_Entry@5157811(VAR Rec@5157805 : Record 5483213);
+    VAR
+      TextLower@5157803 : TextConst 'DEU=%1 muss kleiner als %2 sein.;ENU=%1 must be lower than %2.';
+      TextBefore@5157804 : TextConst 'DEU=%1 muss vor %2 liegen.;ENU=%1 must be before %2.';
+      CustEntry@5157802 : Record 21;
+      VendEntry@5157806 : Record 25;
+      Amt@5157807 : Decimal;
+      OrigAmt@5157808 : Decimal;
+      TextSign@5157810 : TextConst 'DEU=muss dasselbe Vorzeichen haben wie %1.;ENU=must have the same sign as %1.';
+      TextGreater@5157809 : TextConst 'DEU=darf nicht größer sein als %1.;ENU=must not be larger than %1.';
+      SalesHeader@5157811 : Record 36;
+      PurchHeader@5157812 : Record 38;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "Entry No." > 0 THEN
+          IF "Account Type" = "Account Type"::Customer THEN BEGIN
+            CustEntry.GET("Entry No.");
+            CustEntry.CALCFIELDS(Amount,"Original Amount");
+            Amt := CustEntry.Amount;
+            OrigAmt := CustEntry."Original Amount";
+            CustEntry.TESTFIELD(Open);
+          END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+            VendEntry.GET("Entry No.");
+            VendEntry.CALCFIELDS(Amount,"Original Amount");
+            Amt := VendEntry.Amount;
+            OrigAmt := VendEntry."Original Amount";
+            VendEntry.TESTFIELD(Open);
+          END;
+        // test % values
+        IF "Payment Discount % 5" > "Payment Discount % 4" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 5"),FIELDCAPTION("Payment Discount % 4"));
+        IF "Payment Discount % 5" > "Payment Discount % 3" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 5"),FIELDCAPTION("Payment Discount % 3"));
+        IF "Payment Discount % 5" > "Payment Discount % 2" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 5"),FIELDCAPTION("Payment Discount % 2"));
+        IF "Payment Discount % 5" > "Payment Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 5"),FIELDCAPTION("Payment Discount %"));
+        IF "Payment Discount % 4" > "Payment Discount % 3" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 4"),FIELDCAPTION("Payment Discount % 3"));
+        IF "Payment Discount % 4" > "Payment Discount % 2" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 4"),FIELDCAPTION("Payment Discount % 2"));
+        IF "Payment Discount % 4" > "Payment Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 4"),FIELDCAPTION("Payment Discount %"));
+        IF "Payment Discount % 3" > "Payment Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 3"),FIELDCAPTION("Payment Discount %"));
+        IF "Payment Discount % 3" > "Payment Discount % 2" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 3"),FIELDCAPTION("Payment Discount % 2"));
+        IF "Payment Discount % 2" > "Payment Discount %" THEN
+          ERROR(TextLower,FIELDCAPTION("Payment Discount % 2"),FIELDCAPTION("Payment Discount %"));
+
+        // test pmt. discount dates
+        IF ("Pmt. Discount Date" > "Pmt. Discount Date 2") AND ("Pmt. Discount Date 2" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date"),FIELDCAPTION("Pmt. Discount Date 2"));
+        IF ("Pmt. Discount Date" > "Pmt. Discount Date 3") AND ("Pmt. Discount Date 3" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date"),FIELDCAPTION("Pmt. Discount Date 3"));
+        IF ("Pmt. Discount Date" > "Pmt. Discount Date 4") AND ("Pmt. Discount Date 4" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date"),FIELDCAPTION("Pmt. Discount Date 4"));
+        IF ("Pmt. Discount Date" > "Pmt. Discount Date 5") AND ("Pmt. Discount Date 5" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date"),FIELDCAPTION("Pmt. Discount Date 5"));
+        IF ("Pmt. Discount Date 2" > "Pmt. Discount Date 3") AND ("Pmt. Discount Date 3" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date 2"),FIELDCAPTION("Pmt. Discount Date 3"));
+        IF ("Pmt. Discount Date 2" > "Pmt. Discount Date 4") AND ("Pmt. Discount Date 4" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date 2"),FIELDCAPTION("Pmt. Discount Date 4"));
+        IF ("Pmt. Discount Date 2" > "Pmt. Discount Date 5") AND ("Pmt. Discount Date 5" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date 2"),FIELDCAPTION("Pmt. Discount Date 5"));
+        IF ("Pmt. Discount Date 3" > "Pmt. Discount Date 4") AND ("Pmt. Discount Date 4" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date 3"),FIELDCAPTION("Pmt. Discount Date 4"));
+        IF ("Pmt. Discount Date 3" > "Pmt. Discount Date 5") AND ("Pmt. Discount Date 5" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date 3"),FIELDCAPTION("Pmt. Discount Date 5"));
+        IF ("Pmt. Discount Date 4" > "Pmt. Discount Date 5") AND ("Pmt. Discount Date 5" <> 0D) THEN
+          ERROR(TextBefore,FIELDCAPTION("Pmt. Discount Date 4"),FIELDCAPTION("Pmt. Discount Date 5"));
+        IF "Pmt. Disc. Possible 2" * Amt < 0 THEN
+          FIELDERROR("Pmt. Disc. Possible 2",STRSUBSTNO(TextSign,CustEntry.FIELDCAPTION(Amount)));
+        IF ABS("Pmt. Disc. Possible 2") > ABS(OrigAmt) THEN
+          FIELDERROR("Pmt. Disc. Possible 2",STRSUBSTNO(TextGreater,CustEntry.FIELDCAPTION("Original Amount")));
+        IF "Pmt. Disc. Possible 3" * Amt < 0 THEN
+          FIELDERROR("Pmt. Disc. Possible 3",STRSUBSTNO(TextSign,CustEntry.FIELDCAPTION(Amount)));
+        IF ABS("Pmt. Disc. Possible 3") > ABS(OrigAmt) THEN
+          FIELDERROR("Pmt. Disc. Possible 3",STRSUBSTNO(TextGreater,CustEntry.FIELDCAPTION("Original Amount")));
+        IF "Pmt. Disc. Possible 4" * Amt < 0 THEN
+          FIELDERROR("Pmt. Disc. Possible 4",STRSUBSTNO(TextSign,CustEntry.FIELDCAPTION(Amount)));
+        IF ABS("Pmt. Disc. Possible 4") > ABS(OrigAmt) THEN
+          FIELDERROR("Pmt. Disc. Possible 4",STRSUBSTNO(TextGreater,CustEntry.FIELDCAPTION("Original Amount")));
+        IF "Pmt. Disc. Possible 5" * Amt < 0 THEN
+          FIELDERROR("Pmt. Disc. Possible 5",STRSUBSTNO(TextSign,CustEntry.FIELDCAPTION(Amount)));
+        IF ABS("Pmt. Disc. Possible 5") > ABS(OrigAmt) THEN
+          FIELDERROR("Pmt. Disc. Possible 5",STRSUBSTNO(TextGreater,CustEntry.FIELDCAPTION("Original Amount")));
+        IF "Account Type" = "Account Type"::Customer THEN BEGIN
+          IF SalesHeader.GET("Document Type","Document No.") THEN BEGIN
+            IF (SalesHeader."Posting Date" = "Posting Date") AND
+               (SalesHeader."Payment Terms Code" = "Payment Terms Code")
+            THEN BEGIN
+              SalesHeader."Due Date" := "Due Date";
+              SalesHeader."Pmt. Discount Date" := "Pmt. Discount Date";
+              SalesHeader.MODIFY;
+            END;
+          END;
+        END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+          IF PurchHeader.GET("Document Type","Document No.") THEN BEGIN
+            IF (PurchHeader."Posting Date" = "Posting Date") AND
+               (PurchHeader."Payment Terms Code" = "Payment Terms Code")
+            THEN BEGIN
+              PurchHeader."Due Date" := "Due Date";
+              PurchHeader."Pmt. Discount Date" := "Pmt. Discount Date";
+              PurchHeader.MODIFY;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE Validate_Percent@5157802(VAR Rec@5157805 : Record 5483213);
+    VAR
+      CustEntry@5157802 : Record 21;
+      VendEntry@5157806 : Record 25;
+      Amt@5157807 : Decimal;
+      AmtRoundingPrecision@5157808 : Decimal;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "Entry No." = 0 THEN
+          EXIT;
+        IF "Account Type" = "Account Type"::Customer THEN BEGIN
+          CustEntry.GET("Entry No.");
+          CustEntry.TESTFIELD(Open);
+          AmtRoundingPrecision := GetRoundingPrecision(CustEntry."Currency Code");
+        END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+          VendEntry.GET("Entry No.");
+          VendEntry.TESTFIELD(Open);
+          AmtRoundingPrecision := GetRoundingPrecision(VendEntry."Currency Code");
+        END;
+        TESTFIELD("Payment Discount %");
+        Amt := "Original Pmt. Disc. Possible" / "Payment Discount %";
+
+        "Pmt. Disc. Possible 2" := ROUND("Payment Discount % 2" * Amt,AmtRoundingPrecision);
+        "Pmt. Disc. Possible 3" := ROUND("Payment Discount % 3" * Amt,AmtRoundingPrecision);
+        "Pmt. Disc. Possible 4" := ROUND("Payment Discount % 4" * Amt,AmtRoundingPrecision);
+        "Pmt. Disc. Possible 5" := ROUND("Payment Discount % 5" * Amt,AmtRoundingPrecision);
+      END;
+    END;
+
+    PROCEDURE Validate_Amt@5157819(VAR Rec@5157805 : Record 5483213);
+    VAR
+      CustEntry@5157802 : Record 21;
+      VendEntry@5157806 : Record 25;
+      Amt@5157807 : Decimal;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "Entry No." = 0 THEN
+          EXIT;
+        IF "Account Type" = "Account Type"::Customer THEN BEGIN
+          CustEntry.GET("Entry No.");
+          CustEntry.TESTFIELD(Open);
+        END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+          VendEntry.GET("Entry No.");
+          VendEntry.TESTFIELD(Open);
+        END;
+        TESTFIELD("Original Pmt. Disc. Possible");
+        Amt := "Payment Discount %" / "Original Pmt. Disc. Possible";
+
+        "Payment Discount % 2" := ROUND("Pmt. Disc. Possible 2" * Amt,0.01);
+        "Payment Discount % 3" := ROUND("Pmt. Disc. Possible 3" * Amt,0.01);
+        "Payment Discount % 4" := ROUND("Pmt. Disc. Possible 4" * Amt,0.01);
+        "Payment Discount % 5" := ROUND("Pmt. Disc. Possible 5" * Amt,0.01);
+      END;
+    END;
+
+    LOCAL PROCEDURE ReadGlSetup@5157810();
+    BEGIN
+      IF GLSetupRead THEN
+        EXIT;
+      IF GLSetup.GET THEN
+        GLSetupRead := TRUE;
+    END;
+
+    LOCAL PROCEDURE GetRoundingPrecision@5157812(CurrCode@5157802 : Code[10]) : Decimal;
+    VAR
+      Currency@5157803 : Record 4;
+    BEGIN
+      IF CurrCode = '' THEN
+        Currency.InitRoundingPrecision
+      ELSE BEGIN
+        Currency.GET(CurrCode);
+        Currency.TESTFIELD("Amount Rounding Precision");
+      END;
+      EXIT(Currency."Amount Rounding Precision");
+    END;
+
+    PROCEDURE IsMPDisc@5157804(PaymentTerms@5157802 : Record 3) : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT(FALSE);
+      WITH PaymentTerms DO
+        EXIT(("Discount % 2" + "Discount % 3" + "Discount % 4" + "Discount % 5" > 0) OR (FORMAT("Value Date Calculation") <> ''));
+    END;
+
+    LOCAL PROCEDURE IsMPDiscEntry@5157839(MPDiscEntry@5157802 : Record 5483213) : Boolean;
+    BEGIN
+      WITH MPDiscEntry DO
+        EXIT(("Payment Discount % 2" + "Payment Discount % 3" + "Payment Discount % 4" + "Payment Discount % 5" > 0) AND
+             (ABS("Pmt. Disc. Possible 2") + ABS("Pmt. Disc. Possible 3") + ABS("Pmt. Disc. Possible 4") + ABS("Pmt. Disc. Possible 5") > 0 ));
+    END;
+
+    PROCEDURE UpdateCLEntry@5157814(CustEntry@5157803 : Record 21;GenJnlLine@5157802 : Record 81);
+    VAR
+      MultiplePmtDiscEntry@5157805 : Record 5483213;
+      MultiplePmtDiscEntry2@5157804 : Record 5483213;
+      AmtRoundingPrecision@5157807 : Decimal;
+      Amt@5157806 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      MultiplePmtDiscEntry.SETRANGE("Account Type",MultiplePmtDiscEntry."Account Type"::Customer);
+      MultiplePmtDiscEntry.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      MultiplePmtDiscEntry.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      MultiplePmtDiscEntry.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF GenJnlLine."Line No." = 0 THEN BEGIN
+        MultiplePmtDiscEntry.SETRANGE("Line No.");
+        MultiplePmtDiscEntry.SETRANGE("Document Type",CustEntry."Document Type");
+        MultiplePmtDiscEntry.SETRANGE("Document No.",CustEntry."Document No.");
+      END;
+      IF MultiplePmtDiscEntry.FINDFIRST THEN BEGIN
+        MultiplePmtDiscEntry2 := MultiplePmtDiscEntry;
+        MultiplePmtDiscEntry.DELETE;
+        MultiplePmtDiscEntry2.VALIDATE("Entry No.",CustEntry."Entry No.");
+        MultiplePmtDiscEntry2."Journal Template Name" := '';
+        MultiplePmtDiscEntry2."Journal Batch Name" := '';
+        MultiplePmtDiscEntry2."Line No." := 0;
+        MultiplePmtDiscEntry2."Document Type" := CustEntry."Document Type";
+        MultiplePmtDiscEntry2."Document No." := CustEntry."Document No.";
+        MultiplePmtDiscEntry2."Posting Date" := CustEntry."Posting Date";
+        MultiplePmtDiscEntry2."Document Date" := CustEntry."Document Date";
+        MultiplePmtDiscEntry2."Due Date" := CustEntry."Due Date";
+        MultiplePmtDiscEntry2."Payment Discount %" := CustEntry."Original Pmt. Discount %";
+        MultiplePmtDiscEntry2."Pmt. Discount Date" := CustEntry."Pmt. Discount Date";
+        MultiplePmtDiscEntry2."Payment Terms Code" := GenJnlLine."Payment Terms Code";
+        ReadGlSetup;
+        AmtRoundingPrecision := GetRoundingPrecision(GenJnlLine."Currency Code");
+        IF GLSetup."Pmt. Disc. Excl. VAT" THEN BEGIN
+          GenJnlLine.TESTFIELD("Sales/Purch. (LCY)");
+          Amt := GenJnlLine."Sales/Purch. (LCY)" * GenJnlLine.Amount / GenJnlLine."Amount (LCY)";
+        END ELSE
+          Amt := GenJnlLine.Amount;
+        IF GenJnlLine."Amount (LCY)" <> 0 THEN BEGIN
+          MultiplePmtDiscEntry2."Original Pmt. Disc. Possible" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount %" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 2" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 2" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 3" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 3" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 4" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 4" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 5" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 5" / 100,AmtRoundingPrecision);
+        END;
+        MultiplePmtDiscEntry2.INSERT;
+      END;
+    END;
+
+    PROCEDURE UpdateVLEntry@5157815(VendEntry@5157803 : Record 25;GenJnlLine@5157802 : Record 81);
+    VAR
+      MultiplePmtDiscEntry@5157805 : Record 5483213;
+      MultiplePmtDiscEntry2@5157804 : Record 5483213;
+      AmtRoundingPrecision@5157808 : Decimal;
+      Amt@5157807 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      MultiplePmtDiscEntry.SETRANGE("Account Type",MultiplePmtDiscEntry."Account Type"::Vendor);
+      MultiplePmtDiscEntry.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      MultiplePmtDiscEntry.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      MultiplePmtDiscEntry.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF GenJnlLine."Line No." = 0 THEN BEGIN
+        MultiplePmtDiscEntry.SETRANGE("Line No.");
+        MultiplePmtDiscEntry.SETRANGE("Document Type",VendEntry."Document Type");
+        MultiplePmtDiscEntry.SETRANGE("Document No.",VendEntry."Document No.");
+      END;
+      IF MultiplePmtDiscEntry.FINDFIRST THEN BEGIN
+        MultiplePmtDiscEntry2 := MultiplePmtDiscEntry;
+        MultiplePmtDiscEntry.DELETE;
+        MultiplePmtDiscEntry2.VALIDATE("Entry No.",VendEntry."Entry No.");
+        MultiplePmtDiscEntry2."Journal Template Name" := '';
+        MultiplePmtDiscEntry2."Journal Batch Name" := '';
+        MultiplePmtDiscEntry2."Line No." := 0;
+        MultiplePmtDiscEntry2."Document Type" := VendEntry."Document Type";
+        MultiplePmtDiscEntry2."Document No." := VendEntry."Document No.";
+        MultiplePmtDiscEntry2."Posting Date" := VendEntry."Posting Date";
+        MultiplePmtDiscEntry2."Document Date" := VendEntry."Document Date";
+        MultiplePmtDiscEntry2."Due Date" := VendEntry."Due Date";
+        MultiplePmtDiscEntry2."Payment Discount %" := VendEntry."Original Pmt. Discount %";
+        MultiplePmtDiscEntry2."Pmt. Discount Date" := VendEntry."Pmt. Discount Date";
+        MultiplePmtDiscEntry2."Payment Terms Code" := GenJnlLine."Payment Terms Code";
+        ReadGlSetup;
+        AmtRoundingPrecision := GetRoundingPrecision(GenJnlLine."Currency Code");
+        IF GLSetup."Pmt. Disc. Excl. VAT" THEN BEGIN
+          GenJnlLine.TESTFIELD("Sales/Purch. (LCY)");
+          Amt := GenJnlLine."Sales/Purch. (LCY)" * GenJnlLine.Amount / GenJnlLine."Amount (LCY)";
+        END ELSE
+          Amt := GenJnlLine.Amount;
+        IF GenJnlLine."Amount (LCY)" <> 0 THEN BEGIN
+          MultiplePmtDiscEntry2."Original Pmt. Disc. Possible" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount %" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 2" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 2" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 3" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 3" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 4" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 4" / 100,AmtRoundingPrecision);
+          MultiplePmtDiscEntry2."Pmt. Disc. Possible 5" :=
+            ROUND(Amt * MultiplePmtDiscEntry2."Payment Discount % 5" / 100,AmtRoundingPrecision);
+        END;
+        MultiplePmtDiscEntry2.INSERT;
+      END;
+    END;
+
+    PROCEDURE UpdateSalesHeader@5157817(SalesHeader@5157803 : Record 36;GenJnlLine@5157802 : Record 81);
+    VAR
+      MultiplePmtDiscEntry@5157805 : Record 5483213;
+      MultiplePmtDiscEntry2@5157804 : Record 5483213;
+      MultiplePmtDiscEntry3@5157806 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Customer,0,'','',0,
+        SalesHeader."Document Type",
+        SalesHeader."No.")
+      THEN BEGIN
+        MultiplePmtDiscEntry2 := MultiplePmtDiscEntry;
+        MultiplePmtDiscEntry2."Document No." := GenJnlLine."Document No.";
+        MultiplePmtDiscEntry2."Document Type" := GenJnlLine."Document Type";
+        MultiplePmtDiscEntry2."Document No." := GenJnlLine."Document No.";
+        MultiplePmtDiscEntry2."Posting Date" := GenJnlLine."Posting Date";
+        MultiplePmtDiscEntry2."Document Date" := GenJnlLine."Document Date";
+        MultiplePmtDiscEntry2."Due Date" := GenJnlLine."Due Date";
+        MultiplePmtDiscEntry2."Payment Discount %" := GenJnlLine."Payment Discount %";
+        MultiplePmtDiscEntry2."Pmt. Discount Date" := GenJnlLine."Pmt. Discount Date";
+        MultiplePmtDiscEntry2."Payment Terms Code" := GenJnlLine."Payment Terms Code";
+        IF NOT MultiplePmtDiscEntry3.GET(MultiplePmtDiscEntry2."Account Type",
+                                         MultiplePmtDiscEntry2."Entry No.",
+                                         MultiplePmtDiscEntry2."Journal Template Name",
+                                         MultiplePmtDiscEntry2."Journal Batch Name",
+                                         MultiplePmtDiscEntry2."Line No.",
+                                         MultiplePmtDiscEntry2."Document Type",
+                                         MultiplePmtDiscEntry2."Document No.")
+        THEN
+          MultiplePmtDiscEntry2.INSERT;
+      END;
+    END;
+
+    PROCEDURE UpdatePurchHeader@5157816(PurchHeader@5157803 : Record 38;GenJnlLine@5157802 : Record 81);
+    VAR
+      MultiplePmtDiscEntry@5157805 : Record 5483213;
+      MultiplePmtDiscEntry2@5157804 : Record 5483213;
+      MultiplePmtDiscEntry3@5157806 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Vendor,0,'','',0,
+        PurchHeader."Document Type",
+        PurchHeader."No.")
+      THEN BEGIN
+        MultiplePmtDiscEntry2 := MultiplePmtDiscEntry;
+        MultiplePmtDiscEntry2."Document No." := GenJnlLine."Document No.";
+        MultiplePmtDiscEntry2."Document Type" := GenJnlLine."Document Type";
+        MultiplePmtDiscEntry2."Posting Date" := GenJnlLine."Posting Date";
+        MultiplePmtDiscEntry2."Document Date" := GenJnlLine."Document Date";
+        MultiplePmtDiscEntry2."Due Date" := GenJnlLine."Due Date";
+        MultiplePmtDiscEntry2."Payment Discount %" := GenJnlLine."Payment Discount %";
+        MultiplePmtDiscEntry2."Pmt. Discount Date" := GenJnlLine."Pmt. Discount Date";
+        MultiplePmtDiscEntry2."Payment Terms Code" := GenJnlLine."Payment Terms Code";
+        IF NOT MultiplePmtDiscEntry3.GET(MultiplePmtDiscEntry2."Account Type",
+                                         MultiplePmtDiscEntry2."Entry No.",
+                                         MultiplePmtDiscEntry2."Journal Template Name",
+                                         MultiplePmtDiscEntry2."Journal Batch Name",
+                                         MultiplePmtDiscEntry2."Line No.",
+                                         MultiplePmtDiscEntry2."Document Type",
+                                         MultiplePmtDiscEntry2."Document No.")
+        THEN
+          MultiplePmtDiscEntry2.INSERT;
+      END;
+    END;
+
+    PROCEDURE InsertMPDiscEntryFromSalesHeader@5157818(SalesHeader@5157803 : Record 36;VAR MultiplePmtDiscEntry@5157808 : Record 5483213);
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Customer,0,'','',0,
+        SalesHeader."Document Type",
+        SalesHeader."No.")
+      THEN BEGIN
+        MultiplePmtDiscEntry.INIT;
+        MultiplePmtDiscEntry."Account Type" := MultiplePmtDiscEntry."Account Type"::Customer;
+        MultiplePmtDiscEntry."Account No." := SalesHeader."Bill-to Customer No.";
+        MultiplePmtDiscEntry."Document No." := SalesHeader."No.";
+        MultiplePmtDiscEntry."Document Type" := SalesHeader."Document Type";
+        MultiplePmtDiscEntry."Posting Date" := SalesHeader."Posting Date";
+        MultiplePmtDiscEntry."Document Date" := SalesHeader."Document Date";
+        MultiplePmtDiscEntry."Due Date" := SalesHeader."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := SalesHeader."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := SalesHeader."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := SalesHeader."Payment Terms Code";
+        MultiplePmtDiscEntry.INSERT;
+      END ELSE BEGIN
+        MultiplePmtDiscEntry."Account No." := SalesHeader."Bill-to Customer No.";
+        MultiplePmtDiscEntry."Posting Date" := SalesHeader."Posting Date";
+        MultiplePmtDiscEntry."Document Date" := SalesHeader."Document Date";
+        MultiplePmtDiscEntry."Due Date" := SalesHeader."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := SalesHeader."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := SalesHeader."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := SalesHeader."Payment Terms Code";
+        MultiplePmtDiscEntry.MODIFY;
+      END;
+    END;
+
+    PROCEDURE InsertMPDiscEntryFromPurchHeader@5157813(PurchHeader@5157803 : Record 38;VAR MultiplePmtDiscEntry@5157807 : Record 5483213);
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Vendor,0,'','',0,
+        PurchHeader."Document Type",
+        PurchHeader."No.")
+      THEN BEGIN
+        MultiplePmtDiscEntry.INIT;
+        MultiplePmtDiscEntry."Account Type" := MultiplePmtDiscEntry."Account Type"::Vendor;
+        MultiplePmtDiscEntry."Account No." := PurchHeader."Pay-to Vendor No.";
+        MultiplePmtDiscEntry."Document No." := PurchHeader."No.";
+        MultiplePmtDiscEntry."Document Type" := PurchHeader."Document Type";
+        MultiplePmtDiscEntry."Posting Date" := PurchHeader."Posting Date";
+        MultiplePmtDiscEntry."Document Date" := PurchHeader."Document Date";
+        MultiplePmtDiscEntry."Due Date" := PurchHeader."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := PurchHeader."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := PurchHeader."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := PurchHeader."Payment Terms Code";
+        MultiplePmtDiscEntry.INSERT;
+      END ELSE BEGIN
+        MultiplePmtDiscEntry."Account No." := PurchHeader."Pay-to Vendor No.";
+        MultiplePmtDiscEntry."Posting Date" := PurchHeader."Posting Date";
+        MultiplePmtDiscEntry."Document Date" := PurchHeader."Document Date";
+        MultiplePmtDiscEntry."Due Date" := PurchHeader."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := PurchHeader."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := PurchHeader."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := PurchHeader."Payment Terms Code";
+        MultiplePmtDiscEntry.MODIFY;
+      END;
+    END;
+
+    PROCEDURE InsertMPDiscEntryFromGenJnlLine@5157808(GenJnlLine@5157894 : Record 81;VAR MultiplePmtDiscEntry@5157802 : Record 5483213) : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT(FALSE);
+      IF NOT (GenJnlLine."Applied Account Type" IN
+           [GenJnlLine."Applied Account Type"::Customer,GenJnlLine."Applied Account Type"::Vendor])
+      THEN
+        EXIT(FALSE);
+      IF GenJnlLine."Applied Account No." = '' THEN
+        EXIT(FALSE);
+      IF GenJnlLine."Document Date" = 0D THEN
+        EXIT(FALSE);
+      IF NOT (GenJnlLine."Document Type" IN [GenJnlLine."Document Type"::Invoice,GenJnlLine."Document Type"::"Credit Memo"]) THEN
+        EXIT(FALSE);
+      MultiplePmtDiscEntry.SETRANGE("Account Type",GenJnlLine."Applied Account Type");
+      MultiplePmtDiscEntry.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      MultiplePmtDiscEntry.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      MultiplePmtDiscEntry.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF NOT MultiplePmtDiscEntry.FINDFIRST THEN BEGIN
+        MultiplePmtDiscEntry.INIT;
+        MultiplePmtDiscEntry."Account Type" := GenJnlLine."Applied Account Type";
+        MultiplePmtDiscEntry."Entry No." := 0;
+        MultiplePmtDiscEntry."Journal Template Name" := GenJnlLine."Journal Template Name";
+        MultiplePmtDiscEntry."Journal Batch Name" := GenJnlLine."Journal Batch Name";
+
+        MultiplePmtDiscEntry."Line No." := GenJnlLine."Line No.";
+        MultiplePmtDiscEntry."Account No." := GenJnlLine."Applied Account No.";
+        MultiplePmtDiscEntry."Posting Date" := GenJnlLine."Posting Date";
+        MultiplePmtDiscEntry."Document Type" := GenJnlLine."Document Type";
+        MultiplePmtDiscEntry."Document No." := GenJnlLine."Document No.";
+        MultiplePmtDiscEntry."Document Date" := GenJnlLine."Document Date";
+        MultiplePmtDiscEntry."Due Date" := GenJnlLine."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := GenJnlLine."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := GenJnlLine."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := GenJnlLine."Payment Terms Code";
+        MultiplePmtDiscEntry.INSERT;
+      END ELSE BEGIN
+        MultiplePmtDiscEntry."Account No." := GenJnlLine."Applied Account No.";
+        MultiplePmtDiscEntry."Posting Date" := GenJnlLine."Posting Date";
+        MultiplePmtDiscEntry."Document Date" := GenJnlLine."Document Date";
+        MultiplePmtDiscEntry."Due Date" := GenJnlLine."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := GenJnlLine."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := GenJnlLine."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := GenJnlLine."Payment Terms Code";
+        MultiplePmtDiscEntry.MODIFY;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetMPDiscEntryFromJnlLine@5157892(GenJnlLine@5157894 : Record 81);
+    VAR
+      MultiplePmtDiscEntry@5157893 : Record 5483213;
+      MPDiscEntry@5157892 : Page 5483220;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      MultiplePmtDiscEntry.RESET;
+      MultiplePmtDiscEntry.SETRANGE("Account Type",GenJnlLine."Applied Account Type");
+      MultiplePmtDiscEntry.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      MultiplePmtDiscEntry.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      MultiplePmtDiscEntry.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF NOT MultiplePmtDiscEntry.FINDFIRST THEN
+        ERROR(NoMPEntryErr);
+      MultiplePmtDiscEntry.SETRECFILTER;
+      MPDiscEntry.SETTABLEVIEW(MultiplePmtDiscEntry);
+      MPDiscEntry.RUN;
+      CLEAR(MPDiscEntry);
+    END;
+
+    PROCEDURE GetMPDiscEntryFromCustEntry@5157893(CustEntry@5157892 : Record 21);
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+      TextCreate@5157896 : TextConst 'DEU=Wollen Sie für %1 %2 einen %3 anlegen?;ENU=Do you want to create a %3 for %1 %2?';
+      MPDiscEntry@5157802 : Page 5483220;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF CustEntry.Open THEN BEGIN
+        CustEntry.TESTFIELD("Original Pmt. Discount %");
+        MultiplePmtDiscEntry.RESET;
+        IF NOT MultiplePmtDiscEntry.GET(
+          MultiplePmtDiscEntry."Account Type"::Customer,
+          CustEntry."Entry No.",'','',0,
+          CustEntry."Document Type",CustEntry."Document No.")
+        THEN
+          IF NOT CONFIRM(TextCreate,FALSE,CustEntry.TABLECAPTION,CustEntry."Entry No.",MultiplePmtDiscEntry.TABLECAPTION) THEN
+            EXIT
+          ELSE BEGIN
+            MultiplePmtDiscEntry.INIT;
+            MultiplePmtDiscEntry."Account Type" := MultiplePmtDiscEntry."Account Type"::Customer;
+            MultiplePmtDiscEntry."Entry No." := CustEntry."Entry No.";
+            MultiplePmtDiscEntry."Account No." := CustEntry."Customer No.";
+            MultiplePmtDiscEntry."Posting Date" := CustEntry."Posting Date";
+            MultiplePmtDiscEntry."Document Type" := CustEntry."Document Type";
+            MultiplePmtDiscEntry."Document No." := CustEntry."Document No.";
+            MultiplePmtDiscEntry."Document Date" := CustEntry."Document Date";
+            MultiplePmtDiscEntry."Due Date" := CustEntry."Due Date";
+            MultiplePmtDiscEntry."Payment Discount %" := CustEntry."Original Pmt. Discount %";
+            MultiplePmtDiscEntry."Pmt. Discount Date" := CustEntry."Pmt. Discount Date";
+            MultiplePmtDiscEntry."Original Pmt. Disc. Possible" := CustEntry."Original Pmt. Disc. Possible";
+            MultiplePmtDiscEntry.INSERT;
+            COMMIT;
+          END;
+      END ELSE BEGIN
+        IF NOT MultiplePmtDiscEntry.GET(
+          MultiplePmtDiscEntry."Account Type"::Customer,
+          CustEntry."Entry No.",'','',0,
+          CustEntry."Document Type",CustEntry."Document No.")
+        THEN
+          ERROR(CreateMPDiscError);
+        MPDiscEntry.EDITABLE := FALSE;
+      END;
+      MultiplePmtDiscEntry.SETRECFILTER;
+      MPDiscEntry.SETTABLEVIEW(MultiplePmtDiscEntry);
+      MPDiscEntry.RUN;
+      CLEAR(MPDiscEntry);
+    END;
+
+    PROCEDURE GetMPDiscEntryFromVendEntry@5157894(VendEntry@5157892 : Record 25);
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+      TextCreate@5157896 : TextConst 'DEU=Wollen Sie für %1 %2 eine %3 anlegen?;ENU=Do you want to create a %3 for %1 %2?';
+      MPDiscEntry@5157802 : Page 5483220;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF VendEntry.Open THEN BEGIN
+        VendEntry.TESTFIELD("Original Pmt. Discount %");
+        MultiplePmtDiscEntry.RESET;
+        IF NOT MultiplePmtDiscEntry.GET(
+          MultiplePmtDiscEntry."Account Type"::Vendor,
+          VendEntry."Entry No.",'','',0,
+          VendEntry."Document Type",VendEntry."Document No.")
+        THEN
+          IF NOT CONFIRM(TextCreate,FALSE,VendEntry.TABLECAPTION,VendEntry."Entry No.",MultiplePmtDiscEntry.TABLECAPTION) THEN
+            EXIT
+          ELSE BEGIN
+            MultiplePmtDiscEntry.INIT;
+            MultiplePmtDiscEntry."Account Type" := MultiplePmtDiscEntry."Account Type"::Vendor;
+            MultiplePmtDiscEntry."Entry No." := VendEntry."Entry No.";
+            MultiplePmtDiscEntry."Account No." := VendEntry."Vendor No.";
+            MultiplePmtDiscEntry."Posting Date" := VendEntry."Posting Date";
+            MultiplePmtDiscEntry."Document Type" := VendEntry."Document Type";
+            MultiplePmtDiscEntry."Document No." := VendEntry."Document No.";
+            MultiplePmtDiscEntry."Document Date" := VendEntry."Document Date";
+            MultiplePmtDiscEntry."Due Date" := VendEntry."Due Date";
+            MultiplePmtDiscEntry."Payment Discount %" := VendEntry."Original Pmt. Discount %";
+            MultiplePmtDiscEntry."Pmt. Discount Date" := VendEntry."Pmt. Discount Date";
+            MultiplePmtDiscEntry."Original Pmt. Disc. Possible" := VendEntry."Original Pmt. Disc. Possible";
+            MultiplePmtDiscEntry.INSERT;
+            COMMIT;
+          END;
+      END ELSE BEGIN
+        IF NOT MultiplePmtDiscEntry.GET(
+          MultiplePmtDiscEntry."Account Type"::Vendor,
+          VendEntry."Entry No.",'','',0,
+          VendEntry."Document Type",VendEntry."Document No.")
+        THEN
+          ERROR(CreateMPDiscError);
+        MPDiscEntry.EDITABLE := FALSE;
+      END;
+
+      MultiplePmtDiscEntry.SETRECFILTER;
+      MPDiscEntry.SETTABLEVIEW(MultiplePmtDiscEntry);
+      MPDiscEntry.RUN;
+      CLEAR(MPDiscEntry);
+    END;
+
+    PROCEDURE GetMPDiscEntryFromSalesHeader@5157820(SalesHeader@5157892 : Record 36);
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+      MPDiscEntry@5157802 : Page 5483220;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      MultiplePmtDiscEntry.RESET;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Customer,0,'','',0,SalesHeader."Document Type",SalesHeader."No.") THEN
+        ERROR(NoMPEntryErr);
+      MultiplePmtDiscEntry.SETRECFILTER;
+      MPDiscEntry.SETTABLEVIEW(MultiplePmtDiscEntry);
+      MPDiscEntry.RUN;
+      CLEAR(MPDiscEntry);
+    END;
+
+    PROCEDURE GetMPDiscEntryFromPurchHeader@5157821(PurchHeader@5157892 : Record 38);
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+      MPDiscEntry@5157803 : Page 5483220;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      MultiplePmtDiscEntry.RESET;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Vendor,0,'','',0,PurchHeader."Document Type",PurchHeader."No.") THEN
+        ERROR(NoMPEntryErr);
+      MultiplePmtDiscEntry.SETRECFILTER;
+      MPDiscEntry.SETTABLEVIEW(MultiplePmtDiscEntry);
+      MPDiscEntry.RUN;
+      CLEAR(MPDiscEntry);
+    END;
+
+    PROCEDURE IsMPDiscEntryInCustEntry@5157881(CustEntry@5157892 : Record 21) : Boolean;
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(
+        MultiplePmtDiscEntry."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE IsMPDiscEntryInVendEntry@5157880(VendEntry@5157892 : Record 25) : Boolean;
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(
+        MultiplePmtDiscEntry."Account Type"::Vendor,VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE CopyMPDiscEntrySales@5157837(FromDocNo@5157892 : Code[20];ToSalesHeader@5157802 : Record 36);
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+      MultiplePmtDiscEntry2@5157804 : Record 5483213;
+      CustLedgEntry@5157803 : Record 21;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      CustLedgEntry.SETCURRENTKEY("Document No.");
+      CustLedgEntry.SETRANGE("Document No.",FromDocNo);
+      CustLedgEntry.SETRANGE("Document Type",CustLedgEntry."Document Type"::Invoice);
+      CustLedgEntry.SETRANGE("Customer No.",ToSalesHeader."Bill-to Customer No.");
+      IF CustLedgEntry.FINDFIRST THEN
+        IF MultiplePmtDiscEntry.GET(
+          MultiplePmtDiscEntry."Account Type"::Customer,
+          CustLedgEntry."Entry No.",'','',0,
+          CustLedgEntry."Document Type",CustLedgEntry."Document No.")
+        THEN BEGIN
+          MultiplePmtDiscEntry2.INIT;
+          MultiplePmtDiscEntry2 := MultiplePmtDiscEntry;
+          MultiplePmtDiscEntry2."Account Type" := MultiplePmtDiscEntry2."Account Type"::Customer;
+          MultiplePmtDiscEntry2."Entry No." := 0;
+          MultiplePmtDiscEntry2."Account No." := ToSalesHeader."Bill-to Customer No.";
+          MultiplePmtDiscEntry2."Posting Date" := ToSalesHeader."Posting Date";
+          MultiplePmtDiscEntry2."Document Type" := ToSalesHeader."Document Type";
+          MultiplePmtDiscEntry2."Document No." := ToSalesHeader."No.";
+          MultiplePmtDiscEntry2."Document Date" := ToSalesHeader."Document Date";
+          MultiplePmtDiscEntry2."Due Date" := ToSalesHeader."Due Date";
+          MultiplePmtDiscEntry2."Payment Discount %" := ToSalesHeader."Payment Discount %";
+          MultiplePmtDiscEntry2."Pmt. Discount Date" := ToSalesHeader."Pmt. Discount Date";
+          MultiplePmtDiscEntry2.INSERT;
+        END;
+    END;
+
+    PROCEDURE CopyMPDiscEntryPurch@5157836(FromDocNo@5157802 : Code[20];ToPurchHeader@5157803 : Record 38);
+    VAR
+      MultiplePmtDiscEntry@5157895 : Record 5483213;
+      MultiplePmtDiscEntry2@5157805 : Record 5483213;
+      VendLedgEntry@5157804 : Record 25;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      VendLedgEntry.SETCURRENTKEY("Document No.","Document Type","Vendor No.");
+      VendLedgEntry.SETRANGE("Document No.",FromDocNo);
+      VendLedgEntry.SETRANGE("Document Type",VendLedgEntry."Document Type"::Invoice);
+      VendLedgEntry.SETRANGE("Vendor No.",ToPurchHeader."Pay-to Vendor No.");
+      IF VendLedgEntry.FINDFIRST THEN
+        IF MultiplePmtDiscEntry.GET(
+          MultiplePmtDiscEntry."Account Type"::Vendor,
+          VendLedgEntry."Entry No.",'','',0,
+          VendLedgEntry."Document Type",VendLedgEntry."Document No.")
+        THEN BEGIN
+          MultiplePmtDiscEntry2.INIT;
+          MultiplePmtDiscEntry2 := MultiplePmtDiscEntry;
+          MultiplePmtDiscEntry2."Account Type" := MultiplePmtDiscEntry2."Account Type"::Vendor;
+          MultiplePmtDiscEntry2."Entry No." := 0;
+          MultiplePmtDiscEntry2."Account No." := ToPurchHeader."Pay-to Vendor No.";
+          MultiplePmtDiscEntry2."Posting Date" := ToPurchHeader."Posting Date";
+          MultiplePmtDiscEntry2."Document Type" := ToPurchHeader."Document Type";
+          MultiplePmtDiscEntry2."Document No." := ToPurchHeader."No.";
+          MultiplePmtDiscEntry2."Document Date" := ToPurchHeader."Document Date";
+          MultiplePmtDiscEntry2."Due Date" := ToPurchHeader."Due Date";
+          MultiplePmtDiscEntry2."Payment Discount %" := ToPurchHeader."Payment Discount %";
+          MultiplePmtDiscEntry2."Pmt. Discount Date" := ToPurchHeader."Pmt. Discount Date";
+          MultiplePmtDiscEntry2.INSERT;
+        END;
+    END;
+
+    PROCEDURE UpdateMPDiscEntryFromSalesHeader@5157854(FromSalesHeader@5157804 : Record 36;ToSalesHeader@5157802 : Record 36);
+    VAR
+      MultiplePmtDiscEntry@5157803 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(
+        MultiplePmtDiscEntry."Account Type"::Customer,
+        0,'','',0,
+        FromSalesHeader."Document Type",FromSalesHeader."No.")
+      THEN BEGIN
+        MultiplePmtDiscEntry."Account Type" := MultiplePmtDiscEntry."Account Type"::Customer;
+        MultiplePmtDiscEntry."Entry No." := 0;
+        MultiplePmtDiscEntry."Posting Date" := ToSalesHeader."Posting Date";
+        MultiplePmtDiscEntry."Document Type" := ToSalesHeader."Document Type";
+        MultiplePmtDiscEntry."Document No." := ToSalesHeader."No.";
+        MultiplePmtDiscEntry."Document Date" := ToSalesHeader."Document Date";
+        MultiplePmtDiscEntry."Due Date" := ToSalesHeader."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := ToSalesHeader."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := ToSalesHeader."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := ToSalesHeader."Payment Terms Code";
+        MultiplePmtDiscEntry.MODIFY;
+        COMMIT;
+      END;
+    END;
+
+    PROCEDURE UpdateMPDiscEntryFromPurchHeader@5157830(FromPurchHeader@5157805 : Record 38;ToPurchHeader@5157804 : Record 38);
+    VAR
+      MultiplePmtDiscEntry@5157803 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(
+        MultiplePmtDiscEntry."Account Type"::Vendor,
+        0,'','',0,
+        FromPurchHeader."Document Type",FromPurchHeader."No.")
+      THEN BEGIN
+        MultiplePmtDiscEntry."Account Type" := MultiplePmtDiscEntry."Account Type"::Vendor;
+        MultiplePmtDiscEntry."Entry No." := 0;
+        MultiplePmtDiscEntry."Posting Date" := ToPurchHeader."Posting Date";
+        MultiplePmtDiscEntry."Document Type" := ToPurchHeader."Document Type";
+        MultiplePmtDiscEntry."Document No." := ToPurchHeader."No.";
+        MultiplePmtDiscEntry."Document Date" := ToPurchHeader."Document Date";
+        MultiplePmtDiscEntry."Due Date" := ToPurchHeader."Due Date";
+        MultiplePmtDiscEntry."Payment Discount %" := ToPurchHeader."Payment Discount %";
+        MultiplePmtDiscEntry."Pmt. Discount Date" := ToPurchHeader."Pmt. Discount Date";
+        MultiplePmtDiscEntry."Payment Terms Code" := ToPurchHeader."Payment Terms Code";
+        MultiplePmtDiscEntry.MODIFY;
+        COMMIT;
+      END;
+    END;
+
+    PROCEDURE UpdateEntry@5157825(VAR MultiplePmtDiscEntry@5157802 : Record 5483213;PaymentTerms@5157804 : Record 3);
+    VAR
+      DocumentDate@5157803 : Date;
+      CustEntry@5157806 : Record 21;
+      VendEntry@5157805 : Record 25;
+      AmtRoundingPrecision@5157807 : Decimal;
+      Amt@5157808 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      WITH MultiplePmtDiscEntry DO BEGIN
+        DocumentDate := "Document Date";
+        IF CALCDATE("Value Date Calculation",TODAY) <> TODAY THEN
+          PaymentTerms."Value Date Calculation" := "Value Date Calculation";
+        IF CALCDATE(PaymentTerms."Value Date Calculation",TODAY) <> TODAY THEN BEGIN
+          "Value Date" := CALCDATE(PaymentTerms."Value Date Calculation",DocumentDate);
+          DocumentDate := "Value Date";
+         END;
+        "Due Date" := CALCDATE(PaymentTerms."Due Date Calculation",DocumentDate);
+        "Pmt. Discount Date" := CALCDATE(PaymentTerms."Discount Date Calculation",DocumentDate);
+        CLEAR("Pmt. Discount Date 2");
+        CLEAR("Pmt. Discount Date 3");
+        CLEAR("Pmt. Discount Date 4");
+        CLEAR("Pmt. Discount Date 5");
+        CLEAR("Payment Discount % 2");
+        CLEAR("Payment Discount % 3");
+        CLEAR("Payment Discount % 4");
+        CLEAR("Payment Discount % 5");
+        CLEAR("Pmt. Disc. Possible 2");
+        CLEAR("Pmt. Disc. Possible 3");
+        CLEAR("Pmt. Disc. Possible 4");
+        CLEAR("Pmt. Disc. Possible 5");
+        IF PaymentTerms."Discount % 2" <> 0 THEN BEGIN
+          "Pmt. Discount Date 2" := CALCDATE(PaymentTerms."Discount Date Calculation 2",DocumentDate);
+          VALIDATE("Payment Discount % 2",PaymentTerms."Discount % 2");
+        END;
+        IF PaymentTerms."Discount % 3" <> 0 THEN BEGIN
+          "Pmt. Discount Date 3" := CALCDATE(PaymentTerms."Discount Date Calculation 3",DocumentDate);
+          VALIDATE("Payment Discount % 3",PaymentTerms."Discount % 3");
+        END;
+        IF PaymentTerms."Discount % 4" <> 0 THEN BEGIN
+          "Pmt. Discount Date 4" := CALCDATE(PaymentTerms."Discount Date Calculation 4",DocumentDate);
+          VALIDATE("Payment Discount % 4",PaymentTerms."Discount % 4");
+        END;
+        IF PaymentTerms."Discount % 5" <> 0 THEN BEGIN
+          "Pmt. Discount Date 5" := CALCDATE(PaymentTerms."Discount Date Calculation 5",DocumentDate);
+          VALIDATE("Payment Discount % 5",PaymentTerms."Discount % 5");
+        END;
+        IF "Entry No."> 0 THEN BEGIN
+          IF "Account Type" = "Account Type"::Customer THEN BEGIN
+            CustEntry.GET("Entry No.");
+            CustEntry.TESTFIELD(Open);
+            AmtRoundingPrecision := GetRoundingPrecision(CustEntry."Currency Code");
+          END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+            VendEntry.GET("Entry No.");
+            VendEntry.TESTFIELD(Open);
+            AmtRoundingPrecision := GetRoundingPrecision(VendEntry."Currency Code");
+          END;
+          TESTFIELD("Payment Discount %");
+          Amt := "Original Pmt. Disc. Possible" / "Payment Discount %";
+          "Pmt. Disc. Possible 2" := ROUND("Payment Discount % 2" * Amt,AmtRoundingPrecision);
+          "Pmt. Disc. Possible 3" := ROUND("Payment Discount % 3" * Amt,AmtRoundingPrecision);
+          "Pmt. Disc. Possible 4" := ROUND("Payment Discount % 4" * Amt,AmtRoundingPrecision);
+          "Pmt. Disc. Possible 5" := ROUND("Payment Discount % 5" * Amt,AmtRoundingPrecision);
+        END;
+
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCustPmtLine@5157840(VAR PmtLine@5157804 : Record 5157897;CustEntry@5157803 : Record 21;PmtProposal@5157802 : Record 5157895);
+    VAR
+      MPDiscEntry@5157806 : Record 5483213;
+      DiscountDate@5157805 : Date;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF PmtProposal.DiscountOption = PmtProposal.DiscountOption::"Always in Period" THEN
+        DiscountDate := PmtProposal."First Discount Date"
+      ELSE
+        DiscountDate := PmtProposal."Posting Date";
+
+      IF DiscountDate <= CustEntry."Pmt. Discount Date" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := CustEntry."Remaining Pmt. Disc. Possible";
+        PmtLine."Original Pmt. Discount %" := CustEntry."Original Pmt. Discount %";
+        PmtLine."Discount Date" := CustEntry."Pmt. Discount Date";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 2" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 2";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 2";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 2";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 3" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 3";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 3";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 3";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 4" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 4";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 4";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 4";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 5" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 5";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 5";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+      END ELSE BEGIN
+        PmtLine."Payment Discount Allowed" := FALSE;
+        PmtLine."Payment Discount Possible" := 0;
+        PmtLine."Original Pmt. Discount %" :=  0;
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+      END;
+      PmtLine."Pmt. Disc. % Original" := PmtLine."Original Pmt. Discount %";
+      PmtLine."Discount allowed" := PmtLine."Payment Discount Allowed";
+    END;
+
+    LOCAL PROCEDURE CreateVendPmtLine@5157841(VAR PmtLine@5157804 : Record 5157897;VendEntry@5157803 : Record 25;PmtProposal@5157802 : Record 5157895);
+    VAR
+      MPDiscEntry@5157807 : Record 5483213;
+      DiscountDate@5157806 : Date;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Vendor,
+        VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF PmtProposal.DiscountOption = PmtProposal.DiscountOption::"Always in Period" THEN
+        DiscountDate := PmtProposal."First Discount Date"
+      ELSE
+        DiscountDate := PmtProposal."Posting Date";
+
+      IF DiscountDate <= VendEntry."Pmt. Discount Date" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := VendEntry."Remaining Pmt. Disc. Possible";
+        PmtLine."Original Pmt. Discount %" := VendEntry."Original Pmt. Discount %";
+        PmtLine."Discount Date" := VendEntry."Pmt. Discount Date";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 2" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 2";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 2";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 2";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 3" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 3";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 3";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 3";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 4" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 4";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 4";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 4";
+      END ELSE IF DiscountDate <= MPDiscEntry."Pmt. Discount Date 5" THEN BEGIN
+        PmtLine."Payment Discount Allowed" := TRUE;
+        PmtLine."Payment Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 5";
+        PmtLine."Original Pmt. Discount %" :=  MPDiscEntry."Payment Discount % 5";
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+      END ELSE BEGIN
+        PmtLine."Payment Discount Allowed" := FALSE;
+        PmtLine."Payment Discount Possible" := 0;
+        PmtLine."Original Pmt. Discount %" :=  0;
+        PmtLine."Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+      END;
+      PmtLine."Pmt. Disc. % Original" := PmtLine."Original Pmt. Discount %";
+      PmtLine."Discount allowed" := PmtLine."Payment Discount Allowed";
+    END;
+
+    PROCEDURE CreateRoleMP@5157847();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-MP;ENU=OPP-MP';
+      Text002@5157803 : TextConst 'DEU=OPP-MP, SETUP;ENU=OPP-MP, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-MP, BEARB;ENU=OPP-MP, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Mst. Skonto lesen;ENU=OPplus MP Disc. read';
+      Text005@5157806 : TextConst 'DEU=OPplus Mst. Skonto einrichten;ENU=OPplus MP Disc. setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Mst. Skonto bearbeiten;ENU=OPplus MP Disc. use';
+      UserRole@5157808 : Record 2000000004;
+      Text1001@5157810 : TextConst 'DEU=OPP-ALL;ENU=OPP-ALL';
+      Text1002@5157809 : TextConst 'DEU=OPplus Alle;ENU=OPplus all';
+    BEGIN
+      IF NOT UserRole.GET(Text001) THEN BEGIN
+        UserRole."Role ID" := Text001;
+        UserRole.Name := Text004;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text001,0,5483212,5483213,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text001,2,5483217,5483220,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,5,5483209,5483209,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5483217,5483220,1,1,1,1);
+
+      IF NOT UserRole.GET(Text002) THEN BEGIN
+        UserRole."Role ID" := Text002;
+        UserRole.Name := Text005;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text002,0,5483212,5483212,1,1,1,1);
+
+      IF NOT UserRole.GET(Text003) THEN BEGIN
+        UserRole."Role ID" := Text003;
+        UserRole.Name := Text006;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text003,0,5483212,5483212,1,0,0,0);
+
+      IF NOT UserRole.GET(Text1001) THEN BEGIN
+        UserRole."Role ID" := Text1001;
+        UserRole.Name := Text1002;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text1001,0,5483212,5483212,1,0,0,0);
+    END;
+
+    LOCAL PROCEDURE CalcCustPmtDiscDate@5157859(CustLedgEntry@5157808 : Record 21;VAR PmtDiscDate@5157807 : Date;PmtProposal@5157802 : Record 5157895);
+    VAR
+      MPDiscEntry@5157806 : Record 5483213;
+      DiscountDate@5157805 : Date;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Customer,
+        CustLedgEntry."Entry No.",'','',0,
+        CustLedgEntry."Document Type",CustLedgEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+
+      IF PmtProposal.DiscountOption = PmtProposal.DiscountOption::"Always in Period" THEN
+        DiscountDate := PmtProposal."First Discount Date"
+      ELSE
+        DiscountDate := PmtProposal."Posting Date";
+
+      WITH MPDiscEntry DO BEGIN
+        IF (DiscountDate <= "Pmt. Discount Date") AND ("Original Pmt. Disc. Possible" <> 0) AND ("Pmt. Discount Date" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 2") AND ("Pmt. Disc. Possible 2" <> 0) AND ("Pmt. Discount Date 2" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 2"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 3") AND ("Pmt. Disc. Possible 3" <> 0) AND ("Pmt. Discount Date 3" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 3"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 4") AND ("Pmt. Disc. Possible 4" <> 0) AND ("Pmt. Discount Date 4" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 4"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 5") AND ("Pmt. Disc. Possible 5" <> 0) AND ("Pmt. Discount Date 5" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 5";
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcVendPmtDiscDate@5157860(VendLedgEntry@5157809 : Record 25;VAR PmtDiscDate@5157808 : Date;PmtProposal@5157805 : Record 5157895);
+    VAR
+      MPDiscEntry@5157807 : Record 5483213;
+      DiscountDate@5157806 : Date;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Vendor,
+        VendLedgEntry."Entry No.",'','',0,
+        VendLedgEntry."Document Type",VendLedgEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+
+      IF PmtProposal.DiscountOption = PmtProposal.DiscountOption::"Always in Period" THEN
+        DiscountDate := PmtProposal."First Discount Date"
+      ELSE
+        DiscountDate := PmtProposal."Posting Date";
+
+      WITH MPDiscEntry DO BEGIN
+        IF (DiscountDate <= "Pmt. Discount Date") AND ("Original Pmt. Disc. Possible" <> 0) AND ("Pmt. Discount Date" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 2") AND ("Pmt. Disc. Possible 2" <> 0) AND ("Pmt. Discount Date 2" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 2"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 3") AND ("Pmt. Disc. Possible 3" <> 0) AND ("Pmt. Discount Date 3" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 3"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 4") AND ("Pmt. Disc. Possible 4" <> 0) AND ("Pmt. Discount Date 4" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 4"
+        ELSE IF (DiscountDate <= "Pmt. Discount Date 5") AND ("Pmt. Disc. Possible 5" <> 0) AND ("Pmt. Discount Date 5" <> 0D) THEN
+          PmtDiscDate := "Pmt. Discount Date 5";
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157823();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    PROCEDURE DeleteMPDiscEntryFromGenJnlLine@5157809(VAR Rec@5157802 : Record 81;RunTrigger@5157803 : Boolean);
+    VAR
+      MultiplePmtDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      MultiplePmtDiscEntry.SETRANGE("Journal Template Name",Rec."Journal Template Name");
+      MultiplePmtDiscEntry.SETRANGE("Journal Batch Name",Rec."Journal Batch Name");
+      MultiplePmtDiscEntry.SETRANGE("Line No.",Rec."Line No.");
+      IF NOT MultiplePmtDiscEntry.ISEMPTY THEN
+        MultiplePmtDiscEntry.DELETEALL;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent,"",Skip,Skip)]
+    PROCEDURE DeleteMPDiscEntryFromSalesHeader@5157848(VAR Rec@5157802 : Record 36;RunTrigger@5157803 : Boolean);
+    VAR
+      MultiplePmtDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(
+        MultiplePmtDiscEntry."Account Type"::Customer,
+        0,'','',0,
+        Rec."Document Type",Rec."No.")
+      THEN
+        MultiplePmtDiscEntry.DELETE;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent,"",Skip,Skip)]
+    PROCEDURE DeleteMPDiscEntryFromPurchHeader@5157846(VAR Rec@5157802 : Record 38;RunTrigger@5157803 : Boolean);
+    VAR
+      MultiplePmtDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(
+        MultiplePmtDiscEntry."Account Type"::Vendor,
+        0,'','',0,
+        Rec."Document Type",Rec."No.")
+      THEN
+        MultiplePmtDiscEntry.DELETE;
+    END;
+
+    [EventSubscriber(Table,3,OnAfterModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyPmtTerms@5157842(VAR Rec@5157802 : Record 3;VAR xRec@5157803 : Record 3;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      Validate_PmtTerm(Rec);
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyGenJnlLine@5157805(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;RunTrigger@5157805 : Boolean);
+    BEGIN
+      EXIT;
+    END;
+
+    [EventSubscriber(Table,36,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifySalesHeader@5157806(VAR Rec@5157802 : Record 36;VAR xRec@5157803 : Record 36;RunTrigger@5157805 : Boolean);
+    BEGIN
+      EXIT;
+    END;
+
+    [EventSubscriber(Table,38,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyPurchHeader@5157807(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;RunTrigger@5157805 : Boolean);
+    BEGIN
+      EXIT;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterUpdateOPPCLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateOPPCLEntry@5157843(VAR CLEntry@5157802 : Record 21;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      UpdateCLEntry(CLEntry,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterUpdateOPPVLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateOPPVLEntry@5157844(VAR VLEntry@5157802 : Record 25;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      UpdateVLEntry(VLEntry,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostCustomerEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostCustomerEntry@5157853(VAR GenJnlLine@5157802 : Record 81;SalesHeader@5157803 : Record 36;VAR TotalSalesLine@5157804 : Record 37;VAR TotalSalesLineLCY@5157805 : Record 37);
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      UpdateSalesHeader(SalesHeader,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostVendorEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostVendorEntry@5157852(VAR GenJnlLine@5157802 : Record 81;VAR PurchHeader@5157803 : Record 38;VAR TotalPurchLine@5157804 : Record 39;VAR TotalPurchLineLCY@5157805 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      UpdatePurchHeader(PurchHeader,GenJnlLine);
+    END;
+
+    [EventSubscriber(Table,5157803,OnGetCLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillAppLineFromCustLedg@5157822(VAR Rec@5157802 : Record 5157803;CustEntry@5157803 : Record 21;AppDate@5157804 : Date);
+    VAR
+      MPDiscEntry@5157805 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF (MPDiscEntry."Pmt. Discount Date 2" > MPDiscEntry."Pmt. Discount Date") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date") AND
+           (MPDiscEntry."Pmt. Disc. Possible 2" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 2";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 2";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 2";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 3" > MPDiscEntry."Pmt. Discount Date 2") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 2") AND
+           (MPDiscEntry."Pmt. Disc. Possible 3" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 3";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 3";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 3";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 4" > MPDiscEntry."Pmt. Discount Date 3") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 3") AND
+           (MPDiscEntry."Pmt. Disc. Possible 4" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 4";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 4";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 4";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 5" > MPDiscEntry."Pmt. Discount Date 4") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 4") AND
+           (MPDiscEntry."Pmt. Disc. Possible 5" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 5";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 5";
+        END;
+        "Payment Discount Allowed" := "Pmt. Discount Date" >= AppDate;
+        "Pmt. Disc. % Original" := "Payment Discount %";
+      END;
+    END;
+
+    [EventSubscriber(Table,5157803,OnGetVLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillAppLineFromVendLedg@5157824(VAR Rec@5157802 : Record 5157803;VendEntry@5157803 : Record 25;AppDate@5157805 : Date);
+    VAR
+      MPDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Vendor,
+        VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF (MPDiscEntry."Pmt. Discount Date 2" > MPDiscEntry."Pmt. Discount Date") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date") AND
+           (MPDiscEntry."Pmt. Disc. Possible 2" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 2";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 2";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 2";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 3" > MPDiscEntry."Pmt. Discount Date 2") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 2") AND
+           (MPDiscEntry."Pmt. Disc. Possible 3" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 3";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 3";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 3";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 4" > MPDiscEntry."Pmt. Discount Date 3") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 3") AND
+           (MPDiscEntry."Pmt. Disc. Possible 4" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 4";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 4";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 4";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 5" > MPDiscEntry."Pmt. Discount Date 4") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 4") AND
+           (MPDiscEntry."Pmt. Disc. Possible 5" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+          "Pmt. Discount Possible" := MPDiscEntry."Pmt. Disc. Possible 5";
+          "Payment Discount %" := MPDiscEntry."Payment Discount % 5";
+        END;
+        "Payment Discount Allowed" := "Pmt. Discount Date" >= AppDate;
+        "Pmt. Disc. % Original" := "Payment Discount %";
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterCalcCLValues,"",Skip,Skip)]
+    PROCEDURE OnAfterCalcCLMPDiscDateinPmtImport@5157850(VAR CustEntry@5157803 : Record 21;AppDate@5157804 : Date);
+    VAR
+      MPDiscEntry@5157802 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      WITH CustEntry DO BEGIN
+        IF (MPDiscEntry."Pmt. Discount Date 2" > MPDiscEntry."Pmt. Discount Date") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date") AND
+           (MPDiscEntry."Pmt. Disc. Possible 2" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 2";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 2";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 2";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 3" > MPDiscEntry."Pmt. Discount Date 2") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 2") AND
+           (MPDiscEntry."Pmt. Disc. Possible 3" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 3";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 3";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 3";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 4" > MPDiscEntry."Pmt. Discount Date 3") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 3") AND
+           (MPDiscEntry."Pmt. Disc. Possible 4" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 4";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 4";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 4";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 5" > MPDiscEntry."Pmt. Discount Date 4") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 4") AND
+           (MPDiscEntry."Pmt. Disc. Possible 5" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 5";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 5";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterCalcVLValues,"",Skip,Skip)]
+    PROCEDURE OnAfterCalcVLMPDiscDateinPmtImport@5157849(VAR VendEntry@5157803 : Record 25;AppDate@5157804 : Date);
+    VAR
+      MPDiscEntry@5157802 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Vendor,
+        VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      WITH VendEntry DO BEGIN
+        IF (MPDiscEntry."Pmt. Discount Date 2" > MPDiscEntry."Pmt. Discount Date") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date") AND
+           (MPDiscEntry."Pmt. Disc. Possible 2" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 2";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 2";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 2";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 3" > MPDiscEntry."Pmt. Discount Date 2") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 2") AND
+           (MPDiscEntry."Pmt. Disc. Possible 3" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 3";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 3";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 3";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 4" > MPDiscEntry."Pmt. Discount Date 3") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 3") AND
+           (MPDiscEntry."Pmt. Disc. Possible 4" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 4";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 4";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 4";
+        END;
+        IF (MPDiscEntry."Pmt. Discount Date 5" > MPDiscEntry."Pmt. Discount Date 4") AND
+           (AppDate > MPDiscEntry."Pmt. Discount Date 4") AND
+           (MPDiscEntry."Pmt. Disc. Possible 5" <> 0)
+        THEN BEGIN
+          "Pmt. Discount Date" := MPDiscEntry."Pmt. Discount Date 5";
+          "Remaining Pmt. Disc. Possible" := MPDiscEntry."Pmt. Disc. Possible 5";
+          "Original Pmt. Discount %" := MPDiscEntry."Payment Discount % 5";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157895,OnAfterFillPaymentLineFromCustEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreatePmtLineFromCustinCustSuggestion@5157826(VAR PmtLine@5157802 : Record 5157897;CustEntry@5157803 : Record 21;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CreateCustPmtLine(PmtLine,CustEntry,PmtProposal);
+    END;
+
+    [EventSubscriber(Report,5157895,OnAfterFillPaymentLineFromVendEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreatePmtLineFromVendinCustSuggestion@5157827(VAR PmtLine@5157802 : Record 5157897;VendEntry@5157803 : Record 25;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CreateVendPmtLine(PmtLine,VendEntry,PmtProposal);
+    END;
+
+    [EventSubscriber(Report,5157892,OnAfterFillPaymentLineFromCustEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreatePmtLineFromCustinVendSuggestion@5157829(VAR PmtLine@5157802 : Record 5157897;CustEntry@5157803 : Record 21;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CreateCustPmtLine(PmtLine,CustEntry,PmtProposal);
+    END;
+
+    [EventSubscriber(Report,5157892,OnAfterFillPaymentLineFromVendEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreatePmtLineFromVendinVendSuggestion@5157828(VAR PmtLine@5157802 : Record 5157897;VendEntry@5157803 : Record 25;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CreateVendPmtLine(PmtLine,VendEntry,PmtProposal);
+    END;
+
+    [EventSubscriber(Report,5157895,OnAfterCalcPmtDiscDateFromCustEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscFromCustinCustSuggestion@5157858(CustLedgEntry@5157802 : Record 21;VAR PmtDiscDate@5157803 : Date;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CalcCustPmtDiscDate(CustLedgEntry,PmtDiscDate,PmtProposal);
+    END;
+
+    [EventSubscriber(Report,5157895,OnAfterCalcPmtDiscDateFromVendEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscFromVendinCustSuggestion@5157857(VendLedgEntry@5157802 : Record 25;VAR PmtDiscDate@5157803 : Date;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CalcVendPmtDiscDate(VendLedgEntry,PmtDiscDate,PmtProposal);
+    END;
+
+    [EventSubscriber(Report,5157892,OnAfterCalcPmtDiscDateFromCustEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscFromCustinVendSuggestion@5157856(CustLedgEntry@5157802 : Record 21;VAR PmtDiscDate@5157803 : Date;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CalcCustPmtDiscDate(CustLedgEntry,PmtDiscDate,PmtProposal);
+    END;
+
+    [EventSubscriber(Report,5157892,OnAfterCalcPmtDiscDateFromVendEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscFromVendinVendSuggestion@5157855(VendLedgEntry@5157802 : Record 25;VAR PmtDiscDate@5157803 : Date;PmtProposal@5157804 : Record 5157895);
+    BEGIN
+      CalcVendPmtDiscDate(VendLedgEntry,PmtDiscDate,PmtProposal);
+    END;
+
+    [EventSubscriber(Page,5157804,OnCalcPmtDiscPercent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcCLPmtDiscPercent@5157831(VAR CustEntry@5157802 : Record 21;VAR Percent@5157804 : Decimal;AppDate@5157803 : Date);
+    VAR
+      MPDiscEntry@5157806 : Record 5483213;
+      PmtDiscPossible@5157805 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF CustEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+        EXIT;
+      WITH MPDiscEntry DO BEGIN
+        IF AppDate <= CustEntry."Pmt. Discount Date" THEN
+          PmtDiscPossible := CustEntry."Remaining Pmt. Disc. Possible"
+        ELSE IF (AppDate <= "Pmt. Discount Date 2") AND ("Pmt. Disc. Possible 2" <> 0) AND ("Pmt. Discount Date 2" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 2"
+        ELSE IF (AppDate <= "Pmt. Discount Date 3") AND ("Pmt. Disc. Possible 3" <> 0) AND ("Pmt. Discount Date 3" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 3"
+        ELSE IF (AppDate <= "Pmt. Discount Date 4") AND ("Pmt. Disc. Possible 4" <> 0) AND ("Pmt. Discount Date 4" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 4"
+        ELSE IF (AppDate <= "Pmt. Discount Date 5") AND ("Pmt. Disc. Possible 5" <> 0) AND ("Pmt. Discount Date 5" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 5"
+        ELSE
+          PmtDiscPossible := 0;
+      END;
+      Percent := ROUND(PmtDiscPossible * 100 / CustEntry.Amount,0.01);
+    END;
+
+    [EventSubscriber(Page,5157805,OnCalcPmtDiscPercent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcVLPmtDiscPercent@5157832(VAR VendEntry@5157802 : Record 25;VAR Percent@5157806 : Decimal;AppDate@5157805 : Date);
+    VAR
+      MPDiscEntry@5157804 : Record 5483213;
+      PmtDiscPossible@5157803 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Vendor,
+        VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF VendEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+        EXIT;
+      WITH MPDiscEntry DO BEGIN
+        IF AppDate <= VendEntry."Pmt. Discount Date" THEN
+          PmtDiscPossible := VendEntry."Remaining Pmt. Disc. Possible"
+        ELSE IF (AppDate <= "Pmt. Discount Date 2") AND ("Pmt. Disc. Possible 2" <> 0) AND ("Pmt. Discount Date 2" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 2"
+        ELSE IF (AppDate <= "Pmt. Discount Date 3") AND ("Pmt. Disc. Possible 3" <> 0) AND ("Pmt. Discount Date 3" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 3"
+        ELSE IF (AppDate <= "Pmt. Discount Date 4") AND ("Pmt. Disc. Possible 4" <> 0) AND ("Pmt. Discount Date 4" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 4"
+        ELSE IF (AppDate <= "Pmt. Discount Date 5") AND ("Pmt. Disc. Possible 5" <> 0) AND ("Pmt. Discount Date 5" <> 0D) THEN
+          PmtDiscPossible := "Pmt. Disc. Possible 5"
+        ELSE
+          PmtDiscPossible := 0;
+      END;
+      Percent := ROUND(PmtDiscPossible * 100 / VendEntry.Amount,0.01);
+    END;
+
+    [EventSubscriber(Page,5157804,OnCalcPmtDiscAmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcCLPmtDiscAmt@5157835(CustEntry@5157802 : Record 21;Percent@5157803 : Decimal;PmtDiscBase@5157804 : Decimal;VAR PmtDiscAmt@5157807 : Decimal);
+    VAR
+      MPDiscEntry@5157806 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF CustEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+        EXIT;
+      PmtDiscAmt := ROUND(PmtDiscBase * Percent / 100,0.01);
+    END;
+
+    [EventSubscriber(Page,5157805,OnCalcPmtDiscAmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcVLPmtDiscAmt@5157838(VendEntry@5157802 : Record 25;Percent@5157803 : Decimal;PmtDiscBase@5157804 : Decimal;VAR PmtDiscAmt@5157807 : Decimal);
+    VAR
+      MPDiscEntry@5157806 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Vendor,
+        VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF VendEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+        EXIT;
+      PmtDiscAmt := ROUND(PmtDiscBase * Percent / 100,0.01);
+    END;
+
+    [EventSubscriber(Page,5157804,AfterOnAfterGetRecord,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetRecordApplyCust@5157833(VAR CustEntry@5157802 : Record 21;AppDate@5157803 : Date);
+    VAR
+      MPDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF CustEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+        EXIT;
+      WITH MPDiscEntry DO BEGIN
+        IF (AppDate <= "Pmt. Discount Date 2") AND ("Pmt. Disc. Possible 2" <> 0) AND ("Pmt. Discount Date 2" <> 0D) THEN
+          CustEntry."Pmt. Discount Date" := "Pmt. Discount Date 2"
+        ELSE IF (AppDate <= "Pmt. Discount Date 3") AND ("Pmt. Disc. Possible 3" <> 0) AND ("Pmt. Discount Date 3" <> 0D) THEN
+          CustEntry."Pmt. Discount Date" := "Pmt. Discount Date 3"
+        ELSE IF (AppDate <= "Pmt. Discount Date 4") AND ("Pmt. Disc. Possible 4" <> 0) AND ("Pmt. Discount Date 4" <> 0D) THEN
+          CustEntry."Pmt. Discount Date" := "Pmt. Discount Date 4"
+        ELSE IF (AppDate <= "Pmt. Discount Date 5") AND ("Pmt. Disc. Possible 5" <> 0) AND ("Pmt. Discount Date 5" <> 0D) THEN
+          CustEntry."Pmt. Discount Date" := "Pmt. Discount Date 5"
+        ELSE
+          CustEntry."Pmt. Discount Date" := "Pmt. Discount Date 5";
+      END;
+    END;
+
+    [EventSubscriber(Page,5157805,AfterOnAfterGetRecord,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetRecordApplyVend@5157834(VAR VendEntry@5157802 : Record 25;AppDate@5157803 : Date);
+    VAR
+      MPDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MPDiscEntry.GET(
+        MPDiscEntry."Account Type"::Vendor,
+        VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT;
+      IF NOT IsMPDiscEntry(MPDiscEntry) THEN
+        EXIT;
+      IF VendEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+        EXIT;
+      WITH MPDiscEntry DO BEGIN
+        IF (AppDate <= "Pmt. Discount Date 2") AND ("Pmt. Disc. Possible 2" <> 0) AND ("Pmt. Discount Date 2" <> 0D) THEN
+          VendEntry."Pmt. Discount Date" := "Pmt. Discount Date 2"
+        ELSE IF (AppDate <= "Pmt. Discount Date 3") AND ("Pmt. Disc. Possible 3" <> 0) AND ("Pmt. Discount Date 3" <> 0D) THEN
+          VendEntry."Pmt. Discount Date" := "Pmt. Discount Date 3"
+        ELSE IF (AppDate <= "Pmt. Discount Date 4") AND ("Pmt. Disc. Possible 4" <> 0) AND ("Pmt. Discount Date 4" <> 0D) THEN
+          VendEntry."Pmt. Discount Date" := "Pmt. Discount Date 4"
+        ELSE IF (AppDate <= "Pmt. Discount Date 5") AND ("Pmt. Disc. Possible 5" <> 0) AND ("Pmt. Discount Date 5" <> 0D) THEN
+          VendEntry."Pmt. Discount Date" := "Pmt. Discount Date 5"
+        ELSE
+          VendEntry."Pmt. Discount Date" := "Pmt. Discount Date 5";
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157845();
+    VAR
+      LicPermission@5157802 : Record 2000000043;
+    BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"Multiple Pmt. Discount Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          CreateRoleMP;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeOpenOPplusPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeOpenOPPPage@5157851(VAR RecRef@5157802 : RecordRef;VAR Called@5157803 : Boolean);
+    VAR
+      PmtTerms@5157804 : Record 3;
+      OPPPmtTerms@5157805 : Page 5483218;
+    BEGIN
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF RecRef.NUMBER <> DATABASE::"Payment Terms" THEN
+        EXIT;
+      RecRef.SETTABLE(PmtTerms);
+      OPPPmtTerms.SETRECORD(PmtTerms);
+      OPPPmtTerms.SETTABLEVIEW(PmtTerms);
+      OPPPmtTerms.RUN;
+      Called := TRUE;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidatePmtTermsGenJnlLine@5157863(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157804 : Record 3;
+      MultiplePmtDiscEntry@5157807 : Record 5483213;
+      Customer@5157808 : Record 18;
+      Vendor@5157809 : Record 23;
+      GenJournalLine@5157806 : Record 81;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF Rec."Line No." = 0 THEN
+        EXIT;
+      IF NOT GenJournalLine.GET(Rec."Journal Template Name",Rec."Journal Batch Name",Rec."Line No.") THEN
+        EXIT;
+
+      IF (Rec."Applied Account No." = '') OR
+         (Rec."Applied Account No." <> xRec."Applied Account No.") OR
+         (Rec."Document Type" <> xRec."Document Type") OR
+         (Rec."Payment Terms Code" <> xRec."Payment Terms Code") OR
+         (Rec."Document No." <> xRec."Document No.")
+      THEN
+        DeleteMPDiscEntryFromGenJnlLine(xRec,FALSE);
+
+      IF Rec."Applied Account No." = '' THEN
+        EXIT;
+
+      IF NOT PaymentTerms.GET(Rec."Payment Terms Code") THEN
+        CLEAR(PaymentTerms);
+
+      IF Rec."Applied Account Type" = Rec."Applied Account Type"::Customer THEN BEGIN
+        Customer.GET(Rec."Applied Account No.");
+        IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Customer."Value Date Calculation") = '') THEN BEGIN
+          DeleteMPDiscEntryFromGenJnlLine(xRec,FALSE);
+          EXIT;
+        END;
+      END ELSE IF Rec."Applied Account Type" = Rec."Applied Account Type"::Vendor THEN BEGIN
+        Vendor.GET(Rec."Applied Account No.");
+        IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Vendor."Value Date Calculation") = '') THEN BEGIN
+          DeleteMPDiscEntryFromGenJnlLine(xRec,FALSE);
+          EXIT;
+        END;
+      END;
+
+      IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo"]) AND NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+        DeleteMPDiscEntryFromGenJnlLine(xRec,FALSE);
+        EXIT;
+      END;
+
+      IF NOT InsertMPDiscEntryFromGenJnlLine(Rec,MultiplePmtDiscEntry) THEN
+        EXIT;
+      WITH MultiplePmtDiscEntry DO BEGIN
+        IF Rec."Applied Account Type" = Rec."Applied Account Type"::Customer THEN
+          "Value Date Calculation" := Customer."Value Date Calculation"
+        ELSE IF Rec."Applied Account Type" = Rec."Applied Account Type"::Vendor THEN
+          "Value Date Calculation" := Vendor."Value Date Calculation";
+
+        UpdateEntry(MultiplePmtDiscEntry,PaymentTerms);
+        IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo"]) AND PaymentTerms."Immediate Annuity Credit Disc." THEN
+          Rec."Due Date" := Rec."Document Date"
+        ELSE
+          Rec."Due Date" := "Due Date";
+        Rec."Pmt. Discount Date" := "Pmt. Discount Date";
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidatePmtTermsSalesHeader@5157862(VAR Rec@5157802 : Record 36;VAR xRec@5157803 : Record 36;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157807 : Record 3;
+      PaymentTerms2@5157806 : Record 3;
+      MultiplePmtDiscEntry@5157804 : Record 5483213;
+      Customer@5157808 : Record 18;
+      SalesHeader@5157809 : Record 36;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF Rec."No." = '' THEN
+        EXIT;
+      IF (NOT SalesHeader.GET(Rec."Document Type",Rec."No.")) AND (Rec."No." = '') THEN
+        EXIT;
+      IF NOT PaymentTerms.GET(Rec."Payment Terms Code") THEN
+        CLEAR(PaymentTerms);
+      IF NOT PaymentTerms2.GET(xRec."Payment Terms Code") THEN
+        CLEAR(PaymentTerms2);
+      IF IsMPDisc(PaymentTerms2) AND NOT IsMPDisc(PaymentTerms) THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(xRec,FALSE);
+        EXIT;
+      END;
+
+      IF NOT Customer.GET(Rec."Bill-to Customer No.") THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(xRec,FALSE);
+        EXIT;
+      END;
+      IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Customer."Value Date Calculation") = '') THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(xRec,FALSE);
+        EXIT;
+      END;
+
+      IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo",Rec."Document Type"::"Return Order"]) AND NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(xRec,FALSE);
+        EXIT;
+      END;
+      IF (Rec."Payment Discount %" = 0) AND (FORMAT(PaymentTerms."Value Date Calculation") = '') AND (FORMAT(Customer."Value Date Calculation") = '') THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(xRec,FALSE);
+        EXIT;
+      END;
+
+      InsertMPDiscEntryFromSalesHeader(Rec,MultiplePmtDiscEntry);
+      WITH MultiplePmtDiscEntry DO BEGIN
+        IF FORMAT(Customer."Value Date Calculation") <> ''  THEN
+          "Value Date Calculation" := Customer."Value Date Calculation"
+        ELSE
+          "Value Date Calculation" := PaymentTerms."Value Date Calculation";
+        UpdateEntry(MultiplePmtDiscEntry,PaymentTerms);
+        IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo",Rec."Document Type"::"Return Order"]) AND PaymentTerms."Immediate Annuity Credit Disc." THEN
+          Rec."Due Date" := Rec."Document Date"
+        ELSE
+          Rec."Due Date" := "Due Date";
+        Rec."Pmt. Discount Date" := "Pmt. Discount Date";
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidatePmtTermsPurchHeader@5157861(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157807 : Record 3;
+      PaymentTerms2@5157806 : Record 3;
+      MultiplePmtDiscEntry@5157804 : Record 5483213;
+      Vendor@5157808 : Record 23;
+      PurchHeader@5157809 : Record 38;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF Rec."No." = '' THEN
+        EXIT;
+      IF (NOT PurchHeader.GET(Rec."Document Type",Rec."No.")) AND (Rec."No." = '') THEN
+        EXIT;
+      IF NOT PaymentTerms.GET(Rec."Payment Terms Code") THEN
+        CLEAR(PaymentTerms);
+      IF NOT PaymentTerms2.GET(xRec."Payment Terms Code") THEN
+        CLEAR(PaymentTerms2);
+      IF IsMPDisc(PaymentTerms2) AND NOT IsMPDisc(PaymentTerms) THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(xRec,FALSE);
+        EXIT;
+      END;
+
+      IF NOT Vendor.GET(Rec."Pay-to Vendor No.") THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(xRec,FALSE);
+        EXIT;
+      END;
+      IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Vendor."Value Date Calculation") = '') THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(xRec,FALSE);
+        EXIT;
+      END;
+
+      IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo",Rec."Document Type"::"Return Order"]) AND NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(xRec,FALSE);
+        EXIT;
+      END;
+
+      IF (Rec."Payment Discount %" = 0) AND (FORMAT(PaymentTerms."Value Date Calculation") = '') AND (FORMAT(Vendor."Value Date Calculation") = '')THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(xRec,FALSE);
+        EXIT;
+      END;
+
+      InsertMPDiscEntryFromPurchHeader(Rec,MultiplePmtDiscEntry);
+      WITH MultiplePmtDiscEntry DO BEGIN
+        IF FORMAT(Vendor."Value Date Calculation") <> '' THEN
+          "Value Date Calculation" := Vendor."Value Date Calculation"
+        ELSE
+          "Value Date Calculation" := PaymentTerms."Value Date Calculation";
+        UpdateEntry(MultiplePmtDiscEntry,PaymentTerms);
+        IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo",Rec."Document Type"::"Return Order"]) AND PaymentTerms."Immediate Annuity Credit Disc." THEN
+          Rec."Due Date" := Rec."Document Date"
+        ELSE
+          Rec."Due Date" := "Due Date";
+        Rec."Pmt. Discount Date" := "Pmt. Discount Date";
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteSalesHeader@5157865(VAR Rec@5157802 : Record 36;RunTrigger@5157803 : Boolean);
+    VAR
+      MultiplePmtDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Customer,0,'','',0,
+        Rec."Document Type",
+        Rec."No.")
+      THEN
+        MultiplePmtDiscEntry.DELETE;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeletePurchHeader@5157864(VAR Rec@5157802 : Record 38;RunTrigger@5157803 : Boolean);
+    VAR
+      MultiplePmtDiscEntry@5157804 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Vendor,0,'','',0,
+        Rec."Document Type",
+        Rec."No.")
+      THEN
+        MultiplePmtDiscEntry.DELETE;
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeInsertEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInsertGenJnlLine@5157867(VAR Rec@5157802 : Record 81;RunTrigger@5157803 : Boolean);
+    VAR
+      PaymentTerms@5157808 : Record 3;
+      MultiplePmtDiscEntry@5157807 : Record 5483213;
+      Customer@5157806 : Record 18;
+      Vendor@5157805 : Record 23;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF Rec."Line No." = 0 THEN
+        EXIT;
+      IF Rec."Applied Account No." = '' THEN
+        EXIT;
+      IF NOT PaymentTerms.GET(Rec."Payment Terms Code") THEN
+        CLEAR(PaymentTerms);
+
+      IF Rec."Applied Account Type" = Rec."Applied Account Type"::Customer THEN BEGIN
+        Customer.GET(Rec."Applied Account No.");
+        IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Customer."Value Date Calculation") = '') THEN BEGIN
+          DeleteMPDiscEntryFromGenJnlLine(Rec,FALSE);
+          EXIT;
+        END;
+      END ELSE IF Rec."Applied Account Type" = Rec."Applied Account Type"::Vendor THEN BEGIN
+        Vendor.GET(Rec."Applied Account No.");
+        IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Vendor."Value Date Calculation") = '') THEN BEGIN
+          DeleteMPDiscEntryFromGenJnlLine(Rec,FALSE);
+          EXIT;
+        END;
+      END;
+
+      IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo"]) AND NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+        DeleteMPDiscEntryFromGenJnlLine(Rec,FALSE);
+        EXIT;
+      END;
+      IF NOT InsertMPDiscEntryFromGenJnlLine(Rec,MultiplePmtDiscEntry) THEN
+        EXIT;
+      WITH MultiplePmtDiscEntry DO BEGIN
+        IF Rec."Applied Account Type" = Rec."Applied Account Type"::Customer THEN BEGIN
+          IF FORMAT(Customer."Value Date Calculation") <> '' THEN
+            "Value Date Calculation" := Customer."Value Date Calculation"
+          ELSE
+            "Value Date Calculation" := PaymentTerms."Value Date Calculation";
+        END ELSE IF Rec."Applied Account Type" = Rec."Applied Account Type"::Vendor THEN
+          IF FORMAT(Vendor."Value Date Calculation") <> '' THEN
+            "Value Date Calculation" := Vendor."Value Date Calculation"
+          ELSE
+            "Value Date Calculation" := PaymentTerms."Value Date Calculation";
+
+        UpdateEntry(MultiplePmtDiscEntry,PaymentTerms);
+        IF (Rec."Document Type" IN [Rec."Document Type"::"Credit Memo"]) AND PaymentTerms."Immediate Annuity Credit Disc." THEN
+          Rec."Due Date" := Rec."Document Date"
+        ELSE
+          Rec."Due Date" := "Due Date";
+        Rec."Pmt. Discount Date" := "Pmt. Discount Date";
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterInitRecord,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitSalesHeader@5157873(VAR SalesHeader@5157802 : Record 36);
+    VAR
+      PaymentTerms@5157808 : Record 3;
+      MultiplePmtDiscEntry@5157806 : Record 5483213;
+      Customer@5157805 : Record 18;
+    BEGIN
+      IF SalesHeader.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF SalesHeader."No." = '' THEN
+        EXIT;
+      IF NOT PaymentTerms.GET(SalesHeader."Payment Terms Code") THEN
+        CLEAR(PaymentTerms);
+      IF NOT Customer.GET(SalesHeader."Bill-to Customer No.") THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(SalesHeader,FALSE);
+        EXIT;
+      END;
+      IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Customer."Value Date Calculation") = '') THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(SalesHeader,FALSE);
+        EXIT;
+      END;
+
+      IF (SalesHeader."Document Type" IN [SalesHeader."Document Type"::"Credit Memo",SalesHeader."Document Type"::"Return Order"]) AND NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(SalesHeader,FALSE);
+        EXIT;
+      END;
+      IF (SalesHeader."Payment Discount %" = 0) AND (FORMAT(PaymentTerms."Value Date Calculation") = '') AND (FORMAT(Customer."Value Date Calculation") = '') THEN BEGIN
+        DeleteMPDiscEntryFromSalesHeader(SalesHeader,FALSE);
+        EXIT;
+      END;
+
+      InsertMPDiscEntryFromSalesHeader(SalesHeader,MultiplePmtDiscEntry);
+      WITH MultiplePmtDiscEntry DO BEGIN
+        IF FORMAT(Customer."Value Date Calculation") <> '' THEN
+          "Value Date Calculation" := Customer."Value Date Calculation"
+        ELSE
+          "Value Date Calculation" := PaymentTerms."Value Date Calculation";
+        UpdateEntry(MultiplePmtDiscEntry,PaymentTerms);
+        IF (SalesHeader."Document Type" IN [SalesHeader."Document Type"::"Credit Memo",SalesHeader."Document Type"::"Return Order"]) AND PaymentTerms."Immediate Annuity Credit Disc." THEN
+          SalesHeader."Due Date" := SalesHeader."Document Date"
+        ELSE
+          SalesHeader."Due Date" := "Due Date";
+        SalesHeader."Pmt. Discount Date" := "Pmt. Discount Date";
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterInitRecord,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitPurchHeader@5157874(VAR PurchHeader@5157802 : Record 38);
+    VAR
+      PaymentTerms@5157808 : Record 3;
+      MultiplePmtDiscEntry@5157806 : Record 5483213;
+      Vendor@5157805 : Record 23;
+    BEGIN
+      IF PurchHeader.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF PurchHeader."No." = '' THEN
+        EXIT;
+      IF NOT PaymentTerms.GET(PurchHeader."Payment Terms Code") THEN
+        CLEAR(PaymentTerms);
+
+      IF NOT Vendor.GET(PurchHeader."Pay-to Vendor No.") THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(PurchHeader,FALSE);
+        EXIT;
+      END;
+      IF NOT IsMPDisc(PaymentTerms) AND (FORMAT(Vendor."Value Date Calculation") = '') THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(PurchHeader,FALSE);
+        EXIT;
+      END;
+
+      IF (PurchHeader."Document Type" IN [PurchHeader."Document Type"::"Credit Memo",PurchHeader."Document Type"::"Return Order"]) AND NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(PurchHeader,FALSE);
+        EXIT;
+      END;
+
+      IF (PurchHeader."Payment Discount %" = 0) AND (FORMAT(PaymentTerms."Value Date Calculation") = '') AND (FORMAT(Vendor."Value Date Calculation") = '')THEN BEGIN
+        DeleteMPDiscEntryFromPurchHeader(PurchHeader,FALSE);
+        EXIT;
+      END;
+
+      InsertMPDiscEntryFromPurchHeader(PurchHeader,MultiplePmtDiscEntry);
+      WITH MultiplePmtDiscEntry DO BEGIN
+        IF FORMAT(Vendor."Value Date Calculation") <> '' THEN
+          "Value Date Calculation" := Vendor."Value Date Calculation"
+        ELSE
+          "Value Date Calculation" := PaymentTerms."Value Date Calculation";
+        UpdateEntry(MultiplePmtDiscEntry,PaymentTerms);
+        IF (PurchHeader."Document Type" IN [PurchHeader."Document Type"::"Credit Memo",PurchHeader."Document Type"::"Return Order"]) AND PaymentTerms."Immediate Annuity Credit Disc." THEN
+          PurchHeader."Due Date" := PurchHeader."Document Date"
+        ELSE
+          PurchHeader."Due Date" := "Due Date";
+        PurchHeader."Pmt. Discount Date" := "Pmt. Discount Date";
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnGetFurtherLicenseInfo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetFurtherLicenseInfoMP@5157866(VAR Sender@5157803 : Codeunit 5158000;VAR G5157970Licensed@5157804 : Boolean;VAR G5157970Active@5157805 : Boolean);
+    VAR
+      MPSetup@5157802 : Record 5483212;
+    BEGIN
+      Sender.GetFurtherLicenseInfo(5483212,G5157970Licensed,G5157970Active);
+      IF MPSetup.GET THEN
+        G5157970Active := MPSetup."Enable Multiple Pmt. Discount";
+    END;
+
+    [EventSubscriber(Table,21,OnAfterValidateEvent,"Pmt. Discount Date",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustEntryPmtDiscDate@5157870(VAR Rec@5157802 : Record 21;VAR xRec@5157803 : Record 21;CurrFieldNo@5157804 : Integer);
+    VAR
+      MultiplePmtDiscEntry@5157806 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Customer,Rec."Entry No.",'','',0,Rec."Document Type",Rec."Document No.") THEN
+        EXIT;
+      MultiplePmtDiscEntry."Pmt. Discount Date" := Rec."Pmt. Discount Date";
+      MultiplePmtDiscEntry.MODIFY;
+    END;
+
+    [EventSubscriber(Table,21,OnAfterValidateEvent,"Due Date",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustEntryDueDate@5157875(VAR Rec@5157802 : Record 21;VAR xRec@5157803 : Record 21;CurrFieldNo@5157804 : Integer);
+    VAR
+      MultiplePmtDiscEntry@5157805 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Customer,Rec."Entry No.",'','',0,Rec."Document Type",Rec."Document No.") THEN
+        EXIT;
+      MultiplePmtDiscEntry."Due Date" := Rec."Due Date";
+      MultiplePmtDiscEntry.MODIFY;
+    END;
+
+    [EventSubscriber(Table,25,OnAfterValidateEvent,"Pmt. Discount Date",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateVendEntryPmtDiscDate@5157871(VAR Rec@5157802 : Record 25;VAR xRec@5157803 : Record 25;CurrFieldNo@5157804 : Integer);
+    VAR
+      MultiplePmtDiscEntry@5157805 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Vendor,Rec."Entry No.",'','',0,Rec."Document Type",Rec."Document No.") THEN
+        EXIT;
+      MultiplePmtDiscEntry."Pmt. Discount Date" := Rec."Pmt. Discount Date";
+      MultiplePmtDiscEntry.MODIFY;
+    END;
+
+    [EventSubscriber(Table,25,OnAfterValidateEvent,"Due Date",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateVendEntryDueDate@5157876(VAR Rec@5157802 : Record 25;VAR xRec@5157803 : Record 25;CurrFieldNo@5157804 : Integer);
+    VAR
+      MultiplePmtDiscEntry@5157805 : Record 5483213;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT OPPLicInfo.IsMP THEN
+        EXIT;
+      IF NOT MultiplePmtDiscEntry.GET(MultiplePmtDiscEntry."Account Type"::Vendor,Rec."Entry No.",'','',0,Rec."Document Type",Rec."Document No.") THEN
+        EXIT;
+      MultiplePmtDiscEntry."Due Date" := Rec."Due Date";
+      MultiplePmtDiscEntry.MODIFY;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      MP   01.06.16   Multiple Pmt. Discount
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+    }
+    END.
+  }
+}
+

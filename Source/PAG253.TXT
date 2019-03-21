@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -126,6 +126,18 @@
                                  IncomingDocument@1000 : Record 130;
                                BEGIN
                                  VALIDATE("Incoming Document Entry No.",IncomingDocument.SelectIncomingDocument("Incoming Document Entry No.",RECORDID));
+                               END;
+                                }
+      { 5157805 ;2   ;Separator  }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 PmtTools@5157893 : Codeunit 5157892;
+                               BEGIN
+                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
                                END;
                                 }
       { 41      ;1   ;ActionGroup;
@@ -804,11 +816,25 @@
                 SourceExpr="Inv. Discount (LCY)";
                 Visible=FALSE }
 
+    { 5157801;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
@@ -1050,6 +1076,15 @@
       // Hide amount, account type columns and set default account type to Customer.
       // Show a new column named document amount where user will enter amount for the line
       // By DEFAULT this page opens up in simple page layout.
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - New Fields added
+                      - New MenuItem on Button Line (Single Payment)
+      -----------------------------------------------------
     }
     END.
   }

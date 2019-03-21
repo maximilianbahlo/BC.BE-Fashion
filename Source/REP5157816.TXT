@@ -1,0 +1,425 @@
+﻿OBJECT Report 5157816 Pmt. Import via REMADV as CSV
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Import via REMADV als CSV;
+               ENU=Pmt. Import via REMADV as CSV];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  CLEARALL;
+                  IF InitReport('',TRUE) <> '' THEN
+                    ProcessFile;
+                END;
+
+    OnPostReport=BEGIN
+                   PmtDocumentTemp.RESET;
+                   IF PmtDocumentTemp.FINDSET(FALSE) THEN
+                     REPEAT
+                       InsertBankDoc;
+                       PmtDocument.Amount := PmtDocumentTemp.Dec1;
+                       PmtDocument."Posting Date" := PmtDate;
+                       PmtDocument."Business Case Code" := PmtDocumentTemp.Code1;
+                       PmtDocument."Fee 1 Declared" := PmtDocumentTemp.Dec2;
+                       PmtDocument.Orderer := '';
+                       PmtDocument."Orderer 2" := '';
+                       PmtDocument.MODIFY;
+                     UNTIL PmtDocumentTemp.NEXT = 0;
+                   IF ServerFilename <> '' THEN
+                     FinishReport;
+                 END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Zlg. Import via Kreditkarte (EPA);
+                 ENU=Pmt. Import via CC (EPA)];
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@5157862 : TextConst 'DEU=%1 kann nicht geöffnet werden.;ENU=%1 could not be opened.';
+      Text002@5157854 : TextConst 'DEU=Importiere Belege...\\;ENU=Importing Statement...\\';
+      Text003@5157853 : TextConst 'DEU=Dateiname        #1##################\;ENU=Filename    #1##################\';
+      Text004@5157852 : TextConst 'DEU=Schnittstelle    #2##################\\;ENU=Interface   #2##################\\';
+      Text005@5157851 : TextConst 'DEU=Datensatz\;ENU=Records\';
+      Text006@5157850 : TextConst 'DEU="  gelesen   #3##################";ENU="  read      #3##################"';
+      PmtDocument@5157849 : Record 5157809;
+      PmtDocument2@5157848 : Record 5157809;
+      PmtDocumentTemp@5157804 : TEMPORARY Record 5157998;
+      ImportRegister@5157847 : Record 5157808;
+      OPplusSetup@5157846 : Record 5157802;
+      ImportInterface@5157842 : Record 5157810;
+      CompanyTemp@5157841 : TEMPORARY Record 2000000006;
+      NoSeriesMgmt@5157840 : Codeunit 396;
+      FinanceTools@5157826 : Codeunit 5157802;
+      Window@5157839 : Dialog;
+      UserInterface@5157827 : Boolean;
+      PortCode@5157828 : Text[30];
+      ImportFileName@5157813 : Text[255];
+      ServerFilename@5157802 : Text[1024];
+      Process@5157837 : Boolean;
+      Line@5157834 : Text[1024];
+      AnsiConvert@5157832 : Boolean;
+      LineNo@5157831 : Integer;
+      EntryNo@5157825 : Integer;
+      StmtLineNo@5157812 : Integer;
+      ImportNo@5157823 : Code[20];
+      CurrTime@5157822 : Time;
+      CurrDate@5157821 : Date;
+      CurrUser@5157820 : Code[50];
+      ImportOK@5157815 : Boolean;
+      AccountsInserted@5157814 : Integer;
+      StartAmount@5157808 : Boolean;
+      Text100@5157865 : TextConst 'DEU=REMADV Dateien als CSV importieren;ENU=Import REMADV as CSV File';
+      Text101@5157864 : TextConst 'DEU=CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*;ENU=CSV Files (*.csv)|*.csv|All Files (*.*)|*.*';
+      PmtDate@5157806 : Date;
+      LineContent@5157807 : ARRAY [20] OF Text[250];
+      i@5157809 : Integer;
+      j@5157810 : Integer;
+      TempLine@5157811 : Integer;
+      AccountingRule@5157816 : Record 5157811;
+      AccoutingRuleEntryNo@5157817 : Integer;
+      REMADVTxt@5157818 : TextConst 'DEU=REMADV;ENU=REMADV';
+      OPPTriggerMgt@5157824 : Codeunit 5158001;
+      TempBlob@5157819 : TEMPORARY Record 99008535;
+      ExtTxt@5157803 : TextConst 'DEU=*.csv;ENU=*.csv';
+      FileMgt@5157829 : Codeunit 419;
+
+    LOCAL PROCEDURE InsertBankDoc@5157808();
+    BEGIN
+      WITH PmtDocument DO BEGIN
+        CHANGECOMPANY(ImportInterface."Import to Company");
+        EntryNo := EntryNo + 1;
+        "Entry No." := EntryNo;
+        "Pmt. Import Interface Code" := ImportInterface.Code;
+        "Import Register No." := ImportNo;
+        "Statement No." := FORMAT(ImportInterface."Last Statement");
+        StmtLineNo += 1;
+        "Statement Line No." := StmtLineNo ;
+        "Import Date" := CurrDate;
+        "Import Time" := CurrTime;
+        "User ID" := CurrUser;
+        "Import in Acc. Type" := ImportInterface."Import to Account Type";
+        "Import in Acc. No." := ImportInterface."Import to Account No.";
+        INSERT;
+      END;
+
+      PmtDocument.MODIFY;
+    END;
+
+    LOCAL PROCEDURE FormatDate@1140007(TextVar@5157802 : Text[8]) : Date;
+    BEGIN
+      // Not in Use
+    END;
+
+    LOCAL PROCEDURE InsertJournal@5157807(Comp@5157802 : Text[30];Interface@5157803 : Code[20]) : Code[20];
+    BEGIN
+      WITH ImportRegister DO BEGIN
+        CHANGECOMPANY(Comp);
+        SETRANGE("Pmt. Import Interface",Interface);
+        SETRANGE("In Progress",TRUE);
+        IF NOT FINDFIRST THEN BEGIN
+          INIT;
+          "No." := NoSeriesMgmt.GetNextNo(OPplusSetup."Pmt. Import Journal Nos.",CurrDate,TRUE);
+          "Pmt. Import Interface" := Interface;
+          "No. Series" := OPplusSetup."Pmt. Import Journal Nos.";
+          "Port Code" := 'REMADV';
+          Filename := COPYSTR(ImportFileName,1,MAXSTRLEN(Filename));
+          "Import Date" := CurrDate;
+          "Import Time" := CurrTime;
+          "User ID" := CurrUser;
+          "In Progress" := TRUE;
+          IF NOT GET("No.") THEN BEGIN
+            INSERT;
+            ImportOK := TRUE;
+          END;
+        END;
+      END;
+      EXIT(ImportRegister."No.");
+    END;
+
+    LOCAL PROCEDURE ProcessFile@5157805();
+    VAR
+      Stream@5157804 : InStream;
+      Max@5157802 : Integer;
+    BEGIN
+      Max := MAXSTRLEN(Line);
+      TempBlob.Blob.CREATEINSTREAM(Stream);
+      WHILE NOT Stream.EOS DO BEGIN
+        Stream.READTEXT(Line,Max);
+        IF AccountsInserted = 0 THEN
+          ProcessLine;
+      END;
+      CLEAR(Stream);
+    END;
+
+    LOCAL PROCEDURE ProcessLine@5157804();
+    VAR
+      Type@5157802 : Code[20];
+    BEGIN
+      LineNo += 1;
+      IF UserInterface THEN
+        Window.UPDATE(3,LineNo);
+
+      IF AnsiConvert THEN
+        Line := FinanceTools.Ansi2Ascii(Line);
+
+      CLEAR(LineContent);
+      i := 0;
+
+      WHILE (STRPOS(Line,';') > 0) OR (Line <> '') DO BEGIN
+        i += 1;
+        j := STRPOS(Line,';');
+        IF j > 0 THEN BEGIN
+          LineContent[i] := DELCHR(COPYSTR(Line,1,j-1),'<>');
+          Line := COPYSTR(Line,j + 1);
+        END ELSE BEGIN
+          LineContent[i] := DELCHR(Line,'<>');
+          Line := '';
+        END;
+      END;
+
+      Type := LineContent[1];
+
+      CASE Type OF
+        '10' : GetInterface; // Header
+        ELSE
+          ProcessData;
+      END;
+    END;
+
+    LOCAL PROCEDURE InitReport@5157803(FileName@5157804 : Text[1024];Verbose@5157803 : Boolean) : Text[255];
+    BEGIN
+      UserInterface := GUIALLOWED AND Verbose;
+      PortCode := REMADVTxt;
+      ServerFilename := OPPTriggerMgt.BLOBImportGateway(TempBlob,FileName,Text100,Text101,ExtTxt,TRUE,0);
+      ImportFileName := FileMgt.GetFileName(ServerFilename);
+      IF NOT TempBlob.Blob.HASVALUE THEN
+        ERROR(Text000,ImportFileName);
+
+      OPplusSetup.GET;
+      OPplusSetup.TESTFIELD("Pmt. Import Journal Nos.");
+      OPplusSetup.TESTFIELD("Pmt. Import Interface Nos.");
+
+      CompanyTemp.Name := COMPANYNAME;
+      CompanyTemp.INSERT;
+
+      CurrTime := TIME;
+      CurrDate := TODAY;
+      CurrUser := USERID;
+
+      IF UserInterface THEN BEGIN
+        Window.OPEN(Text002 + Text003 + Text004 + Text005 + Text006);
+        Window.UPDATE(1,ImportFileName);
+        Window.UPDATE(2,PortCode);
+      END;
+
+      EXIT(ImportFileName);
+    END;
+
+    LOCAL PROCEDURE FinishReport@5157802() : Integer;
+    BEGIN
+      IF StartAmount THEN
+        InsertBankDoc;
+      IF UserInterface THEN
+        Window.CLOSE;
+      IF NOT CompanyTemp.FINDFIRST THEN BEGIN
+        CompanyTemp.Name := COMPANYNAME;
+        CompanyTemp.INSERT;
+      END;
+      ImportRegister.RESET;
+      CompanyTemp.FINDFIRST;
+      REPEAT
+        ImportRegister.CHANGECOMPANY(CompanyTemp.Name);
+        ImportRegister.MODIFYALL("In Progress",FALSE);
+      UNTIL CompanyTemp.NEXT = 0;
+      IF (AccountsInserted > 0) AND UserInterface THEN
+        FinanceTools.AskSetupNewInterfaces(AccountsInserted,0);
+      EXIT(AccountsInserted);
+    END;
+
+    LOCAL PROCEDURE GetInterface@5157809();
+    BEGIN
+      ImportInterface.RESET;
+      ImportInterface.SETCURRENTKEY("Interface Currency-ID","Interface Bank-ID","Interface Account No.");
+      ImportInterface.SETRANGE("Interface Bank-ID",'REMADV');
+      ImportInterface.SETRANGE("Interface Account No.",LineContent[5]);
+      ImportInterface.SETRANGE("Interface Currency-ID",'EUR');
+
+      IF NOT ImportInterface.FINDFIRST THEN BEGIN
+        OPplusSetup.GET;
+        ImportInterface.INIT;
+        ImportInterface.Code := NoSeriesMgmt.GetNextNo(OPplusSetup."Pmt. Import Interface Nos.",TODAY,TRUE);
+        ImportInterface."Interface Bank-ID" := 'REMADV';
+        ImportInterface."Interface Account No." := LineContent[5];
+        ImportInterface."Interface Currency-ID" := 'EUR';
+        ImportInterface.New := TRUE;
+        ImportInterface.INSERT;
+        Process := TRUE;
+        AccountsInserted += 1;
+      END ELSE BEGIN
+        // no company: skip line
+        IF STRLEN(ImportInterface."Import to Company") = 0 THEN
+          Process := FALSE
+        ELSE BEGIN
+          Process := TRUE;
+          IF EVALUATE(PmtDate,LineContent[6]) THEN;
+          AnsiConvert := ImportInterface."Convert ANSI To ASCII";
+          IF NOT CompanyTemp.GET(ImportInterface."Import to Company") THEN BEGIN
+            CompanyTemp.Name := ImportInterface."Import to Company";
+            CompanyTemp.INSERT;
+          END;
+          ImportNo := InsertJournal(CompanyTemp.Name,ImportInterface.Code);
+          FinanceTools.GetPmtImportLineEntryNo(EntryNo,ImportInterface);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessData@5157806();
+    VAR
+      Type@5157802 : Code[20];
+    BEGIN
+      Type := LineContent[1];
+
+      CASE Type OF
+        '20' : // invoice
+          BEGIN
+            PmtDocument.INIT;
+            InsertBankDoc;
+            IF EVALUATE(PmtDocument.Amount,CONVERTSTR(LineContent[8],'.+',', ')) THEN;
+            PmtDocument."Posting Date" := PmtDate;
+            PmtDocument."Business Case Code" := LineContent[1] + '_' + LineContent[4];
+            PmtDocument."Reason Row 1" := LineContent[3];
+            PmtDocument."Reason Row 2" := 'ILN: ' + LineContent[6];
+            PmtDocument."Reason Row 3" := LineContent[5];
+            PmtDocument.Orderer := COPYSTR(LineContent[7],1,35);
+            PmtDocument."Orderer 2" := COPYSTR(LineContent[7],36);
+            PmtDocument."Bank Account-ID" := ImportInterface."Interface Account No.";
+            PmtDocument.MODIFY;
+
+            AccountingRule.RESET;
+            AccountingRule.SETCURRENTKEY(Catchword);
+            AccountingRule.SETRANGE("Field No.",42);
+            AccountingRule.SETRANGE(Catchword,PmtDocument."Business Case Code");
+            AccountingRule.SETRANGE("Catchword 2",ImportInterface."Interface Account No.");
+            IF NOT AccountingRule.FINDFIRST THEN BEGIN
+              AccountingRule.RESET;
+              IF AccountingRule.FINDLAST THEN
+                AccoutingRuleEntryNo := AccountingRule."No."
+              ELSE
+                AccoutingRuleEntryNo := 0;
+              AccountingRule.INIT;
+              AccountingRule."No." := AccoutingRuleEntryNo + 1;
+              AccountingRule."Field No." := 42;
+              AccountingRule.Catchword := PmtDocument."Business Case Code";
+              AccountingRule."Catchword 2" := ImportInterface."Interface Account No.";
+              AccountingRule."Import to Account No." := ImportInterface."Import to Account No.";
+              AccountingRule."Insert per Doc." := TRUE;
+              AccountingRule.INSERT;
+            END;
+
+          END;
+        '30' : // debit note
+          BEGIN
+            PmtDocument2.INIT;
+            IF EVALUATE(PmtDocument2.Amount,CONVERTSTR(LineContent[4],'.+',', ')) THEN;
+            PmtDocument2."Business Case Code" := LineContent[1] + '_' + LineContent[2];
+            PmtDocument2."Reason Row 1" := LineContent[3];
+            IF LineContent[5] <> '+.00' THEN BEGIN
+              PmtDocument2."Business Case Code" := LineContent[1] + '_' + LineContent[2] + '_0';
+              IF EVALUATE(PmtDocument2."Fee 1 Declared",CONVERTSTR(LineContent[5],'.+',', ')) THEN;
+            END;
+            IF LineContent[6] <> '+.00' THEN BEGIN
+              PmtDocument2."Business Case Code" := LineContent[1] + '_' + LineContent[2] + '_7';
+              IF EVALUATE(PmtDocument2."Fee 1 Declared",CONVERTSTR(LineContent[6],'.+',', ')) THEN;
+            END;
+            IF LineContent[7] <> '+.00' THEN BEGIN
+              PmtDocument2."Business Case Code" := LineContent[1] + '_' + LineContent[2] + '_19';
+              IF EVALUATE(PmtDocument2."Fee 1 Declared",CONVERTSTR(LineContent[7],'.+',', ')) THEN;
+            END;
+            IF LineContent[8] <> '+.00' THEN BEGIN
+              PmtDocument2."Business Case Code" := LineContent[1] + '_' + LineContent[2] + '_16';
+              IF EVALUATE(PmtDocument2."Fee 1 Declared",CONVERTSTR(LineContent[8],'.+',', ')) THEN;
+            END;
+
+            AccountingRule.RESET;
+            AccountingRule.SETCURRENTKEY(Catchword);
+            AccountingRule.SETRANGE("Field No.",42);
+            AccountingRule.SETRANGE(Catchword,PmtDocument2."Business Case Code");
+            AccountingRule.SETRANGE("Catchword 2",ImportInterface."Interface Account No.");
+            IF NOT AccountingRule.FINDFIRST THEN BEGIN
+              AccountingRule.RESET;
+              IF AccountingRule.FINDLAST THEN
+                AccoutingRuleEntryNo := AccountingRule."No."
+              ELSE
+                AccoutingRuleEntryNo := 0;
+              AccountingRule.INIT;
+              AccountingRule."No." := AccoutingRuleEntryNo + 1;
+              AccountingRule."Field No." := 42;
+              AccountingRule.Catchword := PmtDocument2."Business Case Code";
+              AccountingRule."Catchword 2" := ImportInterface."Interface Account No.";
+              AccountingRule."Import to Account No." := ImportInterface."Import to Account No.";
+              AccountingRule.INSERT;
+            END;
+            IF AccountingRule."Insert per Doc." THEN BEGIN
+              InsertBankDoc;
+              PmtDocument.Amount := PmtDocument2.Amount;
+              PmtDocument."Posting Date" := PmtDate;
+              PmtDocument."Business Case Code" := PmtDocument2."Business Case Code";
+              PmtDocument."Reason Row 1" := LineContent[3];
+              PmtDocument."Fee 1 Declared" := PmtDocument2."Fee 1 Declared";
+              PmtDocument.MODIFY;
+            END ELSE BEGIN
+              PmtDocumentTemp.SETRANGE(Code1,PmtDocument2."Business Case Code");
+              IF NOT PmtDocumentTemp.FINDFIRST THEN BEGIN
+                PmtDocumentTemp.INIT;
+                TempLine := TempLine + 1;
+                PmtDocumentTemp.Number := TempLine;
+                PmtDocumentTemp.Code1 := PmtDocument2."Business Case Code";
+                PmtDocumentTemp.INSERT;
+              END;
+              PmtDocumentTemp.Dec1 := PmtDocumentTemp.Dec1 + PmtDocument2.Amount;
+              PmtDocumentTemp.Dec2 := PmtDocumentTemp.Dec2 + PmtDocument2."Fee 1 Declared";
+              PmtDocumentTemp.MODIFY;
+            END;
+          END;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   13.05.13   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

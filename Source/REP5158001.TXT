@@ -1,0 +1,806 @@
+﻿OBJECT Report 5158001 Delete Personal Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=m,
+                TableData 25=m,
+                TableData 110=m,
+                TableData 112=m,
+                TableData 114=m,
+                TableData 120=m,
+                TableData 122=m,
+                TableData 124=m,
+                TableData 5107=m,
+                TableData 5109=m,
+                TableData 5992=m,
+                TableData 5994=m;
+    CaptionML=[DEU=Personenbezogene Daten löschen;
+               ENU=Delete Personal Data];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  CompanyInfo.GET;
+                  IF NOT DeletePersonalData AND NOT ExcelExportData THEN
+                    ERROR(NothingSelectedErr);
+                  IF DeletePersonalData THEN BEGIN
+                    IF NOT CONFIRM(FirstQst) THEN
+                     ERROR(AbortErr);
+                  END;
+                  IF AccountNo = '' THEN
+                    ERROR(FilterErr);
+                END;
+
+    OnPostReport=BEGIN
+                   IF DeletePersonalData THEN
+                     MESSAGE(DataDeletedTxt);
+                 END;
+
+  }
+  DATASET
+  {
+    { 5157802; ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               MaxIteration=1;
+               OnPreDataItem=BEGIN
+                               IF AccountTypeOption = AccountTypeOption::Customer THEN
+                                 Customer.GET(AccountNo)
+                               ELSE
+                                 Vendor.GET(AccountNo);
+
+                               // Different Handling for Option Filtering in RecordRefs / " ",Customer,Vendor or Customer,Vendor
+                               IF AccountTypeOption = AccountTypeOption::Customer THEN
+                                 AccountTypeOption2 := AccountTypeOption2::Customer;
+                               IF AccountTypeOption = AccountTypeOption::Vendor THEN
+                                 AccountTypeOption2 := AccountTypeOption2::Vendor;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF ExcelExportData THEN
+                                    MakeExcelInfo;
+
+                                  ProcessCustVendEntries;
+                                  ProcessPmtImportLines;
+                                  ProcessPmtHead;
+                                  ProcessPmtLine;
+                                  ProcessBankAccMandates;
+                                  ProcessImportedBankAccount;
+                                  ProcessCustVendBankAccount;
+                                  ProcessSales;
+                                  ProcessPurchase;
+                                  ProcessService;
+                                  ProcessAssociation;
+                                  ProcessGenJournalLine;
+                                  ProcessSinglePmtBankAccount;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF ExcelExportData THEN
+                                  OPPTriggerMgt.CreateAndOpenExcel(ExcelBuffer,PersonalDataTxt);
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   DeleteOptionEnable := TRUE;
+                   ShowOptionEnable := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5157807; ;Container ;
+                  ContainerType=ContentArea }
+
+      { 5157806;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5157805;2;Field     ;
+                  Name=AccountType;
+                  CaptionML=[DEU=Kontoart;
+                             ENU=Account Type];
+                  OptionCaptionML=[DEU=Debitor,Kreditor;
+                                   ENU=Customer,Vendor];
+                  ApplicationArea=#All;
+                  SourceExpr=AccountTypeOption }
+
+      { 5157804;2;Field     ;
+                  Name=AccountNo;
+                  CaptionML=[DEU=Kontonr.;
+                             ENU=Account No.];
+                  OptionCaptionML=[DEU=Debitor,Kreditor;
+                                   ENU=Customer,Vendor];
+                  ApplicationArea=#All;
+                  SourceExpr=AccountNo;
+                  OnValidate=BEGIN
+                               IF AccountTypeOption = AccountTypeOption::Vendor THEN
+                                 Vendor.GET(AccountNo)
+                               ELSE IF AccountTypeOption = AccountTypeOption::Customer THEN
+                                Customer.GET(AccountNo);
+                             END;
+
+                  OnLookup=BEGIN
+                             IF AccountTypeOption = AccountTypeOption::Vendor THEN BEGIN
+                               IF PAGE.RUNMODAL(0,Vendor) = ACTION::LookupOK THEN
+                                 AccountNo := Vendor."No.";
+                             END ELSE IF AccountTypeOption = AccountTypeOption::Customer THEN BEGIN
+                               IF PAGE.RUNMODAL(0,Customer) = ACTION::LookupOK THEN
+                                 AccountNo := Customer."No.";
+                             END;
+                           END;
+                            }
+
+      { 5157803;2;Field     ;
+                  Name=Show personal data;
+                  CaptionML=[DEU=Personenbezogene Daten zeigen;
+                             ENU=Show personal data];
+                  ApplicationArea=#All;
+                  SourceExpr=ExcelExportData;
+                  Enabled=ShowOptionEnable;
+                  OnValidate=BEGIN
+                               IF ExcelExportData THEN
+                                 DeleteOptionEnable := FALSE
+                               ELSE
+                                 DeleteOptionEnable := TRUE;
+                             END;
+                              }
+
+      { 5157802;2;Field     ;
+                  Name=Delete Data;
+                  CaptionML=[DEU=Daten löschen;
+                             ENU=Delete Data];
+                  ApplicationArea=#All;
+                  SourceExpr=DeletePersonalData;
+                  Enabled=DeleteOptionEnable;
+                  OnValidate=BEGIN
+                               IF DeletePersonalData THEN
+                                 ShowOptionEnable := FALSE
+                               ELSE
+                                 ShowOptionEnable := TRUE;
+                             END;
+                              }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Customer@5157807 : Record 18;
+      Vendor@5157806 : Record 23;
+      CompanyInfo@5157812 : Record 79;
+      ExcelBuffer@5157820 : TEMPORARY Record 370;
+      OPPTriggerMgt@5157827 : Codeunit 5158001;
+      AccountTypeOption@5157803 : 'Customer,Vendor';
+      AccountTypeOption2@5157815 : ' ,Customer,Vendor';
+      AccountNo@5157802 : Code[20];
+      ExcelExportData@5157805 : Boolean;
+      DeletePersonalData@5157804 : Boolean;
+      DeleteOptionEnable@5157809 : Boolean INDATASET;
+      ShowOptionEnable@5157808 : Boolean INDATASET;
+      NothingSelectedErr@5157829 : TextConst 'DEU=Sie haben weder eine Ausgabe, noch das Löschen ausgewählt.;ENU=You have not selected either export or deletion.';
+      FilterErr@5157819 : TextConst 'DEU=Sie haben kein Konto ausgewählt.;ENU=You did not choose an Account.';
+      FirstQst@5157811 : TextConst 'DEU=Dieser Bericht macht die personenbezogenen Daten der OPplus Felder des Kontos unwiderruflich unkenntlich. Fortfahren?;ENU=This Report will garble the personal Account-Data of all OPplus Fields. Continue?';
+      OpenEntriesQst@5157828 : TextConst 'DEU=Auf diesem Konto sind noch offene Posten. Fortfahren?;ENU=There are open Entries at this Account. Continue?';
+      AbortErr@5157810 : TextConst 'DEU=Benutzerabbruch;ENU=User Abort';
+      PersonalDataTxt@5157826 : TextConst 'DEU=Personenbezogene Daten;ENU=Personal Data';
+      CompanyTxt@5157825 : TextConst 'DEU=Mandant;ENU=Company Name';
+      ReportNameTxt@5157824 : TextConst 'DEU=Berichtsname;ENU=Report Name';
+      ReportIDTxt@5157823 : TextConst 'DEU=Berichtsnr.;ENU=Report No.';
+      UserIDTxt@5157822 : TextConst 'DEU=Benutzer-ID;ENU=User ID';
+      DateTxt@5157821 : TextConst 'DEU=Datum;ENU=Date';
+      AccTypeTxt@5157813 : TextConst 'DEU=Kontoart;ENU=Account Type';
+      AccFilterTxt@5157831 : TextConst 'DEU=Kontofilter;ENU=Customer Filter';
+      DataDeletedTxt@5157816 : TextConst 'DEU=Die Daten wurden erfolgreich gelöscht.;ENU=The Data is deleted.';
+
+    LOCAL PROCEDURE ProcessCustVendEntries@5157813();
+    VAR
+      CustLedgerEntry@5157802 : Record 21;
+      VendLedgerEntry@5157803 : Record 25;
+    BEGIN
+      IF AccountTypeOption = AccountTypeOption::Customer THEN BEGIN
+        CustLedgerEntry.SETRANGE("Customer No.",AccountNo);
+        CustLedgerEntry.SETRANGE(Open,TRUE);
+        IF NOT CustLedgerEntry.ISEMPTY AND DeletePersonalData THEN
+          IF NOT CONFIRM(OpenEntriesQst) THEN
+            ERROR(AbortErr);
+        ExcelHeaderInformation(DATABASE::"Cust. Ledger Entry",'4|5|6|13');
+        ExcelLineInformationGeneral(DATABASE::"Cust. Ledger Entry",0,0,3,'4|5|6|13');
+        DeleteTableValuesGeneral(DATABASE::"Cust. Ledger Entry",0,0,3);
+      END ELSE BEGIN
+        VendLedgerEntry.SETRANGE("Vendor No.",AccountNo);
+        VendLedgerEntry.SETRANGE(Open,TRUE);
+        IF NOT VendLedgerEntry.ISEMPTY AND DeletePersonalData THEN
+          IF NOT CONFIRM(OpenEntriesQst) THEN
+            ERROR(AbortErr);
+        ExcelHeaderInformation(DATABASE::"Vendor Ledger Entry",'4|5|6|13');
+        ExcelLineInformationGeneral(DATABASE::"Vendor Ledger Entry",0,0,3,'4|5|6|13');
+        DeleteTableValuesGeneral(DATABASE::"Vendor Ledger Entry",0,0,3);
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessPmtImportLines@5157814();
+    VAR
+      CustLedgerEntry@5157802 : Record 21;
+      VendLedgerEntry@5157803 : Record 25;
+      CustLedgerEntryTemp@5157805 : TEMPORARY Record 21;
+      VendLedgerEntryTemp@5157804 : TEMPORARY Record 25;
+    BEGIN
+      IF AccountTypeOption = AccountTypeOption::Customer THEN BEGIN
+        CustLedgerEntry.SETRANGE("Customer No.",AccountNo);
+        CustLedgerEntry.SETFILTER("Pmt. Import Entry No.",'<>0');
+        IF CustLedgerEntry.FINDSET THEN BEGIN
+          // Pmt. Import Line
+          ExcelHeaderInformation(DATABASE::"Pmt. Import Line",'1');
+          REPEAT
+            CustLedgerEntryTemp.SETRANGE("Pmt. Import Entry No.",CustLedgerEntry."Pmt. Import Entry No.");
+            IF NOT CustLedgerEntryTemp.FINDFIRST THEN BEGIN
+              ExcelLineInformationRelated(DATABASE::"Pmt. Import Line",1,FORMAT(CustLedgerEntry."Pmt. Import Entry No."),'1');
+              DeleteTableValuesRelated(DATABASE::"Pmt. Import Line",1,FORMAT(CustLedgerEntry."Pmt. Import Entry No."));
+              CustLedgerEntryTemp := CustLedgerEntry;
+              CustLedgerEntryTemp.INSERT;
+            END;
+          UNTIL CustLedgerEntry.NEXT = 0;
+        END;
+        IF CustLedgerEntry.FINDSET THEN BEGIN
+          CustLedgerEntryTemp.RESET;
+          CustLedgerEntryTemp.DELETEALL;
+          // Pmt. Import Line Archive
+          ExcelHeaderInformation(DATABASE::"Pmt. Import Line Archive",'1');
+          REPEAT
+            CustLedgerEntryTemp.SETRANGE("Pmt. Import Entry No.",CustLedgerEntry."Pmt. Import Entry No.");
+            IF NOT CustLedgerEntryTemp.FINDFIRST THEN BEGIN
+              ExcelLineInformationRelated(DATABASE::"Pmt. Import Line Archive",1,FORMAT(CustLedgerEntry."Pmt. Import Entry No."),'1');
+              DeleteTableValuesRelated(DATABASE::"Pmt. Import Line Archive",1,FORMAT(CustLedgerEntry."Pmt. Import Entry No."));
+              CustLedgerEntryTemp := CustLedgerEntry;
+              CustLedgerEntryTemp.INSERT;
+            END;
+          UNTIL CustLedgerEntry.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        VendLedgerEntry.SETRANGE("Vendor No.",AccountNo);
+        VendLedgerEntry.SETFILTER("Pmt. Import Entry No.",'<>0');
+        IF VendLedgerEntry.FINDSET THEN BEGIN
+          // Pmt. Import Line
+          ExcelHeaderInformation(DATABASE::"Pmt. Import Line",'1');
+          REPEAT
+            VendLedgerEntryTemp.SETRANGE("Pmt. Import Entry No.",VendLedgerEntry."Pmt. Import Entry No.");
+            IF NOT VendLedgerEntryTemp.FINDFIRST THEN BEGIN
+              ExcelLineInformationRelated(DATABASE::"Pmt. Import Line",1,FORMAT(VendLedgerEntry."Pmt. Import Entry No."),'1');
+              DeleteTableValuesRelated(DATABASE::"Pmt. Import Line",1,FORMAT(VendLedgerEntry."Pmt. Import Entry No."));
+              VendLedgerEntryTemp := VendLedgerEntry;
+              VendLedgerEntryTemp.INSERT;
+            END;
+          UNTIL VendLedgerEntry.NEXT = 0;
+        END;
+        IF VendLedgerEntry.FINDSET THEN BEGIN
+          VendLedgerEntryTemp.RESET;
+          VendLedgerEntryTemp.DELETEALL;
+          // Pmt. Import Line Archive
+          ExcelHeaderInformation(DATABASE::"Pmt. Import Line Archive",'1');
+          REPEAT
+            // Pmt. Import Line Archive
+            VendLedgerEntryTemp.SETRANGE("Pmt. Import Entry No.",VendLedgerEntry."Pmt. Import Entry No.");
+            IF NOT VendLedgerEntryTemp.FINDFIRST THEN BEGIN
+              ExcelLineInformationRelated(DATABASE::"Pmt. Import Line Archive",1,FORMAT(VendLedgerEntry."Pmt. Import Entry No."),'1');
+              DeleteTableValuesRelated(DATABASE::"Pmt. Import Line Archive",1,FORMAT(VendLedgerEntry."Pmt. Import Entry No."));
+              VendLedgerEntryTemp := VendLedgerEntry;
+              VendLedgerEntryTemp.INSERT;
+            END;
+          UNTIL VendLedgerEntry.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessPmtHead@5157816();
+    BEGIN
+      ExcelHeaderInformation(DATABASE::"Payment Proposal Head",'30');
+      ExcelLineInformationGeneral(DATABASE::"Payment Proposal Head",8,AccountTypeOption2,1,'30');
+      DeleteTableValuesGeneral(DATABASE::"Payment Proposal Head",8,AccountTypeOption2,1);
+    END;
+
+    LOCAL PROCEDURE ProcessPmtLine@5157833();
+    BEGIN
+      ExcelHeaderInformation(DATABASE::"Payment Proposal Line",'2');
+      ExcelLineInformationGeneral(DATABASE::"Payment Proposal Line",5,AccountTypeOption2,6,'2');
+      DeleteTableValuesGeneral(DATABASE::"Payment Proposal Line",5,AccountTypeOption2,6);
+    END;
+
+    LOCAL PROCEDURE ProcessBankAccMandates@5157817();
+    VAR
+      BankAccountMandate@5157802 : Record 5157913;
+      BankAccountMandateHistory@5157803 : Record 5157915;
+      BankAccountMandateUsage@5157804 : Record 5157921;
+    BEGIN
+      BankAccountMandate.SETRANGE("Account Type",AccountTypeOption);
+      BankAccountMandate.SETRANGE("Account No.",AccountNo);
+      IF BankAccountMandate.FINDFIRST THEN BEGIN
+        ExcelHeaderInformation(DATABASE::"Bank Account Mandate Usage",'');
+        REPEAT
+          ExcelLineInformationRelated(DATABASE::"Bank Account Mandate Usage",1,FORMAT(BankAccountMandate."Mandate ID"),'');
+          IF DeletePersonalData THEN BEGIN
+            BankAccountMandateUsage.SETRANGE("Mandate ID",BankAccountMandate."Mandate ID");
+            BankAccountMandate.DELETEALL;
+          END;
+        UNTIL BankAccountMandate.NEXT = 0;
+      END;
+
+      ExcelHeaderInformation(DATABASE::"Bank Account Mandate",'');
+      ExcelLineInformationGeneral(DATABASE::"Bank Account Mandate",1,AccountTypeOption,2,'');
+      IF DeletePersonalData THEN BEGIN
+        BankAccountMandate.SETRANGE("Account Type",AccountTypeOption);
+        BankAccountMandate.SETRANGE("Account No.",AccountNo);
+        BankAccountMandate.DELETEALL;
+      END;
+
+      ExcelHeaderInformation(DATABASE::"Bank Account Mandate History",'');
+      ExcelLineInformationGeneral(DATABASE::"Bank Account Mandate History",3,AccountTypeOption,4,'');
+      IF DeletePersonalData THEN BEGIN
+        BankAccountMandateHistory.SETRANGE("Account Type",AccountTypeOption);
+        BankAccountMandateHistory.SETRANGE("Account No.",AccountNo);
+        BankAccountMandateHistory.DELETEALL;
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessImportedBankAccount@5157819();
+    BEGIN
+      ExcelHeaderInformation(DATABASE::"Imported C/V Bank Account",'');
+      ExcelLineInformationGeneral(DATABASE::"Imported C/V Bank Account",1,AccountTypeOption2,2,'');
+      DeleteTableValuesGeneral(DATABASE::"Imported C/V Bank Account",1,AccountTypeOption2,2);
+    END;
+
+    LOCAL PROCEDURE ProcessCustVendBankAccount@5157820();
+    BEGIN
+      IF AccountTypeOption = AccountTypeOption::Customer THEN BEGIN
+        ExcelHeaderInformation(DATABASE::"Customer Bank Account",'');
+        ExcelLineInformationGeneral(DATABASE::"Customer Bank Account",0,0,1,'');
+        DeleteTableValuesGeneral(DATABASE::"Customer Bank Account",0,0,1);
+      END ELSE BEGIN
+        ExcelHeaderInformation(DATABASE::"Vendor Bank Account",'');
+        ExcelLineInformationGeneral(DATABASE::"Vendor Bank Account",0,0,1,'');
+        DeleteTableValuesGeneral(DATABASE::"Vendor Bank Account",0,0,1);
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessSales@5157821();
+    BEGIN
+      IF AccountTypeOption = AccountTypeOption::Vendor THEN
+        EXIT;
+
+      ExcelHeaderInformation(DATABASE::"Sales Header",'1|3');
+      ExcelLineInformationGeneral(DATABASE::"Sales Header",0,0,2,'1|3');
+      DeleteTableValuesGeneral(DATABASE::"Sales Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Sales Header Archive",'3');
+      ExcelLineInformationGeneral(DATABASE::"Sales Header Archive",0,0,2,'1|3');
+      DeleteTableValuesGeneral(DATABASE::"Sales Header Archive",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Sales Shipment Header",'3');
+      ExcelLineInformationGeneral(DATABASE::"Sales Shipment Header",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Sales Shipment Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Sales Invoice Header",'3');
+      ExcelLineInformationGeneral(DATABASE::"Sales Invoice Header",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Sales Invoice Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Sales Cr.Memo Header",'3');
+      ExcelLineInformationGeneral(DATABASE::"Sales Cr.Memo Header",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Sales Cr.Memo Header",0,0,2);
+    END;
+
+    LOCAL PROCEDURE ProcessService@5157830();
+    BEGIN
+      IF AccountTypeOption = AccountTypeOption::Vendor THEN
+        EXIT;
+
+      ExcelHeaderInformation(DATABASE::"Service Header",'1|3');
+      ExcelLineInformationGeneral(DATABASE::"Service Header",0,0,2,'1|3');
+      DeleteTableValuesGeneral(DATABASE::"Service Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Service Invoice Header",'3');
+      ExcelLineInformationGeneral(DATABASE::"Service Invoice Header",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Service Invoice Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Service Cr.Memo Header",'3');
+      ExcelLineInformationGeneral(DATABASE::"Service Cr.Memo Header",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Service Cr.Memo Header",0,0,2);
+    END;
+
+    LOCAL PROCEDURE ProcessPurchase@5157829();
+    BEGIN
+      IF AccountTypeOption = AccountTypeOption::Customer THEN
+        EXIT;
+
+      ExcelHeaderInformation(DATABASE::"Purchase Header",'1|3');
+      ExcelLineInformationGeneral(DATABASE::"Purchase Header",0,0,2,'1|3');
+      DeleteTableValuesGeneral(DATABASE::"Purchase Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Purchase Header Archive",'1|3');
+      ExcelLineInformationGeneral(DATABASE::"Purchase Header Archive",0,0,2,'1|3');
+      DeleteTableValuesGeneral(DATABASE::"Purchase Header Archive",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Purch. Rcpt. Header",'3');
+      ExcelLineInformationGeneral(DATABASE::"Purch. Rcpt. Header",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Purch. Rcpt. Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Purch. Inv. Header",'3');
+      ExcelLineInformationGeneral(DATABASE::"Purch. Inv. Header",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Purch. Inv. Header",0,0,2);
+
+      ExcelHeaderInformation(DATABASE::"Purch. Cr. Memo Hdr.",'3');
+      ExcelLineInformationGeneral(DATABASE::"Purch. Cr. Memo Hdr.",0,0,2,'3');
+      DeleteTableValuesGeneral(DATABASE::"Purch. Cr. Memo Hdr.",0,0,2);
+    END;
+
+    LOCAL PROCEDURE ProcessAssociation@5157834();
+    VAR
+      Assoc@5157802 : Record 5157814;
+    BEGIN
+      IF AccountTypeOption = AccountTypeOption::Customer THEN BEGIN
+        Assoc.SETRANGE(Type,Assoc.Type::Customer);
+        Assoc.SETRANGE("Leading Account No.",AccountNo);
+        IF NOT Assoc.FINDFIRST THEN
+          EXIT;
+      END ELSE BEGIN
+        Assoc.SETRANGE(Type,Assoc.Type::Vendor);
+        Assoc.SETRANGE("Leading Account No.",AccountNo);
+        IF NOT Assoc.FINDFIRST THEN
+          EXIT;
+      END;
+
+      ExcelHeaderInformation(DATABASE::Association,'2');
+      ExcelLineInformationGeneral(DATABASE::Association,1,AccountTypeOption2,24,'2');
+      DeleteTableValuesGeneral(DATABASE::Association,1,AccountTypeOption2,24);
+    END;
+
+    LOCAL PROCEDURE ProcessGenJournalLine@5157835();
+    BEGIN
+      ExcelHeaderInformation(DATABASE::"Gen. Journal Line",'1|51|2|6|7');
+      ExcelLineInformationGeneral(DATABASE::"Gen. Journal Line",3,AccountTypeOption2,4,'1|51|2|6|7');
+      DeleteTableValuesGeneral(DATABASE::"Gen. Journal Line",3,AccountTypeOption2,4);
+    END;
+
+    LOCAL PROCEDURE ProcessSinglePmtBankAccount@5157836();
+    BEGIN
+      ExcelHeaderInformation(DATABASE::"Single Pmt. Bank Account",'');
+      ExcelLineInformationGeneral(DATABASE::"Single Pmt. Bank Account",1,AccountTypeOption2,3,'');
+      DeleteTableValuesGeneral(DATABASE::"Single Pmt. Bank Account",1,AccountTypeOption2,3);
+    END;
+
+    LOCAL PROCEDURE DeleteTableValuesGeneral@5157838(TableID@5157802 : Integer;FieldNoAccTypeFilter@5157809 : Integer;AccTypeFilterValue@5157816 : Integer;FieldNoAccNoFilter@5157807 : Integer);
+    VAR
+      Fields@5157805 : Record 2000000041;
+      RecRef@5157803 : RecordRef;
+      FieldRefFilter@5157808 : FieldRef;
+      FieldRefModify@5157804 : FieldRef;
+      TextValue@5157814 : Text;
+    BEGIN
+      IF NOT DeletePersonalData THEN
+        EXIT;
+
+      // Search and Modify All Fields in OPplus Range with DataClassification CustomerContent
+      Fields.SETRANGE(TableNo,TableID);
+      IF OPplusFieldFilterNeeded(TableID) THEN
+        Fields.SETFILTER("No.",GetOPplusFilter);
+      Fields.SETFILTER(Type,STRSUBSTNO('%1|%2',Fields.Type::Code,Fields.Type::Text));
+      Fields.SETRANGE(DataClassification,Fields.DataClassification::CustomerContent);
+      IF Fields.FINDSET THEN BEGIN
+        REPEAT
+          RecRef.OPEN(Fields.TableNo,FALSE,COMPANYNAME);
+          IF FieldNoAccTypeFilter <> 0 THEN BEGIN
+            FieldRefFilter := RecRef.FIELD(FieldNoAccTypeFilter);
+            FieldRefFilter.SETFILTER(FORMAT(AccTypeFilterValue));
+          END;
+          FieldRefFilter := RecRef.FIELD(FieldNoAccNoFilter);
+          FieldRefFilter.SETFILTER(AccountNo);
+          IF RecRef.FINDSET(TRUE,TRUE) THEN BEGIN
+            REPEAT
+              FieldRefModify := RecRef.FIELD(Fields."No.");
+              TextValue := FieldRefModify.VALUE;
+              IF TextValue <> '' THEN BEGIN
+                FieldRefModify.VALUE := 'XXXXX';
+                RecRef.MODIFY(FALSE);
+              END;
+            UNTIL RecRef.NEXT = 0;
+          END;
+          RecRef.CLOSE;
+        UNTIL Fields.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteTableValuesRelated@5157952(TableID@5157802 : Integer;FieldNoFilter@5157804 : Integer;FilterValue@5157803 : Text);
+    VAR
+      Fields@5157807 : Record 2000000041;
+      FieldRefFilter@5157806 : FieldRef;
+      FieldRefModify@5157805 : FieldRef;
+      RecRef@5157808 : RecordRef;
+      TextValue@5157809 : Text;
+    BEGIN
+      IF NOT DeletePersonalData THEN
+        EXIT;
+
+      // Search and Modify All Fields in OPplus Range with DataClassification CustomerContent
+      Fields.SETRANGE(TableNo,TableID);
+      IF OPplusFieldFilterNeeded(TableID) THEN
+        Fields.SETFILTER("No.",GetOPplusFilter);
+      Fields.SETFILTER(Type,STRSUBSTNO('%1|%2',Fields.Type::Code,Fields.Type::Text));
+      Fields.SETRANGE(DataClassification,Fields.DataClassification::CustomerContent);
+      IF Fields.FINDSET THEN BEGIN
+        REPEAT
+          RecRef.OPEN(Fields.TableNo,FALSE,COMPANYNAME);
+          FieldRefFilter := RecRef.FIELD(FieldNoFilter);
+          FieldRefFilter.SETFILTER(FilterValue);
+          IF RecRef.FINDSET(TRUE,TRUE) THEN BEGIN
+            REPEAT
+              FieldRefModify := RecRef.FIELD(Fields."No.");
+              TextValue := FieldRefModify.VALUE;
+              IF TextValue <> '' THEN BEGIN
+                FieldRefModify.VALUE := 'XXXXX';
+                RecRef.MODIFY(FALSE);
+              END;
+            UNTIL RecRef.NEXT = 0;
+          END;
+          RecRef.CLOSE;
+        UNTIL Fields.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE MakeExcelInfo@5157802();
+    BEGIN
+      WITH ExcelBuffer DO BEGIN
+        SetUseInfoSheet;
+        AddInfoColumn(FORMAT(CompanyTxt),FALSE,TRUE,FALSE,FALSE,'',"Cell Type"::Text);
+        AddInfoColumn(COMPANYNAME,FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Text);
+        NewRow;
+        AddInfoColumn(FORMAT(ReportNameTxt),FALSE,TRUE,FALSE,FALSE,'',"Cell Type"::Text);
+        AddInfoColumn(FORMAT(PersonalDataTxt),FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Text);
+        NewRow;
+        AddInfoColumn(FORMAT(ReportIDTxt),FALSE,TRUE,FALSE,FALSE,'',"Cell Type"::Text);
+        AddInfoColumn(REPORT::"Delete Personal Data",FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Number);
+        NewRow;
+        AddInfoColumn(FORMAT(UserIDTxt),FALSE,TRUE,FALSE,FALSE,'',"Cell Type"::Text);
+        AddInfoColumn(USERID,FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Text);
+        NewRow;
+        AddInfoColumn(FORMAT(DateTxt),FALSE,TRUE,FALSE,FALSE,'',"Cell Type"::Text);
+        AddInfoColumn(TODAY,FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Date);
+        NewRow;
+        AddInfoColumn(FORMAT(AccTypeTxt),FALSE,TRUE,FALSE,FALSE,'',"Cell Type"::Text);
+        IF AccountTypeOption = AccountTypeOption::Customer THEN
+          AddInfoColumn(Customer.TABLECAPTION,FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Text)
+        ELSE
+          AddInfoColumn(Vendor.TABLECAPTION,FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Text);
+        NewRow;
+        AddInfoColumn(FORMAT(AccFilterTxt),FALSE,TRUE,FALSE,FALSE,'',"Cell Type"::Text);
+        AddInfoColumn(AccountNo,FALSE,FALSE,FALSE,FALSE,'',"Cell Type"::Text);
+        ClearNewRow;
+      END; // WITH ExcelBuffer
+    END;
+
+    LOCAL PROCEDURE ExcelHeaderInformation@5157987(TableID@5157802 : Integer;FieldFilterFixedFields@5157832 : Text);
+    VAR
+      Fields@5157831 : Record 2000000041;
+      AllObjWithCaption@5157833 : Record 2000000058;
+    BEGIN
+      IF NOT ExcelExportData THEN
+        EXIT;
+
+      IF TableID <> DATABASE::"Cust. Ledger Entry" THEN
+        ExcelBuffer.NewRow;
+
+      // Export General fixed Field Captions to Excel (transferred in variable FieldFilterFixedFields)
+      AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Table,TableID);
+      ExcelBuffer.AddColumn(AllObjWithCaption."Object Caption",FALSE,'',TRUE,FALSE,TRUE,'',ExcelBuffer."Cell Type"::Text);
+      ExcelBuffer.NewRow;
+      IF FieldFilterFixedFields <> '' THEN BEGIN
+        Fields.SETRANGE(TableNo,TableID);
+        Fields.SETFILTER("No.",FieldFilterFixedFields);
+        IF Fields.FINDSET THEN BEGIN
+          REPEAT
+            ExcelBuffer.AddColumn(Fields."Field Caption",FALSE,'',TRUE,FALSE,TRUE,'',ExcelBuffer."Cell Type"::Text);
+          UNTIL Fields.NEXT = 0;
+        END;
+      END;
+
+      // Search and Export all variable Field-Captions in OPplus Range with DataClassification CustomerContent
+      Fields.RESET;
+      Fields.SETRANGE(TableNo,TableID);
+      IF OPplusFieldFilterNeeded(TableID) THEN
+        Fields.SETFILTER("No.",GetOPplusFilter);
+      Fields.SETFILTER(Type,STRSUBSTNO('%1|%2',Fields.Type::Code,Fields.Type::Text));
+      Fields.SETRANGE(DataClassification,Fields.DataClassification::CustomerContent);
+      IF Fields.FINDSET THEN BEGIN
+        REPEAT
+          ExcelBuffer.AddColumn(Fields."Field Caption",FALSE,'',TRUE,FALSE,TRUE,'',ExcelBuffer."Cell Type"::Text);
+        UNTIL Fields.NEXT = 0;
+      END;
+      ExcelBuffer.NewRow;
+    END;
+
+    LOCAL PROCEDURE ExcelLineInformationGeneral@5157818(TableID@5157802 : Integer;FieldNoAccTypeFilter@5157834 : Integer;AccTypeFilterValue@5157833 : Integer;FieldNoAccNoFilter@5157832 : Integer;FieldFilterFixedFields@5157839 : Text);
+    VAR
+      Fields@5157831 : Record 2000000041;
+      Fields2@5157845 : Record 2000000041;
+      RecRef@5157835 : RecordRef;
+      FieldRefFilter@5157836 : FieldRef;
+      FieldRefExport@5157837 : FieldRef;
+      FieldRefExport2@5157841 : FieldRef;
+      TextValue@5157838 : Text;
+      ExportFixedFielNo@5157840 : Integer;
+      FixedValuesFinished@5157842 : Boolean;
+      SubString@5157843 : Text;
+      FieldFilterFixedFieldsText@5157844 : Text;
+      ExportedValue@5157846 : Boolean;
+      SomethingToExportFound@5157847 : Boolean;
+    BEGIN
+      IF NOT ExcelExportData THEN
+        EXIT;
+
+      // Export General fixed Fields and variable fields to Excel
+      RecRef.OPEN(TableID,FALSE,COMPANYNAME);
+      IF FieldNoAccTypeFilter <> 0 THEN BEGIN
+        FieldRefFilter := RecRef.FIELD(FieldNoAccTypeFilter);
+        FieldRefFilter.SETFILTER(FORMAT(AccTypeFilterValue));
+      END;
+      FieldRefFilter := RecRef.FIELD(FieldNoAccNoFilter);
+      FieldRefFilter.SETFILTER(AccountNo);
+      IF RecRef.FINDSET THEN BEGIN
+        REPEAT
+          Fields.SETRANGE(TableNo,TableID);
+          IF OPplusFieldFilterNeeded(TableID) THEN
+            Fields.SETFILTER("No.",GetOPplusFilter);
+          Fields.SETFILTER(Type,STRSUBSTNO('%1|%2',Fields.Type::Code,Fields.Type::Text));
+          Fields.SETRANGE(DataClassification,Fields.DataClassification::CustomerContent);
+          ExportedValue := FALSE;
+          SomethingToExportFound := FALSE;
+          IF Fields.FINDSET THEN BEGIN
+            REPEAT
+              FieldRefExport := RecRef.FIELD(Fields."No.");
+              TextValue := FieldRefExport.VALUE;
+              IF TextValue <> '' THEN
+                SomethingToExportFound := TRUE;
+            UNTIL (Fields.NEXT = 0) OR (SomethingToExportFound);
+          END;
+          IF SomethingToExportFound THEN BEGIN
+            IF Fields.FINDSET THEN BEGIN
+              FixedValuesFinished := FALSE;
+              FieldFilterFixedFieldsText := FieldFilterFixedFields;
+              REPEAT
+                IF FieldFilterFixedFieldsText = '' THEN
+                  FixedValuesFinished := TRUE;
+
+                FieldRefExport := RecRef.FIELD(Fields."No.");
+                TextValue := FieldRefExport.VALUE;
+                WHILE NOT FixedValuesFinished DO BEGIN
+                  // Sample String for fixed Fields: 4|5|6|13|5157802
+                  IF STRPOS(FieldFilterFixedFieldsText,'|') <> 0 THEN
+                    SubString := COPYSTR(FieldFilterFixedFieldsText,1,STRPOS(FieldFilterFixedFieldsText,'|') -1)
+                  ELSE
+                    SubString := FieldFilterFixedFieldsText;
+                  EVALUATE(ExportFixedFielNo,SubString);
+                  FieldRefExport2 := RecRef.FIELD(ExportFixedFielNo);
+                  Fields2.GET(Fields.TableNo,FieldRefExport2.NUMBER);
+                  IF Fields2.Class = Fields2.Class::FlowField THEN
+                    FieldRefExport2.CALCFIELD;
+                  ExcelBuffer.AddColumn(FieldRefExport2.VALUE,FALSE,'',FALSE,FALSE,FALSE,'',ExcelBuffer."Cell Type"::Text);
+                  IF STRPOS(FieldFilterFixedFieldsText,'|') <> 0 THEN
+                    FieldFilterFixedFieldsText := COPYSTR(FieldFilterFixedFieldsText,STRPOS(FieldFilterFixedFieldsText,'|') + 1)
+                  ELSE
+                    FixedValuesFinished := TRUE;
+                END;
+                ExcelBuffer.AddColumn(TextValue,FALSE,'',FALSE,FALSE,FALSE,'',ExcelBuffer."Cell Type"::Text);
+              UNTIL Fields.NEXT = 0;
+            END;
+            ExcelBuffer.NewRow;
+          END;
+        UNTIL RecRef.NEXT = 0;
+      END;
+      RecRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE ExcelLineInformationRelated@5157852(TableID@5157802 : Integer;FieldNoFilter@5157833 : Integer;FilterValue@5157832 : Text;FieldFilterFixedFields@5157839 : Text);
+    VAR
+      Fields@5157831 : Record 2000000041;
+      Fields2@5157845 : Record 2000000041;
+      RecRef@5157835 : RecordRef;
+      FieldRefFilter@5157836 : FieldRef;
+      FieldRefExport@5157837 : FieldRef;
+      FieldRefExport2@5157841 : FieldRef;
+      TextValue@5157838 : Text;
+      ExportFixedFielNo@5157840 : Integer;
+      FixedValuesFinished@5157842 : Boolean;
+      SubString@5157843 : Text;
+      FieldFilterFixedFieldsText@5157844 : Text;
+    BEGIN
+      IF NOT ExcelExportData THEN
+        EXIT;
+
+      // Export General fixed Fields and variable fields with table relations to Excel
+      Fields.SETRANGE(TableNo,TableID);
+      IF OPplusFieldFilterNeeded(TableID) THEN
+        Fields.SETFILTER("No.",GetOPplusFilter);
+      Fields.SETFILTER(Type,STRSUBSTNO('%1|%2',Fields.Type::Code,Fields.Type::Text));
+      Fields.SETRANGE(DataClassification,Fields.DataClassification::CustomerContent);
+      IF Fields.FINDSET THEN BEGIN
+        FixedValuesFinished := FALSE;
+        FieldFilterFixedFieldsText := FieldFilterFixedFields;
+        IF FieldFilterFixedFieldsText = '' THEN
+          FixedValuesFinished := TRUE;
+        REPEAT
+          RecRef.OPEN(Fields.TableNo,FALSE,COMPANYNAME);
+          FieldRefFilter := RecRef.FIELD(FieldNoFilter);
+          FieldRefFilter.SETFILTER(FilterValue);
+          IF RecRef.FINDSET THEN BEGIN
+            WHILE NOT FixedValuesFinished DO BEGIN
+              // Sample String for fixed Fields: 4|5|6|13|5157802
+              IF STRPOS(FieldFilterFixedFieldsText,'|') <> 0 THEN
+                SubString := COPYSTR(FieldFilterFixedFieldsText,1,STRPOS(FieldFilterFixedFieldsText,'|') -1)
+              ELSE
+                SubString := FieldFilterFixedFieldsText;
+              EVALUATE(ExportFixedFielNo,SubString);
+              FieldRefExport2 := RecRef.FIELD(ExportFixedFielNo);
+              Fields2.GET(Fields.TableNo,FieldRefExport2.NUMBER);
+              IF Fields2.Class = Fields2.Class::FlowField THEN
+                FieldRefExport2.CALCFIELD;
+              ExcelBuffer.AddColumn(FieldRefExport2.VALUE,FALSE,'',FALSE,FALSE,FALSE,'',ExcelBuffer."Cell Type"::Text);
+              IF STRPOS(FieldFilterFixedFieldsText,'|') <> 0 THEN
+                FieldFilterFixedFieldsText := COPYSTR(FieldFilterFixedFieldsText,STRPOS(FieldFilterFixedFieldsText,'|') + 1)
+              ELSE
+                FixedValuesFinished := TRUE;
+            END;
+            // Write all other Values
+            REPEAT
+              FieldRefExport := RecRef.FIELD(Fields."No.");
+              TextValue := FieldRefExport.VALUE;
+              ExcelBuffer.AddColumn(TextValue,FALSE,'',FALSE,FALSE,FALSE,'',ExcelBuffer."Cell Type"::Text);
+            UNTIL RecRef.NEXT = 0;
+          END;
+          RecRef.CLOSE;
+        UNTIL Fields.NEXT = 0;
+        ExcelBuffer.NewRow;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetOPplusFilter@5157876() : Text;
+    BEGIN
+      EXIT('5157802..5158001|5483207..5483256');
+    END;
+
+    LOCAL PROCEDURE OPplusFieldFilterNeeded@5157881(TableID@5157802 : Integer) : Boolean;
+    BEGIN
+      IF TableID IN [5157802..5158001,5483207..5483256] THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.18   OPplus general
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

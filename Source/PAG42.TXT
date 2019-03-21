@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00;
   }
   PROPERTIES
   {
@@ -122,6 +122,26 @@
                       CaptionML=[DEU=Auf&trag;
                                  ENU=O&rder];
                       Image=Order }
+      { 5157803 ;2   ;Action    ;
+                      Name=OPplus;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
       { 61      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -2342,6 +2362,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+                      - New Action added
+      -----------------------------------------------------
+    }
     END.
   }
 }

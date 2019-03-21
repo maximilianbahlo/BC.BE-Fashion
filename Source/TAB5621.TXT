@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -250,6 +250,10 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5483220;;Scrapping           ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verschrottung;
+                                                              ENU=Scrapping];
+                                                   Description=FA }
   }
   KEYS
   {
@@ -401,6 +405,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Assets
+                      - New Field Scrapping added
+                      - Set "Depr. until FA Posting Date" and "Depr. Acquisition Cost"
+      -----------------------------------------------------
+    }
     END.
   }
 }

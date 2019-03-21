@@ -1,0 +1,892 @@
+﻿OBJECT Codeunit 5157882 Analysis Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,13;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 85=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      AnalysisSetupRead@5157802 : Boolean;
+      OPplusAnalysisSetup@5157803 : Record 5157882;
+      AnalysisSetup@5157815 : Record 5157882;
+      OPPLicenseInfo@5157814 : Codeunit 5158000;
+      AccSchedMgt@5157805 : Codeunit 8;
+      AccountingPeriodMgt@5157809 : Codeunit 360;
+      TaxSetupRead@5157808 : Boolean;
+      EnableBM@5157806 : Boolean;
+      StartDate@5157828 : Date;
+      EndDate@5157829 : Date;
+      FiscalStartDate@5157830 : Date;
+      Text1140000@5157804 : TextConst 'DEU=Es ist bereits ein %1 für %2 definiert.;ENU=There is already a %1 set up for %2.';
+      Silent@5157807 : Boolean;
+
+    PROCEDURE RefreshAccSchedule@5157802(AccSchedLine@5157802 : Record 85;Type@5157808 : Integer);
+    VAR
+      AccSchedName@5157803 : Record 84;
+      AccSchedLine2@5157807 : Record 85;
+      GLAcc@5157804 : Record 15;
+      Text000@5157806 : TextConst 'DEU=Soll das Kontenschema %1 aus %2 Feld %3 aktualisiert werden?;ENU=Do you want to refresh Acc. Schedule %1 by %2 Field %3?';
+      Text001@5157805 : TextConst 'DEU=Das Kontenschema %1 wurde aus %2 Feld %3 aktualisiert.;ENU=Acc. Schedule %1 has been refreshed by %2 Field %3.';
+      FCaption@5157809 : Text[30];
+      FirstAcc@5157810 : Text[20];
+      LastAcc@5157811 : Text[20];
+      SelectionFilter@5157814 : Code[250];
+      GLAccCount@5157813 : Integer;
+      More@5157812 : Boolean;
+    BEGIN
+      AccSchedName.GET(AccSchedLine."Schedule Name");
+
+      CASE Type OF
+        1 : FCaption := GLAcc.FIELDCAPTION("Acc. Schedule Name 1");
+        2 : FCaption := GLAcc.FIELDCAPTION("Acc. Schedule Name 2");
+        3 : FCaption := GLAcc.FIELDCAPTION("Acc. Schedule Name 3");
+      END;
+
+      IF NOT CONFIRM(Text000,FALSE,AccSchedName.Name,GLAcc.TABLECAPTION,FCaption) THEN
+        EXIT;
+
+      AccSchedLine2.SETRANGE("Schedule Name",AccSchedLine."Schedule Name");
+      AccSchedLine2.SETRANGE("Totaling Type",
+        AccSchedLine."Totaling Type"::"Posting Accounts",
+        AccSchedLine."Totaling Type"::"Total Accounts");
+      AccSchedLine2.MODIFYALL(Totaling,'',TRUE);
+
+      AccSchedLine2.SETRANGE("Schedule Name",AccSchedName.Name);
+
+      GLAcc.SETCURRENTKEY("No.");
+
+      IF AccSchedLine2.FINDSET(TRUE) THEN
+        REPEAT
+          GLAccCount := 0;
+          SelectionFilter := '';
+          CASE Type OF
+            1 : GLAcc.SETRANGE("Acc. Schedule Name 1",AccSchedName.Name);
+            2 : GLAcc.SETRANGE("Acc. Schedule Name 2",AccSchedName.Name);
+            3 : GLAcc.SETRANGE("Acc. Schedule Name 3",AccSchedName.Name);
+          END;
+          CASE Type OF
+            1 : GLAcc.SETRANGE("Acc. Schedule Line 1",AccSchedLine2."Line No.");
+            2 : GLAcc.SETRANGE("Acc. Schedule Line 2",AccSchedLine2."Line No.");
+            3 : GLAcc.SETRANGE("Acc. Schedule Line 3",AccSchedLine2."Line No.");
+          END;
+
+          IF GLAcc.FINDFIRST THEN
+            GLAccCount := GLAcc.COUNT;
+
+          WHILE GLAccCount > 0 DO BEGIN
+            GLAccCount := GLAccCount - 1;
+            CASE Type OF
+              1 : GLAcc.SETRANGE("Acc. Schedule Name 1");
+              2 : GLAcc.SETRANGE("Acc. Schedule Name 2");
+              3 : GLAcc.SETRANGE("Acc. Schedule Name 3");
+            END;
+            CASE Type OF
+              1 : GLAcc.SETRANGE("Acc. Schedule Line 1");
+              2 : GLAcc.SETRANGE("Acc. Schedule Line 2");
+              3 : GLAcc.SETRANGE("Acc. Schedule Line 3");
+            END;
+            FirstAcc := GLAcc."No.";
+            LastAcc := FirstAcc;
+            More := (GLAccCount > 0);
+
+            WHILE More DO
+              IF GLAcc.NEXT = 0 THEN
+                More := FALSE
+              ELSE
+                IF ((Type = 1) AND (GLAcc."Acc. Schedule Name 1" <> AccSchedName.Name)) OR
+                   ((Type = 2) AND (GLAcc."Acc. Schedule Name 2" <> AccSchedName.Name)) OR
+                   ((Type = 3) AND (GLAcc."Acc. Schedule Name 3" <> AccSchedName.Name)) OR
+                   ((Type = 1) AND (GLAcc."Acc. Schedule Line 1" <> AccSchedLine2."Line No.")) OR
+                   ((Type = 2) AND (GLAcc."Acc. Schedule Line 2" <> AccSchedLine2."Line No.")) OR
+                   ((Type = 3) AND (GLAcc."Acc. Schedule Line 3" <> AccSchedLine2."Line No."))
+                THEN
+                  More := FALSE
+                ELSE BEGIN
+                  LastAcc := GLAcc."No.";
+                  GLAccCount := GLAccCount - 1;
+                  IF GLAccCount = 0 THEN
+                    More := FALSE;
+                END;
+            IF SelectionFilter <> '' THEN
+              SelectionFilter := SelectionFilter + '|';
+            IF FirstAcc = LastAcc THEN
+              SelectionFilter := SelectionFilter + FirstAcc
+            ELSE
+              SelectionFilter := SelectionFilter + FirstAcc + '..' + LastAcc;
+            IF GLAccCount > 0 THEN BEGIN
+              CASE Type OF
+                1 : GLAcc.SETRANGE("Acc. Schedule Name 1",AccSchedName.Name);
+                2 : GLAcc.SETRANGE("Acc. Schedule Name 2",AccSchedName.Name);
+                3 : GLAcc.SETRANGE("Acc. Schedule Name 3",AccSchedName.Name);
+              END;
+              CASE Type OF
+                1 : GLAcc.SETRANGE("Acc. Schedule Line 1",AccSchedLine2."Line No.");
+                2 : GLAcc.SETRANGE("Acc. Schedule Line 2",AccSchedLine2."Line No.");
+                3 : GLAcc.SETRANGE("Acc. Schedule Line 3",AccSchedLine2."Line No.");
+              END;
+              GLAcc.NEXT;
+            END;
+          END;
+          AccSchedLine2.Totaling := SelectionFilter;
+          AccSchedLine2.MODIFY;
+        UNTIL AccSchedLine2.NEXT = 0;
+
+      MESSAGE(Text001,AccSchedName.Name,GLAcc.TABLECAPTION,FCaption);
+    END;
+
+    PROCEDURE RefreshAccount@5157803(AccSchedLine@5157802 : Record 85;Type@5157808 : Integer);
+    VAR
+      AccSchedName@5157803 : Record 84;
+      AccSchedLine2@5157807 : Record 85;
+      GLAccount@5157804 : Record 15;
+      Text000@5157806 : TextConst 'DEU=Soll das Feld %1 in der Tabelle %2 aktualisiert werden?;ENU=Do you want to refresh field %1 in table %2?';
+      Text001@5157805 : TextConst 'DEU=Das Feld %1 in der Tabelle %2 wurde aktualisiert.;ENU=The field %1 in table %2 has been refreshed.';
+      FCaption@5157809 : Text[50];
+    BEGIN
+      AccSchedName.GET(AccSchedLine."Schedule Name");
+
+      CASE Type OF
+        1 : FCaption := GLAccount.FIELDCAPTION("Acc. Schedule Name 1");
+        2 : FCaption := GLAccount.FIELDCAPTION("Acc. Schedule Name 2");
+        3 : FCaption := GLAccount.FIELDCAPTION("Acc. Schedule Name 3");
+      END;
+
+      IF NOT CONFIRM(Text000,FALSE,FCaption,GLAccount.TABLECAPTION) THEN
+        EXIT;
+
+      GLAccount.RESET;
+
+      CASE Type OF
+        1 : BEGIN
+          GLAccount.MODIFYALL("Acc. Schedule Name 1",'');
+          GLAccount.MODIFYALL("Acc. Schedule Line 1",0);
+        END;
+        2 : BEGIN
+          GLAccount.MODIFYALL("Acc. Schedule Name 2",'');
+          GLAccount.MODIFYALL("Acc. Schedule Line 2",0);
+        END;
+        3 : BEGIN
+          GLAccount.MODIFYALL("Acc. Schedule Name 3",'');
+          GLAccount.MODIFYALL("Acc. Schedule Line 3",0);
+        END;
+      END;
+
+      AccSchedLine2.SETRANGE("Schedule Name",AccSchedLine."Schedule Name");
+      AccSchedLine2.SETRANGE("Totaling Type",AccSchedLine2."Totaling Type"::"Posting Accounts",
+        AccSchedLine2."Totaling Type"::"Total Accounts");
+      AccSchedLine2.SETFILTER(Totaling,'<>%1','');
+
+      IF AccSchedLine2.FINDSET THEN
+        REPEAT
+          GLAccount.SETFILTER("No.",AccSchedLine2.Totaling);
+          IF GLAccount.FINDSET(TRUE) THEN
+            CASE Type OF
+              1 : BEGIN
+                GLAccount.MODIFYALL("Acc. Schedule Name 1",AccSchedLine2."Schedule Name");
+                GLAccount.MODIFYALL("Acc. Schedule Line 1",AccSchedLine2."Line No.");
+              END;
+              2 : BEGIN
+                GLAccount.MODIFYALL("Acc. Schedule Name 2",AccSchedLine2."Schedule Name");
+                GLAccount.MODIFYALL("Acc. Schedule Line 2",AccSchedLine2."Line No.");
+              END;
+              3 : BEGIN
+                GLAccount.MODIFYALL("Acc. Schedule Name 3",AccSchedLine2."Schedule Name");
+                GLAccount.MODIFYALL("Acc. Schedule Line 3",AccSchedLine2."Line No.");
+              END;
+            END;
+        UNTIL AccSchedLine2.NEXT = 0;
+
+      MESSAGE(Text001,FCaption,GLAccount.TABLECAPTION);
+    END;
+
+    PROCEDURE UpdateVATEntry@5157805(VAR VATEntry@5157802 : Record 254;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      VATEntry."Invoice Entrance Date" := GenJnlLine."Invoice Entrance Date";
+    END;
+
+    PROCEDURE UpdateGLEntry@5157804(VAR GLEntry@5157802 : Record 17;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      GLEntry."Invoice Entrance Date" := GenJnlLine."Invoice Entrance Date";
+    END;
+
+    PROCEDURE UpdateVLEntry@5157806(VAR VLEntry@5157802 : Record 25;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      VLEntry."Invoice Entrance Date" := GenJnlLine."Invoice Entrance Date";
+    END;
+
+    PROCEDURE UpdateDetailexport@5157807(AccScheduleName@5157802 : Code[10];Set@5157804 : Boolean);
+    VAR
+      AccScheduleLine@5157803 : Record 85;
+    BEGIN
+      AccScheduleLine.SETRANGE("Schedule Name",AccScheduleName);
+      AccScheduleLine.MODIFYALL("Detailed Export",Set);
+    END;
+
+    PROCEDURE CheckInvoiceEntranceDate@5157810(InvoiceEntranceDate@5157802 : Date) : Boolean;
+    BEGIN
+      ReadAnalysisSetup;
+      IF (OPplusAnalysisSetup."Allow Doc. Entrance Date From" <> 0D) THEN
+        IF (InvoiceEntranceDate <> 0D) THEN
+          IF InvoiceEntranceDate < OPplusAnalysisSetup."Allow Doc. Entrance Date From" THEN
+            EXIT(FALSE);
+      IF (OPplusAnalysisSetup."Allow Doc. Entrance Date To" <> 0D) THEN
+        IF (InvoiceEntranceDate <> 0D) THEN
+          IF InvoiceEntranceDate > OPplusAnalysisSetup."Allow Doc. Entrance Date To" THEN
+            EXIT(FALSE);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ReadAnalysisSetup@5157808();
+    BEGIN
+      IF NOT AnalysisSetupRead THEN
+        OPplusAnalysisSetup.GET;
+      AnalysisSetupRead := TRUE;
+    END;
+
+    PROCEDURE DeleteAccSchedName@5157809(AccSchedName@5157802 : Code[10]);
+    VAR
+      GLAccount@5157803 : Record 15;
+      GLAccount2@5157804 : Record 15;
+    BEGIN
+      GLAccount.RESET;
+      GLAccount.SETRANGE("Acc. Schedule Name 1",AccSchedName);
+      IF GLAccount.FINDSET THEN BEGIN
+        REPEAT
+          GLAccount2.GET(GLAccount."No.");
+          GLAccount2."Acc. Schedule Name 1" := '';
+          GLAccount2."Acc. Schedule Line 1" := 0;
+          GLAccount2.MODIFY;
+        UNTIL GLAccount.NEXT = 0;
+      END;
+
+      GLAccount.RESET;
+      GLAccount.SETRANGE("Acc. Schedule Name 2",AccSchedName);
+      IF GLAccount.FINDSET THEN BEGIN
+        REPEAT
+          GLAccount2.GET(GLAccount."No.");
+          GLAccount2."Acc. Schedule Name 2" := '';
+          GLAccount2."Acc. Schedule Line 2" := 0;
+          GLAccount2.MODIFY;
+        UNTIL GLAccount.NEXT = 0;
+      END;
+
+      GLAccount.RESET;
+      GLAccount.SETRANGE("Acc. Schedule Name 3",AccSchedName);
+      IF GLAccount.FINDSET THEN BEGIN
+        REPEAT
+          GLAccount2.GET(GLAccount."No.");
+          GLAccount2."Acc. Schedule Name 3" := '';
+          GLAccount2."Acc. Schedule Line 3" := 0;
+          GLAccount2.MODIFY;
+        UNTIL GLAccount.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InsertValidityBuffer@5157811(VAR _GLAccCheckTemp@5157805 : TEMPORARY Record 5157999;_AccScheduleName@5157808 : Code[10];_IncludeBlocked@5157810 : Boolean;_CheckValidity@5157807 : Boolean;VAR _ValidityCheckCostTypes@5157806 : Boolean);
+    VAR
+      AccountScheduleLine@5157802 : Record 85;
+      CostType@5157804 : Record 1103;
+      GLAccount@5157809 : Record 15;
+    BEGIN
+      IF NOT _CheckValidity THEN
+        EXIT;
+      _ValidityCheckCostTypes := FALSE;
+      AccountScheduleLine.SETRANGE("Schedule Name",_AccScheduleName);
+      AccountScheduleLine.SETFILTER("Totaling Type",'%1|%2',
+        AccountScheduleLine."Totaling Type"::"Cost Type",
+        AccountScheduleLine."Totaling Type"::"Cost Type Total");
+      AccountScheduleLine.SETFILTER(Totaling,'<>%1','');
+      // check, if there are any g/l account groups
+      IF AccountScheduleLine.FINDFIRST THEN BEGIN
+        AccountScheduleLine.SETFILTER("Totaling Type",'%1|%2',
+          AccountScheduleLine."Totaling Type"::"Posting Accounts",
+          AccountScheduleLine."Totaling Type"::"Total Accounts");
+        IF NOT AccountScheduleLine.FINDFIRST THEN
+          _ValidityCheckCostTypes := TRUE
+        ELSE
+          _ValidityCheckCostTypes := FALSE;
+      END;
+      // check, if there are any extended g/l account groups
+      IF _ValidityCheckCostTypes THEN BEGIN
+        AccountScheduleLine.SETRANGE(Totaling);
+        AccountScheduleLine.SETRANGE("Totaling Type");
+        AccountScheduleLine.SETFILTER("Ext. Totaling",'<>%1','');
+        AccountScheduleLine.SETFILTER("Ext. Totaling Type",'>0');
+        IF NOT AccountScheduleLine.FINDFIRST THEN
+          _ValidityCheckCostTypes := TRUE
+        ELSE
+          _ValidityCheckCostTypes := FALSE;
+      END;
+
+      _GLAccCheckTemp.DELETEALL;
+      IF NOT _ValidityCheckCostTypes THEN BEGIN
+        GLAccount.RESET;
+        GLAccount.SETRANGE("Account Type",GLAccount."Account Type"::Posting);
+        IF NOT _IncludeBlocked THEN
+          GLAccount.SETRANGE(Blocked,FALSE);
+        IF GLAccount.FINDSET THEN
+          REPEAT
+            CLEAR(_GLAccCheckTemp);
+            _GLAccCheckTemp."No." := GLAccount."No.";
+            _GLAccCheckTemp.Text1 := GLAccount.Name;
+            _GLAccCheckTemp.Option1 := GLAccount."Income/Balance";
+            _GLAccCheckTemp.Int1 := 0;
+            _GLAccCheckTemp.INSERT;
+          UNTIL GLAccount.NEXT = 0;
+      END ELSE BEGIN
+        CostType.RESET;
+        CostType.SETRANGE(Type,CostType.Type::"Cost Type");
+        IF NOT _IncludeBlocked THEN
+          CostType.SETRANGE(Blocked,FALSE);
+        IF CostType.FINDSET THEN
+          REPEAT
+            CLEAR(_GLAccCheckTemp);
+            _GLAccCheckTemp."No." := CostType."No.";
+            _GLAccCheckTemp.Text1 := CostType.Name;
+            _GLAccCheckTemp.Option1 := _GLAccCheckTemp.Option1::Opt0;
+            _GLAccCheckTemp.Int1 := 0;
+            _GLAccCheckTemp.INSERT;
+          UNTIL CostType.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UpdateValidityBuffer@5157812(VAR GLAccCheckTemp@5157806 : TEMPORARY Record 5157999;AccScheduleLine@5157805 : Record 85;AccountNo@5157807 : Code[20];CheckValidity@5157808 : Boolean);
+    BEGIN
+      IF NOT CheckValidity THEN
+        EXIT;
+
+      IF GLAccCheckTemp.GET(AccountNo) THEN BEGIN
+        GLAccCheckTemp.Int1 := GLAccCheckTemp.Int1 + 1;
+        GLAccCheckTemp.Bool1 := AccScheduleLine."Balance Position" > 0;
+        GLAccCheckTemp.Code1 := AccScheduleLine."Row No.";
+        GLAccCheckTemp.MODIFY;
+      END ELSE BEGIN
+        GLAccCheckTemp."No." := AccountNo;
+        GLAccCheckTemp.Text1 := COPYSTR(AccScheduleLine.Description,1,30);
+        GLAccCheckTemp.Int1 := -100;
+        GLAccCheckTemp.INSERT;
+      END;
+    END;
+
+    PROCEDURE CalculateCaptionClass@5157813(No@5157802 : Integer) : Text[80];
+    VAR
+      GLAccount@5157803 : Record 15;
+    BEGIN
+      ReadAnalysisSetup;
+      CASE No OF
+        1: BEGIN
+             IF OPplusAnalysisSetup."G/L Account Group 1 Caption" <> '' THEN
+               EXIT(OPplusAnalysisSetup."G/L Account Group 1 Caption")
+             ELSE
+               EXIT(GLAccount.FIELDCAPTION("Account Group 1"));
+           END;
+        2: BEGIN
+             IF OPplusAnalysisSetup."G/L Account Group 2 Caption" <> '' THEN
+               EXIT(OPplusAnalysisSetup."G/L Account Group 2 Caption")
+             ELSE
+               EXIT(GLAccount.FIELDCAPTION("Account Group 2"));
+           END;
+        3: BEGIN
+             IF OPplusAnalysisSetup."G/L Account Group 3 Caption" <> '' THEN
+               EXIT(OPplusAnalysisSetup."G/L Account Group 3 Caption")
+             ELSE
+               EXIT(GLAccount.FIELDCAPTION("Account Group 3"));
+           END;
+          4: BEGIN
+             IF OPplusAnalysisSetup."G/L Account Group 4 Caption" <> '' THEN
+               EXIT(OPplusAnalysisSetup."G/L Account Group 4 Caption")
+             ELSE
+               EXIT(GLAccount.FIELDCAPTION("Account Group 4"));
+           END;
+      END;
+    END;
+
+    PROCEDURE LookupExtTotaling@5157815(VAR AccSchedLine@5157804 : Record 85);
+    VAR
+      AccountGroupList@5157803 : Page 5157888;
+      GLAccGroup@5157802 : Record 5157884;
+    BEGIN
+      IF AccSchedLine."Ext. Totaling Type" <> AccSchedLine."Ext. Totaling Type"::" " THEN BEGIN
+        GLAccGroup.SETRANGE("Acc. Sched. Line Grouping",AccSchedLine."Ext. Totaling Type");
+        IF GLAccGroup.FINDFIRST THEN
+          AccountGroupList.SETTABLEVIEW(GLAccGroup);
+      END;
+      AccountGroupList.LOOKUPMODE(TRUE);
+      IF AccountGroupList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        AccSchedLine.VALIDATE("Ext. Totaling",AccountGroupList.GetSelectionFilter);
+        IF AccSchedLine.Description = '' THEN BEGIN
+          GLAccGroup.RESET;
+          AccountGroupList.SetSelection(GLAccGroup);
+          IF GLAccGroup.COUNT = 1 THEN BEGIN
+            GLAccGroup.FINDFIRST;
+            AccSchedLine.Description := GLAccGroup.Description;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetGLAccRowFilter@5157816(VAR GLAcc@5157803 : Record 15;VAR AccSchedLine2@5157802 : Record 85);
+    BEGIN
+      IF (AccSchedLine2."Ext. Totaling Type" = 0) OR (AccSchedLine2."Ext. Totaling" = '') THEN
+        EXIT;
+      WITH AccSchedLine2 DO
+        CASE "Ext. Totaling Type" OF
+          "Ext. Totaling Type"::"G/L Account Group 1":
+            BEGIN
+              GLAcc.SETFILTER("Account Group 1","Ext. Totaling");
+              GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+            END;
+          "Ext. Totaling Type"::"G/L Account Group 2":
+            BEGIN
+              GLAcc.SETFILTER("Account Group 2","Ext. Totaling");
+              GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+            END;
+          "Ext. Totaling Type"::"G/L Account Group 3":
+            BEGIN
+              GLAcc.SETFILTER("Account Group 3","Ext. Totaling");
+              GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+            END;
+          "Ext. Totaling Type"::"G/L Account Group 4":
+            BEGIN
+              GLAcc.SETFILTER("Account Group 4","Ext. Totaling");
+              GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+            END;
+        END;
+    END;
+
+    PROCEDURE GetTaxSetup@5157820();
+    BEGIN
+      IF NOT TaxSetupRead THEN BEGIN
+        EnableBM := FALSE;
+        IF OPPLicenseInfo.IsAnalysis THEN
+          IF AnalysisSetup.GET THEN
+            EnableBM := TRUE;
+      END;
+      TaxSetupRead := TRUE;
+    END;
+
+    PROCEDURE SetDates@5157818(P_DAT_StartDate@5157804 : Date;P_DAT_EndDate@5157803 : Date;P_DAT_FiscalDate@5157802 : Date);
+    BEGIN
+      StartDate := P_DAT_StartDate;
+      EndDate := P_DAT_EndDate;
+      FiscalStartDate := P_DAT_FiscalDate;
+    END;
+
+    LOCAL PROCEDURE FindEndOfFiscalYear@5157826(BalanceDate@5157802 : Date) : Date;
+    VAR
+      AccountingPeriod@5157803 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.SETFILTER("Starting Date",'>%1',AccountingPeriodMgt.FindFiscalYear(BalanceDate));
+      IF AccountingPeriod.FINDFIRST THEN
+        EXIT(CALCDATE('<-1D>',AccountingPeriod."Starting Date"));
+      EXIT(31129999D);
+    END;
+
+    PROCEDURE CollectDetail@5157819(VAR GLAccTemp@5157803 : TEMPORARY Record 5157999;AccSchedLine@5157804 : Record 85;Detail@5157805 : Boolean);
+    VAR
+      GLAcc@5157802 : Record 15;
+      GLAcc2@5157806 : Record 15;
+    BEGIN
+      IF NOT Detail THEN
+        EXIT;
+
+      GLAcc.RESET;
+      IF (AccSchedLine."Totaling Type" IN
+          [AccSchedLine."Totaling Type"::"Posting Accounts",
+           AccSchedLine."Totaling Type"::"Total Accounts"]) AND
+         (AccSchedLine.Totaling <> '')
+      THEN BEGIN
+        IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Posting Accounts") AND
+           (AccSchedLine.Totaling <> '')
+        THEN BEGIN
+          GLAcc.SETFILTER("No.",AccSchedLine.Totaling);
+          GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+          IF GLAcc.FINDSET(FALSE) THEN
+            REPEAT
+              IF NOT GLAccTemp.GET(GLAcc."No.") THEN BEGIN
+                GLAccTemp."No." := GLAcc."No.";
+                GLAccTemp.INSERT;
+              END;
+            UNTIL GLAcc.NEXT = 0;
+        END ELSE IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Total Accounts") AND
+           (AccSchedLine.Totaling <> '')
+        THEN BEGIN
+          GLAcc2.SETFILTER("No.",AccSchedLine.Totaling);
+          IF GLAcc2.FINDSET THEN
+            REPEAT
+              GLAcc.SETFILTER("No.",GLAcc2.Totaling);
+              GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+              IF GLAcc.FINDSET THEN BEGIN
+                REPEAT
+                  IF NOT GLAccTemp.GET(GLAcc."No.") THEN BEGIN
+                    GLAccTemp."No." := GLAcc."No.";
+                    GLAccTemp.INSERT;
+                  END;
+                UNTIL GLAcc.NEXT = 0;
+              END;
+            UNTIL GLAcc2.NEXT = 0;
+        END;
+      END ELSE IF (AccSchedLine."Ext. Totaling Type" IN
+                  [AccSchedLine."Ext. Totaling Type"::"G/L Account Group 1",
+                   AccSchedLine."Ext. Totaling Type"::"G/L Account Group 2",
+                   AccSchedLine."Ext. Totaling Type"::"G/L Account Group 3",
+                   AccSchedLine."Ext. Totaling Type"::"G/L Account Group 4"]) AND
+                  (AccSchedLine."Ext. Totaling" <> '')
+      THEN BEGIN
+        GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+        CASE AccSchedLine."Ext. Totaling Type" OF
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 1" :
+            GLAcc.SETFILTER("Account Group 1",AccSchedLine."Ext. Totaling");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 2" :
+            GLAcc.SETFILTER("Account Group 2",AccSchedLine."Ext. Totaling");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 3" :
+            GLAcc.SETFILTER("Account Group 3",AccSchedLine."Ext. Totaling");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 4" :
+            GLAcc.SETFILTER("Account Group 4",AccSchedLine."Ext. Totaling");
+        END;
+        IF GLAcc.FINDSET THEN
+          REPEAT
+            IF NOT GLAccTemp.GET(GLAcc."No.") THEN BEGIN
+              GLAccTemp."No." := GLAcc."No.";
+              GLAccTemp.INSERT;
+            END;
+          UNTIL GLAcc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CollectDetailandCheck@5157825(VAR GLAccTemp@5157803 : TEMPORARY Record 5157999;AccSchedLine@5157804 : Record 85;Detail@5157805 : Boolean;CheckValidity@5157807 : Boolean;VAR GLAccCheckTemp@5157808 : TEMPORARY Record 5157999);
+    VAR
+      GLAcc@5157802 : Record 15;
+      GLAcc2@5157806 : Record 15;
+    BEGIN
+      IF (NOT Detail) AND (NOT CheckValidity) THEN
+        EXIT;
+
+      GLAcc.RESET;
+      AccSchedLine.Totaling := DELCHR(AccSchedLine.Totaling,'<');
+      AccSchedLine."Ext. Totaling" := DELCHR(AccSchedLine."Ext. Totaling",'<');
+      IF (AccSchedLine."Totaling Type" IN
+          [AccSchedLine."Totaling Type"::"Posting Accounts",
+           AccSchedLine."Totaling Type"::"Total Accounts"]) AND
+         (AccSchedLine.Totaling <> '')
+      THEN BEGIN
+        IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Posting Accounts") AND
+           (AccSchedLine.Totaling <> '')
+        THEN BEGIN
+          GLAcc.SETFILTER("No.",AccSchedLine.Totaling);
+          GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+          IF GLAcc.FINDSET THEN BEGIN
+            REPEAT
+              IF NOT GLAccTemp.GET(GLAcc."No.") THEN BEGIN
+                GLAccTemp."No." := GLAcc."No.";
+                GLAccTemp.Text1 := GLAcc.Name;
+                GLAccTemp.INSERT;
+              END;
+              UpdateValidityBuffer(GLAccCheckTemp,AccSchedLine,GLAcc."No.",CheckValidity);
+            UNTIL GLAcc.NEXT = 0;
+          END ELSE BEGIN
+            AccSchedLine.Totaling := COPYSTR(AccSchedLine.Totaling,1,MAXSTRLEN(GLAcc."No."));
+            IF NOT GLAccCheckTemp.GET(AccSchedLine.Totaling) THEN
+              UpdateValidityBuffer(GLAccCheckTemp,AccSchedLine,AccSchedLine.Totaling,CheckValidity);
+          END;
+        END ELSE IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Total Accounts") AND
+           (AccSchedLine.Totaling <> '')
+        THEN BEGIN
+          GLAcc2.SETFILTER("No.",AccSchedLine.Totaling);
+          IF GLAcc2.FINDSET(FALSE) THEN
+            REPEAT
+              GLAcc.SETFILTER("No.",GLAcc2.Totaling);
+              GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+              IF GLAcc.FINDSET(FALSE) THEN BEGIN
+                REPEAT
+                  IF NOT GLAccTemp.GET(GLAcc."No.") THEN BEGIN
+                    GLAccTemp."No." := GLAcc."No.";
+                    GLAccTemp.Text1 := GLAcc.Name;
+                    GLAccTemp.INSERT;
+                  END;
+                  IF GLAccCheckTemp.GET(GLAcc."No.") THEN
+                    UpdateValidityBuffer(GLAccCheckTemp,AccSchedLine,GLAcc."No.",CheckValidity);
+                UNTIL GLAcc.NEXT = 0;
+              END ELSE BEGIN
+                AccSchedLine.Totaling := COPYSTR(AccSchedLine.Totaling,1,MAXSTRLEN(GLAcc."No."));
+                IF NOT GLAccCheckTemp.GET(AccSchedLine.Totaling) THEN
+                  UpdateValidityBuffer(GLAccCheckTemp,AccSchedLine,AccSchedLine.Totaling,CheckValidity);
+              END;
+            UNTIL GLAcc2.NEXT = 0;
+        END;
+      END ELSE IF (AccSchedLine."Ext. Totaling Type" IN
+                  [AccSchedLine."Ext. Totaling Type"::"G/L Account Group 1",
+                   AccSchedLine."Ext. Totaling Type"::"G/L Account Group 2",
+                   AccSchedLine."Ext. Totaling Type"::"G/L Account Group 3",
+                   AccSchedLine."Ext. Totaling Type"::"G/L Account Group 4"]) AND
+                  (AccSchedLine."Ext. Totaling" <> '')
+      THEN BEGIN
+        GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+        CASE AccSchedLine."Ext. Totaling Type" OF
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 1" :
+            GLAcc.SETFILTER("Account Group 1",AccSchedLine."Ext. Totaling");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 2" :
+            GLAcc.SETFILTER("Account Group 2",AccSchedLine."Ext. Totaling");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 3" :
+            GLAcc.SETFILTER("Account Group 3",AccSchedLine."Ext. Totaling");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 4" :
+            GLAcc.SETFILTER("Account Group 4",AccSchedLine."Ext. Totaling");
+        END;
+        IF GLAcc.FINDSET THEN BEGIN
+          REPEAT
+            IF NOT GLAccTemp.GET(GLAcc."No.") THEN BEGIN
+              GLAccTemp."No." := GLAcc."No.";
+              GLAccTemp.Text1 := GLAcc.Name;
+              GLAccTemp.INSERT;
+            END;
+            UpdateValidityBuffer(GLAccCheckTemp,AccSchedLine,GLAcc."No.",CheckValidity);
+          UNTIL GLAcc.NEXT = 0;
+        END ELSE BEGIN
+          AccSchedLine.Totaling := COPYSTR(AccSchedLine.Totaling,1,MAXSTRLEN(GLAcc."No."));
+        END;
+      END;
+    END;
+
+    PROCEDURE IsCollectingLine@5157824(AccSchedLine@5157802 : Record 85) : Boolean;
+    BEGIN
+      IF (AccSchedLine."Totaling Type" IN
+          [AccSchedLine."Totaling Type"::"Posting Accounts",
+           AccSchedLine."Totaling Type"::"Total Accounts"]) AND
+         (AccSchedLine.Totaling <> '')
+      THEN
+        EXIT(TRUE);
+      IF (AccSchedLine."Ext. Totaling Type" IN
+         [AccSchedLine."Ext. Totaling Type"::"G/L Account Group 1",
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 2",
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 3",
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 4"]) AND
+         (AccSchedLine."Ext. Totaling" <> '')
+      THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CheckAffiliation@5157814(VATStatementName@5157804 : Record 257);
+    VAR
+      VATStmtName@5157805 : Record 257;
+      OPplusAnalysisSetup2@5157802 : Record 5157882;
+      Text001@5157803 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF NOT VATStatementName.Affiliation THEN
+        EXIT;
+      IF NOT OPplusAnalysisSetup2.GET THEN
+        ERROR(Text001,OPplusAnalysisSetup2.TABLECAPTION);
+      VATStmtName.SETRANGE(Affiliation,TRUE);
+      VATStmtName.SETFILTER("Statement Template Name",'<>%1',VATStatementName."Statement Template Name");
+      IF VATStmtName.FINDFIRST THEN
+        ERROR(Text1140000,VATStatementName.TABLECAPTION,VATStatementName.FIELDCAPTION(Affiliation));
+
+      VATStmtName.SETFILTER(Name,'<>%1',VATStatementName.Name);
+      VATStmtName.SETRANGE("Statement Template Name");
+      IF NOT VATStmtName.ISEMPTY THEN
+        ERROR(Text1140000,VATStatementName.TABLECAPTION,VATStatementName.FIELDCAPTION(Affiliation));
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    PROCEDURE UpdateSalesInvPostingBuffer@5157823(VAR InvPostingBuffer@5157802 : Record 49;SalesHeader@5157804 : Record 36;AmtRoundingPrec@5157805 : Decimal);
+    VAR
+      VATPostingSetup@5157803 : Record 325;
+    BEGIN
+      IF InvPostingBuffer."VAT Calculation Type" = InvPostingBuffer."VAT Calculation Type"::"Reverse Charge VAT" THEN BEGIN
+        VATPostingSetup.GET(
+          InvPostingBuffer."VAT Bus. Posting Group",InvPostingBuffer."VAT Prod. Posting Group");
+        IF VATPostingSetup."Shift Posting Type Sales/Purch" THEN BEGIN
+          InvPostingBuffer."VAT Amount" :=
+            ROUND(
+              InvPostingBuffer.Amount * (1 - SalesHeader."VAT Base Discount %" / 100) * VATPostingSetup."VAT %" / 100);
+          InvPostingBuffer."VAT Amount (ACY)" :=
+            ROUND(
+              InvPostingBuffer."Amount (ACY)" * (1 - SalesHeader."VAT Base Discount %" / 100) *
+              VATPostingSetup."VAT %" / 100,AmtRoundingPrec);
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdatePurchInvPostingBuffer@5157817(VAR InvPostingBuffer@5157802 : Record 49);
+    VAR
+      VATPostingSetup@5157803 : Record 325;
+    BEGIN
+      IF InvPostingBuffer."VAT Calculation Type" = InvPostingBuffer."VAT Calculation Type"::"Reverse Charge VAT" THEN BEGIN
+        VATPostingSetup.GET(
+          InvPostingBuffer."VAT Bus. Posting Group",InvPostingBuffer."VAT Prod. Posting Group");
+        IF VATPostingSetup."Shift Posting Type Sales/Purch" THEN BEGIN
+          InvPostingBuffer."VAT Amount" := 0;
+          InvPostingBuffer."VAT Amount (ACY)" := 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetupAnalysis@5157822();
+    VAR
+      UpgradeData@5157802 : Boolean;
+      NewRec@5157803 : Boolean;
+      TextSetupCreated@5157804 : TextConst 'DEU=Die Einrichtungsdaten wurden erstellt.;ENU=The setup data has been created.';
+      Ask@5157805 : Boolean;
+      CreateSetupQst@5157806 : TextConst 'DEU=Wollen Sie Mandant %1 einrichten?;ENU=Setup Company %1?';
+      TextPTax@5157807 : TextConst 'DEU=VST FM;ENU=PTAX NM';
+    BEGIN
+      IF NOT GUIALLOWED OR Silent THEN
+        Ask := TRUE
+      ELSE
+        Ask := CONFIRM(CreateSetupQst,FALSE,COMPANYNAME);
+      IF Ask THEN BEGIN
+        IF NOT AnalysisSetup.GET THEN BEGIN
+          AnalysisSetup.INIT;
+          AnalysisSetup.INSERT;
+          NewRec := TRUE;
+        END;
+        UpgradeData := FALSE;
+        IF AnalysisSetup."Update Version" IN [''] THEN
+          UpgradeData := TRUE;
+
+        IF UpgradeData AND (NOT NewRec) THEN
+          UpgradeAnalysisData;
+
+        AnalysisSetup."Use Section Lining" := TRUE;
+        AnalysisSetup."Source Code VAT Correction" := TextPTax;
+        AnalysisSetup."Assets/Liab. Calc. Type" := AnalysisSetup."Assets/Liab. Calc. Type"::Value;
+        AnalysisSetup."Update Version" := '10.00';
+        AnalysisSetup.MODIFY(TRUE);
+
+        IF NOT Silent AND GUIALLOWED THEN
+          MESSAGE(TextSetupCreated);
+      END;
+
+      Silent := FALSE;
+    END;
+
+    LOCAL PROCEDURE UpgradeAnalysisData@5157821();
+    VAR
+      AccScheduleLine@5157802 : Record 85;
+    BEGIN
+      // Switch all Account Group Values to new Fields
+      AccScheduleLine.SETRANGE("Totaling Type",10,12);
+      IF AccScheduleLine.FINDSET THEN
+        REPEAT
+          CASE AccScheduleLine."Totaling Type" OF
+            10: AccScheduleLine."Ext. Totaling Type" := AccScheduleLine."Ext. Totaling Type"::"G/L Account Group 1";
+            11: AccScheduleLine."Ext. Totaling Type" := AccScheduleLine."Ext. Totaling Type"::"G/L Account Group 2";
+            12: AccScheduleLine."Ext. Totaling Type" := AccScheduleLine."Ext. Totaling Type"::"G/L Account Group 3";
+          END;
+          AccScheduleLine."Ext. Totaling" := AccScheduleLine.Totaling;
+          AccScheduleLine."Totaling Type" := AccScheduleLine."Totaling Type"::"Posting Accounts";
+          AccScheduleLine.Totaling := '';
+          AccScheduleLine.MODIFY;
+        UNTIL AccScheduleLine.NEXT = 0;
+    END;
+
+    PROCEDURE SetSilent@5157857();
+    BEGIN
+      Silent := TRUE;
+    END;
+
+    PROCEDURE InsertGroups@5157827(VAR AccSchedLine@5157802 : Record 85);
+    VAR
+      GLAccGroup@5157806 : Record 5157884;
+      GLAccGroupList@5157805 : Page 5157888;
+      AccGroupCounter@5157804 : Integer;
+      AccSchedLineNo@5157803 : Integer;
+    BEGIN
+      GLAccGroupList.LOOKUPMODE(TRUE);
+      IF AccSchedLine."Ext. Totaling Type" <> AccSchedLine."Ext. Totaling Type"::" " THEN BEGIN
+        CASE AccSchedLine."Ext. Totaling Type" OF
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 1": GLAccGroup.SETRANGE("Acc. Sched. Line Grouping",GLAccGroup."Acc. Sched. Line Grouping"::"Acc. Group 1");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 2": GLAccGroup.SETRANGE("Acc. Sched. Line Grouping",GLAccGroup."Acc. Sched. Line Grouping"::"Acc. Group 2");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 3": GLAccGroup.SETRANGE("Acc. Sched. Line Grouping",GLAccGroup."Acc. Sched. Line Grouping"::"Acc. Group 3");
+          AccSchedLine."Ext. Totaling Type"::"G/L Account Group 4": GLAccGroup.SETRANGE("Acc. Sched. Line Grouping",GLAccGroup."Acc. Sched. Line Grouping"::"Acc. Group 4");
+        END;
+        GLAccGroupList.SETTABLEVIEW(GLAccGroup);
+      END;
+      IF GLAccGroupList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GLAccGroupList.SetSelection(GLAccGroup);
+        AccGroupCounter := GLAccGroup.COUNT;
+        IF AccGroupCounter > 0 THEN BEGIN
+          AccSchedLineNo := AccSchedLine."Line No.";
+          MoveAccSchedLines(AccSchedLine,AccGroupCounter);
+          IF GLAccGroup.FINDSET THEN
+            REPEAT
+              AccSchedLine.INIT;
+              AccSchedLineNo := AccSchedLineNo + 10000;
+              AccSchedLine."Line No." := AccSchedLineNo;
+              AccSchedLine.Description := GLAccGroup.Description;
+              AccSchedLine.Indentation := 0;
+              AccSchedLine.Bold := FALSE;
+              AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Posting Accounts";
+              AccSchedLine.Totaling := '';
+              AccSchedLine."Ext. Totaling Type" := GLAccGroup."Acc. Sched. Line Grouping";
+              AccSchedLine."Ext. Totaling" := GLAccGroup.Code;
+              AccSchedLine."Row No." := COPYSTR(GLAccGroup.Code,1,MAXSTRLEN(AccSchedLine."Row No."));
+              AccSchedLine.INSERT;
+            UNTIL GLAccGroup.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE MoveAccSchedLines@5157829(VAR AccSchedLine@5157805 : Record 85;Place@5157804 : Integer);
+    VAR
+      AccSchedLineNo@5157803 : Integer;
+      I@5157802 : Integer;
+    BEGIN
+      // Copied function - local function in codeunit 8
+      AccSchedLineNo := AccSchedLine."Line No.";
+      AccSchedLine.SETRANGE("Schedule Name",AccSchedLine."Schedule Name");
+      IF AccSchedLine.FIND('+') THEN
+        REPEAT
+          I := AccSchedLine."Line No.";
+          IF I > AccSchedLineNo THEN BEGIN
+            AccSchedLine.DELETE;
+            AccSchedLine."Line No." := I + 10000 * Place;
+            AccSchedLine.INSERT;
+          END;
+        UNTIL (I <= AccSchedLineNo) OR (AccSchedLine.NEXT(-1) = 0);
+    END;
+
+    PROCEDURE LookUpAccGroup@5157828(AccGroup@5157804 : Integer;VAR GLAcc@5157805 : Record 15);
+    VAR
+      GLAccGroup@5157803 : Record 5157884;
+      AccountGroupList@5157802 : Page 5157888;
+    BEGIN
+      GLAccGroup.SETRANGE("Acc. Sched. Line Grouping",AccGroup);
+      AccountGroupList.SETTABLEVIEW(GLAccGroup);
+      AccountGroupList.LOOKUPMODE(TRUE);
+      IF AccountGroupList.RUNMODAL = ACTION::LookupOK THEN
+        CASE AccGroup OF
+          1: GLAcc.VALIDATE("Account Group 1",AccountGroupList.GetSelectionFilter);
+          2: GLAcc.VALIDATE("Account Group 2",AccountGroupList.GetSelectionFilter);
+          3: GLAcc.VALIDATE("Account Group 3",AccountGroupList.GetSelectionFilter);
+          4: GLAcc.VALIDATE("Account Group 4",AccountGroupList.GetSelectionFilter);
+        END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

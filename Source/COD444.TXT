@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP11.00;
   }
   PROPERTIES
   {
@@ -1042,6 +1042,8 @@
     LOCAL PROCEDURE PostPrepmtInvLineBuffer@37(PurchHeader@1000 : Record 38;PrepmtInvLineBuffer@1010 : Record 461;DocumentType@1008 : 'Invoice,Credit Memo';PostingDescription@1007 : Text[50];DocType@1006 : Option;DocNo@1005 : Code[20];ExtDocNo@1004 : Text[35];SrcCode@1003 : Code[10];PostingNoSeriesCode@1002 : Code[20]);
     VAR
       GenJnlLine@1001 : Record 81;
+      "+++OPplus+++"@5157803 : Integer;
+      OPPTriggerMgt@5157802 : Codeunit 5158001;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -1056,6 +1058,9 @@
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
         IF NOT PrepmtInvLineBuffer.Adjustment THEN
           "Gen. Posting Type" := "Gen. Posting Type"::Purchase;
+        // gbedv OPP ------------------------------------------------- BEGIN
+        OPPTriggerMgt.PurchPostPrePmt(PurchHeader,GenJnlLine);
+        // gbedv OPP ------------------------------------------------- END
 
         OnBeforePostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer,SuppressCommit);
         RunGenJnlPostLine(GenJnlLine);
@@ -1084,6 +1089,9 @@
         "Profit (LCY)" := -TotalPrepmtInvLineBufferLCY.Amount;
 
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
+        // gbedv PMT -------------------------------------------------- BEGIN
+        GenJnlLine."Payment Method Code" := PurchHeader."Payment Method Code";
+        // gbedv PMT -------------------------------------------------- END
 
         OnBeforePostVendorEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY,SuppressCommit);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
@@ -1596,6 +1604,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  14.04.11   OPplus Payment
+      -----------------------------------------------------
+    }
     END.
   }
 }

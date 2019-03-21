@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW113.00,NAVDACH13.00,OPP12.00,11;
   }
   PROPERTIES
   {
@@ -376,6 +376,21 @@
                                                               ENU=Return Order No. Series] }
     { 11000;  ;Registration No.    ;Text20        ;CaptionML=[DEU=Steuernummer;
                                                               ENU=Registration No.] }
+    { 5157882;;Cr. Memo Entrance Date;Date        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegeingangsdatum;
+                                                              ENU=Document Entrance Date];
+                                                   Description=TAX }
+    { 5157894;;Payment Bank Code   ;Code20        ;TableRelation="Vendor Bank Account".Code WHERE (Vendor No.=FIELD(Pay-to Vendor No.));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankkonto Zahlung;
+                                                              ENU=Payment Bank Code];
+                                                   Description=PMT }
+    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Vendor),
+                                                                                                            Account No.=FIELD(Pay-to Vendor No.));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -484,6 +499,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   OPplus Granules
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,150 @@
+﻿OBJECT Page 5157900 Bank Branch Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bankleitzahlen;
+               ENU=Bank Branch Codes];
+    SourceTable=Table5157894;
+    DelayedInsert=Yes;
+    SourceTableView=WHERE(Type=CONST(Bank Branch Code));
+    PageType=List;
+    OnInit=BEGIN
+             SetupOPplus;
+             Type := Type::"Bank Branch Code";
+           END;
+
+    OnOpenPage=BEGIN
+                 IF CurrPage.LOOKUPMODE THEN
+                   CurrPage.EDITABLE(FALSE);
+               END;
+
+    OnNewRecord=BEGIN
+                  Type := Type::"Bank Branch Code";
+                END;
+
+    OnInsertRecord=BEGIN
+                     Code := "Bank Branch Code";
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5157813 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157815 ;1   ;ActionGroup }
+      { 5157819 ;1   ;Action    ;
+                      CaptionML=[DEU=Import Bankleitzahlen DE;
+                                 ENU=Import Bank Branch Codes DE];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157899;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Report }
+      { 5157818 ;1   ;Action    ;
+                      CaptionML=[DEU=Import Bankleitzahlen AT;
+                                 ENU=Import Bank Branch Codes AT];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157960;
+                      Promoted=Yes;
+                      Visible=OPplusATEnabled;
+                      Enabled=OPplusATEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Report }
+      { 5157817 ;1   ;Action    ;
+                      CaptionML=[DEU=Import Bankleitzahlen CH;
+                                 ENU=Import Bank Branch Codes CH];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157941;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5157804;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Branch Code" }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Identifier Code" }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Name" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Country Code" }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Post Code" }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=City }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Short Description" }
+
+    { 5157812;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157811;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157809;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+      OPplusATEnabled@5157804 : Boolean;
+
+    LOCAL PROCEDURE SetupOPplus@5157806();
+    BEGIN
+      OPplusATEnabled := FALSE;
+      IF OPPLicenseInfo.IsPmtAT THEN
+        OPplusATEnabled := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

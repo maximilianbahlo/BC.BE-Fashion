@@ -1,0 +1,90 @@
+﻿OBJECT Page 5483228 FA Posting Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung;
+               ENU=FA Posting Setup];
+    SourceTable=Table5483223;
+    DataCaptionFields=FA Posting Group,Gen. Bus. Posting Group;
+    PageType=ListPlus;
+  }
+  CONTROLS
+  {
+    { 5483237;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5483236;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Gen. Bus. Posting Group }
+
+    { 5483235;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="FA Posting Group";
+                Editable=FALSE }
+
+    { 5483234;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 5483233;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Sales Acc. on Disp. (Gain)" }
+
+    { 5483232;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Sales Acc. on Disp. (Loss)" }
+
+    { 5483231;1;Group      }
+
+    { 5483230;2;Field     ;
+                Name=FA Posting Group2;
+                ApplicationArea=#All;
+                SourceExpr="FA Posting Group";
+                Editable=FALSE }
+
+    { 5483229;2;Field     ;
+                Name=Gen. Bus. Posting Group2;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group";
+                Editable=False }
+
+    { 5483228;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5483227;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5483226;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Fixed Asset
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

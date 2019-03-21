@@ -1,0 +1,342 @@
+﻿OBJECT Report 5157809 ECB Currency Ex. Rate Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EZB Währungswechselkurse importieren;
+               ENU=ECB Currency Exchange Rates Import];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   Setup.GET;
+                   ImportType := Setup."Default URL for ECB Import";
+                   IF NOT GUIALLOWED THEN
+                     CurrReport.USEREQUESTPAGE(FALSE);
+                 END;
+
+    OnPreReport=VAR
+                  TextLCY@5157803 : TextConst 'DEU=Mandantenwährungscode in Finanzbuchhaltung Einrichtung muss EUR sein.;ENU=LCY Code has to be EUR in General Ledger Setup.';
+                  TextLCY2@5157802 : TextConst 'DEU=In der Tabelle Währungswechselkurs darf kein Wechselkurs für EUR hinterlegt sein. Bitte die Datensätze löschen.;ENU=Exchange rate for EUR is not allowed in the exchange rate table. You have to delete this records.';
+                  CurrencyExchangeRate@5157804 : Record 330;
+                  Currency2@5157805 : Record 4;
+                BEGIN
+                  GeneralLedgerSetup.GET;
+                  IF GeneralLedgerSetup."LCY Code" <> 'EUR' THEN
+                    ERROR(TextLCY);
+                  CurrencyExchangeRate.SETRANGE("Currency Code",GeneralLedgerSetup."LCY Code");
+                  IF CurrencyExchangeRate.FINDFIRST THEN
+                    ERROR(TextLCY2);
+
+                  Currency2.SETRANGE("ECB Import",Currency2."ECB Import"::Insert,Currency2."ECB Import"::"Insert+Update");
+                  IF NOT Currency2.FINDFIRST THEN
+                    ERROR(Text008);
+                  Process;
+                  IF GUIALLOWED THEN
+                    IF STRLEN(MessageText) > 0 THEN
+                      MESSAGE(Text016,MessageText);
+                END;
+
+    OnPostReport=BEGIN
+                   IF GUIALLOWED THEN BEGIN
+                     Window.CLOSE;
+                     MESSAGE(Text004,Totals);
+                   END;
+                   IF ERASE(FileName) THEN;
+                 END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=EZB Währungswechselkurse importieren;
+                 ENU=ECB Currency Ex. Rate Import];
+      SaveValues=Yes;
+    }
+    CONTROLS
+    {
+      { 1100408000;;Container;
+                  ContainerType=ContentArea }
+
+      { 1100408001;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 1100408002;2;Field  ;
+                  CaptionML=[DEU=Wechselkurse importieren;
+                             ENU=Import Exchange Rates];
+                  OptionCaptionML=[DEU=Neueste,Letzte 90 Tage,Vorherige;
+                                   ENU=Latest,Last 90 Days,Previous];
+                  ApplicationArea=#All;
+                  SourceExpr=ImportType }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ImportType@5157804 : 'Latest,Last 90 Days,Previous';
+      Setup@5157803 : Record 5157802;
+      GeneralLedgerSetup@5157838 : Record 98;
+      Text003@5157837 : TextConst 'DEU=Importiere Wechselkurse...\\Datum:   ########1#\Währung: ########2#\Kurs:    ########3#;ENU=Reading Exchange Rates...\\Date:   ########1#\Currency: ########2#\Rate:    ########3#';
+      Window@5157835 : Dialog;
+      Window2@5157822 : Dialog;
+      URL@5157833 : Text[250];
+      Totals@5157802 : Integer;
+      Text004@5157806 : TextConst 'DEU=%1 Wechselkurse wurden verarbeitet.;ENU=%1 currency rates processed.';
+      CurrencyCode@5157816 : Code[20];
+      Rate@5157815 : Decimal;
+      CurrExRate@5157814 : Record 330;
+      Currency@5157813 : Record 4;
+      Update@5157812 : Boolean;
+      Day@5157810 : Text[2];
+      Month@5157809 : Text[2];
+      Year@5157808 : Text[4];
+      LinePos@5157817 : Integer;
+      WorkLine@5157819 : Text[1024];
+      WorkLine2@5157818 : Text[1024];
+      Text006@5157820 : TextConst 'DEU=Hole Daten;ENU=Get Data';
+      CheckPos@5157823 : Integer;
+      Text014@5157831 : TextConst 'DEU=%1currency-exchange-rates-%2.xml;ENU=%1\currency-exchange-rates-%2.xml';
+      Text015@5157832 : TextConst 'DEU=%1\currency-exchange-rates-%2.xml;ENU=%1\currency-exchange-rates-%2.xml';
+      Text001@5157821 : TextConst 'DEU=Der Wechselkursbetrag hat ein falsches Format. Bitte prüfen Sie die Importdatei.;ENU=The Value of Currency Exchangerate has an incorrect Format. Please check the Import-File';
+      MessageText@5157826 : Text[200];
+      Text016@5157827 : TextConst 'DEU=Bei folgenden Währungen traten Probleme auf:\%1;ENU=There are Problems with this Currencies:\%1';
+      Text008@5157828 : TextConst 'DEU=Es gibt keine zu aktualisierenden Währungen.\Bitte prüfen Sie die Einstellungen für den EZB-Import der jeweiligen Währungen.;ENU=There are no Currencies for Update.\Please check the Settings for ECB-Import at the Currencies.';
+      FileName@5157829 : Text[1024];
+      Date2@5157830 : Date;
+      TempBlob@5157807 : TEMPORARY Record 99008535;
+      OPPTriggerMgt@5157811 : Codeunit 5158001;
+
+    LOCAL PROCEDURE Process@5157802();
+    VAR
+      iStream@5157814 : InStream;
+      Temp_rate@5157803 : Decimal;
+      HttpWebResponse@5157807 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
+      HttpWebRequest@5157806 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest";
+      MemoryStream@5157805 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
+      XMLResponseDoc@5157804 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      WebProxy@5157802 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebProxy";
+      MessageFilename@5157808 : Text;
+    BEGIN
+      CASE ImportType OF
+        ImportType::Latest:
+          URL := Setup."URL latest Rates";
+        ImportType::Previous:
+          URL := Setup."URL all previous Rates";
+        ImportType::"Last 90 Days":
+          URL := Setup."URL Rates latest 90 Days";
+      END;
+
+      IF URL = '' THEN EXIT;
+
+      IF GUIALLOWED THEN BEGIN
+        Window.OPEN(Text003);
+        Window2.OPEN(Text006);
+      END;
+      HttpWebRequest := HttpWebRequest.Create(URL);
+      HttpWebRequest.Timeout := 30000;
+      HttpWebRequest.Method := 'POST';
+      HttpWebRequest.ContentType := 'text/xml; charset=utf-8';
+      HttpWebRequest.Accept := 'text/xml';
+      HttpWebRequest.Headers.Add('SOAPAction','LoadTransaction');
+      IF (Setup."Proxy Address" <> '') AND (Setup."Proxy Port" <> 0) THEN BEGIN
+        WebProxy := WebProxy.WebProxy(Setup."Proxy Address",Setup."Proxy Port");
+        HttpWebRequest.Proxy := WebProxy;
+      END;
+      MemoryStream := HttpWebRequest.GetRequestStream;
+      MemoryStream.Flush;
+      MemoryStream.Close;
+      HttpWebResponse := HttpWebRequest.GetResponse;
+      MemoryStream := HttpWebResponse.GetResponseStream;
+      XMLResponseDoc := XMLResponseDoc.XmlDocument;
+      XMLResponseDoc.Load(MemoryStream);
+      IF FileName = '' THEN
+        IF COPYSTR(TEMPORARYPATH,STRLEN(TEMPORARYPATH)) = '\' THEN
+          FileName :=
+            STRSUBSTNO(
+              Text014,
+              TEMPORARYPATH,
+              FORMAT(TODAY,0,'<Year,2>-<Month,2>-<Day,2>'))
+        ELSE
+          FileName :=
+            STRSUBSTNO(
+              Text015,
+              TEMPORARYPATH,
+              FORMAT(TODAY,0,'<Year,2>-<Month,2>-<Day,2>'));
+      XMLResponseDoc.Save(FileName);
+      MemoryStream.Flush;
+      MemoryStream.Close;
+
+      IF GUIALLOWED THEN
+        Window2.CLOSE;
+      MessageFilename := OPPTriggerMgt.BLOBImportGateway(TempBlob,FileName,'','','',TRUE,1);
+      CLEAR(iStream);
+      TempBlob.Blob.CREATEINSTREAM(iStream);
+      IF GUIALLOWED THEN
+        Window.OPEN(Text003);
+      WHILE NOT iStream.EOS OR (STRLEN(WorkLine2) > 35) DO BEGIN
+        LinePos := 0;
+        iStream.READTEXT(WorkLine,900);
+        IF WorkLine2 <> '' THEN
+          WorkLine := WorkLine2 + WorkLine;
+        LinePos := STRPOS(WorkLine,'time');
+        IF LinePos = 0 THEN
+          LinePos := STRPOS(WorkLine,'currency');
+        IF LinePos = 0 THEN
+          LinePos := STRPOS(WorkLine,'</Cube>');
+        WHILE LinePos > 0 DO BEGIN
+          CheckPos := STRPOS(WorkLine,'currency');
+          IF (STRPOS(WorkLine,'time') > 0) AND (STRPOS(WorkLine,'time') < CheckPos) THEN
+            SetCurrDate(COPYSTR(WorkLine,STRPOS(WorkLine,'time'),20));
+          IF (STRPOS(WorkLine,'rate') > 0) AND (STRLEN(WorkLine) > 50) THEN BEGIN
+            SetCurrCodeAndRate(WorkLine);
+            IF Currency.GET(CurrencyCode) THEN BEGIN
+              IF NOT CurrExRate.RECORDLEVELLOCKING THEN
+                CurrExRate.LOCKTABLE(TRUE);
+              CLEAR(CurrExRate);
+              IF Currency."ECB Import" <> Currency."ECB Import"::Deactivated THEN BEGIN
+                IF CurrencyCode <> '' THEN BEGIN
+                  Update := CurrExRate.GET(CurrencyCode,Date2);
+                  IF NOT EVALUATE(Temp_rate,FORMAT(Rate)) THEN
+                    ERROR(Text001);
+                  IF NOT Update THEN BEGIN
+                    IF (Currency."ECB Import" IN
+                     [Currency."ECB Import"::Insert,Currency."ECB Import"::"Insert+Update"]) THEN BEGIN
+                      CurrExRate.INIT;
+                      CurrExRate."Starting Date" := Date2;
+                      CurrExRate."Currency Code" := CurrencyCode;
+                      CurrExRate."Relational Currency Code" := '';
+                      CurrExRate.VALIDATE("Relational Exch. Rate Amount",1);
+                      CurrExRate."Fix Exchange Rate Amount" := CurrExRate."Fix Exchange Rate Amount"::"Relational Currency";
+                      CurrExRate."Relational Adjmt Exch Rate Amt" := 1;
+                      CurrExRate."Exchange Rate Amount" := Temp_rate;
+                      CurrExRate."Adjustment Exch. Rate Amount" := Temp_rate;
+                      CurrExRate.INSERT;
+                    END ELSE BEGIN
+                      IF STRPOS(MessageText,CurrencyCode) = 0 THEN BEGIN
+                        MessageText := MessageText + CurrencyCode + '; ';
+                        Totals := Totals - 1;
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    IF (Currency."ECB Import" IN [Currency."ECB Import"::Update,Currency."ECB Import"::"Insert+Update"])
+                    THEN BEGIN
+                      CurrExRate."Exchange Rate Amount" := Temp_rate;
+                      CurrExRate."Adjustment Exch. Rate Amount" := Temp_rate;
+                      CurrExRate.MODIFY;
+                    END ELSE BEGIN
+                      IF STRPOS(MessageText,CurrencyCode) = 0 THEN BEGIN
+                        MessageText := MessageText + CurrencyCode + '; ';
+                        Totals := Totals - 1;
+                      END;
+                    END;
+                  END;
+                  Totals := Totals + 1;
+                END;
+              END;
+            END;
+          END ELSE BEGIN
+            LinePos := 0;
+            LinePos := STRPOS(WorkLine,'</Cube>');
+            IF LinePos > 0 THEN
+              WorkLine := DELSTR(WorkLine,1,LinePos + 7);
+            WorkLine2 := WorkLine;
+            LinePos := 0;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetCurrDate@5157803(Param@5157802 : Text[1024]);
+    VAR
+      Pos@5157803 : Integer;
+      Day2@5157840 : Integer;
+      Month2@5157841 : Integer;
+      Year2@5157842 : Integer;
+    BEGIN
+      Pos := 0;
+      Pos := STRPOS(Param,'time');
+      EVALUATE(Day,COPYSTR(Param,Pos + 14,2));
+      EVALUATE(Month,COPYSTR(Param,Pos + 11,2));
+      EVALUATE(Year,COPYSTR(Param,Pos + 6,4));
+      CLEAR(Date2);
+      EVALUATE(Day2,Day);
+      EVALUATE(Month2,Month);
+      EVALUATE(Year2,Year);
+      Date2 := DMY2DATE(Day2,Month2,Year2);
+      IF GUIALLOWED THEN
+        Window.UPDATE(1,Date2);
+    END;
+
+    LOCAL PROCEDURE SetCurrCodeAndRate@5157804(Param@5157802 : Text[1024]);
+    VAR
+      Pos1@5157803 : Integer;
+      Pos2@5157806 : Integer;
+      CurrCodeStr@5157804 : Text[3];
+      RateStr@5157805 : Text[10];
+      Length@5157807 : Integer;
+      DecimalSeparators@5157808 : Text[30];
+    BEGIN
+      Pos2 := STRPOS(Param,'Sender><Cube><Cube');
+      IF Pos2 > 0 THEN BEGIN
+        Param := DELSTR(Param,1,Pos2 + 18);
+        WorkLine := DELSTR(WorkLine,1,Pos2 + 18);
+      END;
+      Pos1 := 0;
+      Param := DELCHR(Param,'<','');
+      Pos1 := STRPOS(Param,'currency');
+      CurrCodeStr := COPYSTR(Param,Pos1 + 10,3);
+      EVALUATE(CurrencyCode,CurrCodeStr);
+      IF GUIALLOWED THEN
+        Window.UPDATE(2,CurrencyCode);
+      Pos1 := 0;
+      Pos1 := STRPOS(Param,'rate');
+      Param := COPYSTR(Param,Pos1 + 6);
+      IF STRPOS(Param,'/>') > 2 THEN
+        Length := STRPOS(Param,'/>')-2
+      ELSE
+        Length := 1;
+      RateStr := COPYSTR(Param,1,Length);
+      DecimalSeparators := DELCHR(FORMAT(1000.1),'=','01');
+      IF COPYSTR(DecimalSeparators,2,1) = ',' THEN
+        RateStr := CONVERTSTR(RateStr,'.',',');
+      RateStr := DELCHR(RateStr,'=','"');
+      IF NOT EVALUATE(Rate,RateStr) THEN;
+      IF GUIALLOWED THEN
+        Window.UPDATE(3,Rate);
+      // delete processed information
+      Pos1 := 0;
+      Pos1 := STRPOS(WorkLine,'/>');
+      WorkLine := DELSTR(WorkLine,1,Pos1 + 2);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.04.13   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

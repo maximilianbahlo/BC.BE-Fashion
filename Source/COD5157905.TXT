@@ -1,0 +1,127 @@
+﻿OBJECT Codeunit 5157905 Webservice Payment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5157895;
+    OnRun=VAR
+            PaymentTypeCode@5157804 : Record 5157893;
+            PaymentProposal@5157803 : Record 5157895;
+            BankAccount@5157806 : Record 270;
+            TextSinglePmtType@5157802 : TextConst 'DEU=Wenn Sie den Zahlungsvorschlag per Webservice übertragen wollen, darf dieser nur eine Zahlungsart enthalten. Bitte teilen Sie den Zahlungsvorschlag auf.;ENU=If you want to transfer the Payment Proposal via a webservice, it must only contain one Payment Type. Please split the Payment Proposal.';
+            PaymentProposalHead@5157805 : Record 5157896;
+          BEGIN
+            PaymentProposal := Rec;
+
+            PaymentTypeCode.SETRANGE("Journal Template Name Filter",PaymentProposal."Journal Template Name");
+            PaymentTypeCode.SETRANGE("Journal Batch Name Filter",PaymentProposal."Journal Batch Name");
+            PaymentTypeCode.SETFILTER("Payment Total (LCY)",'<>0');
+
+            IF PaymentTypeCode.COUNT > 1 THEN
+              ERROR(TextSinglePmtType);
+
+            PaymentProposal.TESTFIELD("Bal. Account Type",PaymentProposal."Bal. Account Type"::"Bank Account");
+            BankAccount.GET(PaymentProposal."Bal. Account No.");
+            BankAccount.TESTFIELD("Payment Provider Code Output");
+            PaymentProvider.GET(BankAccount."Payment Provider Code Output");
+            PaymentProvider.TESTFIELD("Webservice URL");
+            PaymentProvider.TESTFIELD("Codeunit Webservice");
+
+            PmtProvProtocolInit;
+            IF PaymentProvider.Protocol > 0 THEN BEGIN
+              PmtProvProtocol.Description := STRSUBSTNO('Start Codeunit %1',PaymentProvider."Codeunit Webservice");
+              PmtProvProtocol.MODIFY;
+              COMMIT;
+            END;
+            IF NOT CODEUNIT.RUN(PaymentProvider."Codeunit Webservice",PaymentProposal) THEN BEGIN
+              ErrorResponse;
+              IF GUIALLOWED THEN
+                IF GetLastError <> '' THEN
+                  MESSAGE(GetLastError);
+              // Set All Payment Proposal Heads to open
+              PaymentProposalHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
+              PaymentProposalHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
+              PaymentProposalHead.MODIFYALL("Payment Done",FALSE);
+              COMMIT;
+              ERROR('');
+            END ELSE BEGIN
+              SuccessResponse;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PaymentProvider@5157809 : Record 5157827;
+      PmtProvProtocol@5157802 : Record 5157828;
+      ErrorText@5157804 : Text;
+
+    LOCAL PROCEDURE PmtProvProtocolInit@5157809();
+    VAR
+      PmtProvProtocol2@5157803 : Record 5157828;
+    BEGIN
+      IF PaymentProvider.Protocol = 0 THEN
+        EXIT;
+      PmtProvProtocol.INIT;
+
+      IF PmtProvProtocol2.FINDLAST THEN
+        PmtProvProtocol."Entry No." := PmtProvProtocol2."Entry No." + 1
+      ELSE
+        PmtProvProtocol."Entry No." := 1;
+
+      PmtProvProtocol."Payment Provider Code" := PaymentProvider.Code;
+      PmtProvProtocol."Tenant ID" := TENANTID;
+      PmtProvProtocol.Company := COMPANYNAME;
+      PmtProvProtocol."User ID" := USERID;
+      PmtProvProtocol."Date/Time" := CURRENTDATETIME;
+      PmtProvProtocol.Method := 'RUN';
+      PmtProvProtocol.INSERT;
+    END;
+
+    LOCAL PROCEDURE ErrorResponse@5157810();
+    BEGIN
+      IF PaymentProvider.Protocol = 0 THEN
+        EXIT;
+      ErrorText := GETLASTERRORTEXT;
+      PmtProvProtocol.Response := COPYSTR(ErrorText,1,MAXSTRLEN(PmtProvProtocol.Response));
+      PmtProvProtocol.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SuccessResponse@5157819();
+    VAR
+      TextSuccess@5157802 : TextConst 'DEU=Erfolgreich durchgeführt;ENU=Success';
+    BEGIN
+      IF PaymentProvider.Protocol = 0 THEN
+        EXIT;
+      PmtProvProtocol.Response := TextSuccess;
+      PmtProvProtocol.MODIFY;
+      IF PaymentProvider.Protocol = PaymentProvider.Protocol::Error THEN
+        PmtProvProtocol.DELETE;
+    END;
+
+    PROCEDURE GetLastError@5157802() : Text;
+    BEGIN
+      EXIT(ErrorText);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

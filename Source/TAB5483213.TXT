@@ -1,0 +1,342 @@
+﻿OBJECT Table 5483213 Multiple Pmt. Discount Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,MP;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               MPDiscTools.Validate_Entry(Rec);
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Mehrstufiges Skonto Posten;
+               ENU=Multiple Pmt. Discount Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor;
+                                                                    ENU=G/L Account,Customer,Vendor];
+                                                   OptionString=G/L Account,Customer,Vendor;
+                                                   Editable=No }
+    { 2   ;   ;Entry No.           ;Integer       ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Entry"
+                                                                 ELSE IF (Account Type=CONST(Customer)) "Cust. Ledger Entry"
+                                                                 ELSE IF (Account Type=CONST(Vendor)) "Vendor Ledger Entry";
+                                                   ValidateTableRelation=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 3   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.];
+                                                   Editable=No }
+    { 4   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date];
+                                                   ClosingDates=Yes;
+                                                   Editable=No }
+    { 5   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund];
+                                                   Editable=No }
+    { 6   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 7   ;   ;Journal Template Name;Code10       ;TableRelation="Gen. Journal Template";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname;
+                                                              ENU=Journal Template Name];
+                                                   Editable=No }
+    { 8   ;   ;Journal Batch Name  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name];
+                                                   Editable=No }
+    { 9   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 10  ;   ;Document Date       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   Editable=No }
+    { 11  ;   ;Due Date            ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fälligkeitsdatum;
+                                                              ENU=Due Date];
+                                                   Editable=No }
+    { 12  ;   ;Payment Discount %  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto %;
+                                                              ENU=Payment Discount %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Editable=No }
+    { 13  ;   ;Pmt. Discount Date  ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum;
+                                                              ENU=Pmt. Discount Date];
+                                                   Editable=No }
+    { 14  ;   ;Original Pmt. Disc. Possible;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Skonto möglich;
+                                                              ENU=Original Pmt. Disc. Possible];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 15  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
+                                                   OnValidate=VAR
+                                                                TextNoChange@5157802 : TextConst 'DEU=Der bestehende Zahlungsbedingungscode darf nicht geändert werden.;ENU=The existing Payment Terms Code must not be changed.';
+                                                                TextInvalidCode@5157803 : TextConst 'DEU=Der ausgewählte Code %1 ist ungültig, der er keine mehrstufigen Bedingungen enthält.;ENU=The selected code %1 is invalid, because it has no multiple pmt. discount conditions defined.';
+                                                              BEGIN
+                                                                IF xRec."Payment Terms Code" <> "Payment Terms Code" THEN
+                                                                  ERROR(TextNoChange);
+                                                                PaymentTerms.GET("Payment Terms Code");
+                                                                IF NOT MPDiscTools.IsMPDisc(PaymentTerms) THEN
+                                                                  ERROR(TextInvalidCode,"Payment Terms Code");
+                                                                TESTFIELD("Entry No.");
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.UpdateEntry(Rec,PaymentTerms);
+                                                              END;
+
+                                                   DataClassification=AccountData;
+                                                   CaptionML=[DEU=Zlg.-Bedingungscode;
+                                                              ENU=Payment Terms Code] }
+    { 20  ;   ;Value Date          ;Date          ;OnValidate=VAR
+                                                                CustEntry@5157802 : Record 21;
+                                                                VendEntry@5157803 : Record 25;
+                                                                CEEdit@5157804 : Codeunit 103;
+                                                                VEEdit@5157805 : Codeunit 113;
+                                                              BEGIN
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                IF "Entry No." > 0 THEN
+                                                                  IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                                                    CustEntry.GET("Entry No.");
+                                                                    CustEntry.TESTFIELD(Open);
+                                                                  END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                                                                    VendEntry.GET("Entry No.");
+                                                                    VendEntry.TESTFIELD(Open);
+                                                                  END;
+
+                                                                IF CurrFieldNo = FIELDNO("Value Date") THEN BEGIN
+                                                                  EVALUATE("Value Date Calculation",STRSUBSTNO('%1T',"Value Date" - "Document Date"));
+                                                                  IF CALCDATE("Value Date Calculation",TODAY) = TODAY THEN
+                                                                    EVALUATE("Value Date Calculation",'');
+                                                                END;
+                                                                IF ("Payment Terms Code" <> '') AND ("Value Date" <> 0D) THEN BEGIN
+                                                                  PaymentTerms.GET("Payment Terms Code");
+                                                                  "Due Date" := CALCDATE(PaymentTerms."Due Date Calculation","Value Date");
+                                                                  "Pmt. Discount Date" := CALCDATE(PaymentTerms."Discount Date Calculation","Value Date");
+                                                                  "Payment Discount %" := PaymentTerms."Discount %";
+
+                                                                  IF "Entry No." > 0 THEN
+                                                                    IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                                                      CustEntry."Due Date" := "Due Date";
+                                                                      CustEntry."Pmt. Discount Date" := "Pmt. Discount Date";
+                                                                      CustEntry."Original Pmt. Discount %" := "Payment Discount %";
+                                                                      CEEdit.RUN(CustEntry);
+                                                                    END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                                                                      VendEntry."Due Date" := "Due Date";
+                                                                      VendEntry."Pmt. Discount Date" := "Pmt. Discount Date";
+                                                                      VendEntry."Original Pmt. Discount %" := "Payment Discount %";
+                                                                      VEEdit.RUN(VendEntry);
+                                                                    END;
+
+                                                                  IF CALCDATE(PaymentTerms."Discount Date Calculation 2","Value Date") <> "Value Date" THEN BEGIN
+                                                                    "Pmt. Discount Date 2" := CALCDATE(PaymentTerms."Discount Date Calculation 2","Value Date");
+                                                                    "Payment Discount % 2" := PaymentTerms."Discount % 2";
+                                                                  END;
+                                                                  IF CALCDATE(PaymentTerms."Discount Date Calculation 3","Value Date") <> "Value Date" THEN BEGIN
+                                                                    "Pmt. Discount Date 3" := CALCDATE(PaymentTerms."Discount Date Calculation 3","Value Date");
+                                                                    "Payment Discount % 3" := PaymentTerms."Discount % 3";
+                                                                  END;
+                                                                  IF CALCDATE(PaymentTerms."Discount Date Calculation 4","Value Date") <> "Value Date" THEN BEGIN
+                                                                    "Pmt. Discount Date 4" := CALCDATE(PaymentTerms."Discount Date Calculation 4","Value Date");
+                                                                    "Payment Discount % 4" := PaymentTerms."Discount % 4";
+                                                                  END;
+                                                                  IF CALCDATE(PaymentTerms."Discount Date Calculation 5","Value Date") <> "Value Date" THEN BEGIN
+                                                                    "Pmt. Discount Date 5" := CALCDATE(PaymentTerms."Discount Date Calculation 5","Value Date");
+                                                                    "Payment Discount % 5" := PaymentTerms."Discount % 5";
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Valutadatum;
+                                                              ENU=Value Date] }
+    { 21  ;   ;Pmt. Discount Date 2;Date          ;OnValidate=BEGIN
+                                                                IF "Pmt. Discount Date 2" = 0D THEN
+                                                                  "Payment Discount % 2" := 0;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum 2;
+                                                              ENU=Pmt. Discount Date 2] }
+    { 22  ;   ;Pmt. Discount Date 3;Date          ;OnValidate=BEGIN
+                                                                IF "Pmt. Discount Date 3" = 0D THEN
+                                                                  "Payment Discount % 3" := 0;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum 3;
+                                                              ENU=Pmt. Discount Date 3] }
+    { 23  ;   ;Value Date Calculation;DateFormula ;OnValidate=BEGIN
+                                                                VALIDATE("Value Date",CALCDATE("Value Date Calculation","Document Date"));
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Valutaformel;
+                                                              ENU=Value Date Calculation] }
+    { 24  ;   ;Payment Discount % 2;Decimal       ;OnValidate=BEGIN
+                                                                IF "Payment Discount % 2" = 0 THEN
+                                                                  "Pmt. Discount Date 2" := 0D;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Percent(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto % 2;
+                                                              ENU=Payment Discount % 2];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   AutoFormatType=1 }
+    { 25  ;   ;Payment Discount % 3;Decimal       ;OnValidate=BEGIN
+                                                                IF "Payment Discount % 3" = 0 THEN
+                                                                  "Pmt. Discount Date 3" := 0D;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Percent(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto % 3;
+                                                              ENU=Payment Discount % 3];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   AutoFormatType=1 }
+    { 26  ;   ;Pmt. Discount Date 4;Date          ;OnValidate=BEGIN
+                                                                IF "Pmt. Discount Date 4" = 0D THEN
+                                                                  "Payment Discount % 4" := 0;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum 4;
+                                                              ENU=Pmt. Discount Date 4] }
+    { 27  ;   ;Pmt. Discount Date 5;Date          ;OnValidate=BEGIN
+                                                                IF "Pmt. Discount Date 5" = 0D THEN
+                                                                  "Payment Discount % 5" := 0;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum 5;
+                                                              ENU=Pmt. Discount Date 5] }
+    { 28  ;   ;Payment Discount % 4;Decimal       ;OnValidate=BEGIN
+                                                                IF "Payment Discount % 4" = 0 THEN
+                                                                  "Pmt. Discount Date 4" := 0D;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Percent(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto % 4;
+                                                              ENU=Payment Discount % 4];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   AutoFormatType=1 }
+    { 29  ;   ;Payment Discount % 5;Decimal       ;OnValidate=BEGIN
+                                                                IF "Payment Discount % 5" = 0 THEN
+                                                                  "Pmt. Discount Date 5" := 0D;
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Percent(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto % 5;
+                                                              ENU=Payment Discount % 5];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   AutoFormatType=1 }
+    { 31  ;   ;Pmt. Disc. Possible 2;Decimal      ;OnValidate=BEGIN
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Amt(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto möglich 2;
+                                                              ENU=Pmt. Disc. Possible 2];
+                                                   AutoFormatType=1 }
+    { 32  ;   ;Pmt. Disc. Possible 3;Decimal      ;OnValidate=BEGIN
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Amt(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto möglich 3;
+                                                              ENU=Pmt. Disc. Possible 3];
+                                                   AutoFormatType=1 }
+    { 33  ;   ;Pmt. Disc. Possible 4;Decimal      ;OnValidate=BEGIN
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Amt(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto möglich 4;
+                                                              ENU=Pmt. Disc. Possible 4];
+                                                   AutoFormatType=1 }
+    { 34  ;   ;Pmt. Disc. Possible 5;Decimal      ;OnValidate=BEGIN
+                                                                MPDiscTools.Validate_Entry(Rec);
+                                                                MPDiscTools.Validate_Amt(Rec);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto möglich 5;
+                                                              ENU=Pmt. Disc. Possible 5];
+                                                   AutoFormatType=1 }
+  }
+  KEYS
+  {
+    {    ;Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PaymentTerms@5157802 : Record 3;
+      MPDiscTools@5157803 : Codeunit 5483209;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      MP   01.06.16   Multiple Pmt. Discount
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

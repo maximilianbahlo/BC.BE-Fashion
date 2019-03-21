@@ -1,0 +1,75 @@
+﻿OBJECT Page 5157966 Acc. Rule Field Values Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontierungsregel Feldwert Einrichtung;
+               ENU=Accounting Rule Field Values Setup];
+    SourceTable=Table5157829;
+    DataCaptionExpr=AccRuleTxt + ' ' + Catchword;
+  }
+  CONTROLS
+  {
+    { 5157808; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157809;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Catchword;
+                Editable=FALSE }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Field No." }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Field Name" }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Field Caption" }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Field Type" }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Field Value" }
+
+  }
+  CODE
+  {
+    VAR
+      AccRuleTxt@5157802 : TextConst 'DEU=Kontierungsregel;ENU=Acc. Rule';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   OPplus Basis
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,13 @@
     OnNewRecord=BEGIN
                   UpdateAllocationAmount;
                   CLEAR(ShortcutDimCode);
+                  // gbedv EA ---------------------------------------------------- BEGIN
+                  IF OPplusEnabled THEN
+                    IF xRec."Account No." <> '' THEN BEGIN
+                      VALIDATE("Account No.",xRec."Account No.");
+                      CurrPage.UPDATE(FALSE);
+                    END;
+                  // gbedv EA ---------------------------------------------------- END
                 END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -266,6 +273,36 @@
     { 1902205101;2;Group  ;
                 GroupType=FixedLayout }
 
+    { 5157805;3;Group     ;
+                CaptionML=[DEU=Gesamtbetrag;
+                           ENU=Total Amount];
+                Visible=OPplusEnabled }
+
+    { 5157804;4;Field     ;
+                CaptionML=[DEU=Verteilungsbetrag;
+                           ENU=AllocationAmount];
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(TotalAmount,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=GetCurrencyCode;
+                Visible=OPplusEnabled;
+                Editable=FALSE }
+
+    { 5157803;3;Group     ;
+                CaptionML=[DEU=Restbetrag;
+                           ENU=Remaining Amount];
+                Visible=OPplusEnabled }
+
+    { 5157802;4;Field     ;
+                CaptionML=[DEU=Restbetrag;
+                           ENU=Remaining Amount];
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(TotalAmount - (TotalAllocationAmount + Amount - xRec.Amount),0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=GetCurrencyCode;
+                Visible=OPplusEnabled;
+                Editable=FALSE }
+
     { 1903867001;3;Group  ;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount] }
@@ -323,6 +360,9 @@
       ShortcutDimCode@1004 : ARRAY [8] OF Code[20];
       AllocationAmountVisible@19037614 : Boolean INDATASET;
       TotalAllocationAmountVisible@19015479 : Boolean INDATASET;
+      "+++OPplus+++"@5157803 : Integer;
+      OPplusEnabled@5157802 : Boolean INDATASET;
+      TotalAmount@5157804 : Decimal;
 
     LOCAL PROCEDURE UpdateAllocationAmount@3();
     VAR
@@ -372,7 +412,30 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetTotalAmount@5157803(_TotalAmount@5157802 : Decimal);
+    BEGIN
+      // gbedv EA ---------------------------------------------------- BEGIN
+      TotalAmount := _TotalAmount;
+      OPplusEnabled := TRUE;
+      // gbedv EA ---------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   03.07.15   Extended Application
+                      - New Group-Fields added
+                      - New function added
+      -----------------------------------------------------
+    }
     END.
   }
 }

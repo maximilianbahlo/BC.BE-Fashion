@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,9 @@
             END;
 
             OnAfterOnRun(Rec,GenJnlLine2);
+            // gbedv EA -------------------------------------------------- BEGIN
+            "Posting Payment Discount Amt." := -"Posting Payment Discount Amt.";
+            // gbedv EA -------------------------------------------------- END
           END;
 
   }
@@ -83,6 +86,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+      -----------------------------------------------------
+    }
     END.
   }
 }

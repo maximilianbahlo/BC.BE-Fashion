@@ -1,0 +1,217 @@
+﻿OBJECT Page 5157909 Payment Proposal Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlag Vorlagen;
+               ENU=Payment Proposal Template];
+    SourceTable=Table5157901;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       // gbedv EXT ------------------------------------------------- BEGIN
+                       OnlyClearingEditable := "Cust. / Vend. Linking";
+                       // gbedv EXT ------------------------------------------------- END
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157823 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157842 ;1   ;Action    ;
+                      CaptionML=[DEU=Vorschlag er&stellen;
+                                 ENU=Create &Proposal];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=NOT IsCompletion;
+                      Image=SuggestPayment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateProposal;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157828;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Description }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157832;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Suggestion No. Series" }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Interval Due Date" }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Interval Disc. Date" }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Interval Posting Date" }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Interval Execution Date" }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Recurring Method" }
+
+    { 5157830;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Recurring Frequency" }
+
+    { 5157831;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Next Call" }
+
+    { 5157833;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Email Notification User" }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=DiscountOption }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account Type" }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No." }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Use Payment Type Code" }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Summarize Per Pmt. Head" }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Include All" }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="With Backlog" }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Association Payment" }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Cust. / Vend. Linking";
+                OnValidate=BEGIN
+                             // gbedv EXT ------------------------------------------------- BEGIN
+                             OnlyClearingEditable := "Cust. / Vend. Linking";
+                             IF NOT "Cust. / Vend. Linking" THEN BEGIN
+                               "Only settled Accounts" := FALSE;
+                               MODIFY;
+                             END;
+                             // gbedv EXT ------------------------------------------------- END
+                           END;
+                            }
+
+    { 5157814;2;Field     ;
+                Name=OnlyCVSettling;
+                ApplicationArea=#All;
+                SourceExpr="Only settled Accounts";
+                Editable=OnlyClearingEditable }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Attend SEPA Due Date at DD" }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Include on Hold" }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Filter 1";
+                Editable=FALSE }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Ledger Entry Filter 1";
+                Editable=FALSE }
+
+    { 5157819;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157818;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157817;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OnlyClearingEditable@5157802 : Boolean INDATASET;
+      IsCompletion@5157803 : Boolean INDATASET;
+
+    LOCAL PROCEDURE CreateProposal@5157802();
+    VAR
+      CreatePmtProposal@5157802 : Codeunit 5157906;
+    BEGIN
+      CreatePmtProposal.SetRequest;
+      CreatePmtProposal.RUN(Rec);
+      CLEAR(CreatePmtProposal);
+      CurrPage.CLOSE;
+    END;
+
+    PROCEDURE CompleteFromTemplate@5157803(CompleteProposalFromTemplate@5157802 : Boolean);
+    BEGIN
+      IsCompletion := CompleteProposalFromTemplate;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

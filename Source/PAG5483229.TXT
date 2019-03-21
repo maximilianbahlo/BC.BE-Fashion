@@ -1,0 +1,202 @@
+﻿OBJECT Page 5483229 OPP FA Allocations
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anlagenverteilungen;
+               ENU=FA Allocations];
+    SourceTable=Table5483224;
+    DataCaptionFields=FA No.,Allocation Type,Valid from;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             TotalAllocationPctVisible := TRUE;
+             AllocationPctVisible := TRUE;
+           END;
+
+    OnNewRecord=BEGIN
+                  UpdateAllocationPct;
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           UpdateAllocationPct;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5157803 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157805 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 5157804 ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#All;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5483236;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5483235;1;Group     ;
+                GroupType=Repeater }
+
+    { 5483220;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Valid from" }
+
+    { 5483234;2;Field     ;
+                ToolTipML=[DEU=Gibt die Kontonummer an, die für die Anlagenverteilungsart in dieser Zeile zugeordnet werden soll.;
+                           ENU=Specifies the account number to allocate to for the fixed asset allocation type on this line.];
+                ApplicationArea=#All;
+                SourceExpr="Allocation Type";
+                Visible=False }
+
+    { 5483231;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No." }
+
+    { 5483232;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5483233;2;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontos in dieser Verteilungszeile an.;
+                           ENU=Specifies the name of the account on this allocation line.];
+                ApplicationArea=#All;
+                SourceExpr="Allocation %" }
+
+    { 5483230;2;Field     ;
+                ToolTipML=[DEU=Gibt den bei der Verteilung des Betrags für die Verteilungsart zu verwendenden Prozentsatz an.;
+                           ENU=Specifies the percentage to use when allocating the amount for the allocation type.];
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 5483229;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 5483228;1;Group      }
+
+    { 5483227;2;Field     ;
+                Name=AllocationPct;
+                CaptionML=[DEU=Verteilung %;
+                           ENU=Allocation %];
+                ToolTipML=[DEU=Gibt den kumulierten Verteilungsprozentsatz für diese Zeile an.;
+                           ENU=Specifies the allocation percentage that has accumulated on the line.];
+                ApplicationArea=#All;
+                DecimalPlaces=1:1;
+                SourceExpr=AllocationPct + "Allocation %" - xRec."Allocation %";
+                Visible=AllocationPctVisible;
+                Editable=FALSE }
+
+    { 5483226;2;Field     ;
+                Name=TotalAllocationPct;
+                CaptionML=[DEU=Gesamt Verteil. %;
+                           ENU=Total Alloc. %];
+                ToolTipML=[DEU=Gibt den gesamten Verteilungsprozentsatz für die Konten im Fenster "Anlagenverteilungen" an.;
+                           ENU=Specifies the total allocation percentage for the accounts in the FA Allocations window.];
+                ApplicationArea=#All;
+                DecimalPlaces=1:1;
+                SourceExpr=TotalAllocationPct + "Allocation %" - xRec."Allocation %";
+                Visible=TotalAllocationPctVisible;
+                Editable=FALSE }
+
+    { 5483225;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5483224;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5483223;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5157802;1;Part      ;
+                ApplicationArea=#All;
+                SubPageLink=Dimension Set ID=FIELD(Dimension Set ID);
+                PagePartID=Page699;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      AllocationPct@5483225 : Decimal;
+      TotalAllocationPct@5483224 : Decimal;
+      ShowAllocationPct@5483223 : Boolean;
+      ShowTotalAllocationPct@5483222 : Boolean;
+      AllocationPctVisible@5483221 : Boolean INDATASET;
+      TotalAllocationPctVisible@5483220 : Boolean INDATASET;
+
+    LOCAL PROCEDURE UpdateAllocationPct@5483220();
+    VAR
+      FAAlloc@5483220 : Record 5483224;
+    BEGIN
+      FAAlloc.COPYFILTERS(Rec);
+      ShowTotalAllocationPct := FAAlloc.CALCSUMS("Allocation %");
+      IF ShowTotalAllocationPct THEN BEGIN
+        TotalAllocationPct := FAAlloc."Allocation %";
+        IF "Allocation Type" = 0 THEN
+          TotalAllocationPct := TotalAllocationPct + xRec."Allocation %";
+      END;
+
+      IF "Allocation Type" <> 0 THEN BEGIN
+        FAAlloc.SETRANGE("Line No.",0,"Line No.");
+        ShowAllocationPct := FAAlloc.CALCSUMS("Allocation %");
+        IF ShowAllocationPct THEN
+          AllocationPct := FAAlloc."Allocation %";
+      END ELSE BEGIN
+        FAAlloc.SETRANGE("Line No.",0,xRec."Line No.");
+        ShowAllocationPct := FAAlloc.CALCSUMS("Allocation %");
+        IF ShowAllocationPct THEN BEGIN
+          AllocationPct := FAAlloc."Allocation %";
+          FAAlloc.COPYFILTERS(Rec);
+          FAAlloc := xRec;
+          IF FAAlloc.NEXT = 0 THEN
+            AllocationPct := AllocationPct + xRec."Allocation %";
+        END;
+      END;
+
+      AllocationPctVisible := ShowAllocationPct;
+      TotalAllocationPctVisible := ShowTotalAllocationPct;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

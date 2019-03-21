@@ -1,0 +1,320 @@
+﻿OBJECT Page 5157806 Descriptions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verwendungszwecke;
+               ENU=Reasons for Transfer];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157809;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 5157802; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=01;
+                           ENU=01];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 1";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157804;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=02;
+                           ENU=02];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 2";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157805;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=03;
+                           ENU=03];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 3";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157806;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=04;
+                           ENU=04];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 4";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157807;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=05;
+                           ENU=05];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 5";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157808;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=06;
+                           ENU=06];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 6";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157809;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=07;
+                           ENU=07];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 7";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157810;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=08;
+                           ENU=08];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 8";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157811;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=09;
+                           ENU=09];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 9";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157812;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=10;
+                           ENU=10];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 10";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157813;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=11;
+                           ENU=11];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 11";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157814;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=12;
+                           ENU=12];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 12";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157815;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=13;
+                           ENU=13];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 13";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157816;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=14;
+                           ENU=14];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 14";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157824;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=15;
+                           ENU=15];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 15";
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157823;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=16;
+                           ENU=16];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 16";
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157822;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=17;
+                           ENU=17];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 17";
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157821;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=18;
+                           ENU=18];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 18";
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157820;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=19;
+                           ENU=19];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 19";
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157825;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=20;
+                           ENU=20];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 20";
+                Visible=False }
+
+    { 5157819;1;Field     ;
+                CaptionML=[DEU=21;
+                           ENU=21];
+                ApplicationArea=#All;
+                SourceExpr=Reference;
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157818;1;Field     ;
+                CaptionML=[DEU=22;
+                           ENU=22];
+                ApplicationArea=#All;
+                SourceExpr="Bank Reference";
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157817;1;Field     ;
+                CaptionML=[DEU=23;
+                           ENU=23];
+                ApplicationArea=#All;
+                SourceExpr=Infotext;
+                Visible=False;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+  }
+  CODE
+  {
+    VAR
+      Text012@5157803 : TextConst 'DEU=NONREF;ENU=NONREF';
+
+    LOCAL PROCEDURE EnableControls@5157802();
+    BEGIN
+      // no use
+    END;
+
+    LOCAL PROCEDURE ShowRule@5157803();
+    VAR
+      AccountingRule@5157802 : Record 5157811;
+      AccountingRules@5157803 : Page 5157821;
+    BEGIN
+      IF "Accounting Rule No." <> 0 THEN
+        IF AccountingRule.GET("Accounting Rule No.") THEN;
+      AccountingRule.RESET;
+      AccountingRule.SETFILTER("Field No.",'<>42');
+      AccountingRules.SETTABLEVIEW(AccountingRule);
+      AccountingRules.SETRECORD(AccountingRule);
+      AccountingRules.RUNMODAL;
+      CLEAR(AccountingRules);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

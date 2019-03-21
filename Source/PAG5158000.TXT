@@ -1,0 +1,394 @@
+﻿OBJECT Page 5158000 OPplus License Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,MP;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Lizenzinformation;
+               ENU=OPplus License Information];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    ActionList=ACTIONS
+    {
+      { 5157822 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157821 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157820 ;2   ;Action    ;
+                      CaptionML=[DEU=&Benutzerrollen erstellen;
+                                 ENU=&Generate UserRoles];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LicInfo.CreateRoles;
+                               END;
+                                }
+      { 5157824 ;2   ;Action    ;
+                      CaptionML=[DEU=&Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LicInfo.GetVersion;
+                               END;
+                                }
+      { 5157852 ;2   ;Action    ;
+                      CaptionML=[DEU=&Einrichtungen exportieren/importieren;
+                                 ENU=&Export/Import Setups];
+                      ApplicationArea=#All;
+                      RunObject=Report 5158000;
+                      Image=ImportExport }
+      { 5157857 ;2   ;Action    ;
+                      CaptionML=[DEU=&Einrichtungen für alle Mandanten erstellen;
+                                 ENU=&Create Setup Data for all companies];
+                      ApplicationArea=#All;
+                      Image=ServiceSetup;
+                      OnAction=BEGIN
+                                 CreateSetupDataPerComp;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157828;1;Group     ;
+                Name=OPplus;
+                CaptionML=[DEU=OPplus;
+                           ENU=OPplus];
+                GroupType=Group }
+
+    { 5157829;2;Field     ;
+                ExtendedDatatype=URL;
+                ApplicationArea=#All;
+                SourceExpr='www.opplus.de' }
+
+    { 5157830;1;Group     ;
+                Name=Lizenziert;
+                CaptionML=[DEU=Lizenziert;
+                           ENU=Licensed];
+                GroupType=Group }
+
+    { 5157803;2;Group     ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157804;3;Field     ;
+                CaptionML=[DEU=5158010 OPplus Grundlage;
+                           ENU=5158010 OPplus Foundation];
+                ApplicationArea=#All;
+                SourceExpr=TRUE }
+
+    { 5157805;3;Field     ;
+                CaptionML=[DEU=5157810 Basis;
+                           ENU=5157810 Base];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsBasicsLicensed }
+
+    { 5157806;3;Field     ;
+                CaptionML=[DEU=5157820 Verbände;
+                           ENU=5157820 Associations];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsExtendedLicensed }
+
+    { 5157807;3;Field     ;
+                CaptionML=[DEU=5157830 Sachkonten - Offene Posten;
+                           ENU=5157830 G/L Open Entries];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsGLOELicensed }
+
+    { 5157808;3;Field     ;
+                CaptionML=[DEU=5157840 Postenanzeige und Druck;
+                           ENU=5157840 Extended Lists and Reports];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsVaLLicensed }
+
+    { 5157823;3;Field     ;
+                CaptionML=[DEU=5157850 Bilanz und Umsatzsteuer;
+                           ENU=5157850 Trial Balance and VAT];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsAnalysisLicensed }
+
+    { 5157812;3;Field     ;
+                CaptionML=[DEU=5157930 1 - 5 Schnittstellen;
+                           ENU=5157930 1 - 5 Interfaces];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsSBELicensed }
+
+    { 5157826;3;Field     ;
+                CaptionML=[DEU=5157940 6 - 20 Schnittstellen;
+                           ENU=5157940 6 - 20 Interfaces];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsStandardLicensed }
+
+    { 5157827;3;Field     ;
+                CaptionML=[DEU=5157950 > 20 Schnittstellen;
+                           ENU=5157950 > 20 Interfaces];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsEnterpriseLicensed }
+
+    { 5157850;3;Field     ;
+                CaptionML=[DEU=5157970 Mehrstufiges Skonto;
+                           ENU=5157970 Multiple Pmt. Discount];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsMPLicensed }
+
+    { 5157855;3;Field     ;
+                CaptionML=[DEU=5483210 Erw. Anlagenbuchhaltung;
+                           ENU=5483210 Ext. Fixed Assets];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsFALicensed }
+
+    { 5157809;2;Group     ;
+                Name=Zahlungsverkehr;
+                CaptionML=[DEU=Zahlungsverkehr;
+                           ENU=OPplus Payments];
+                GroupType=Group }
+
+    { 5157825;3;Field     ;
+                CaptionML=[DEU=5157860 Zahlungsverkehr;
+                           ENU=5157860 Payments];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtLicensed }
+
+    { 5157810;3;Field     ;
+                CaptionML=[DEU=5157870 Zahlungsverkehr DTAZV;
+                           ENU=5157870 DTAZV Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsDTAZVLicensed }
+
+    { 5157811;3;Field     ;
+                CaptionML=[DEU=5157880 Zahlungsverkehr UK;
+                           ENU=5157880 UK Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtUKLicensed }
+
+    { 5157813;3;Field     ;
+                CaptionML=[DEU=5157890 Zahlungsverkehr CH;
+                           ENU=5157890 CH Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtCHLicensed }
+
+    { 5157814;3;Field     ;
+                CaptionML=[DEU=5157900 Zahlungsverkehr NL;
+                           ENU=5157900 NL Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtNLLicensed }
+
+    { 5157815;3;Field     ;
+                CaptionML=[DEU=5157910 Zahlungsverkehr AT;
+                           ENU=5157910 AT Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtATLicensed }
+
+    { 5157816;3;Field     ;
+                CaptionML=[DEU=5157920 Zahlungsverkehr FR;
+                           ENU=5157920 FR Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtFRLicensed }
+
+    { 5157849;1;Group     ;
+                Name=Eingerichtet;
+                CaptionML=[DEU=Eingerichtet;
+                           ENU=Setup Done];
+                GroupType=Group }
+
+    { 5157848;2;Group     ;
+                Name=Allgemein2;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157847;3;Field     ;
+                CaptionML=[DEU=5158010 OPplus Grundlage;
+                           ENU=5158010 OPplus Foundation];
+                ApplicationArea=#All;
+                SourceExpr=TRUE }
+
+    { 5157846;3;Field     ;
+                CaptionML=[DEU=5157810 Basis;
+                           ENU=5157810 Base];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsBasics() }
+
+    { 5157845;3;Field     ;
+                CaptionML=[DEU=5157820 Verbände;
+                           ENU=5157820 Associations];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsExtended() }
+
+    { 5157844;3;Field     ;
+                CaptionML=[DEU=5157830 Sachkonten - Offene Posten;
+                           ENU=5157830 G/L Open Entries];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsGLOE() }
+
+    { 5157843;3;Field     ;
+                CaptionML=[DEU=5157840 Postenanzeige und Druck;
+                           ENU=5157840 Extended Lists and Reports];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsVaL() }
+
+    { 5157842;3;Field     ;
+                CaptionML=[DEU=5157850 Bilanz und Umsatzsteuer;
+                           ENU=5157850 Trial Balance and VAT];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsAnalysis() }
+
+    { 5157841;3;Field     ;
+                CaptionML=[DEU=5157930 1 - 5 Schnittstellen;
+                           ENU=5157930 1 - 5 Interfaces];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsSBE() }
+
+    { 5157840;3;Field     ;
+                CaptionML=[DEU=5157940 6 - 20 Schnittstellen;
+                           ENU=5157940 6 - 20 Interfaces];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsStandard() }
+
+    { 5157839;3;Field     ;
+                CaptionML=[DEU=5157950 > 20 Schnittstellen;
+                           ENU=5157950 > 20 Interfaces];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsEnterprise() }
+
+    { 5157851;3;Field     ;
+                CaptionML=[DEU=5157970 Mehrstufiges Skonto;
+                           ENU=5157970 Multiple Pmt. Discount];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsMP }
+
+    { 5157856;3;Field     ;
+                CaptionML=[DEU=5483210 Erw. Anlagenbuchhaltung;
+                           ENU=5483210 Ext. Fixed Assets];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsFA }
+
+    { 5157838;2;Group     ;
+                Name=ZahlungsverkehrE;
+                CaptionML=[DEU=Zahlungsverkehr;
+                           ENU=OPplus Payments];
+                GroupType=Group }
+
+    { 5157837;3;Field     ;
+                CaptionML=[DEU=5157860 Zahlungsverkehr;
+                           ENU=5157860 Payments];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmt() }
+
+    { 5157836;3;Field     ;
+                CaptionML=[DEU=5157870 Zahlungsverkehr DTAZV;
+                           ENU=5157870 DTAZV Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsDTAZV() }
+
+    { 5157835;3;Field     ;
+                CaptionML=[DEU=5157880 Zahlungsverkehr UK;
+                           ENU=5157880 UK Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtUK() }
+
+    { 5157834;3;Field     ;
+                CaptionML=[DEU=5157890 Zahlungsverkehr CH;
+                           ENU=5157890 CH Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtCH() }
+
+    { 5157833;3;Field     ;
+                CaptionML=[DEU=5157900 Zahlungsverkehr NL;
+                           ENU=5157900 NL Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtNL() }
+
+    { 5157832;3;Field     ;
+                CaptionML=[DEU=5157910 Zahlungsverkehr AT;
+                           ENU=5157910 AT Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtAT() }
+
+    { 5157831;3;Field     ;
+                CaptionML=[DEU=5157920 Zahlungsverkehr FR;
+                           ENU=5157920 FR Payment];
+                ApplicationArea=#All;
+                SourceExpr=LicInfo.IsPmtFR() }
+
+    { 5157819;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157818;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157817;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      LicInfo@5157802 : Codeunit 5158000;
+
+    LOCAL PROCEDURE CreateSetupDataPerComp@5157860();
+    VAR
+      SessionID@5157803 : Integer;
+      OK@5157802 : Boolean;
+      Company@5157805 : Record 2000000006;
+      CreateSetupQst@5157807 : TextConst 'DEU=Bei dieser Option werden die Einrichtungsdaten für alle lizenzierten Module in ALLEN Mandanten erzeugt.\\Möchten Sie wirklich fortfahren?;ENU=This option creates the setup data for all licensed modules in ALL companies. \\ Are you sure you want to continue?';
+      SetupDataCreatedMsg@5157806 : TextConst 'DEU=Die Einrichtungsdaten für alle lizenzierten Module wurden in allen Mandanten erzeugt.;ENU=The setup data for all licensed modules was generated in all companies.';
+      ErrorText@5157808 : Text;
+      ErrorMsg@5157804 : TextConst 'DEU=Fehler %1 bei Mandant %2.;ENU=Error %1 in Company %2.';
+    BEGIN
+      IF NOT CONFIRM(CreateSetupQst) THEN
+        EXIT;
+
+      Company.RESET;
+      IF Company.FINDSET THEN
+        REPEAT
+          OK := STARTSESSION(SessionID,CODEUNIT::"Create Setup Data",Company.Name);
+          IF NOT OK THEN BEGIN
+            ErrorText := GETLASTERRORTEXT;
+            MESSAGE(ErrorMsg,Company.Name);
+          END;
+        UNTIL Company.NEXT = 0;
+      MESSAGE(SetupDataCreatedMsg);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  01.05.12   OPplus Foundation
+                      - Object created
+      MP   01.12.06   Multiple Payment Discount
+      FA   24.11.16   OPplus Fixed Assets
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

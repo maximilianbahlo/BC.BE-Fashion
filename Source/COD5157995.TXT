@@ -1,0 +1,88 @@
+﻿OBJECT Codeunit 5157995 Create Setup Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            CreateData;
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CreateData@5157803();
+    VAR
+      OPplusLicInfo@5157815 : Codeunit 5158000;
+      FinanceTools@5157814 : Codeunit 5157802;
+      GLOpenEntriesSetup@5157813 : Record 5157853;
+      ViewsandListsSetup@5157812 : Record 5157863;
+      AnalysisTools@5157811 : Codeunit 5157882;
+      PaymentTools@5157810 : Codeunit 5157892;
+      OPplusClearingAZVDE@5157809 : Codeunit 5157894;
+      ATPaymentSetup@5157808 : Record 5157960;
+    BEGIN
+      IF OPplusLicInfo.IsBasicsLicensed THEN BEGIN
+        FinanceTools.SetSilent;
+        FinanceTools.Installation_Initialize;
+      END;
+
+      IF OPplusLicInfo.IsGLOELicensed THEN BEGIN
+        IF NOT GLOpenEntriesSetup.GET THEN BEGIN
+          GLOpenEntriesSetup.INIT;
+          GLOpenEntriesSetup.INSERT;
+        END;
+        GLOpenEntriesSetup.SetSilent;
+        GLOpenEntriesSetup.Setup;
+      END;
+
+      IF OPplusLicInfo.IsVaLLicensed THEN BEGIN
+        IF NOT ViewsandListsSetup.GET THEN BEGIN
+          ViewsandListsSetup.INIT;
+          ViewsandListsSetup.INSERT;
+        END;
+        ViewsandListsSetup.SetSilent;
+        ViewsandListsSetup.Setup;
+      END;
+
+      IF OPplusLicInfo.IsAnalysisLicensed THEN BEGIN
+        AnalysisTools.SetSilent;
+        AnalysisTools.SetupAnalysis;
+      END;
+
+      IF OPplusLicInfo.IsPmtLicensed THEN BEGIN
+        PaymentTools.SetSilent;
+        PaymentTools.PmtSetup;
+      END;
+
+      IF OPplusLicInfo.IsDTAZVLicensed THEN BEGIN
+        OPplusClearingAZVDE.SetSilent;
+        OPplusClearingAZVDE.AZVSetup;
+      END;
+
+      IF OPplusLicInfo.IsPmtATLicensed THEN BEGIN
+        ATPaymentSetup.SetSilent;
+        ATPaymentSetup.SetupAT;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  24.11.17   OPplus Foundation
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

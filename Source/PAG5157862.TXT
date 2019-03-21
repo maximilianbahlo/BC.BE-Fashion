@@ -1,0 +1,498 @@
+﻿OBJECT Page 5157862 Open Customer Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Offene Debitorenposten;
+               ENU=Open Customer Entries];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table18;
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       // gbedv EXT -------------------------------------------------- BEGIN
+                       IF OPplusExtEnabled THEN BEGIN
+                         OpenAmountAssociation := ExtendedTools.Cust_Open_Entries_Assoc("Association No.");
+                         DueAmountAssociation := ExtendedTools.Cust_Due_Entries_Assoc(Rec);
+                       END;
+                       // gbedv EXT -------------------------------------------------- END
+
+                       OpenAmount := EntryTools.Cust_Open_Entries("No.");
+                       DueAmount := EntryTools.Cust_Due_Entries("No.");
+                       RefreshEntries;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157822 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157821 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount] }
+      { 5157820 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#All;
+                      RunObject=Page 21;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Process }
+      { 5157819 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157874;
+                      RunPageView=SORTING(Customer No.,Posting Date);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=CustomerLedger;
+                      PromotedCategory=Process }
+      { 5157806 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157802 ;1   ;Action    ;
+                      ShortCutKey=Alt+Up;
+                      CaptionML=[DEU=Erster Satz;
+                                 ENU=First Set];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Set_Customer(0);
+                               END;
+                                }
+      { 5157803 ;1   ;Action    ;
+                      ShortCutKey=Alt+Left;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Set_Customer(-1);
+                               END;
+                                }
+      { 5157813 ;1   ;Action    ;
+                      ShortCutKey=Alt+Right;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Set_Customer(1);
+                               END;
+                                }
+      { 5157838 ;1   ;Action    ;
+                      ShortCutKey=Alt+Down;
+                      CaptionML=[DEU=Letzter Satz;
+                                 ENU=Last Set];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Set_Customer(9);
+                               END;
+                                }
+      { 5157816 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5157814 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+P;
+                      CaptionML=[DEU=&Debitor - Offene Posten;
+                                 ENU=&Customer - Open Entries];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 Customer@5157802 : Record 18;
+                               BEGIN
+                                 Customer.SETRANGE("No.","No.");
+                                 Customer.FINDFIRST;
+                                 Customer.COPYFILTERS(Rec);
+                                 REPORT.RUNMODAL(REPORT::"Customer - Open Entries",TRUE,TRUE,Customer);
+                               END;
+                                }
+      { 5157818 ;1   ;Action    ;
+                      CaptionML=[DEU=Saldenbestätigung Drucken;
+                                 ENU=Print Balance Acknowledgement];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=CalculateBalanceAccount;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 Cust@5157802 : Record 18;
+                                 CustBalanceAcknowledgement@5157803 : Report 5157870;
+                               BEGIN
+                                 Cust.SETRANGE("No.","No.");
+                                 CustBalanceAcknowledgement.SETTABLEVIEW(Cust);
+                                 CustBalanceAcknowledgement.RUN;
+                                 CLEAR(CustBalanceAcknowledgement);
+                               END;
+                                }
+      { 5157817 ;1   ;Action    ;
+                      CaptionML=[DEU=Saldenbestätigung Senden;
+                                 ENU=Send Balance Acknowledgement];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=SendEmailPDF;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ViewsandListsTools@5157802 : Codeunit 5157862;
+                               BEGIN
+                                 ViewsandListsTools.SendBalAckMail(5157870,"No.",FALSE,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157805;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157823;1;Group     ;
+                CaptionML=[DEU=Debitor;
+                           ENU=Customer] }
+
+    { 5157824;2;Field     ;
+                Name=Nr.;
+                Lookup=Yes;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                TableRelation=Customer;
+                Importance=Promoted;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"Ext. Customer List",Rec) = ACTION::LookupOK THEN BEGIN
+                             GET(Rec."No.");
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                         END;
+                          }
+
+    { 5157804;2;Field     ;
+                Lookup=No;
+                ApplicationArea=#All;
+                SourceExpr="Association No.";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled;
+                Editable=FALSE }
+
+    { 5157808;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#All;
+                SourceExpr="Linked Vendors";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled;
+                Editable=FALSE }
+
+    { 5157832;2;Field     ;
+                Name=Name;
+                ApplicationArea=#All;
+                SourceExpr=DELCHR(Name,'>') + ' ' + "Name 2";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157831;2;Field     ;
+                Name=Adresse;
+                ApplicationArea=#All;
+                SourceExpr=DELCHR(Address,'<>') + ' ' + DELCHR("Address 2",'<>');
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157830;2;Field     ;
+                Name=Ort;
+                ApplicationArea=#All;
+                SourceExpr=["Post Code" + '  ' + City ];
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157829;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                ApplicationArea=#All;
+                SourceExpr=Contact;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157828;2;Field     ;
+                Name=Letzte Zahlung;
+                CaptionML=[DEU=Letzte Zahlung;
+                           ENU=Last Payment];
+                ApplicationArea=#All;
+                SourceExpr=[EntryTools.Cust_Last_Payment("No.") ];
+                Editable=FALSE }
+
+    { 5157827;2;Field     ;
+                Name=Datum der letzten Zahlung;
+                CaptionML=[DEU=Datum der letzten Zahlung;
+                           ENU=Last Payment At];
+                ApplicationArea=#All;
+                SourceExpr=EntryTools.Cust_Last_PmtDate("No.");
+                Editable=FALSE }
+
+    { 5157826;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                ApplicationArea=#All;
+                SourceExpr="Payment Terms Code";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157825;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                ToolTipML=[DEU=Zahlungsform;
+                           ENU=Payment Method Code];
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                ApplicationArea=#All;
+                SourceExpr=OpenAmount;
+                Editable=FALSE }
+
+    { 5157811;2;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Fällig;
+                           ENU=Due];
+                ApplicationArea=#All;
+                SourceExpr=DueAmount;
+                Editable=FALSE }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Offen Verband;
+                           ENU=Open Association];
+                ApplicationArea=#All;
+                SourceExpr=OpenAmountAssociation;
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled;
+                Editable=FALSE }
+
+    { 5157812;2;Field     ;
+                CaptionML=[DEU=Fällig Verband;
+                           ENU=Due Association];
+                ApplicationArea=#All;
+                SourceExpr=DueAmountAssociation;
+                Editable=FALSE }
+
+    { 5157833;1;Part      ;
+                Name=Entries;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Entry No.)
+                            ORDER(Descending)
+                            WHERE(Open=CONST(Yes));
+                SubPageLink=Customer No.=FIELD(No.),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                            Currency Code=FIELD(Currency Filter);
+                PagePartID=Page5157863 }
+
+    { 5157834;1;Part      ;
+                Name=AssocEntries;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Entry No.)
+                            ORDER(Descending)
+                            WHERE(Open=CONST(Yes),
+                                  Association No.=FILTER(<>''));
+                SubPageLink=Association No.=FIELD(Association No.),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                            Currency Code=FIELD(Currency Filter);
+                PagePartID=Page5157864;
+                Enabled=OPplusExtEnabled;
+                Editable=OPplusExtEnabled }
+
+    { 5157815;1;Part      ;
+                Name=VendorEntries;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Entry No.)
+                            ORDER(Descending)
+                            WHERE(Open=CONST(Yes));
+                SubPageLink=Vendor No.=FIELD(Linked Vendors),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                            Currency Code=FIELD(Currency Filter);
+                PagePartID=Page5157867;
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled;
+                PartType=Page }
+
+    { 5157837; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157836;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157835;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CustLedgEntries@5157813 : Record 21;
+      CLEntries@5157803 : Record 21;
+      CLAssocEntries@5157802 : Record 21;
+      VLEntries@5157811 : Record 25;
+      OPPLicenseInfo@5157806 : Codeunit 5158000;
+      EntryTools@5157805 : Codeunit 5157862;
+      ExtendedTools@5157804 : Codeunit 5157806;
+      OK@5157815 : Boolean;
+      OpenAmount@5157814 : Decimal;
+      DueAmount@5157808 : Decimal;
+      OpenAmountAssociation@5157807 : Decimal;
+      DueAmountAssociation@5157810 : Decimal;
+      OPplusSetupRead@5157812 : Boolean;
+      OPplusExtEnabled@5157809 : Boolean INDATASET;
+
+    LOCAL PROCEDURE Set_Customer@5157803(Direction@5157802 : Integer);
+    BEGIN
+      CustLedgEntries.RESET;
+      CustLedgEntries.SETCURRENTKEY(Open,"Customer No.","Document Date");
+      CustLedgEntries.SETRANGE(Open,TRUE);
+      CASE Direction OF
+        0:
+          OK := CustLedgEntries.FINDFIRST;
+        9:
+          OK := CustLedgEntries.FINDLAST;
+        -1:
+          BEGIN
+            CustLedgEntries.SETRANGE("Customer No.","No.");
+            IF CustLedgEntries.FIND('-') THEN BEGIN
+              CustLedgEntries.SETRANGE("Customer No.");
+              CustLedgEntries.NEXT(-1);
+            END ELSE BEGIN
+              CustLedgEntries.SETRANGE("Customer No.");
+              CustLedgEntries.Open := TRUE;
+              CustLedgEntries."Customer No." := "No.";
+              CustLedgEntries."Entry No." := 0;
+              CustLedgEntries."Document Date" := 0D;
+              OK := CustLedgEntries.FIND('=<');
+            END;
+          END;
+        1:
+          BEGIN
+            CustLedgEntries.SETRANGE("Customer No.","No.");
+            IF CustLedgEntries.FIND('+') THEN BEGIN
+              CustLedgEntries.SETRANGE("Customer No.");
+              CustLedgEntries.NEXT(1);
+            END ELSE BEGIN
+              CustLedgEntries.SETRANGE("Customer No.");
+              CustLedgEntries.Open := TRUE;
+              CustLedgEntries."Customer No." := "No.";
+              CustLedgEntries."Entry No." := 0;
+              CustLedgEntries."Document Date" := 0D;
+              OK := CustLedgEntries.FIND('=>');
+            END;
+          END;
+      END;
+      GET(CustLedgEntries."Customer No.");
+    END;
+
+    LOCAL PROCEDURE RefreshEntries@5157802();
+    BEGIN
+      CLEntries.FILTERGROUP(3);
+      IF GETFILTER("Date Filter") = '' THEN BEGIN
+        CLEntries.SETCURRENTKEY("Customer No.",Open,"Document Date");
+        CLEntries.SETRANGE(Open,TRUE);
+        CLEntries.SETFILTER("Remaining Amount",'');
+      END ELSE BEGIN
+        CLEntries.SETCURRENTKEY("Customer No.","Posting Date");
+        CLEntries.SETRANGE(Open);
+        CLEntries.SETFILTER("Remaining Amount",'<>0');
+      END;
+      CurrPage.Entries.PAGE.SETTABLEVIEW(CLEntries);
+      CLEntries.FILTERGROUP(0);
+
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF OPplusExtEnabled THEN BEGIN
+        CLAssocEntries.FILTERGROUP(3);
+        VLEntries.FILTERGROUP(3);
+        IF GETFILTER("Date Filter") = '' THEN BEGIN
+          CLAssocEntries.SETRANGE(Open,TRUE);
+          CLAssocEntries.SETFILTER("Remaining Amount",'');
+
+          VLEntries.SETCURRENTKEY("Vendor No.",Open,"Document Date");
+          VLEntries.SETRANGE(Open,TRUE);
+          VLEntries.SETFILTER("Remaining Amount",'');
+        END ELSE BEGIN
+          CLAssocEntries.SETRANGE(Open);
+          CLAssocEntries.SETFILTER("Remaining Amount",'<>0');
+
+          VLEntries.SETCURRENTKEY("Vendor No.","Posting Date");
+          VLEntries.SETRANGE(Open);
+          VLEntries.SETFILTER("Remaining Amount",'<>0');
+        END;
+
+        CurrPage.AssocEntries.PAGE.SETTABLEVIEW(CLAssocEntries);
+        CurrPage.VendorEntries.PAGE.SETTABLEVIEW(VLEntries);
+        CLAssocEntries.FILTERGROUP(0);
+        VLEntries.FILTERGROUP(0);
+      END;
+      // gbedv EXT -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE SetupOPplus@5157813();
+    BEGIN
+      IF OPplusSetupRead THEN
+        EXIT;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OPplusExtEnabled := OPPLicenseInfo.IsExtended;
+      // gbedv EXT ------------------------------------------------- END
+      OPplusSetupRead := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      EXT  01.11.08   Extended Application (Extension)
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

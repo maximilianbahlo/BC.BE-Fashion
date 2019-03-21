@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -293,6 +293,11 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5157803;;Original Pmt. Discount %;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Skonto %;
+                                                              ENU=Original Pmt. Discount %];
+                                                   Description=EA;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -474,6 +479,17 @@
     END;
 
     BEGIN
+    {
+
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.18   OPplus Modules
+                      - New Field added
+
+      -----------------------------------------------------
+    }
     END.
   }
 }

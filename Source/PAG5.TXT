@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -458,6 +458,10 @@
                            END;
                             }
 
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="ECB Import" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -507,6 +511,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.12   New Field (ECB Import)
+      -----------------------------------------------------
+    }
     END.
   }
 }

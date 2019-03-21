@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00,11;
   }
   PROPERTIES
   {
@@ -75,7 +75,7 @@
                                                               ENU=Telex No.] }
     { 13  ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
                                                               ENU=Bank Branch No.] }
-    { 14  ;   ;Bank Account No.    ;Text30        ;CaptionML=[DEU=Bankkontonummer;
+    { 14  ;   ;Bank Account No.    ;Text34        ;CaptionML=[DEU=Bankkontonummer;
                                                               ENU=Bank Account No.] }
     { 15  ;   ;Transit No.         ;Text20        ;CaptionML=[DEU=Transitnr.;
                                                               ENU=Transit No.] }
@@ -122,10 +122,114 @@
     { 1212;   ;Bank Clearing Standard;Text50      ;TableRelation="Bank Clearing Standard";
                                                    CaptionML=[DEU=Bank-Clearing-Standard;
                                                               ENU=Bank Clearing Standard] }
+    { 5157892;;Payment Type Code   ;Code10        ;TableRelation="Payment Type Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsartencode;
+                                                              ENU=Payment Type Code];
+                                                   Description=PMT }
+    { 5157893;;Owner               ;Text50        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Abw. Kontoinhaber;
+                                                              ENU=Alt. Account Owner];
+                                                   Description=PMT }
+    { 5157894;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate" WHERE (Account Type=CONST(Vendor),
+                                                                                               Account No.=FIELD(Vendor No.),
+                                                                                               Code=FIELD(Code));
+                                                   ValidateTableRelation=No;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate Id];
+                                                   Description=PMT }
+    { 5157895;;Mandate Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mandatsdatum;
+                                                              ENU=Mandate Date];
+                                                   Description=PMT }
+    { 5157896;;Routing No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Routing Nr.;
+                                                              ENU=Routing No.];
+                                                   Description=PMT }
+    { 5157897;;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   DataClassification=AccountData;
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code];
+                                                   Description=PMT }
+    { 5157898;;Mandate Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SEPA-Verfahren;
+                                                              ENU=SEPA Type];
+                                                   OptionCaptionML=[DEU=CORE,B2B;
+                                                                    ENU=CORE,B2B];
+                                                   OptionString=CORE,B2B;
+                                                   Description=PMT }
+    { 5157899;;Mandate Frequency   ;Option        ;InitValue=Recurrent Payment;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mandatsart;
+                                                              ENU=Type of Mandate];
+                                                   OptionCaptionML=[DEU=Einmalig,Wiederkehrend;
+                                                                    ENU=One-off Payment,Recurrent Payment];
+                                                   OptionString=One-off Payment,Recurrent Payment;
+                                                   Description=PMT }
+    { 5157900;;Mandate Is Electronic;Boolean      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Elektronisches Mandat;
+                                                              ENU=e-Mandate];
+                                                   Description=PMT }
+    { 5157901;;Mandate On Behalf of Owner;Boolean ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mandat im Namen des abw. Kontoinhabers;
+                                                              ENU=Mandate On Behalf of Owner];
+                                                   Description=PMT }
+    { 5157902;;Mandate Last Used   ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zuletzt benutzt;
+                                                              ENU=Last Used];
+                                                   Description=PMT }
+    { 5157903;;Mandate Status      ;Option        ;InitValue=FRST;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mandatsstatus;
+                                                              ENU=Status of Mandate];
+                                                   OptionCaptionML=[DEU=" ,Erstmalig,Wiederkehrend,Letztmalig";
+                                                                    ENU=" ,First,Recurring,Final"];
+                                                   OptionString=[ ,FRST,RCUR,FNAL];
+                                                   Description=PMT }
+    { 5157904;;Alt. Reason Row 1   ;Text35        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abw. Verwendungszweck 1;
+                                                              ENU=Alt. Reason Row 1];
+                                                   Description=PMT }
+    { 5157905;;Alt. Reason Row 2   ;Text35        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abw. Verwendungszweck 2;
+                                                              ENU=Alt. Reason Row 2];
+                                                   Description=PMT }
+    { 5157906;;Owner Contact       ;Code20        ;TableRelation=Contact;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kontakt Abw. Kontoinhaber;
+                                                              ENU=Owner Contact];
+                                                   Description=PMT }
+    { 5157907;;Alt. Creditor Identifier;Code38    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
+                                                              ENU=Alt. Creditor Identifier];
+                                                   Description=PMT }
+    { 5157908;;Hash Value Branch / Acc. No.;Text50;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Suchfeld BLZ / Konto;
+                                                              ENU=Hash Value Branch / Acc. No.];
+                                                   Description=PMT }
+    { 5157909;;Hash Value IBAN     ;Text50        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Suchfeld IBAN;
+                                                              ENU=Hash Value IBAN];
+                                                   Description=PMT }
+    { 5157910;;Hash Value SWIFT / Acc. No.;Text50 ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Suchfeld BIC / Konto;
+                                                              ENU=Hash Value SWIFT / Acc. No.];
+                                                   Description=PMT }
+    { 5157911;;Valid to            ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gültig bis;
+                                                              ENU=Valid to];
+                                                   Description=PMT }
+    { 5157912;;Supplemental Branch Code;Code10    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zusätzliche Filialnr.;
+                                                              ENU=Supplemental Branch Code];
+                                                   Description=PMT }
   }
   KEYS
   {
     {    ;Vendor No.,Code                         ;Clustered=Yes }
+    {    ;Bank Branch No.,Bank Account No.         }
+    {    ;Hash Value IBAN                         ;KeyGroups=EA }
   }
   FIELDGROUPS
   {
@@ -157,6 +261,23 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Field added
+                      - 2nd Key Field added :
+                        Bank Branch No.,Bank Account No.
+                      - 3rd Key added:
+                        IBAN
+      PMT  01.11.08   OPplus Payment
+                      - New Fields added
+                      - Lookup Bank Branch No.
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -193,6 +193,9 @@
                              ValidateCurrentStep(Step);
                            END;
                             }
+
+    { 5483220;3;Field     ;
+                SourceExpr=Quantity }
 
     { 16  ;3   ;Field     ;
                 Name=AcquisitionDate;
@@ -436,6 +439,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

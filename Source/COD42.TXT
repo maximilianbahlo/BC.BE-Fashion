@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,8 @@
       DefaultTxt@1005 : TextConst 'DEU=MW;ENU=LCY';
       DefaultLongTxt@1004 : TextConst 'DEU=Landeswährung;ENU=Local Currency';
       CountyTxt@1009 : TextConst 'DEU=Bundesregion;ENU=County';
+      "+++OPplus+++"@5157802 : Integer;
+      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
     [External]
     PROCEDURE CaptionClassTranslate@1(Language@1000 : Integer;CaptionExpr@1001 : Text[1024]) : Text[1024];
@@ -69,6 +71,10 @@
             EXIT(CountyClassTranslate(COPYSTR(CaptionRef,1,80)));
           '101':
             EXIT(CurCaptionClassTranslate(CaptionRef));
+          // gbedv TAX ------------------------------------------------- BEGIN
+          '5157850':
+            EXIT(OPPTriggerMgt.CaptionClassTranslate(CaptionRef));
+          // gbedv TAX ------------------------------------------------- END
         END;
       END;
       EXIT(CaptionExpr);
@@ -506,6 +512,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.16   Balance and Taxes
+                      - New Function
+      -----------------------------------------------------
+    }
     END.
   }
 }

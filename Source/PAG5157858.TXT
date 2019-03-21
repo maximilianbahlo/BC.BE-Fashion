@@ -1,0 +1,383 @@
+﻿OBJECT Page 5157858 G/L Entries Rem. Amounts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Sachposten Restbeträge;
+               ENU=G/L Entries Rem. Amounts];
+    SourceTable=Table17;
+    DataCaptionExpr=GetCaption;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 VALEnabled := OPPLicenseInfo.IsVaL;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157817 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157816 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry] }
+      { 5157815 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#All;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Sachposten-Dimensionsmatrix;
+                                 ENU=G/L Dimension Overview];
+                      ApplicationArea=#All;
+                      Image=MapDimensions;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"G/L Entries Dimension Overview",Rec);
+                               END;
+                                }
+      { 5157804 ;2   ;Action    ;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=Value Entries];
+                      ApplicationArea=#All;
+                      Image=ValueLedger;
+                      OnAction=BEGIN
+                                 ShowValueEntries;
+                               END;
+                                }
+      { 5157803 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Det&aillierte Posten;
+                                 ENU=Detailed Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157852;
+                      RunPageView=SORTING(Gen. Ledger Entry No.,Posting Date);
+                      RunPageLink=Gen. Ledger Entry No.=FIELD(Entry No.);
+                      Image=ViewDetails }
+      { 5157814 ;2   ;Separator  }
+      { 5157820 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Ledger Entry Comment];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157871;
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Entry No.=FIELD(Entry No.);
+                      Visible=VALEnabled;
+                      Enabled=VALEnabled;
+                      Image=Notes }
+      { 5157825 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157819 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5157818 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Transaktion stornieren;
+                                 ENU=Reverse Transaction];
+                      ApplicationArea=#All;
+                      Image=ReverseRegister;
+                      OnAction=VAR
+                                 ReversalEntry@5157802 : Record 179;
+                               BEGIN
+                                 CLEAR(ReversalEntry);
+                                 IF Reversed THEN
+                                   ReversalEntry.AlreadyReversedEntry(TABLECAPTION,"Entry No.");
+                                 IF "Journal Batch Name" = '' THEN
+                                   ReversalEntry.TestFieldError;
+                                 TESTFIELD("Transaction No.");
+                                 ReversalEntry.ReverseTransaction("Transaction No.");
+                               END;
+                                }
+      { 5157821 ;2   ;Separator  }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Ausgeglichene Buchungen;
+                                 ENU=Applied E&ntries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157854;
+                      RunPageOnRec=Yes;
+                      Image=EntriesList }
+      { 5157823 ;2   ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Posten ausgleichen;
+                                 ENU=Apply Entries];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GLOETools.ApplyGLEntryformEntry(Rec);
+                               END;
+                                }
+      { 5157824 ;2   ;Action    ;
+                      CaptionML=[DEU=Ausgleich aufheben;
+                                 ENU=Unapply Entries];
+                      ApplicationArea=#All;
+                      Image=UnApply;
+                      OnAction=BEGIN
+                                 GLOETools.UnApplyGLEntry("Entry No.");
+                               END;
+                                }
+      { 5157826 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157831;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157830;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Date" }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No." }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="External Document No." }
+
+    { 5157842;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="G/L Account No." }
+
+    { 5157841;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="G/L Account Name";
+                Visible=FALSE }
+
+    { 5157840;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157839;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 5157838;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 5157837;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 5157836;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="IC Partner Code";
+                Visible=FALSE }
+
+    { 5157835;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type" }
+
+    { 5157834;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 5157833;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 5157832;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Remaining Amount" }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Open }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Closed by Entry No." }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Closed at Date" }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Closed by Amount" }
+
+    { 5157846;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Additional-Currency Amount";
+                Visible=FALSE }
+
+    { 5157845;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Amount";
+                Visible=FALSE }
+
+    { 5157844;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account Type" }
+
+    { 5157843;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No." }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Orig. Currency Code";
+                Visible=FALSE }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Original Amount (FCY)";
+                Visible=FALSE }
+
+    { 5157854;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 5157853;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 5157852;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 5157851;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Reversed;
+                Visible=FALSE }
+
+    { 5157850;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE }
+
+    { 5157849;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE }
+
+    { 5157848;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="FA Entry Type";
+                Visible=FALSE }
+
+    { 5157847;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="FA Entry No.";
+                Visible=FALSE }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry Comment";
+                Visible=VALEnabled;
+                Enabled=VALEnabled;
+                Editable=False;
+                OnValidate=BEGIN
+                             EntryCommentOnPush;
+                           END;
+                            }
+
+    { 5157858;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 5157857;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157856;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157855;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GLAcc@5157806 : Record 15;
+      GLEntry@5157803 : Record 17;
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+      Navigate@5157807 : Page 344;
+      GLOETools@5157802 : Codeunit 5157852;
+      VALEnabled@5157805 : Boolean INDATASET;
+
+    LOCAL PROCEDURE GetCaption@5157804() : Text[250];
+    BEGIN
+      IF GLAcc."No." <> "G/L Account No." THEN
+        IF NOT GLAcc.GET("G/L Account No.") THEN
+          IF GETFILTER("G/L Account No.") <> '' THEN
+            IF GLAcc.GET(GETRANGEMIN("G/L Account No.")) THEN;
+      EXIT(STRSUBSTNO('%1 %2',GLAcc."No.",GLAcc.Name));
+    END;
+
+    LOCAL PROCEDURE LedgerComment@5157802();
+    BEGIN
+      GLEntry.RESET;
+      GLEntry.GET("Entry No.");
+      GLEntry.SETRECFILTER;
+      PAGE.RUNMODAL(PAGE::"G/L Entry Card",GLEntry);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE EntryCommentOnPush@5157803();
+    BEGIN
+      LedgerComment;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

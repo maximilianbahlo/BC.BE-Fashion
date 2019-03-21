@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00,11;
   }
   PROPERTIES
   {
@@ -194,6 +194,10 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5157840;;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -274,6 +278,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  24.11.17   Views and Lists
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

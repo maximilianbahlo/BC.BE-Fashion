@@ -1,0 +1,697 @@
+﻿OBJECT Page 5157924 OPP Data Wizard Schema Orderer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Einrichtungsassistent Schema Auftraggeberbank;
+               ENU=OPplus Data Wizard Schema Orderer Bank];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5157912;
+    PageType=NavigatePage;
+    ShowFilter=No;
+    OnInit=BEGIN
+             LoadTopBanners;
+             IsSEPAPaymenttType := FALSE;
+             IsISOPaymentType := FALSE;
+             IsMTPaymentType := FALSE;
+           END;
+
+    OnOpenPage=BEGIN
+                 ResetWizardControls;
+                 ShowIntroStep;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157845 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157850 ;1   ;Action    ;
+                      Name=ActionShowErrors;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Errors];
+                      ApplicationArea=#All;
+                      Visible=ShowErrorsVisible AND ((Step = Step::Done));
+                      InFooterBar=Yes;
+                      Image=ErrorLog;
+                      OnAction=VAR
+                                 Handled@5157802 : Boolean;
+                               BEGIN
+                                 OnShowErrors(Handled);
+                                 IF NOT Handled THEN
+                                   ERROR('')
+                                 ELSE BEGIN
+                                   ShowErrorsVisible := FALSE;
+                                   BackEnabled := TRUE;
+                                 END;
+                               END;
+                                }
+      { 5157849 ;1   ;Separator  }
+      { 5157848 ;1   ;Action    ;
+                      Name=ActionBack;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Back];
+                      ApplicationArea=#All;
+                      Enabled=BackEnabled;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 CASE Step OF
+                                   Step::Setup5: ShowSetupStep4;
+                                   Step::Setup4: ShowSetupStep3;
+                                   Step::Setup3: ShowSetupStep2;
+                                   Step::Setup2: ShowSetupStep1;
+                                   Step::Setup1: ShowIntroStep;
+                                 END;
+                                 NextStep(TRUE);
+                               END;
+                                }
+      { 5157847 ;1   ;Action    ;
+                      Name=ActionNext;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#All;
+                      Enabled=NextEnabled;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 CASE Step OF
+                                   Step::Intro:
+                                     BEGIN
+
+                                       IsSEPAPaymenttType := PaymentTools.IsSepaOrSepaDDPmtType("Payment Type Code");
+                                       IsISOPaymentType := PaymentTools.IsIsoPmtType("Payment Type Code");
+                                       IsMTPaymentType := PaymentTools.IsMTPmtType("Payment Type Code",TRUE);
+                                       ShowSetupStep1;
+                                     END;
+                                   Step::Setup1: ShowSetupStep2;
+                                   Step::Setup2: ShowSetupStep3;
+                                   Step::Setup3: ShowSetupStep4;
+                                   Step::Setup4: ShowSetupStep5;
+                                   Step::Setup5: ShowDoneStep;
+                                 END;
+                                 NextStep(FALSE);
+                               END;
+                                }
+      { 5157846 ;1   ;Action    ;
+                      Name=ActionFinish;
+                      CaptionML=[DEU=Fertig stellen;
+                                 ENU=Finish];
+                      ApplicationArea=#All;
+                      Enabled=FinishEnabled;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 5157839 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157838 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Vorgabe;
+                                 ENU=Default] }
+      { 5157837 ;2   ;Action    ;
+                      Name=Default2016;
+                      CaptionML=[DEU=Version 3.0 (2016);
+                                 ENU=Default 2016];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDefault('2016');
+                               END;
+                                }
+      { 5157836 ;2   ;Action    ;
+                      Name=Default2013;
+                      CaptionML=[DEU=Version 2.7 (2013);
+                                 ENU=Default 2013];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDefault('2013');
+                               END;
+                                }
+      { 5157835 ;2   ;Action    ;
+                      Name=Default2012;
+                      CaptionML=[DEU=Version 2.6 (2012);
+                                 ENU=Default 2012];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDefault('2012');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157901;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157805;1;Group     ;
+                Visible=TopBannerVisible AND (Step <> Step::Done);
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=MediaResourcesStandard."Media Reference";
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 5157803;1;Group     ;
+                Visible=TopBannerVisible AND (Step = Step::Done);
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=MediaResourcesDone."Media Reference";
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 5157896;1;Group     ;
+                Visible=IntroVisible;
+                GroupType=Group }
+
+    { 5157895;2;Group     ;
+                CaptionML=[DEU=Willkommen zur unterstützten Einrichtung;
+                           ENU=Welcome to the assisted Setup];
+                GroupType=Group }
+
+    { 5157894;2;Group     ;
+                CaptionML=[DEU=Los geht's!;
+                           ENU=Let's go!];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie 'Weiter', um Ihre Einrichtungen durchzuführen.;
+                                     ENU=Choose Next to setup the data.] }
+
+    { 5157893;1;Group     ;
+                Visible=SetupVisible1;
+                GroupType=Group }
+
+    { 5157892;2;Group     ;
+                CaptionML=[DEU=Ihre grundlegenden Daten;
+                           ENU=Your base data];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Diese Werte sind die eingegebenen Startwerte.;
+                                     ENU=This are your entered standard data.] }
+
+    { 5157891;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Account No." }
+
+    { 5157890;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code" }
+
+    { 5157889;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code" }
+
+    { 5157888;1;Group     ;
+                Visible=SetupVisible2;
+                GroupType=Group }
+
+    { 5157887;2;Group     ;
+                CaptionML=[DEU=SEPA Werte eintragen;
+                           ENU=Enter SEPA Values];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Füllen Sie hier die SEPA relevanten Einrichtungen.;
+                                     ENU=Fill necessary SEPA values here.] }
+
+    { 5157886;3;Field     ;
+                CaptionML=[DEU=Auswahl SEPA Version;
+                           ENU=Selection SEPA Version];
+                OptionCaptionML=[DEU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)";
+                                 ENU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)"];
+                ApplicationArea=#All;
+                SourceExpr=SEPAVersion;
+                OnValidate=BEGIN
+                             CASE SEPAVersion OF
+                               SEPAVersion::"SEPA 2.6 (2012)": SetDefault('2012');
+                               SEPAVersion::"SEPA 2.7 (2013)": SetDefault('2013');
+                               SEPAVersion::"SEPA 3.0 (2016)": SetDefault('2016');
+                             END;
+                           END;
+                            }
+
+    { 5157885;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Version SCT" }
+
+    { 5157884;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Version SDD" }
+
+    { 5157883;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Extd. Charset" }
+
+    { 5157882;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Due in Pmt. File" }
+
+    { 5157814;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=SepaFilePerBatch }
+
+    { 5157881;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="BIC mandatory" }
+
+    { 5157816;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=BtchBookg }
+
+    { 5157879;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amendment SMNDA Tag" }
+
+    { 5157878;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Transfer Postal Address" }
+
+    { 5157877;1;Group     ;
+                Visible=SetupVisible3;
+                GroupType=Group }
+
+    { 5157876;2;Group     ;
+                CaptionML=[DEU=ISO Werte eintragen;
+                           ENU=Enter ISO Values];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Füllen Sie hier die ISO relevanten Einrichtungen.;
+                                     ENU=Fill necessary ISO values here.] }
+
+    { 5157875;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="ISO Pmt: Full Unicode Charset" }
+
+    { 5157873;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Header SvcLvl" }
+
+    { 5157815;3;Field     ;
+                Name=BtchBookg2;
+                SourceExpr=BtchBookg }
+
+    { 5157872;1;Group     ;
+                Visible=SetupVisible4;
+                GroupType=Group }
+
+    { 5157871;2;Group     ;
+                CaptionML=[DEU=MT Werte eintragen;
+                           ENU=Enter MT Values];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Füllen Sie hier die MT relevanten Einrichtungen.;
+                                     ENU=Fill necessary MT values here.] }
+
+    { 5157870;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT: use line nos. in address" }
+
+    { 5157869;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT: one physical file per Head" }
+
+    { 5157807;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Header" }
+
+    { 5157808;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Format VIR 2000" }
+
+    { 5157810;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Segment 50H:" }
+
+    { 5157806;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Segment 52A" }
+
+    { 5157809;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Segment 77B" }
+
+    { 5157811;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT101: Use Short Header" }
+
+    { 5157868;1;Group     ;
+                Visible=SetupVisible5;
+                GroupType=Group }
+
+    { 5157867;2;Group     ;
+                CaptionML=[DEU=Allgemeine Werte eintragen;
+                           ENU=Enter General Values];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Füllen Sie hier die allgemeingültigen Einrichtungen.;
+                                     ENU=Fill necessary general values here.] }
+
+    { 5157866;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document xmlns";
+                OnAssistEdit=BEGIN
+                               OnDocumentAssist;
+                             END;
+                              }
+
+    { 5157865;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="xmlns:xsi";
+                OnAssistEdit=BEGIN
+                               OnXSIAssist;
+                             END;
+                              }
+
+    { 5157864;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="xsi:schemaLocation";
+                OnAssistEdit=BEGIN
+                               ONLocationAssist;
+                             END;
+                              }
+
+    { 5157863;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=EndToEndTag }
+
+    { 5157812;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=EndToEndIdOption }
+
+    { 5157862;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Clearing Sender ID" }
+
+    { 5157861;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Clearing Means of Ident." }
+
+    { 5157860;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Exp. Curr. Code Orig. Bank Acc" }
+
+    { 5157859;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Creation Time No Fract. Sec." }
+
+    { 5157858;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No Postal Address for InitgPty" }
+
+    { 5157857;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="InitgPty: Placement ID/Address" }
+
+    { 5157856;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Transfer Customer Reference" }
+
+    { 5157855;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Format Customer Reference" }
+
+    { 5157853;1;Group     ;
+                Visible=DoneVisible;
+                GroupType=Group }
+
+    { 5157852;2;Group     ;
+                CaptionML=[DEU=Das war's schon!;
+                           ENU=That's it!];
+                Visible=NOT ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Ihre Daten wurden eingerichtet.;
+                                     ENU=Your data has been setuped.] }
+
+    { 5157851;2;Group     ;
+                CaptionML=[DEU=Einrichtung abgeschlossen mit Fehlern;
+                           ENU=Setup completed with errors];
+                Visible=ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Bei der Einrichtung sind Fehler aufgetreten. Weitere Details finden Sie in den Aktionen unten unter 'Fehler anzeigen'.;
+                                     ENU=There were errors during the setup. For more details, choose Show Errors in the actions below.] }
+
+  }
+  CODE
+  {
+    VAR
+      MediaRepositoryStandard@5157807 : Record 9400;
+      MediaRepositoryDone@5157806 : Record 9400;
+      MediaResourcesStandard@5157805 : Record 2000000182;
+      MediaResourcesDone@5157804 : Record 2000000182;
+      ClientTypeManagement@5157803 : Codeunit 4;
+      Step@5157834 : 'Intro,Setup1,Setup2,Setup3,Setup4,Setup5,Done';
+      BackEnabled@5157833 : Boolean;
+      NextEnabled@5157832 : Boolean;
+      FinishEnabled@5157831 : Boolean;
+      TopBannerVisible@5157830 : Boolean;
+      IntroVisible@5157829 : Boolean;
+      DoneVisible@5157828 : Boolean;
+      ShowErrorsVisible@5157827 : Boolean;
+      SetupVisible1@5157825 : Boolean;
+      SetupVisible2@5157824 : Boolean;
+      SetupVisible3@5157823 : Boolean;
+      SetupVisible4@5157822 : Boolean;
+      SetupVisible5@5157821 : Boolean;
+      IsSEPAPaymenttType@5157819 : Boolean;
+      IsISOPaymentType@5157818 : Boolean;
+      IsMTPaymentType@5157817 : Boolean;
+      PaymentTools@5157816 : Codeunit 5157892;
+      SEPAVersion@5157815 : ' ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)';
+      HandleErrorQst@5157802 : TextConst 'DEU=Das Feld %1 ist nicht gefüllt. Ist das in Ordnung?;ENU=The Field %1 is empty. Is this okay?';
+
+    LOCAL PROCEDURE NextStep@5157828(Backwards@5157802 : Boolean);
+    BEGIN
+      ResetWizardControls;
+      IF Backwards THEN
+        Step := Step - 1
+      ELSE
+        Step := Step + 1;
+      CASE Step OF
+        Step::Intro:
+          BEGIN
+            ShowIntroStep;
+          END;
+        Step::Setup1: // General Info Step
+          BEGIN
+            ShowSetupStep1;
+          END;
+        Step::Setup2: // SEPA Step
+          BEGIN
+            IF IsSEPAPaymenttType THEN
+              ShowSetupStep2
+            ELSE BEGIN
+              IF Backwards THEN
+                NextStep(TRUE)
+              ELSE
+                NextStep(FALSE);
+            END;
+          END;
+        Step::Setup3: // ISO Step
+          BEGIN
+            IF IsISOPaymentType THEN
+              ShowSetupStep3
+            ELSE BEGIN
+              IF Backwards THEN
+                NextStep(TRUE)
+              ELSE
+                NextStep(FALSE);
+            END;
+          END;
+        Step::Setup4: // MT Step
+          BEGIN
+            IF IsMTPaymentType THEN
+              ShowSetupStep4
+            ELSE BEGIN
+              IF Backwards THEN
+                NextStep(TRUE)
+              ELSE
+                NextStep(FALSE);
+            END;
+          END;
+        Step::Setup5: // General Step
+          BEGIN
+            ShowSetupStep5;
+          END;
+        Step::Done:
+          BEGIN
+            ShowDoneStep;
+          END;
+      END;
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowIntroStep@5157827();
+    BEGIN
+      IntroVisible := TRUE;
+      BackEnabled := FALSE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+      SetupVisible4 := FALSE;
+      SetupVisible5 := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep1@5157826();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := TRUE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+      SetupVisible4 := FALSE;
+      SetupVisible5 := FALSE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep2@5157825();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := TRUE;
+      SetupVisible3 := FALSE;
+      SetupVisible4 := FALSE;
+      SetupVisible5 := FALSE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep3@5157824();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := TRUE;
+      SetupVisible4 := FALSE;
+      SetupVisible5 := FALSE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep4@5157823();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+      SetupVisible4 := TRUE;
+      SetupVisible5 := FALSE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep5@5157822();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+      SetupVisible4 := FALSE;
+      SetupVisible5 := TRUE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowDoneStep@5157821();
+    BEGIN
+      DoneVisible := TRUE;
+      NextEnabled := FALSE;
+      FinishEnabled := TRUE;
+      BackEnabled := FALSE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+      SetupVisible4 := FALSE;
+
+      OnHasErrors(ShowErrorsVisible);
+      IF ShowErrorsVisible THEN
+        BackEnabled := TRUE;
+    END;
+
+    LOCAL PROCEDURE ResetWizardControls@5157820();
+    BEGIN
+      BackEnabled := TRUE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      ShowErrorsVisible := FALSE;
+      IntroVisible := FALSE;
+      DoneVisible := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+      SetupVisible4 := FALSE;
+      SetupVisible5 := FALSE;
+    END;
+
+    LOCAL PROCEDURE LoadTopBanners@5157819();
+    BEGIN
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
+      THEN
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
+    END;
+
+    LOCAL PROCEDURE OnHasErrors@5157817(VAR ShowErrorsVisible@5157802 : Boolean);
+    BEGIN
+      ShowErrorsVisible := FALSE;
+      IF ("Payment Type Code" = '') OR ("Bank Account No." = '') OR ("Payment Type Code" = '') THEN
+        ShowErrorsVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE OnShowErrors@5157813(VAR Handled@5157802 : Boolean);
+    BEGIN
+      Handled := TRUE;
+      IF "Payment Type Code" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Payment Type Code")) THEN
+          Handled := FALSE;
+      IF "Bank Account No." = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Bank Account No.")) THEN
+          Handled := FALSE;
+      IF "Payment Type Code" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Payment Type Code")) THEN
+          Handled := FALSE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

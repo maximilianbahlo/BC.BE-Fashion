@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00;
   }
   PROPERTIES
   {
@@ -334,6 +334,31 @@
 
                                                    CaptionML=[DEU=Kto. Buchwert b. Verk. (Verl.);
                                                               ENU=Book Val. Acc. on Disp. (Loss)] }
+    { 5483220;;Book Val. Acc. on Scrap (Loss);Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Book Val. Acc. on Scrap (Loss)",FALSE);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kto. Buchwert b. Verschr. (Verl.);
+                                                              ENU=Book Val. Acc. on Scrap. (Loss)];
+                                                   Description=FA }
+    { 5483221;;Losses Acc. on Scrapping;Code20    ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Losses Acc. on Scrapping",FALSE);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kto. Verlust b. Verschr.;
+                                                              ENU=Losses Acc. on  Scrapping];
+                                                   Description=FA }
+    { 5483222;;FA Posting Group Setup Exists;Boolean;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Exist("FA Posting Setup" WHERE (FA Posting Group=FIELD(Code)));
+                                                   CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung vorhanden;
+                                                              ENU=FA Posting Group Setup Exists];
+                                                   Description=FA }
   }
   KEYS
   {
@@ -583,6 +608,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

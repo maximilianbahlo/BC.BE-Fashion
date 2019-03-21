@@ -1,0 +1,258 @@
+﻿OBJECT Codeunit 5157896 Customized Payments
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,11;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157809 : Record 98;
+      OPplusPmtSetup@5157808 : Record 5157892;
+      PmtProposal@5157807 : Record 5157895;
+      PmtHead@5157806 : Record 5157896;
+      BankAcc@5157805 : Record 270;
+      PaymentType@5157804 : Record 5157893;
+      PmtTools@5157803 : Codeunit 5157892;
+      Clearing@5157814 : Codeunit 5157893;
+      Text001@5157817 : TextConst 'DEU=CSV;ENU=CSV';
+      Text002@5157816 : TextConst 'DEU=Individuelles Dateiformat;ENU=Individual File Format';
+      Text100@5157813 : TextConst 'DEU=.TXT;ENU=.TXT';
+      Text101@5157812 : TextConst 'DEU=Die Datei %1 wurde erzeugt.;ENU=The File %1 has been created.';
+      Text102@5157811 : TextConst 'DEU=Wollen Sie eine neue Datei erzeugen?;ENU=Create New Payment File?';
+      Dummy@5157810 : TextConst 'DEU=Dummy;ENU=Dummy';
+      TempBlob@5157818 : TEMPORARY Record 99008535;
+      XS@5157815 : OutStream;
+      OPPTriggerMgt@5157802 : Codeunit 5158001;
+
+    PROCEDURE PmtSetup@5157808();
+    VAR
+      PmtType@5157802 : Record 5157893;
+    BEGIN
+      // Insert your Payment type codes here
+      // Values can't be changed by user
+      // See for details: CU 5157892 PaymentTools
+    END;
+
+    LOCAL PROCEDURE Get_XXX@5157807() : Code[10];
+    BEGIN
+      EXIT(Text001);
+    END;
+
+    PROCEDURE Create_Pmt@5157806(VAR _PmtProposal@5157802 : Record 5157895;New@5157804 : Boolean) : Boolean;
+    VAR
+      Filename@5157803 : Text[1024];
+      SilentFilename@5157805 : Text[1024];
+      PmtCode@5157807 : Code[10];
+      i@5157806 : Integer;
+    BEGIN
+      // create or repeat pmt. file
+      PmtProposal := _PmtProposal;
+
+      FOR i := 1 TO 1 DO BEGIN
+
+        CASE i OF
+          1:PmtCode := Get_XXX;
+        END;
+        // Activate for Integration
+        //PaymentType.GET(PmtCode);
+
+        PmtHead.RESET;
+        PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+        PmtHead.SETRANGE("Payment Type Code",PmtCode);
+        CASE PaymentType."Payment Direction" OF
+          PaymentType."Payment Direction"::Outgoing: PmtHead.SETFILTER("Payment Amount",'<0');
+          PaymentType."Payment Direction"::Incoming: PmtHead.SETFILTER("Payment Amount",'>0');
+          ELSE
+            PmtHead.SETFILTER("Payment Amount",'<>0');
+        END;
+
+        IF NOT PmtHead.ISEMPTY THEN BEGIN
+          PmtHead.FINDFIRST;
+          IF NOT BankAcc.GET(PmtHead."Bal. Account No.") THEN
+            BankAcc.INIT;
+          Filename := PmtTools.GetFileName(BankAcc,PaymentType,PmtProposal."Journal Batch Name",'');
+          TempBlob.INIT;
+          TempBlob.Blob.CREATEOUTSTREAM(XS,TEXTENCODING::UTF8);
+          PmtFile_XXX(New,PmtProposal."Execution Date",PmtCode);
+          OPPTriggerMgt.BLOBExportGateway(TempBlob,Filename,PaymentType."File Supplement");
+          MESSAGE(Text101,Filename);
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Repeat_Pmt@5157805(VAR _PmtProposal@5157802 : Record 5157895);
+    BEGIN
+      _PmtProposal.TESTFIELD(Status, _PmtProposal.Status::Posted);
+      IF CONFIRM(Text102) THEN
+        Create_Pmt(PmtProposal,FALSE);
+    END;
+
+    LOCAL PROCEDURE PmtFile_XXX@5157804(New@5157803 : Boolean;ExecDate@5157808 : Date;PmtType@5157802 : Code[10]);
+    VAR
+      Line@5157823 : Text[1024];
+      Amount@5157822 : Decimal;
+      TotalPmt@5157821 : Decimal;
+      HashTotal@5157820 : Decimal;
+      TotalDebit@5157819 : Decimal;
+      TotalCredit@5157818 : Decimal;
+      HdrData@5157817 : ARRAY [20] OF Text[50];
+      LineData@5157816 : ARRAY [60] OF Text[70];
+      FooterData@5157815 : ARRAY [20] OF Text[50];
+      FileName@5157814 : Text[250];
+      IntAmt@5157813 : Integer;
+      AmtString@5157812 : Text[30];
+      CompanyInfo@5157811 : Record 79;
+      VendBankAcc@5157810 : Record 288;
+      CustBankAcc@5157809 : Record 287;
+      OrdererBankAcc@5157807 : Record 270;
+      i@5157805 : Integer;
+      PmtLine2@5157804 : Record 5157897;
+    BEGIN
+      // write pmt. file to disk
+      GLSetup.GET;
+      OPplusPmtSetup.GET;
+      CompanyInfo.GET;
+      OrdererBankAcc.GET(PmtHead."Bal. Account No.");
+      CLEAR(TotalPmt);
+      CLEAR(HashTotal);
+      CLEAR(TotalCredit);
+      CLEAR(TotalDebit);
+
+      CLEAR(HdrData);
+      CLEAR(LineData);
+      CLEAR(FooterData);
+
+      IF ExecDate = 0D THEN
+        ExecDate := PmtHead."Posting Date";
+
+
+      // Fill Header Array with appropriate data
+      HdrData[1] := ''; // Record Type
+
+      // Write Header Array
+      Line := '';
+      FOR i := 1 TO 1 DO BEGIN
+        IF HdrData[i] = '' THEN
+          HdrData[i] := ' ';
+        Line += HdrData[i];
+
+      END;
+      XS.WRITETEXT(Line);
+
+      // Fill and write Line Array for each payment
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        Amount := ABS(PmtHead."Payment Amount");
+        IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN
+          CustBankAcc.GET(PmtHead."Account No.",PmtHead."Bank Code")
+        ELSE IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN
+          VendBankAcc.GET(PmtHead."Account No.",PmtHead."Bank Code");
+        TotalPmt := TotalPmt + 1;
+
+        AmtString := FORMAT(Amount * 100);
+        EVALUATE(IntAmt,AmtString);
+        HashTotal := HashTotal + IntAmt;
+
+        CLEAR(LineData);
+        LineData[1] := '';  // Record Type
+
+        Line := '';
+        FOR i := 1 TO 1 DO BEGIN
+          IF LineData[i] = '' THEN
+            LineData[i] := ' ';
+          Line += LineData[i];
+        END;
+        XS.WRITETEXT(Line);
+
+      UNTIL PmtHead.NEXT = 0;
+
+      IF New THEN
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+
+      // Fill Footer Array with appropriate data
+      FooterData[1] := '';  // Record Type
+
+      // Write Footer Array
+      Line := '';
+      FOR i := 1 TO 1 DO BEGIN
+        IF FooterData[i] = '' THEN
+          FooterData[i] := ' ';
+        Line += FooterData[i];
+      END;
+      XS.WRITETEXT(Line);
+
+      IF New THEN
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+    END;
+
+    LOCAL PROCEDURE Pmt_String@5157803(cIn@5157802 : Text[250]) : Text[250];
+    VAR
+      n@5157806 : Integer;
+      "nLänge"@5157805 : Integer;
+      cOut@5157804 : Text[250];
+      cDummy@5157803 : Text[2];
+    BEGIN
+      // Enter valid character set
+
+      cIn := CONVERTSTR(cIn,'åáàâéèêíìîóòôúùû╡╖╢ÅÉ╘╥╓▐╫απΓΘδΩ','aaaaeeeiiiooouuuAAAAEEEIIIOOOUUU');
+      nLänge := STRLEN (cIn);
+      cOut := '';
+
+      FOR n := 1 TO nLänge DO BEGIN
+        cDummy := COPYSTR(cIn, n, 1);
+        IF STRPOS(' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.-/()&+$!%*#=:?[]_^@',UPPERCASE(cDummy)) > 0 THEN
+          cOut := cOut + cDummy;
+        IF STRPOS('Ä', cDummy) > 0 THEN
+          cOut := cOut + 'AE';
+        IF STRPOS('ä', cDummy) > 0 THEN
+          cOut := cOut + 'ae';
+        IF STRPOS('ö', cDummy) > 0 THEN
+          cOut := cOut + 'oe';
+        IF STRPOS('ü', cDummy) > 0 THEN
+          cOut := cOut + 'ue';
+        IF cDummy = 'ß' THEN
+          cOut := cOut + 'ss';
+      END;
+
+      EXIT(cOut);
+    END;
+
+    PROCEDURE Check_Validity@5157802(PmtHead2@5157802 : Record 5157896);
+    BEGIN
+      // insert necessary error codes here
+      // check if it is individual pmt. type here
+      // IF NOT (PmtHead2."Payment Type Code" IN [Get_XXX]) THEN
+      //  EXIT;
+    END;
+
+    PROCEDURE Get_Dummy@5157809() : Code[10];
+    BEGIN
+      EXIT(Dummy);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.08.2012 Framework for indivdual payment files
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

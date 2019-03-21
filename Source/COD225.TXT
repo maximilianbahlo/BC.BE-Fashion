@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00,11;
   }
   PROPERTIES
   {
@@ -13,7 +13,15 @@
             CustLedgEntry@1001 : Record 21;
             VendLedgEntry@1002 : Record 25;
             IsHandled@1000 : Boolean;
+            "+++OPplus+++"@5157803 : Integer;
+            CurrAmount@5157802 : Decimal;
           BEGIN
+            // gbedv EA -------------------------------------------------- BEGIN
+            SetupOPplus(Rec);
+            IF OPplusEnabled AND (Rec."Applied Account Type" <> Rec."Applied Account Type"::Employee) THEN
+              OPplusApplication.ExtendedApplication(Rec)
+            ELSE BEGIN
+            // gbedv EA -------------------------------------------------- END
             GenJnlLine.COPY(Rec);
 
             IsHandled := FALSE;
@@ -140,14 +148,74 @@
                 AccType::Employee:
                   ApplyEmployeeLedgerEntry(GenJnlLine);
                 ELSE
-                  ERROR(
-                    Text005,
-                    FIELDCAPTION("Account Type"),FIELDCAPTION("Bal. Account Type"));
+                  // gbedv GLOE -------------------------------------------------- BEGIN
+                  BEGIN
+                    GLOpenEntries := FALSE;
+                    BalAccount := FALSE;
+                    GLAcc.INIT;
+                    IF "Applied Account No." <> '' THEN BEGIN
+                      IF NOT GLAcc.GET("Applied Account No.") THEN
+                        GLAcc.INIT;
+                      GLOpenEntries := GLAcc."Build Open Entries";
+                      BalAccount := "Applied by" = "Applied by"::"Bal. Account";
+                    END;
+                    IF GLOpenEntries THEN BEGIN
+                      AccNo := GLAcc."No.";
+                      GenLedgEntry.SETCURRENTKEY("G/L Account No.",Open,"Posting Date");
+                      GenLedgEntry.SETRANGE("G/L Account No.",AccNo);
+                      GenLedgEntry.SETRANGE(Open,TRUE);
+                      IF "Applies-to ID" = '' THEN
+                        "Applies-to ID" := "Document No.";
+                      IF "Applies-to ID" = '' THEN
+                        ERROR(
+                          Text000,
+                          FIELDCAPTION("Document No."),FIELDCAPTION("Applies-to ID"));
+                      ApplyGLEntries.SetGenJnlLine(GenJnlLine,FIELDNO("Applies-to ID"));
+                      ApplyGLEntries.SETRECORD(GenLedgEntry);
+                      ApplyGLEntries.SETTABLEVIEW(GenLedgEntry);
+                      ApplyGLEntries.LOOKUPMODE(TRUE);
+                      OK := ApplyGLEntries.RUNMODAL = ACTION::LookupOK;
+                      CLEAR(ApplyGLEntries);
+                      IF NOT OK THEN
+                        EXIT;
+                      GenLedgEntry.RESET;
+                      GenLedgEntry.SETCURRENTKEY("G/L Account No.",Open,"Posting Date");
+                      GenLedgEntry.SETRANGE("G/L Account No.",AccNo);
+                      GenLedgEntry.SETRANGE(Open,TRUE);
+                      GenLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
+                      IF GenLedgEntry.FINDFIRST THEN BEGIN
+                        IF Amount = 0 THEN BEGIN
+                          CurrAmount := 0;
+                          REPEAT
+                            CurrAmount -= GenLedgEntry."Amount to Apply";
+                          UNTIL GenLedgEntry.NEXT = 0;
+                          IF ("Applied Account Type" IN
+                             ["Applied Account Type"::"G/L Account","Applied Account Type"::"Bank Account"]) AND
+                              ("Currency Code" <> '')
+                             AND (OPPLicenseInfo.IsOptionTransitGainLoss = 0) // PMT CC
+                          THEN
+                            CurrAmount := ROUND(CurrAmount * "Currency Factor");
+                          IF BalAccount THEN
+                            VALIDATE(Amount,-CurrAmount)
+                          ELSE
+                            VALIDATE(Amount,CurrAmount);
+                        END;
+                        "Applies-to Doc. Type" := 0;
+                        "Applies-to Doc. No." := '';
+                      END ELSE
+                        "Applies-to ID" :='';
+                      MODIFY;
+                    END ELSE
+                      ERROR(Text5157852,FIELDCAPTION("Account Type"),FIELDCAPTION("Bal. Account Type"));
+                  END;
+                  // gbedv GLOE -------------------------------------------------- END
               END;
             END;
             OnAfterRun(GenJnlLine);
-
             Rec := GenJnlLine;
+            // gbedv EA -------------------------------------------------- BEGIN
+            END;
+            // gbedv EA -------------------------------------------------- END
           END;
 
   }
@@ -169,6 +237,18 @@
       CurrencyCode2@1017 : Code[10];
       OK@1018 : Boolean;
       AccType@1019 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';
+      "+++OPplus+++"@5157813 : Integer;
+      OPplusSetup@5157810 : Record 5157802;
+      OPPLicenseInfo@5157812 : Codeunit 5158000;
+      GenLedgEntry@5157807 : Record 17;
+      GLAcc@5157804 : Record 15;
+      OPplusApplication@5157808 : Codeunit 5157803;
+      FinanceTools@5157806 : Codeunit 5157802;
+      ApplyGLEntries@5157805 : Page 5157856;
+      BalAccount@5157803 : Boolean;
+      GLOpenEntries@5157802 : Boolean;
+      Text5157852@5157852 : TextConst 'DEU=%1 oder %2 muss Debitor, Kreditor oder OP führendes Sachkonto sein.;ENU=The %1 or %2 must be Customer or Vendor or %1 must be OE building G/L Account.';
+      OPplusEnabled@5157811 : Boolean;
 
     LOCAL PROCEDURE SelectCustLedgEntry@8(VAR GenJnlLine@1000 : Record 81) OK : Boolean;
     VAR
@@ -294,11 +374,28 @@
       SalesSetup@1006 : Record 311;
       PurchSetup@1007 : Record 312;
       CurrencyAppln@1009 : 'No,EMU,All';
+      "+++OPplus+++"@5157802 : Integer;
+      GLOESetup@5157803 : Record 5157853;
     BEGIN
       IF ApplnCurrencyCode = CompareCurrencyCode THEN
         EXIT(TRUE);
 
       CASE AccType OF
+        // gbedv GLOE -------------------------------------------------- BEGIN
+        AccType::"G/L Account",AccType::"Bank Account":
+          BEGIN
+            IF (OPPLicenseInfo.IsOptionTransitGainLoss > 0) OR (AccType = AccType::"Bank Account") THEN BEGIN
+              GLOESetup.GET;
+              CurrencyAppln := GLOESetup."Appln. between Currencies";
+              IF CurrencyAppln = CurrencyAppln::No THEN
+                IF ApplnCurrencyCode <> CompareCurrencyCode THEN
+                  IF Message THEN
+                    ERROR(Text006)
+                  ELSE
+                    EXIT(FALSE);
+            END;
+          END;
+        // gbedv GLOE -------------------------------------------------- END
         AccType::Customer:
           BEGIN
             SalesSetup.GET;
@@ -425,7 +522,32 @@
     BEGIN
     END;
 
+    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157810(VAR GenJnlLine@5157802 : Record 81);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      OPplusEnabled := FALSE;
+      IF OPPLicenseInfo.IsBasics THEN
+        IF OPplusSetup.GET THEN BEGIN
+          OPplusEnabled := FinanceTools.GetApplicationMethod(GenJnlLine);
+        END;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Function Extended Application
+      GLOE 01.11.08   Gen. Ledger Open Entries
+      -----------------------------------------------------
+    }
     END.
   }
 }

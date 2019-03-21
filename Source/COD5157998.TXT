@@ -1,0 +1,65 @@
+﻿OBJECT Codeunit 5157998 OPplus Standard
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5158000=rimd;
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      RegPmtInterface@5157802 : Record 5158000;
+      FinanceTools@5157803 : Codeunit 5157802;
+
+    PROCEDURE InsertLicense@5157802(PmtInterface@5157802 : Record 5157810);
+    VAR
+      Text001@5157803 : TextConst 'DEU=Sie sind nicht berechtigt, neue Schnittstellen anzulegen. Bitte wenden Sie sich an Ihren Händler.;ENU=You are not allowed to insert new interfaces. Please contact your dealer.';
+    BEGIN
+      RegPmtInterface.SETFILTER("Goes to Company",'<>%1','');
+      RegPmtInterface.SETFILTER("Copy to Interface Code",'=%1','');
+      IF RegPmtInterface.COUNT > 20 THEN
+        ERROR(Text001);
+      IF NOT RegPmtInterface.GET(PmtInterface.GUIDCode) THEN BEGIN
+        RegPmtInterface.GUIDCode := PmtInterface.GUIDCode;
+        RegPmtInterface.Code := PmtInterface.Code;
+        RegPmtInterface."Is in Company" := COMPANYNAME;
+        RegPmtInterface."Goes to Company" := PmtInterface."Import to Company";
+        FinanceTools.InsertRegInterfaceData(RegPmtInterface,PmtInterface,TRUE);
+        RegPmtInterface.INSERT;
+      END;
+    END;
+
+    PROCEDURE CheckLicense@5157803(PmtInterface@5157802 : Record 5157810);
+    VAR
+      Text001@5157803 : TextConst 'DEU=Sie sind nicht berechtigt, neue Schnittstellen anzulegen. Bitte wenden Sie sich an Ihren Händler.;ENU=You are not allowed to insert new interfaces. Please contact your dealer.';
+    BEGIN
+      RegPmtInterface.SETFILTER("Goes to Company",'<>%1','');
+      RegPmtInterface.SETFILTER("Copy to Interface Code",'=%1','');
+      IF RegPmtInterface.COUNT > 20 THEN
+        ERROR(Text001);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      STD  01.10.12   OPplus Standard Edition
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

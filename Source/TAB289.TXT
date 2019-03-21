@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00,11;
   }
   PROPERTIES
   {
@@ -118,6 +118,66 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5157892;;Default Payment Type Code;Code10   ;TableRelation="Payment Type Code" WHERE (Inactive=CONST(No));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Zahlungsartencode;
+                                                              ENU=Default Payment Type Code];
+                                                   Description=PMT }
+    { 5157893;;Single Payment      ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einzelzahlung;
+                                                              ENU=Single Payment];
+                                                   Description=PMT }
+    { 5157894;;Default Pmt. Bank Account No.;Code20;
+                                                   TableRelation="Bank Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Zlg. Bankkonto;
+                                                              ENU=Default Pmt. Bank Account No.];
+                                                   Description=PMT }
+    { 5157895;;Separate Pmt. Proposal Head;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Separater Zahlungsvorschlagskopf;
+                                                              ENU=Separate Pmt. Proposal Head];
+                                                   Description=PMT }
+    { 5157896;;Vendor Purpose Text ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Text Verwendungszweck Kreditor;
+                                                              ENU=Vendor Purpose Text];
+                                                   Description=PMT }
+    { 5157897;;Customer Purpose Text;Text30       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Text Verwendungszweck Debitor;
+                                                              ENU=Customer Purpose Text];
+                                                   Description=PMT }
+    { 5157898;;Payment Note Purpose Text;Text30   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Avis Verwendungszweck;
+                                                              ENU=Payment Note Purpose Text];
+                                                   Description=PMT }
+    { 5157899;;Vendor Purpose Text Header;Text30  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungszweck Kopf Kreditor;
+                                                              ENU=Vendor Purpose Text Header];
+                                                   Description=PMT }
+    { 5157900;;Purpose Text Footer ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungszweck Fuß;
+                                                              ENU=Purpose Text Footer];
+                                                   Description=PMT }
+    { 5157901;;Limit Payment Amount (LCY);Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Grenzwert Zahlbetrag (MW);
+                                                              ENU=Limit Payment Amount (LCY)];
+                                                   Description=PMT }
+    { 5157902;;Customer Purpose Text Header;Text30;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungszweck Kopf Debitor;
+                                                              ENU=Customer Purpose Text Header];
+                                                   Description=PMT }
+    { 5157903;;Limit Lines per Head;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Neuer Kopf ab Posten;
+                                                              ENU=New Head per Entry];
+                                                   Description=PMT }
+    { 5157904;;Min. Pos. Payment Note;Integer     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Avis ab Posten;
+                                                              ENU=Min. Pos. Payment Note];
+                                                   Description=PMT }
+    { 5157905;;Default Instruction Code;Code10    ;TableRelation="Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                  Payment Type Code=FIELD(Default Payment Type Code));
+                                                   CaptionML=[DEU=Vorgabe Weisungsschlüssel;
+                                                              ENU=Default Instruction Code];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -163,6 +223,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }
