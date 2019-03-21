@@ -1,0 +1,442 @@
+﻿OBJECT Codeunit 5157814 Webservice Konfipay PayPal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5157827;
+    OnRun=BEGIN
+            IF GUIALLOWED THEN
+              Dlg.OPEN(ProviderTxt);
+            OPPSetup.GET;
+            PaymentProvider := Rec;
+            IF GUIALLOWED THEN
+              Dlg.UPDATE(1,Code);
+
+            GetTransactionList_PayPal;
+
+            IF GUIALLOWED THEN
+              Dlg.CLOSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPSetup@5157806 : Record 5157802;
+      PaymentProvider@5157805 : Record 5157827;
+      PmtProvProtocol@5157804 : Record 5157828;
+      HttpWebRequest@5157814 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest";
+      ResponseHeaders@5157815 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NameValueCollection";
+      HttpWebResponse@5157813 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
+      HttpStatusCode@5157810 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
+      ErrorText@5157802 : Text;
+      ListFileID@5157811 : Text;
+      StmtFileID@5157812 : Text;
+      Dlg@5157803 : Dialog;
+      ProviderTxt@5157807 : TextConst 'DEU=Provider #1##############################\;ENU=Provider #1##############################\';
+      Authorized@5157809 : Boolean;
+      AccessToken@5157808 : Text;
+
+    LOCAL PROCEDURE Authorize@5157812() : Boolean;
+    VAR
+      TempBlob@5157825 : TEMPORARY Record 99008535;
+      ResponseInStream@5157820 : InStream;
+      AuthStream@5157802 : OutStream;
+      Response@5157816 : Text[250];
+      Document@5157803 : BigText;
+      FromPos@5157804 : Integer;
+      ToPos@5157805 : Integer;
+      Len@5157806 : Integer;
+    BEGIN
+      // call authorization and get cookie
+      PaymentProvider.TESTFIELD("User ID");
+      PaymentProvider.TESTFIELD(Password);
+      PaymentProvider.TESTFIELD(Credential);
+
+      TempBlob.INIT;
+      TempBlob.Blob.CREATEOUTSTREAM(AuthStream);
+
+      AuthStream.WRITETEXT('<Credentials>');
+      AuthStream.WRITETEXT('<UUID>' + PaymentProvider.Credential + '</UUID>');
+      AuthStream.WRITETEXT('<Username>' + PaymentProvider."User ID" + '</Username>');
+      AuthStream.WRITETEXT('<Password>' + PaymentProvider.Password + '</Password>');
+      AuthStream.WRITETEXT('</Credentials>');
+
+      RestInitialization(PaymentProvider."Webservice URL" + 'Login/Token','POST');
+      HttpAddBodyBlob(TempBlob);
+
+      CLEAR(ErrorText);
+
+      TempBlob.INIT;
+      TempBlob.Blob.CREATEINSTREAM(ResponseInStream);
+
+      IF NOT GetWebResponse(ResponseInStream) THEN
+        ErrorResponse
+      ELSE
+        Response := GetResponse;
+
+      Document.READ(ResponseInStream);
+      LogStream(TempBlob);
+
+      FromPos := Document.TEXTPOS('<access_token>');
+      ToPos := Document.TEXTPOS('</access_token>');
+      Len := STRLEN('<access_token>');
+
+      IF (FromPos <> 0) AND (ToPos <> 0) THEN
+        Document.GETSUBTEXT(AccessToken,FromPos + Len,ToPos - FromPos - Len);
+
+
+      IF COPYSTR(UPPERCASE(Response),1,2) <> 'OK' THEN
+        EXIT(FALSE);
+      Authorized := TRUE;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetTransactionList_PayPal@5157804() : Boolean;
+    VAR
+      PmtInterface@5157803 : Record 5157810;
+      TempBlob@5157825 : TEMPORARY Record 99008535;
+      PmtRegister@5157807 : Record 5157808;
+      TempImportLine@5157804 : TEMPORARY Record 5157809;
+      ResponseInStream@5157820 : InStream;
+      Document@5157811 : BigText;
+      Response@5157816 : Text[250];
+      FromTag@5157805 : Text[50];
+      ToTag@5157823 : Text[50];
+      NoSeriesMgmt@5157828 : Codeunit 396;
+      i@5157802 : Integer;
+      j@5157808 : Integer;
+      k@5157812 : Integer;
+      l@5157813 : Integer;
+    BEGIN
+      // get list of available paypal files in XML Format
+      // File format
+      // ...
+      // <Href>/api/PayPal/Transaction/10Y93562WG3338499</Href>
+      // ..
+      // <Href>/api/PayPal/Transaction/66937783T4344172U</Href>
+
+      IF NOT Authorized THEN
+        IF NOT Authorize THEN
+          EXIT(FALSE);
+
+      PmtInterface.GET(PaymentProvider.Code);
+
+      TempBlob.INIT;
+      TempBlob.Blob.CREATEINSTREAM(ResponseInStream);
+
+      // Webservice address must be like http://serverip.net/api
+      // calling http://serverip.net/api/PayPal/Transactions/{MerchantID}
+      RestInitialization(PaymentProvider."Webservice URL" + 'PayPal/Transactions/' + PmtInterface."Interface Account No.",'GET');
+      SetAuthorization;
+
+      CLEAR(ErrorText);
+      IF NOT GetWebResponse(ResponseInStream) THEN
+        ErrorResponse
+      ELSE
+        Response := GetResponse;
+
+      WITH PmtRegister DO BEGIN
+        INIT;
+        "No." := NoSeriesMgmt.GetNextNo(OPPSetup."Pmt. Import Journal Nos.",TODAY,TRUE);
+        "Pmt. Import Interface" := PmtInterface.Code;
+        "No. Series" := OPPSetup."Pmt. Import Journal Nos.";
+        Filename := FORMAT(CURRENTDATETIME,0,'<Year4,4><Month,2><Day,2><Hours24,2><Minutes,2><Seconds,2><Second dec><Comma,.>');
+        "Statement Date" := TODAY;
+        "Import Date" := TODAY;
+        "Import Time" := "Import Time";
+        "User ID" := USERID;
+        INSERT;
+      END;
+
+
+      // get all statements listed in Listfile
+      TempImportLine.DELETEALL;
+      ListFileID := FORMAT(CURRENTDATETIME,0,'<Year4,4><Month,2><Day,2><Hours24,2><Minutes,2><Seconds,2><Second dec><Comma,.>');
+
+      Document.READ(ResponseInStream);
+      LogStream(TempBlob);
+      CLEAR(ResponseInStream);
+
+      i := 0;
+      FromTag := '<ID>';
+      ToTag := '</ID>';
+      j := Document.TEXTPOS(FromTag);
+      l := STRLEN(FromTag);
+      WHILE (j > 0) DO BEGIN
+        k := Document.TEXTPOS(ToTag);
+        IF k > 0 THEN BEGIN
+          i := i + 1;
+          // substract fileid
+          // <ID/66937783T4344172U</ID>
+          TempImportLine.INIT;
+          TempImportLine."Entry No." := i;
+          Document.GETSUBTEXT(TempImportLine."Reason Row 1",j + l,k - j - l);
+          TempImportLine.INSERT;
+          Document.GETSUBTEXT(Document,k+STRLEN(ToTag) + 1);
+        END;
+        j := Document.TEXTPOS(FromTag);
+      END;
+
+
+      StmtFileID := ListFileID + '_000';
+      IF TempImportLine.FINDSET THEN
+        REPEAT
+        StmtFileID := INCSTR(StmtFileID);
+          IF NOT GetTransaction_PayPal(TempImportLine."Reason Row 1",PmtRegister) THEN
+            EXIT(FALSE);
+        UNTIL TempImportLine.NEXT = 0;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetTransaction_PayPal@5157802(TransactionId@5157803 : Text;PmtRegister@5157827 : Record 5157808) : Boolean;
+    VAR
+      TempBlob@5157825 : TEMPORARY Record 99008535;
+      ResponseInStream@5157820 : InStream;
+      Response@5157816 : Text[250];
+      LastEntry@5157826 : Integer;
+      NetAmt@5157828 : Decimal;
+      FeeAmt@5157829 : Decimal;
+      PmtImportCAMT@5157802 : Report 5157817;
+      Segment@5157832 : BigText;
+      Dummy@5157833 : Text;
+      i@5157831 : Integer;
+      PmtInterface@5157804 : Record 5157810;
+      PmtImportLine@5157806 : Record 5157809;
+      Document@5157805 : BigText;
+    BEGIN
+      // get the explicit Transactions and store it to the pmt. import line of OPplus
+
+      PmtInterface.GET(PaymentProvider.Code);
+
+      TempBlob.INIT;
+      TempBlob.Blob.CREATEINSTREAM(ResponseInStream);
+
+      IF PaymentProvider.Testmode THEN
+        RestInitialization(PaymentProvider."Webservice URL" + 'PayPal/Transaction/' + TransactionId + '?ack=false','GET')
+      ELSE
+        RestInitialization(PaymentProvider."Webservice URL" + 'PayPal/Transaction/' + TransactionId,'GET');
+
+      SetAuthorization;
+
+      CLEAR(ErrorText);
+      IF NOT GetWebResponse(ResponseInStream) THEN
+        ErrorResponse
+      ELSE
+        Response := GetResponse;
+      LogStream(TempBlob);
+      // Sample Format of a transaction file
+
+      // <GrossAmount>
+      // <Currency>EUR</Currency>
+      // <Value>100.00</Value>
+      // </GrossAmount>
+      // <NetAmount>
+      // <Currency>EUR</Currency>
+      // <Value>0.00</Value>
+      // </NetAmount>
+      // <FeeAmount>
+      // <Currency>EUR</Currency>
+      // <Value>0.00</Value>
+      // </FeeAmount>
+      // <MerchantID>HRVBP9M4L3CGN</MerchantID>
+      // <Payer>beispiel@beispiel.de</Payer>
+      // <PayerDisplayName>PayerDisplayName</PayerDisplayName>
+
+
+      // transfer transaction to Pmt. Import Line
+      Document.READ(ResponseInStream);
+      LogStream(TempBlob);
+      CLEAR(ResponseInStream);
+
+      i := 1;
+
+      PmtImportLine.CHANGECOMPANY(PmtInterface."Import to Company");
+      PmtImportLine.LOCKTABLE;
+      IF PmtImportLine.FINDLAST THEN
+        LastEntry := PmtImportLine."Entry No."
+      ELSE
+        LastEntry := 0;
+
+      PmtImportLine.INIT;
+      PmtImportLine."Entry No." := LastEntry + 1;
+      PmtImportLine."Import Register No." := PmtRegister."No.";
+      PmtImportLine."Pmt. Import Interface Code" := PmtInterface.Code;
+
+      PmtImportCAMT.xttSegmentCopy(i,Document,'NetAmount',Segment);
+      Dummy := PmtImportCAMT.xttFirstField(Segment,'Value');
+      NetAmt := PmtImportCAMT.xml2decimal(Dummy);
+      PmtImportLine."Currency-ID" := PmtImportCAMT.xttFirstField(Segment,'Currency');
+      PmtImportLine.Amount := NetAmt;
+      i := 1;
+      PmtImportCAMT.xttSegmentCopy(i,Document,'FeeAmount',Segment);
+      Dummy := PmtImportCAMT.xttFirstField(Segment,'Value');
+      FeeAmt := PmtImportCAMT.xml2decimal(Dummy);
+      PmtImportLine."Currency Code Fees" := PmtImportCAMT.xttFirstField(Segment,'Currency');
+      PmtImportLine.Fees := -FeeAmt;
+
+      PmtImportLine.Orderer := COPYSTR(PmtImportCAMT.xttFirstField(Document,'PayerDisplayName'),1,MAXSTRLEN(PmtImportLine.Orderer));
+      PmtImportLine."Orderer 2" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'Payer'),1,MAXSTRLEN(PmtImportLine.Orderer));
+
+      PmtImportLine."Bank Reference" := TransactionId;
+      PmtImportLine."Reason Row 1" := TransactionId;
+      PmtImportLine."Import in Acc. Type" := PmtInterface."Import to Account Type";
+      PmtImportLine."Import in Acc. No." := PmtInterface."Import to Account No.";
+      PmtImportLine."Bank-ID" := COPYSTR(PmtInterface."Interface Bank-ID",1,MAXSTRLEN(PmtImportLine."Bank-ID"));
+      PmtImportLine."Bank Account-ID" := PmtInterface."Interface Account No.";
+      PmtImportLine.INSERT;
+
+      PmtImportLine."Posting Date" := PmtImportCAMT.xml2date(PmtImportCAMT.xttFirstField(Document,'Timestamp'));
+      PmtImportLine."Reason Row 4" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'Type'),1,MAXSTRLEN(PmtImportLine."Reason Row 4"));
+      PmtImportLine."Reason Row 8" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'Status'),1,MAXSTRLEN(PmtImportLine."Reason Row 8"));
+      PmtImportLine."Business Case Code" := COPYSTR(PmtImportLine."Reason Row 4",1,MAXSTRLEN(PmtImportLine."Business Case Code"));
+      PmtImportLine.MODIFY;
+
+      IF NOT (PmtImportLine."Reason Row 8" IN ['Completed','Refunded']) THEN BEGIN
+        PmtImportLine.DELETE;
+        EXIT(TRUE);
+      END;
+      IF (PmtImportLine."Reason Row 4" IN ['Authorization']) THEN BEGIN
+        PmtImportLine.DELETE;
+        EXIT(TRUE);
+      END;
+
+      EXIT(TRUE);
+      {
+      // details not yet available
+      RestInitialization(PaymentProvider."Webservice URL" + 'PayPal/Details/' + TransactionId,'GET');
+      SetCookie(Cookie);
+
+      CLEAR(ErrorText);
+      IF NOT GetWebResponse(ResponseInStream,HttpStatusCode,ResponseHeaders) THEN
+        ErrorResponse
+      ELSE
+        Response := GetResponse(HttpStatusCode);
+
+      Document.READ(ResponseInStream);
+      LogStream(TempBlob);
+      CLEAR(ResponseInStream);
+
+      PmtImportLine."Reason Row 2" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'InvoiceID'),1,MAXSTRLEN(PmtImportLine."Reason Row 2"));
+      PmtImportLine."Reason Row 3" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'Subject'),1,MAXSTRLEN(PmtImportLine."Reason Row 3"));
+      PmtImportLine."Reason Row 5" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'TransactionID'),1,MAXSTRLEN(PmtImportLine."Reason Row 5"));
+      PmtImportLine."Reason Row 6" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'Memo'),1,MAXSTRLEN(PmtImportLine."Reason Row 6"));
+      PmtImportLine."Reason Row 7" := COPYSTR(PmtImportCAMT.xttFirstField(Document,'PayerCountry'),1,MAXSTRLEN(PmtImportLine."Reason Row 7"));
+
+      PmtImportLine.MODIFY;
+      EXIT(TRUE);
+      }
+    END;
+
+    PROCEDURE GetLastError@5157803() : Text;
+    BEGIN
+      EXIT(ErrorText);
+    END;
+
+    LOCAL PROCEDURE RestInitialization@5157806(URL@5157802 : Text[100];Method@5157803 : Text[50]);
+    VAR
+      EntryNo@5157804 : Integer;
+    BEGIN
+      HttpWebRequest := HttpWebRequest.Create(URL);
+      HttpWebRequest.KeepAlive := TRUE;
+      HttpWebRequest.AllowAutoRedirect := TRUE;
+      HttpWebRequest.UseDefaultCredentials := TRUE;
+      HttpWebRequest.Timeout := 60000;
+      HttpWebRequest.Accept('application/xml');
+      HttpWebRequest.ContentType('text/xml');
+      HttpWebRequest.Method := Method;
+
+      IF PaymentProvider.Protocol > 0 THEN BEGIN
+        EntryNo := PmtProvProtocol.NewLine(PaymentProvider);
+        IF EntryNo > 0 THEN BEGIN
+          PmtProvProtocol.GET(EntryNo);
+          PmtProvProtocol.Description := COPYSTR(URL,1,MAXSTRLEN(PmtProvProtocol.Description));
+          PmtProvProtocol.Method := Method;
+          PmtProvProtocol.MODIFY;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetResponse@5157811() : Text[250];
+    VAR
+      Response@5157803 : Text[250];
+    BEGIN
+      Response := COPYSTR(HttpStatusCode.ToString,1,250);
+      IF PaymentProvider.Protocol = PaymentProvider.Protocol::All THEN BEGIN
+        PmtProvProtocol.Response := COPYSTR(Response,1,MAXSTRLEN(PmtProvProtocol.Response));
+        PmtProvProtocol.MODIFY;
+      END;
+      IF PaymentProvider.Protocol = PaymentProvider.Protocol::Error THEN
+        PmtProvProtocol.DELETE;
+      EXIT(Response);
+    END;
+
+    LOCAL PROCEDURE ErrorResponse@5157810();
+    BEGIN
+      ErrorText := GETLASTERRORTEXT;
+      IF PaymentProvider.Protocol > 0 THEN BEGIN
+        PmtProvProtocol.Response := COPYSTR(ErrorText,1,MAXSTRLEN(PmtProvProtocol.Response));
+        PmtProvProtocol.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE LogStream@5157808(VAR TempBlob@5157802 : Record 99008535);
+    BEGIN
+      IF (PaymentProvider.Protocol = PaymentProvider.Protocol::All) AND PaymentProvider."Log Streams" THEN BEGIN
+        PmtProvProtocol.Stream := TempBlob.Blob;
+        PmtProvProtocol.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE HttpAddBodyBlob@19(VAR TempBlob@1000 : Record 99008535);
+    VAR
+      RequestStr@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      BlobStr@1001 : InStream;
+    BEGIN
+      IF NOT TempBlob.Blob.HASVALUE THEN
+        EXIT;
+
+      RequestStr := HttpWebRequest.GetRequestStream;
+      TempBlob.Blob.CREATEINSTREAM(BlobStr);
+      COPYSTREAM(RequestStr,BlobStr);
+      RequestStr.Flush;
+      RequestStr.Close;
+      RequestStr.Dispose;
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE GetWebResponse@1(VAR ResponseInStream@1002 : InStream);
+    BEGIN
+      CLEARLASTERROR;
+      HttpWebResponse := HttpWebRequest.GetResponse;
+      HttpWebResponse.GetResponseStream.CopyTo(ResponseInStream);
+      HttpStatusCode := HttpWebResponse.StatusCode;
+      ResponseHeaders := HttpWebResponse.Headers;
+    END;
+
+    LOCAL PROCEDURE SetAuthorization@5157813();
+    BEGIN
+      HttpWebRequest.Headers.Add('Authorization','Bearer ' + AccessToken);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

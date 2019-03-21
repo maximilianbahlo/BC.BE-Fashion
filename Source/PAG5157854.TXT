@@ -1,0 +1,235 @@
+﻿OBJECT Page 5157854 Applied G/L Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Ausgeglichene Sachposten;
+               ENU=Applied G/L Entries];
+    SourceTable=Table17;
+    DataCaptionExpr=Heading;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 RESET;
+
+                 CreateGenLedgEntry := Rec;
+                 IF CreateGenLedgEntry."Document Type" = 0 THEN
+                   Heading := Text000
+                 ELSE
+                   Heading := FORMAT(CreateGenLedgEntry."Document Type");
+                 Heading := Heading + ' ' + CreateGenLedgEntry."Document No.";
+
+                 FindApplnEntriesDtldtLedgEntry;
+                 SETCURRENTKEY("Entry No.");
+                 SETRANGE("Entry No.");
+
+                 IF CreateGenLedgEntry."Closed by Entry No." <> 0 THEN BEGIN
+                   "Entry No." := CreateGenLedgEntry."Closed by Entry No.";
+                   MARK(TRUE);
+                 END;
+
+                 SETCURRENTKEY("Closed by Entry No.");
+                 SETRANGE("Closed by Entry No.",CreateGenLedgEntry."Entry No.");
+                 IF NOT ISEMPTY THEN
+                   IF FINDSET THEN
+                     REPEAT
+                       MARK(TRUE);
+                     UNTIL NEXT = 0;
+
+                 SETCURRENTKEY("Entry No.");
+                 SETRANGE("Closed by Entry No.");
+                 MARKEDONLY(TRUE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157808 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157807 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry] }
+      { 5157806 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#All;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 5157805 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Det&aillierte Sachposten;
+                                 ENU=Detailed G/&Ledger Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157852;
+                      RunPageView=SORTING(Gen. Ledger Entry No.,Posting Date);
+                      RunPageLink=Gen. Ledger Entry No.=FIELD(Entry No.),
+                                  G/L Account No.=FIELD(G/L Account No.);
+                      Image=ViewDetails }
+      { 5157804 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157803 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@5157802 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157817;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157816;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Date" }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No." }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Remaining Amount" }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Closed by Amount" }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 5157820;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157819;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157818;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@5157802 : TextConst 'DEU=Beleg;ENU=Document';
+      CreateGenLedgEntry@5157804 : Record 17;
+      Heading@5157803 : Text[50];
+
+    LOCAL PROCEDURE FindApplnEntriesDtldtLedgEntry@5157802();
+    VAR
+      DtldGenLedgEntry1@5157803 : Record 5157852;
+      DtldGenLedgEntry2@5157802 : Record 5157852;
+    BEGIN
+      DtldGenLedgEntry1.SETCURRENTKEY("Gen. Ledger Entry No.");
+      DtldGenLedgEntry1.SETRANGE("Gen. Ledger Entry No.",CreateGenLedgEntry."Entry No.");
+      DtldGenLedgEntry1.SETRANGE(Unapplied,FALSE);
+      IF DtldGenLedgEntry1.FINDSET THEN
+        REPEAT
+          IF DtldGenLedgEntry1."Gen. Ledger Entry No." =
+             DtldGenLedgEntry1."Applied Ledger Entry No."
+          THEN BEGIN
+            DtldGenLedgEntry2.INIT;
+            DtldGenLedgEntry2.SETCURRENTKEY("Applied Ledger Entry No.","Entry Type");
+            DtldGenLedgEntry2.SETRANGE(
+              "Applied Ledger Entry No.",DtldGenLedgEntry1."Applied Ledger Entry No.");
+            DtldGenLedgEntry2.SETRANGE("Entry Type",DtldGenLedgEntry2."Entry Type"::Application);
+            DtldGenLedgEntry2.SETRANGE(Unapplied,FALSE);
+            IF DtldGenLedgEntry2.FINDSET THEN
+              REPEAT
+                IF DtldGenLedgEntry2."Gen. Ledger Entry No." <>
+                   DtldGenLedgEntry2."Applied Ledger Entry No."
+                THEN BEGIN
+                  SETCURRENTKEY("Entry No.");
+                  SETRANGE("Entry No.",DtldGenLedgEntry2."Gen. Ledger Entry No.");
+                  IF FINDSET THEN
+                    MARK(TRUE);
+                END;
+              UNTIL DtldGenLedgEntry2.NEXT = 0;
+          END ELSE BEGIN
+            SETCURRENTKEY("Entry No.");
+            SETRANGE("Entry No.",DtldGenLedgEntry1."Applied Ledger Entry No.");
+            IF FINDSET THEN
+              MARK(TRUE);
+          END;
+        UNTIL DtldGenLedgEntry1.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

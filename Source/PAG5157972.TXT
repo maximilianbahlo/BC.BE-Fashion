@@ -1,0 +1,306 @@
+﻿OBJECT Page 5157972 OPP Bank Account Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Bankkontokarte;
+               ENU=OPplus Bank Account Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table270;
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157812 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157811 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bankkonto;
+                                 ENU=Bank Account];
+                      Image=Bank Account }
+      { 5157816 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ApplicationArea=#All;
+                      RunObject=Page 372;
+                      RunPageView=SORTING(Bank Account No.);
+                      RunPageLink=Bank Account No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=BankAccountLedger;
+                      PromotedCategory=Process }
+      { 5157810 ;2   ;Action    ;
+                      CaptionML=[DEU=IBAN und SWIFT erzeugen;
+                                 ENU=Create IBAN and SWIFT];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GiroPlus;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateIBANSWIFT;
+                               END;
+                                }
+      { 5157808 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPLicenseInfo.GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157817; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157831;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157830;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Importance=Promoted;
+                Enabled=FALSE }
+
+    { 5157833;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Name 2";
+                Importance=Additional }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Address;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157834;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Address 2";
+                Importance=Additional }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=City;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157835;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Post Code";
+                Importance=Additional }
+
+    { 5157832;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157826;1;Group     ;
+                CaptionML=[DEU=Transfer;
+                           ENU=Transfer] }
+
+    { 5157821;2;Field     ;
+                Name=Bank Branch No.2;
+                ApplicationArea=#All;
+                SourceExpr="Bank Branch No.";
+                Importance=Promoted;
+                OnLookup=VAR
+                           OPPTriggerMgt@5157802 : Codeunit 5158001;
+                         BEGIN
+                           OPPTriggerMgt.OnLookupBBranchSwiftCode(Rec,FALSE,xRec,FIELDNO("Bank Branch No."));
+                         END;
+                          }
+
+    { 5157820;2;Field     ;
+                Name=Bank Account No.2;
+                ApplicationArea=#All;
+                SourceExpr="Bank Account No.";
+                Importance=Promoted }
+
+    { 5157819;2;Field     ;
+                Name=Transit No.2;
+                ApplicationArea=#All;
+                SourceExpr="Transit No." }
+
+    { 5157818;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Code";
+                Importance=Promoted;
+                OnLookup=VAR
+                           OPPTriggerMgt@5157802 : Codeunit 5158001;
+                         BEGIN
+                           OPPTriggerMgt.OnLookupBBranchSwiftCode(Rec,TRUE,xRec,FIELDNO("SWIFT Code"));
+                         END;
+                          }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=IBAN;
+                Importance=Promoted }
+
+    { 5157960;1;Group     ;
+                CaptionML=[DEU=OPplus;
+                           ENU=OPplus];
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled;
+                GroupType=Group }
+
+    { 5157802;2;Field     ;
+                AssistEdit=Yes;
+                ApplicationArea=#All;
+                SourceExpr="Payment File Path";
+                OnAssistEdit=VAR
+                               OPPTriggerMgt@5157802 : Codeunit 5158001;
+                             BEGIN
+                               "Payment File Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("Payment File Path"),"Payment File Path",TRUE);
+                             END;
+                              }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment File Prefix" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT101 Address" }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT103 Address" }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account To Charge" }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPp AZV Cust. No.";
+                Visible=OPplusAZVEnabled;
+                Enabled=OPplusAZVEnabled }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Alt. Creditor Identifier" }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="PIP Amount" }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="PIP Amount (LCY)" }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Clearing Sender ID" }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Report ID for Check" }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Supplemental Branch Code" }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Provider Code Output" }
+
+    { 5157965;1;Group     ;
+                CaptionML=[DEU=ZV AT;
+                           ENU=PMT AT];
+                Visible=OPplusATEnabled;
+                Enabled=OPplusATEnabled;
+                GroupType=Group }
+
+    { 5157961;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="EDI Sender ID" }
+
+    { 5157962;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="EDI Recipient ID" }
+
+    { 5157963;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="EDI Sender Name" }
+
+    { 5157964;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="EDI Account ID" }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+      OPplusBasicsEnabled@5157810 : Boolean INDATASET;
+      OPplusPmtEnabled@5157803 : Boolean INDATASET;
+      OPplusAZVEnabled@5157804 : Boolean INDATASET;
+      OPplusATEnabled@5157805 : Boolean INDATASET;
+      OPplusFREnabled@5157807 : Boolean INDATASET;
+      OPplusNLEnabled@5157806 : Boolean INDATASET;
+      OPplusCHEnabled@5157808 : Boolean INDATASET;
+      OPplusUKEnabled@5157809 : Boolean INDATASET;
+
+    LOCAL PROCEDURE SetupOPplus@5157803();
+    BEGIN
+      OPplusBasicsEnabled := FALSE;
+      OPplusPmtEnabled := FALSE;
+      OPplusAZVEnabled := FALSE;
+      OPplusATEnabled := FALSE;
+      IF OPPLicenseInfo.IsBasics THEN
+        OPplusBasicsEnabled := TRUE;
+      IF OPPLicenseInfo.IsPmt THEN
+        OPplusPmtEnabled := TRUE;
+      IF OPPLicenseInfo.IsDTAZV THEN
+        OPplusAZVEnabled := TRUE;
+      IF OPPLicenseInfo.IsPmtAT THEN
+        OPplusATEnabled := TRUE;
+    END;
+
+    LOCAL PROCEDURE CreateIBANSWIFT@5157802();
+    VAR
+      PmtTools@5157802 : Codeunit 5157892;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      PmtTools.CreateIBANSWIFT(IBAN,"SWIFT Code","Country/Region Code","Bank Branch No.","Bank Account No.");
+      MODIFY(TRUE);
+      // gbedv PMT -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

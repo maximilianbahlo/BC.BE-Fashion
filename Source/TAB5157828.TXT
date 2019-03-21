@@ -1,0 +1,142 @@
+﻿OBJECT Table 5157828 Payment Provider Protocol
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Zahlungsprovider Protokoll;
+               ENU=Payment Provider Protocol];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Payment Provider Code;Code20       ;TableRelation="Payment Provider";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsprovider Code;
+                                                              ENU=Payment Provider Code] }
+    { 4   ;   ;Description         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Tenant ID           ;Text128       ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Tenant-ID;
+                                                              ENU=Tenant ID] }
+    { 6   ;   ;Company             ;Text30        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 7   ;   ;Method              ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Methode;
+                                                              ENU=Method] }
+    { 8   ;   ;Response            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Antwort;
+                                                              ENU=Response] }
+    { 9   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 10  ;   ;Date/Time           ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum/Uhrzeit;
+                                                              ENU=Date/Time] }
+    { 11  ;   ;Stream              ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Stream;
+                                                              ENU=Stream] }
+    { 12  ;   ;IBAN                ;Code50        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN] }
+    { 13  ;   ;Statement No.       ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auszugsnr. in Datei;
+                                                              ENU=Statement No. in File] }
+    { 14  ;   ;Pmt. Import Register No.;Code20    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zlg. Import Journal Nr.;
+                                                              ENU=Pmt. Import Register No.] }
+    { 15  ;   ;Pmt. Proposal       ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsvorschlag;
+                                                              ENU=Pmt. Proposal] }
+    { 16  ;   ;Status Request      ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Statusabfrage;
+                                                              ENU=Status Request] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Payment Provider Code                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      OPPTriggerMgt@5157802 : Codeunit 5158001;
+
+    PROCEDURE DoTheExport@5157802();
+    VAR
+      NoContentMsg@5157802 : TextConst 'DEU=Es ist kein Inhalt zum Exportieren verfügbar.;ENU=No content for export available.';
+      TempBlob@5157806 : TEMPORARY Record 99008535;
+      FileName@5157807 : Text;
+    BEGIN
+      CALCFIELDS(Stream);
+      IF Stream.HASVALUE THEN BEGIN
+        TempBlob.Blob := Stream;
+        IF "Pmt. Import Register No." <> '' THEN
+          FileName := "Pmt. Import Register No." + '.XML'
+        ELSE
+          FileName := FORMAT("Entry No.") + '.XML';
+        OPPTriggerMgt.BLOBExportGateway(TempBlob,FileName,'.XML');
+      END ELSE
+        MESSAGE(NoContentMsg);
+    END;
+
+    PROCEDURE NewLine@5157803(PmtProvider@5157802 : Record 5157827) : Integer;
+    VAR
+      PmtProvProtocol2@5157803 : Record 5157828;
+      PmtProvProtocol@5157804 : Record 5157828;
+    BEGIN
+      IF PmtProvider.Protocol = 0 THEN
+        EXIT(0);
+      PmtProvProtocol2.LOCKTABLE;
+      PmtProvProtocol.INIT;
+
+      IF PmtProvProtocol2.FINDLAST THEN
+        PmtProvProtocol."Entry No." := PmtProvProtocol2."Entry No." + 1
+      ELSE
+        PmtProvProtocol."Entry No." := 1;
+
+      PmtProvProtocol."Tenant ID" := TENANTID;
+      PmtProvProtocol.Company := COMPANYNAME;
+      PmtProvProtocol."Payment Provider Code" := PmtProvider.Code;
+      PmtProvProtocol."User ID" := USERID;
+      PmtProvProtocol."Date/Time" := CURRENTDATETIME;
+      PmtProvProtocol.INSERT;
+      EXIT(PmtProvProtocol."Entry No.");
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

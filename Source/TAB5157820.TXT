@@ -1,0 +1,121 @@
+﻿OBJECT Table 5157820 Payment Transaction Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Zahlungstransaktionsposten;
+               ENU=Payment Transaction Ledger Entry];
+    LookupPageID=Page5157840;
+    DrillDownPageID=Page5157840;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Ledger Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
+                                                              ENU=Ledger Type];
+                                                   OptionCaptionML=[DEU=Reservierung,Erstattung,Einzug,Stornierung;
+                                                                    ENU=Reservation,Refund,Capturing,Cancellation];
+                                                   OptionString=Reservation,Refund,Capturing,Cancellation }
+    { 3   ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code] }
+    { 4   ;   ;Payment Transaction Entry No.;Integer;
+                                                   TableRelation="Payment Transaction";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungstransaktionsposten Nr.;
+                                                              ENU=Payment Transaction Entry No.] }
+    { 5   ;   ;Message Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Meldungsart;
+                                                              ENU=Message Type];
+                                                   OptionCaptionML=[DEU=Information,Warnung,Fehler;
+                                                                    ENU=Information,Warning,Error];
+                                                   OptionString=Information,Warning,Error }
+    { 6   ;   ;Message Text        ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Meldungstext;
+                                                              ENU=Message Text] }
+    { 7   ;   ;Date / Time         ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum / Zeit;
+                                                              ENU=Date / Time] }
+    { 8   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 9   ;   ;Open                ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Offen;
+                                                              ENU=Open] }
+    { 10  ;   ;Currency Factor     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungsfaktor;
+                                                              ENU=Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0;
+                                                   Editable=No }
+    { 11  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 12  ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 13  ;   ;Amount (LCY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 14  ;   ;Source ID           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunfts-ID;
+                                                              ENU=Source ID] }
+    { 15  ;   ;Source Type         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type] }
+    { 16  ;   ;Source No.          ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Payment Transaction Entry No.           ;SumIndexFields=Amount,Amount (LCY) }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.10.12   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

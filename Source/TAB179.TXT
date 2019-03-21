@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00;
   }
   PROPERTIES
   {
@@ -171,6 +171,10 @@
       HideDialog@1030 : Boolean;
       UnrealizedVATReverseErr@1027 : TextConst 'DEU=Sie können %1 Nr. %2 nicht stornieren, da dem Posten ein Posten für unreal. MwSt.-Posten zugeordnet ist.;ENU=You cannot reverse %1 No. %2 because the entry has an associated Unrealized VAT Entry.';
       HideWarningDialogs@1029 : Boolean;
+      "+++OPplus+++"@5157803 : Integer;
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+      OPPGlTools@5157802 : Codeunit 5157852;
+      OPplusTriggerMgt@5157805 : Codeunit 5158001;
 
     [External]
     PROCEDURE ReverseTransaction@8(TransactionNo@1000 : Integer);
@@ -228,6 +232,11 @@
       InsertFromVATEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
       InsertFromGLEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
       OnAfterInsertReversalEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
+      // gbedv FA -------------------------------------------------- BEGIN
+      // only NAV 2018 / NAV 2017 CU 04 / NAV 2016 CU 17 / NAV 2015 CU 29 / NAV 2013 R2 CU 40 and higher
+      IF OPPLicenseInfo.IsFA THEN
+        OPplusTriggerMgt.ReverseInsertFromFAEntry(TempReversalEntry,TempRevertTransactionNo,FALedgEntry,Number,RevType,NextLineNo);
+      // gbedv FA -------------------------------------------------- END
       IF TempReversalEntry.FIND('-') THEN;
     END;
 
@@ -358,6 +367,10 @@
         BalanceCheckAddCurrAmount := BalanceCheckAddCurrAmount + GLEntry."Additional-Currency Amount";
 
       OnAfterCheckGLAcc(GLAcc,GLEntry);
+      // gbedv GLOE -------------------------------------------------- BEGIN
+      IF OPPLicenseInfo.IsGLOE THEN
+        OPPGlTools.CheckDtldGLEntry(GLEntry);
+      // gbedv GLOE -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckCust@16(CustLedgEntry@1001 : Record 21);
@@ -1398,6 +1411,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - New Function added
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

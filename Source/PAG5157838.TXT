@@ -1,0 +1,103 @@
+﻿OBJECT Page 5157838 CSV Port Line Mapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CSV Port Zeilen Mapping;
+               ENU=CSV Port Line Mapping];
+    SourceTable=Table5157818;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 PortLine@5157802 : Record 5157806;
+               BEGIN
+                 IF PortLine.GET(GETFILTER("CSV Port Code"),GETFILTER("CSV Port Line No.")) THEN
+                   IF PortLine."Ext. Mapping" THEN
+                     FieldVisible := TRUE
+                   ELSE
+                     FieldVisible := FALSE;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Old Value" }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="New Value" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Fieldlinking }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=NewOldValue;
+                Visible=FieldVisible }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Condition;
+                Visible=FieldVisible }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Value1;
+                Visible=FieldVisible }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ThenRow;
+                Visible=FieldVisible }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Value2;
+                Visible=FieldVisible }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ValueFromColumn;
+                Visible=FieldVisible }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=StoreOldNewValue;
+                Visible=FieldVisible }
+
+  }
+  CODE
+  {
+    VAR
+      FieldVisible@5157802 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

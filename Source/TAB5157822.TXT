@@ -1,0 +1,126 @@
+﻿OBJECT Table 5157822 SEPA Follow Up
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=SEPA Nachverfolgung;
+               ENU=SEPA Follow Up];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor;
+                                                   ValidateTableRelation=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.];
+                                                   Editable=No }
+    { 3   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date];
+                                                   ClosingDates=Yes;
+                                                   Editable=No }
+    { 4   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 5   ;   ;Pmt. Import Entry No.;Integer      ;TableRelation="Pmt. Import Line";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zlg. Importposten Lfd. Nr.;
+                                                              ENU=Pmt. Import Entry No.];
+                                                   Editable=No }
+    { 6   ;   ;Mandate ID          ;Code54        ;TableRelation="Bank Account Mandate";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Editable=No }
+    { 7   ;   ;Sepa Error Code     ;Code10        ;TableRelation="SEPA Error Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SEPA Fehler Code;
+                                                              ENU=Sepa Error Code];
+                                                   Editable=No }
+    { 8   ;   ;Description         ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("SEPA Error Code".Description WHERE (Code=FIELD(Sepa Error Code)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 9   ;   ;Done By             ;Code50        ;TableRelation=User."User Name";
+                                                   OnValidate=BEGIN
+                                                                IF "Done By" <> '' THEN
+                                                                  "Done At" := CURRENTDATETIME
+                                                                ELSE
+                                                                  CLEAR("Done At");
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              UserMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("Done By");
+                                                              IF "Done By" <> '' THEN
+                                                                "Done At" := CURRENTDATETIME
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erledigt durch;
+                                                              ENU=Done By] }
+    { 10  ;   ;Done At             ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erledigt am;
+                                                              ENU=Done at];
+                                                   Editable=No }
+    { 11  ;   ;Note                ;Text80        ;OnValidate=BEGIN
+                                                                "Done By" := USERID;
+                                                                "Done At" := CURRENTDATETIME
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Notiz;
+                                                              ENU=Note] }
+    { 12  ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Debitor,Kreditor;
+                                                                    ENU=Customer,Vendor];
+                                                   OptionString=Customer,Vendor;
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   25.03.14   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

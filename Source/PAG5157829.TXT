@@ -1,0 +1,304 @@
+﻿OBJECT Page 5157829 Ext. Payment Tolerance Warning
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Zahlungstoleranzwarnung;
+               ENU=Ext. Payment Tolerance Warning];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    DataCaptionExpr='';
+    PageType=ConfirmationDialog;
+    InstructionalTextML=[DEU=Es gibt eine Differenz zwischem dem Zahlbetrag und dem ausgeglichenen Betrag. Wie wollen Sie fortfahren?;
+                         ENU=There is a difference between the payment and the applied amount. How do you want to proceed?];
+    RefreshOnActivate=Yes;
+    OnOpenPage=VAR
+                 ApplicationLine@5157802 : Record 5157803;
+               BEGIN
+                 PmtDiscVisible := GenJnlLine."Applied Account Type" <> GenJnlLine."Applied Account Type"::"G/L Account";
+                 PmtDiscEditable := PmtDiscVisible;
+                 ApplicationLine.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+                 ApplicationLine.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+                 ApplicationLine.SETRANGE("Journal Line No.",GenJnlLine."Line No.");
+                 ApplicationLine.SETFILTER("Posting Applied Amount",'<>%1',0);
+                 IF ApplicationLine.FINDSET THEN
+                   REPEAT
+                     PmtDiscEditable := GenJnlLine."Posting Date" >= ApplicationLine."Posting Date";
+                   UNTIL (ApplicationLine.NEXT = 0) OR (PmtDiscEditable = FALSE);
+                 IF NOT PmtDiscEditable THEN
+                   PmtDiscount := FALSE;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::No THEN
+                         NoOnPush;
+                       IF CloseAction = ACTION::Yes THEN
+                         YesOnPush;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5157802; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157805;1;Field     ;
+                CaptionML=[DEU=Eine neue Zeile bilden;
+                           ENU=Create a new line];
+                ApplicationArea=#All;
+                SourceExpr=NewLine;
+                CaptionClass=TextNewLine;
+                OnValidate=BEGIN
+                             OpenPayment := FALSE;
+                             PmtDiscount := FALSE;
+                             NewAccount := FALSE;
+                             NewAccountCode := '';
+                           END;
+                            }
+
+    { 5157806;1;Field     ;
+                CaptionML=[DEU=Als Überzahlung buchen;
+                           ENU=Keep payment open];
+                ApplicationArea=#All;
+                SourceExpr=OpenPayment;
+                Editable=OverPayment;
+                OnValidate=BEGIN
+                             NewLine := FALSE;
+                             PmtDiscount := FALSE;
+                             NewAccount := FALSE;
+                             NewAccountCode := '';
+                           END;
+                            }
+
+    { 5157807;1;Field     ;
+                CaptionML=[DEU=Als Skonto ausbuchen;
+                           ENU=Post as payment discount];
+                ApplicationArea=#All;
+                SourceExpr=PmtDiscount;
+                Visible=PmtDiscVisible;
+                Enabled=PmtDiscEditable;
+                Editable=PmtDiscEditable;
+                OnValidate=BEGIN
+                             NewLine := FALSE;
+                             OpenPayment := FALSE;
+                             NewAccount := FALSE;
+                             NewAccountCode := '';
+                           END;
+                            }
+
+    { 5157808;1;Field     ;
+                CaptionML=[DEU=Eine neue Zeile auf folgendem Sachkonto bilden;
+                           ENU=Create a new line with the following G/L Account];
+                ApplicationArea=#All;
+                SourceExpr=NewAccount;
+                OnValidate=BEGIN
+                             NewLine := FALSE;
+                             PmtDiscount := FALSE;
+                             OpenPayment := FALSE;
+                           END;
+                            }
+
+    { 5157814;1;Field     ;
+                CaptionML=[DEU=Sachkontonr.;
+                           ENU=G/L Account No.];
+                ApplicationArea=#All;
+                SourceExpr=NewAccountCode;
+                OnValidate=BEGIN
+                             IF NewAccountCode = '' THEN
+                               EXIT;
+                             NewAccount := TRUE;
+                             NewLine := FALSE;
+                             OpenPayment := FALSE;
+                             PmtDiscount := FALSE;
+                             GLAcc.GET(NewAccountCode);
+                             GLAcc.TESTFIELD("Direct Posting",TRUE);
+                             GLAcc.TESTFIELD("Account Type",GLAcc."Account Type"::Posting);
+                           END;
+
+                OnLookup=BEGIN
+                           GLAcc.RESET;
+                           IF PAGE.RUNMODAL(0,GLAcc) = ACTION::LookupOK THEN BEGIN
+                             GLAcc.TESTFIELD("Direct Posting",TRUE);
+                             GLAcc.TESTFIELD("Account Type",GLAcc."Account Type"::Posting);
+                             NewAccountCode := GLAcc."No.";
+                             NewLine := FALSE;
+                             OpenPayment := FALSE;
+                             PmtDiscount := FALSE;
+                           END;
+                         END;
+                          }
+
+    { 5157811;1;Group     ;
+                CaptionML=[DEU=Details;
+                           ENU=Details];
+                InstructionalTextML=[DEU=Folgende Werte führten zur Differenz:;
+                                     ENU=The following values lead to the difference:] }
+
+    { 5157803;2;Field     ;
+                CaptionML=[DEU=Kontoart;
+                           ENU=Account Type];
+                ApplicationArea=#All;
+                SourceExpr=GenJnlLine."Applied Account Type" }
+
+    { 5157812;2;Field     ;
+                CaptionML=[DEU=Kontonr.;
+                           ENU=Account No.];
+                ApplicationArea=#All;
+                SourceExpr=GenJnlLine."Applied Account No." }
+
+    { 5157813;2;Field     ;
+                CaptionML=[DEU=Belegnr.;
+                           ENU=Document No.];
+                ApplicationArea=#All;
+                SourceExpr=GenJnlLine."Document No." }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Zahlbetrag;
+                           ENU=Payment Amount];
+                ApplicationArea=#All;
+                SourceExpr=PmtAmount;
+                Editable=FALSE }
+
+    { 5157810;2;Field     ;
+                CaptionML=[DEU=Ausgleichsbetrag;
+                           ENU=Application Amount];
+                ApplicationArea=#All;
+                SourceExpr=ApplicationAmount;
+                Editable=FALSE }
+
+    { 5157804;2;Field     ;
+                CaptionML=[DEU=Differenz;
+                           ENU=Difference];
+                ApplicationArea=#All;
+                SourceExpr=PmtAmount + ApplicationAmount;
+                Editable=FALSE;
+                Style=AttentionAccent;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      OPplusSetup@5157812 : Record 5157802;
+      GenJnlLine@5157814 : Record 81;
+      GLAcc@5157810 : Record 15;
+      GLAcc2@5157818 : Record 15;
+      NewLine@5157803 : Boolean;
+      OpenPayment@5157804 : Boolean;
+      PmtDiscount@5157805 : Boolean;
+      NewAccount@5157806 : Boolean;
+      NewAccountCode@5157817 : Code[20];
+      PmtAmount@5157808 : Decimal;
+      ApplicationAmount@5157809 : Decimal;
+      NewPostingAction@5157811 : Integer;
+      OverPayment@5157813 : Boolean INDATASET;
+      TextNewLine@5157815 : Text[250] INDATASET;
+      NewLineText@5157816 : TextConst 'DEU=Neue Zeile auf %1 %2 bilden;ENU=Create new line on %1 %2';
+      NewLineErrorText@5157807 : TextConst 'DEU=Es muss ein Sachkonto angegeben werden, wenn "Neue Zeile auf Sachkonto bilden" ausgewählt wurde.;ENU=G/L Account must be specified when , if "Create new line for G/L Account" was selected.';
+      PmtDiscVisible@5157819 : Boolean;
+      PmtDiscEditable@5157802 : Boolean;
+
+    PROCEDURE SetValues@5157806(FirstAmount@5157803 : Decimal;BalanceAmount@5157804 : Decimal;GenJnlLineFirst@5157802 : Record 81);
+    BEGIN
+      PmtAmount := FirstAmount;
+      ApplicationAmount := BalanceAmount;
+      GenJnlLine := GenJnlLineFirst;
+      OPplusSetup.GET;
+      OverPayment := FALSE;
+      IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor THEN BEGIN
+        IF PmtAmount + ApplicationAmount > 0 THEN
+          OverPayment := TRUE;
+      END ELSE IF PmtAmount + ApplicationAmount < 0 THEN
+        OverPayment := TRUE;
+      TextNewLine := STRSUBSTNO(NewLineText,GenJnlLine."Applied Account Type",GenJnlLine."Applied Account No.");
+
+      IF GenJnlLine."Applied Account Type" IN
+         [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]
+      THEN
+        IF GLAcc2.GET(GenJnlLine."Applied Account No.") THEN;
+
+      CASE OPplusSetup."Def. Action if Bal. in Appl." OF
+        OPplusSetup."Def. Action if Bal. in Appl."::NewLine : NewLine := TRUE;
+        OPplusSetup."Def. Action if Bal. in Appl."::KeepPayment : OpenPayment := TRUE;
+        OPplusSetup."Def. Action if Bal. in Appl."::PmtDiscount :
+          IF GenJnlLine."Applied Account Type" <> GenJnlLine."Applied Account Type"::"G/L Account" THEN
+            PmtDiscount := TRUE
+          ELSE
+            PmtDiscount := FALSE;
+        OPplusSetup."Def. Action if Bal. in Appl."::NewAccount : NewAccount := TRUE;
+      END;
+      IF NOT OverPayment THEN
+        OpenPayment := FALSE;
+
+      IF PmtAmount + ApplicationAmount > 0 THEN
+        IF OPplusSetup."Def. Appl. Bal. Debit Acc." <> '' THEN
+          NewAccountCode := OPplusSetup."Def. Appl. Bal. Debit Acc.";
+      IF PmtAmount + ApplicationAmount < 0 THEN
+        IF OPplusSetup."Def. Appl. Bal. Credit Acc." <> '' THEN
+          NewAccountCode := OPplusSetup."Def. Appl. Bal. Credit Acc.";
+
+      IF GenJnlLine."Applied Account Type" IN
+         [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]
+      THEN BEGIN
+        IF PmtAmount + ApplicationAmount > 0 THEN
+          IF GLAcc2."Application Bal. Debit Acc." <> '' THEN
+            NewAccountCode := GLAcc2."Application Bal. Debit Acc.";
+        IF PmtAmount + ApplicationAmount < 0 THEN
+          IF GLAcc2."Application Bal. Credit Acc." <> '' THEN
+            NewAccountCode := GLAcc2."Application Bal. Credit Acc.";
+      END;
+    END;
+
+    PROCEDURE GetPostingAction@5157805() : Integer;
+    BEGIN
+      EXIT(NewPostingAction);
+    END;
+
+    PROCEDURE GetPostingAccount@5157802() : Code[20];
+    BEGIN
+      EXIT(NewAccountCode);
+    END;
+
+    LOCAL PROCEDURE YesOnPush@5157804();
+    BEGIN
+      IF (NewAccountCode = '') AND NewAccount THEN
+        ERROR(NewLineErrorText);
+      IF NewLine THEN
+        NewPostingAction := 1
+      ELSE IF OpenPayment THEN
+        NewPostingAction := 2
+      ELSE IF PmtDiscount THEN
+        NewPostingAction := 3
+      ELSE IF NewAccountCode <> '' THEN
+        NewPostingAction := 4
+      ELSE
+        NewPostingAction := 0;
+    END;
+
+    LOCAL PROCEDURE NoOnPush@5157803();
+    BEGIN
+      NewPostingAction := 0;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.07.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

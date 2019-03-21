@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH13.01,OPP10.00;
   }
   PROPERTIES
   {
@@ -53,6 +53,11 @@
                                  SalesVATAdvNotif@1140000 : Record 11011;
                                BEGIN
                                  SalesVATAdvNotif.SETRANGE("No.","No.");
+                                 // gbedv AFF -------------------------------------------------- BEGIN
+                                 IF Affiliation THEN
+                                   REPORT.RUNMODAL(REPORT::"Create XML-File VAT Adv.N.Aff.",TRUE,FALSE,SalesVATAdvNotif)
+                                 ELSE
+                                 // gbedv AFF -------------------------------------------------- END
                                  REPORT.RUNMODAL(REPORT::"Create XML-File VAT Adv.Notif.",TRUE,FALSE,SalesVATAdvNotif);
                                END;
                                 }
@@ -212,8 +217,33 @@
     VAR
       VATStmtName@1140000 : Record 257;
       ReportPrint@1140001 : Codeunit 228;
+      "+++OPplus+++"@5157805 : Integer;
+      OPplusTAXEnabled@5157804 : Boolean INDATASET;
+
+    PROCEDURE "++++OPplus++++"@5157802();
+    BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
+      // gbedv TAX ------------------------------------------------- END
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AFF  01.11.08   Affiliation VAT Statement
+                      - Item "XML Datei erstellen" changed
+      -----------------------------------------------------
+    }
     END.
   }
 }

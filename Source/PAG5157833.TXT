@@ -1,0 +1,832 @@
+﻿OBJECT Page 5157833 Accounting Rule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontierungsregel;
+               ENU=Accounting Rule];
+    InsertAllowed=No;
+    SourceTable=Table5157811;
+    DataCaptionExpr=Catchword + '  ' + "Catchword 2";
+    OnOpenPage=BEGIN
+                 SETRANGE("No.");
+                 AmountWithoutFeesEditable := "Fees from CSV-Port";
+                 BasisOfCalc3rdLineEditable := "Percent 3rd Line" <> 0;
+                 BasisOfCalc4thLineEditable := "Percent 4th Line" <> 0;
+                 FieldNoEditable := "Field No." <> 42;
+                 FieldVisible := TRUE;
+                 IF FieldNoEditable THEN
+                   FieldVisible := FALSE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157925 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157924 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erw. Kontierungsregeln;
+                                 ENU=Adv. Accounting Rules] }
+      { 5157923 ;2   ;Action    ;
+                      Name=AdvAccountingRules;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Erw. Kontierungsregeln;
+                                 ENU=Adv. Accounting Rules];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157996;
+                      RunPageView=SORTING(No.,Line No.)
+                                  ORDER(Ascending);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process }
+      { 5157944 ;2   ;Action    ;
+                      Name=SetupFieldValues;
+                      CaptionML=[DEU=Eigene Feldwerte einrichten;
+                                 ENU=Setup Own Field Values];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157966;
+                      RunPageView=SORTING(No.,Field No.);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Visible=FieldNoEditable;
+                      PromotedIsBig=Yes;
+                      Image=SelectField;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Zeile 1;
+                CaptionML=[DEU=Zeile 1;
+                           ENU=Line 1];
+                GroupType=Group }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Catchword;
+                Importance=Promoted }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Catchword 2";
+                Importance=Promoted }
+
+    { 5157943;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Import to Account Type" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Import to Account No." }
+
+    { 5157932;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Interface Code" }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Importance=Promoted }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                Importance=Promoted }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description";
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type";
+                Importance=Additional }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group";
+                Importance=Additional }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group";
+                Importance=Additional }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group";
+                Importance=Additional }
+
+    { 5157818;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 3 Code";
+                Importance=Additional }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 4 Code";
+                Importance=Additional }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 5 Code";
+                Importance=Additional }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 6 Code";
+                Importance=Additional }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 7 Code";
+                Importance=Additional }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 8 Code";
+                Importance=Additional }
+
+    { 5157933;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No. of Adv. Accounting Rules";
+                Importance=Additional }
+
+    { 5157845;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Alt. Bal. Account Type";
+                Importance=Additional }
+
+    { 5157936;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Alt. Bal. Account No.";
+                Importance=Additional }
+
+    { 5157824;1;Group     ;
+                Name=Zeile 2;
+                CaptionML=[DEU=Zeile 2;
+                           ENU=Line 2];
+                GroupType=Group }
+
+    { 5157843;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type 2nd Line" }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type 2nd Line";
+                Importance=Promoted }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No. 2nd Line";
+                Importance=Promoted }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description 2nd Line";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code 2nd Line" }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code 2nd Line" }
+
+    { 5157830;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type 2nd";
+                Importance=Additional }
+
+    { 5157831;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group 2nd";
+                Importance=Additional }
+
+    { 5157833;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group 2nd" }
+
+    { 5157832;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group 2nd";
+                Importance=Additional }
+
+    { 5157834;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group 2nd";
+                Importance=Additional }
+
+    { 5157835;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 3 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157836;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 4 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157837;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 5 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157838;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 6 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157839;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 7 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157840;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 8 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157850;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Suppress Zero Lines 2nd Line" }
+
+    { 5157913;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Delcredere 2nd Line" }
+
+    { 5157903;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reduce Amount 2nd Line" }
+
+    { 5157890;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount 2nd Line";
+                Importance=Promoted }
+
+    { 5157902;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Percent 2nd Line" }
+
+    { 5157916;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Abbreviations Charges 2nd Line" }
+
+    { 5157940;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Character to find Fee 2nd Line" }
+
+    { 5157935;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Calculate Fees from 2nd Line" }
+
+    { 5157945;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account Type 2nd";
+                Importance=Additional }
+
+    { 5157946;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account No. 2nd";
+                Importance=Additional }
+
+    { 5157955;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Date Formula 2nd Line";
+                Importance=Additional }
+
+    { 5157871;1;Group     ;
+                Name=Zeile 3;
+                CaptionML=[DEU=Zeile 3;
+                           ENU=Line 3];
+                GroupType=Group }
+
+    { 5157892;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type 3rd Line" }
+
+    { 5157870;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type 3rd Line";
+                Importance=Promoted }
+
+    { 5157869;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No. 3rd Line";
+                Importance=Promoted }
+
+    { 5157868;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description 3rd Line";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157867;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code 3rd Line" }
+
+    { 5157866;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code 3rd Line" }
+
+    { 5157865;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type 3rd";
+                Importance=Additional }
+
+    { 5157864;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group 3rd";
+                Importance=Additional }
+
+    { 5157862;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group 3rd" }
+
+    { 5157863;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group 3rd";
+                Importance=Additional }
+
+    { 5157861;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group 3rd";
+                Importance=Additional }
+
+    { 5157860;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 3 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157859;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 4 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157858;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 5 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157857;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 6 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157856;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 7 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157855;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 8 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157919;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Suppress Zero Lines 3rd Line" }
+
+    { 5157912;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Delcredere 3rd Line" }
+
+    { 5157905;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reduce Amount 3rd Line" }
+
+    { 5157899;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount 3rd Line";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             BasisOfCalc3rdLineEditable := "Percent 3rd Line" <> 0;
+                           END;
+                            }
+
+    { 5157904;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Percent 3rd Line";
+                OnValidate=BEGIN
+                             BasisOfCalc3rdLineEditable := "Percent 3rd Line" <> 0;
+                           END;
+                            }
+
+    { 5157906;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Basis of Calc. 3rd Line";
+                Editable=BasisOfCalc3rdLineEditable }
+
+    { 5157917;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Abbreviations Charges 3rd Line" }
+
+    { 5157941;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Character to find Fee 3rd Line" }
+
+    { 5157938;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Calculate Fees from 3rd Line" }
+
+    { 5157948;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account Type 3rd";
+                Importance=Additional }
+
+    { 5157947;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account No. 3rd";
+                Importance=Additional }
+
+    { 5157956;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Date Formula 3rd Line";
+                Importance=Additional }
+
+    { 5157888;1;Group     ;
+                Name=Zeile 4;
+                CaptionML=[DEU=Zeile 4;
+                           ENU=Line 4];
+                GroupType=Group }
+
+    { 5157894;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type 4th Line" }
+
+    { 5157887;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type 4th Line";
+                Importance=Promoted }
+
+    { 5157886;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No. 4th Line";
+                Importance=Promoted }
+
+    { 5157885;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description 4th Line";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157884;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code 4th Line" }
+
+    { 5157883;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code 4th Line" }
+
+    { 5157882;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type 4th";
+                Importance=Additional }
+
+    { 5157881;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group 4th";
+                Importance=Additional }
+
+    { 5157879;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group 4th" }
+
+    { 5157880;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group 4th";
+                Importance=Additional }
+
+    { 5157878;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group 4th";
+                Importance=Additional }
+
+    { 5157877;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 3 Code 4th Line";
+                Importance=Additional }
+
+    { 5157876;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 4 Code 4th Line";
+                Importance=Additional }
+
+    { 5157875;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 5 Code 4th Line";
+                Importance=Additional }
+
+    { 5157874;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 6 Code 4th Line";
+                Importance=Additional }
+
+    { 5157873;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 7 Code 4th Line";
+                Importance=Additional }
+
+    { 5157872;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 8 Code 4th Line";
+                Importance=Additional }
+
+    { 5157920;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Suppress Zero Lines 4th Line" }
+
+    { 5157914;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Delcredere 4th Line" }
+
+    { 5157908;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reduce Amount 4th Line" }
+
+    { 5157891;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount 4th Line";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             BasisOfCalc4thLineEditable := "Percent 4th Line" <> 0;
+                           END;
+                            }
+
+    { 5157907;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Percent 4th Line";
+                OnValidate=BEGIN
+                             BasisOfCalc4thLineEditable := "Percent 4th Line" <> 0;
+                           END;
+                            }
+
+    { 5157909;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Basis of Calc. 4th Line";
+                Editable=BasisOfCalc4thLineEditable }
+
+    { 5157918;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Abbreviations Charges 4th Line" }
+
+    { 5157942;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Character to find Fee 4th Line" }
+
+    { 5157939;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Calculate Fees from 4th Line" }
+
+    { 5157950;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account Type 4th";
+                Importance=Additional }
+
+    { 5157949;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account No. 4th";
+                Importance=Additional }
+
+    { 5157957;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Date Formula 4th Line";
+                Importance=Additional }
+
+    { 5157841;1;Group     ;
+                Name=Optionen;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options];
+                GroupType=Group }
+
+    { 5157842;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Disable Import" }
+
+    { 5157844;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Disable Application" }
+
+    { 5157846;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Check Only Account Type" }
+
+    { 5157847;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount Filter" }
+
+    { 5157922;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Max. Amount" }
+
+    { 5157889;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="BC Code Filter" }
+
+    { 5157937;2;Field     ;
+                CaptionML=[DEU=Feldnr. Filter;
+                           ENU=FieldNo Filter];
+                ApplicationArea=#All;
+                SourceExpr="Field No.";
+                Importance=Additional;
+                Visible=FieldNoEditable;
+                Enabled=FieldNoEditable;
+                Editable=FieldNoEditable }
+
+    { 5157854;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Factor }
+
+    { 5157848;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Analyze Amount" }
+
+    { 5157921;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No. Match needed" }
+
+    { 5157849;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Payback }
+
+    { 5157851;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Field Separator Reason Text" }
+
+    { 5157852;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Decimal Separator Charges" }
+
+    { 5157853;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mark as Finished" }
+
+    { 5157898;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Process as Discount in REMADV" }
+
+    { 5157895;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Fees from CSV-Port";
+                OnValidate=BEGIN
+                             IF NOT "Fees from CSV-Port" THEN BEGIN
+                               "Amount without Fees" := FALSE;
+                             END;
+                             AmountWithoutFeesEditable := "Fees from CSV-Port";
+                           END;
+                            }
+
+    { 5157896;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount without Fees";
+                Editable=AmountWithoutFeesEditable }
+
+    { 5157897;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Draw Sign of Fees" }
+
+    { 5157893;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Delcredere }
+
+    { 5157900;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="REMADV Debit" }
+
+    { 5157915;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Insert per Doc." }
+
+    { 5157926;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Text Extract 1" }
+
+    { 5157927;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Extract 1 from Position" }
+
+    { 5157928;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Extract 1 No. of Char." }
+
+    { 5157929;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Text Extract 2" }
+
+    { 5157930;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Extract 2 from Position" }
+
+    { 5157931;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Extract 2 No. of Char." }
+
+    { 5157934;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Keep Document No." }
+
+    { 5157951;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Copy to Add. Interface";
+                Importance=Additional;
+                Visible=Fieldvisible }
+
+    { 5157952;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Compressed Import";
+                Importance=Additional;
+                Visible=Fieldvisible }
+
+    { 5157953;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Import to Template";
+                Visible=Fieldvisible }
+
+    { 5157954;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Import to Batch";
+                Visible=Fieldvisible }
+
+    { 5157911; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157910;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157901;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPplusSetup@5157802 : Record 5157802;
+      AmountWithoutFeesEditable@5157803 : Boolean INDATASET;
+      BasisOfCalc3rdLineEditable@5157805 : Boolean INDATASET;
+      BasisOfCalc4thLineEditable@5157806 : Boolean INDATASET;
+      FieldNoEditable@5157807 : Boolean INDATASET;
+      FieldVisible@5157804 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.01.11   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,22 @@
                                                               ENU=County Name] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5157892;;Default Length Branch Code;Integer ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Länge Bankleitzahl;
+                                                              ENU=Default Length Branch Code];
+                                                   Description=PMT }
+    { 5157893;;Default Length Account No.;Integer ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Länge Kontonummer;
+                                                              ENU=Default Length Account No.];
+                                                   Description=PMT }
+    { 5157894;;ISO Bank Code       ;Code3         ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ISO Bank Code;
+                                                              ENU=ISO Bank Code];
+                                                   Description=PMT }
+    { 5157895;;Default Length IBAN ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Länge IBAN;
+                                                              ENU=Default Length IBAN];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -192,6 +208,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.02.13   OPplus Granule
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,11 @@
                    SETRANGE("Responsibility Center",UserMgt.GetPurchasesFilter);
                    FILTERGROUP(0);
                  END;
+
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 PmtEnabled := OPPLicenseInfo.IsPmt;
+                 // gbedv OPP ------------------------------------------------- END
+
                  IF ("No." <> '') AND ("Buy-from Vendor No." = '') THEN
                    DocumentIsPosted := (NOT GET("Document Type","No."));
 
@@ -138,6 +143,18 @@
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
                       Image=ViewComments }
+      { 5157805 ;2   ;Separator  }
+      { 5157802 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=BEGIN
+                                 // gbedv PMT -------------------------------------------------- BEGIN
+                                 PmtTools.GetSinglePmtFromPurchHeader(Rec);
+                                 // gbedv PMT -------------------------------------------------- END
+                               END;
+                                }
       { 9       ;1   ;ActionGroup;
                       CaptionML=[DEU=Belege;
                                  ENU=Documents];
@@ -1015,6 +1032,18 @@
     { 62  ;2   ;Group     ;
                 GroupType=Group }
 
+    { 5157803;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Bank Code";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
+    { 5157804;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
     { 32  ;3   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
@@ -1351,6 +1380,10 @@
       IsBuyFromCountyVisible@1020 : Boolean;
       IsPayToCountyVisible@1019 : Boolean;
       IsShipToCountyVisible@1017 : Boolean;
+      "+++OPplus+++"@5157803 : Integer;
+      PmtTools@5157802 : Codeunit 5157892;
+      OPPLicenseInfo@5157805 : Codeunit 5158000;
+      PmtEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@3();
     BEGIN
@@ -1465,6 +1498,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.10.12   OPplus Modules
+                      - New Menuitem
+      -----------------------------------------------------
+    }
     END.
   }
 }

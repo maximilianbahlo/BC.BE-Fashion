@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,14 @@
                                                    OptionString=[ ,G/L Account,Customer Ledger Entry,Line Fee] }
     { 5   ;   ;Entry No.           ;Integer       ;TableRelation="Cust. Ledger Entry";
                                                    OnLookup=BEGIN
+                                                              // gbedv EXT -------------------------------------------------- BEGIN
+                                                              IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
+                                                                EXIT;
+                                                              IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
+                                                                ExtReminderTools.VL_Lookup_IssuedRemLine(Rec);
+                                                                EXIT;
+                                                              END;
+                                                              // gbedv EXT -------------------------------------------------- END
                                                               IF Type <> Type::"Customer Ledger Entry" THEN
                                                                 EXIT;
                                                               IssuedReminderHeader.GET("Reminder No.");
@@ -54,6 +62,14 @@
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
     { 11  ;   ;Document No.        ;Code20        ;OnLookup=BEGIN
+                                                              // gbedv EXT -------------------------------------------------- BEGIN
+                                                              IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
+                                                                EXIT;
+                                                              IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
+                                                                ExtReminderTools.VL_Lookup_IssuedRemLine(Rec);
+                                                                EXIT;
+                                                              END;
+                                                              // gbedv EXT -------------------------------------------------- END
                                                               IF Type <> Type::"Customer Ledger Entry" THEN
                                                                 EXIT;
                                                               IssuedReminderHeader.GET("Reminder No.");
@@ -132,6 +148,14 @@
                                                               IF Type <> Type::"Line Fee" THEN
                                                                 EXIT;
                                                               IssuedReminderHeader.GET("Reminder No.");
+                                                              // gbedv EXT -------------------------------------------------- BEGIN
+                                                              IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
+                                                                EXIT;
+                                                              IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
+                                                                ExtReminderTools.VL_Lookup_IssuedRemLine(Rec);
+                                                                EXIT;
+                                                              END;
+                                                              // gbedv EXT -------------------------------------------------- END
                                                               CustLedgEntry.SETCURRENTKEY("Customer No.");
                                                               CustLedgEntry.SETRANGE("Customer No.",IssuedReminderHeader."Customer No.");
                                                               CustLedgEntry.SETRANGE("Document Type","Applies-To Document Type");
@@ -148,6 +172,29 @@
     { 101 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry];
                                                    Editable=No }
+    { 5157842;;Account No.         ;Code20        ;TableRelation=IF (Entry Type=CONST(Customer Ledger Entry)) Customer
+                                                                 ELSE IF (Entry Type=CONST(Vendor Ledger Entry)) Vendor;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.];
+                                                   Description=EXT }
+    { 5157843;;Our Account No.     ;Text20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Unsere Kontonr.;
+                                                              ENU=Our Account No.];
+                                                   Description=EXT }
+    { 5157844;;Entry Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=" ,Debitorenposten,Kreditorenposten";
+                                                                    ENU=" ,Customer Ledger Entry,Vendor Ledger Entry"];
+                                                   OptionString=[ ,Customer Ledger Entry,Vendor Ledger Entry];
+                                                   Description=EXT }
+    { 5157845;;Vendor Ledger Entry No.;Integer    ;TableRelation=IF (Entry Type=CONST(Vendor Ledger Entry)) "Vendor Ledger Entry";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kreditorenposten Lfd. Nr.;
+                                                              ENU=Vendor Ledger Entry No.];
+                                                   BlankZero=Yes;
+                                                   Description=EXT }
   }
   KEYS
   {
@@ -168,6 +215,8 @@
     VAR
       IssuedReminderHeader@1000 : Record 297;
       CustLedgEntry@1001 : Record 21;
+      "+++OPplus+++"@5157803 : Integer;
+      ExtReminderTools@5157802 : Codeunit 5157820;
 
     [External]
     PROCEDURE GetCurrencyCodeFromHeader@1() : Code[10];
@@ -184,6 +233,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  01.11.08   Extended Application (Extension)
+                      - New Field added
+                      - Table relations extended
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,1101 @@
+﻿OBJECT Codeunit 5157803 Ext. Gen. Jnl.-Apply
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,11;
+  }
+  PROPERTIES
+  {
+    TableNo=81;
+    OnRun=BEGIN
+            ExtendedApplication(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPplusSetup@5157805 : Record 5157802;
+      GLAcc@5157804 : Record 15;
+      GenJnlLine@5157803 : Record 81;
+      GLSetup@5157807 : Record 98;
+      Currency@5157808 : Record 4;
+      OPPDimTools@5157806 : Codeunit 5157812;
+      AccNo@5157810 : Code[20];
+      AccType@5157811 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset';
+      GLOpenEntries@5157802 : Boolean;
+      Text100@5157809 : TextConst 'DEU=%1 oder %2 muss Debitor, Kreditor oder OP führendes Sachkonto sein.;ENU=The %1 or %2 must be Customer or Vendor or %1 must be OE building G/L Account.';
+
+    LOCAL PROCEDURE GetCurrency@5157804();
+    BEGIN
+      WITH GenJnlLine DO BEGIN
+        IF "Currency Code" = '' THEN
+          Currency.InitRoundingPrecision
+        ELSE BEGIN
+          Currency.GET("Currency Code");
+          Currency.TESTFIELD("Amount Rounding Precision");
+        END;
+      END;
+    END;
+
+    PROCEDURE ExtendedApplication@5157802(VAR REC@5157818 : Record 81);
+    VAR
+      CustTemp@5157819 : TEMPORARY Record 5157999;
+      VendTemp@5157831 : TEMPORARY Record 5157999;
+      Cust@5157832 : Record 18;
+      Vend@5157833 : Record 23;
+      GLAccount@5157834 : Record 15;
+      GLTemp@5157835 : TEMPORARY Record 5157999;
+      GenJnlLine2@5157836 : Record 81;
+      GenJnlLineOriginal@5157837 : Record 81;
+      GenJnlLineNext@5157838 : Record 81;
+      OPplusGenJnlBatch@5157839 : Record 232;
+      AppLineDetails@5157840 : Record 5157804;
+      AppLineDetails2@5157841 : Record 5157804;
+      AppLine@5157842 : Record 5157803;
+      Association@5157802 : Record 5157814;
+      CVLink@5157827 : Record 5157815;
+      GLEntry@5157815 : Record 17;
+      CLEntry@5157816 : Record 21;
+      VLEntry@5157817 : Record 25;
+      PmtImportLine@5157828 : Record 5157809;
+      OPPAccountSetting@5157861 : Record 5157832;
+      ExtendedApply@5157843 : Page 5157807;
+      GenJnlManagement@5157844 : Codeunit 230;
+      ExchAccGLJnlLine@5157845 : Codeunit 366;
+      AdjGenJnlBalance@5157846 : Codeunit 407;
+      OPPLicInfo@5157810 : Codeunit 5158000;
+      ExitState@5157847 : Action;
+      CurrAmount@5157848 : Decimal;
+      TotalBalance@5157849 : Decimal;
+      RestAmount@5157850 : Decimal;
+      Balance@5157851 : Decimal;
+      TotalAmount@5157852 : Integer;
+      LineNo@5157853 : Integer;
+      LineNo2@5157854 : Integer;
+      Steps@5157855 : Integer;
+      More@5157856 : Integer;
+      ShowBalance@5157857 : Boolean;
+      ShowTotalBalance@5157858 : Boolean;
+      Account@5157859 : Boolean;
+      ValidAccount@5157860 : Boolean;
+      CurrAmountCurr@5157803 : Decimal;
+      DocNo@5157805 : Text[50];
+      CVDocNo@5157806 : Text[50];
+      Cust2@5157807 : Record 18;
+      Vend2@5157808 : Record 23;
+      AssocPosting@5157809 : Boolean;
+      CurrAmtLCY@5157814 : Decimal;
+      RestAmtLCY@5157813 : Decimal;
+      GainLossAmt@5157812 : Decimal;
+      AppAmt@5157820 : Decimal;
+      AppDisc@5157821 : Decimal;
+      PostingAction@5157822 : Integer;
+      PostingAccount@5157823 : Code[20];
+      PmtAccountNo@5157824 : Code[20];
+      DocTypeSign@5157825 : Code[1];
+      Orderer@5157826 : Code[50];
+      ExtendedApplyCE@5157829 : Page 5157999;
+      ExtendedApplyVE@5157811 : Page 5157964;
+      ExtendedApplyGLE@5157804 : Page 5157853;
+      IsExtended2@5157830 : Boolean;
+    BEGIN
+      GenJnlLine.COPY(REC);
+      GLSetup.GET;
+      OPplusSetup.GET;
+      AccNo := '';
+      GetCurrency;
+      IF GenJnlLine."Bal. Account Type" IN [GenJnlLine."Bal. Account Type"::Customer,GenJnlLine."Bal. Account Type"::Vendor] THEN BEGIN
+        Account := FALSE;
+        AccType := GenJnlLine."Bal. Account Type";
+        AccNo := GenJnlLine."Bal. Account No.";
+      END ELSE IF GenJnlLine."Account Type" IN [GenJnlLine."Account Type"::Customer,GenJnlLine."Account Type"::Vendor] THEN BEGIN
+        Account := TRUE;
+        AccType := GenJnlLine."Account Type";
+        AccNo := GenJnlLine."Account No.";
+      END;
+
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      GLOpenEntries := FALSE;
+      GLAcc.INIT;
+      IF AccNo = '' THEN BEGIN
+        IF GenJnlLine."Applied Account No." <> '' THEN
+          IF NOT GLAcc.GET(GenJnlLine."Applied Account No.") THEN
+            GLAcc.INIT;
+        GLOpenEntries := GLAcc."Build Open Entries";
+        Account := GenJnlLine."Applied by" <> GenJnlLine."Applied by"::"Bal. Account";
+        IF GLOpenEntries THEN BEGIN
+          AccNo := GLAcc."No.";
+        END;
+      END;
+      // gbedv GLOE ------------------------------------------------ END
+      ValidAccount := FALSE;
+      IF AccType IN [AccType::Customer,AccType::Vendor] THEN
+        ValidAccount := TRUE;
+
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      IF NOT ValidAccount THEN
+        ValidAccount := GLOpenEntries;
+      // gbedv GLOE ------------------------------------------------ END
+
+      IF NOT ValidAccount THEN
+        ERROR(Text100,GenJnlLine.FIELDCAPTION("Account Type"),GenJnlLine.FIELDCAPTION("Bal. Account Type"));
+
+      // Set Amount
+      IF Account THEN BEGIN
+        IF GenJnlLine."Applied Account Type" IN
+          [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]
+        THEN
+          CurrAmount := GenJnlLine."Amount (LCY)"
+        ELSE
+          CurrAmount := GenJnlLine.Amount;
+        // gbedv PMT CC -
+        IF (OPPLicInfo.IsOptionTransitGainLoss > 0) AND (GenJnlLine."Currency Code" <> '') THEN
+          CurrAmount := GenJnlLine.Amount;
+        // gbedv PMT CC +
+        CurrAmountCurr := GenJnlLine.Amount;
+      END ELSE BEGIN
+        IF GenJnlLine."Applied Account Type" IN
+          [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]
+        THEN
+          CurrAmount := - GenJnlLine."Amount (LCY)"
+        ELSE
+          CurrAmount := - GenJnlLine.Amount;
+        // gbedv PMT CC -
+        IF (OPPLicInfo.IsOptionTransitGainLoss > 0) AND (GenJnlLine."Currency Code" <> '') THEN
+          CurrAmount := - GenJnlLine.Amount;
+        // gbedv PMT CC +
+        CurrAmountCurr := - GenJnlLine.Amount;
+      END;
+
+      IF (CurrAmount = 0) AND (GenJnlLine."Pmt. Import Entry No." = 0) THEN BEGIN
+        GenJnlManagement.CalcBalance(GenJnlLine,REC,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
+        GenJnlLine.Amount := 0 - Balance;
+        GenJnlLine.MODIFY;
+        COMMIT;
+      END;
+
+      CLEAR(ExtendedApply);
+      CLEAR(PostingAction);
+      CLEAR(PostingAccount);
+      CLEAR(ExtendedApplyCE);
+      CLEAR(ExtendedApplyGLE);
+      CLEAR(ExtendedApplyVE);
+      IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer THEN BEGIN
+        IF NOT Cust.GET(AccNo) THEN
+          CLEAR(Cust);
+        IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Customer,AccNo) THEN
+          CLEAR(OPPAccountSetting);
+        IsExtended2 := OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::"Extended on Entries";
+        IF (Cust."Association No." <> '') AND NOT IsExtended2 THEN BEGIN
+          // check leading customer
+          IF Association.GET(Association.Type::Customer,Cust."Association No.") THEN
+            IF Association."Leading Account No." <> '' THEN BEGIN
+              IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Customer,Association."Leading Account No.") THEN
+                CLEAR(OPPAccountSetting);
+              IsExtended2 := OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::"Extended on Entries";
+            END;
+        END;
+      END;
+      IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor THEN BEGIN
+        IF NOT Vend.GET(AccNo) THEN
+          CLEAR(Vend);
+        IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,AccNo) THEN
+          CLEAR(OPPAccountSetting);
+        IsExtended2 := OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::"Extended on Entries";
+        IF (Vend."Association No." <> '') AND NOT IsExtended2 THEN BEGIN
+          // check leading vendor
+          IF Association.GET(Association.Type::Vendor,Vend."Association No.") THEN
+            IF Association."Leading Account No." <> '' THEN BEGIN
+              IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,Association."Leading Account No.") THEN
+                CLEAR(OPPAccountSetting);
+              IsExtended2 := OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::"Extended on Entries";
+            END;
+        END;
+      END;
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      IF GLOpenEntries THEN BEGIN
+        IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::"G/L Account",GLAcc."No.") THEN
+          CLEAR(OPPAccountSetting);
+        IsExtended2 := OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::"Extended on Entries";
+      END;
+      // gbedv GLOE ------------------------------------------------ END
+      IF IsExtended2 THEN BEGIN
+        // gbedv GLOE ------------------------------------------------ BEGIN
+        IF GLOpenEntries THEN BEGIN
+          ExtendedApplyGLE.SetLine(GenJnlLine,Account);
+          ExtendedApplyGLE.LOOKUPMODE(TRUE);
+          ExitState := ExtendedApplyGLE.RUNMODAL;
+          RestAmount := ExtendedApplyGLE.GetRest;
+          // gbedv PMT CC -
+          PostingAction := ExtendedApplyGLE.GetPostingAction;
+          PostingAccount := ExtendedApplyGLE.GetPostingAccount;
+          RestAmtLCY := ExtendedApplyGLE.GetRestLCY;
+          GainLossAmt := 0;
+          IF (GenJnlLine."Applied Account Type" IN
+            [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]) AND
+            (OPPLicInfo.IsOptionTransitGainLoss = OPplusSetup."Calc Gain/Loss on G/L Account"::Yes) AND
+            (GenJnlLine."Currency Code" <> '')
+          THEN
+            GainLossAmt := ExtendedApplyGLE.GetGainLoss(GenJnlLine);
+          // gbedv PMT CC +
+        END ELSE IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer THEN BEGIN
+        // gbedv GLOE ------------------------------------------------ END
+          ExtendedApplyCE.SetLine(GenJnlLine,Account);
+          ExtendedApplyCE.LOOKUPMODE(TRUE);
+          ExitState := ExtendedApplyCE.RUNMODAL;
+          RestAmount := ExtendedApplyCE.GetRest;
+          // gbedv PMT CC -
+          PostingAction := ExtendedApplyCE.GetPostingAction;
+          PostingAccount := ExtendedApplyCE.GetPostingAccount;
+          RestAmtLCY := ExtendedApplyCE.GetRestLCY;
+          // gbedv PMT CC +
+        END ELSE IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor THEN BEGIN
+        // gbedv GLOE ------------------------------------------------ END
+          ExtendedApplyVE.SetLine(GenJnlLine,Account);
+          ExtendedApplyVE.LOOKUPMODE(TRUE);
+          ExitState := ExtendedApplyVE.RUNMODAL;
+          RestAmount := ExtendedApplyVE.GetRest;
+          // gbedv PMT CC -
+          PostingAction := ExtendedApplyVE.GetPostingAction;
+          PostingAccount := ExtendedApplyVE.GetPostingAccount;
+          RestAmtLCY := ExtendedApplyVE.GetRestLCY;
+          // gbedv PMT CC +
+        END;
+      END ELSE BEGIN
+        ExtendedApply.SetLine(GenJnlLine,Account);
+        ExtendedApply.LOOKUPMODE(TRUE);
+        ExitState := ExtendedApply.RUNMODAL;
+        RestAmount := ExtendedApply.GetRest;
+        PostingAction := ExtendedApply.GetPostingAction;
+        PostingAccount := ExtendedApply.GetPostingAccount;
+        // gbedv PMT CC -
+        RestAmtLCY := ExtendedApply.GetRestLCY;
+        GainLossAmt := 0;
+        IF (GenJnlLine."Applied Account Type" IN
+          [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]) AND
+          (OPPLicInfo.IsOptionTransitGainLoss = OPplusSetup."Calc Gain/Loss on G/L Account"::Yes) AND
+          (GenJnlLine."Currency Code" <> '')
+        THEN
+          GainLossAmt := ExtendedApply.GetGainLoss;
+        // gbedv PMT CC +
+      END;
+      CLEAR(ExtendedApplyCE);
+      CLEAR(ExtendedApplyVE);
+      CLEAR(ExtendedApplyGLE);
+
+      CLEAR(ExtendedApply);
+
+      // delete entry in application (temporary)
+      AppLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","Line No.");
+      AppLine.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      AppLine.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      AppLine.SETRANGE("Journal Line No.",GenJnlLine."Line No.");
+      IF NOT AppLine.ISEMPTY THEN
+        AppLine.DELETEALL;
+
+      IF ((ExitState = ACTION::OK) OR (ExitState = ACTION::LookupOK)) OR
+         ((ExitState <> ACTION::Cancel) AND OPplusSetup."ESC equals OK in Ext. Apply")
+      THEN BEGIN
+        // if necessary: delete rem. amount
+        // gbedv PMT CC -
+        IF (GenJnlLine.Amount = 0) OR (OPplusGenJnlBatch."Suppress Balance Posting") THEN BEGIN
+          RestAmount := 0;
+          RestAmtLCY := 0;
+        END;
+        // gbedv PMT CC +
+
+        // gbedv PMT CC -
+        IF NOT Account THEN BEGIN
+          RestAmount := -RestAmount;
+          RestAmtLCY := -RestAmtLCY;
+        END;
+        // gbedv PMT CC +
+        // Keep restamount in payment
+        IF PostingAction = 2 THEN BEGIN
+          RestAmount := 0;
+          RestAmtLCY := 0;
+        END;
+
+        // if necessary: delete application
+        GenJnlLine."Applies-to Doc. Type" := 0;
+        GenJnlLine."Applies-to Doc. No." := '';
+        GenJnlLine."Posting Payment Discount Amt." := 0;
+        GenJnlLine."Posting Payment Discount %" := 0;
+        GenJnlLine."ID Applied-Entry" := 0;
+        GenJnlLine."Applies-to ID" := '';
+        GenJnlLine."Application Status" := GenJnlLine."Application Status"::Accounted;
+        GenJnlLine."Imported Currency Code" := GenJnlLine."Currency Code";
+        GenJnlLineOriginal := GenJnlLine;
+
+        GenJnlLine.CALCFIELDS("Allocated Application Amount");
+        CurrAmount := GenJnlLine."Allocated Application Amount";
+        // gbedv PMT CC -
+        GenJnlLine.CALCFIELDS("Allocated Appln. Amount (LCY)");
+        CurrAmtLCY := GenJnlLine."Allocated Appln. Amount (LCY)";
+        // gbedv PMT CC -
+
+        IF (GenJnlLine."Applied Account Type" IN
+          [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]) AND
+            (GenJnlLine."Currency Code" <> '')
+           AND (OPPLicInfo.IsOptionTransitGainLoss = 0) // PMT CC
+        THEN
+          CurrAmount := ROUND(CurrAmount * GenJnlLine."Currency Factor");
+        IF PostingAction = 2 THEN BEGIN
+          // Keep restamount in payment
+          IF Account THEN BEGIN
+            CurrAmount := GenJnlLine.Amount;
+            CurrAmtLCY := GenJnlLine."Amount (LCY)";
+          END ELSE BEGIN
+            CurrAmount := -GenJnlLine.Amount;
+            CurrAmtLCY := -GenJnlLine."Amount (LCY)";
+          END;
+        END;
+        // update amount
+        IF Account THEN
+          GenJnlLine.VALIDATE(Amount,CurrAmount)
+        ELSE
+          GenJnlLine.VALIDATE(Amount,-CurrAmount);
+        IF (GenJnlLine."Currency Code" <> '') AND (GenJnlLine.Amount <> 0) THEN BEGIN
+          // Don't Validate if RestAmount = 0 AND Option = 0 and Cust/Vend application
+          IF NOT ((RestAmount = 0) AND
+                  (OPPLicInfo.IsOptionRateFCYFCY = 0) AND
+                  (GenJnlLine."Applied Account Type" IN
+                   [GenJnlLine."Applied Account Type"::Customer,GenJnlLine."Applied Account Type"::Vendor]))
+          THEN
+            IF Account THEN BEGIN
+              IF (CurrAmtLCY <> GenJnlLine."Amount (LCY)") THEN
+                GenJnlLine.VALIDATE("Amount (LCY)",CurrAmtLCY);
+            END ELSE BEGIN
+              IF (-CurrAmtLCY <> GenJnlLine."Amount (LCY)") THEN
+                GenJnlLine.VALIDATE("Amount (LCY)",-CurrAmtLCY);
+            END;
+        END;
+        IF (GenJnlLine."Applied Account Type" IN
+          [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]) AND
+            (GenJnlLine."Currency Code" <> '')
+        THEN
+          IF RestAmount <> 0 THEN
+            RestAmount := CurrAmountCurr - GenJnlLine.Amount;
+
+        // of original is entered without amount, fill amount
+        IF (GenJnlLineOriginal.Amount = 0) AND (GenJnlLine.Amount <> 0) THEN
+          GenJnlLineOriginal := GenJnlLine;
+
+        // post application lines
+        OPplusGenJnlBatch.GET(GenJnlLine."Journal Template Name",GenJnlLine."Journal Batch Name");
+
+        AppLineDetails.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Line No.","ID Applied-Entry");
+        AppLineDetails.SETRANGE ("Journal Template Name",GenJnlLine."Journal Template Name");
+        AppLineDetails.SETRANGE ("Journal Batch Name",GenJnlLine."Journal Batch Name");
+        AppLineDetails.SETRANGE ("Line No.",GenJnlLine."Line No.");
+
+        // TotalAmount := ApplineDetails.COUNT;
+        // SQL Optimization: only the information, if no, one or more entries in AppLineDetails are found, is needed
+        IF AppLineDetails.FINDFIRST THEN BEGIN
+          TotalAmount := 1;
+          IF AppLineDetails.NEXT(1) > 0 THEN
+            TotalAmount := 2;
+        END ELSE
+          TotalAmount := 0;
+
+        More := 0;
+        // PMT CC
+        IF GainLossAmt <> 0 THEN BEGIN
+          IF AppLineDetails.FINDSET(TRUE) THEN
+            REPEAT
+              AppLineDetails."Amount (LCY)" := -AppLineDetails."Remaining Amount (LCY)";
+              AppLineDetails.MODIFY;
+            UNTIL AppLineDetails.NEXT = 0;
+        END;
+        // PMT CC
+
+        AssocPosting := FALSE;
+        IF GenJnlLineOriginal."Applied Account Type" = GenJnlLineOriginal."Account Type"::Customer THEN BEGIN
+          Cust2.GET(GenJnlLineOriginal."Applied Account No.");
+          IF Cust2."Association No." <> '' THEN BEGIN
+            Association.GET(Association.Type::Customer,Cust2."Association No.");
+            IF Association."Pmt. Account No." <> '' THEN
+              AssocPosting := TRUE;
+          END;
+        END ELSE IF GenJnlLineOriginal."Applied Account Type" = GenJnlLineOriginal."Account Type"::Vendor THEN BEGIN
+          Vend2.GET(GenJnlLineOriginal."Applied Account No.");
+          IF Vend2."Association No." <> '' THEN BEGIN
+            Association.GET(Association.Type::Vendor,Vend2."Association No.");
+            IF Association."Pmt. Account No." <> '' THEN
+              AssocPosting := TRUE;
+          END;
+        END;
+
+        // IF more than one entry is applied,
+        // then the payment is posted to the account.
+        // Then all applied entries will be postet as Entry-Application.
+        // This is done in codeunit 12 - Function Post Extended Application.
+        // If not: Use Amount, Applies-To Document No., etc
+
+        // If no Amount is be assigned, no Balance-line will be created. If necessary: save deleted
+        IF TotalAmount = 0 THEN BEGIN
+          RestAmount := 0;
+          GenJnlLine := GenJnlLineOriginal;
+          GenJnlLine."Applies-to Doc. No." := '';
+          GenJnlLine."Posting Payment Discount Amt." := 0;
+          GenJnlLine."Posting Payment Discount %" := 0;
+          GenJnlLine."ID Applied-Entry" := 0;
+          GenJnlLine."Applies-to ID" := '';
+          GenJnlLine."Application Status" := GenJnlLine."Application Status"::Accounted;
+          GenJnlLine.MODIFY;
+        END ELSE IF TotalAmount = 1 THEN BEGIN
+          AppLineDetails.FINDFIRST;
+          More := 1;
+          GenJnlLine."Applies-to Doc. Type" := AppLineDetails."Applies-to Doc. Type";
+          GenJnlLine."Applies-to Doc. No." := AppLineDetails."Applies-to Doc. No.";
+          GenJnlLine."ID Applied-Entry" := AppLineDetails."ID Applied-Entry";
+          GenJnlLine."Applies-to ID" := '';
+          GenJnlLine."Application Status" := GenJnlLine."Application Status"::Finished;
+          // gbedv PMT CC -
+          GenJnlLine."Original Currency Factor" := AppLineDetails."Original Currency Factor";
+          // gbedv PMT CC +
+          IF GenJnlLine."Applied Account Type" IN [
+             GenJnlLine."Applied Account Type"::Customer,GenJnlLine."Applied Account Type"::Vendor]
+          THEN
+            IF GenJnlLine."Applied Account Type" = GenJnlLine."Account Type" THEN BEGIN
+              GenJnlLine."Account Type" := AppLineDetails."Account Type";
+              IF (GenJnlLine."Account No." <> AppLineDetails."Account No.") OR
+                 (GenJnlLine."Applied Account Type" <> AppLineDetails."Account Type")
+              THEN
+                GenJnlLine.VALIDATE("Account No.",AppLineDetails."Account No.");
+              GenJnlLine."Posting Payment Discount Amt." := AppLineDetails."Posting Payment Discount";
+              IF PostingAction <> 2 THEN
+                GenJnlLine.VALIDATE(Amount,AppLineDetails.Amount);
+            END ELSE BEGIN
+              GenJnlLine."Bal. Account Type" := AppLineDetails."Account Type";
+              IF (GenJnlLine."Bal. Account No." <> AppLineDetails."Account No.") OR
+                 (GenJnlLine."Applied Account Type" <> AppLineDetails."Account Type")
+              THEN
+                GenJnlLine.VALIDATE("Bal. Account No.",AppLineDetails."Account No.");
+              GenJnlLine."Posting Payment Discount Amt." := -AppLineDetails."Posting Payment Discount";
+              IF PostingAction <> 2 THEN
+               GenJnlLine.VALIDATE(Amount,-AppLineDetails.Amount);
+            END;
+          GenJnlLine.Description := GenJnlLineOriginal.Description;
+          DocNo := GenJnlLine."External Document No.";
+          AppAmt := AppLineDetails.Amount;
+          AppDisc := AppLineDetails."Posting Payment Discount";
+          IF AppLineDetails."Account Type" = AppLineDetails."Account Type"::Customer THEN BEGIN
+            AppAmt := -AppLineDetails.Amount;
+            AppDisc := -AppLineDetails."Posting Payment Discount";
+          END;
+          IF DocNo = '' THEN
+            DocNo := GenJnlLine."Applies-to Doc. No.";
+          CVDocNo := GenJnlLine."External Document No.";
+          DocTypeSign := COPYSTR(UPPERCASE(FORMAT(GenJnlLine."Applies-to Doc. Type")),1,1);
+          IF GenJnlLine."Pmt. Import Entry No." > 0 THEN
+            IF NOT PmtImportLine.GET(GenJnlLine."Pmt. Import Entry No.") THEN
+              PmtImportLine.INIT;
+          Orderer := COPYSTR(DELCHR(DELCHR(PmtImportLine.Orderer,'<>') + ' ' + PmtImportLine."Orderer 2",'<>'),1,50);
+          IF Orderer = '' THEN
+            Orderer := AppLineDetails."Account Name";
+          IF (CVDocNo = '') OR (GenJnlLine."Account Type" <> GenJnlLine."Account Type"::Vendor) THEN
+            CVDocNo := GenJnlLine."Applies-to Doc. No.";
+          IF AppLineDetails."Payment Text" <> '' THEN
+            GenJnlLine.Description := AppLineDetails."Payment Text"
+          ELSE IF OPplusSetup."Use Appl. Texts in Single App." THEN BEGIN
+            IF GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment THEN BEGIN
+              IF OPplusSetup."Text Pmt. Application Posting" <> '' THEN
+                GenJnlLine.Description :=
+                  COPYSTR(
+                    STRSUBSTNO(
+                      OPplusSetup."Text Pmt. Application Posting",
+                      AppLineDetails."Applies-to Doc. No.", // %1
+                      FORMAT(AppAmt,0,'<Sign><Integer Thousand><Decimals,3>'), // %2
+                      FORMAT(AppDisc,0,'<Sign><Integer Thousand><Decimals,3>'), // %3
+                      AppLineDetails."Pmt. Discount %", // %4
+                      AppLineDetails."Account No.", // %5
+                      AppLineDetails."Account Name", // %6
+                      AppLineDetails."External Document No.", // %7
+                      DocNo, // %8
+                      CVDocNo, // %9
+                      DocTypeSign, // %10
+                      Orderer), // %11
+                    1,MAXSTRLEN(GenJnlLine.Description));
+            END ELSE BEGIN
+              IF OPplusSetup."Text Application Posting" <> '' THEN
+                GenJnlLine.Description :=
+                  COPYSTR(
+                    STRSUBSTNO(
+                      OPplusSetup."Text Application Posting",
+                      AppLineDetails."Applies-to Doc. No.", // %1
+                      FORMAT(AppAmt,0,'<Sign><Integer Thousand><Decimals,3>'), // %2
+                      FORMAT(AppDisc,0,'<Sign><Integer Thousand><Decimals,3>'), // %3
+                      AppLineDetails."Pmt. Discount %", // %4
+                      AppLineDetails."Account No.", // %5
+                      AppLineDetails."Account Name", // %6
+                      AppLineDetails."External Document No.", // %7
+                      DocNo, // %8
+                      CVDocNo, // %9
+                      DocTypeSign, // %10
+                      Orderer), // %11
+                    1,MAXSTRLEN(GenJnlLine.Description));
+            END;
+          END;
+          GenJnlLine."Posting Payment Discount %" := AppLineDetails."Pmt. Discount %";
+          AppLineDetails.DELETEALL;
+          GenJnlLine.MODIFY(TRUE);
+
+          IF OPPDimTools.CheckIfDimFromAppliedEntry(GenJnlLine) AND
+             (GenJnlLine."ID Applied-Entry" <> 0) AND
+             (GenJnlLine."Document Type" IN [GenJnlLine."Document Type"::Payment,GenJnlLine."Document Type"::Refund])
+          THEN BEGIN
+            IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer THEN BEGIN
+              CLEntry.GET(GenJnlLine."ID Applied-Entry");
+              GenJnlLine."Dimension Set ID" := CLEntry."Dimension Set ID";
+              GenJnlLine."Shortcut Dimension 1 Code" := CLEntry."Global Dimension 1 Code";
+              GenJnlLine."Shortcut Dimension 2 Code" := CLEntry."Global Dimension 2 Code";
+            END ELSE IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor THEN BEGIN
+              VLEntry.GET(GenJnlLine."ID Applied-Entry");
+              GenJnlLine."Dimension Set ID" := VLEntry."Dimension Set ID";
+              GenJnlLine."Shortcut Dimension 1 Code" := VLEntry."Global Dimension 1 Code";
+              GenJnlLine."Shortcut Dimension 2 Code" := VLEntry."Global Dimension 2 Code";
+            END ELSE IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::"G/L Account" THEN BEGIN
+              GLEntry.GET(GenJnlLine."ID Applied-Entry");
+              GenJnlLine."Dimension Set ID" := GLEntry."Dimension Set ID";
+              GenJnlLine."Shortcut Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+              GenJnlLine."Shortcut Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+            END;
+          END;
+          GenJnlLine.MODIFY(TRUE);
+
+        END ELSE IF (TotalAmount > 1) OR (AssocPosting) THEN BEGIN
+          GenJnlLine."Applies-to ID" := OPplusSetup.GetExtendedText();
+          GenJnlLine."Application Status" := GenJnlLine."Application Status"::Finished;
+
+          // if necessary: Create Totals for Association payments
+          IF AppLineDetails.FINDSET(FALSE) THEN REPEAT
+            IF AppLineDetails."Account Type" = AppLineDetails."Account Type"::Customer THEN BEGIN
+              IF NOT CustTemp.GET(AppLineDetails."Account No.") THEN BEGIN
+                CustTemp.INIT;
+                More := More + 1;
+                CustTemp."No." := AppLineDetails."Account No.";
+                  Cust.GET(CustTemp."No.");
+                  CustTemp.Text1 := Cust.Name;
+                CustTemp.INSERT;
+              END;
+              CustTemp.Dec1 := CustTemp.Dec1 + AppLineDetails.Amount;
+              CustTemp.MODIFY;
+            END ELSE IF AppLineDetails."Account Type" = AppLineDetails."Account Type"::Vendor THEN BEGIN
+              IF NOT VendTemp.GET(AppLineDetails."Account No.") THEN BEGIN
+                VendTemp.INIT;
+                More := More + 1;
+                VendTemp."No." := AppLineDetails."Account No.";
+                Vend.GET(VendTemp."No.");
+                VendTemp.Text1 := Vend.Name;
+                VendTemp.INSERT;
+              END;
+              VendTemp.Dec1 := VendTemp.Dec1 + AppLineDetails.Amount;
+              VendTemp.MODIFY;
+            END ELSE IF AppLineDetails."Account Type" = AppLineDetails."Account Type"::"G/L Account" THEN BEGIN
+              IF NOT GLTemp.GET(AppLineDetails."Account No.") THEN BEGIN
+                GLTemp.INIT;
+                More := More + 1;
+                GLTemp."No." := AppLineDetails."Account No.";
+                GLAccount.GET(GLTemp."No.");
+                GLTemp.Text1 := GLAccount.Name;
+                GLTemp.INSERT;
+              END;
+              GLTemp.Dec1 := GLTemp.Dec1 + AppLineDetails.Amount;
+              GLTemp.MODIFY;
+            END;
+          UNTIL AppLineDetails.NEXT(1) = 0;
+
+          // gbedv EXT -------------------------------------------------- BEGIN
+          // if necessary: Insert Association Total
+          IF AssocPosting OR
+            (((GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer) AND (VendTemp.COUNT > 0)) OR
+             ((GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor) AND (CustTemp.COUNT > 0)))
+          THEN BEGIN
+            PmtAccountNo := '';
+            IF AssocPosting THEN BEGIN
+              Association.SETCURRENTKEY(Type,"Leading Account No.");
+              Association.SETRANGE(Type,GenJnlLine."Applied Account Type");
+              Association.SETRANGE("Leading Account No.",GenJnlLine."Applied Account No.");
+              IF Association.FINDFIRST THEN
+                PmtAccountNo := Association."Pmt. Account No.";
+            END;
+            IF PmtAccountNo = '' THEN BEGIN
+              IF (GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer) THEN BEGIN
+                CVLink.SETRANGE("Customer No.",GenJnlLine."Applied Account No.");
+                IF CVLink.FINDSET THEN
+                  REPEAT
+                    VendTemp.SETRANGE("No.",CVLink."Vendor No.");
+                    IF VendTemp.FINDFIRST THEN
+                      PmtAccountNo := CVLink."Pmt. Account No.";
+                  UNTIL (CVLink.NEXT = 0) OR (PmtAccountNo <> '');
+              END ELSE BEGIN
+                CVLink.SETRANGE("Vendor No.",GenJnlLine."Applied Account No.");
+                IF CVLink.FINDSET THEN
+                  REPEAT
+                    CustTemp.SETRANGE("No.",CVLink."Customer No.");
+                    IF CustTemp.FINDFIRST THEN
+                      PmtAccountNo := CVLink."Pmt. Account No.";
+                  UNTIL (CVLink.NEXT = 0) OR (PmtAccountNo <> '');
+              END;
+              CustTemp.RESET;
+              VendTemp.RESET;
+            END;
+            IF PmtAccountNo <> '' THEN BEGIN
+              GenJnlLine2 := GenJnlLineOriginal;
+              GenJnlLine2."Line No." := GenJnlLine."Line No." - 3;
+              GenJnlLine2.VALIDATE("Account No.");
+              GenJnlLine2.VALIDATE("Bal. Account No.");
+              GenJnlLine2."Applies-to ID" := GenJnlLine."Document No.";
+              GenJnlLine2.INSERT(TRUE);
+              GenJnlLine2."Line No." := GenJnlLine."Line No." - 2;
+              GenJnlLine2.VALIDATE(Amount,-GenJnlLineOriginal.Amount);
+              GenJnlLine2."Applies-to ID" := GenJnlLine."Document No.";
+              IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN BEGIN
+                GenJnlLine2."Bal. Account Type" := GenJnlLine2."Bal. Account Type"::"G/L Account";
+                GenJnlLine2."Bal. Account No." := PmtAccountNo;
+                GenJnlLine."Bal. Account Type" := GenJnlLine."Bal. Account Type"::"G/L Account";
+                GenJnlLine."Bal. Account No." := PmtAccountNo;
+                GenJnlLineOriginal."Bal. Account Type" := GenJnlLineOriginal."Bal. Account Type"::"G/L Account";
+                GenJnlLineOriginal."Bal. Account No." := PmtAccountNo;
+              END ELSE BEGIN
+                GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::"G/L Account";
+                GenJnlLine2."Account No." := PmtAccountNo;
+                GenJnlLine."Account Type" := GenJnlLine."Account Type"::"G/L Account";
+                GenJnlLine."Account No." := PmtAccountNo;
+                GenJnlLineOriginal."Bal. Account Type" := GenJnlLineOriginal."Bal. Account Type"::"G/L Account";
+                GenJnlLineOriginal."Bal. Account No." := PmtAccountNo;
+              END;
+              GenJnlLine2.VALIDATE("Account No.");
+              GenJnlLine2.VALIDATE("Bal. Account No.");
+              GenJnlLine2.Description := GenJnlLine.Description;
+              GenJnlLine2.INSERT(TRUE);
+            END;
+          END;
+          // gbedv EXT -------------------------------------------------- END
+
+          // If necessary: New Accounting for acutal line
+          IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer THEN
+            IF NOT CustTemp.GET(GenJnlLine."Applied Account No.") THEN BEGIN
+              IF CustTemp.FINDFIRST THEN BEGIN
+                GenJnlLine."Applied Account No." := CustTemp."No.";
+                IF GenJnlLine."Applied Account Type" = GenJnlLine."Account Type" THEN
+                  GenJnlLine.VALIDATE("Account No.",CustTemp."No.")
+                ELSE
+                  GenJnlLine.VALIDATE("Bal. Account No.",CustTemp."No.");
+              END ELSE BEGIN
+                IF VendTemp.FINDFIRST THEN BEGIN
+                  GenJnlLine."Applied Account Type" := GenJnlLine."Applied Account Type"::Vendor;
+                  GenJnlLine."Applied Account No." := VendTemp."No.";
+                  IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::Customer THEN BEGIN
+                    GenJnlLine."Account Type" := GenJnlLine."Account Type"::Vendor;
+                    GenJnlLine.VALIDATE("Account No.",VendTemp."No.");
+                  END ELSE BEGIN
+                    GenJnlLine."Bal. Account Type" := GenJnlLine."Bal. Account Type"::Vendor;
+                    GenJnlLine.VALIDATE("Bal. Account No.",VendTemp."No.");
+                  END;
+                END;
+              END;
+            END;
+          IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor THEN
+            IF NOT VendTemp.GET(GenJnlLine."Applied Account No.") THEN BEGIN
+              IF VendTemp.FINDFIRST THEN BEGIN
+                GenJnlLine."Applied Account No." := VendTemp."No.";
+                IF GenJnlLine."Applied Account Type" = GenJnlLine."Account Type" THEN
+                  GenJnlLine.VALIDATE("Account No.",VendTemp."No.")
+                ELSE
+                  GenJnlLine.VALIDATE("Bal. Account No.",VendTemp."No.");
+              END ELSE BEGIN
+                IF CustTemp.FINDFIRST THEN BEGIN
+                  GenJnlLine."Applied Account Type" := GenJnlLine."Applied Account Type"::Customer;
+                  GenJnlLine."Applied Account No." := CustTemp."No.";
+                  IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::Vendor THEN BEGIN
+                    GenJnlLine."Account Type" := GenJnlLine."Account Type"::Customer;
+                    GenJnlLine.VALIDATE("Account No.",CustTemp."No.");
+                  END ELSE BEGIN
+                    GenJnlLine."Bal. Account Type" := GenJnlLine."Bal. Account Type"::Customer;
+                    GenJnlLine.VALIDATE("Bal. Account No.",CustTemp."No.");
+                  END;
+                END;
+              END;
+            END;
+          IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::"G/L Account" THEN
+            IF NOT GLTemp.GET(GenJnlLine."Applied Account No.") THEN BEGIN
+              GLTemp.FINDFIRST;
+              GenJnlLine."Applied Account No." := GLTemp."No.";
+              IF GenJnlLine."Applied Account Type" = GenJnlLine."Account Type" THEN
+                GenJnlLine.VALIDATE("Account No.",GLTemp."No.")
+              ELSE
+                GenJnlLine.VALIDATE("Bal. Account No.",GLTemp."No.");
+            END;
+          GenJnlLine.MODIFY(TRUE);
+        END;
+        // if necessary: Crate new line with difference between amount and balance
+        IF (RestAmount <> 0) OR (GainLossAmt <> 0) THEN
+          More := More + 1;
+
+        // if necessary: Set increment
+        LineNo := GenJnlLine."Line No.";
+        IF More > 1 THEN BEGIN
+          GenJnlLineNext.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Line No.");
+          GenJnlLineNext.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+          GenJnlLineNext.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+          GenJnlLineNext := GenJnlLine;
+          Steps := 10000;
+          IF GenJnlLineNext.NEXT (1) > 0 THEN BEGIN
+            LineNo2 := GenJnlLineNext."Line No.";
+            Steps := ROUND((LineNo2 - LineNo) / (More + 2), 10,'<');
+          END ELSE
+            LineNo2 := GenJnlLineNext."Line No." + 10000;
+        END;
+
+        // if necessary: Split posting
+        IF (More > 1) AND (GenJnlLine."Account No." <> '') AND (GenJnlLine."Bal. Account No." <> '') AND
+           OPplusSetup."Split Posting with Ext. Appl."
+        THEN BEGIN
+          IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN BEGIN
+            GenJnlLine2 := GenJnlLineOriginal;
+            ExchAccGLJnlLine.RUN(GenJnlLine2);
+          END ELSE BEGIN
+            ExchAccGLJnlLine.RUN(GenJnlLine);
+            ExchAccGLJnlLine.RUN(GenJnlLineOriginal);
+            GenJnlLine2 := GenJnlLineOriginal;
+            ExchAccGLJnlLine.RUN(GenJnlLine2);
+          END;
+          GenJnlLine2."Applied Account Type" := 0;
+          GenJnlLine2."Applied Account No." := '';
+          GenJnlLine2."ID Applied-Entry" := 0;
+          GenJnlLine2."Applies-to ID" := '';
+          GenJnlLine2."Applies-to Doc. No." := '';
+          GenJnlLine2."Posting Payment Discount Amt." := 0;
+          GenJnlLine."Posting Payment Discount %" := 0;
+          GenJnlLine2."Line No." := GenJnlLine2."Line No." - 1;
+          GenJnlLine2."Bal. Account Type" := 0;
+          GenJnlLine2.VALIDATE("Bal. Account No.",'');
+          GenJnlLine2.INSERT(TRUE);
+          GenJnlLine2."Application Status" := GenJnlLine2."Application Status"::Finished;
+          GenJnlLine2.MODIFY;
+
+          GenJnlLine."Bal. Account Type" := 0;
+          GenJnlLine.VALIDATE("Bal. Account No.",'');
+          GenJnlLine.MODIFY(TRUE);
+          GenJnlLine."Application Status" := GenJnlLine."Application Status"::Finished;
+          GenJnlLine.MODIFY;
+        END;
+
+        // if necessary: insert association totals
+        IF (CustTemp.COUNT + VendTemp.COUNT + GLTemp.COUNT) > 1 THEN BEGIN
+
+          // modify original line
+          IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer THEN BEGIN
+            CustTemp.GET(GenJnlLine."Applied Account No.");
+            IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN
+              GenJnlLine.VALIDATE(Amount,CustTemp.Dec1)
+            ELSE
+              GenJnlLine.VALIDATE(Amount,-CustTemp.Dec1);
+            GenJnlLine."Application Status" := GenJnlLine."Application Status"::Finished;
+            GenJnlLine.MODIFY(TRUE);
+          END;
+          IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor THEN BEGIN
+            VendTemp.GET(GenJnlLine."Applied Account No.");
+            IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN
+              GenJnlLine.VALIDATE(Amount,VendTemp.Dec1)
+            ELSE
+              GenJnlLine.VALIDATE(Amount,-VendTemp.Dec1);
+            GenJnlLine."Application Status" := GenJnlLine."Application Status"::Finished;
+            GenJnlLine.MODIFY(TRUE);
+          END;
+          IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::"G/L Account" THEN BEGIN
+            GLTemp.GET(GenJnlLine."Applied Account No.");
+            IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN
+              GenJnlLine.VALIDATE(Amount,GLTemp.Dec1)
+            ELSE
+              GenJnlLine.VALIDATE(Amount,-GLTemp.Dec1);
+            GenJnlLine."Application Status" := GenJnlLine."Application Status"::Finished;
+            GenJnlLine.MODIFY(TRUE);
+          END;
+
+          // insert the new lines
+          IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Customer THEN
+            CustTemp.SETFILTER("No.",'<>%1',GenJnlLine."Applied Account No.")
+          ELSE IF GenJnlLine."Applied Account Type" = GenJnlLine."Applied Account Type"::Vendor THEN
+            VendTemp.SETFILTER("No.",'<>%1',GenJnlLine."Applied Account No.")
+          ELSE IF GenJnlLine."Applied Account Type" IN
+            [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]
+          THEN
+            GLTemp.SETFILTER("No.",'<>%1',GenJnlLine."Applied Account No.");
+
+          IF CustTemp.FINDSET(FALSE) THEN REPEAT
+            GenJnlLine2 := GenJnlLine;
+            GenJnlLine2."Line No." := LineNo + Steps;
+            LineNo := GenJnlLine2."Line No.";
+            IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN BEGIN
+              GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::Customer;
+              GenJnlLine2.VALIDATE("Account No.",CustTemp."No.");
+              GenJnlLine2.VALIDATE(Amount,CustTemp.Dec1);
+            END ELSE BEGIN
+              GenJnlLine2."Bal. Account Type" := GenJnlLine2."Bal. Account Type"::Customer;
+              GenJnlLine2.VALIDATE("Bal. Account No.",CustTemp."No.");
+              GenJnlLine2.VALIDATE(Amount,-CustTemp.Dec1);
+            END;
+            GenJnlLine2."Application Status" := GenJnlLine2."Application Status"::Finished;
+            GenJnlLine2.INSERT(TRUE);
+
+            // move associated AppLineDetails
+            AppLineDetails.SETRANGE ("Line No.",GenJnlLine."Line No.");
+            AppLineDetails.SETRANGE ("Account No.",CustTemp."No.");
+            AppLineDetails.SETRANGE("Account Type",AppLineDetails."Account Type"::Customer);
+            IF AppLineDetails.FINDSET(FALSE) THEN REPEAT
+              AppLineDetails2 := AppLineDetails;
+              AppLineDetails2."Line No." := GenJnlLine2."Line No.";
+              AppLineDetails2.INSERT;
+            UNTIL AppLineDetails.NEXT(1) = 0;
+            AppLineDetails.DELETEALL;
+          UNTIL CustTemp.NEXT(1) = 0;
+
+          IF VendTemp.FINDSET(FALSE) THEN REPEAT
+            GenJnlLine2 := GenJnlLine;
+            GenJnlLine2."Line No." := LineNo + Steps;
+            LineNo := GenJnlLine2."Line No.";
+            IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN BEGIN
+              GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::Vendor;
+              GenJnlLine2.VALIDATE("Account No.",VendTemp."No.");
+              GenJnlLine2.VALIDATE(Amount,VendTemp.Dec1);
+            END ELSE BEGIN
+              GenJnlLine2."Bal. Account Type" := GenJnlLine2."Bal. Account Type"::Vendor;
+              GenJnlLine2.VALIDATE("Bal. Account No.",VendTemp."No.");
+              GenJnlLine2.VALIDATE(Amount,-VendTemp.Dec1);
+            END;
+            GenJnlLine2."Application Status" := GenJnlLine2."Application Status"::Finished;
+            GenJnlLine2.INSERT(TRUE);
+
+            // move associated AppLineDetails
+            AppLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+            AppLineDetails.SETRANGE("Account No.",VendTemp."No.");
+            AppLineDetails.SETRANGE("Account Type",AppLineDetails."Account Type"::Vendor);
+            IF AppLineDetails.FINDSET(FALSE) THEN REPEAT
+              AppLineDetails2 := AppLineDetails;
+              AppLineDetails2."Line No." := GenJnlLine2."Line No.";
+              AppLineDetails2.INSERT;
+            UNTIL AppLineDetails.NEXT = 0;
+            AppLineDetails.DELETEALL;
+          UNTIL VendTemp.NEXT(1) = 0;
+
+          IF GLTemp.FINDSET(FALSE) THEN REPEAT
+            GenJnlLine2 := GenJnlLine;
+            GenJnlLine2."Line No." := LineNo + Steps;
+            LineNo := GenJnlLine2."Line No.";
+            IF GenJnlLine."Applied by" = GenJnlLine."Applied by"::Account THEN BEGIN
+              GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::"G/L Account";
+              GenJnlLine2.VALIDATE("Account No.",GLTemp."No.");
+              GenJnlLine2.VALIDATE(Amount,GLTemp.Dec1);
+            END ELSE BEGIN
+              GenJnlLine2."Bal. Account Type" := GenJnlLine2."Bal. Account Type"::"G/L Account";
+              GenJnlLine2.VALIDATE("Bal. Account No.",GLTemp."No.");
+              GenJnlLine2.VALIDATE(Amount,-GLTemp.Dec1);
+            END;
+            GenJnlLine2."Application Status" := GenJnlLine2."Application Status"::Finished;
+            GenJnlLine2.INSERT(TRUE);
+
+            // move associated AppLineDetails
+            AppLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+            AppLineDetails.SETRANGE("Account No.",GLTemp."No.");
+            AppLineDetails.SETRANGE("Account Type",AppLineDetails."Account Type"::"G/L Account");
+            IF AppLineDetails.FINDFIRST THEN REPEAT
+              AppLineDetails2 := AppLineDetails;
+              AppLineDetails2."Line No." := GenJnlLine2."Line No.";
+              AppLineDetails2.INSERT;
+            UNTIL AppLineDetails.NEXT = 0;
+            AppLineDetails.DELETEALL;
+          UNTIL GLTemp.NEXT(1) = 0;
+        END;
+
+        // if necessary: create application balance in gen. journal batch
+        IF NOT OPplusGenJnlBatch."Suppress Balance Posting" AND (RestAmount <> 0) THEN BEGIN
+          GenJnlLine2 := GenJnlLine;
+          GenJnlLine2."Posting Payment Discount Amt." := 0;
+          GenJnlLine2."Posting Payment Discount %" := 0;
+          GenJnlLine2."Applies-to Doc. Type" := 0;
+          GenJnlLine2."Applies-to Doc. No." := '';
+          GenJnlLine2."ID Applied-Entry" := 0;
+          GenJnlLine2."Applies-to ID" := '';
+          GenJnlLine2."Line No." := LineNo + Steps;
+          LineNo := GenJnlLine2."Line No.";
+          IF GLOpenEntries THEN BEGIN
+            IF RestAmount > 0 THEN BEGIN
+              IF GLAcc."Application Bal. Debit Acc." <> '' THEN
+                GenJnlLineOriginal."Account No." := GLAcc."Application Bal. Debit Acc.";
+            END ELSE BEGIN
+              IF GLAcc."Application Bal. Credit Acc." <> '' THEN
+                GenJnlLineOriginal."Account No." := GLAcc."Application Bal. Credit Acc.";
+            END;
+          END;
+          IF GenJnlLineOriginal."Applied by" = GenJnlLineOriginal."Applied by"::Account THEN BEGIN
+            IF PostingAccount = '' THEN BEGIN
+              GenJnlLine2."Account Type" := GenJnlLineOriginal."Account Type";
+              GenJnlLine2.VALIDATE("Account No.",GenJnlLineOriginal."Account No.");
+            END ELSE BEGIN
+              GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::"G/L Account";
+              GenJnlLine2.VALIDATE("Account No.",PostingAccount);
+            END;
+          END ELSE BEGIN
+            IF NOT OPplusSetup."Split Posting with Ext. Appl." THEN BEGIN
+              IF PostingAccount = '' THEN BEGIN
+                GenJnlLine2."Bal. Account Type" := GenJnlLineOriginal."Applied Account Type";
+                GenJnlLine2.VALIDATE("Bal. Account No.",GenJnlLineOriginal."Applied Account No.");
+              END ELSE BEGIN
+                GenJnlLine2."Bal. Account Type" := GenJnlLine2."Account Type"::"G/L Account";
+                GenJnlLine2.VALIDATE("Bal. Account No.",PostingAccount);
+              END;
+            END ELSE BEGIN
+              IF PostingAccount = '' THEN BEGIN
+                GenJnlLine2."Account Type" := GenJnlLineOriginal."Applied Account Type";
+                GenJnlLine2.VALIDATE("Account No.",GenJnlLineOriginal."Applied Account No.");
+              END ELSE BEGIN
+                GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::"G/L Account";
+                GenJnlLine2.VALIDATE("Account No.",PostingAccount);
+              END;
+            END;
+          END;
+          IF OPplusSetup."Split Posting with Ext. Appl." THEN BEGIN
+            IF GenJnlLineOriginal."Applied by" = GenJnlLineOriginal."Applied by"::Account THEN
+              GenJnlLine2.VALIDATE(Amount,RestAmount)
+            ELSE
+              GenJnlLine2.VALIDATE(Amount,-RestAmount);
+          END ELSE
+            GenJnlLine2.VALIDATE(Amount,RestAmount);
+          // gbedv PMT CC -
+          GenJnlLine2."Currency Factor" := 0;
+          GenJnlLine2.VALIDATE("Currency Code",GenJnlLineOriginal."Currency Code");
+          // gbedv PMT CC +
+          GenJnlLine2."Application Status" := GenJnlLine2."Application Status"::Finished;
+          IF OPplusSetup."Text Balance Posting" <> '' THEN
+            GenJnlLine2.Description := OPplusSetup."Text Balance Posting"
+          ELSE
+            GenJnlLine2.Description := GenJnlLineOriginal.Description;
+          GenJnlLine2.INSERT(TRUE);
+        END;
+        UpdateBankAmtLCY(RestAmount);
+
+        // PMT CC if necessary: create exchange rate difference in gen. journal. batch
+        IF (GainLossAmt <> 0) THEN BEGIN
+          GenJnlLine.VALIDATE("Amount (LCY)",GenJnlLine."Amount (LCY)" - GainLossAmt);
+          GenJnlLine.MODIFY;
+          GenJnlLine2 := GenJnlLine;
+          GenJnlLine2."Posting Payment Discount Amt." := 0;
+          GenJnlLine2."Posting Payment Discount %" := 0;
+          GenJnlLine2."Applies-to Doc. Type" := 0;
+          GenJnlLine2."Applies-to Doc. No." := '';
+          GenJnlLine2."ID Applied-Entry" := 0;
+          GenJnlLine2."Applies-to ID" := '';
+          GenJnlLine2."Line No." := LineNo + Steps;
+
+          LineNo := GenJnlLine2."Line No.";
+          GetCurrency;
+          Currency.TESTFIELD("Realized Gains Acc.");
+          Currency.TESTFIELD("Realized Losses Acc.");
+          GLAcc."Application Bal. Debit Acc." := Currency."Realized Gains Acc.";
+          GLAcc."Application Bal. Credit Acc." := Currency."Realized Losses Acc.";
+          IF GainLossAmt < 0 THEN BEGIN
+            IF GLAcc."Application Bal. Debit Acc." <> '' THEN
+              GenJnlLineOriginal."Account No." := GLAcc."Application Bal. Debit Acc.";
+          END ELSE BEGIN
+            IF GLAcc."Application Bal. Credit Acc." <> '' THEN
+              GenJnlLineOriginal."Account No." := GLAcc."Application Bal. Credit Acc.";
+          END;
+          GenJnlLine2."Account Type" := GenJnlLineOriginal."Account Type";
+          GenJnlLine2.VALIDATE("Account No.",GenJnlLineOriginal."Account No.");
+          GenJnlLine2."Currency Code" := GenJnlLine."Currency Code";
+          GenJnlLine2."Currency Factor" := GenJnlLine."Currency Factor";
+          GenJnlLine2."Allow Zero-Amount Posting" := TRUE;
+          GenJnlLine2.VALIDATE(Amount,0);
+          GenJnlLine2."Debit Amount" := 0;
+          GenJnlLine2."Credit Amount" := 0;
+          GenJnlLine2."Currency Factor" := 0;
+          IF OPplusSetup."Split Posting with Ext. Appl." THEN BEGIN
+            IF GenJnlLineOriginal."Applied by" = GenJnlLineOriginal."Applied by"::Account THEN
+              GenJnlLine2."Amount (LCY)" := GainLossAmt
+            ELSE
+              GenJnlLine2."Amount (LCY)" := -GainLossAmt;
+          END ELSE
+            GenJnlLine2."Amount (LCY)" := GainLossAmt;
+          GenJnlLine2.UpdateLineBalance;
+          GenJnlLine2."Application Status" := GenJnlLine2."Application Status"::Finished;
+          GenJnlLine2.Description := GenJnlLine.Description;
+          GenJnlLine2.INSERT(TRUE);
+        END;
+        // PMT CC
+        AdjGenJnlBalance.RUN(GenJnlLine);
+      END;
+      REC := GenJnlLine;
+    END;
+
+    LOCAL PROCEDURE UpdateBankAmtLCY@5157803(RestAmount@5157806 : Decimal);
+    VAR
+      GenJnlLineBank@5157805 : Record 81;
+      GenJnlLineBank2@5157804 : Record 81;
+      BankAmountLCY@5157802 : Decimal;
+      OPPLicInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      IF ((GenJnlLine."Bal. Account No." = '') AND (OPPLicInfo.IsOptionRateFCYFCY = 1)) OR
+         ((GenJnlLine."Bal. Account No." = '') AND
+          (GenJnlLine."Applied Account Type" IN
+           [GenJnlLine."Applied Account Type"::"G/L Account",GenJnlLine."Applied Account Type"::"Bank Account"]) AND
+          (GenJnlLine."Applied Account No." <> '') AND (OPPLicInfo.IsOptionTransitGainLoss = 2))
+      THEN BEGIN
+        BankAmountLCY := 0;
+
+        GenJnlLineBank2.RESET;
+        GenJnlLineBank2.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+        GenJnlLineBank2.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+        GenJnlLineBank2.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+        GenJnlLineBank2.SETRANGE("Posting Date",GenJnlLine."Posting Date");
+        GenJnlLineBank2.SETRANGE("Document No.",GenJnlLine."Document No.");
+        GenJnlLineBank2.SETFILTER("Account Type",'<>%1',GenJnlLineBank2."Account Type"::"Bank Account");
+        IF GenJnlLineBank2.FINDSET THEN BEGIN
+          REPEAT
+            BankAmountLCY := BankAmountLCY + GenJnlLineBank2."Amount (LCY)";
+          UNTIL GenJnlLineBank2.NEXT = 0;
+        END;
+
+        GenJnlLineBank.RESET;
+        GenJnlLineBank.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+        GenJnlLineBank.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+        GenJnlLineBank.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+        GenJnlLineBank.SETRANGE("Posting Date",GenJnlLine."Posting Date");
+        GenJnlLineBank.SETRANGE("Document No.",GenJnlLine."Document No.");
+        GenJnlLineBank.SETRANGE("Account Type",GenJnlLineBank."Account Type"::"Bank Account");
+        IF GenJnlLineBank.FINDFIRST THEN
+          IF (GenJnlLine.Amount <> GenJnlLineBank.Amount) OR (GenJnlLine."Amount (LCY)" <> GenJnlLineBank."Amount (LCY)") THEN
+            IF RestAmount = 0 THEN BEGIN
+              GenJnlLineBank.VALIDATE("Amount (LCY)",-BankAmountLCY);
+              GenJnlLineBank.MODIFY;
+            END ELSE BEGIN
+              IF (GenJnlLine."Currency Factor" <> GenJnlLineBank."Currency Factor") AND (GenJnlLine."Currency Factor" <> 0) THEN
+                GenJnlLineBank.VALIDATE("Currency Factor",GenJnlLine."Currency Factor");
+              GenJnlLineBank.VALIDATE("Amount (LCY)",-BankAmountLCY);
+              GenJnlLineBank.MODIFY;
+            END;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      EXT  01.11.08   Extended Application (Extension)
+      GLOE 01.11.08   Gen.Ledger Open Entries
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

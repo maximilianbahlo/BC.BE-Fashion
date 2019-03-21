@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP12.00,MP;
   }
   PROPERTIES
   {
@@ -28,6 +28,9 @@
                  SetConrolVisibility;
                  IF GETFILTERS <> '' THEN
                    IF FINDFIRST THEN;
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnAfterGetRecord=BEGIN
@@ -104,6 +107,42 @@
                                   Vendor No.=FIELD(Vendor No.);
                       Image=View;
                       Scope=Repeater }
+      { 5157802 ;2   ;Separator  }
+      { 5157803 ;2   ;Action    ;
+                      Name=ShowBankDoc;
+                      CaptionML=[DEU=Bankbeleg &zeigen;
+                                 ENU=Bank Statement];
+                      ApplicationArea=#All;
+                      Image=BankAccountStatement }
+      { 5157804 ;2   ;Action    ;
+                      Name=SinglePmtBankAccount;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount }
+      { 5157808 ;2   ;Action    ;
+                      CaptionML=[DEU=Mahnungs-/Zinsrechnungsposten;
+                                 ENU=Reminder/Fin. Charge Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 444;
+                      RunPageView=SORTING(Vendor Ledger Entry No.,Type);
+                      RunPageLink=Vendor Ledger Entry No.=FIELD(Entry No.);
+                      Image=Reminder }
+      { 5157812 ;2   ;Action    ;
+                      Name=MPDiscEntry;
+                      CaptionML=[DEU=Mehrstufiges Skonto;
+                                 ENU=Multiple Pmt. Discount];
+                      ApplicationArea=#All;
+                      Enabled=OPplusMPEnabled;
+                      Image=Discount;
+                      OnAction=VAR
+                                 MPDiscTools@5157802 : Codeunit 5483209;
+                               BEGIN
+                                 // gbedv MP -------------------------------------------------- BEGIN
+                                 MPDiscTools.GetMPDiscEntryFromVendEntry(Rec);
+                                 // gbedv MP -------------------------------------------------- END
+                               END;
+                                }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 34      ;1   ;ActionGroup;
@@ -536,6 +575,16 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="On Hold" }
 
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
+                Visible=FALSE }
+
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
@@ -636,6 +685,9 @@
       HasIncomingDocument@1002 : Boolean;
       AmountVisible@1005 : Boolean;
       DebitCreditVisible@1004 : Boolean;
+      "+++OPplus+++"@5157805 : Integer;
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+      OPplusMPEnabled@5157802 : Boolean INDATASET;
 
     LOCAL PROCEDURE SetConrolVisibility@8();
     VAR
@@ -664,7 +716,38 @@
       GenJournalBatch.GET(JournalTemplateName,JournalBatchName);
     END;
 
+    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157813();
+    BEGIN
+      // gbedv MP -------------------------------------------------- BEGIN
+      OPplusMPEnabled := FALSE;
+      IF OPPLicenseInfo.IsMP THEN
+        OPplusMPEnabled := TRUE;
+      // gbedv MP -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Menuitem
+
+      EXT  01.11.08   Extended Application (Extension)
+                      - Reminders for vendors
+
+      PMT  01.11.08   OPplus Payment
+                      - New Menuitem
+                      - New Field added
+      MP   24.11.16   Multiple Payment Discount
+      -----------------------------------------------------
+    }
     END.
   }
 }

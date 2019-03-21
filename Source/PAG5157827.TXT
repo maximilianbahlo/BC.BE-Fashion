@@ -1,0 +1,218 @@
+﻿OBJECT Page 5157827 Ext. General Journal Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Fibu Buch.-Blattvorlagen;
+               ENU=Ext. General Journal Templates];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table80;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157805 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157804 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Vorlage;
+                                 ENU=Te&mplate] }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Buch.-Blattnamen;
+                                 ENU=Ext. Batches];
+                      ApplicationArea=#All;
+                      Image=GLJournal;
+                      OnAction=VAR
+                                 GenJnlBatch@5157802 : Record 232;
+                                 GenJnlBatches@5157803 : Page 251;
+                                 ExtGenJnlBatches@5157804 : Page 5157824;
+                               BEGIN
+                                 GenJnlBatch.SETRANGE("Journal Template Name",Name);
+                                 IF "Application Method" = "Application Method"::Extended THEN BEGIN
+                                   ExtGenJnlBatches.SETTABLEVIEW(GenJnlBatch);
+                                   ExtGenJnlBatches.RUNMODAL;
+                                   CLEAR(ExtGenJnlBatches);
+                                 END ELSE BEGIN
+                                   GenJnlBatches.SETTABLEVIEW(GenJnlBatch);
+                                   GenJnlBatches.RUNMODAL;
+                                   CLEAR(GenJnlBatches);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157812;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157811;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Recurring;
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Application Method" }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No Batch Incrementing" }
+
+    { 5157835;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account Type" }
+
+    { 5157834;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No." }
+
+    { 5157833;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No. Series" }
+
+    { 5157832;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting No. Series" }
+
+    { 5157831;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Source Code" }
+
+    { 5157830;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code" }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Force Doc. Balance" }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Copy VAT Setup to Jnl. Lines" }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Allow VAT Difference" }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Page ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 5157825;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#All;
+                SourceExpr="Page Caption";
+                Visible=FALSE }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Test Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 5157823;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#All;
+                SourceExpr="Test Report Caption";
+                Visible=FALSE }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 5157821;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#All;
+                SourceExpr="Posting Report Caption";
+                Visible=FALSE }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Force Posting Report";
+                Visible=FALSE }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Cust. Receipt Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 5157818;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#All;
+                SourceExpr="Cust. Receipt Report Caption";
+                Visible=FALSE }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Vendor Receipt Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 5157816;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#All;
+                SourceExpr="Vendor Receipt Report Caption";
+                Visible=FALSE }
+
+    { 5157815;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157814;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157813;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

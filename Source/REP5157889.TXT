@@ -1,0 +1,689 @@
+﻿OBJECT Report 5157889 Refresh VAT Entries Acc. Proof
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt. Posten Kontennachweis aktualisieren;
+               ENU=Refresh VAT Entries Accounting Proof];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 5444;    ;DataItem;CompanyFilter       ;
+               DataItemTable=Table2000000006;
+               DataItemTableView=SORTING(Name);
+               OnPreDataItem=BEGIN
+                               Dlg.OPEN(Text001 +
+                                 Text002 +
+                                 Text003 +
+                                 Text004,CompName,j,i);
+
+                               VATBufferTemp.RESET;
+                               VATBufferTemp.DELETEALL;
+                               VATBufferTemp2.RESET;
+                               VATBufferTemp2.DELETEALL;
+                               VATBufferTemp3.RESET;
+                               VATBufferTemp3.DELETEALL;
+
+                               IF CompanyFilter.GETFILTERS = '' THEN BEGIN
+                                 IF NOT FromAffiliation THEN BEGIN
+                                   CompanyFilter.SETRANGE(Name,COMPANYNAME);
+                                   CompName := '';
+                                 END ELSE BEGIN
+                                   CompName := COMPANYNAME;
+                                   FillCompanyTemp;
+                                   RESET;
+                                   SETFILTER(Name,CompanyFilterText);
+                                 END;
+                               END ELSE BEGIN
+                                 CompName := COMPANYNAME;
+                                 IF FromAffiliation THEN BEGIN
+                                   IF NOT CONFIRM(Text006,FALSE,GETFILTERS) THEN
+                                     CurrReport.QUIT
+                                   ELSE
+                                     FillCompanyTemp;
+                                   RESET;
+                                   SETFILTER(Name,CompanyFilterText);
+                                 END;
+                               END;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF CompName <> '' THEN
+                                    CompName := CompanyFilter.Name;
+                                  Dlg.UPDATE;
+                                END;
+
+               OnPostDataItem=VAR
+                                VATGLEBuffer@5157802 : Record 5157883;
+                              BEGIN
+                                // write back VATBufferTemp
+                                VATBuffer.RESET;
+                                VATBuffer.DELETEALL;
+                                VATBufferTemp.RESET;
+                                IF VATBufferTemp.FINDSET THEN
+                                  REPEAT
+                                    VATBuffer := VATBufferTemp;
+                                    VATBuffer.INSERT;
+                                  UNTIL VATBufferTemp.NEXT = 0;
+                                IF VATBufferTemp2.FINDSET THEN
+                                  REPEAT
+                                    VATBuffer := VATBufferTemp2;
+                                    VATBuffer.INSERT;
+                                  UNTIL VATBufferTemp2.NEXT = 0;
+                                IF VATBufferTemp3.FINDSET THEN
+                                  REPEAT
+                                    VATBuffer := VATBufferTemp3;
+                                    VATBuffer.INSERT;
+                                  UNTIL VATBufferTemp3.NEXT = 0;
+
+                                VATBuffer.SETRANGE("Entry Type",VATBuffer."Entry Type"::"VAT Entry");
+                                VATBuffer.SETFILTER("Row. No. VAT Statement",'<>%1','');
+                                IF VATBuffer.FINDSET THEN BEGIN
+                                  REPEAT
+                                    VATGLEBuffer.SETRANGE("Entry Type",VATGLEBuffer."Entry Type"::"G/L Entry");
+                                    VATGLEBuffer.SETRANGE("Gen. Posting Type",VATBuffer."Gen. Posting Type");
+                                    VATGLEBuffer.SETRANGE("VAT Bus. Posting Group",VATBuffer."VAT Bus. Posting Group");
+                                    VATGLEBuffer.SETRANGE("VAT Prod. Posting Group",VATBuffer."VAT Prod. Posting Group");
+                                    IF NOT VATGLEBuffer.ISEMPTY THEN
+                                      VATGLEBuffer.MODIFYALL("Row. No. VAT Statement",VATBuffer."Row. No. VAT Statement");
+                                  UNTIL VATBuffer.NEXT = 0;
+                                END;
+
+                                IF VATStatementLine2."Line No." <> 0 THEN BEGIN
+                                  VATBuffer.RESET;
+                                  VATStatementLine.RESET;
+                                  VATStatementLine.SETRANGE("Statement Template Name",VATStmtTemplate.Name);
+                                  VATStatementLine.SETRANGE("Statement Name",VATStmtName.Name);
+                                  VATStatementLine.SETFILTER("Line No.",'>=%1',VATStatementLine2."Line No.");
+                                  IF VATStatementLine.FINDSET THEN BEGIN
+                                    REPEAT
+                                      IF (VATStatementLine."Row No." <> '') AND
+                                         (VATStatementLine.Type = VATStatementLine2.Type::"Account Totaling")
+                                      THEN BEGIN
+                                        VATBuffer.SETFILTER("G/L Account No.",VATStatementLine."Account Totaling");
+                                        VATBuffer.SETRANGE("Entry Type",VATBuffer."Entry Type"::"VAT G/L Account");
+                                        VATBuffer.SETFILTER("Row. No. VAT Statement",'%1','');
+                                        IF NOT VATBuffer.ISEMPTY THEN
+                                          VATBuffer.MODIFYALL("Row. No. VAT Statement",VATStatementLine."Row No.");
+                                      END;
+                                    UNTIL VATStatementLine.NEXT = 0;
+                                  END;
+                                END;
+                              END;
+
+               ReqFilterFields=Name }
+
+    { 7069;1   ;DataItem;                    ;
+               DataItemTable=Table17;
+               DataItemTableView=SORTING(G/L Account No.,Posting Date);
+               OnPreDataItem=BEGIN
+                               DateRange := GETFILTER("Posting Date");
+                               Reason := GETFILTER("Reason Code");
+                               GlobalDim1Filter := GETFILTER("Global Dimension 1 Code");
+                               GlobalDim2Filter := GETFILTER("Global Dimension 2 Code");
+                               CHANGECOMPANY(CompanyFilter.Name);
+                               GLAccount.CHANGECOMPANY(CompanyFilter.Name);
+                               VATEntry.CHANGECOMPANY(CompanyFilter.Name);
+                               VATEntry.SETCURRENTKEY(Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group");
+                               COPYFILTER("Posting Date",VATEntry."Posting Date");
+                               COPYFILTER("Global Dimension 1 Code",VATEntry."Global Dimension 1 Code");
+                               COPYFILTER("Global Dimension 2 Code",VATEntry."Global Dimension 2 Code");
+                               VATPostingSetup.CHANGECOMPANY(CompanyFilter.Name);
+                               VATEntry2.CHANGECOMPANY(CompanyFilter.Name);
+                               GLVATEntryLink.CHANGECOMPANY(CompanyFilter.Name);
+                               GLEntry.CHANGECOMPANY(CompanyFilter.Name);
+                               GeneralLedgerSetup.CHANGECOMPANY(CompanyFilter.Name);
+                               GeneralLedgerSetup.GET;
+                               TABuffer.DELETEALL;
+                               IF InclProofOfVATAccounts THEN
+                                 FillVATAccFromVATPostingSetup(CompName,AccBuffer);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF "VAT Bus. Posting Group" + "VAT Prod. Posting Group" <> '' THEN BEGIN
+                                    IF NOT VATPostingSetup.GET("VAT Bus. Posting Group","VAT Prod. Posting Group") THEN
+                                      VATPostingSetup."Unrealized VAT Type" := 0;
+                                    IF (VATPostingSetup."Unrealized VAT Type" = 0) OR (NOT GeneralLedgerSetup."Unrealized VAT") THEN BEGIN
+                                      IF NOT VATBufferTemp.GET(
+                                           VATBufferTemp."Entry Type"::"G/L Entry","G/L Account No.","Gen. Posting Type",
+                                           "VAT Bus. Posting Group","VAT Prod. Posting Group",CompName)
+                                      THEN
+                                        InsertVATBuffer("G/L Entry",VATBufferTemp."Entry Type"::"G/L Entry");
+                                      ModifyVATBuffer(Amount,"VAT Amount","Debit Amount","Credit Amount");
+                                    END ELSE BEGIN
+                                      GLVATEntryLink.RESET;
+                                      GLVATEntryLink.SETRANGE("G/L Entry No.","Entry No.");
+                                      IF NOT GLVATEntryLink.FINDFIRST THEN BEGIN
+                                        // VAT-G/L Entry - without link
+                                        IF NOT TABuffer.GET("Transaction No.") THEN BEGIN
+                                          VATEntry.SETCURRENTKEY("Transaction No.");
+                                          VATEntry.SETRANGE("Transaction No.","Transaction No.");
+                                          VATEntry.SETRANGE("Unrealized Amount",0);
+                                          IF VATEntry.FINDSET(FALSE,FALSE) THEN BEGIN
+                                            REPEAT
+                                              IF VATEntry2.GET(VATEntry."Unrealized VAT Entry No.") THEN BEGIN
+                                                GLVATEntryLink.RESET;
+                                                GLVATEntryLink.SETCURRENTKEY("VAT Entry No.");
+                                                GLVATEntryLink.SETRANGE("VAT Entry No.",VATEntry2."Entry No.");
+                                                IF GLVATEntryLink.FINDSET(FALSE) THEN
+                                                  REPEAT
+                                                    GLEntry.GET(GLVATEntryLink."G/L Entry No.");
+                                                    IF NOT VATBufferTemp.GET(
+                                                         VATBufferTemp."Entry Type"::"G/L Entry",GLEntry."G/L Account No.",GLEntry."Gen. Posting Type",
+                                                         GLEntry."VAT Bus. Posting Group",GLEntry."VAT Prod. Posting Group",CompName)
+                                                    THEN
+                                                      InsertVATBuffer("G/L Entry",VATBufferTemp."Entry Type"::"G/L Entry");
+                                                    IF GLEntry."Debit Amount" <> 0 THEN
+                                                      ModifyVATBuffer(VATEntry.Base,VATEntry.Amount,ABS(VATEntry.Amount),0)
+                                                    ELSE
+                                                      ModifyVATBuffer(VATEntry.Base,VATEntry.Amount,0,ABS(VATEntry.Amount));
+                                                  UNTIL GLVATEntryLink.NEXT = 0;
+                                              END;
+                                            UNTIL VATEntry.NEXT = 0;
+                                            TABuffer.Number := "Transaction No.";
+                                            TABuffer.INSERT;
+                                          END;
+                                        END;
+                                      END ELSE BEGIN
+                                        // Discount-Correction-G/L Entry - with link
+                                        IF VATEntry2.GET(GLVATEntryLink."VAT Entry No.") THEN
+                                          IF VATEntry2."Unrealized Amount" = 0 THEN BEGIN
+                                            IF NOT VATBufferTemp.GET(
+                                                 VATBufferTemp."Entry Type"::"G/L Entry","G/L Account No.","Gen. Posting Type",
+                                                 "VAT Bus. Posting Group","VAT Prod. Posting Group",CompName)
+                                            THEN
+                                              InsertVATBuffer("G/L Entry",VATBufferTemp."Entry Type"::"G/L Entry");
+                                            ModifyVATBuffer(Amount,"VAT Amount","Debit Amount","Credit Amount");
+                                          END;
+                                      END;
+                                      VATEntry.SETRANGE("Transaction No.");
+                                      VATEntry.SETRANGE("Unrealized Amount");
+                                    END;
+                                  END;
+                                  IF InclProofOfVATAccounts THEN
+                                    IF "Gen. Posting Type" <> "Gen. Posting Type"::Settlement THEN
+                                      IF AccBuffer.GET("G/L Account No.") THEN BEGIN
+                                        IF NOT VATBufferTemp.GET(
+                                              VATBufferTemp."Entry Type"::"VAT G/L Account","G/L Account No.","Gen. Posting Type",
+                                              "VAT Bus. Posting Group","VAT Prod. Posting Group",CompName)
+                                        THEN
+                                          InsertVATBuffer("G/L Entry",VATBufferTemp."Entry Type"::"VAT G/L Account");
+                                        ModifyVATBuffer(0,Amount,0,0);
+                                      END;
+                                  j := j + 1;
+                                  IF j MOD 100 = 0 THEN
+                                    Dlg.UPDATE;
+                                END;
+
+               OnPostDataItem=VAR
+                                GLAcc@5157803 : Code[20];
+                                nextstr@5157802 : Text[30];
+                              BEGIN
+                                IF CompName <> '' THEN
+                                  VATBufferTemp.SETRANGE(Company,CompanyFilter.Name);
+                                VATBufferTemp.SETFILTER("VAT Bus. Posting Group",'<>%1','');
+                                VATBufferTemp.SETFILTER("VAT Prod. Posting Group",'<>%1','');
+                                GLAcc := '';
+
+                                VATBufferTemp2.SETRANGE("Entry Type",VATBufferTemp2."Entry Type"::"G/L Entry");
+                                IF VATBufferTemp.FINDSET THEN
+                                  REPEAT
+                                    // In the case of reversed charge, the VAT amount must be set to zero
+                                    IF VATPostingSetup.GET(VATBufferTemp."VAT Bus. Posting Group",VATBufferTemp."VAT Prod. Posting Group") THEN BEGIN
+                                      IF VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT" THEN BEGIN
+                                        VATBufferTemp."Reverse Charge VAT Amount" := VATBufferTemp."VAT Amount";
+                                        VATBufferTemp."VAT Amount" := 0;
+                                        VATBufferTemp.MODIFY;
+                                      END;
+                                    END;
+                                    IF NOT VATBufferTemp2.GET(VATBufferTemp."Entry Type"::"VAT Entry",'',
+                                       VATBufferTemp."Gen. Posting Type",
+                                       VATBufferTemp."VAT Bus. Posting Group",
+                                       VATBufferTemp."VAT Prod. Posting Group",
+                                       CompName)
+                                    THEN BEGIN
+                                      VATBufferTemp2.INIT;
+                                      VATBufferTemp2."Entry Type" := VATBufferTemp2."Entry Type"::"VAT Entry";
+                                      IF CompName <> '' THEN
+                                        VATBufferTemp2.Company := COPYSTR(CompName,1,MAXSTRLEN(VATBufferTemp.Company));
+                                      VATBufferTemp2."Gen. Posting Type" := VATBufferTemp."Gen. Posting Type";
+                                      VATBufferTemp2."VAT Bus. Posting Group" := VATBufferTemp."VAT Bus. Posting Group";
+                                      VATBufferTemp2."VAT Prod. Posting Group" := VATBufferTemp."VAT Prod. Posting Group";
+                                      VATBufferTemp2."Date Range" := DateRange;
+                                      VATBufferTemp2.Amount := 0;
+                                      VATBufferTemp2."VAT Amount" := 0;
+                                      VATEntry.SETRANGE(Type,VATBufferTemp."Gen. Posting Type");
+                                      CASE Selection OF
+                                        Selection::Open:
+                                          VATEntry.SETRANGE(Closed,FALSE);
+                                        Selection::Closed:
+                                          VATEntry.SETRANGE(Closed,TRUE);
+                                      END;
+                                      VATEntry.SETRANGE("VAT Bus. Posting Group",VATBufferTemp."VAT Bus. Posting Group");
+                                      VATEntry.SETRANGE("VAT Prod. Posting Group",VATBufferTemp."VAT Prod. Posting Group");
+                                      VATEntry.CALCSUMS(Base,Amount);
+                                      VATBufferTemp2.Amount := VATEntry.Base;
+                                      VATBufferTemp2."VAT Amount" := VATEntry.Amount;
+                                      VATBufferTemp2."Global Dimension 1 Filter" := GlobalDim1Filter;
+                                      VATBufferTemp2."Global Dimension 2 Filter" := GlobalDim2Filter;
+                                      IF VATStmtName.Name <> '' THEN BEGIN
+                                        VATStatementLine.RESET;
+                                        VATStatementLine.SETRANGE("Statement Template Name",VATStmtTemplate.Name);
+                                        VATStatementLine.SETRANGE("Statement Name",VATStmtName.Name);
+                                        VATStatementLine.SETRANGE("Gen. Posting Type",VATBufferTemp."Gen. Posting Type");
+                                        VATStatementLine.SETRANGE("VAT Bus. Posting Group",VATBufferTemp."VAT Bus. Posting Group");
+                                        VATStatementLine.SETRANGE("VAT Prod. Posting Group",VATBufferTemp."VAT Prod. Posting Group");
+                                        IF VATStatementLine.FINDFIRST THEN
+                                          VATBufferTemp2."Row. No. VAT Statement" := VATStatementLine."Row No.";
+                                      END;
+                                      VATBufferTemp2.INSERT;
+                                    END;
+                                  UNTIL VATBufferTemp.NEXT = 0;
+
+                                VATBufferTemp2.SETRANGE("Entry Type",VATBufferTemp2."Entry Type"::"G/L Entry");
+                                IF VATBufferTemp.FINDSET THEN BEGIN
+                                  REPEAT
+                                    IF GLAcc <> VATBufferTemp."G/L Account No." THEN BEGIN
+                                      GLAcc := VATBufferTemp."G/L Account No.";
+                                      SETRANGE("G/L Account No.",GLAcc);
+                                      SETRANGE("VAT Bus. Posting Group",'');
+                                      SETRANGE("VAT Prod. Posting Group",'');
+                                      IF FINDSET THEN BEGIN
+                                        REPEAT
+                                          i := i + 1;
+                                          IF i MOD 100 = 0 THEN
+                                            Dlg.UPDATE;
+                                          IF NOT VATBufferTemp2.GET(VATBufferTemp."Entry Type"::"G/L Entry","G/L Account No.",
+                                             "Gen. Posting Type","VAT Bus. Posting Group","VAT Prod. Posting Group",CompName)
+                                          THEN BEGIN
+                                            VATBufferTemp2.INIT;
+                                            VATBufferTemp2."Entry Type" := VATBufferTemp."Entry Type"::"G/L Entry";
+                                            IF CompName <> '' THEN
+                                              VATBufferTemp2.Company := COPYSTR(CompanyFilter.Name,1,MAXSTRLEN(VATBufferTemp.Company));
+                                            VATBufferTemp2."G/L Account No." := "G/L Account No.";
+                                            GLAccount.GET("G/L Account No.");
+                                            VATBufferTemp2.Name := GLAccount.Name;
+                                            VATBufferTemp2."Gen. Posting Type" := "Gen. Posting Type";
+                                            VATBufferTemp2."VAT Bus. Posting Group" := "VAT Bus. Posting Group";
+                                            VATBufferTemp2."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
+                                            VATBufferTemp2."Reason Code-Filter" := COPYSTR(Reason,1,MAXSTRLEN(VATBufferTemp2."Reason Code-Filter"));
+                                            VATBufferTemp2."Date Range" := DateRange;
+                                            VATBufferTemp2."Global Dimension 1 Filter" := GlobalDim1Filter;
+                                            VATBufferTemp2."Global Dimension 2 Filter" := GlobalDim2Filter;
+                                            VATBufferTemp2.Amount := 0;
+                                            VATBufferTemp2."VAT Amount" := 0;
+                                            VATBufferTemp2.INSERT;
+                                          END;
+                                          VATBufferTemp2.Amount := VATBufferTemp2.Amount + Amount;
+                                          VATBufferTemp2."VAT Amount" := VATBufferTemp2."VAT Amount" + "VAT Amount";
+                                          VATBufferTemp2.MODIFY;
+                                        UNTIL NEXT = 0;
+                                      END;
+                                    END;
+                                  UNTIL VATBufferTemp.NEXT = 0;
+                                END;
+
+                                // In the case of reversed charge, two vat entry has to be created
+                                VATBufferTemp2.SETRANGE("Gen. Posting Type",VATBufferTemp2."Gen. Posting Type"::Purchase);
+                                VATBufferTemp2.SETRANGE("Entry Type",VATBufferTemp2."Entry Type"::"VAT Entry");
+                                VATBufferTemp2.SETRANGE("G/L Account No.",'');
+                                IF CompName <> '' THEN
+                                  VATBufferTemp2.SETRANGE(Company,CompanyFilter.Name);
+                                IF VATBufferTemp2.FINDSET THEN
+                                  REPEAT
+                                    nextstr := '00';
+                                    IF VATPostingSetup.GET(VATBufferTemp2."VAT Bus. Posting Group",VATBufferTemp2."VAT Prod. Posting Group") THEN BEGIN
+                                      IF VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT" THEN BEGIN
+                                        VATBufferTemp3 := VATBufferTemp2;
+                                        VATBufferTemp3.Amount := -VATBufferTemp2.Amount;
+                                        VATBufferTemp3."VAT Amount" := -VATBufferTemp2."VAT Amount";
+                                        nextstr := INCSTR(nextstr);
+                                        VATBufferTemp3."G/L Account No." := nextstr;
+                                        VATBufferTemp3.INSERT;
+                                        IF VATStmtName.Name <> '' THEN BEGIN
+                                          VATStatementLine.RESET;
+                                          VATStatementLine.SETRANGE("Statement Template Name",VATStmtTemplate.Name);
+                                          VATStatementLine.SETRANGE("Statement Name",VATStmtName.Name);
+                                          VATStatementLine.SETRANGE("Gen. Posting Type",VATBufferTemp2."Gen. Posting Type");
+                                          VATStatementLine.SETRANGE("Amount Type",VATStatementLine."Amount Type"::Amount);
+                                          VATStatementLine.SETRANGE("VAT Bus. Posting Group",VATBufferTemp2."VAT Bus. Posting Group");
+                                          VATStatementLine.SETRANGE("VAT Prod. Posting Group",VATBufferTemp2."VAT Prod. Posting Group");
+                                          IF VATStatementLine.FINDLAST THEN
+                                            VATBufferTemp3."Row. No. VAT Statement" := VATStatementLine."Row No."
+                                          ELSE BEGIN
+                                            VATStatementLine.SETRANGE("Amount Type");
+                                            IF VATStatementLine.FINDLAST THEN
+                                              VATBufferTemp3."Row. No. VAT Statement" := VATStatementLine."Row No.";
+                                          END;
+                                        END;
+                                        nextstr := INCSTR(nextstr);
+                                        VATBufferTemp3."G/L Account No." := nextstr;
+                                        // VATBufferTemp3."G/L Account No." := 'B';
+                                        VATBufferTemp3.Amount := VATBufferTemp2.Amount;
+                                        VATBufferTemp3."VAT Amount" := VATBufferTemp2."VAT Amount";
+                                        VATBufferTemp3.INSERT;
+                                        VATBufferTemp2.DELETE;
+                                      END;
+                                    END;
+                                  UNTIL VATBufferTemp2.NEXT = 0;
+
+                                VATBufferTemp2.SETRANGE("G/L Account No.");
+                                VATBufferTemp2.SETRANGE("Gen. Posting Type");
+
+                                IF CompName <> '' THEN
+                                  VATBufferTemp2.SETRANGE(Company,CompanyFilter.Name);
+                                VATBufferTemp2.SETRANGE("Entry Type",VATBufferTemp2."Entry Type"::"VAT Entry");
+                                IF VATBufferTemp2.FINDSET THEN
+                                  REPEAT
+                                    IF NOT VATBufferTemp3.GET(VATBufferTemp3."Entry Type"::"VAT Total",'',0,'','',CompName) THEN BEGIN
+                                      VATBufferTemp3.INIT;
+                                      VATBufferTemp3."Entry Type" := VATBufferTemp3."Entry Type"::"VAT Total";
+                                      VATBufferTemp3."G/L Account No." := '';
+                                      VATBufferTemp3."Gen. Posting Type" := 0;
+                                      VATBufferTemp3."VAT Bus. Posting Group" := '';
+                                      VATBufferTemp3."VAT Prod. Posting Group" := '';
+                                      IF CompName <> '' THEN
+                                        VATBufferTemp3.Company := COPYSTR(CompName,1,MAXSTRLEN(VATBufferTemp2.Company));
+                                      VATBufferTemp3."Date Range" := DateRange;
+                                      VATBufferTemp3.Amount := VATBufferTemp2.Amount;
+                                      VATBufferTemp3."VAT Amount" := VATBufferTemp2."VAT Amount";
+                                      VATBufferTemp3.INSERT;
+                                    END ELSE BEGIN
+                                      VATBufferTemp3.Amount := VATBufferTemp3.Amount + VATBufferTemp2.Amount;
+                                      VATBufferTemp3."VAT Amount" := VATBufferTemp3."VAT Amount" + VATBufferTemp2."VAT Amount";
+                                      VATBufferTemp3.MODIFY;
+                                    END;
+                                  UNTIL VATBufferTemp2.NEXT = 0;
+
+                                VATBufferTemp.SETFILTER("VAT Bus. Posting Group",'');
+                                VATBufferTemp.SETFILTER("VAT Prod. Posting Group",'');
+                                VATBufferTemp.SETRANGE(Company);
+                                VATBufferTemp2.SETRANGE("Entry Type");
+                                VATBufferTemp2.SETRANGE(Company);
+                                VATBufferTemp3.SETRANGE(Company);
+                              END;
+
+               ReqFilterFields=G/L Account No.,Posting Date,Global Dimension 1 Code,Gen. Posting Type,VAT Bus. Posting Group,VAT Prod. Posting Group }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=MwSt. Posten Kontennachweis aktualisieren;
+                 ENU=Refresh VAT Entries Acc. Proof];
+      SaveValues=Yes;
+      OnInit=BEGIN
+               AffiliationEnable := TRUE;
+             END;
+
+      OnOpenPage=VAR
+                   VatStmtName_2@5157802 : Record 257;
+                 BEGIN
+                   IF NOT OPplusAnalysisSetup.GET THEN
+                     OPplusAnalysisSetup.INIT;
+                   FromAffiliation := OPplusAnalysisSetup.Affiliation <> '';
+                   AffiliationEnable := OPplusAnalysisSetup.Affiliation <> '';
+                   IF (VATStmtTemplate.Name = '') OR (VATStmtName.Name = '') THEN BEGIN
+                     VatStmtName_2.SETRANGE("Sales VAT Adv. Notification",TRUE);
+                     IF VatStmtName_2.FINDFIRST THEN BEGIN
+                       VATStmtTemplate.Name := VatStmtName_2."Statement Template Name";
+                       VATStmtName := VatStmtName_2;
+                     END;
+                   END;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5157803;2;Field     ;
+                  CaptionML=[DEU=Aus Organschaft;
+                             ENU=From Affiliation];
+                  ApplicationArea=#All;
+                  SourceExpr=FromAffiliation;
+                  Editable=AffiliationEnable;
+                  OnValidate=BEGIN
+                               IF NOT FromAffiliation THEN
+                                 OPplusAnalysisSetup.Affiliation := ''
+                               ELSE
+                                 OPplusAnalysisSetup.GET;
+                             END;
+                              }
+
+      { 5157805;2;Field     ;
+                  CaptionML=[DEU=Organschaft;
+                             ENU=Affiliation];
+                  ApplicationArea=#All;
+                  SourceExpr=OPplusAnalysisSetup.Affiliation;
+                  Visible=AffiliationEnable;
+                  Enabled=AffiliationEnable }
+
+      { 5157802;2;Field     ;
+                  CaptionML=[DEU=MwSt. Abrechnung Vorlage;
+                             ENU=VAT Statement Template];
+                  ApplicationArea=#All;
+                  SourceExpr=VATStmtTemplate.Name;
+                  TableRelation="VAT Statement Template" }
+
+      { 5157804;2;Field     ;
+                  CaptionML=[DEU=MwSt. Abrechnung Name;
+                             ENU=VAT Statement Name];
+                  ApplicationArea=#All;
+                  SourceExpr=VATStmtName.Name;
+                  TableRelation="VAT Statement Name";
+                  OnLookup=BEGIN
+                             VATStmtName.SETRANGE("Statement Template Name",VATStmtTemplate.Name);
+                             IF PAGE.RUNMODAL(0,VATStmtName) = ACTION::LookupOK THEN;
+                           END;
+                            }
+
+      { 5157807;2;Field     ;
+                  CaptionML=[DEU=Inkl. Verprobung Steuersachkonten;
+                             ENU=Incl. Proof of VAT-Accounts];
+                  ApplicationArea=#All;
+                  SourceExpr=InclProofOfVATAccounts;
+                  OnValidate=BEGIN
+                               IF NOT InclProofOfVATAccounts THEN
+                                 CLEAR(VATStatementLine2);
+                             END;
+                              }
+
+      { 5157808;2;Field     ;
+                  CaptionML=[DEU=Verprobung Steuersachkonten ab MwSt. Abrechnung Zeilennr.;
+                             ENU=Proof of VAT-Accounts from VAT Statement Line No.];
+                  ApplicationArea=#All;
+                  SourceExpr=VATStatementLine2."Line No.";
+                  Editable=InclProofOfVATAccounts;
+                  OnLookup=BEGIN
+                             VATStatementLine2.SETRANGE("Statement Template Name",VATStmtTemplate.Name);
+                             VATStatementLine2.SETRANGE("Statement Name",VATStmtName.Name);
+                             IF VATStatementLine2.FINDSET THEN;
+                             // Clearing Statement Template Name to avoid Errormessage on Page 317
+                             VATStatementLine2."Statement Template Name" := '';
+                             IF PAGE.RUNMODAL(317,VATStatementLine2) = ACTION::LookupOK THEN;
+                           END;
+                            }
+
+      { 5157806;2;Field     ;
+                  CaptionML=[DEU=MwSt.-Posten einschließen;
+                             ENU=Include VAT Entries];
+                  OptionCaptionML=[DEU=Offen und Geschlossen,Offen,Geschlossen;
+                                   ENU=Open and Closed,Open,Closed];
+                  ApplicationArea=#All;
+                  SourceExpr=Selection }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      GLAccount@5157825 : Record 15;
+      VATEntry@5157803 : Record 254;
+      VATEntry2@5157828 : Record 254;
+      VATBuffer@5157826 : Record 5157883;
+      VATBufferTemp@5157802 : TEMPORARY Record 5157883;
+      VATBufferTemp2@5157808 : TEMPORARY Record 5157883;
+      VATBufferTemp3@5157817 : TEMPORARY Record 5157883;
+      VATStmtTemplate@5157814 : Record 255;
+      VATStmtName@5157816 : Record 257;
+      VATStatementLine@5157815 : Record 256;
+      VATStatementLine2@5157838 : Record 256;
+      VATPostingSetup@5157818 : Record 325;
+      GLVATEntryLink@5157829 : Record 253;
+      GLEntry@5157830 : Record 17;
+      TABuffer@5157831 : TEMPORARY Record 2000000026;
+      GeneralLedgerSetup@5157832 : Record 98;
+      AccBuffer@5157835 : TEMPORARY Record 5157999;
+      Dlg@5157819 : Dialog;
+      Reason@5157805 : Code[30];
+      GlobalDim1Filter@5157834 : Text[80];
+      GlobalDim2Filter@5157827 : Text[150];
+      DateRange@5157804 : Text[80];
+      i@5157807 : Integer;
+      j@5157806 : Integer;
+      OPplusAnalysisSetup@5157822 : Record 5157882;
+      Text001@5157809 : TextConst 'DEU=Posten werden ausgewertet:\;ENU=Entries analyzed         :\';
+      Text002@5157810 : TextConst 'DEU=Mandant    #1#############\;ENU=Company    #1#############\';
+      Text003@5157811 : TextConst 'DEU=Gelesen     #2#############\;ENU=Read       #2#############\';
+      Text004@5157812 : TextConst 'DEU=Summiert  #3#############\;ENU=Totaling   #3#############\';
+      CompName@5157813 : Text[100];
+      Text006@5157820 : TextConst 'DEU=Sie haben die Option "Aus Organschaft" gewählt und einen Mandantenfilter (%1) angegeben. Der Mandantenfilter wird ignoriert und auf Basis der Organschaft aktualisiert.\\Möchten Sie fortfahren?;ENU=You choosed the option "From Affiliation" and entered a company filter (%1). The company filter will be ignored. The update will be on base of the affiliation. \Do you want to proceed?';
+      FromAffiliation@5157824 : Boolean;
+      AffiliationEnable@5157823 : Boolean INDATASET;
+      InclProofOfVATAccounts@5157837 : Boolean INDATASET;
+      CompanyFilterText@5157821 : Text;
+      Selection@5157833 : 'Open and Closed,Open,Closed';
+
+    LOCAL PROCEDURE FillCompanyTemp@5157804();
+    VAR
+      CompanyAff@5157802 : Record 2000000006;
+      OPplusAnalysisSetup2@5157803 : Record 5157882;
+    BEGIN
+      CompanyFilterText := '';
+      IF NOT OPplusAnalysisSetup.GET THEN
+        OPplusAnalysisSetup.INIT;
+      IF (OPplusAnalysisSetup.Affiliation <> '') AND FromAffiliation THEN BEGIN
+        IF CompanyAff.FINDSET THEN BEGIN
+          REPEAT
+            OPplusAnalysisSetup2.CHANGECOMPANY(CompanyAff.Name);
+            IF OPplusAnalysisSetup2.GET THEN
+              IF OPplusAnalysisSetup2.Affiliation = OPplusAnalysisSetup.Affiliation THEN BEGIN
+                IF CompanyFilterText = '' THEN
+                  CompanyFilterText := '''' + CompanyAff.Name + ''''
+                ELSE
+                  CompanyFilterText := CompanyFilterText + '|' + '''' + CompanyAff.Name + '''';
+              END;
+          UNTIL CompanyAff.NEXT = 0;
+        END;
+      END ELSE
+        CompanyFilterText := '''' + COMPANYNAME + '''';
+    END;
+
+    LOCAL PROCEDURE InsertVATBuffer@5157802(GLEntry@5157802 : Record 17;EntryType@5157803 : 'G/L Entry,VAT Entry,VAT Total,VAT G/L Account');
+    BEGIN
+      VATBufferTemp.INIT;
+      VATBufferTemp."Entry Type" := EntryType;
+
+      IF CompName <> '' THEN
+        VATBufferTemp.Company := COPYSTR(CompanyFilter.Name,1,MAXSTRLEN(VATBufferTemp.Company));
+      VATBufferTemp."G/L Account No." := GLEntry."G/L Account No.";
+      IF GLAccount."No." <> GLEntry."G/L Account No." THEN BEGIN
+        IF GLAccount.GET(GLEntry."G/L Account No.") THEN
+          VATBufferTemp.Name := GLAccount.Name;
+      END ELSE
+        VATBufferTemp.Name := GLAccount.Name;
+      VATBufferTemp."Gen. Posting Type" := GLEntry."Gen. Posting Type";
+      VATBufferTemp."VAT Bus. Posting Group" := GLEntry."VAT Bus. Posting Group";
+      VATBufferTemp."VAT Prod. Posting Group" := GLEntry."VAT Prod. Posting Group";
+      VATBufferTemp."Reason Code-Filter" := COPYSTR(Reason,1,MAXSTRLEN(VATBufferTemp."Reason Code-Filter"));
+      VATBufferTemp."Date Range" := DateRange;
+      VATBufferTemp."Global Dimension 1 Filter" := GlobalDim1Filter;
+      VATBufferTemp."Global Dimension 2 Filter" := GlobalDim2Filter;
+      VATBufferTemp.Amount := 0;
+      VATBufferTemp."VAT Amount" := 0;
+      VATBufferTemp.INSERT;
+    END;
+
+    LOCAL PROCEDURE ModifyVATBuffer@5157803(Amount@5157802 : Decimal;VATAmount@5157803 : Decimal;DebitAmount@5157804 : Decimal;CreditAmount@5157805 : Decimal);
+    BEGIN
+      VATBufferTemp.Amount := VATBufferTemp.Amount + Amount;
+      VATBufferTemp."VAT Amount" := VATBufferTemp."VAT Amount" + VATAmount;
+      VATBufferTemp."Debit Amount" := VATBufferTemp."Debit Amount" + DebitAmount;
+      VATBufferTemp."Credit Amount" := VATBufferTemp."Credit Amount" + CreditAmount;
+      VATBufferTemp.MODIFY;
+
+      i := i + 1;
+      IF i MOD 100 = 0 THEN
+        Dlg.UPDATE;
+    END;
+
+    PROCEDURE InitializeRequest@5157807(NewFromAffiliation@5157802 : Boolean;NewVATStmtTemplateName@5157804 : Code[10];NewVATStmtNameName@5157805 : Code[10];NewSelection@5157803 : 'Open and Closed,Open,Closed');
+    BEGIN
+      FromAffiliation := NewFromAffiliation;
+      VATStmtTemplate.Name := NewVATStmtTemplateName;
+      VATStmtName.Name := NewVATStmtNameName;
+      Selection := NewSelection;
+    END;
+
+    LOCAL PROCEDURE FillVATAccFromVATPostingSetup@5157805(Company@5157804 : Text[30];VAR AccountBuffer@5157805 : TEMPORARY Record 5157999);
+    VAR
+      VATPostingSetup2@5157802 : Record 325;
+    BEGIN
+      AccountBuffer.DELETEALL;
+      VATPostingSetup2.CHANGECOMPANY(Company);
+      IF VATPostingSetup2.FINDSET THEN BEGIN
+        REPEAT
+          InsertVATAccountBuffer(AccountBuffer,VATPostingSetup2."Sales VAT Account");
+          InsertVATAccountBuffer(AccountBuffer,VATPostingSetup2."Sales VAT Unreal. Account");
+          InsertVATAccountBuffer(AccountBuffer,VATPostingSetup2."Purchase VAT Account");
+          InsertVATAccountBuffer(AccountBuffer,VATPostingSetup2."Purch. VAT Unreal. Account");
+          InsertVATAccountBuffer(AccountBuffer,VATPostingSetup2."Reverse Chrg. VAT Acc.");
+          InsertVATAccountBuffer(AccountBuffer,VATPostingSetup2."Reverse Chrg. VAT Unreal. Acc.");
+        UNTIL VATPostingSetup2.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertVATAccountBuffer@5157808(VAR AccountBuffer@5157802 : TEMPORARY Record 5157999;AccountNo@5157803 : Code[20]);
+    BEGIN
+      IF AccountNo = '' THEN
+        EXIT;
+      IF AccountBuffer.GET(AccountNo) THEN
+        EXIT;
+      AccountBuffer."No." := AccountNo;
+      AccountBuffer.INSERT;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,10 @@
       CrMemoCancellationMsg@1067 : TextConst '@@@="%1 = Document No.";DEU=Stornierung der Gutschrift %1.;ENU=Cancellation of credit memo %1.';
       CopyExtText@1068 : Boolean;
       CopyJobData@1069 : Boolean;
+      "+++OPplus+++"@5157806 : Integer;
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+      PmtTools@5157802 : Codeunit 5157892;
+      OPplusTriggerMgt@5483220 : Codeunit 5158001;
 
     [External]
     PROCEDURE SetProperties@2(NewIncludeHeader@1001 : Boolean;NewRecalculateLines@1000 : Boolean;NewMoveNegLines@1006 : Boolean;NewCreateToHeader@1002 : Boolean;NewHideDialog@1003 : Boolean;NewExactCostRevMandatory@1004 : Boolean;NewApplyFully@1005 : Boolean);
@@ -333,6 +337,10 @@
               "Payment Discount %" := 0;
               "Pmt. Discount Date" := 0D;
             END;
+            // gbedv PMT -------------------------------------------------- BEGIN
+            IF OPPLicenseInfo.IsPmt THEN
+              PmtTools.CopySinglePmtSales(FromDocNo,ToSalesHeader);
+            // gbedv PMT -------------------------------------------------- END
           END;
 
           OnBeforeModifySalesHeader(ToSalesHeader,FromDocType,FromDocNo,IncludeHeader,FromDocOccurrenceNo,FromDocVersionNo);
@@ -750,6 +758,10 @@
               "Payment Discount %" := 0;
               "Pmt. Discount Date" := 0D;
             END;
+            // gbedv PMT -------------------------------------------------- BEGIN
+            IF OPPLicenseInfo.IsPmt THEN
+              PmtTools.CopySinglePmtPurch(FromDocNo,ToPurchHeader);
+            // gbedv PMT -------------------------------------------------- END
           END;
 
           OnBeforeModifyPurchHeader(ToPurchHeader,FromDocType,FromDocNo,IncludeHeader,FromDocOccurrenceNo,FromDocVersionNo);
@@ -1203,6 +1215,10 @@
           ToSalesLine."Job Contract Entry No." := FromSalesLine."Job Contract Entry No.";
       END;
 
+      // gbedv FA ------------------------------------------------- BEGIN
+      OPplusTriggerMgt.SetFAErrorEntryNoSales(ToSalesLine,FromSalesLine,FromSalesHeader."No.",FromSalesHeader."Posting Date");
+      // gbedv FA ------------------------------------------------- END
+
       IF (ToSalesHeader."Language Code" <> FromSalesHeader."Language Code") OR RecalculateLines OR CopyExtText THEN BEGIN
         IF TransferExtendedText.SalesCheckIfAnyExtText(ToSalesLine,FALSE) THEN BEGIN
           TransferExtendedText.InsertSalesExtText(ToSalesLine);
@@ -1502,7 +1518,9 @@
         ToPurchLine.VALIDATE(Quantity,-FromPurchLine.Quantity);
         ToPurchLine."Appl.-to Item Entry" := FromPurchLine."Appl.-to Item Entry"
       END;
-
+      // gbedv FA ------------------------------------------------- BEGIN
+      OPplusTriggerMgt.SetFAErrorEntryNoPurch(ToPurchLine,FromPurchLine,FromPurchHeader."No.",FromPurchHeader."Posting Date");
+      // gbedv FA ------------------------------------------------- END
       IF (ToPurchHeader."Language Code" <> FromPurchHeader."Language Code") OR RecalculateLines OR CopyExtText THEN BEGIN
         IF TransferExtendedText.PurchCheckIfAnyExtText(ToPurchLine,FALSE) THEN BEGIN
           TransferExtendedText.InsertPurchExtText(ToPurchLine);
@@ -6858,6 +6876,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.10.12   OPplus Payment
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

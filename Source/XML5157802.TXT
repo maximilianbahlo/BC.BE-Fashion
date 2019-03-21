@@ -1,0 +1,120 @@
+﻿OBJECT XMLport 5157802 ECB Currency Ex. Rate Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EZB Währungswechselkurse importieren;
+               ENU=ECB Currency Exchange Rates Import];
+    Direction=Import;
+    OnPreXMLport=BEGIN
+                    Window.OPEN(STRSUBSTNO(Text002,'#1###########'));
+                 END;
+
+    OnPostXMLport=BEGIN
+                    IF GUIALLOWED THEN
+                      MESSAGE(Text001,Totals);
+                    Window.CLOSE;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{FE68B62B-1037-4BB8-854B-C5B9312746EC}];  ;Envelope            ;Element ;Text    ;
+                                                  TextType=Text }
+
+    { [{379433AC-D774-4DF4-8A83-4E2B2E75B43E}];1 ;subject             ;Element ;Text     }
+
+    { [{A2B9B6B0-52D1-4501-B83B-E114F4058204}];1 ;Sender              ;Element ;Text     }
+
+    { [{CE153647-CA07-4D1E-ABAA-5760D2C7E4DC}];2 ;name                ;Element ;Text     }
+
+    { [{2DC24021-228A-47F3-9BA5-FFED159B2F3C}];1 ;Cube                ;Element ;Text     }
+
+    { [{8C82D299-5D92-40F6-8A5B-C3431C5DFFB2}];2 ;Cube                ;Element ;Text    ;
+                                                  VariableName=Cube2 }
+
+    { [{AC53FD39-DDCF-4222-B779-49DB4117FED5}];3 ;time                ;Attribute;Text   ;
+                                                  VariableName=StartingDate }
+
+    { [{55AB1FC2-5BB8-4BFE-B641-F6939F7551BB}];3 ;Cube                ;Element ;Text    ;
+                                                  VariableName=Cube3;
+                                                  Import::OnAfterAssignVariable=VAR
+                                                                                  CurrExRate@5157802 : Record 330;
+                                                                                  Currency@5157803 : Record 4;
+                                                                                  StartDate@5157804 : Date;
+                                                                                BEGIN
+                                                                                  WITH Currency DO BEGIN
+                                                                                    IF GET(CurrCode) THEN BEGIN
+                                                                                      CurrExRate.INIT;
+                                                                                      EVALUATE(StartDate,StartingDate,9);
+                                                                                      IF NOT CurrExRate.GET(CurrCode,StartDate) THEN BEGIN
+                                                                                        CurrExRate."Currency Code":= CurrCode;
+                                                                                        CurrExRate."Starting Date" := StartDate;
+                                                                                        CurrExRate.INSERT;
+                                                                                      END;
+                                                                                      EVALUATE(CurrExRate."Exchange Rate Amount",ExchangeRateAmount,9);
+                                                                                      EVALUATE(CurrExRate."Adjustment Exch. Rate Amount",ExchangeRateAmount,9);
+                                                                                      CurrExRate.VALIDATE("Relational Exch. Rate Amount", 1);
+                                                                                      CurrExRate."Fix Exchange Rate Amount" := CurrExRate."Fix Exchange Rate Amount"::"Relational Currency";
+                                                                                      CurrExRate."Relational Adjmt Exch Rate Amt" := 1;
+                                                                                      Totals := Totals + 1;
+                                                                                      CurrExRate.MODIFY;
+                                                                                    END;
+                                                                                    Window.UPDATE(1,Totals);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{854AC443-620B-4DF4-9E49-BDE932BB060E}];4 ;currency            ;Attribute;Text   ;
+                                                  VariableName=CurrCode;
+                                                  DataType=OemCode;
+                                                  Occurrence=Optional }
+
+    { [{3580C197-4EEC-41DF-B712-76EC332BE5D2}];4 ;rate                ;Attribute;Text   ;
+                                                  VariableName=ExchangeRateAmount;
+                                                  DataType=Decimal;
+                                                  Occurrence=Optional }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=EZB Währungswechselkurse importieren;
+                 ENU=ECB Currency Exchange Rates Import];
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      Text001@5157806 : TextConst 'DEU=%1 Wechselkurse wurden verarbeitet.;ENU=%1 currency rates processed.';
+      Totals@5157804 : Integer;
+      Window@5157803 : Dialog;
+      Text002@5157805 : TextConst 'DEU=verarbeite %1;ENU=import %1';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   23.04.09   Extended Application
+                      - Object created (modifiziert mit Genehmigung von Marc Teuber www.navision24.de)
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

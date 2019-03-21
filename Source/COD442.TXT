@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP11.00;
   }
   PROPERTIES
   {
@@ -1067,6 +1067,8 @@
     LOCAL PROCEDURE PostCustomerEntry@33(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1008 : Record 461;TotalPrepmtInvLineBufferLCY@1009 : Record 461;DocumentType@1010 : 'Invoice,Credit Memo';PostingDescription@1002 : Text[50];DocType@1003 : Option;DocNo@1004 : Code[20];ExtDocNo@1005 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1007 : Code[20];CalcPmtDisc@1011 : Boolean);
     VAR
       GenJnlLine@1001 : Record 81;
+      "+++OPplus+++"@5157803 : Integer;
+      OPPTriggerMgt@5157802 : Codeunit 5158001;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -1085,6 +1087,9 @@
         "Profit (LCY)" := -TotalPrepmtInvLineBufferLCY.Amount;
 
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
+        // gbedv OPP -------------------------------------------------- BEGIN
+        OPPTriggerMgt.SalesPostPrePmt(SalesHeader,GenJnlLine);
+        // gbedv OPP -------------------------------------------------- END
 
         OnBeforePostCustomerEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY,SuppressCommit);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
@@ -1603,6 +1608,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  14.04.11   OPplus Payment
+      -----------------------------------------------------
+    }
     END.
   }
 }

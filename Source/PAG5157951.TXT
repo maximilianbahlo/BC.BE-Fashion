@@ -1,0 +1,285 @@
+﻿OBJECT Page 5157951 Pmt. Schema Orderer Bank Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsschema Auftraggeberbank Karte;
+               ENU=Pmt. Schema Orderer Bank Card];
+    SourceTable=Table5157912;
+    ActionList=ACTIONS
+    {
+      { 5157814 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157824 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Vorgabe;
+                                 ENU=Default] }
+      { 5157841 ;2   ;Action    ;
+                      Name=Default2016;
+                      CaptionML=[DEU=Version 3.0 (2016);
+                                 ENU=Default 2016];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDefault('2016');
+                               END;
+                                }
+      { 5157813 ;2   ;Action    ;
+                      Name=Default2013;
+                      CaptionML=[DEU=Version 2.7 (2013);
+                                 ENU=Default 2013];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDefault('2013');
+                               END;
+                                }
+      { 5157820 ;2   ;Action    ;
+                      Name=Default2012;
+                      CaptionML=[DEU=Version 2.6 (2012);
+                                 ENU=Default 2012];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDefault('2012');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157847;1;Group     ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Account No." }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code" }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document xmlns";
+                OnAssistEdit=BEGIN
+                               OnDocumentAssist;
+                             END;
+                              }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="xmlns:xsi";
+                OnAssistEdit=BEGIN
+                               OnXSIAssist;
+                             END;
+                              }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="xsi:schemaLocation";
+                OnAssistEdit=BEGIN
+                               ONLocationAssist;
+                             END;
+                              }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=EndToEndTag }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=EndToEndIdOption;
+                Visible=FALSE }
+
+    { 5157851;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=BtchBookg }
+
+    { 5157843;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amendment SMNDA Tag" }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Transfer Postal Address" }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Clearing Sender ID" }
+
+    { 5157830;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Clearing Means of Ident." }
+
+    { 5157831;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Exp. Curr. Code Orig. Bank Acc" }
+
+    { 5157832;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Creation Time No Fract. Sec." }
+
+    { 5157833;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No Postal Address for InitgPty" }
+
+    { 5157842;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="InitgPty: Placement ID/Address" }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Transfer Customer Reference" }
+
+    { 5157838;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Format Customer Reference" }
+
+    { 5157803;1;Group     ;
+                Name=SEPA;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=Group }
+
+    { 5157850;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Extd. Charset" }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Due in Pmt. File" }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Version SCT" }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA Version SDD" }
+
+    { 5157852;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=SepaFilePerBatch }
+
+    { 5157846;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="BIC mandatory" }
+
+    { 5157848;1;Group     ;
+                Name=ISO Payment;
+                CaptionML=[DEU=ISO Zahlung;
+                           ENU=ISO Payment];
+                GroupType=Group }
+
+    { 5157844;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="ISO Pmt: Full Unicode Charset" }
+
+    { 5157839;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="ISO Pmt: Group by Currency" }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Header SvcLvl" }
+
+    { 5157854;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Unstruct. and Struct. Ref." }
+
+    { 5157849;1;Group     ;
+                Name=MTn Payment;
+                CaptionML=[DEU=MTn Zahlung;
+                           ENU=MTn Payment];
+                GroupType=Group }
+
+    { 5157818;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Header" }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Format VIR 2000" }
+
+    { 5157837;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Segment 50H:" }
+
+    { 5157836;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Segment 52A" }
+
+    { 5157835;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Segment 77B" }
+
+    { 5157834;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT: one physical file per Head" }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT: use line nos. in address" }
+
+    { 5157840;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="MT101: Use Short Header" }
+
+    { 5157812;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157811;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157810;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.10.12   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,344 @@
+﻿OBJECT Page 5157911 Bank Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bank SubPage;
+               ENU=Bank SubPage];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table270;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    CardPageID=Payment Proposal Bank View;
+    OnOpenPage=BEGIN
+                 InsertTempBankaccounts;
+                 FirstBankAccount := TRUE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF FirstBankAccount THEN
+                         UpdateTempBankaccounts;
+
+                       ColouredLineStyleExpr := 'Standard';
+                       TotalPmtAmountLCY := 0;
+                       CALCFIELDS("Total Payment Amount");
+                       IF "Total Payment Amount" <> 0 THEN BEGIN
+                         IF BalAccount = "No." THEN
+                           ColouredLineStyleExpr := 'Favorable'
+                         ELSE
+                           ColouredLineStyleExpr := 'Unfavorable';
+                         TotalPmtAmountLCY := PmtAmountLCY;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157814 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157812 ;1   ;Action    ;
+                      ShortCutKey=F2;
+                      CaptionML=[DEU=Ändern Ein/Aus;
+                                 ENU=Edit On/Off];
+                      ApplicationArea=#All;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 IsEditable := NOT IsEditable;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157818 ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlbetrag auf Banken aufteilen;
+                                 ENU=Split Amount];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Splitlines;
+                      OnAction=BEGIN
+                                 SplitPaymentAmount;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157820;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                Editable=IsEditable;
+                GroupType=Repeater }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Name 2";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Address;
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Address 2";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=City;
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Contact;
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Phone No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Min. Balance";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Balance;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="PIP Amount";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157823;2;Field     ;
+                DrillDown=No;
+                AssistEdit=No;
+                ApplicationArea=#All;
+                SourceExpr="Total Payment Amount";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Balance (LCY)";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="PIP Amount (LCY)";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157804;2;Field     ;
+                DrillDown=No;
+                AssistEdit=No;
+                CaptionML=[DEU=Zahlungssumme (MW);
+                           ENU=Total Payment Amount (LCY)];
+                ApplicationArea=#All;
+                SourceExpr=TotalPmtAmountLCY;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Split Amount (LCY)";
+                StyleExpr=ColouredLineStyleExpr;
+                OnValidate=BEGIN
+                             IF BalAccount = "No." THEN
+                               "Split Amount (LCY)" := 0;
+                           END;
+                            }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Priority;
+                StyleExpr=ColouredLineStyleExpr;
+                OnValidate=BEGIN
+                             IF BalAccount = "No." THEN
+                               Priority := 0;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      ColouredLineStyleExpr@5157802 : Text[30] INDATASET;
+      IsEditable@5157803 : Boolean INDATASET;
+      TotalPmtAmountLCY@5157804 : Decimal;
+      BalAccount@5157805 : Code[20];
+      FirstBankAccount@5157806 : Boolean;
+      StatusMsg@5157808 : TextConst 'DEU=Der Status muss %1, %2 oder %3 sein.;ENU=The status must be %1, %2 or %3.';
+      OptionTxt@5157807 : TextConst 'DEU=Offen,Bearbeitet,Freigegeben,Bezahlt,Buchung in Bearbeitung,Gebucht;ENU=Open,Finished,Released,Payment Done,Posting in Process,Posted';
+
+    LOCAL PROCEDURE InsertTempBankaccounts@5157803();
+    VAR
+      BankAccount@5157802 : Record 270;
+    BEGIN
+      BankAccount.COPYFILTERS(Rec);
+      BankAccount.SETRANGE(Blocked,FALSE);
+      IF BankAccount.FINDSET THEN
+        REPEAT
+          Rec := BankAccount;
+          Priority := 99;
+          INSERT;
+        UNTIL BankAccount.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateTempBankaccounts@5157810();
+    VAR
+      PmtProposal@5157802 : Record 5157895;
+    BEGIN
+      FirstBankAccount := FALSE;
+      FILTERGROUP(4);
+      PmtProposal.SETFILTER("Journal Template Name",GETFILTER("Journal Template Filter"));
+      PmtProposal.SETFILTER("Journal Batch Name",GETFILTER("Journal Batch Filter"));
+      FILTERGROUP(0);
+      IF PmtProposal.FINDFIRST THEN
+        BalAccount := PmtProposal."Bal. Account No.";
+      IF FINDSET THEN
+        REPEAT
+          IF BalAccount = "No." THEN BEGIN
+            Priority := 0;
+            MODIFY;
+          END;
+        UNTIL NEXT = 0;
+      SETCURRENTKEY(Priority);
+      IF FINDFIRST THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE PmtAmountLCY@5157802() Result : Decimal;
+    VAR
+      PmtHead@5157802 : Record 5157896;
+    BEGIN
+      IF "Total Payment Amount" = 0 THEN
+        EXIT(0);
+      FILTERGROUP(4);
+      PmtHead.SETFILTER("Gen. Journal Template",GETFILTER("Journal Template Filter"));
+      PmtHead.SETFILTER("Gen. Journal Batch",GETFILTER("Journal Batch Filter"));
+      PmtHead.SETRANGE("Bal. Account No.","No.");
+      FILTERGROUP(0);
+      IF PmtHead.FINDSET THEN
+        REPEAT
+          PmtHead.CALCFIELDS("Pmt. Amount (LCY)");
+          Result += PmtHead."Pmt. Amount (LCY)";
+        UNTIL PmtHead.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SplitPaymentAmount@5157808();
+    VAR
+      BankAccountSaveView@5157804 : Record 270;
+      PmtProposal@5157805 : Record 5157895;
+      PmtHead@5157803 : Record 5157896;
+      SplitAmount@5157802 : Decimal;
+    BEGIN
+      FILTERGROUP(4);
+      PmtProposal.SETFILTER("Journal Template Name",GETFILTER("Journal Template Filter"));
+      PmtProposal.SETFILTER("Journal Batch Name",GETFILTER("Journal Batch Filter"));
+      FILTERGROUP(0);
+      IF PmtProposal.FINDFIRST THEN
+        IF PmtProposal.Status >= PmtProposal.Status::"Payment Done" THEN
+          ERROR(StatusMsg,
+            SELECTSTR(PmtProposal.Status::Open + 1,OptionTxt),
+            SELECTSTR(PmtProposal.Status::Finished + 1,OptionTxt),
+            SELECTSTR(PmtProposal.Status::Released + 1,OptionTxt));
+
+      BankAccountSaveView.COPY(Rec);
+      SETCURRENTKEY(Priority);
+      IF FINDSET THEN
+        REPEAT
+          IF (BalAccount <> "No.") AND ("Split Amount (LCY)" <> 0) THEN BEGIN
+            PmtHead.SETCURRENTKEY("Pmt. Amount (LCY)");
+            IF "Split Amount (LCY)" > 0 THEN
+              PmtHead.ASCENDING(FALSE)
+            ELSE
+              PmtHead.ASCENDING(TRUE);
+            FILTERGROUP(4);
+            PmtHead.SETFILTER("Gen. Journal Template",GETFILTER("Journal Template Filter"));
+            PmtHead.SETFILTER("Gen. Journal Batch",GETFILTER("Journal Batch Filter"));
+            FILTERGROUP(0);
+            PmtHead.SETRANGE("Bal. Account Type",PmtHead."Bal. Account Type"::"Bank Account");
+            PmtHead.SETRANGE("Bal. Account No.",BalAccount);
+            IF PmtHead.FINDSET THEN BEGIN
+              SplitAmount := "Split Amount (LCY)";
+              REPEAT
+                PmtHead.CALCFIELDS("Pmt. Amount (LCY)");
+                IF (("Split Amount (LCY)" < 0 ) AND (PmtHead."Pmt. Amount (LCY)" >= SplitAmount) AND ((PmtHead."Pmt. Amount (LCY)" - SplitAmount) >= 0)) OR
+                   (("Split Amount (LCY)" > 0 ) AND (PmtHead."Pmt. Amount (LCY)" <= SplitAmount) AND ((PmtHead."Pmt. Amount (LCY)" - SplitAmount) <= 0))
+                THEN BEGIN
+                  PmtHead.VALIDATE("Bal. Account No.","No.");
+                  SplitAmount := SplitAmount - PmtHead."Pmt. Amount (LCY)";
+                  PmtHead.MODIFY;
+                END;
+              UNTIL PmtHead.NEXT = 0;
+            END;
+            IF SplitAmount <> "Split Amount (LCY)" THEN BEGIN
+              "Split Amount (LCY)" := SplitAmount;
+              MODIFY;
+            END;
+          END;
+
+        UNTIL NEXT = 0;
+
+      Rec.COPY(BankAccountSaveView);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

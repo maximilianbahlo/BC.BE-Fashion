@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00,11;
   }
   PROPERTIES
   {
@@ -129,7 +129,6 @@
             MakeInventoryAdjustment;
             UpdateLastPostingNos(PurchHeader);
             FinalizePosting(PurchHeader,TempDropShptPostBuffer,EverythingInvoiced);
-
             Rec := PurchHeader;
 
             IF NOT (InvtPickPutaway OR SuppressCommit) THEN BEGIN
@@ -298,6 +297,11 @@
       InvPickExistsErr@1057 : TextConst 'DEU=Eine oder mehrere zugehörige Lagerkommissionierungen müssen vor der Buchung der Lieferung registriert werden.;ENU=One or more related inventory picks must be registered before you can post the shipment.';
       InvPutAwayExistsErr@1056 : TextConst 'DEU=Eine oder mehrere zugehörige Lagereinlagerungen müssen vor der Buchung des Wareneingangs registriert werden.;ENU=One or more related inventory put-aways must be registered before you can post the receipt.';
       SuppressCommit@1062 : Boolean;
+      "+++OPplus+++"@5157807 : Integer;
+      OPPLicenseInfo@5157808 : Codeunit 5158000;
+      OPPTriggerMgt@5157810 : Codeunit 5158001;
+      GlobalPurchLine@5157803 : Record 39;
+      AnalysisTools@5157804 : Codeunit 5157882;
 
     LOCAL PROCEDURE CopyToTempLines@174(PurchHeader@1001 : Record 38);
     VAR
@@ -2044,7 +2048,9 @@
 
       OnFillInvoicePostBufferOnAfterInitAmounts(
         PurchHeader,PurchLine,PurchLineACY,TempInvoicePostBuffer,InvoicePostBuffer,TotalAmount,TotalAmountACY);
-
+      // gbedv OPP -------------------------------------------------- BEGIN
+      GlobalPurchLine := PurchLine;
+      // gbedv OPP -------------------------------------------------- END
       IF PurchSetup."Discount Posting" IN
          [PurchSetup."Discount Posting"::"Invoice Discounts",PurchSetup."Discount Posting"::"All Discounts"]
       THEN BEGIN
@@ -2165,8 +2171,16 @@
       IF InvoicePostBuffer.Type = InvoicePostBuffer.Type::"Fixed Asset" THEN BEGIN
         FALineNo := FALineNo + 1;
         InvoicePostBuffer."Fixed Asset Line No." := FALineNo;
+        // gbedv FA --------------------------------------------------- BEGIN
+        OPPTriggerMgt.MoveFAErrorEntryNo(InvoicePostBuffer,GlobalPurchLine."FA Error Entry No.");
+        // gbedv FA --------------------------------------------------- END
       END;
 
+      // gbedv EA --------------------------------------------------- BEGIN
+      IF OPPLicenseInfo.GetDocLineSettingPurch() THEN
+        IF InvoicePostBuffer.Type IN [InvoicePostBuffer.Type::"Fixed Asset",InvoicePostBuffer.Type::"G/L Account"] THEN
+          InvoicePostBuffer."Fixed Asset Line No." := GlobalPurchLine."Line No.";
+      // gbedv EA --------------------------------------------------- END
       TempInvoicePostBuffer.Update(InvoicePostBuffer,InvDefLineNo,DeferralLineNo);
     END;
 
@@ -5936,6 +5950,10 @@
                       TempInvoicePostBuffer."VAT Amount",0);
               END;
           END;
+          // gbedv TAX -------------------------------------------------- BEGIN
+          IF OPPLicenseInfo.IsAnalysisLicensed THEN
+            AnalysisTools.UpdatePurchInvPostingBuffer(TempInvoicePostBuffer);
+          // gbedv TAX -------------------------------------------------- END;
 
           GLEntryNo := PostInvoicePostBufferLine(PurchHeader,TempInvoicePostBuffer);
 
@@ -6965,6 +6983,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.09.14   OPplus Modules
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

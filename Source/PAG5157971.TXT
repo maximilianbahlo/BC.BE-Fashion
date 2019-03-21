@@ -1,0 +1,386 @@
+﻿OBJECT Page 5157971 OPP Vendor Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,MP;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Kreditorenkarte;
+               ENU=OPplus Vendor Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table23;
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157819 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157818 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Kreditor;
+                                 ENU=Vendor];
+                      Image=Vendor }
+      { 5157817 ;2   ;Action    ;
+                      Name=ShowDimensions;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#All;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(23),
+                                  No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process }
+      { 5157816 ;2   ;Action    ;
+                      Name=ShowBankAccounts;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 426;
+                      RunPageLink=Vendor No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Process }
+      { 5157828 ;2   ;Action    ;
+                      Name=ShowImpBankAccounts;
+                      CaptionML=[DEU=Importierte Bankkonten;
+                                 ENU=Imported Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157952;
+                      RunPageView=SORTING(Account Type,Account No.,Code)
+                                  WHERE(Account Type=CONST(Vendor));
+                      RunPageLink=Account No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Bank;
+                      PromotedCategory=Process }
+      { 5157825 ;2   ;Action    ;
+                      Name=ShowLedgerEntries;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ApplicationArea=#All;
+                      RunObject=Page 29;
+                      RunPageView=SORTING(Vendor No.);
+                      RunPageLink=Vendor No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=VendorLedger;
+                      PromotedCategory=Process }
+      { 5157809 ;2   ;Action    ;
+                      Name=AccSettingsBase;
+                      CaptionML=[DEU=Kontoeinstellungen Basis;
+                                 ENU=Account Settings Base];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157953;
+                      RunPageView=SORTING(Account Type,Account No.)
+                                  WHERE(Account Type=CONST(Vendor));
+                      RunPageLink=Account No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Apply;
+                      PromotedCategory=Process }
+      { 5157820 ;2   ;Action    ;
+                      Name=AccSettingsPmt;
+                      CaptionML=[DEU=Kontoeinstellungen Zahlung;
+                                 ENU=Account Settings Payment];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157954;
+                      RunPageView=WHERE(Account Type=CONST(Vendor));
+                      RunPageLink=Account No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Payment;
+                      PromotedCategory=Process }
+      { 5157844 ;2   ;Action    ;
+                      Name=SendBalAckSingle;
+                      CaptionML=[DEU=Saldenbestätigung senden;
+                                 ENU=Print Balance Acknowledgement];
+                      ToolTipML=[DEU=Es wird der aktuelle Kreditor für die Saldenbestätigung herangezogen.;
+                                 ENU=The current vendor will be used for the balance acknowledgment.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=SendEmailPDF;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ViewsandListsTools@5157802 : Codeunit 5157862;
+                               BEGIN
+                                 ViewsandListsTools.SendBalAckMail(5157871,"No.",FALSE,'');
+                               END;
+                                }
+      { 5157845 ;2   ;Action    ;
+                      Name=SendBalAckMultiple;
+                      CaptionML=[DEU=Alle Saldenbestätigungen senden;
+                                 ENU=Send all Balance Acknowledgements];
+                      ToolTipML=[DEU=Es werden alle gefilterten Kreditoren für die Saldenbestätigung herangezogen.;
+                                 ENU=All filtered vendors will be used for the balance acknowledgment.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=SendEmailPDF;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ViewsandListsTools@5157802 : Codeunit 5157862;
+                               BEGIN
+                                 ViewsandListsTools.SendBalAckMail(5157871,"No.",TRUE,GETFILTER("No."));
+                               END;
+                                }
+      { 5157804 ;2   ;Action    ;
+                      Name=InfoVersion;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPLicenseInfo.GetVersion;
+                               END;
+                                }
+      { 5157823 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5157829 ;1   ;Action    ;
+                      Name=RepVendorOpenEntries;
+                      CaptionML=[DEU=Kreditor - Offene Posten;
+                                 ENU=Vendor - Open Entries];
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"Vendor - Open Entries","No.");
+                               END;
+                                }
+      { 5157830 ;1   ;Action    ;
+                      Name=RepExtVendDetailTrialBal;
+                      CaptionML=[DEU=Erw. Kreditor - Kontoblatt;
+                                 ENU=Ext. Vend. Detail Trial Bal.];
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"Ext. Vend. Detail Trial Bal.","No.");
+                               END;
+                                }
+      { 5157831 ;1   ;Action    ;
+                      Name=RepVendBalAcknowledgement;
+                      CaptionML=[DEU=Kreditor Saldenbestätigung;
+                                 ENU=Vend Balance Acknowledgement];
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"Vend Balance Acknowledgement","No.");
+                               END;
+                                }
+      { 5157832 ;1   ;Action    ;
+                      Name=RepExtVendorTotalBalance;
+                      CaptionML=[DEU=Erw. Kreditor - Summen Saldenliste;
+                                 ENU=Ext. Vendor Total-Balance];
+                      Visible=OPplusTAXEnabled;
+                      Enabled=OPplusTAXEnabled;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"Ext. Vendor Total-Balance","No.");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Address;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=City;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157821;1;Group     ;
+                Name=Base;
+                CaptionML=[DEU=Basis;
+                           ENU=Base];
+                Visible=OPplusEnabled;
+                GroupType=Group }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Value Date Calculation";
+                Enabled=OPplusMPEnabled }
+
+    { 5157822;1;Group     ;
+                Name=Payments;
+                CaptionML=[DEU=Zahlungsverkehr;
+                           ENU=Payments];
+                Visible=OPplusPmtEnabled;
+                GroupType=Group }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Terms Code" }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Preferred Bank Account Code" }
+
+    { 5157841;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Advice Shipping Type" }
+
+    { 5157839;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Advice Shipping Address" }
+
+    { 5157824;1;Group     ;
+                Name=Associations;
+                CaptionML=[DEU=Verbände;
+                           ENU=Associations];
+                Visible=OPplusExtEnabled;
+                GroupType=Group }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Association No." }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Association Sort Code" }
+
+    { 5157838;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Linked Customers" }
+
+    { 5157810;1;Group     ;
+                Name=ExtendedLists;
+                CaptionML=[DEU=Postenanzeige und Druck;
+                           ENU=Extended Lists and Reports];
+                Visible=OPplusVALEnabled;
+                GroupType=Group }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Balance Acknowledgement Code" }
+
+    { 5157843;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Ack. Shipping Type" }
+
+    { 5157842;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Ack. Shipping Address" }
+
+    { 5157837;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Last Posting at";
+                Editable=FALSE }
+
+    { 5157840;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Highest Reminder Level";
+                Visible=OPplusExtEnabled;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157808 : Codeunit 5158000;
+      OPplusEnabled@5157807 : Boolean INDATASET;
+      OPplusExtEnabled@5157806 : Boolean INDATASET;
+      OPplusPmtEnabled@5157805 : Boolean INDATASET;
+      OPplusVALEnabled@5157804 : Boolean INDATASET;
+      OPplusINSEnabled@5157803 : Boolean INDATASET;
+      OPplusMPEnabled@5157809 : Boolean INDATASET;
+      OPplusTAXEnabled@5157802 : Boolean;
+
+    LOCAL PROCEDURE SetupOPplus@5157804();
+    BEGIN
+      OPplusEnabled := FALSE;
+      OPplusExtEnabled := FALSE;
+      OPplusVALEnabled := FALSE;
+      OPplusPmtEnabled := FALSE;
+      OPplusTAXEnabled := FALSE;
+      IF OPPLicenseInfo.IsBasics THEN
+        OPplusEnabled := TRUE;
+      IF OPPLicenseInfo.IsExtended THEN
+        OPplusExtEnabled := TRUE;
+      IF OPPLicenseInfo.IsVaL THEN
+        OPplusVALEnabled := TRUE;
+      IF OPPLicenseInfo.IsPmt THEN
+        OPplusPmtEnabled := TRUE;
+      IF OPPLicenseInfo.IsAnalysis THEN
+        OPplusTAXEnabled := TRUE;
+      // gbedv MP ---------------------------------------------------- BEGIN
+      OPplusMPEnabled := FALSE;
+      IF OPPLicenseInfo.IsMP THEN
+        OPplusMPEnabled := TRUE;
+      // gbedv MP ---------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE RunReport@5157802(ReportNumber@5157802 : Integer;VendorNumber@5157803 : Code[20]);
+    VAR
+      Vendor@5157804 : Record 23;
+    BEGIN
+      Vendor.SETRANGE("No.",VendorNumber);
+      REPORT.RUNMODAL(ReportNumber,TRUE,TRUE,Vendor);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+      MP   24.11.16   Multiple Payment Discount
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

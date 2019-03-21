@@ -1,0 +1,193 @@
+﻿OBJECT Table 5157906 OPplus AZV Pmt. Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,AZV;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnModify=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnDelete=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=OPplus AZV Einrichtung;
+               ENU=OPplus AZV Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Primärkey;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Update Version      ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Update Version;
+                                                              ENU=Update Version];
+                                                   Editable=No }
+    { 4   ;   ;Pmt. File Path DTAZV;Code250       ;OnValidate=BEGIN
+                                                                IF STRLEN("Pmt. File Path DTAZV") > 0 THEN
+                                                                  IF COPYSTR("Pmt. File Path DTAZV",STRLEN("Pmt. File Path DTAZV"),1) <> '\' THEN
+                                                                    "Pmt. File Path DTAZV" := "Pmt. File Path DTAZV" + '\';
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgabepfad Zahlungsdateien DTAZV;
+                                                              ENU=Pmt. File Path DTAZV] }
+    { 17  ;   ;File Supplement DTAZV;Code10       ;OnValidate=BEGIN
+                                                                IF STRLEN("File Supplement DTAZV") > 0 THEN
+                                                                  IF COPYSTR("File Supplement DTAZV",1,1) <> '.' THEN
+                                                                    "File Supplement DTAZV" := '.' + "File Supplement DTAZV";
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dateiendung DTAZV;
+                                                              ENU=File Supplement DTAZV];
+                                                   Description=AZV: Dateiendung }
+    { 18  ;   ;Max. Amt. EU Standard;Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Obergrenze EU-Standardüberweisung;
+                                                              ENU=Max. Amt. EU Standard Transmission];
+                                                   Description=AZV: Höchstbetrag für eine EU-Standardüberweisung }
+    { 19  ;   ;Reporting Limit (LCY);Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Meldegrenze (MW);
+                                                              ENU=Reporting Limit (LCY)];
+                                                   Description=AZV-Meldewesen: Grenzbetrag Meldung Bundesbank }
+    { 20  ;   ;Default Charges     ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Std.-Entgeltregelung;
+                                                              ENU=Default Charges];
+                                                   OptionCaptionML=[DEU=Gebührenteilung,Auftraggeber,Begünstigter;
+                                                                    ENU=Share,Orderer,Beneficiary];
+                                                   OptionString=Split,Orderer,Beneficiary;
+                                                   Description=AZV: Bevorzugte Gebührenregelung (00,01,02) }
+    { 21  ;   ;Default Trading Type;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Standard-Handelsart;
+                                                              ENU=Default Trading Type];
+                                                   OptionCaptionML=[DEU=Transithandel,Dienstleistung,Kapitalverkehr;
+                                                                    ENU=Transit Trade,Service,Capital Trade];
+                                                   OptionString=Transit,Service,Capital;
+                                                   Description=AZV-Meldewesen: Standard-Handelsart (Dienstleistung,Kapital,Transit) }
+    { 22  ;   ;Default Service No. ;Code10        ;TableRelation="Bundesbank Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Standard-Leistungsnummer;
+                                                              ENU=Default Service No.];
+                                                   Description=AZV-Meldewesen: Standard-Leistungsnummer lt. LV Bundesbank }
+    { 23  ;   ;Prefer EU-Standard  ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=EU-Standardüberweisung wenn möglich;
+                                                              ENU=EU Standard Transmission preferred];
+                                                   Description=AZV: Nach Möglichkeit Standard-EU-Überweisungen erstellen? }
+    { 24  ;   ;Bundesbank-Report   ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Bundesbank-Report" THEN
+                                                                  TESTFIELD(Bundesland);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Meldung an Bundesbank;
+                                                              ENU=Report to Bundesbank];
+                                                   Description=AZV-Meldewesen: Legt fest, ob beim Erstellen des ZVs automatisch AWV-Meldesätze angelegt werden. }
+    { 25  ;   ;Bundesland          ;Code10        ;TableRelation="Payment Supp. Code".Code WHERE (Type=CONST(Bundesland));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bundesland;
+                                                              ENU=Federal State];
+                                                   Description=AZV-Meldewesen: lt. Verzeichnis Bundesbank }
+    { 26  ;   ;Company No.         ;Code10        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Firmennummer;
+                                                              ENU=Company No.];
+                                                   Description=AZV-Meldewesen: wird zugeteilt }
+    { 27  ;   ;Contact             ;Code16        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Ansprechpartner;
+                                                              ENU=Contact];
+                                                   Description=AZV-Meldewesen: Telefonnummer Kontakperson im Unternehmen }
+    { 28  ;   ;URL Bundesbank      ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Homepage Bundesbank Meldewesen;
+                                                              ENU=Homepage Bundesbank Reporting System];
+                                                   Description=AZV-Meldewesen: URL Service-Seite der Bundesbank }
+    { 29  ;   ;Separate Reports    ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Meldesätze pro Beleg;
+                                                              ENU=Reports per document];
+                                                   Description=AZV-Meldewesen: Pro Zahlungszeile ein Meldesatz oder einen pro Beleg? }
+    { 30  ;   ;Default Instruction ;Code10        ;TableRelation="Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                  Payment Type Code=CONST(DTAZV));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Std.-Weisungsschlüssel;
+                                                              ENU=Default Instruction Code];
+                                                   Description=AZV-Meldewesen: Vorbelegung Weisungsschlüssel }
+    { 31  ;   ;Instruction Code EURPmt;Code10     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Schlüssel Euro-Gegenwertzahlung;
+                                                              ENU=Instr. Code Euro Pmt.];
+                                                   Description=AZV: Weisungsschlüssel Euro-Gegenwertzahlung }
+    { 32  ;   ;Orderer Is Not Payer;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auftraggeber nicht Zahlungspflichtiger;
+                                                              ENU=Orderer Is Not Payer];
+                                                   Description=AZV: Auftraggeber ist nicht Zahlungspflichtiger }
+    { 33  ;   ;Bundesbank Statistics Only;Boolean ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nur statistische Angaben;
+                                                              ENU=Statistics only];
+                                                   Description=AZV: Meldung auf statistische Angaben beschränken }
+    { 34  ;   ;URL Bundesbank Country List;Text250;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=URL Bundesbank Länderliste;
+                                                              ENU=URL Bundesbank Country List];
+                                                   Description=AZV-Meldewesen: URL Länderliste der Bundesbank }
+    { 35  ;   ;Autocorrect EU Standard;Boolean    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Autokorrektur bei EU-Standardüberweisung;
+                                                              ENU=Autocorrect EU Standard Transmission];
+                                                   Description=AZV: bei Wechsel auf EU-Standard automatisch Standardwerte eintragen }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+
+    PROCEDURE GetPath@5157804(OnlyPath@5157802 : Boolean;WindowTitle@5157803 : Text[50];DefaultFileName@5157804 : Text[260];DefaultFileType@5157805 : ' ,Text,Excel,Word,Custom';FilterString@5157806 : Text[260];Action@5157807 : 'Open,Save';xField@5157808 : Text[260]) : Code[260];
+    BEGIN
+      // NAV 2013
+    END;
+
+    PROCEDURE GetTemplateName@5157802() : Code[10];
+    VAR
+      Text001@5157802 : TextConst 'DEU=ZA-ERW;ENU=ZA-ERW';
+    BEGIN
+      EXIT(Text001);
+    END;
+
+    PROCEDURE GetVersion@5157803();
+    BEGIN
+      OPPLicInfo.GetVersion;
+    END;
+
+    PROCEDURE Demand4Update@5157807();
+    VAR
+      Text01@5157802 : TextConst 'DEU=Bitte führen Sie zunächst die Funktion <DTAZV Einrichtung - Einrichtungsdaten erstellen> aus..;ENU=Please run function <DTAZV Setup - Create Setup Data> first.';
+    BEGIN
+      ERROR(Text01);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AZV  13.01.10   OPplus DTAZV
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

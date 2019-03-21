@@ -1,0 +1,169 @@
+﻿OBJECT Table 5157914 PIP Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Posten in Zahlung;
+               ENU=Payment in Process Entry];
+    LookupPageID=Page5157980;
+    DrillDownPageID=Page5157980;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account }
+    { 3   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Account Type=CONST(Bank Account)) "Bank Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.] }
+    { 4   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 6   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 7   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 8   ;   ;Gen. Journal Template;Code10       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattvorlage;
+                                                              ENU=Gen. Journal Template];
+                                                   NotBlank=Yes }
+    { 9   ;   ;Bank Account No.    ;Code20        ;TableRelation="Bank Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankkontonr.;
+                                                              ENU=Bank Account No.] }
+    { 10  ;   ;Gen. Journal Batch  ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattname;
+                                                              ENU=Gen. Journal Batch];
+                                                   NotBlank=Yes }
+    { 11  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 12  ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 13  ;   ;Additional-Currency Amount;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (BW);
+                                                              ENU=Additional-Currency Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 14  ;   ;Amount (LCY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 15  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              LoginMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              LoginMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 16  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 17  ;   ;Open                ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Offen;
+                                                              ENU=Open] }
+    { 18  ;   ;Positive            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Positiv;
+                                                              ENU=Positive] }
+    { 19  ;   ;Closed by Entry No. ;Integer       ;TableRelation="Bank Account Ledger Entry";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen von Lfd. Nr.;
+                                                              ENU=Closed by Entry No.] }
+    { 20  ;   ;Closed at Date      ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen am;
+                                                              ENU=Closed at Date] }
+    { 21  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 22  ;   ;Transaction No.     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Transaktionsnr.;
+                                                              ENU=Transaction No.] }
+    { 23  ;   ;Document Date       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   ClosingDates=Yes }
+    { 24  ;   ;Bank Currency Code  ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankwährungscode;
+                                                              ENU=Bank Currency Code] }
+    { 25  ;   ;Bank Amount         ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankbetrag;
+                                                              ENU=Bank Amount];
+                                                   AutoFormatExpr="Bank Currency Code" }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Document No.,Posting Date                }
+    {    ;Gen. Journal Template,Gen. Journal Batch }
+    {    ;Bank Account No.,Posting Date,Open      ;SumIndexFields=Bank Amount,Amount (LCY) }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Entry No.,Description,Account No.,Posting Date,Document Type,Document No. }
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157803 : Record 98;
+      GLSetupRead@5157802 : Boolean;
+
+    LOCAL PROCEDURE GetCurrencyCode@5157802() : Code[10];
+    BEGIN
+      IF NOT GLSetupRead THEN BEGIN
+        GLSetup.GET;
+        GLSetupRead := TRUE;
+      END;
+      EXIT(GLSetup."Additional Reporting Currency");
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Field added
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

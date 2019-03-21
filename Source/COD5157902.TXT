@@ -1,0 +1,1287 @@
+﻿OBJECT Codeunit 5157902 OPplus Clearing ISO
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CompanyInfo@5157806 : Record 79;
+      GLSetup@5157824 : Record 98;
+      PmtSetup@5157805 : Record 5157892;
+      PmtHead@5157821 : Record 5157896;
+      PmtTools@5157817 : Codeunit 5157892;
+      OPPClearing@5157816 : Codeunit 5157893;
+      OPPTriggerMgt@5157823 : Codeunit 5158001;
+      Indent@5157815 : Boolean;
+      IX@5157812 : Integer;
+      CRLF@5157811 : Text[2];
+      Stack@5157810 : ARRAY [30] OF Text[40];
+      ActLineNo@5157809 : Integer;
+      TotalLines@5157808 : Integer;
+      Dlg@5157807 : Dialog;
+      Text027@5157830 : TextConst 'DEU=Zeilen erstellen  #1#######   #2###### @3@@@@@@@@@@@@@;ENU=Creating lines    #1#######   #2###### @3@@@@@@@@@@@@@';
+      Text040@5157836 : TextConst 'DEU=Die Clearing System ID (entweder Bankleitzahl oder Routingnr. erforderlich) fehlt beim Konto des Begünstigten %1 %2 Bankkonto %3.;ENU=Clearing system ID (either Bank Branch Code (Sort Code) or Routing No.) is missing for the beneficiary''s bank account %1 %2 bank account %3';
+      SEPA_WIDESTRING@5157804 : Integer;
+      SEPA_SHORTSTRING@5157803 : Integer;
+      SEPA_STRING@5157802 : Integer;
+      Extd@5157813 : Boolean;
+      GlobalsGet@5157814 : Boolean;
+      ValueMustNotBeEmptyErr@5157820 : TextConst 'DEU=%1 darf nicht leer sein.;ENU=%1 must not be empty.';
+      ValueMustNotBeEmpty2Err@5157819 : TextConst 'DEU=%1 darf nicht leer sein in %2 %3.;ENU=%1 must not be empty in %2 %3.';
+      Value1Or2MustNotBeEmptyErr@5157818 : TextConst 'DEU=%1 oder %2 darf nicht leer sein.;ENU=%1 or %2 must not be empty.';
+      PmtSchemaNotValidErr@5157822 : TextConst 'DEU=Einstellungen, die den Dateikopf betreffen, dürfen sich bei der Verwendung von unterschiedlichen Transaktion Zahlungsschemata nicht widersprechen. Verwendetes Schema: %1, %2, %3, %4, Geprüftes Schema:  %5, %6, %7, %8.;ENU=Settings concerning the file header cannot be contradictory when using different transaction payment schemes. Used scheme: %1, %2, %3, %4, tested scheme:  %5, %6, %7, %8.';
+
+    PROCEDURE ISOFile@5157842(PaymentProposal_@5157802 : Record 5157895;PmtType@5157803 : Code[10];VAR FileName@5157812 : Text[250]) Result : Boolean;
+    VAR
+      PaymentType@5157816 : Record 5157893;
+      SchemaOrdrBankUsed@5157806 : Record 5157912;
+      PmtTransSchemaUsed@5157807 : Record 5157917;
+      PmtTransSchemaCheck@5157804 : Record 5157917;
+      CurrencyBuffer@5157906 : TEMPORARY Record 5157999;
+      BankCountryCode@5157810 : Code[10];
+      Amount@5157805 : Decimal;
+      TotalAmount@5157820 : Decimal;
+      TransactionCounter@5157814 : Integer;
+      XS@5157809 : OutStream;
+      Text2000@5157829 : TextConst 'DEU=%1 darf nicht %2 sein in %3 %4 %5 %6.;ENU=%1 must not be %2  in %3 %4 %5 %6.';
+      Text2001@5157828 : TextConst 'DEU=leer;ENU=empty';
+      PaymentIsValid@5157808 : Boolean;
+      PmtHeaderMappedCountryCode@5157851 : Code[10];
+      PmtHeaderMappedBenCntryCode@5157878 : Code[10];
+      TempAmt@5157847 : Decimal;
+      Loops@5157817 : Integer;
+      CurrLoop@5157907 : Integer;
+      TempBlob@5157811 : TEMPORARY Record 99008535;
+    BEGIN
+      Result := PmtHead.ISEMPTY;
+      IF Result THEN
+        EXIT;
+
+      PaymentType.GET(PmtType);
+      IF PaymentType."IBAN required" THEN BEGIN
+        PaymentProposal_.TESTFIELD("Bank IBAN");
+        BankCountryCode := COPYSTR(PaymentProposal_."Bank IBAN",1,2);
+      END ELSE BEGIN
+        IF PaymentType."Bank Account No. required" THEN
+          PaymentProposal_.TESTFIELD("Bank Account No.");
+        PaymentProposal_.TESTFIELD("Bank Country/Region Code");
+        BankCountryCode := PaymentProposal_."Bank Country/Region Code";
+      END;
+
+      GlobalsGet := FALSE;
+      GetGlobals;
+      TestGlobals;
+
+      CLEAR(TransactionCounter);
+      CLEAR(TotalAmount);
+
+      // First Passing: Test and summarize
+      PmtHead.RESET;
+      PmtHead.SETRANGE("Gen. Journal Template",PaymentProposal_."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PaymentProposal_."Journal Batch Name");
+      PmtHead.SETRANGE("Payment Type Code",PmtType);
+      PmtHead.SETFILTER("Payment Amount",'<0');
+      IF PmtHead.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          IF DELCHR(PmtHead."Reason Row 1" + PmtHead."Reason Row 2" +
+                    PmtHead."Reason Row 3" + PmtHead."Reason Row 4") = ''
+          THEN
+            ERROR(Text2000,
+              PmtHead.FIELDCAPTION("Reason Row 1"),
+              Text2001,
+              PmtHead.TABLECAPTION,
+              PmtHead."Gen. Journal Template",
+              PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+          PmtHead.CALCFIELDS("Payment Amount");
+          IF PmtHead."Payment Amount" >= 0 THEN
+            ERROR(Text2000,
+              PmtHead.FIELDCAPTION("Payment Amount"),
+              '>= 0',
+              PmtHead.TABLECAPTION,
+              PmtHead."Gen. Journal Template",
+              PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+          TotalAmount += ABS(PmtHead."Payment Amount");
+          TransactionCounter += 1;
+          IF NOT CurrencyBuffer.GET(PmtHead."Pmt. Currency Code") THEN BEGIN
+            CLEAR(CurrencyBuffer);
+            CurrencyBuffer."No." := PmtHead."Pmt. Currency Code";
+            CurrencyBuffer.Int1 := 1;
+            CurrencyBuffer.Dec1 := PmtHead."Payment Amount";
+            CurrencyBuffer.INSERT;
+           END ELSE BEGIN
+            CurrencyBuffer.Int1 += 1;
+            CurrencyBuffer.Dec1 += PmtHead."Payment Amount";
+            CurrencyBuffer.MODIFY;
+           END;
+        UNTIL PmtHead.NEXT = 0;
+      END;
+
+      PmtHead.FINDFIRST;
+
+      PmtHeaderMappedCountryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Orderer Country/Region Code",TRUE);
+      PmtHeaderMappedBenCntryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Bank Country/Region Code",TRUE);
+
+      AssignOrdererSchemaUsed(SchemaOrdrBankUsed,PmtHead,PmtHeaderMappedCountryCode,BankCountryCode);
+      Extd := FALSE;
+      IF SchemaOrdrBankUsed."ISO Pmt: Full Unicode Charset" = SchemaOrdrBankUsed."ISO Pmt: Full Unicode Charset"::Yes THEN
+        Extd := TRUE;
+
+      AssignTransSchemaUsed(PmtTransSchemaUsed,PmtHead,PmtHeaderMappedCountryCode,PmtHeaderMappedBenCntryCode);
+
+      PmtTransSchemaCheck.COPY(PmtTransSchemaUsed);
+
+      PaymentIsValid := TRUE;
+
+      ActLineNo := 0;
+      TotalLines := PmtHead.COUNT;
+      IF GUIALLOWED THEN BEGIN
+        Dlg.OPEN(Text027);
+        Dlg.UPDATE(1,PmtHead.GETFILTER("Payment Type Code"));
+      END;
+      TempBlob.INIT;
+      TempBlob.Blob.CREATEOUTSTREAM(XS,TEXTENCODING::UTF8);
+
+      PmtTools.SetFileEncIsUTF8_16_WS(TRUE);
+      PmtTools.SetFullUnicodeCharset(Extd);
+      PmtTools.SetCHISOcharset(FALSE);
+
+      OPPClearing.SetFileEncIsUTF8_16_WS(TRUE);
+      OPPClearing.SetFullUnicodeCharset(Extd);
+      OPPClearing.SetCHISOcharset(FALSE);
+
+      // Second Passing: Output
+      IF SchemaOrdrBankUsed."ISO Pmt: Group by Currency" = SchemaOrdrBankUsed."ISO Pmt: Group by Currency"::Yes THEN BEGIN
+        CurrencyBuffer.FINDSET;
+        PmtHead.SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch","Payment Type Code","Pmt. Currency Code");
+        PmtHead.SETRANGE("Pmt. Currency Code",CurrencyBuffer."No.");
+      END;
+
+      PmtHead.FINDSET(FALSE);
+      XS.WRITETEXT('<?xml version="1.0" encoding="UTF-8"?>' + CRLF);
+
+      IF SchemaOrdrBankUsed."xsi:schemaLocation" <> '' THEN
+        XS.WRITETEXT(
+          '<Document xmlns=' + SchemaOrdrBankUsed."Document xmlns" +
+          ' xmlns:xsi=' + SchemaOrdrBankUsed."xmlns:xsi" +
+          ' xsi:schemaLocation=' + SchemaOrdrBankUsed."xsi:schemaLocation" + '>')
+      ELSE
+        XS.WRITETEXT(
+          '<Document xmlns=' + SchemaOrdrBankUsed."Document xmlns" +
+          ' xmlns:xsi=' + SchemaOrdrBankUsed."xmlns:xsi" + '>');
+
+      XS.WRITETEXT(CRLF);
+
+      IF SchemaOrdrBankUsed."Pain Version" > 2 THEN
+        push(XS,'CstmrCdtTrfInitn')
+      ELSE
+        push(XS,'pain.001.001.02');
+
+      // Header
+      GrpHdr(XS,PmtHead,SchemaOrdrBankUsed,TotalAmount,TransactionCounter);
+
+      // Batch
+      CurrLoop := 1;
+      IF SchemaOrdrBankUsed."ISO Pmt: Group by Currency" = SchemaOrdrBankUsed."ISO Pmt: Group by Currency"::Yes THEN
+        CurrLoop := CurrencyBuffer.COUNT;
+      REPEAT
+        IF SchemaOrdrBankUsed."ISO Pmt: Group by Currency" = SchemaOrdrBankUsed."ISO Pmt: Group by Currency"::Yes THEN BEGIN
+          IF CurrLoop <> CurrencyBuffer.COUNT THEN
+            IF CurrencyBuffer.NEXT = 0 THEN;
+          PmtHead.SETRANGE("Pmt. Currency Code",CurrencyBuffer."No.");
+          PmtHead.FINDSET;
+        END;
+        push(XS,'PmtInf');
+
+          cont(XS,'PmtInfId',COPYSTR(PmtTools.SEPA_String(PmtHead."Gen. Journal Batch"),1,SEPA_SHORTSTRING));
+          cont(XS,'PmtMtd','TRF');
+
+          IF SchemaOrdrBankUsed."Pain Version" > 2 THEN BEGIN
+            IF SchemaOrdrBankUsed.BtchBookg = SchemaOrdrBankUsed.BtchBookg::Yes THEN
+              cont(XS,'BtchBookg','true')
+            ELSE
+              cont(XS,'BtchBookg','false');
+
+            IF SchemaOrdrBankUsed."ISO Pmt: Group by Currency" = SchemaOrdrBankUsed."ISO Pmt: Group by Currency"::Yes THEN
+              cont(XS,'NbOfTxs',FORMAT(CurrencyBuffer.Int1))
+            ELSE BEGIN
+              cont(XS,'NbOfTxs',FORMAT(TransactionCounter));
+              cont(XS,'CtrlSum',CONVERTSTR(FORMAT(TotalAmount,0,'<Integer><Decimals,3>'),',','.'));
+            END;
+          END;
+
+          PmtTpInf(XS,DELCHR(FORMAT(PaymentType."ISO Pmt. Header SvcLvl")));
+
+          IF PaymentProposal_."Execution Date" <> 0D THEN
+            cont(XS,'ReqdExctnDt',FORMAT(PaymentProposal_."Execution Date",0,'<year4,4>-<month,2>-<day,2>'))
+          ELSE
+            cont(XS,'ReqdExctnDt',FORMAT(PaymentProposal_."Posting Date",0,'<year4,4>-<month,2>-<day,2>'));
+
+          Dbtr(XS,PmtHead,SchemaOrdrBankUsed);
+
+          DbtrAcct(XS,PmtHead,SchemaOrdrBankUsed,PmtTransSchemaUsed);
+
+          DbtrAgt(XS,PmtHead,PmtTransSchemaUsed);
+
+          IF (PmtTransSchemaUsed."Positioning of Charge Bearer" = PmtTransSchemaUsed."Positioning of Charge Bearer"::"File Header") THEN
+            ChrgBr(XS,PmtHead);
+
+          // Transactions
+          REPEAT
+            ActLineNo += 1;
+
+            IF GUIALLOWED THEN BEGIN
+              Dlg.UPDATE(2,ActLineNo);
+              Dlg.UPDATE(3,ROUND(ActLineNo / TotalLines * 10000,1));
+            END;
+
+            PmtHead.CALCFIELDS("Payment Amount");
+            Amount := ABS(PmtHead."Payment Amount");
+            Loops := 0;
+            // Split Payment if it is within range
+            IF PaymentType."Min. Amount for Pmt. Split" <> 0 THEN
+              IF (PaymentType."Min. Amount for Pmt. Split" <= Amount) AND
+                ((PaymentType."Max. Amount for Pmt. Split" = 0) OR (PaymentType."Max. Amount for Pmt. Split" >= Amount))
+              THEN BEGIN
+                Loops := ROUND(Amount / PaymentType."Min. Amount for Pmt. Split",1,'>');
+                TempAmt := Amount;
+              END;
+            IF Loops < 1 THEN
+              Loops := 1;
+
+            REPEAT
+              Loops -= 1;
+              IF (PaymentType."Min. Amount for Pmt. Split" <> 0) THEN BEGIN
+                Amount := PaymentType."Min. Amount for Pmt. Split";
+                IF TempAmt < Amount THEN
+                  Amount := TempAmt;
+              END;
+
+              PmtHeaderMappedCountryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Orderer Country/Region Code",TRUE);
+              PmtHeaderMappedBenCntryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Bank Country/Region Code",TRUE);
+              AssignTransSchemaUsed(PmtTransSchemaUsed,PmtHead,PmtHeaderMappedCountryCode,PmtHeaderMappedBenCntryCode);
+              CheckPmtTransSchema(PmtTransSchemaUsed,PmtTransSchemaCheck,PmtHead);
+              CheckPmtHead(PmtTransSchemaUsed,PmtHead);
+              PmtHead.CALCFIELDS(Errortext);
+              IF PmtHead.Errortext <> '' THEN
+                PaymentIsValid := FALSE;
+              push(XS,'CdtTrfTxInf');
+
+                PmtId(XS,PmtHead,SchemaOrdrBankUsed,PmtTransSchemaUsed);
+                PmtTpInf(XS,DELCHR(FORMAT(PmtHead."ISO Pmt. Transaction SvcLvl")));
+                Amt(XS,PmtHead,PaymentType,PmtTransSchemaUsed,Amount);
+
+                IF PmtTransSchemaUsed."Positioning of Charge Bearer" =
+                   PmtTransSchemaUsed."Positioning of Charge Bearer"::"Individual Transaction"
+                THEN
+                  ChrgBr(XS,PmtHead);
+
+                CdtrAgt(XS,PmtHead,PmtTransSchemaUsed,PmtHeaderMappedBenCntryCode);
+
+                // Creditor/Beneficiary/Payee Name (and address if switched on in orderer bank schema)
+                Cdtr(XS,PmtHead,SchemaOrdrBankUsed,PmtTransSchemaUsed);
+
+                // Creditor/Beneficiary/Payee Account
+                CdtrAcct(XS,PmtTransSchemaUsed);
+
+                RmtInf(XS,PmtHead,SchemaOrdrBankUsed);
+
+              pop(XS);  // </CdtTrfTxInf>
+              TempAmt := TempAmt - Amount;
+            UNTIL Loops = 0;
+          UNTIL PmtHead.NEXT = 0;
+
+        pop(XS);  // </PmtInf>
+        CurrLoop -= 1;
+      UNTIL CurrLoop = 0;
+      pop(XS);  // </pain. ...> bzw. </CstmrCdtTrfInitn>
+      XS.WRITETEXT('</Document>');
+      IF GUIALLOWED THEN
+        Dlg.CLOSE();
+
+      CLEAR(XS);
+      PmtHead.SETRANGE("Pmt. Currency Code");
+
+      IF PaymentIsValid THEN BEGIN
+        OPPTriggerMgt.BLOBExportGateway(TempBlob,FileName,PaymentType."File Supplement");
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+        EXIT(TRUE);
+      END ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE cont@5157822(Stream@5157804 : OutStream;Tag@5157802 : Text[30];Text@5157803 : Text[1024]);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * (IX + 1)));
+      Stream.WRITETEXT('<' + Tag + '>' + Text + '</' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE contAttrib@5157821(Stream@5157806 : OutStream;Tag@5157802 : Text[30];Text@5157803 : Text[1024];AttribTag@5157804 : Text[30];AttribValue@5157805 : Text[30]);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * (IX + 1)));
+      Stream.WRITETEXT('<' + Tag + ' ' + AttribTag + '="' + AttribValue + '">' + Text + '</' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE push@5157819(Stream@5157803 : OutStream;Tag@5157802 : Text[30]);
+    BEGIN
+      IX += 1;
+      Stack[IX] := Tag;
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * IX));
+      Stream.WRITETEXT('<' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE pop@5157818(Stream@5157802 : OutStream);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * IX));
+      Stream.WRITETEXT('</' + Stack[IX] + '>') ;
+      IX -= 1;
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    LOCAL PROCEDURE GetGlobals@5157810();
+    BEGIN
+      IF GlobalsGet THEN
+        EXIT;
+      GlobalsGet := TRUE;
+
+      CompanyInfo.GET;
+      GLSetup.GET;
+      PmtSetup.GET;
+
+      Indent := TRUE;
+      SEPA_WIDESTRING := 140;
+      SEPA_STRING := 70;
+      SEPA_SHORTSTRING := 35;
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+      CLEAR(IX);
+      CLEAR(Stack);
+    END;
+
+    LOCAL PROCEDURE TestGlobals@5157806();
+    BEGIN
+      CompanyInfo.TESTFIELD(Name);
+      GLSetup.TESTFIELD("LCY Code");
+      GLSetup.TESTFIELD("Amount Decimal Places");
+      PmtSetup.TESTFIELD("Clearing Sender");
+    END;
+
+    LOCAL PROCEDURE GrpHdr@5157804(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;SchemaOrdrBankUsed@5157805 : Record 5157912;TotalAmount@5157807 : Decimal;TransactionCounter@5157804 : Integer);
+    VAR
+      MsgId@5157802 : Text;
+      CreDtTm@5157810 : Text;
+      NbOfTxs@5157811 : Text;
+      CtrlSum@5157813 : Text;
+      Grpg@5157814 : Text;
+    BEGIN
+      // assign values
+      GetGlobals;
+      MsgId := COPYSTR(DELCHR(PmtHead."Payment Type Code") + 'X' +
+                       PmtTools.SEPA_String(PmtHead."Gen. Journal Batch") + 'X' +
+                       PmtTools.MakeMsgIdTimeStamp(TODAY),1,SEPA_SHORTSTRING);
+
+      IF SchemaOrdrBankUsed."Creation Time No Fract. Sec." = SchemaOrdrBankUsed."Creation Time No Fract. Sec."::Yes THEN
+        CreDtTm := DELCHR(OPPClearing.MakeISODateTime(TODAY),'>','.000Z')
+      ELSE
+        CreDtTm:= OPPClearing.MakeISODateTime(TODAY);
+
+      NbOfTxs := FORMAT(TransactionCounter);
+      CtrlSum := CONVERTSTR(FORMAT(TotalAmount,0,'<Integer><Decimals,3>'),',','.');
+      IF PmtSetup.SepaGrouping > 0 THEN
+        Grpg := FORMAT(PmtSetup.SepaGrouping)
+      ELSE
+        Grpg := 'MIXD';
+
+      // write values
+      push(XS,'GrpHdr');
+        cont(XS,'MsgId',MsgId);
+        cont(XS,'CreDtTm',CreDtTm);
+        cont(XS,'NbOfTxs',NbOfTxs);
+        cont(XS,'CtrlSum',CtrlSum);
+
+        IF SchemaOrdrBankUsed."Pain Version" < 3 THEN
+          cont(XS,'Grpg',Grpg);
+
+        InitgPty(XS,PmtHead,SchemaOrdrBankUsed);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE InitgPty@5157807(VAR XS@5157802 : OutStream;PmtHead@5157803 : Record 5157896;SchemaOrdrBankUsed@5157805 : Record 5157912);
+    VAR
+      BankAcc@5157809 : Record 270;
+      TransferPstAddressInitgPty@5157808 : Boolean;
+      ClearingSenderID@5157807 : Text;
+      Nm@5157810 : Text;
+      Id@5157811 : Text;
+    BEGIN
+      // assign values
+      GetGlobals;
+      IF SchemaOrdrBankUsed."Clearing Sender ID" <> '' THEN
+        ClearingSenderID := SchemaOrdrBankUsed."Clearing Sender ID"
+      ELSE BEGIN
+        BankAcc.GET(PmtHead."Bal. Account No.");
+        ClearingSenderID := BankAcc."Clearing Sender ID";
+      END;
+      IF SchemaOrdrBankUsed."Transfer Postal Address" = SchemaOrdrBankUsed."Transfer Postal Address"::Yes THEN
+        TransferPstAddressInitgPty := TRUE;
+      IF SchemaOrdrBankUsed."No Postal Address for InitgPty" = SchemaOrdrBankUsed."No Postal Address for InitgPty"::Yes THEN
+        TransferPstAddressInitgPty := FALSE;
+      Nm := PmtTools.SepaText(PmtSetup."Clearing Sender",SEPA_STRING,Extd);
+      Id := PmtTools.SepaText(ClearingSenderID,SEPA_SHORTSTRING,Extd);
+
+      // write values
+      push(XS,'InitgPty');
+        IF SchemaOrdrBankUsed."Clearing Means of Ident." <> SchemaOrdrBankUsed."Clearing Means of Ident."::"Sender ID only"
+        THEN
+          cont(XS,'Nm',Nm);
+        IF TransferPstAddressInitgPty AND
+          (SchemaOrdrBankUsed."InitgPty: Placement ID/Address" = SchemaOrdrBankUsed."InitgPty: Placement ID/Address"::"Addr+ID")
+        THEN
+          OPPClearing.SepaPstlAdr(XS,TRUE,CompanyInfo,PmtHead,Extd,IX,Indent);
+
+        IF ClearingSenderID <> '' THEN BEGIN
+          IF SchemaOrdrBankUsed."Clearing Means of Ident." IN
+               [SchemaOrdrBankUsed."Clearing Means of Ident."::"Sender ID only",
+                SchemaOrdrBankUsed."Clearing Means of Ident."::"Name and Sender ID"]
+          THEN BEGIN
+            push(XS,'Id');
+              push(XS,'OrgId');
+                push(XS,'Othr');
+                  cont(XS,'Id',Id);
+                pop(XS);
+              pop(XS);
+            pop(XS);
+          END;
+        END;
+        IF TransferPstAddressInitgPty AND
+          (SchemaOrdrBankUsed."InitgPty: Placement ID/Address" <> SchemaOrdrBankUsed."InitgPty: Placement ID/Address"::"Addr+ID")
+        THEN
+            OPPClearing.SepaPstlAdr(XS,TRUE,CompanyInfo,PmtHead,Extd,IX,Indent);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE Dbtr@5157808(VAR XS@5157809 : OutStream;PmtHead@5157808 : Record 5157896;SchemaOrdrBankUsed@5157802 : Record 5157912);
+    VAR
+      Nm@5157803 : Text;
+    BEGIN
+      GetGlobals;
+      // assign values
+      Nm := PmtTools.SepaText(CompanyInfo.Name + ' ' + CompanyInfo."Name 2",SEPA_STRING,Extd);
+
+      // write values
+      push(XS,'Dbtr');
+        cont(XS,'Nm',Nm);
+        IF SchemaOrdrBankUsed."Transfer Postal Address" = SchemaOrdrBankUsed."Transfer Postal Address"::Yes THEN
+          OPPClearing.SepaPstlAdr(XS,TRUE,CompanyInfo,PmtHead,Extd,IX,Indent);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE DbtrAcct@5157812(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;SchemaOrdrBankUsed@5157805 : Record 5157912;PmtTransSchemaUsed@5157806 : Record 5157917);
+    VAR
+      ID@5157802 : Text;
+      IBAN@5157807 : Text;
+      CCY@5157808 : Text;
+    BEGIN
+      GetGlobals;
+      // assign values
+      ID := DELCHR(PmtHead."Orderer Bank Account No.");
+      IBAN := DELCHR(PmtHead."Orderer Bank IBAN Code");
+      IF PmtHead."Orderer Bank Currency Code" = '' THEN
+        CCY := GLSetup."LCY Code"
+      ELSE
+        CCY := PmtHead."Orderer Bank Currency Code";
+
+      // write values
+      // to do: muss auf Gleichheit geprüft werden!
+      push(XS,'DbtrAcct');
+        IF PmtTransSchemaUsed."Ord. Bank Account required" = PmtTransSchemaUsed."Ord. Bank Account required"::Yes THEN BEGIN
+          push(XS,'Id');
+            IF PmtTransSchemaUsed."Content Ord. Account No." = PmtTransSchemaUsed."Content Ord. Account No."::"Bank Account No. (BBAN)" THEN BEGIN
+              push(XS,'Othr');
+                cont(XS,'Id',ID);
+              pop(XS);
+            END ELSE
+              cont(XS,'IBAN',IBAN);
+          pop(XS);
+        END;
+
+        IF SchemaOrdrBankUsed."Exp. Curr. Code Orig. Bank Acc" =
+           SchemaOrdrBankUsed."Exp. Curr. Code Orig. Bank Acc"::Yes
+        THEN
+          cont(XS,'Ccy',CCY);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE DbtrAgt@5157817(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;PmtTransSchemaUsed@5157805 : Record 5157917);
+    VAR
+      BIC@5157804 : Text;
+      MmbId@5157806 : Text;
+      Id@5157807 : Text;
+    BEGIN
+      // assign values
+      BIC := DELCHR(PmtHead."Orderer Bank BIC Code");
+      MmbId := DELCHR(PmtHead."Orderer Bank Branch No.");
+      Id := DELCHR(PmtHead."Orderer Bank Suppl. Branch Cd.");
+
+      // write values
+      push(XS,'DbtrAgt');
+        push(XS,'FinInstnId');
+          // if populated, BIC is always included regardless other bank branch settings
+          IF BIC <> '' THEN
+            cont(XS,'BIC',BIC);
+          IF (BIC = '') OR
+             (PmtTransSchemaUsed."Content Ord. Bank Code" = PmtTransSchemaUsed."Content Ord. Bank Code"::"Bank Branch Code")
+          THEN BEGIN
+            push(XS,'ClrSysMmbId');
+              cont(XS,'MmbId',MmbId);
+            pop(XS);
+          END;
+        pop(XS);
+        IF Id <> '' THEN BEGIN
+          push(XS,'BrnchId');
+            cont(XS,'Id',Id);
+          pop(XS);
+        END;
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE PmtId@5157811(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;SchemaOrdrBankUsed@5157809 : Record 5157912;PmtTransSchemaUsed@5157805 : Record 5157917);
+    VAR
+      InstrId@5157806 : Text;
+      EndToEndId@5157808 : Text;
+    BEGIN
+      // assign values
+      IF PmtTransSchemaUsed."InstrId required" = PmtTransSchemaUsed."InstrId required"::Yes THEN
+        InstrId  := PmtHead."Gen. Journal Batch"
+      ELSE IF PmtTransSchemaUsed."InstrId required" = PmtTransSchemaUsed."InstrId required"::"Yes(unique TrfTx)" THEN
+        InstrId := PmtHead."Gen. Journal Batch" + FORMAT(PmtHead."Gen. Journal Line");
+
+      EndToEndId := OPPClearing.MakeEndToEndId(PmtHead,UPPERCASE(FORMAT(SchemaOrdrBankUsed.EndToEndIdOption)),SchemaOrdrBankUsed.EndToEndTag);
+
+      // write values
+      IF SchemaOrdrBankUsed.EndToEndIdOption <> SchemaOrdrBankUsed.EndToEndIdOption::None THEN BEGIN
+        push(XS,'PmtId');
+          IF InstrId <> '' THEN
+            cont(XS,'InstrId',InstrId);
+          cont(XS,'EndToEndId',EndToEndId);
+        pop(XS);
+      END;
+    END;
+
+    LOCAL PROCEDURE PmtTpInf@5157816(VAR XS@5157803 : OutStream;SvcLvl@5157802 : Text);
+    BEGIN
+      // wird 2* aufgerufen, Kopf und TA
+      IF SvcLvl = '' THEN
+        EXIT;
+
+      // write values
+      push(XS,'PmtTpInf');
+        push(XS,'SvcLvl');
+          cont(XS,'Cd',FORMAT(SvcLvl));
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE Amt@5157828(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;PmtType@5157809 : Record 5157893;PmtTransSchemaUsed@5157805 : Record 5157917;Amount@5157808 : Decimal);
+    VAR
+      Currency@5157806 : Record 4;
+      CurrCode@5157807 : Code[10];
+      CurrencyFormatting@5157810 : Text;
+      InstdAmt@5157804 : Text;
+    BEGIN
+      GetGlobals;
+      // assign values
+      CurrCode := '';
+      IF PmtType."Fixed Currency Code" <> '' THEN
+        CurrCode := PmtType."Fixed Currency Code"
+      ELSE IF PmtHead."Pmt. Currency Code" = '' THEN
+        CurrCode := GLSetup."LCY Code"
+      ELSE
+        CurrCode := PmtHead."Pmt. Currency Code";
+
+      IF (PmtTransSchemaUsed."Eval. Curr. Amt. Dec. Places" = PmtTransSchemaUsed."Eval. Curr. Amt. Dec. Places"::Yes) AND
+        (PmtHead."Pmt. Currency Code" <> '') AND (PmtHead."Pmt. Currency Code" <> GLSetup."LCY Code")
+      THEN BEGIN
+        Currency.GET(CurrCode);
+        Currency.TESTFIELD("Amount Decimal Places");
+        CurrencyFormatting := STRSUBSTNO('<Precision,%1><Standard Format,2>',Currency."Amount Decimal Places");
+        InstdAmt := FORMAT(Amount,0,CurrencyFormatting);
+      END ELSE BEGIN
+        CurrencyFormatting := STRSUBSTNO('<Precision,%1><Standard Format,2>',GLSetup."Amount Decimal Places");
+        InstdAmt := FORMAT(Amount,0,CurrencyFormatting);
+      END;
+
+      // write values
+      push(XS,'Amt');
+        contAttrib(XS,'InstdAmt',InstdAmt,'Ccy',CurrCode);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE ChrgBr@5157837(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896);
+    VAR
+      ChrgBr@5157802 : Text;
+    BEGIN
+      // assign values
+      CASE PmtHead.Charges OF
+        PmtHead.Charges::Share:
+          ChrgBr := 'SHAR';
+        PmtHead.Charges::Orderer:
+          ChrgBr := 'DEBT';
+        PmtHead.Charges::Beneficiary:
+          ChrgBr := 'CRED';
+        ELSE
+          ChrgBr := 'SHAR';
+      END;
+
+      // write values
+      cont(XS,'ChrgBr',ChrgBr);
+    END;
+
+    LOCAL PROCEDURE CdtrAgt@5157802(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;PmtTransSchemaUsed@5157804 : Record 5157917;PmtHeaderMappedBenCntryCode@5157802 : Code[10]);
+    VAR
+      BenBankCountry@5157810 : Record 9;
+      ClearingSystemMemberID@5157805 : Text;
+      ClearingSystem@5157806 : Text;
+      VerifyClearingSystemCode@5157807 : Boolean;
+      BIC@5157813 : Text;
+      MmbId@5157809 : Text;
+      Nm@5157814 : Text;
+      Ctry@5157817 : Text;
+      AdrLine1@5157815 : Text;
+      AdrLine2@5157816 : Text;
+      BrnchId@5157818 : Text;
+    BEGIN
+      // Creditor/Benificiary/Payee Agent Financial Institution ID
+      IF (PmtHead."Bank BIC Code" = '') AND
+        (PmtHead."Bank Branch No." = '') AND
+        (PmtHead."Routing No." = '') AND
+        (PmtHead."Transit No." = '') AND
+        (PmtHead."Bank Name" = '')
+      THEN
+        EXIT;
+      GetGlobals;
+      IF PmtTransSchemaUsed."Ben. Bank Code required" = PmtTransSchemaUsed."Ben. Bank Code required"::Yes THEN BEGIN
+        IF PmtTransSchemaUsed."Ben. Routing No. required" = PmtTransSchemaUsed."Ben. Routing No. required"::Yes THEN BEGIN
+          ClearingSystemMemberID := PmtTransSchemaUsed."Ben. Routing/Transit No. used";
+          IF ClearingSystemMemberID = '' THEN
+            ClearingSystemMemberID := PmtHead."Bank Branch No.";
+        END;
+        VerifyClearingSystemCode := PmtTransSchemaUsed."Verify Clearing System Code" = PmtTransSchemaUsed."Verify Clearing System Code"::Yes;
+        // either Bank Branch Code or routing or transit no. has to be filled in
+      END;
+
+      BIC := DELCHR(PmtHead."Bank BIC Code");
+      IF ClearingSystemMemberID <> '' THEN BEGIN
+        IF PmtTransSchemaUsed."Clearing System Member Schema" =
+           PmtTransSchemaUsed."Clearing System Member Schema"::"<ClrSysId>+<MmbId>"
+        THEN
+          ClearingSystem := OPPClearing.ExtractClrSysIDinRoutingNo(DELCHR(ClearingSystemMemberID),VerifyClearingSystemCode);
+        MmbId := OPPClearing.RemoveClrSysIDinRoutingNo(DELCHR(ClearingSystemMemberID),VerifyClearingSystemCode);
+      END;
+
+
+      Nm := PmtTools.SepaText(PmtHead."Bank Name" + ' ' + PmtHead."Bank Name 2",SEPA_STRING,Extd);
+      Ctry := PmtHead."Bank Country/Region Code";
+
+      IF CheckFillAddress(PmtTransSchemaUsed,PmtHead) THEN BEGIN
+        PmtHead."Bank Address 2" := DELCHR(PmtHead."Bank Address 2",'<>');
+        PmtHead."Bank City" := DELCHR(PmtHead."Bank City",'<>');
+        PmtHead."Bank Post Code" := DELCHR(PmtHead."Bank Post Code",'<>');
+
+        IF PmtHead."Bank Address 2" = '' THEN
+          PmtHead.TESTFIELD("Bank Address");
+        AdrLine1 := PmtTools.SepaText(PmtHead."Bank Address" + ' ' + PmtHead."Bank Address 2",SEPA_STRING,Extd);
+        IF (PmtHead."Bank City" <> '') OR (PmtHead."Bank Post Code" <> '') THEN BEGIN
+          IF BenBankCountry.GET(PmtHeaderMappedBenCntryCode) THEN BEGIN
+            IF BenBankCountry."Address Format" IN
+              [BenBankCountry."Address Format"::"Post Code+City",
+                BenBankCountry."Address Format"::"Blank Line+Post Code+City"]
+            THEN
+              AdrLine2 := PmtTools.SepaText(PmtHead."Bank Post Code" + ' ' + PmtHead."Bank City",SEPA_STRING,Extd)
+            ELSE
+              AdrLine2 := PmtTools.SepaText(PmtHead."Bank City" + ' ' + PmtHead."Bank Post Code",SEPA_STRING,Extd);
+          END ELSE BEGIN
+            IF GLSetup."Local Address Format" IN
+              [GLSetup."Local Address Format"::"Post Code+City",
+                GLSetup."Local Address Format"::"Blank Line+Post Code+City"]
+            THEN
+              AdrLine2 := PmtTools.SepaText(PmtHead."Bank Post Code" + ' ' + PmtHead."Bank City",SEPA_STRING,Extd)
+            ELSE
+              AdrLine2 := PmtTools.SepaText(PmtHead."Bank City" + ' ' + PmtHead."Bank Post Code",SEPA_STRING,Extd);
+          END;
+        END;
+      END;
+
+      BrnchId := DELCHR(PmtHead."Bank Suppl. Branch Cd.");
+
+      push(XS,'CdtrAgt');
+        push(XS,'FinInstnId');
+          IF PmtTransSchemaUsed."Ben. Bank Code required" = PmtTransSchemaUsed."Ben. Bank Code required"::Yes THEN BEGIN
+            // if populated, BIC is always included regardless other bank branch settings in transaction schema
+            IF BIC <> '' THEN
+              cont(XS,'BIC',BIC);
+
+            IF ClearingSystemMemberID <> '' THEN BEGIN
+              push(XS,'ClrSysMmbId');
+                IF (ClearingSystem <> '') THEN BEGIN
+                  push(XS,'ClrSysId');
+                    cont(XS,'Cd',ClearingSystem);
+                  pop(XS);
+                END;
+                // Member ID is mandatory, either bank branch or routing no.
+                cont(XS,'MmbId',MmbId);
+              pop(XS);
+            END;
+          END;
+          // if only bank address is available
+          IF AdrLine1 <> '' THEN BEGIN
+            cont(XS,'Nm',Nm);
+            push(XS,'PstlAdr');
+              cont(XS,'Ctry',Ctry);
+              cont(XS,'AdrLine',AdrLine1);
+              IF AdrLine2 <> '' THEN
+                cont(XS,'AdrLine',AdrLine2);
+            pop(XS);
+          END ELSE IF (PmtHead."Bank BIC Code" = '') AND (ClearingSystemMemberID <> '') AND
+            (PmtTransSchemaUsed."Ben. Cntry. req. if BIC is N/A" = PmtTransSchemaUsed."Ben. Cntry. req. if BIC is N/A"::Yes)
+          THEN BEGIN
+            push(XS,'PstlAdr');
+              cont(XS,'Ctry',Ctry);
+            pop(XS);
+          END;
+          IF BrnchId <> '' THEN BEGIN
+            push(XS,'BrnchId');
+              cont(XS,'Id',BrnchId);
+            pop(XS);
+          END;
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE Cdtr@5157840(VAR XS@5157803 : OutStream;PmtHead@5157812 : Record 5157896;SchemaOrdrBankUsed@5157805 : Record 5157912;PmtTransSchemaUsed@5157802 : Record 5157917);
+    VAR
+      Nm@5157804 : Text;
+      TransferAddress@5157806 : Boolean;
+    BEGIN
+      // assign values
+      GetGlobals;
+      IF PmtHead."Bank Account Owner" <> '' THEN
+        Nm := PmtTools.SepaText(PmtHead."Bank Account Owner",SEPA_STRING,Extd)
+      ELSE
+        Nm := PmtTools.SepaText(PmtHead.Name + ' ' + PmtHead."Name 2",SEPA_STRING,Extd);
+
+      TransferAddress := SchemaOrdrBankUsed."Transfer Postal Address" = SchemaOrdrBankUsed."Transfer Postal Address"::Yes;
+      IF PmtTransSchemaUsed."Transfer Postal Address" = PmtTransSchemaUsed."Transfer Postal Address"::No THEN
+        TransferAddress := FALSE;
+      IF PmtTransSchemaUsed."Transfer Postal Address" = PmtTransSchemaUsed."Transfer Postal Address"::Yes THEN
+        TransferAddress := TRUE;
+
+      // write values
+      push(XS,'Cdtr');
+        cont(XS,'Nm',Nm);
+        IF TransferAddress THEN
+          OPPClearing.SepaPstlAdr(XS,FALSE,CompanyInfo,PmtHead,Extd,IX,Indent);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE CdtrAcct@5157823(VAR XS@5157805 : OutStream;PmtTransSchemaUsed@5157803 : Record 5157917);
+    VAR
+      BenBankAccountValue@5157806 : Text[50];
+    BEGIN
+      IF PmtTransSchemaUsed."Ben. Bank Account required" = PmtTransSchemaUsed."Ben. Bank Account required"::No THEN
+        EXIT;
+      // assign values
+      BenBankAccountValue := DELCHR(PmtTransSchemaUsed."Ben. Account No. used");
+
+      // write values
+      push(XS,'CdtrAcct');
+        push(XS,'Id');
+          IF PmtTransSchemaUsed."Content Ben. Account No." = PmtTransSchemaUsed."Content Ben. Account No."::"Bank Account No. (BBAN)" THEN BEGIN
+            push(XS,'Othr');
+              cont(XS,'Id',BenBankAccountValue);
+            pop(XS);
+          END ELSE
+            cont(XS,'IBAN',BenBankAccountValue);
+        pop(XS);
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE RmtInf@5157829(VAR XS@5157805 : OutStream;PmtHead@5157804 : Record 5157896;SchemaOrdrBankUsed@5157803 : Record 5157912);
+    VAR
+      Ustrd@5157806 : Text;
+      Ref@5157807 : Text;
+    BEGIN
+      GetGlobals;
+      // assign values
+      IF NOT PmtSetup."Fill SEPA Purpose" THEN
+        Ustrd := PmtTools.SepaText(PmtHead."Reason Row 1" + ' ' + PmtHead."Reason Row 2" + ' ' +
+                                   PmtHead."Reason Row 3" + ' ' + PmtHead."Reason Row 4",SEPA_WIDESTRING,Extd)
+      ELSE
+        Ustrd := PmtTools.SepaText(PADSTR(PmtHead."Reason Row 1",35,' ') + PADSTR(PmtHead."Reason Row 2",35,' ') +
+                                   PADSTR(PmtHead."Reason Row 3",35,' ') + PADSTR(PmtHead."Reason Row 4",35,' '),SEPA_WIDESTRING,Extd);
+      Ref := PmtHead."Customer Reference No.";
+
+      IF SchemaOrdrBankUsed."Transfer Customer Reference" = SchemaOrdrBankUsed."Transfer Customer Reference"::No THEN
+        Ref := '';
+      IF SchemaOrdrBankUsed."Unstruct. and Struct. Ref." <> SchemaOrdrBankUsed."Unstruct. and Struct. Ref."::Yes THEN
+        IF Ref <> '' THEN
+          Ustrd := '';
+
+      // write values
+      push(XS,'RmtInf');
+        IF Ustrd <> '' THEN
+          cont(XS,'Ustrd',Ustrd);
+        IF Ref <> '' THEN BEGIN
+          push(XS,'Strd');
+            push(XS,'CdtrRefInf');
+              IF SchemaOrdrBankUsed."Format Customer Reference" = SchemaOrdrBankUsed."Format Customer Reference"::"Ref and TP"
+              THEN BEGIN
+                push(XS,'Tp');
+                  push(XS,'CdOrPrtry');
+                    cont(XS,'Cd','SCOR');
+                  pop(XS);
+                pop(XS);
+              END;
+              cont(XS,'Ref',Ref);
+            pop(XS);
+          pop(XS);
+        END;
+      pop(XS);
+    END;
+
+    LOCAL PROCEDURE AssignOrdererSchemaUsed@5157809(VAR SchemaOrdrBankUsed@5157804 : Record 5157912;PmtHead@5157809 : Record 5157896;PmtHeaderMappedCountryCode@5157802 : Code[10];BankCountrycode@5157805 : Code[10]);
+    VAR
+      SchemaOrdrBank@5157810 : Record 5157912;
+      SchemaOrdrBankFound@5157803 : Boolean;
+    BEGIN
+      GetGlobals;
+
+      WITH SchemaOrdrBankUsed DO BEGIN
+        // General Setup
+        IF PmtSetup."SEPA CT Collection" THEN
+          BtchBookg := BtchBookg::Yes
+        ELSE
+          BtchBookg := BtchBookg::No;
+
+        IF PmtSetup."SEPA Extd. Charset" THEN
+          "ISO Pmt: Full Unicode Charset" := "ISO Pmt: Full Unicode Charset"::Yes
+        ELSE
+          "ISO Pmt: Full Unicode Charset" := "ISO Pmt: Full Unicode Charset"::No;
+
+        CASE PmtSetup.EndToEndIdSCT OF
+          PmtSetup.EndToEndIdSCT::Unique: BEGIN
+            EndToEndIdOption := EndToEndIdOption::Unique;
+            EndToEndTag := DELCHR(PmtSetup.EndToEndTagSCT,'<>');
+          END;
+          PmtSetup.EndToEndIdSCT::None: EndToEndIdOption := EndToEndIdOption::None;
+          PmtSetup.EndToEndIdSCT::Notprovided: EndToEndIdOption := EndToEndIdOption::Notprovided;
+        END;
+
+        "Pain Version" := 3;
+        IF PmtSetup."SEPA Version SCT" = PmtSetup."SEPA Version SCT"::"SEPA 2.6 (2012)" THEN
+          "Pain Version" := 2;
+
+
+        "xmlns:xsi" := '"http://www.w3.org/2001/XMLSchema-instance"';
+        "Document xmlns" := '"urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"';
+        "xsi:schemaLocation" := '';
+
+        IF BankCountrycode = 'DE' THEN BEGIN
+          CASE "Pain Version" OF
+            2:
+              BEGIN
+                SchemaOrdrBankUsed."Document xmlns" := '"urn:iso:std:iso:20022:tech:xsd:pain.001.003.03"';
+                SchemaOrdrBankUsed."xsi:schemaLocation" := '"urn:iso:std:iso:20022:tech:xsd:pain.001.003.03 pain.001.003.03.xsd"';
+              END;
+            3:
+              BEGIN
+                SchemaOrdrBankUsed."xsi:schemaLocation" := '"urn:iso:std:iso:20022:tech:xsd:pain.001.001.03 pain.001.001.03.xsd"';
+              END;
+          END;
+        END ELSE IF BankCountrycode = 'AT' THEN BEGIN
+          CASE "Pain Version" OF
+            2: SchemaOrdrBankUsed."Document xmlns" := '"APC:STUZZA:payments:ISO.pain.001.001.03.austrian.003.xsd"';
+            3: SchemaOrdrBankUsed."Document xmlns" := '"APC:STUZZA:payments:ISO.pain.001.001.03.austrian.003.xsd"';
+          END;
+        END;
+
+        "ISO Pmt: Group by Currency" := "ISO Pmt: Group by Currency"::" ";
+
+        "Transfer Postal Address" := "Transfer Postal Address"::No;
+        "No Postal Address for InitgPty" := "No Postal Address for InitgPty"::No;
+        //"Structured Addresses" := "Structured Addresses"::No;
+
+        // InitgPty
+        "Clearing Sender ID" := '';
+        "Clearing Means of Ident." := "Clearing Means of Ident."::"Name and Sender ID";
+        "InitgPty: Placement ID/Address" := "InitgPty: Placement ID/Address"::"ID+Addr";
+
+        // GrpHdr
+        "Creation Time No Fract. Sec." := "Creation Time No Fract. Sec."::No;
+
+        // DbtrAcc
+        "Exp. Curr. Code Orig. Bank Acc" := "Exp. Curr. Code Orig. Bank Acc"::No;
+
+        // RmtInf
+        "Transfer Customer Reference" := "Transfer Customer Reference"::Yes;
+        "Format Customer Reference" := "Format Customer Reference"::"CdtrRefInf only";
+        "Unstruct. and Struct. Ref." := "Unstruct. and Struct. Ref."::No;
+      END;
+
+      SchemaOrdrBankFound := SchemaOrdrBank.GetOrdererScheme(SchemaOrdrBank,PmtHead,PmtHeaderMappedCountryCode);
+
+      IF NOT SchemaOrdrBankFound THEN
+        EXIT;
+
+      SchemaOrdrBank.CopyOrdererScheme(SchemaOrdrBank,SchemaOrdrBankUsed);
+
+      SchemaOrdrBankUsed."Clearing Means of Ident." := SchemaOrdrBank."Clearing Means of Ident.";
+
+      IF SchemaOrdrBankUsed."SEPA Version SCT" = SchemaOrdrBankUsed."SEPA Version SCT"::"SEPA 3.0 (2016)" THEN
+        SchemaOrdrBankUsed."Pain Version" := 3;
+      IF SchemaOrdrBankUsed."SEPA Version SCT" = SchemaOrdrBankUsed."SEPA Version SCT"::"SEPA 2.7 (2013)" THEN
+        SchemaOrdrBankUsed."Pain Version" := 2;
+      IF SchemaOrdrBankUsed."SEPA Version SCT" = SchemaOrdrBankUsed."SEPA Version SCT"::"SEPA 2.6 (2012)" THEN
+        SchemaOrdrBankUsed."Pain Version" := 1;
+    END;
+
+    LOCAL PROCEDURE AssignTransSchemaUsed@5157814(VAR PmtTransSchemaUsed@5157804 : Record 5157917;PmtHead@5157809 : Record 5157896;PmtHeaderMappedCountryCode@5157802 : Code[10];PmtHeaderMappedBenCountryCode@5157805 : Code[10]);
+    VAR
+      PmtTransSchema@5157810 : Record 5157917;
+      SchemaPmtTransFound@5157803 : Boolean;
+    BEGIN
+      GetGlobals;
+      WITH PmtTransSchemaUsed DO BEGIN
+        CLEAR(PmtTransSchemaUsed);
+      // General Setup
+        // preset from orderer scheme
+        "Transfer Postal Address" := "Transfer Postal Address"::" ";
+
+        "Verify Clearing System Code" := "Verify Clearing System Code"::No;
+        "Clearing System Member Schema" := "Clearing System Member Schema"::"<ClrSysId>+<MmbId>";
+        // "Pmt. Transact. SvcLvl required"
+        "Eval. Curr. Amt. Dec. Places" := "Eval. Curr. Amt. Dec. Places"::No;
+        "Positioning of Charge Bearer" := "Positioning of Charge Bearer"::"File Header";
+        "InstrId required" := "InstrId required"::No;
+
+      // Orderer. Bank
+        "Ord. Bank Code required" := "Ord. Bank Code required"::Yes;
+        "Content Ord. Bank Code" := "Content Ord. Bank Code"::"SWIFT/BIC Code";
+        IF PmtHead."Orderer Bank BIC Code" <> '' THEN BEGIN
+         "Ord. Bank Code required" := "Ord. Bank Code required"::Yes;
+         "Content Ord. Bank Code" := "Content Ord. Bank Code"::"SWIFT/BIC Code";
+        END ELSE IF PmtHead."Orderer Bank BIC Code" <> '' THEN BEGIN
+         "Ord. Bank Code required" := "Ord. Bank Code required"::Yes;
+         "Content Ord. Bank Code" := "Content Ord. Bank Code"::"Bank Branch Code";
+        END;
+
+        "Ord. Bank Account required" := "Ord. Bank Account required"::Yes;
+        "Content Ord. Account No." := "Content Ord. Account No."::IBAN;
+        IF PmtHead."Orderer Bank IBAN Code" <> '' THEN BEGIN
+         "Ord. Bank Account required" := "Ord. Bank Account required"::Yes;
+         "Content Ord. Account No." := "Content Ord. Account No."::IBAN;
+        END ELSE IF PmtHead."Orderer Bank Account No." <> '' THEN BEGIN
+         "Ord. Bank Account required" := "Ord. Bank Account required"::Yes;
+         "Content Ord. Account No." := "Content Ord. Account No."::"Bank Account No. (BBAN)";
+        END;
+
+      //Ben. Bank
+        "Ben. Bank Code required" := "Ben. Bank Code required"::Yes;
+        "Ben. BIC mandatory" := "Ben. BIC mandatory"::Yes;
+        "Content Ben. Bank Code" := "Content Ben. Bank Code"::"SWIFT/BIC Code";
+        IF PmtHead."Bank BIC Code" <> '' THEN BEGIN
+          "Ben. BIC mandatory" := "Ben. BIC mandatory"::Yes;
+          "Content Ben. Bank Code" := "Content Ben. Bank Code"::"SWIFT/BIC Code";
+        END ELSE IF PmtHead."Bank Code" <> '' THEN BEGIN
+          "Ben. BIC mandatory" := "Ben. BIC mandatory"::No;
+          "Content Ben. Bank Code" := "Content Ben. Bank Code"::"Bank Branch Code";
+        END;
+
+        "Ben. Bank Account required" := "Ben. Bank Account required"::Yes;
+        "Content Ben. Account No." :=  "Content Ben. Account No."::IBAN;
+        IF PmtHead."Bank IBAN Code" <> '' THEN BEGIN
+          "Ben. Bank Account required" := "Ben. Bank Account required"::Yes;
+          "Content Ben. Account No." :=  "Content Ben. Account No."::IBAN;
+        END ELSE IF PmtHead."Bank Account No." <> '' THEN BEGIN
+          "Ben. Bank Account required" := "Ben. Bank Account required"::Yes;
+          "Content Ben. Account No." :=  "Content Ben. Account No."::"Bank Account No. (BBAN)";
+        END;
+        "Ben. Routing No. required" := "Ben. Routing No. required"::Yes;
+        IF PmtHead."Routing No." <> '' THEN BEGIN
+          "Ben. Routing No. required" := "Ben. Routing No. required"::Yes;
+          "Content Ben. Routing No." := "Content Ben. Routing No."::"Routing No.";
+        END ELSE IF PmtHead."Transit No." <> '' THEN BEGIN
+          "Ben. Routing No. required" := "Ben. Routing No. required"::Yes;
+          "Content Ben. Routing No." := "Content Ben. Routing No."::"Transit No.";
+        END;
+
+        "Ben. Cntry. req. if BIC is N/A" := "Ben. Cntry. req. if BIC is N/A" ::No;
+        "Full address of Ben. Bank req." := "Full address of Ben. Bank req."::No;
+        "No Addr. f. Ben. Bank w. BIC" := "No Addr. f. Ben. Bank w. BIC"::No;
+      END;
+
+      SchemaPmtTransFound := PmtTransSchema.GetTransScheme(PmtTransSchema,PmtHead,PmtHeaderMappedCountryCode,PmtHeaderMappedBenCountryCode);
+
+      IF NOT SchemaPmtTransFound THEN BEGIN
+        AssignTransSchemaValues(PmtTransSchemaUsed,PmtHead);
+        EXIT;
+      END;
+
+      PmtTransSchema.CopyTransScheme(PmtTransSchema,PmtTransSchemaUsed);
+      AssignTransSchemaValues(PmtTransSchemaUsed,PmtHead);
+    END;
+
+    LOCAL PROCEDURE AssignTransSchemaValues@5157815(VAR PmtTransSchemaUsed@5157802 : Record 5157917;PmtHead@5157803 : Record 5157896);
+    BEGIN
+      WITH PmtTransSchemaUsed DO BEGIN
+        IF "Ord. Bank Code required" = "Ord. Bank Code required"::Yes THEN
+          CASE "Content Ord. Bank Code" OF
+            "Content Ord. Bank Code"::"Bank Branch Code":
+               "Orderer Bank Code used" := PmtHead."Orderer Bank Branch No.";
+            "Content Ord. Bank Code"::"SWIFT/BIC Code":
+               "Orderer Bank Code used" := PmtHead."Orderer Bank BIC Code";
+            "Content Ord. Bank Code"::"SWIFT/BIC if not empty":
+              IF PmtHead."Bank BIC Code" <> '' THEN BEGIN
+                "Content Ord. Bank Code" := "Content Ord. Bank Code"::"SWIFT/BIC Code";
+                "Orderer Bank Code used" := PmtHead."Orderer Bank BIC Code";
+              END ELSE BEGIN
+                "Content Ord. Bank Code" := "Content Ord. Bank Code"::"Bank Branch Code";
+                "Orderer Bank Code used" := PmtHead."Orderer Bank Branch No.";
+              END;
+          END;
+
+        IF "Ord. Bank Account required" = "Ord. Bank Account required"::Yes THEN
+          CASE "Content Ord. Account No." OF
+            "Content Ord. Account No."::IBAN:
+               "Orderer Account No. used" := PmtHead."Orderer Bank IBAN Code";
+            "Content Ord. Account No."::"Bank Account No. (BBAN)":
+               "Orderer Account No. used" := PmtHead."Orderer Bank Account No.";
+            "Content Ord. Account No."::"IBAN if not empty":
+              IF PmtHead."Orderer Bank IBAN Code" <> '' THEN BEGIN
+                "Content Ord. Account No." := "Content Ord. Account No."::IBAN;
+                "Orderer Account No. used" := PmtHead."Orderer Bank IBAN Code";
+              END ELSE BEGIN
+                "Content Ord. Account No." := "Content Ord. Account No."::"Bank Account No. (BBAN)";
+                "Orderer Account No. used" := PmtHead."Orderer Bank Account No.";
+              END;
+          END;
+
+        IF "Ben. Bank Code required" = "Ben. Bank Code required"::Yes THEN
+          CASE "Content Ben. Bank Code" OF
+            "Content Ben. Bank Code"::"Bank Branch Code":
+               "Ben. Bank Code used" := PmtHead."Bank Branch No.";
+            "Content Ben. Bank Code"::"SWIFT/BIC Code":
+               "Ben. Bank Code used" := PmtHead."Bank BIC Code";
+            "Content Ben. Bank Code"::"SWIFT/BIC if not empty":
+              IF PmtHead."Bank BIC Code" <> '' THEN BEGIN
+                "Content Ben. Bank Code" := "Content Ben. Bank Code"::"SWIFT/BIC Code";
+                "Ben. Bank Code used" := PmtHead."Bank BIC Code";
+              END ELSE BEGIN
+                "Content Ben. Bank Code" := "Content Ben. Bank Code"::"Bank Branch Code";
+                "Ben. Bank Code used" := PmtHead."Bank Branch No.";
+              END;
+          END;
+        IF "Ben. Bank Account required" = "Ben. Bank Account required"::Yes THEN
+          CASE "Content Ben. Account No." OF
+            "Content Ben. Account No."::IBAN:
+               "Ben. Account No. used" := PmtHead."Bank IBAN Code";
+            "Content Ben. Account No."::"Bank Account No. (BBAN)":
+               "Ben. Account No. used" := PmtHead."Bank Account No.";
+            "Content Ben. Account No."::"IBAN if not empty":
+              IF PmtHead."Orderer Bank IBAN Code" <> '' THEN BEGIN
+                "Content Ben. Account No." := "Content Ben. Account No."::IBAN;
+                "Ben. Account No. used" := PmtHead."Bank IBAN Code";
+              END ELSE BEGIN
+                "Content Ben. Account No." := "Content Ben. Account No."::"Bank Account No. (BBAN)";
+                "Ben. Account No. used" := PmtHead."Bank Account No.";
+              END;
+          END;
+
+        IF "Ben. Routing No. required" = "Ben. Routing No. required"::Yes THEN
+          CASE "Content Ben. Routing No." OF
+            "Content Ben. Routing No."::"Routing No.":
+               "Ben. Routing/Transit No. used" := PmtHead."Routing No.";
+            "Content Ben. Routing No."::"Transit No.":
+               "Ben. Routing/Transit No. used" := PmtHead."Transit No.";
+            "Content Ben. Routing No."::"Routing No. if not empty":
+              IF PmtHead."Routing No." <> '' THEN BEGIN
+                "Content Ben. Routing No." := "Content Ben. Routing No."::"Routing No.";
+                "Ben. Routing/Transit No. used" := PmtHead."Routing No.";
+              END ELSE BEGIN
+                "Content Ben. Routing No." := "Content Ben. Routing No."::"Transit No.";
+                "Ben. Routing/Transit No. used" := PmtHead."Transit No.";
+              END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckPmtTransSchema@5157803(PmtTransSchemaUsed@5157803 : Record 5157917;PmtTransSchemaCheck@5157812 : Record 5157917;PmtHead@5157802 : Record 5157896);
+    BEGIN
+      IF (PmtTransSchemaCheck."Ord. Bank Code required" <> PmtTransSchemaUsed."Ord. Bank Code required") OR
+         (PmtTransSchemaCheck."Content Ord. Bank Code" <> PmtTransSchemaUsed."Content Ord. Bank Code") OR
+         (PmtTransSchemaCheck."Ord. Bank Account required" <> PmtTransSchemaUsed."Ord. Bank Account required") OR
+         (PmtTransSchemaCheck."Content Ord. Account No." <> PmtTransSchemaUsed."Content Ord. Account No.") OR
+         (PmtTransSchemaCheck."Positioning of Charge Bearer" <> PmtTransSchemaUsed."Positioning of Charge Bearer")
+      THEN
+        PmtHead.AddError(STRSUBSTNO(PmtSchemaNotValidErr,
+                         PmtTransSchemaUsed."Payment Type Code",PmtTransSchemaUsed."Country/Region Code Ben. Bank",
+                         PmtTransSchemaUsed."Ben. BIC/SWIFT Code/Branch No.",PmtTransSchemaUsed."Country/Region Code Ord. Bank",
+                         PmtTransSchemaCheck."Payment Type Code",PmtTransSchemaCheck."Country/Region Code Ben. Bank",
+                         PmtTransSchemaCheck."Ben. BIC/SWIFT Code/Branch No.",PmtTransSchemaCheck."Country/Region Code Ord. Bank"));
+    END;
+
+    LOCAL PROCEDURE CheckPmtHead@5157835(PmtTransSchemaUsed@5157803 : Record 5157917;PmtHead@5157802 : Record 5157896);
+    VAR
+      BankAcc@5157808 : Record 270;
+      Country@5157810 : Record 9;
+      VendorBankAcc@5157811 : Record 288;
+    BEGIN
+      GetGlobals;
+      WITH PmtTransSchemaUsed DO BEGIN
+        IF PmtHead."Orderer Country/Region Code" = '' THEN
+          IF BankAcc.GET(PmtHead."Bal. Account No.") THEN BEGIN
+            IF BankAcc."Country/Region Code" = '' THEN
+              BankAcc."Country/Region Code" := PmtSetup."Default Country/Region Code";
+
+            IF PmtSetup."Use Country Code Field" = PmtSetup."Use Country Code Field"::"EU Country/Region Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmpty2Err,Country.FIELDCAPTION("EU Country/Region Code"),
+                               Country.TABLECAPTION,BankAcc."Country/Region Code"));
+            IF PmtSetup."Use Country Code Field" = PmtSetup."Use Country Code Field"::"ISO Bank Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmpty2Err,Country.FIELDCAPTION("ISO Bank Code"),
+                               Country.TABLECAPTION,BankAcc."Country/Region Code"));
+          END;
+        IF PmtHead."Bank Country/Region Code" = '' THEN
+          IF PmtHead."Bank Country/Region Code" = '' THEN BEGIN
+            IF VendorBankAcc.GET(PmtHead."Account No.",PmtHead."Bank Code") THEN BEGIN
+              IF VendorBankAcc."Country/Region Code" = '' THEN
+                VendorBankAcc."Country/Region Code" := PmtSetup."Default Country/Region Code";
+            END ELSE
+              VendorBankAcc."Country/Region Code" := PmtSetup."Default Country/Region Code";
+
+            IF PmtSetup."Use Country Code Field" = PmtSetup."Use Country Code Field"::"EU Country/Region Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmpty2Err,Country.FIELDCAPTION("EU Country/Region Code"),
+                               Country.TABLECAPTION,VendorBankAcc."Country/Region Code"));
+            IF PmtSetup."Use Country Code Field" = PmtSetup."Use Country Code Field"::"ISO Bank Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmpty2Err,Country.FIELDCAPTION("ISO Bank Code"),
+                               Country.TABLECAPTION,VendorBankAcc."Country/Region Code"));
+          END;
+
+        IF (DELCHR(PmtHead."Bank Name 2") = '') AND (DELCHR(PmtHead."Bank Name") = '') THEN
+          PmtHead.AddError(STRSUBSTNO(Value1Or2MustNotBeEmptyErr,PmtHead.FIELDCAPTION("Bank Name"),PmtHead.FIELDCAPTION("Bank Name 2")));
+
+        IF CheckFillAddress(PmtTransSchemaUsed,PmtHead) THEN
+          IF (DELCHR(PmtHead."Bank Address") = '') AND (DELCHR(PmtHead."Bank Address 2") = '') THEN
+            PmtHead.AddError(STRSUBSTNO(Value1Or2MustNotBeEmptyErr,PmtHead.FIELDCAPTION("Bank Address"),PmtHead.FIELDCAPTION("Bank Address 2")));
+
+        IF "Ord. Bank Code required" = "Ord. Bank Code required"::Yes THEN
+          IF "Orderer Bank Code used" = '' THEN BEGIN
+            IF "Content Ord. Bank Code" = "Content Ord. Bank Code"::"Bank Branch Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Orderer Bank Branch No.")));
+            IF "Content Ord. Bank Code" = "Content Ord. Bank Code"::"SWIFT/BIC Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Orderer Bank BIC Code")));
+            IF "Content Ord. Bank Code" = "Content Ord. Bank Code"::"SWIFT/BIC if not empty" THEN
+              PmtHead.AddError(STRSUBSTNO(Value1Or2MustNotBeEmptyErr,
+                PmtHead.FIELDCAPTION("Orderer Bank BIC Code"),PmtHead.FIELDCAPTION("Orderer Bank Branch No.")));
+          END;
+        IF "Ord. Bank Account required" = "Ord. Bank Account required"::Yes THEN
+          IF "Orderer Account No. used" = '' THEN BEGIN
+            IF "Content Ord. Account No." = "Content Ord. Account No."::IBAN THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Orderer Bank IBAN Code")));
+            IF "Content Ord. Account No." = "Content Ord. Account No."::"Bank Account No. (BBAN)" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Orderer Bank Account No.")));
+            IF "Content Ord. Account No." = "Content Ord. Account No."::"IBAN if not empty" THEN
+              PmtHead.AddError(STRSUBSTNO(Value1Or2MustNotBeEmptyErr,
+                PmtHead.FIELDCAPTION("Orderer Bank IBAN Code"),PmtHead.FIELDCAPTION("Orderer Bank Account No.")));
+          END;
+        IF "Ben. Bank Code required" = "Ben. Bank Code required"::Yes THEN BEGIN
+          IF "Ben. Bank Code used" = '' THEN BEGIN
+            IF "Content Ben. Bank Code" = "Content Ben. Bank Code"::"Bank Branch Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Bank Branch No.")));
+            IF "Content Ben. Bank Code" = "Content Ben. Bank Code"::"SWIFT/BIC Code" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Bank BIC Code")));
+            IF "Content Ben. Bank Code" = "Content Ben. Bank Code"::"SWIFT/BIC if not empty" THEN
+              PmtHead.AddError(STRSUBSTNO(Value1Or2MustNotBeEmptyErr,
+                PmtHead.FIELDCAPTION("Bank BIC Code"),PmtHead.FIELDCAPTION("Bank Branch No.")));
+          END;
+          IF (PmtTransSchemaUsed."Ben. Routing No. required" <> PmtTransSchemaUsed."Ben. Routing No. required"::No) OR
+             ((PmtTransSchemaUsed."Ben. Bank Code required" <> PmtTransSchemaUsed."Ben. Bank Code required"::No) AND
+              (PmtTransSchemaUsed."Content Ben. Bank Code" = PmtTransSchemaUsed."Content Ben. Bank Code"::"Bank Branch Code"))
+          THEN
+            IF ("Ben. Routing/Transit No. used" = '') AND (PmtHead."Bank Branch No." = '') THEN
+              PmtHead.AddError(STRSUBSTNO(Text040,PmtHead."Account No.",PmtHead.Name,PmtHead."Bank Account No."));
+        END;
+
+        IF "Ben. Bank Account required" = "Ben. Bank Account required"::Yes THEN
+          IF "Ben. Account No. used" = '' THEN BEGIN
+            IF "Content Ben. Account No." = "Content Ben. Account No."::IBAN THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Bank IBAN Code")));
+            IF "Content Ben. Account No." = "Content Ben. Account No."::"Bank Account No. (BBAN)" THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Bank Account No.")));
+            IF "Content Ben. Account No." = "Content Ben. Account No."::"IBAN if not empty" THEN
+              PmtHead.AddError(STRSUBSTNO(Value1Or2MustNotBeEmptyErr,
+                PmtHead.FIELDCAPTION("Bank IBAN Code"),PmtHead.FIELDCAPTION("Bank Account No.")));
+          END;
+
+        IF "Ben. Routing No. required" = "Ben. Routing No. required"::Yes THEN
+          IF "Ben. Routing/Transit No. used" = '' THEN BEGIN
+            IF "Content Ben. Routing No." = "Content Ben. Routing No."::"Routing No." THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Routing No.")));
+            IF "Content Ben. Routing No." = "Content Ben. Routing No."::"Transit No." THEN
+              PmtHead.AddError(STRSUBSTNO(ValueMustNotBeEmptyErr,PmtHead.FIELDCAPTION("Transit No.")));
+            IF "Content Ben. Routing No." = "Content Ben. Routing No."::"Routing No. if not empty" THEN
+              PmtHead.AddError(STRSUBSTNO(Value1Or2MustNotBeEmptyErr,
+                PmtHead.FIELDCAPTION("Routing No."),PmtHead.FIELDCAPTION("Transit No.")));
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckFillAddress@5157827(PmtTransSchemaUsed@5157804 : Record 5157917;PmtHead@5157803 : Record 5157896) : Boolean;
+    VAR
+      FillAddress@5157802 : Boolean;
+    BEGIN
+      FillAddress := FALSE;
+      IF (PmtHead."Bank BIC Code" = '') AND (PmtHead."Bank Branch No." = '') AND
+         (PmtHead."Routing No." = '') AND (PmtHead."Transit No." = '')
+      THEN
+        FillAddress := TRUE;
+      IF PmtTransSchemaUsed."Full address of Ben. Bank req." = PmtTransSchemaUsed."Full address of Ben. Bank req."::Yes THEN
+        FillAddress := TRUE;
+      IF (PmtTransSchemaUsed."No Addr. f. Ben. Bank w. BIC" = PmtTransSchemaUsed."No Addr. f. Ben. Bank w. BIC"::Yes) AND
+         (PmtHead."Bank BIC Code" <> '')
+      THEN
+        FillAddress := FALSE;
+
+      EXIT(FillAddress);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

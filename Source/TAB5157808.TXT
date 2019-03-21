@@ -1,0 +1,240 @@
+﻿OBJECT Table 5157808 Pmt. Import Register
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,11;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               ImportInterface@5157802 : Record 5157810;
+               ImportRegister2@5157803 : Record 5157808;
+               PmtImportLine2@5157804 : Record 5157809;
+               Confirmed@5157805 : Boolean;
+             BEGIN
+               Confirmed := FALSE;
+               TESTFIELD("Original Register No.",'');
+               IF ImportInterface.GET("Pmt. Import Interface") THEN BEGIN
+                 IF ImportInterface."Copy to Interface Code" <> '' THEN BEGIN
+                   IF ImportRegister2.GET(INCSTR("No.")) THEN BEGIN
+                     IF ImportRegister2."Pmt. Import Interface" = ImportInterface."Copy to Interface Code" THEN
+                       WITH PmtImportLine2 DO BEGIN
+                         SETCURRENTKEY("Import Register No.");
+                         SETRANGE("Import Register No.",ImportRegister2."No.");
+                         SETRANGE(Posted,TRUE);
+                         IF FINDFIRST THEN
+                           IF NOT CONFIRM(Text014) THEN
+                             ERROR('');
+                         SETRANGE(Posted);
+                         DELETEALL(TRUE);
+                         Confirmed := TRUE;
+                       END;
+                       ImportRegister2.DELETE;
+                   END;
+                 END;
+               END;
+               WITH PmtImportLine DO BEGIN
+                 LOCKTABLE;
+                 RESET;
+                 SETCURRENTKEY("Import Register No.");
+                 SETRANGE("Import Register No.",Rec."No.");
+                 SETRANGE(Posted,TRUE);
+                 IF FINDFIRST THEN
+                   IF NOT Confirmed THEN
+                     IF NOT CONFIRM(Text014) THEN
+                       ERROR('');
+                 SETRANGE(Posted);
+                 DELETEALL(TRUE);
+               END;
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Zlg. Importjournal;
+               ENU=Pmt. Import Register];
+    LookupPageID=Page5157818;
+    DrillDownPageID=Page5157818;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Port Code           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dateiformat;
+                                                              ENU=File Format] }
+    { 3   ;   ;Filename            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dateiname;
+                                                              ENU=Filename] }
+    { 4   ;   ;No. of Entries      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Pmt. Import Line" WHERE (Import Register No.=FIELD(No.)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilen importiert;
+                                                              ENU=No. of Lines imported];
+                                                   Editable=No }
+    { 5   ;   ;Amount              ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Pmt. Import Line".Amount WHERE (Import Register No.=FIELD(No.)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   Editable=No }
+    { 6   ;   ;Import Date         ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Importdatum;
+                                                              ENU=Import Date] }
+    { 7   ;   ;Import Time         ;Time          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Uhrzeit;
+                                                              ENU=Import Time] }
+    { 8   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=BenutzerID;
+                                                              ENU=User ID] }
+    { 9   ;   ;DTA-Format Type     ;Code2         ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DTA-Format Kennzeichen;
+                                                              ENU=DTA-Format Type] }
+    { 10  ;   ;DTA-Format Control BBNo.;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DTA-Format Kontrolle BLZ;
+                                                              ENU=DTA-Format Control BBNo.];
+                                                   DecimalPlaces=0:0 }
+    { 11  ;   ;DTA-Format Control Account;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DTA-Format Kontrolle Konto;
+                                                              ENU=DTA-Format Control Account];
+                                                   DecimalPlaces=0:0 }
+    { 12  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 13  ;   ;No. of Entries Skipped;Integer     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Übersprungen;
+                                                              ENU=No. of Entries Skipped] }
+    { 14  ;   ;Total No. of Entries;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Umsatzzeilen in Datei;
+                                                              ENU=Total No. of Entries] }
+    { 15  ;   ;Import in Acc. No.  ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Pmt. Import Line"."Import in Acc. No." WHERE (Import Register No.=FIELD(No.)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Import in Kontonr.;
+                                                              ENU=Import in Acc. No.];
+                                                   Editable=No }
+    { 16  ;   ;No. of posted Entries;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Pmt. Import Line" WHERE (Import Register No.=FIELD(No.),
+                                                                                               Posted=CONST(Yes)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilen gebucht;
+                                                              ENU=No. of posted lines];
+                                                   Editable=No }
+    { 17  ;   ;Statement No.       ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Pmt. Import Line"."Statement No." WHERE (Import Register No.=FIELD(No.)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auszugsnr.;
+                                                              ENU=Statement No.];
+                                                   Editable=No }
+    { 18  ;   ;Pmt. Import Interface;Code20       ;TableRelation="Pmt. Import Interface";
+                                                   OnLookup=VAR
+                                                              PmtImportInterface@5157803 : Record 5157810;
+                                                              PmtImportInterfaces@5157804 : Page 5157823;
+                                                            BEGIN
+
+                                                              IF "Data from Company" <> '' THEN
+                                                                PmtImportInterface.CHANGECOMPANY("Data from Company");
+                                                              PmtImportInterface.SETRANGE(Code,"Pmt. Import Interface");
+                                                              PmtImportInterfaces.SETRECORD(PmtImportInterface);
+                                                              PmtImportInterfaces.SETTABLEVIEW(PmtImportInterface);
+                                                              PmtImportInterfaces.EDITABLE(FALSE);
+                                                              IF PmtImportInterfaces.RUNMODAL = ACTION::LookupOK THEN;
+                                                            END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zlg. Importschnittstelle;
+                                                              ENU=Pmt. Import Interface];
+                                                   Editable=No }
+    { 19  ;   ;In Progress         ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=In Progress;
+                                                              ENU=In Progress];
+                                                   Editable=No }
+    { 20  ;   ;No. of not posted Entries;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Pmt. Import Line" WHERE (Import Register No.=FIELD(No.),
+                                                                                               Posted=CONST(No)));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilen nicht gebucht;
+                                                              ENU=No. of not posted Lines];
+                                                   Editable=No }
+    { 21  ;   ;Statement Ending Balance;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auszug Schluss-Saldo;
+                                                              ENU=Statement Ending Balance];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 22  ;   ;Statement Date      ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auszugsdatum;
+                                                              ENU=Statement Date] }
+    { 23  ;   ;Balance Last Statement;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldo letzter Auszug;
+                                                              ENU=Balance Last Statement];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 24  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 25  ;   ;Interim             ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vormerkposten;
+                                                              ENU=Interim Transaction];
+                                                   Editable=No }
+    { 26  ;   ;Data from Company   ;Text30        ;TableRelation=Company;
+                                                   DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Daten aus Mandant;
+                                                              ENU=Data from Company] }
+    { 27  ;   ;Original Register No.;Code20       ;TableRelation="Pmt. Import Register";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Journal Nr.;
+                                                              ENU=Original Register No.];
+                                                   Editable=No }
+    { 10000;  ;Actual Statement No.;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auszugsnr. in Datei;
+                                                              ENU=Statement No. in File];
+                                                   Description=OPP6.00: MT940 new }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Import Date                              }
+    {    ;In Progress                              }
+    {    ;Pmt. Import Interface                    }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Pmt. Import Interface,Import Date,Import in Acc. No.,Statement No.,No. of not posted Entries,Statement Ending Balance }
+  }
+  CODE
+  {
+    VAR
+      PmtImportLine@5157803 : Record 5157809;
+      Text014@5157802 : TextConst 'DEU=Im Journal befinden sich Zeilen, die als gebucht gekennzeichnet sind. Trotzdem löschen?;ENU=Register contains lines marked as posted. Delete anyway?';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

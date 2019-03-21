@@ -1,0 +1,499 @@
+﻿OBJECT Codeunit 5157820 Ext. Reminder Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=rm,
+                TableData 25=rm,
+                TableData 300=ri;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE VL_ValidateEntryNo_Remline@5157810(VAR ReminderLine@5157802 : Record 296;CurrFieldNo@5157805 : Integer;ReminderHeader@5157806 : Record 295);
+    VAR
+      VendLedgEntry@5157803 : Record 25;
+      CustomerVendorLink@5157807 : Record 5157815;
+      MustBeSameErr@5157808 : TextConst 'DEU=Der %1 auf dem %2 und dem %3 muss derselbe sein.;ENU=The %1 on the %2 and the %3 must be the same.';
+    BEGIN
+      VendLedgEntry.GET(ReminderLine."Vendor Ledger Entry No.");
+      VendLedgEntry.TESTFIELD(Open,TRUE);
+      IF CurrFieldNo <> 0 THEN
+        CustomerVendorLink.GET(ReminderHeader."Customer No.",ReminderLine."Account No.");
+      IF VendLedgEntry."Currency Code" <> ReminderHeader."Currency Code" THEN
+        ERROR(
+          MustBeSameErr,
+          ReminderHeader.FIELDCAPTION("Currency Code"),
+          ReminderHeader.TABLECAPTION,VendLedgEntry.TABLECAPTION);
+      ReminderLine."Posting Date" := VendLedgEntry."Posting Date";
+      ReminderLine."Document Date" := VendLedgEntry."Document Date";
+      ReminderLine."Due Date" := VendLedgEntry."Due Date";
+      ReminderLine."Document Type" := VendLedgEntry."Document Type";
+      ReminderLine."Document No." := VendLedgEntry."Document No.";
+      ReminderLine.Description := VendLedgEntry.Description;
+      VendLedgEntry.CALCFIELDS(Amount,"Remaining Amount");
+      ReminderLine."Original Amount" := VendLedgEntry.Amount;
+      ReminderLine."Remaining Amount" := VendLedgEntry."Remaining Amount";
+    END;
+
+    PROCEDURE VL_Lookup_RemLine@5157805(VAR ReminderLine@5157802 : Record 296);
+    VAR
+      VendLedgEntry@5157803 : Record 25;
+    BEGIN
+      ReminderLine.TESTFIELD("Account No.");
+      VendLedgEntry.SETCURRENTKEY("Vendor No.",Open);
+      VendLedgEntry.SETRANGE("Vendor No.",ReminderLine."Account No.");
+      VendLedgEntry.SETRANGE(Open,TRUE);
+      IF PAGE.RUNMODAL(0,VendLedgEntry) = ACTION::LookupOK THEN
+        ReminderLine.VALIDATE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
+    END;
+
+    PROCEDURE VL_ValidateDocNo_Remline@5157806(VAR ReminderLine@5157802 : Record 296);
+    VAR
+      VendLedgEntry@5157803 : Record 25;
+      MustBePositiveErr@5157804 : TextConst 'DEU=%1 muss positiv sein.;ENU=%1 must be positive.';
+    BEGIN
+      ReminderLine.TESTFIELD("Account No.");
+      VendLedgEntry.SETCURRENTKEY("Vendor No.",Open);
+      VendLedgEntry.SETRANGE("Vendor No.",ReminderLine."Account No.");
+      VendLedgEntry.SETRANGE(Open,TRUE);
+      IF ReminderLine."Document Type" <> 0 THEN
+        VendLedgEntry.SETRANGE("Document Type",ReminderLine."Document Type");
+      VendLedgEntry.SETRANGE("Document No.",ReminderLine."Document No.");
+      IF VendLedgEntry.FINDFIRST THEN
+        ReminderLine.VALIDATE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.")
+      ELSE
+        ERROR(MustBePositiveErr,FORMAT(ReminderLine.Type),ReminderLine.FIELDCAPTION("Document No."),ReminderLine."Document No.");
+    END;
+
+    PROCEDURE VL_LookupDocNo_RemLine@5157807(VAR ReminderLine@5157802 : Record 296);
+    VAR
+      VendLedgEntry@5157803 : Record 25;
+    BEGIN
+      ReminderLine.TESTFIELD("Account No.");
+      VendLedgEntry.SETCURRENTKEY("Vendor No.",Open);
+      VendLedgEntry.SETRANGE("Vendor No.",ReminderLine."Account No.");
+      VendLedgEntry.SETRANGE(Open,TRUE);
+      IF ReminderLine."Document Type" <> 0 THEN
+        VendLedgEntry.SETRANGE("Document Type",ReminderLine."Document Type");
+      IF ReminderLine."Document No." <> '' THEN
+        VendLedgEntry.SETRANGE("Document No.",ReminderLine."Document No.");
+      IF VendLedgEntry.FINDFIRST THEN;
+      VendLedgEntry.SETRANGE("Document Type");
+      VendLedgEntry.SETRANGE("Document No.");
+      IF VendLedgEntry.GET(ReminderLine."Vendor Ledger Entry No.") THEN;
+      IF PAGE.RUNMODAL(0,VendLedgEntry) = ACTION::LookupOK THEN
+        ReminderLine.VALIDATE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
+    END;
+
+    PROCEDURE VL_Lookup_IssuedRemLine@5157808(VAR IssuedReminderLine@5157802 : Record 298);
+    VAR
+      VendLedgEntry@5157803 : Record 25;
+    BEGIN
+      IssuedReminderLine.TESTFIELD("Account No.");
+      VendLedgEntry.SETCURRENTKEY("Vendor No.",Open);
+      VendLedgEntry.SETRANGE("Vendor No.",IssuedReminderLine."Account No.");
+      VendLedgEntry.SETRANGE(Open,TRUE);
+      IF VendLedgEntry.GET(IssuedReminderLine."Vendor Ledger Entry No.") THEN;
+      PAGE.RUNMODAL(0,VendLedgEntry);
+    END;
+
+    PROCEDURE VL_CalcInterest@5157809(VAR ReminderLine@5157802 : Record 296;VAR InterestStartDate@5157803 : Date;VAR InterestCalcDate@5157804 : Date;VendLedgEntry@5157806 : Record 25;ReminderHeader@5157807 : Record 295);
+    VAR
+      DtldVLE@5157805 : Record 380;
+    BEGIN
+      DtldVLE.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type","Posting Date");
+      DtldVLE.SETRANGE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
+      DtldVLE.SETFILTER("Entry Type",'%1|%2|%3|%4|%5',
+        DtldVLE."Entry Type"::"Initial Entry",
+        DtldVLE."Entry Type"::Application,
+        DtldVLE."Entry Type"::"Payment Tolerance",
+        DtldVLE."Entry Type"::"Payment Discount Tolerance (VAT Excl.)",
+        DtldVLE."Entry Type"::"Payment Discount Tolerance (VAT Adjustment)");
+        DtldVLE.SETRANGE("Posting Date",0D,ReminderHeader."Document Date");
+      IF DtldVLE.FINDSET THEN
+        REPEAT
+          IF DtldVLE."Entry Type" = DtldVLE."Entry Type"::"Initial Entry" THEN
+            InterestStartDate:= VendLedgEntry."Due Date"
+          ELSE
+            InterestStartDate := DtldVLE."Posting Date";
+          IF InterestCalcDate > InterestStartDate THEN
+            InterestStartDate := InterestCalcDate;
+          ReminderLine.Amount := ReminderLine.Amount + DtldVLE.Amount * (ReminderHeader."Document Date" - InterestStartDate);
+        UNTIL DtldVLE.NEXT = 0;
+    END;
+
+    PROCEDURE GetCurrCode@5157811(FinChargeEntry@5157802 : Record 300) : Code[10];
+    VAR
+      VendLedgEntry@5157803 : Record 25;
+    BEGIN
+      IF (FinChargeEntry."Vendor Ledger Entry No." = VendLedgEntry."Entry No.") THEN
+        EXIT(VendLedgEntry."Currency Code")
+      ELSE
+        IF VendLedgEntry.GET(FinChargeEntry."Vendor Ledger Entry No.") THEN
+          EXIT(VendLedgEntry."Currency Code")
+        ELSE
+          EXIT('');
+    END;
+
+    PROCEDURE VL_CreateRemEntry@5157812(ReminderHeader@5157808 : Record 295;ReminderLine@5157802 : Record 296;IssuedReminderHeader@5157806 : Record 297;ReminderInterestAmount@5157807 : Decimal;VAR NextEntryNo@5157805 : Integer);
+    VAR
+      ReminderEntry@5157803 : Record 300;
+      VendLedgEntry@5157804 : Record 25;
+    BEGIN
+      VendLedgEntry.LOCKTABLE;
+      VendLedgEntry.GET(ReminderLine."Vendor Ledger Entry No.");
+      IF VendLedgEntry."On Hold" = '' THEN BEGIN
+        VendLedgEntry."Last Issued Reminder Level" := ReminderLine."No. of Reminders";
+        VendLedgEntry.MODIFY;
+        ReminderEntry.INIT;
+        ReminderEntry."Entry No." := NextEntryNo;
+        ReminderEntry."Entry Type" := ReminderEntry."Entry Type"::Vendor;
+        ReminderEntry.Type := ReminderEntry.Type::Reminder;
+        ReminderEntry."No." := IssuedReminderHeader."No.";
+        ReminderEntry."Posting Date" := ReminderHeader."Posting Date";
+        ReminderEntry."Document Date" := ReminderHeader."Document Date";
+        ReminderEntry."Due Date" := IssuedReminderHeader."Due Date";
+        ReminderEntry."Customer No." := ReminderLine."Account No.";
+        ReminderEntry."Vendor Ledger Entry No." := ReminderLine."Vendor Ledger Entry No.";
+        ReminderEntry."Document Type" := ReminderLine."Document Type";
+        ReminderEntry."Document No." := ReminderLine."Document No.";
+        ReminderEntry."Reminder Level" := ReminderLine."No. of Reminders";
+        ReminderEntry."Remaining Amount" := ReminderLine."Remaining Amount";
+        ReminderEntry."Interest Amount" := ReminderLine.Amount;
+        ReminderEntry."Interest Posted" :=
+          (ReminderInterestAmount <> 0) AND ReminderHeader."Post Interest";
+        ReminderEntry."User ID" := USERID;
+        ReminderEntry.INSERT;
+        NextEntryNo := NextEntryNo + 1;
+      END;
+    END;
+
+    PROCEDURE VL_CreateRemLine@5157813(ReminderHeader@5157811 : Record 295;VAR VendorTemp@5157803 : Record 5157999;VAR VendLedgEntry@5157804 : Record 25;ReminderLevel@5157805 : Record 293;LineLevel@5157806 : Integer;VAR NextLineNo@5157809 : Integer;ReminderDueDate@5157807 : Date;ReminderHeaderReq@5157808 : Record 295;LeadingCust@5157813 : Record 18;ReminderTerms@5157814 : Record 292);
+    VAR
+      StartLineInserted@5157802 : Boolean;
+      ReminderLine@5157810 : Record 296;
+      VendLineLevel@5157812 : Integer;
+    BEGIN
+      StartLineInserted := FALSE;
+      IF VendorTemp.FINDSET THEN BEGIN
+        REPEAT
+          VendLedgEntry.SETRANGE("Vendor No.",VendorTemp."No.");
+          FilterVendLedgEntries(ReminderLevel,VendLedgEntry,ReminderTerms);
+          IF VendLedgEntry.FINDSET THEN BEGIN
+            REPEAT
+              SetVendReminderLine(LineLevel,ReminderLevel."No.",ReminderDueDate,VendLedgEntry);
+              IF ReminderDueDate < ReminderHeaderReq."Document Date" THEN BEGIN
+                IF (NextLineNo > 0) AND NOT StartLineInserted THEN BEGIN
+                  ReminderLine.INIT;
+                  NextLineNo := NextLineNo + 10000;
+                  ReminderLine."Reminder No." := ReminderHeader."No.";
+                  ReminderLine."Line No." := NextLineNo;
+                  ReminderLine."Line Type" := ReminderLine."Line Type"::"Reminder Line";
+                  ReminderLine.INSERT;
+                END;
+                NextLineNo := NextLineNo + 10000;
+                ReminderLine.INIT;
+                ReminderLine."Reminder No." := ReminderHeader."No.";
+                ReminderLine."Line No." := NextLineNo;
+                ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
+                ReminderLine."Entry Type" := ReminderLine."Entry Type"::"Vendor Ledger Entry";
+                ReminderLine."Account No." := VendLedgEntry."Vendor No.";
+                ReminderLine."Our Account No." := VendorTemp.Text1;
+                ReminderLine.VALIDATE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
+                SetVendReminderLine(VendLineLevel,ReminderLevel."No.",ReminderDueDate,VendLedgEntry);
+                ReminderLine."No. of Reminders" := VendLineLevel;
+                ReminderLine.INSERT;
+                StartLineInserted := TRUE;
+              END;
+            UNTIL VendLedgEntry.NEXT = 0;
+            IF LeadingCust."No." <> '' THEN BEGIN
+              ReminderLine.INIT;
+              NextLineNo := NextLineNo + 10000;
+              ReminderLine."Reminder No." := ReminderHeader."No.";
+              ReminderLine."Line No." := NextLineNo;
+              ReminderLine."Line Type" := ReminderLine."Line Type"::"Reminder Line";
+              ReminderLine."Account No." := VendLedgEntry."Vendor No.";
+              ReminderLine."No. of Reminders" := VendLineLevel;
+              ReminderLine.INSERT;
+            END;
+          END;
+        UNTIL VendorTemp.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE VL_InsertRemLine@5157818(VAR VendorTemp@5157802 : Record 5157999;VAR VendLedgEntry@5157803 : Record 25;ReminderHeaderReq@5157804 : Record 295;VAR NextLineNo@5157805 : Integer;VAR AmountsNotDueLineInserted@5157807 : Boolean;ReminderHeader@5157808 : Record 295);
+    VAR
+      ReminderLine@5157806 : Record 296;
+      TextNotDue@5157810 : TextConst 'DEU=Nicht fällige offene Posten;ENU=Open Entries Not Due';
+    BEGIN
+      IF VendorTemp.FINDSET THEN BEGIN
+        REPEAT
+          VendLedgEntry.SETRANGE("Vendor No.",VendorTemp."No.");
+          IF VendLedgEntry.FINDSET THEN BEGIN
+            REPEAT
+              IF VendLedgEntry."Due Date" >= ReminderHeaderReq."Document Date" THEN BEGIN
+                IF NOT AmountsNotDueLineInserted THEN BEGIN
+                  ReminderLine.INIT;
+                  NextLineNo := NextLineNo + 10000;
+                  ReminderLine."Reminder No." := ReminderHeader."No.";
+                  ReminderLine."Line No." := NextLineNo;
+                  ReminderLine."Line Type" := ReminderLine."Line Type"::"Not Due";
+                  ReminderLine.INSERT;
+                  NextLineNo := NextLineNo + 10000;
+                  ReminderLine.INIT;
+                  ReminderLine."Reminder No." := ReminderHeader."No.";
+                  ReminderLine."Line No." := NextLineNo;
+                  ReminderLine.Description := TextNotDue;
+                  ReminderLine."Line Type" := ReminderLine."Line Type"::"Not Due";
+                  ReminderLine.INSERT;
+                  AmountsNotDueLineInserted := TRUE;
+                END;
+                NextLineNo := NextLineNo + 10000;
+                ReminderLine.INIT;
+                ReminderLine."Reminder No." := ReminderHeader."No.";
+                ReminderLine."Line No." := NextLineNo;
+                ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
+                ReminderLine."Entry Type" := ReminderLine."Entry Type"::"Vendor Ledger Entry";
+                ReminderLine.VALIDATE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
+                ReminderLine."No. of Reminders" := 0;
+                ReminderLine."Line Type" := ReminderLine."Line Type"::"Not Due";
+                ReminderLine."Account No." := VendLedgEntry."Vendor No.";
+                ReminderLine."Our Account No." := VendorTemp.Text1;
+                ReminderLine.INSERT;
+              END;
+            UNTIL VendLedgEntry.NEXT = 0;
+          END;
+        UNTIL VendorTemp.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE VL_IncludeOnHold@5157821(VAR NextLineNo@5157803 : Integer;VAR VendLedgEntryOnHoldTEMP@5157805 : Record 382;ReminderHeader@5157804 : Record 295);
+    VAR
+      ReminderLine@5157802 : Record 296;
+      TextOnHold@5157806 : TextConst 'DEU=Offene Posten auf Abwarten;ENU=Open Entries On Hold';
+    BEGIN
+      IF VendLedgEntryOnHoldTEMP.FINDSET THEN BEGIN
+        ReminderLine.SETRANGE("Reminder No.",ReminderHeader."No.");
+        ReminderLine.FINDLAST;
+        NextLineNo := ReminderLine."Line No.";
+        ReminderLine.INIT;
+        NextLineNo := NextLineNo + 10000;
+        ReminderLine."Reminder No." := ReminderHeader."No.";
+        ReminderLine."Line No." := NextLineNo;
+        ReminderLine."Line Type" := ReminderLine."Line Type"::"On Hold";
+        ReminderLine.INSERT;
+        NextLineNo := NextLineNo + 10000;
+        ReminderLine.INIT;
+        ReminderLine."Reminder No." := ReminderHeader."No.";
+        ReminderLine."Line No." := NextLineNo;
+        ReminderLine.Description := TextOnHold;
+        ReminderLine."Line Type" := ReminderLine."Line Type"::"On Hold";
+        ReminderLine.INSERT;
+        REPEAT
+          NextLineNo := NextLineNo + 10000;
+          ReminderLine.INIT;
+          ReminderLine."Reminder No." := ReminderHeader."No.";
+          ReminderLine."Line No." := NextLineNo;
+          ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
+          ReminderLine."Entry Type" := ReminderLine."Entry Type"::"Vendor Ledger Entry";
+          ReminderLine.VALIDATE("Vendor Ledger Entry No.",VendLedgEntryOnHoldTEMP."Entry No.");
+          ReminderLine."No. of Reminders" := 0;
+          ReminderLine."Line Type" := ReminderLine."Line Type"::"On Hold";
+          ReminderLine.INSERT;
+        UNTIL VendLedgEntryOnHoldTEMP.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE MarkVLEntries@5157817(VAR VendLedgEntry@5157802 : Record 25;VAR VendorTemp@5157803 : Record 5157999;VAR ReminderLevel@5157804 : Record 293;ReminderTerms@5157805 : Record 292;CurrencyCode@5157806 : Code[10];VAR LineLevel@5157807 : Integer;ReminderDueDate@5157808 : Date;ReminderHeaderReq@5157809 : Record 295;IncludeEntriesOnHold@5157810 : Boolean;VAR VendLedgEntryOnHoldTEMP@5157811 : TEMPORARY Record 382;VAR CustAmount@5157812 : Decimal;VAR MakeDoc@5157813 : Boolean;OverDueEntriesOnly@5157814 : Boolean;VAR MaxReminderLevel@5157815 : Integer;VAR MaxLineLevel@5157816 : Integer);
+    BEGIN
+      VendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive,"Due Date","Currency Code");
+      VendLedgEntry.SETRANGE(Open,TRUE);
+      IF VendorTemp.FINDSET THEN
+        REPEAT
+          VendLedgEntry.SETRANGE("Vendor No.",VendorTemp."No.");
+          VendLedgEntry.SETRANGE("Due Date");
+          VendLedgEntry.SETRANGE("Last Issued Reminder Level");
+          VendLedgEntry.SETRANGE("Currency Code",CurrencyCode);
+          FilterVendLedgEntries(ReminderLevel,VendLedgEntry,ReminderTerms);
+          IF VendLedgEntry.FINDSET THEN
+            REPEAT
+              IF VendLedgEntry."On Hold" = '' THEN BEGIN
+                SetVendReminderLine(LineLevel,VendLedgEntry."Last Issued Reminder Level",ReminderDueDate,VendLedgEntry);
+                IF (CALCDATE(ReminderLevel."Grace Period",ReminderDueDate) < ReminderHeaderReq."Document Date") AND
+                   ((LineLevel <= ReminderTerms."Max. No. of Reminders") OR (ReminderTerms."Max. No. of Reminders" = 0))
+                THEN BEGIN
+                  VendLedgEntry.MARK(TRUE);
+                  ReminderLevel.MARK(TRUE);
+                  IF (ReminderLevel."No." > MaxReminderLevel) AND
+                     (VendLedgEntry."Document Type" <> VendLedgEntry."Document Type"::Invoice)
+                  THEN
+                    MaxReminderLevel := ReminderLevel."No.";
+                  IF MaxLineLevel < LineLevel THEN
+                    MaxLineLevel := LineLevel;
+                  VendLedgEntry.CALCFIELDS("Remaining Amount");
+                  CustAmount := CustAmount + VendLedgEntry."Remaining Amount";
+                  IF VendLedgEntry.Positive AND
+                     (CALCDATE(ReminderLevel."Grace Period",ReminderDueDate) < ReminderHeaderReq."Document Date")
+                  THEN
+                    MakeDoc := TRUE;
+                END ELSE
+                  IF (CALCDATE(ReminderLevel."Grace Period",VendLedgEntry."Due Date") >= ReminderHeaderReq."Document Date") AND
+                     (NOT OverDueEntriesOnly)
+                  THEN BEGIN
+                    VendLedgEntry.MARK(TRUE);
+                    ReminderLevel.MARK(TRUE);
+                  END;
+              END ELSE BEGIN
+                IF IncludeEntriesOnHold THEN BEGIN
+                  VendLedgEntryOnHoldTEMP."Entry No.":= VendLedgEntry."Entry No.";
+                  VendLedgEntryOnHoldTEMP.INSERT;
+                END;
+              END;
+            UNTIL VendLedgEntry.NEXT = 0;
+        UNTIL VendorTemp.NEXT = 0;
+    END;
+
+    PROCEDURE FilterVendLedgEntries@5157814(VAR ReminderLevel2@5157804 : Record 293;VAR VendLedgEntry@5157802 : Record 25;ReminderTerms@5157803 : Record 292);
+    VAR
+      ReminderLevel3@5157806 : Record 293;
+      LastLevel@5157805 : Boolean;
+    BEGIN
+      ReminderLevel3 := ReminderLevel2;
+      ReminderLevel3.COPYFILTERS(ReminderLevel2);
+      IF ReminderLevel3.NEXT = 0 THEN
+        LastLevel := TRUE
+      ELSE
+        LastLevel := FALSE;
+      IF (ReminderTerms."Max. No. of Reminders" > 0) THEN
+        IF ReminderLevel2."No." <= ReminderTerms."Max. No. of Reminders" THEN
+          IF LastLevel THEN
+            VendLedgEntry.SETRANGE("Last Issued Reminder Level",ReminderLevel2."No." - 1,ReminderTerms."Max. No. of Reminders" - 1)
+          ELSE
+            VendLedgEntry.SETRANGE("Last Issued Reminder Level",ReminderLevel2."No." - 1)
+        ELSE
+            VendLedgEntry.SETRANGE("Last Issued Reminder Level",-1)
+      ELSE
+        IF LastLevel THEN
+          VendLedgEntry.SETFILTER("Last Issued Reminder Level",'%1..',ReminderLevel2."No." - 1)
+        ELSE
+          VendLedgEntry.SETRANGE("Last Issued Reminder Level",ReminderLevel2."No." - 1);
+    END;
+
+    PROCEDURE SetVendReminderLine@5157815(VAR LineLevel2@5157806 : Integer;Level@5157805 : Integer;VAR ReminderDueDate2@5157804 : Date;VendLedgEntry@5157803 : Record 25);
+    VAR
+      ReminderEntry@5157802 : Record 300;
+    BEGIN
+      // as for customer ledger entries
+      IF Level > 0 THEN BEGIN
+        ReminderEntry.SETCURRENTKEY("Vendor Ledger Entry No.",Type);
+        ReminderEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
+        ReminderEntry.SETRANGE(Type,ReminderEntry.Type::Reminder);
+        ReminderEntry.SETRANGE("Reminder Level",VendLedgEntry."Last Issued Reminder Level");
+        ReminderEntry.SETRANGE("Entry Type",ReminderEntry."Entry Type"::Vendor);
+        IF ReminderEntry.FINDLAST THEN
+          ReminderDueDate2 := ReminderEntry."Due Date"
+        ELSE
+          ReminderDueDate2 := VendLedgEntry."Due Date";
+        LineLevel2 := ReminderEntry."Reminder Level" + 1;
+        ReminderEntry.SETRANGE("Entry Type");
+      END ELSE BEGIN
+        ReminderDueDate2 := VendLedgEntry."Due Date";
+        LineLevel2 := 1;
+      END;
+    END;
+
+    PROCEDURE AddCustReminderLine@5157816(VAR NextLineNo@5157802 : Integer;ReminderHeader@5157804 : Record 295;AccountNo@5157805 : Code[20];LineLevel@5157806 : Integer);
+    VAR
+      ReminderLine@5157803 : Record 296;
+    BEGIN
+      ReminderLine.INIT;
+      NextLineNo := NextLineNo + 10000;
+      ReminderLine."Reminder No." := ReminderHeader."No.";
+      ReminderLine."Line No." := NextLineNo;
+      ReminderLine."Account No." := AccountNo;
+      ReminderLine."Line Type" := ReminderLine."Line Type"::"Reminder Line";
+      ReminderLine."No. of Reminders" := LineLevel;
+      ReminderLine.INSERT;
+    END;
+
+    PROCEDURE CollectAccount@5157819(InclAssociation@5157802 : Boolean;CVSettling@5157806 : Boolean;VAR LeadingCust@5157804 : Record 18;VAR Cust@5157805 : Record 18;VAR VendorTemp@5157808 : TEMPORARY Record 5157999) : Boolean;
+    VAR
+      Association@5157809 : Record 5157814;
+      CustVendLink@5157807 : Record 5157815;
+      Vend@5157803 : Record 23;
+    BEGIN
+      IF InclAssociation THEN BEGIN
+        CLEAR(LeadingCust);
+        IF Cust."Association No." <> '' THEN BEGIN
+          Association.GET(1,Cust."Association No.");
+          LeadingCust.GET(Association."Leading Account No.");
+          IF LeadingCust."No." <> Cust."No." THEN
+            EXIT(TRUE);
+        END;
+      END;
+      IF CVSettling THEN BEGIN
+        IF LeadingCust."No." <> '' THEN BEGIN
+          CustVendLink.SETRANGE("Linked Cust. Association",LeadingCust."Association No.");
+          CustVendLink.SETRANGE("Customer No.");
+        END ELSE BEGIN
+          CustVendLink.SETRANGE("Customer No.",Cust."No.");
+          CustVendLink.SETRANGE("Linked Cust. Association");
+        END;
+        VendorTemp.RESET;
+        VendorTemp.DELETEALL;
+        IF CustVendLink.FINDSET THEN
+          REPEAT
+            VendorTemp."No." := CustVendLink."Vendor No.";
+            Vend.GET(VendorTemp."No.");
+            VendorTemp.Text1 := Vend."Our Account No.";
+            VendorTemp.INSERT;
+          UNTIL CustVendLink.NEXT = 0;
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CollectCurrency@5157820(VAR VendorTemp@5157802 : Record 5157999;BackLog@5157805 : Boolean;VAR VendLedgEntry@5157803 : Record 25;VAR Currency@5157804 : Record 4);
+    BEGIN
+      IF VendorTemp.FINDSET THEN
+        REPEAT
+          VendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive);
+          VendLedgEntry.SETRANGE("Vendor No.",VendorTemp."No.");
+          VendLedgEntry.SETRANGE(Open,TRUE);
+          IF NOT BackLog THEN
+            VendLedgEntry.SETRANGE(Positive,FALSE);
+          IF VendLedgEntry.FINDSET THEN
+            REPEAT
+              IF VendLedgEntry."On Hold" = '' THEN BEGIN
+                IF NOT Currency.GET(VendLedgEntry."Currency Code") THEN BEGIN
+                  Currency.Code := VendLedgEntry."Currency Code";
+                  Currency.INSERT;
+                END;
+              END;
+            UNTIL VendLedgEntry.NEXT = 0;
+        UNTIL VendorTemp.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  01.10.16   Extended Reminder
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

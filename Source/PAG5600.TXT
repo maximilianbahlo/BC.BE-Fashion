@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,OPP12.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,26 @@
                       CaptionML=[DEU=A&nlage;
                                  ENU=Fixed &Asset];
                       Image=FixedAssets }
+      { 5483220 ;2   ;Action    ;
+                      Name=OPplus;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5483220 : Codeunit 5158001;
+                                 RecRef@5483221 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
       { 51      ;2   ;Action    ;
                       CaptionML=[DEU=AfA-&Bücher;
                                  ENU=Depreciation &Books];
@@ -615,6 +635,14 @@
                            END;
                             }
 
+    { 5483221;2;Field     ;
+                Name=Quantity;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                ApplicationArea=#All;
+                SourceExpr=FADepreciationBook.Quantity;
+                Editable=FALSE }
+
     { 38  ;2   ;Group     ;
                 Visible=ShowAddMoreDeprBooksLbl;
                 GroupType=Group }
@@ -717,6 +745,18 @@
                 PartType=System;
                 SystemPartID=Notes }
 
+    { 5483224;1;Part      ;
+                SubPageLink=Table ID=CONST(5600),
+                            No.=FIELD(No.);
+                PagePartID=Page9083;
+                PartType=Page }
+
+    { 5483226;1;Part      ;
+                SubPageView=SORTING(FA No.,Depreciation Book Code);
+                SubPageLink=FA No.=FIELD(No.);
+                PagePartID=Page5483227;
+                PartType=Page }
+
   }
   CODE
   {
@@ -803,6 +843,9 @@
       IF FADepreciationBookOld.COUNT <= 1 THEN BEGIN
         IF FADepreciationBookOld.FINDFIRST THEN BEGIN
           FADepreciationBookOld.CALCFIELDS("Book Value");
+          // gbedv FA -------------------------------------------------- BEGIN
+          FADepreciationBookOld.CALCFIELDS(Quantity);
+          // gbedv FA -------------------------------------------------- END
           ShowAddMoreDeprBooksLbl := TRUE
         END;
         Simple := TRUE;
@@ -825,6 +868,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,158 @@
+﻿OBJECT Page 5157962 Payment Provider List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsprovider;
+               ENU=Payment Provider List];
+    SourceTable=Table5157827;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157817 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157818 ;1   ;Action    ;
+                      Name=Protocol2;
+                      CaptionML=[DEU=Protokoll;
+                                 ENU=Protocol];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157965;
+                      RunPageView=SORTING(Payment Provider Code);
+                      RunPageLink=Payment Provider Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Log;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 5157822 ;1   ;Action    ;
+                      Name=Run;
+                      CaptionML=[DEU=Ausführen;
+                                 ENU=Run];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Web;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebserviceErr@5157803 : TextConst 'DEU=Diese Funktion steht nur über die Zahlungsvorschläge von OPplus zur Verfügung.;ENU=This function is only available through the payment proposals of OPplus.';
+                               BEGIN
+                                 IF ("Codeunit Webservice" = CODEUNIT::"Webservice Konfipay Payment") AND (Type = Type::SEPA) THEN
+                                   ERROR(WebserviceErr)
+                                 ELSE BEGIN
+                                   TESTFIELD("Codeunit Webservice");
+                                   CODEUNIT.RUN("Codeunit Webservice",Rec);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater;
+                FreezeColumnID=Description }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie eine beliebige Beschreibung hinterlegen.;
+                           ENU=This field can be used to enter a description.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Tragen Sie hier die User ID ein, die Sie von Ihrem Zahlungsprovider erhalten haben.;
+                           ENU=Enter the user ID in this field which has been provided by your payment provider.];
+                ApplicationArea=#All;
+                SourceExpr="User ID" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Tragen Sie hier das Passwort ein, das Sie von Ihrem Zahlungsprovider erhalten haben.;
+                           ENU=Enter the password which has been provided by your payment provider.];
+                ApplicationArea=#All;
+                SourceExpr=Password }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Tragen Sie hier die Credential ein, die Sie von Ihrem Zahlungsprovider erhalten haben.;
+                           ENU=Enter the credential which has been provided by your payment provider.];
+                ApplicationArea=#All;
+                SourceExpr=Credential }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Tragen Sie hier die Signature ein, die Sie von Ihrem Zahlungsprovider erhalten haben.;
+                           ENU=Enter the signature which has been provided by your payment provider.];
+                ApplicationArea=#All;
+                SourceExpr=Signature }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle können Sie auswählen, ob es sich um CAMT, PayPal oder SEPA handelt.;
+                           ENU=In this field, you can select the payment type (CAMT, PayPal, or SEPA).];
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie auswählen, ob Sie alle Schritte oder nur die Fehler der Verarbeitung protokollieren wollen.;
+                           ENU=In this field, you can specify to log all steps or only processing errors.];
+                ApplicationArea=#All;
+                SourceExpr=Protocol }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, werden die Auszüge beim Provider nicht als abgeholt gekennzeichnet. Dieses Feld ist nur für Testzwecke zu nutzen.;
+                           ENU=If you activate this field, the statements will not be marked as retrieved at the provider. This field is only for testing purposes.];
+                ApplicationArea=#All;
+                SourceExpr=Testmode }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld dient zur Unterstützung für die Ersteinrichtung. Es werden in diesem Fall alle zur Verfügung stehenden Banken in einer Liste übermittelt und als Importschnittstellen angelegt.;
+                           ENU=This field is used to support initial setup. In this case, the available banks will be submitted in a list and created as imported interfaces.];
+                ApplicationArea=#All;
+                SourceExpr="Request Bank Account List" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird nur im Supportfall genutzt und dient zur Zwischenspeicherung der Daten.;
+                           ENU=This field is only used in support cases in order to save the data temporarily.];
+                ApplicationArea=#All;
+                SourceExpr="Log Streams" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Tragen Sie hier die URL ein, über die der WebService zu erreichen ist.;
+                           ENU=In this field, enter the URL for the web service.];
+                ApplicationArea=#All;
+                SourceExpr="Webservice URL" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Codeunit eingetragen, die für den jeweiligen Provider zur Abholung dient.;
+                           ENU=In this field, enter the codeunit which is used by the respective provider for retrieval.];
+                ApplicationArea=#All;
+                SourceExpr="Codeunit Webservice" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

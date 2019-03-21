@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP12.00;
   }
   PROPERTIES
   {
@@ -106,6 +106,11 @@
                                                               ENU=Use Tax] }
     { 20  ;   ;Box No.             ;Text30        ;CaptionML=[DEU=Feldnr.;
                                                               ENU=Box No.] }
+    { 5157882;;From Company        ;Text30        ;TableRelation=Company;
+                                                   DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Aus Mandant;
+                                                              ENU=From Company];
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -123,6 +128,16 @@
       TempType@1002 : Integer;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

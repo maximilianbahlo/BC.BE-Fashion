@@ -1,0 +1,340 @@
+﻿OBJECT Page 5157973 OPP Customer Bank Account Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00,11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Debitor Bankkontokarte;
+               ENU=OPplus Customer Bank Account Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table287;
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157820 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157823 ;1   ;Action    ;
+                      CaptionML=[DEU=Für Import &sperren;
+                                 ENU=&Blocked for Import];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=VoidCheck;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FinanceTools@5157808 : Codeunit 5157802;
+                               BEGIN
+                                 FinanceTools.BlockBankAccount("Bank Branch No.","Bank Account No.","SWIFT Code",IBAN,TRUE);
+                               END;
+                                }
+      { 5157818 ;1   ;Action    ;
+                      CaptionML=[DEU=IBAN und SWIFT erzeugen;
+                                 ENU=Create IBAN and SWIFT];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=GiroPlus;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateIBANSWIFT;
+                               END;
+                                }
+      { 5157816 ;1   ;Action    ;
+                      CaptionML=[DEU=SEPA Mandate;
+                                 ENU=SEPA Mandates];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157981;
+                      RunPageView=SORTING(Account Type,Account No.,Code)
+                                  WHERE(Account Type=CONST(Customer));
+                      RunPageLink=Account No.=FIELD(Customer No.),
+                                  Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Add;
+                      PromotedCategory=Process }
+      { 5157822 ;1   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPLicenseInfo.GetVersion;
+                               END;
+                                }
+      { 5157826 ;0   ;ActionContainer;
+                      CaptionML=[DEU=SEPA Mandate;
+                                 ENU=SEPA Mandates];
+                      ActionContainerType=Reports }
+      { 5157827 ;1   ;Action    ;
+                      CaptionML=[DEU=Mandat drucken;
+                                 ENU=Print Mandate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 BankAccMandate@5157805 : Record 5157913;
+                                 MandateLetter@5157804 : Report 5157898;
+                                 OPplusPaymentSetup@5157803 : Record 5157892;
+                               BEGIN
+                                 OPplusPaymentSetup.GET;
+                                 BankAccMandate.SETCURRENTKEY("Account Type","Account No.",Code,"Mandate ID");
+                                 BankAccMandate.SETRANGE("Account Type",BankAccMandate."Account Type"::Customer);
+                                 BankAccMandate.SETRANGE("Account No.","Customer No.");
+                                 BankAccMandate.SETRANGE(Code,Code);
+                                 IF "Mandate ID" <> '' THEN
+                                   BankAccMandate.SETRANGE("Mandate ID","Mandate ID");
+
+                                 IF OPplusPaymentSetup."SEPA DD Mandate Report ID" <> 0 THEN BEGIN
+                                   REPORT.RUNMODAL(OPplusPaymentSetup."SEPA DD Mandate Report ID",TRUE,FALSE,BankAccMandate);
+                                 END ELSE BEGIN
+                                   CLEAR(MandateLetter);
+                                   MandateLetter.SETTABLEVIEW(BankAccMandate);
+                                   MandateLetter.RUN;
+                                 END;
+                               END;
+                                }
+      { 5157809 ;1   ;Action    ;
+                      CaptionML=[DEU=Umwidmung drucken;
+                                 ENU=Print Reclassification];
+                      ApplicationArea=#All;
+                      Image=PrintForm;
+                      OnAction=VAR
+                                 SEPAReclassification@5157804 : Report 5157906;
+                                 OPplusPaymentSetup@5157803 : Record 5157892;
+                                 CustBankAcc@5157802 : Record 287;
+                               BEGIN
+                                 OPplusPaymentSetup.GET;
+                                 CustBankAcc.SETRANGE("Customer No.","Customer No.");
+                                 CustBankAcc.SETRANGE(Code,Code);
+
+                                 IF OPplusPaymentSetup."SEPA Reclass. Report ID" <> 0 THEN BEGIN
+                                   REPORT.RUNMODAL(OPplusPaymentSetup."SEPA Reclass. Report ID",TRUE,FALSE,CustBankAcc);
+                                 END ELSE BEGIN
+                                   CLEAR(SEPAReclassification);
+                                   SEPAReclassification.SETTABLEVIEW(CustBankAcc);
+                                   SEPAReclassification.RUN;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157832;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157831;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157843;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Code;
+                Editable=FALSE }
+
+    { 5157842;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 5157844;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Name 2" }
+
+    { 5157841;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Address;
+                Editable=FALSE }
+
+    { 5157845;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Address 2" }
+
+    { 5157839;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=City;
+                Editable=FALSE }
+
+    { 5157846;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Post Code" }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157838;1;Group     ;
+                CaptionML=[DEU=Transfer;
+                           ENU=Transfer] }
+
+    { 5157837;2;Field     ;
+                Name=Bank Branch No.2;
+                ApplicationArea=#All;
+                SourceExpr="Bank Branch No.";
+                OnLookup=BEGIN
+                           OPPTriggerMgt.OnLookupCBankBranchSwiftCode(Rec,FALSE,xRec,FIELDNO("Bank Branch No."));
+                         END;
+                          }
+
+    { 5157836;2;Field     ;
+                Name=Bank Account No.2;
+                ApplicationArea=#All;
+                SourceExpr="Bank Account No." }
+
+    { 5157835;2;Field     ;
+                Name=Transit No.2;
+                ApplicationArea=#All;
+                SourceExpr="Transit No." }
+
+    { 5157834;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Code";
+                OnLookup=BEGIN
+                           OPPTriggerMgt.OnLookupCBankBranchSwiftCode(Rec,TRUE,xRec,FIELDNO("SWIFT Code"));
+                         END;
+                          }
+
+    { 5157833;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=IBAN }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=OPplus;
+                           ENU=OPplus];
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled;
+                Editable=OPplusPmtEnabled }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code" }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Valid to";
+                Importance=Additional }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Owner Contact" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Owner }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Alt. Creditor Identifier" }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Alt. Reason Row 1" }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Alt. Reason Row 2" }
+
+    { 5157840;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Routing No." }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit() THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Date" }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Type" }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Frequency" }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate Status" }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Mandate On Behalf of Owner" }
+
+  }
+  CODE
+  {
+    VAR
+      OPPTriggerMgt@5157807 : Codeunit 5158001;
+      OPPLicenseInfo@5157806 : Codeunit 5158000;
+      OPplusPmtEnabled@5157803 : Boolean INDATASET;
+
+    LOCAL PROCEDURE SetupOPplus@5157803();
+    BEGIN
+      OPplusPmtEnabled := FALSE;
+      IF OPPLicenseInfo.IsPmt THEN
+        OPplusPmtEnabled := TRUE;
+    END;
+
+    LOCAL PROCEDURE CreateIBANSWIFT@5157802();
+    VAR
+      PmtTools@5157802 : Codeunit 5157892;
+      RecIBANHash@5157803 : Code[50];
+      xRecIBANHash@5157804 : Code[50];
+      OPplusClearing@5157805 : Codeunit 5157893;
+    BEGIN
+      xRecIBANHash := OPplusClearing.CreateHash(IBAN);
+      PmtTools.CreateIBANSWIFT(IBAN,"SWIFT Code","Country/Region Code","Bank Branch No.","Bank Account No.");
+      RecIBANHash := OPplusClearing.CreateHash(IBAN);
+      IF RecIBANHash <> xRecIBANHash THEN
+        VALIDATE(IBAN);
+      MODIFY(TRUE);
+    END;
+
+    PROCEDURE AssistEdit@5157804() : Boolean;
+    VAR
+      PmtTools@5157806 : Codeunit 5157892;
+    BEGIN
+      IF PmtTools.CreateMandateID("Mandate ID",IBAN,0,"Customer No.",Code,FALSE) THEN BEGIN
+        "Mandate Date" := TODAY;
+        "Mandate Frequency" := "Mandate Frequency"::"Recurrent Payment";
+        "Mandate Status" := "Mandate Status"::FRST;
+      END;
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

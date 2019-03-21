@@ -1,0 +1,231 @@
+﻿OBJECT Page 5157969 Change Gen. Jnl. Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Buchblattdaten ändern;
+               ENU=Change Gen. Jnl. Data];
+    ActionList=ACTIONS
+    {
+      { 5157816 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157809 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Daten;
+                                 ENU=&Data];
+                      Image=Line }
+      { 5157808 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Daten ändern;
+                                 ENU=Change Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ChangeDates;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GenJnlLineChange@5157802 : Record 81;
+                                 GenJnlLineCheck@5157803 : Record 81;
+                                 CustLedgerEntry@5157804 : Record 21;
+                                 VendorLedgerEntry@5157805 : Record 25;
+                                 GLEntry@5157806 : Record 17;
+                               BEGIN
+                                 IF (NewDocumentNo = '') AND (NewPostingDate = 0D) THEN
+                                   ERROR(NoDataErr);
+
+                                 IF (NewPostingDate <> 0D) AND (NewDocumentNo = '') THEN
+                                   IF NOT CONFIRM(ChangeDataQst,FALSE,GlobalGenJnlLine.FIELDCAPTION("Posting Date"),GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",FORMAT(NewPostingDate)) THEN
+                                     ERROR(UserErr);
+
+                                 IF (NewPostingDate = 0D) AND (NewDocumentNo <> '') THEN
+                                   IF NOT CONFIRM(ChangeDataQst,FALSE,GlobalGenJnlLine.FIELDCAPTION("Document No."),GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",NewDocumentNo) THEN
+                                     ERROR(UserErr);
+
+                                 IF (NewPostingDate <> 0D) AND (NewDocumentNo <> '') THEN
+                                   IF NOT CONFIRM(ChangeDataPostDateDocNoQst,FALSE,GlobalGenJnlLine.FIELDCAPTION("Document No."),NewDocumentNo,GlobalGenJnlLine.FIELDCAPTION("Posting Date"),FORMAT(NewPostingDate),
+                                                  GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name")
+                                   THEN
+                                     ERROR(UserErr);
+
+                                 IF NewPostingDate <> 0D THEN BEGIN
+                                   GenJnlLineCheck.RESET;
+                                   GenJnlLineCheck.SETRANGE("Journal Template Name",GlobalGenJnlLine."Journal Template Name");
+                                   GenJnlLineCheck.SETRANGE("Journal Batch Name",GlobalGenJnlLine."Journal Batch Name");
+                                   IF GenJnlLineCheck.FINDSET THEN BEGIN
+                                     REPEAT
+                                       // apply through OPplus
+                                       IF GenJnlLineCheck."ID Applied-Entry" <> 0 THEN BEGIN
+                                         IF GenJnlLineCheck."Posting Payment Discount Amt." <> 0 THEN BEGIN
+                                           IF GenJnlLineCheck."Applied Account Type" = GenJnlLineCheck."Applied Account Type"::Customer THEN BEGIN
+                                             CustLedgerEntry.GET(GenJnlLineCheck."ID Applied-Entry");
+                                             IF CustLedgerEntry."Posting Date" > NewPostingDate THEN
+                                               ERROR(PmtDiscPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                           END ELSE IF GenJnlLineCheck."Applied Account Type" = GenJnlLineCheck."Applied Account Type"::Vendor THEN BEGIN
+                                             VendorLedgerEntry.GET(GenJnlLineCheck."ID Applied-Entry");
+                                             IF VendorLedgerEntry."Posting Date" > NewPostingDate THEN
+                                               ERROR(PmtDiscPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                           END ELSE IF GenJnlLineCheck."Applied Account Type" = GenJnlLineCheck."Applied Account Type"::"G/L Account" THEN BEGIN
+                                             GLEntry.GET(GenJnlLineCheck."ID Applied-Entry");
+                                             IF GLEntry."Posting Date" > NewPostingDate THEN
+                                               ERROR(PmtDiscPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                           END;
+                                         END;
+                                         IF GenJnlLineCheck."Currency Code" <> '' THEN
+                                           ERROR(CurrPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                       END;
+                                       // Apply through NAV Standard
+                                       IF GenJnlLineCheck."Applies-to Doc. No." <> '' THEN BEGIN
+                                         IF GenJnlLineCheck."Posting Payment Discount Amt." <> 0 THEN BEGIN
+                                           IF GenJnlLineCheck."Applied Account Type" = GenJnlLineCheck."Applied Account Type"::Customer THEN BEGIN
+                                             CustLedgerEntry.SETRANGE("Document Type",GenJnlLineCheck."Applies-to Doc. Type");
+                                             CustLedgerEntry.SETRANGE("Document No.",GenJnlLineCheck."Applies-to Doc. No.");
+                                             CustLedgerEntry.FINDFIRST;
+                                             IF CustLedgerEntry."Posting Date" > NewPostingDate THEN
+                                               ERROR(PmtDiscPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                           END ELSE IF GenJnlLineCheck."Applied Account Type" = GenJnlLineCheck."Applied Account Type"::Vendor THEN BEGIN
+                                             VendorLedgerEntry.SETRANGE("Document Type",GenJnlLineCheck."Applies-to Doc. Type");
+                                             VendorLedgerEntry.SETRANGE("Document No.",GenJnlLineCheck."Applies-to Doc. No.");
+                                             VendorLedgerEntry.FINDFIRST;
+                                             IF VendorLedgerEntry."Posting Date" > NewPostingDate THEN
+                                               ERROR(PmtDiscPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                           END ELSE IF GenJnlLineCheck."Applied Account Type" = GenJnlLineCheck."Applied Account Type"::"G/L Account" THEN BEGIN
+                                             GLEntry.SETRANGE("Document Type",GenJnlLineCheck."Applies-to Doc. Type");
+                                             GLEntry.SETRANGE("Document No.",GenJnlLineCheck."Applies-to Doc. No.");
+                                             GLEntry.FINDFIRST;
+                                             IF GLEntry."Posting Date" > NewPostingDate THEN
+                                               ERROR(PmtDiscPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                           END;
+                                         END;
+                                         IF GenJnlLineCheck."Currency Code" <> '' THEN
+                                           ERROR(CurrPostDateErr,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name",GenJnlLineCheck."Line No.");
+                                       END;
+                                     UNTIL GenJnlLineCheck.NEXT = 0;
+                                   END;
+                                 END;
+
+                                 IF NewDocumentNo <> '' THEN BEGIN
+                                   GenJnlLineChange.RESET;
+                                   GenJnlLineChange.SETRANGE("Journal Template Name",GlobalGenJnlLine."Journal Template Name");
+                                   GenJnlLineChange.SETRANGE("Journal Batch Name",GlobalGenJnlLine."Journal Batch Name");
+                                   GenJnlLineChange.MODIFYALL("Document No.",NewDocumentNo,TRUE);
+                                 END;
+                                 IF NewPostingDate <> 0D THEN BEGIN
+                                   GenJnlLineChange.RESET;
+                                   GenJnlLineChange.SETRANGE("Journal Template Name",GlobalGenJnlLine."Journal Template Name");
+                                   GenJnlLineChange.SETRANGE("Journal Batch Name",GlobalGenJnlLine."Journal Batch Name");
+                                   IF GenJnlLineChange.FINDSET THEN BEGIN
+                                     REPEAT
+                                       GenJnlLineChange.VALIDATE("Posting Date",NewPostingDate);
+                                       GenJnlLineChange.MODIFY(TRUE);
+                                     UNTIL GenJnlLineChange.NEXT = 0;
+                                   END;
+                                 END;
+
+                                 MESSAGE(DataChangesMsg,GlobalGenJnlLine."Journal Template Name",GlobalGenJnlLine."Journal Batch Name");
+
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157803;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                Name=EnterData;
+                CaptionML=[DEU=Dateneingabe;
+                           ENU=Data Entry] }
+
+    { 5157804;2;Field     ;
+                CaptionML=[DEU=Neue Belegnummer;
+                           ENU=New Document No.];
+                ApplicationArea=#All;
+                SourceExpr=NewDocumentNo }
+
+    { 5157805;2;Field     ;
+                CaptionML=[DEU=Neues Buchungsdatum;
+                           ENU=New Posting Date];
+                ApplicationArea=#All;
+                SourceExpr=NewPostingDate }
+
+    { 5157815;1;Group      }
+
+    { 5157814;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157813;3;Group     ;
+                CaptionML=[DEU=Fibu Buch.-Blattvorlage;
+                           ENU=Gen. Journal Template] }
+
+    { 5157812;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=GlobalGenJnlLine."Journal Template Name";
+                Editable=FALSE }
+
+    { 5157811;3;Group     ;
+                CaptionML=[DEU=Fibu Buch.-Blattname;
+                           ENU=Gen. Journal Batch] }
+
+    { 5157810;4;Field     ;
+                CaptionML=[DEU=Gegenkontoname;
+                           ENU=Bal. Account Name];
+                ApplicationArea=#All;
+                SourceExpr=GlobalGenJnlLine."Journal Batch Name";
+                Editable=FALSE }
+
+    { 5157807;3;Group     ;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance] }
+
+    { 5157806;4;Field     ;
+                Name=Balance;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance];
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(GlobalBalance,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      NewPostingDate@5157802 : Date;
+      NewDocumentNo@5157803 : Code[20];
+      GlobalGenJnlLine@5157804 : Record 81;
+      GlobalBalance@5157805 : Decimal;
+      ChangeDataQst@5157806 : TextConst 'DEU=Möchten Sie das Feld %1 im Buchblatt %2 %3 wirklich mit dem Wert %4 überschreiben?\Es erfolgt keine Feld-Validierung der Werte und dieser Vorgang kann nicht rückgängig gemacht werden.;ENU=Are you sure you want to overwrite the field %1 in Gen. Journal %2 %3 with the value%4?\There is no field-validation and this operation can not be undone.';
+      ChangeDataPostDateDocNoQst@5157808 : TextConst 'DEU=Möchten Sie das Feld %1 mit dem Wert %2 und das Feld %3 mit dem Wert %4 im Buchblatt %5 %6 wirklich überschreiben?\Es erfolgt keine Feld-Validierung der Werte und dieser Vorgang kann nicht rückgängig gemacht werden.;ENU=Are you sure you want to overwrite the field %1 with the value %2 and the field %3 with the value %4 in Gen. Journal %5 %6 with the value%4?\There is no field-validation and this operation can not be undone.';
+      UserErr@5157809 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=User abort.';
+      NoDataErr@5157810 : TextConst 'DEU=Es wurden keine Daten geändert, da keine Werte eingetragen worden sind.;ENU=No data has been changed since no values have been entered.';
+      DataChangesMsg@5157812 : TextConst 'DEU=Die Daten wurden erfolgreich für das Buchblatt %1 %2 geändert.;ENU=The data has been successfully changed for the general journal %1 %2.';
+      PmtDiscPostDateErr@5157807 : TextConst 'DEU=Sie können die Datumsänderung nicht durchführen, da im Buchblatt %1 %2 bereits Ausgleiche mit Skonto erfasst worden sind und das Zahlungsdatum vor dem Rechnungsdatum liegt. Zeile: %3.;ENU=You can not carry out the date change since the gen. journal %1 %2 already contains applications with a payment discount and the payment date is before the invoice date. Line: %3.';
+      CurrPostDateErr@5157811 : TextConst 'DEU=Sie können die Datumsänderung nicht durchführen, da im Buchblatt %1 %2 bereits Ausgleiche mit Fremdwährung erfasst worden sind. Zeile: %3.;ENU=You can not carry out the date change since the gen. journal %1 %2 already contains applications with a foreign currency. Line: %3.';
+
+    PROCEDURE SetGenJnlData@5157803(GenJnlLine@5157802 : Record 81;Balance@5157803 : Decimal);
+    BEGIN
+      GlobalGenJnlLine := GenJnlLine;
+      GlobalBalance := Balance;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,261 @@
+﻿OBJECT Report 5157941 Import Bank Branch Codes CH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.18;
+    Time=12:00:00;
+    Version List=OPP12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Import BC-Nummern;
+               ENU=Import BC Nos.];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   DownloadLink := 'https://www.six-group.com/interbank-clearing/dam/downloads/bc-bank-master/bcbankenstamm.zip';
+                 END;
+
+    OnPreReport=BEGIN
+                  Import;
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Import BC-Nummern;
+                 ENU=Import Bank Branch Codes CH];
+      OnOpenPage=BEGIN
+                   ImportAllBranches := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5157802; ;Container ;
+                  ContainerType=ContentArea }
+
+      { 5157803;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5157804;2;Field     ;
+                  ExtendedDatatype=URL;
+                  CaptionML=[DEU=Download via;
+                             ENU=Download via];
+                  ApplicationArea=#All;
+                  SourceExpr=DownloadLink;
+                  Editable=FALSE }
+
+      { 5157806;2;Field     ;
+                  CaptionML=[DEU=Alte Nummern überspringen;
+                             ENU=Skip Old Numbers];
+                  ApplicationArea=#All;
+                  SourceExpr=ClearOldBCs }
+
+      { 5157805;2;Field     ;
+                  CaptionML=[DEU=Alle Bankleitzahlen importieren;
+                             ENU=Import All Branches];
+                  ToolTipML=[DEU=Wenn dieser Haken gesetzt ist, werden auch nicht CH Bankleitzahlen importiert, die in der Datei vorhanden sind.;
+                             ENU=If this checkbox is set, all brank branches that are present in the file will be imported (not only CH).];
+                  ApplicationArea=#All;
+                  SourceExpr=ImportAllBranches }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PmtInfoCode@5157805 : Record 5157894;
+      PmtInfoCode2@5157803 : Record 5157894;
+      ProgressWin@5157816 : Dialog;
+      ClearOldBCs@5157804 : Boolean;
+      DownloadLink@5157810 : Text[250];
+      Filename@5157807 : Text[1024];
+      Text1000@5157802 : TextConst 'DEU=##1######################\##2## Zeilen gelesen;ENU=##1######################\##2## Rows read.';
+      Text5000@5157806 : TextConst 'DEU=Importiert:\%1 Clearing-Nummern\%2 BICs.;ENU=Imported\%1 Clearing Numbers\%2 BICs.';
+      Text6000@5157812 : TextConst 'DEU=\%3 veraltete Sätze gelöscht.;ENU=\Deleted %3 outdated records.';
+      Text100@5157811 : TextConst 'DEU=Aus TXT-Datei importieren;ENU=Import from TXT File';
+      Text101@5157808 : TextConst 'DEU=Alle Dateien (*.*)|*.*;ENU=All Files (*.*)|*.*';
+      ImportAllBranches@5157813 : Boolean;
+      TempBlob@5157817 : TEMPORARY Record 99008535;
+      OPPTriggerMgt@5157809 : Codeunit 5158001;
+      ExtTxt@5157814 : TextConst 'DEU=*.txt;ENU=*.txt';
+
+    LOCAL PROCEDURE Import@5157804();
+    VAR
+      Stream@5157804 : InStream;
+      Counter@5157805 : Integer;
+      CounterBC@5157803 : Integer;
+      CounterBIC@5157806 : Integer;
+      CounterSkip@5157807 : Integer;
+      Line@5157808 : Text[1024];
+    BEGIN
+      OPPTriggerMgt.BLOBImportGateway(TempBlob,Filename,Text100,Text101,ExtTxt,TRUE,0);
+
+      PmtInfoCode.RESET;
+      PmtInfoCode.SETRANGE("Country Code",'CH');
+      PmtInfoCode.DELETEALL;
+      PmtInfoCode.RESET;
+
+      CLEAR(Stream);
+      TempBlob.Blob.CREATEINSTREAM(Stream);
+      ProgressWin.OPEN(Text1000,Filename,Counter);
+      WHILE NOT Stream.EOS DO BEGIN
+        Stream.READTEXT(Line);
+        Counter += 1;
+        IF (Counter MOD 20) = 0 THEN
+          ProgressWin.UPDATE(2);
+        IF DELCHR(Line) <> '' THEN
+          ProcessImportLine(Line);
+      END;
+
+      CLEAR(Stream);
+      ProgressWin.CLOSE;
+
+      IF ClearOldBCs THEN BEGIN
+        CLEAR(Counter);
+        PmtInfoCode.RESET;
+        PmtInfoCode.SETRANGE("Country Code",'CH');
+        PmtInfoCode2.RESET;
+        PmtInfoCode2.SETRANGE("Country Code",'CH');
+
+        PmtInfoCode.SETFILTER("Follow Up Code",'<>%1','');
+        IF PmtInfoCode.FINDSET(FALSE) THEN REPEAT
+          PmtInfoCode2.SETRANGE(Code,PmtInfoCode."Follow Up Code");
+          IF PmtInfoCode2.FINDFIRST THEN BEGIN
+            CounterSkip += 1;
+            PmtInfoCode.DELETE;
+          END;
+        UNTIL PmtInfoCode.NEXT = 0;
+      END;
+
+      PmtInfoCode.RESET;
+      PmtInfoCode.SETRANGE("Country Code",'CH');
+      PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Branch Code");
+      CounterBC := PmtInfoCode.COUNT;
+      PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Identifier Code");
+      CounterBIC := PmtInfoCode.COUNT;
+      IF ClearOldBCs THEN
+        MESSAGE(Text5000 + Text6000,CounterBC,CounterBIC,CounterSkip)
+      ELSE
+        MESSAGE(Text5000,CounterBC,CounterBIC);
+    END;
+
+    LOCAL PROCEDURE ProcessImportLine@5157805(TextPara@5157804 : Text[1024]) : Boolean;
+    VAR
+      OldCode@5157802 : Code[10];
+      TempText@5157803 : Text[1024];
+      CountryCode@5157805 : Code[10];
+    BEGIN
+      TextPara := LocalAnsi2Ascii(TextPara);
+
+      PmtInfoCode.INIT;
+      TempText := DELCHR(COPYSTR(TextPara,3,5)) + DELCHR(COPYSTR(TextPara,8,4)) ;
+      IF NOT PmtInfoCode.GET(PmtInfoCode.Type::"Bank Branch Code",TempText) THEN BEGIN
+        PmtInfoCode.Type := PmtInfoCode.Type::"Bank Branch Code";
+        PmtInfoCode.Code := TempText;
+        PmtInfoCode.INSERT;
+      END;
+
+      // Spalte A: Gruppe
+
+      // Filial-ID (Spalte C) mit zum Primärschlüsselfeld dazunehmen
+      // und Setzen der BC-Nummer nach unten verlagert
+      IF OldCode <> TempText THEN BEGIN
+         // Spalte B: Stelle 3-5: BC-Nummer
+         TempText := DELCHR(COPYSTR(TextPara,3,5));
+         PmtInfoCode."Bank Branch Code" := TempText;
+        // Spalte C: Filial-ID
+        // Spalte D: BC-Nummer neu
+        TempText := DELCHR(COPYSTR(TextPara,12,5));
+        PmtInfoCode."Follow Up Code" := TempText;
+        // Spalte E: SIC-Nr.
+        // Spalte F: Hauptsitz
+        // Spalte G: BC-Art
+        // Spalte H: gültig ab (Pos 29: YYYYMMDD)
+        // Spalte I: SIC
+        // Spalte J: euroSIC
+        // Spalte K: Sprache
+        // Spalte L: Kurzbez.
+        TempText := DELCHR(COPYSTR(TextPara,40,15),'>');
+        PmtInfoCode."Short Description" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Short Description"));
+        // Spalte M: Bank/Institut
+        TempText := DELCHR(COPYSTR(TextPara,55,50),'>');
+        PmtInfoCode."Bank Name" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Bank Name"));
+        // Spalte N: Domizil
+        // Spalte O: Postadresse
+        // Spalte P: PLZ
+        TempText := DELCHR(COPYSTR(TextPara,185,10),'>');
+        PmtInfoCode."Post Code" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Post Code"));
+        // Spalte Q: Ort
+        TempText := DELCHR(COPYSTR(TextPara,195,35),'>');
+        PmtInfoCode.City := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode.City));
+        // Spalte R: Telefon
+        // Spalte S: Fax
+        // Spalte T: Vorwahl
+        // Spalte U: Ländercode
+        TempText := DELCHR(COPYSTR(TextPara,271,2),'>');
+        CountryCode := COPYSTR(TempText,1,MAXSTRLEN(CountryCode));
+        IF CountryCode = '' THEN
+          CountryCode := 'CH';
+        IF (CountryCode <> 'CH') AND (NOT ImportAllBranches) THEN BEGIN
+          PmtInfoCode.INIT;
+          EXIT;
+        END;
+        PmtInfoCode."Country Code" := CountryCode;
+        // Spalte V: Postkonto
+        // Spalte W: SWIFT-Code
+        TempText := DELCHR(COPYSTR(TextPara,285),'>');
+        PmtInfoCode."Bank Identifier Code" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Bank Identifier Code"));
+
+        PmtInfoCode.MODIFY;
+
+        IF PmtInfoCode."Bank Identifier Code" <> '' THEN BEGIN
+          IF NOT PmtInfoCode2.GET(PmtInfoCode2.Type::"Bank Identifier Code",PmtInfoCode.Code) THEN BEGIN
+            PmtInfoCode2 := PmtInfoCode;
+            PmtInfoCode2.Type := PmtInfoCode2.Type::"Bank Identifier Code";
+            PmtInfoCode2.INSERT;
+          END ELSE BEGIN
+            PmtInfoCode2 := PmtInfoCode;
+            PmtInfoCode2.Type := PmtInfoCode2.Type::"Bank Identifier Code";
+            PmtInfoCode2.MODIFY;
+          END;
+        END;
+        OldCode := PmtInfoCode.Code;
+      END;
+    END;
+
+    LOCAL PROCEDURE LocalAnsi2Ascii@5157802(_String@5157802 : Text[1024]) _Output@5157807 : Text[1024];
+    BEGIN
+      // Converts from ANSI to ASCII
+      EXIT(CONVERTSTR(_String,'╟ⁿΘΓΣαστΩδΦ∩ε∞─┼╔µ╞⌠÷≥√∙ ╓▄°ú╪╫âßφ≤·±╤¬║┐«┴┬└╩╦╚═╬╧╠╙▀╘╥┌█┘',
+                              'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐╡╢╖╥╙╘╓╫╪▐αßΓπΘΩδ'));
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT   02.06.09   OPplus Payment CH
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+
