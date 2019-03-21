@@ -1,0 +1,515 @@
+﻿OBJECT Codeunit 5407735 Collective Invoice List Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,RSL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetDocuments@5079207(InvoiceListHeader_PT@5079205 : Record 5407837);
+    VAR
+      Customer_LT@5079211 : Record 18;
+      InvoiceListLine_LT@5079208 : Record 5407838;
+      InvoiceListLine2_LT@5079207 : Record 5407838;
+      CustLedgerEntry_LT@5079206 : Record 21;
+      VATEntry_LT@5079204 : Record 254;
+      SalesInvoiceHeader_LT@5079203 : Record 112;
+      SalesCrMemoHeader_LT@5079202 : Record 114;
+      NextLineNo_L@5079201 : Integer;
+      DocExists_L@5079200 : Boolean;
+      Text001_L@5079210 : TextConst 'DEU=Vorhandene Zeilen für Beleg %1 werden bei der Neuberechnung gelöscht. Möchten Sie fortfahren?;ENU=Existing lines for document %1 will be deleted during recalculation. Do you want to continue?';
+      Text002_L@5079209 : TextConst 'DEU=Bitte wählen Sie entweder %1 oder %2 als Gruppierungskriterium.;ENU=Please choose either %1 or %2 as a filter to group the documents.';
+      DocType_L@5079212 : Integer;
+    BEGIN
+      //test fields
+      InvoiceListHeader_PT.TESTFIELD(Canceled,FALSE);
+      InvoiceListHeader_PT.TESTFIELD("Date Filter");
+      InvoiceListHeader_PT.TESTFIELD(Status,InvoiceListHeader_PT.Status::Open);
+
+      IF ((InvoiceListHeader_PT."Association No." = '') AND (InvoiceListHeader_PT."Bill-to Customer No." = ''))
+        OR ((InvoiceListHeader_PT."Association No." <> '') AND (InvoiceListHeader_PT."Bill-to Customer No." <> ''))
+      THEN
+        ERROR(Text002_L,InvoiceListHeader_PT.FIELDCAPTION("Association No."),InvoiceListHeader_PT.FIELDCAPTION("Bill-to Customer No."));
+
+      //delete existing lines
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+      IF NOT InvoiceListLine_LT.ISEMPTY THEN
+        IF NOT CONFIRM(Text001_L,FALSE,InvoiceListHeader_PT."No.") THEN
+          EXIT;
+
+      //deletes lines
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+      IF NOT InvoiceListLine_LT.ISEMPTY THEN
+        InvoiceListLine_LT.DELETEALL;
+
+      //calc new line no.
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+      IF InvoiceListLine_LT.FINDLAST THEN
+        NextLineNo_L := InvoiceListLine_LT."Line No." + 10000
+      ELSE
+        NextLineNo_L := 10000;
+
+      CustLedgerEntry_LT.RESET;
+      CustLedgerEntry_LT.SETFILTER("Document Date",InvoiceListHeader_PT."Date Filter");
+      CustLedgerEntry_LT.SETFILTER("Document Type",'%1 | %2',CustLedgerEntry_LT."Document Type"::Invoice,CustLedgerEntry_LT."Document Type"::"Credit Memo");
+
+      IF InvoiceListHeader_PT."Association No." <> '' THEN BEGIN
+        CustLedgerEntry_LT.SETCURRENTKEY("Association No.",Open,"Document Date");
+        CustLedgerEntry_LT.SETRANGE("Association No.",InvoiceListHeader_PT."Association No.");
+      END ELSE BEGIN
+        CustLedgerEntry_LT.SETCURRENTKEY("Customer No.",Open,"Document Date");
+        CustLedgerEntry_LT.SETRANGE("Customer No.",InvoiceListHeader_PT."Bill-to Customer No.");
+      END;
+
+      IF CustLedgerEntry_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        REPEAT
+          DocExists_L := FALSE;
+          DocType_L := 0;
+          CASE CustLedgerEntry_LT."Document Type" OF
+            CustLedgerEntry_LT."Document Type"::Invoice:
+              BEGIN
+                DocExists_L := SalesInvoiceHeader_LT.GET(CustLedgerEntry_LT."Document No.");
+                DocType_L := 1;
+              END;
+            CustLedgerEntry_LT."Document Type"::"Credit Memo":
+              BEGIN
+                DocExists_L := SalesCrMemoHeader_LT.GET(CustLedgerEntry_LT."Document No.");
+                DocType_L := 2;
+              END;
+          END;
+          IF NOT CheckIfDocumentIsInInvoiceList(DocType_L,CustLedgerEntry_LT."Document No.")  AND DocExists_L THEN BEGIN
+            InvoiceListLine_LT.INIT;
+            InvoiceListLine_LT."Document No." := InvoiceListHeader_PT."No.";
+            InvoiceListLine_LT."Line No." := NextLineNo_L;
+            NextLineNo_L := NextLineNo_L + 10000;
+            CASE CustLedgerEntry_LT."Document Type" OF
+              CustLedgerEntry_LT."Document Type"::Invoice:
+              BEGIN
+                Customer_LT.GET(SalesInvoiceHeader_LT."Bill-to Customer No.");
+
+                InvoiceListLine_LT."Source Document Type" := InvoiceListLine_LT."Source Document Type"::Invoice;
+                InvoiceListLine_LT."Head Establishment No." := Customer_LT."Head Establishment";
+              END;
+              CustLedgerEntry_LT."Document Type"::"Credit Memo":
+              BEGIN
+                Customer_LT.GET(SalesCrMemoHeader_LT."Bill-to Customer No.");
+
+                InvoiceListLine_LT."Source Document Type" := InvoiceListLine_LT."Source Document Type"::"Credit Memo";
+                InvoiceListLine_LT."Head Establishment No." := Customer_LT."Head Establishment";
+              END;
+            END;
+            InvoiceListLine_LT."Source Document No." := CustLedgerEntry_LT."Document No.";
+
+            VATEntry_LT.RESET;
+            VATEntry_LT.SETCURRENTKEY("Transaction No.");
+            VATEntry_LT.SETRANGE("Transaction No.",CustLedgerEntry_LT."Transaction No.");
+            IF NOT VATEntry_LT.ISEMPTY THEN BEGIN
+              VATEntry_LT.CALCSUMS(Base,Amount);
+              InvoiceListLine_LT.Amount := ABS(VATEntry_LT.Base);
+              InvoiceListLine_LT."Tax Amount" := ABS(VATEntry_LT.Amount);
+              InvoiceListLine_LT."Amount Including VAT" := ABS(VATEntry_LT.Amount + VATEntry_LT.Base);
+            END;
+            InvoiceListLine_LT."Source Document Date" := CustLedgerEntry_LT."Document Date";
+            InvoiceListLine_LT."Sell-to Customer No." := CustLedgerEntry_LT."Sell-to Customer No.";
+            InvoiceListLine_LT."Bill-to Customer No." := CustLedgerEntry_LT."Customer No.";
+            InvoiceListLine_LT."Association No." := CustLedgerEntry_LT."Association No.";
+            InvoiceListLine_LT."Currency Code" := CustLedgerEntry_LT."Currency Code";
+            InvoiceListLine_LT.INSERT;
+          END;
+        UNTIL CustLedgerEntry_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CheckIfDocumentIsInInvoiceList@5079208(SourceDocumentType_P@5079202 : Integer;SourceDocumentNo_P@5079201 : Code[20]) : Boolean;
+    VAR
+      InvoiceListLine_LT@5079200 : Record 5407838;
+    BEGIN
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETCURRENTKEY("Source Document No.","Source Document Type");
+      InvoiceListLine_LT.SETRANGE("Source Document Type",SourceDocumentType_P);
+      InvoiceListLine_LT.SETRANGE("Source Document No.", SourceDocumentNo_P);
+      InvoiceListLine_LT.SETRANGE(Canceled,FALSE);
+      EXIT(NOT InvoiceListLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE PrintInvoiceList@5079205(InvoiceListHeader_PT@5079200 : Record 5407837);
+    BEGIN
+      InvoiceListHeader_PT.TESTFIELD(Status,InvoiceListHeader_PT.Status::Released);
+
+      InvoiceListHeader_PT.SETRECFILTER;
+      REPORT.RUNMODAL(5407830,TRUE,FALSE,InvoiceListHeader_PT);
+    END;
+
+    PROCEDURE SendInvoiceListEMail@5079214(InvoiceListHeader_PT@5079200 : Record 5407837);
+    VAR
+      Association_LT@5079205 : Record 5157814;
+      Customer_LT@5079206 : Record 18;
+      DocumentMailing_LC@5079201 : Codeunit 260;
+      ServerAttachmentFilePath_L@5079202 : Text;
+    BEGIN
+      InvoiceListHeader_PT.TESTFIELD(Status,InvoiceListHeader_PT.Status::Released);
+
+      CASE TRUE OF
+        InvoiceListHeader_PT."Association No." <> '' :
+          BEGIN
+            Association_LT.GET(Association_LT.Type::Customer,InvoiceListHeader_PT."Association No.");
+            Customer_LT.GET(Association_LT."Leading Account No.");
+          END;
+        InvoiceListHeader_PT."Bill-to Customer No." <> '':
+          BEGIN
+            Customer_LT.GET(InvoiceListHeader_PT."Bill-to Customer No.");
+          END;
+      END;
+
+      Customer_LT.TESTFIELD("E-Mail");
+
+      ServerAttachmentFilePath_L := SaveReportAsPDF(5407830,InvoiceListHeader_PT);
+      CLEAR(DocumentMailing_LC);
+      DocumentMailing_LC.EmailFile(
+          ServerAttachmentFilePath_L,
+          '',
+          '',
+          InvoiceListHeader_PT."No.",
+          Customer_LT."E-Mail",
+          InvoiceListHeader_PT.TABLECAPTION,
+          FALSE,
+          0);
+    END;
+
+    LOCAL PROCEDURE SaveReportAsPDF@14(ReportID@1000 : Integer;RecordVariant@1002 : Variant) FilePath : Text[250];
+    VAR
+      ReportLayoutSelection@1004 : Record 9651;
+      FileMgt@1001 : Codeunit 419;
+    BEGIN
+      FilePath := COPYSTR(FileMgt.ServerTempFileName('pdf'),1,250);
+
+      REPORT.SAVEASPDF(ReportID,FilePath,RecordVariant);
+    END;
+
+    PROCEDURE PrintAllDocuments@5079204(InvoiceListHeader_PT@5079200 : Record 5407837);
+    VAR
+      SalesInvoiceHeader2_LT@5079208 : Record 112;
+      ReportSelections_LT@5079207 : Record 77;
+      InvoiceListLine_LT@5079206 : Record 5407838;
+      SalesInvoiceHeader_LT@5079205 : Record 112;
+      SalesCrMemoHeader_LT@5079204 : Record 114;
+      FileManagement_LC@5079203 : Codeunit 419;
+      Path_L@5079202 : Text;
+      File_L@5079201 : Text;
+      Text001_L@5079209 : TextConst 'DEU=Dokumente speichern unter;ENU=Save documents as';
+    BEGIN
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETFILTER("Document No.",InvoiceListHeader_PT."No.");
+      InvoiceListLine_LT.SETRANGE("Source Document Type",InvoiceListLine_LT."Source Document Type"::Invoice);
+      IF InvoiceListLine_LT.FINDSET(FALSE, FALSE) THEN BEGIN
+        SalesInvoiceHeader2_LT.RESET;
+        SalesInvoiceHeader2_LT.CLEARMARKS;
+        REPEAT
+          IF SalesInvoiceHeader2_LT.GET(InvoiceListLine_LT."Source Document No.") THEN
+            SalesInvoiceHeader2_LT.MARK(TRUE);
+        UNTIL InvoiceListLine_LT.NEXT = 0;
+        //print all a lines as report
+        ReportSelections_LT.RESET;
+        ReportSelections_LT.SETRANGE(Usage,ReportSelections_LT.Usage::"S.Invoice");
+        IF (ReportSelections_LT.FINDSET) THEN BEGIN
+          SalesInvoiceHeader2_LT.MARKEDONLY(TRUE);
+          REPEAT
+            IF (ReportSelections_LT."Report ID" <> 0) THEN
+              REPORT.RUN(ReportSelections_LT."Report ID",TRUE,FALSE,SalesInvoiceHeader2_LT);
+          UNTIL ReportSelections_LT.NEXT = 0;
+        END;
+      END;
+
+      //credit memos
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETFILTER("Document No.",InvoiceListHeader_PT."No.");
+      InvoiceListLine_LT.SETRANGE("Source Document Type",InvoiceListLine_LT."Source Document Type"::"Credit Memo");
+      IF InvoiceListLine_LT.FINDSET(FALSE, FALSE) THEN BEGIN
+        SalesCrMemoHeader_LT.RESET;
+        SalesCrMemoHeader_LT.CLEARMARKS;
+        REPEAT
+          IF SalesCrMemoHeader_LT.GET(InvoiceListLine_LT."Source Document No.") THEN
+            SalesCrMemoHeader_LT.MARK(TRUE);
+        UNTIL InvoiceListLine_LT.NEXT = 0;
+        //print all a lines as report
+        ReportSelections_LT.RESET;
+        ReportSelections_LT.SETRANGE(Usage,ReportSelections_LT.Usage::"S.Cr.Memo");
+        IF (ReportSelections_LT.FINDSET) THEN BEGIN
+          SalesCrMemoHeader_LT.MARKEDONLY(TRUE);
+          REPEAT
+            IF (ReportSelections_LT."Report ID" <> 0) THEN
+              REPORT.RUN(ReportSelections_LT."Report ID",TRUE,FALSE,SalesCrMemoHeader_LT);
+          UNTIL ReportSelections_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE PrintAllDocumentsAsPDF@5079201(InvoiceListHeader_PT@5079200 : Record 5407837);
+    VAR
+      ReportSelections_LT@5079210 : Record 77;
+      InvoiceListLine_LT@5079209 : Record 5407838;
+      SalesInvoiceHeader_LT@5079208 : Record 112;
+      SalesCrMemoHeader_LT@5079207 : Record 114;
+      FileManagement_LC@5079206 : Codeunit 419;
+      DialogMgt_LC@5079205 : Codeunit 5232540;
+      DotNetDialogFunctions_LC@5079204 : Codeunit 5232532;
+      Path_L@5079203 : Text;
+      File_L@5079202 : Text;
+      FileOpen_L@5079201 : File;
+      Text001_L@5079212 : TextConst 'DEU=Dokumente speichern unter;ENU=Save documents as';
+      Text002_L@5079211 : TextConst 'DEU=Erstelle PDF Dateien für %1en...;ENU=Creating PDF Documents for %1s...';
+    BEGIN
+      Path_L := FileManagement_LC.BrowseForFolderDialog(Text001_L,'',TRUE);
+      IF Path_L = '' THEN
+        EXIT;
+
+      //invoices
+      //print all a lines as PDF
+      ReportSelections_LT.RESET;
+      ReportSelections_LT.SETRANGE(Usage,ReportSelections_LT.Usage::"S.Invoice");
+      IF ReportSelections_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF (ReportSelections_LT."Report ID" <> 0) THEN BEGIN
+            InvoiceListLine_LT.RESET;
+            InvoiceListLine_LT.SETFILTER("Document No.",InvoiceListHeader_PT."No.");
+            InvoiceListLine_LT.SETRANGE("Source Document Type",InvoiceListLine_LT."Source Document Type"::Invoice);
+            IF InvoiceListLine_LT.FINDSET(FALSE, FALSE) THEN BEGIN
+              DialogMgt_LC.OpenDialog(InvoiceListLine_LT.COUNT,STRSUBSTNO(Text002_L,InvoiceListLine_LT."Source Document Type"::Invoice));
+              REPEAT
+                DialogMgt_LC.UpdateDialog(0);
+                SalesInvoiceHeader_LT.GET(InvoiceListLine_LT."Source Document No.");
+                SalesInvoiceHeader_LT.SETFILTER("No.",SalesInvoiceHeader_LT."No.");
+                File_L := Path_L + '\' + FORMAT(SalesInvoiceHeader_LT."No.") + '_' + FORMAT(CURRENTDATETIME,0,'<Year4><Month,2><Day,2>_<Hours24><Minutes,2><Seconds,2>') + '.pdf';
+                REPORT.SAVEASPDF(ReportSelections_LT."Report ID",File_L,SalesInvoiceHeader_LT);
+              UNTIL InvoiceListLine_LT.NEXT = 0;
+              DialogMgt_LC.CloseDialog;
+            END;
+          END;
+        UNTIL ReportSelections_LT.NEXT = 0;
+      END;
+
+      CLEAR(DialogMgt_LC);
+      //credit memos
+      ReportSelections_LT.RESET;
+      ReportSelections_LT.SETRANGE(Usage,ReportSelections_LT.Usage::"S.Cr.Memo");
+      IF ReportSelections_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF (ReportSelections_LT."Report ID" <> 0) THEN BEGIN
+            InvoiceListLine_LT.RESET;
+            InvoiceListLine_LT.SETFILTER("Document No.",InvoiceListHeader_PT."No.");
+            InvoiceListLine_LT.SETRANGE("Source Document Type",InvoiceListLine_LT."Source Document Type"::"Credit Memo");
+            IF InvoiceListLine_LT.FINDSET(FALSE, FALSE) THEN BEGIN
+              DialogMgt_LC.OpenDialog(InvoiceListLine_LT.COUNT,STRSUBSTNO(Text002_L,InvoiceListLine_LT."Source Document Type"::"Credit Memo"));
+              REPEAT
+                DialogMgt_LC.UpdateDialog(0);
+                SalesCrMemoHeader_LT.GET(InvoiceListLine_LT."Source Document No.");
+                SalesCrMemoHeader_LT.SETFILTER("No.",SalesCrMemoHeader_LT."No.");
+                File_L := Path_L + '\' + FORMAT(SalesCrMemoHeader_LT."No.") + '_' +
+                            FORMAT(CURRENTDATETIME,0,'<Year4><Month,2><Day,2>_<Hours24><Minutes,2><Seconds,2>') + '.pdf';
+                REPORT.SAVEASPDF(ReportSelections_LT."Report ID",File_L,SalesCrMemoHeader_LT);
+              UNTIL InvoiceListLine_LT.NEXT = 0;
+              DialogMgt_LC.CloseDialog;
+            END;
+          END;
+        UNTIL ReportSelections_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateEDIINVOIC@5079200(InvoiceListHeader_PT@5079211 : Record 5407837;AskConfirm_P@5079212 : Boolean);
+    VAR
+      InvoiceListLine_LT@5079207 : Record 5407838;
+      InvoiceListLine2_LT@5079206 : Record 5407838;
+      SalesInvoiceHeader_LT@5079205 : Record 112;
+      SalesCreditMemoHeader_LT@5079204 : Record 114;
+      EDIExportHandler_LT@5079203 : Record 5407710;
+      EDIExportMgt_LC@5079202 : Codeunit 5407707;
+      DialogMgt_LC@5079201 : Codeunit 5232540;
+      DocumentCreated_L@5079200 : Boolean;
+      Text001_L@5079209 : TextConst 'DEU="Errichte OUT INVOIC ";ENU="Create OUT INVOIC "';
+      Text002_L@5079208 : TextConst 'DEU=Es wurde kein Beleg erzeugt.;ENU=No Document created.';
+      Text003_L@5079210 : TextConst 'DEU=Wollen Sie wirklich die enthaltenen Daten als EDI INVOIC senden?;ENU=Do you really want to send the contained data as EDI INVOIC?';
+      Database_L@5079213 : Integer;
+    BEGIN
+      InvoiceListHeader_PT.TESTFIELD(Status,InvoiceListHeader_PT.Status::Released);
+
+      IF AskConfirm_P THEN
+        IF NOT CONFIRM(Text003_L,FALSE) THEN
+          EXIT;
+
+      CheckCreateEDIINVOIC(InvoiceListHeader_PT);
+
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+      InvoiceListLine_LT.SETRANGE("OUT INVOIC Created",FALSE);
+      IF InvoiceListLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        DialogMgt_LC.OpenDialog(InvoiceListLine_LT.COUNT,Text001_L);
+        REPEAT
+          CLEAR(EDIExportHandler_LT);
+          CLEAR(EDIExportMgt_LC);
+          CLEAR(Database_L);
+          CASE InvoiceListLine_LT."Source Document Type" OF
+            InvoiceListLine_LT."Source Document Type"::Invoice:
+              BEGIN
+                SalesInvoiceHeader_LT.GET(InvoiceListLine_LT."Source Document No.");
+                Database_L := DATABASE::"Sales Invoice Header";
+              END;
+            InvoiceListLine_LT."Source Document Type"::"Credit Memo":
+              BEGIN
+                SalesCreditMemoHeader_LT.GET(InvoiceListLine_LT."Source Document No.");
+                Database_L := DATABASE::"Sales Cr.Memo Header";
+              END;
+            ELSE
+              InvoiceListLine_LT.FIELDERROR("Source Document Type");
+          END;
+
+          IF EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database_L,
+                                                         0,
+                                                         InvoiceListLine_LT."Source Document No.",
+                                                         EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",
+                                                         EDIExportHandler_LT,
+                                                         EDIExportHandler_LT.Status::Create,
+                                                         TRUE,
+                                                         0)
+          THEN BEGIN
+            InvoiceListLine2_LT.GET(InvoiceListLine_LT."Document No.",InvoiceListLine_LT."Line No.");
+            InvoiceListLine2_LT."EDI Export Entry No." := EDIExportHandler_LT."Entry No.";
+            InvoiceListLine2_LT."OUT INVOIC Created" := TRUE;
+            InvoiceListLine2_LT.MODIFY;
+            DocumentCreated_L := TRUE;
+          END;
+
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL InvoiceListLine_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+        IF NOT DocumentCreated_L AND GUIALLOWED THEN
+          MESSAGE(Text002_L);
+      END;
+    END;
+
+    PROCEDURE CheckCreateEDIINVOIC@5079202(InvoiceListHeader_PT@5079200 : Record 5407837);
+    VAR
+      InvoiceListLine_LT@5079204 : Record 5407838;
+      Customer_LT@5079203 : Record 18;
+      SalesInvoiceHeader_LT@5079202 : Record 112;
+      SalesCreditMemoHeader_LT@5079201 : Record 114;
+    BEGIN
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+      InvoiceListLine_LT.SETRANGE("OUT INVOIC Created",FALSE);
+      IF InvoiceListLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          CASE InvoiceListLine_LT."Source Document Type" OF
+            InvoiceListLine_LT."Source Document Type"::Invoice:
+              BEGIN
+                SalesInvoiceHeader_LT.GET(InvoiceListLine_LT."Source Document No.");
+                Customer_LT.GET(SalesInvoiceHeader_LT."Sell-to Customer No.");
+                Customer_LT.TESTFIELD("EDI Partner Code");
+              END;
+            InvoiceListLine_LT."Source Document Type"::"Credit Memo":
+              BEGIN
+                SalesCreditMemoHeader_LT.GET(InvoiceListLine_LT."Source Document No.");
+                Customer_LT.GET(SalesCreditMemoHeader_LT."Sell-to Customer No.");
+                Customer_LT.TESTFIELD("EDI Partner Code");
+              END;
+          END;
+        UNTIL InvoiceListLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CancelInvoicList@5079203(VAR InvoiceListHeader_PT@5079200 : Record 5407837;Cancel_P@5079206 : Boolean;AskConfirm_P@5079204 : Boolean);
+    VAR
+      InvoiceListLine_LT@5079203 : Record 5407838;
+      Text001_L@5079205 : TextConst 'DEU=Wollen Sie wirklich die Rechnungsliste "%1" stornieren?;ENU=Do You really want to cancel the collective invoice "%1"?';
+      Text002_L@5079207 : TextConst 'DEU=Wollen Sie wirklich den Storno für Rechnungsliste "%1" zurücksetzen?;ENU=Do You really want to reset the cancel for collecting invoice "%1"?';
+      EDIExportHandler_LT@5079201 : Record 5407710;
+    BEGIN
+
+      InvoiceListHeader_PT.TESTFIELD(Status,InvoiceListHeader_PT.Status::Open);
+
+      IF Cancel_P THEN BEGIN
+        IF AskConfirm_P THEN
+          IF NOT CONFIRM(Text001_L,FALSE,InvoiceListHeader_PT."No.") THEN
+            EXIT;
+
+        InvoiceListHeader_PT.VALIDATE(Canceled,TRUE);
+        InvoiceListHeader_PT.MODIFY;
+
+        InvoiceListLine_LT.RESET;
+        InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+        IF InvoiceListLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            IF InvoiceListLine_LT."OUT INVOIC Created" THEN BEGIN
+              EDIExportHandler_LT.GET(InvoiceListLine_LT."EDI Export Entry No.");
+              EDIExportHandler_LT.TESTFIELD(Status,EDIExportHandler_LT.Status::Create);
+
+              EDIExportHandler_LT.VALIDATE(Status,EDIExportHandler_LT.Status::Canceled);
+              EDIExportHandler_LT.VALIDATE("Cancel User",USERID);
+              EDIExportHandler_LT.MODIFY;
+            END;
+
+            InvoiceListLine_LT."OUT INVOIC Created" := FALSE;
+            InvoiceListLine_LT.Canceled := TRUE;
+            InvoiceListLine_LT.MODIFY;
+          UNTIL InvoiceListLine_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        IF AskConfirm_P THEN
+          IF NOT CONFIRM(Text002_L,FALSE,InvoiceListHeader_PT."No.") THEN
+            EXIT;
+
+        InvoiceListHeader_PT.VALIDATE(Canceled,FALSE);
+        InvoiceListHeader_PT.MODIFY;
+
+        InvoiceListLine_LT.RESET;
+        InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+        IF NOT InvoiceListLine_LT.ISEMPTY THEN
+          InvoiceListLine_LT.MODIFYALL(Canceled,FALSE);
+      END;
+    END;
+
+    PROCEDURE ReleaseInvoiceList@5079206(VAR InvoiceListHeader_PT@5079200 : Record 5407837);
+    VAR
+      Text001_L@5079205 : TextConst 'DEU=Wollen Sie wirklich die Rechnungsliste "%1" stornieren?;ENU=Do You really want to cancel the collective invoice "%1"?';
+      Text002_L@5079207 : TextConst 'DEU=Wollen Sie wirklich den Storno für Rechnungsliste "%1" zurücksetzen?;ENU=Do You really want to reset the cancel for collecting invoice "%1"?';
+    BEGIN
+
+      IF InvoiceListHeader_PT.Status = InvoiceListHeader_PT.Status::Released THEN
+        EXIT;
+
+      InvoiceListHeader_PT.Status := InvoiceListHeader_PT.Status::Released;
+      InvoiceListHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE ReOpenInvoiceList@5079209(VAR InvoiceListHeader_PT@5079200 : Record 5407837);
+    VAR
+      Text001_L@5079205 : TextConst 'DEU=Wollen Sie wirklich die Rechnungsliste "%1" stornieren?;ENU=Do You really want to cancel the collective invoice "%1"?';
+      Text002_L@5079207 : TextConst 'DEU=Wollen Sie wirklich den Storno für Rechnungsliste "%1" zurücksetzen?;ENU=Do You really want to reset the cancel for collecting invoice "%1"?';
+    BEGIN
+
+      IF InvoiceListHeader_PT.Status = InvoiceListHeader_PT.Status::Open THEN
+        EXIT;
+
+      InvoiceListHeader_PT.Status := InvoiceListHeader_PT.Status::Open;
+      InvoiceListHeader_PT.MODIFY;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 08.10.18 übernommen aus BB
+    }
+    END.
+  }
+}
+

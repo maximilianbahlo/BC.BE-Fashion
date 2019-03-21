@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=09.12.18;
     Time=12:00:00;
     Version List=NAVW113.00;
   }
@@ -244,10 +244,11 @@
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Removed;
+                                                   ObsoleteState=Pending;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code] }
+                                                              ENU=Product Group Code];
+                                                   Description=beterna CLI 09.12.2018 }
     { 5902;   ;Service Item No.    ;Code20        ;TableRelation="Service Item".No.;
                                                    CaptionML=[DEU=Serviceartikelnr.;
                                                               ENU=Service Item No.] }
@@ -509,6 +510,9 @@
     END;
 
     BEGIN
+    {
+      beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
+    }
     END.
   }
 }

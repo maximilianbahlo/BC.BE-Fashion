@@ -1,0 +1,50 @@
+﻿OBJECT Codeunit 5053554 Try Process Sales Data XML
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.05.18;
+    Time=10:06:04;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@5079201 : TextConst 'DEU=Unbekannter Startparameter %1.;ENU=Unknown Run Mode %1.';
+          BEGIN
+            SalesDataXML_GC.ProcessSalesDataXML(CashRegisterSetup_GT,DataTransferXML_Trans_GT);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DataTransferXML_Trans_GT@5079200 : TEMPORARY Record 5053550;
+      CashRegisterSetup_GT@5079202 : Record 5053250;
+      SalesDataXML_GC@5079204 : Codeunit 5053550;
+
+    PROCEDURE RunMode_Process_SalesDataXML@5079248(CashRegisterSetup_PT@5079201 : Record 5053250;DataTransferXML_Trans_PT@5079200 : Record 5053550);
+    BEGIN
+      ResetGlobalTables();
+      SetGlobalTables(CashRegisterSetup_PT,DataTransferXML_Trans_PT);
+    END;
+
+    LOCAL PROCEDURE ResetGlobalTables@5079200();
+    BEGIN
+      CashRegisterSetup_GT.RESET;
+      DataTransferXML_Trans_GT.RESET;
+    END;
+
+    LOCAL PROCEDURE SetGlobalTables@5079201(CashRegisterSetup_PT@5079200 : Record 5053250;DataTransferXML_Trans_PT@5079201 : Record 5053550);
+    BEGIN
+      CashRegisterSetup_GT := CashRegisterSetup_PT;
+      DataTransferXML_Trans_GT := DataTransferXML_Trans_PT;
+    END;
+
+    BEGIN
+    {
+      TC100255
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,252 @@
+﻿OBJECT Page 5232552 Package List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,FK,SAL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Paketübersicht;
+               ENU=Package List];
+    SourceTable=Table5079415;
+    PageType=List;
+    CardPageID=Package;
+    ActionList=ACTIONS
+    {
+      { 5079221 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079226 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeile;
+                                 ENU=Line] }
+      { 5079227 ;2   ;Action    ;
+                      Name=ExtDocs;
+                      CaptionML=[DEU=&Externe Dokumente;
+                                 ENU=&External Documents];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                                 RecordRef_LRR@5079201 : RecordRef;
+                               BEGIN
+                                 // Fashion FDOC ...
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                                 // ...Fashion FDOC
+                               END;
+                                }
+      { 5079222 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 5079231 ;2   ;Action    ;
+                      CaptionML=[DEU=Versandlabel erstellen;
+                                 ENU=Create Shipping Label];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintCover;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //Versandaukfleber (UPS etc.)
+                                 PrintShippingAgentLabel(Rec,TRUE);
+                               END;
+                                }
+      { 5079225 ;2   ;Action    ;
+                      CaptionML=[DEU=Versandlabel erneut drucken (Web Service);
+                                 ENU=Create Shipping Label];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BarCode;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalMgt_LC@63000 : Codeunit 5232715;
+                               BEGIN
+                                 SalMgt_LC.GetLabel_Package(Rec,TRUE); // ... BEDAV BSF 31.03.16 ...
+                               END;
+                                }
+      { 5079228 ;2   ;Action    ;
+                      CaptionML=[DEU=Versandlabel erneut drucken (Ext. Dokumente);
+                                 ENU=Create Shipping Label];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BarCode;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalMgt_LC@63000 : Codeunit 5232715;
+                               BEGIN
+                                 //SalMgt_LC.GetLabel_Package(Rec,TRUE); // ... BEDAV BSF 31.03.16 ...
+                                 SalMgt_LC.GetLabelFromExternalDocuments_Package(Rec);
+                               END;
+                                }
+      { 5079223 ;2   ;Action    ;
+                      CaptionML=[DEU=Versandlabel stornieren;
+                                 ENU=Cancel Shipping Label];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CancelFALedgerEntries;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalMgt_LC@63000 : Codeunit 5232715;
+                               BEGIN
+                                 SalMgt_LC.DeleteShipment_Package(Rec); // ... BEDAV BSF 31.03.16 ...
+                               END;
+                                }
+      { 5079224 ;2   ;Action    ;
+                      CaptionML=[DEU=Tracking Status aktualisieren;
+                                 ENU=Update Tracking Status];
+                      Image=ItemTracking;
+                      OnAction=VAR
+                                 ShipAgLabelMgt_LC@5079200 : Codeunit 5232715;
+                               BEGIN
+                                 ShipAgLabelMgt_LC.TrackParcel_Package(Rec); // ... beterna bsf 24.10.2018 ...
+                               END;
+                                }
+      { 5079232 ;2   ;Action    ;
+                      CaptionML=[DEU=Tracking Status anzeigen;
+                                 ENU=Show Tracking Status];
+                      RunObject=Page 5407843;
+                      RunPageView=SORTING(Tracking-ID,Source No.,Shipping Agent Code,Source Document);
+                      RunPageLink=Tracking-ID=FIELD(Tracking ID),
+                                  Source Document=CONST(Package),
+                                  Source No.=FIELD(No.);
+                      Image=ItemTracking }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1119402001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1119402009;2;Field  ;
+                SourceExpr="Shipment No." }
+
+    { 1119402011;2;Field  ;
+                SourceExpr=Status }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Shipping Unit" }
+
+    { 1119402013;2;Field  ;
+                SourceExpr=Weight }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Volume }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Manual Package";
+                Editable=false }
+
+    { 1119402017;2;Field  ;
+                SourceExpr="Tracking ID" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Package was weighted";
+                Editable=false }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Label Printed";
+                Editable=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Label Printed at Date";
+                Importance=Additional;
+                Visible=false;
+                Editable=false }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Label Printed from User";
+                Importance=Additional;
+                Visible=false;
+                Editable=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Ship. Consolidation No.";
+                Editable=false }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Ship-to Name" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Ship-to Name 2";
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Ship-to Address" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Ship-to Address 2";
+                Visible=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Ship-to Contact";
+                Visible=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Ship-to City" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Ship-to Post Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Ship-to County";
+                Visible=false }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Ship-to Country/Region Code" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Shipping Agent Code";
+                Editable=false }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Shipping Agent Name" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Shipping Agent Service Code";
+                Editable=false }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Shipping Agent Service Descr." }
+
+    { 5079230;2;Field     ;
+                SourceExpr="1 Step Multip. Colour assigned" }
+
+    { 5079229;2;Field     ;
+                SourceExpr="1 Step Multip. Colour Picture";
+                RowSpan=1;
+                ColumnSpan=1 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BSF 31.03.16 - Versandlabel erstellen / löschen
+    }
+    END.
+  }
+}
+

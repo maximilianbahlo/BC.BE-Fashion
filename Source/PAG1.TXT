@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,NAVDE13.00;
+    Version List=NAVW113.00,NAVDACH13.00,NAVDE13.00,FN7.04;
   }
   PROPERTIES
   {
@@ -358,6 +358,9 @@
                            ENU=Specifies the company registration number for submitting VAT-VIES tax reports electronically.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Participant No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Start Sign No Series Doc. No." }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Bild fest, das für den Mandanten eingerichtet wurde (z. B. ein Unternehmenslogo).;
@@ -876,6 +879,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

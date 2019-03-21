@@ -1,0 +1,81 @@
+﻿OBJECT Codeunit 5407701 EDI Process Batch Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            INPRICATHeader_LT@72307 : Record 5079450;
+            INORDRSPHeader_LT@72308 : Record 5079469;
+            INDESADVHeader_LT@72309 : Record 5079481;
+            ININVOICHeader_LT@72310 : Record 5079475;
+            INORDERSHeader_LT@5079200 : Record 5079456;
+            EDISetup_LT@72301 : Record 5079440;
+            EDIMgt_LC@72300 : Codeunit 5079459;
+            Text001_L@72302 : TextConst 'DEU=Nachrichtentyp nicht erlaubt.;ENU=Message Type not allowed.';
+            INPRICATMgt_LC@72303 : Codeunit 5079464;
+            INORDRSPMgt_LC@72304 : Codeunit 5079466;
+            INDESADVMgt_LC@72305 : Codeunit 5079467;
+            ININVOICMgt_LC@72306 : Codeunit 5079468;
+            INORDERSMgt_LC@5079201 : Codeunit 5079458;
+          BEGIN
+            EDISetup_LT.GET;
+
+            CASE SourceType_G OF
+              EDISetup_LT."PRICAT Message Name":
+                BEGIN
+                  INPRICATMgt_LC.SetHideDialog(HideDialog_G);
+                  INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT,TRUE,FromImport_G);
+                END;
+              EDISetup_LT."ORDRSP Message name":
+                BEGIN
+                  INORDRSPMgt_LC.SetHideDialog(HideDialog_G);
+                  INORDRSPMgt_LC.BatchProcessInORDRSP(INORDRSPHeader_LT,FromImport_G);
+                END;
+              EDISetup_LT."DESADV Message name":
+                BEGIN
+                  INDESADVMgt_LC.SetHideDialog(HideDialog_G);
+                  INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT,FromImport_G);
+                END;
+              EDISetup_LT."INVOIC Message name":
+                BEGIN
+                  ININVOICHeader_LT.SETRANGE("Document created",FALSE);
+                  ININVOICMgt_LC.SetHideDialog(HideDialog_G);
+                  ININVOICMgt_LC.BatchProcessInINVOIC(ININVOICHeader_LT,FromImport_G);
+                END;
+              EDISetup_LT."ORDERS Message name":
+                BEGIN
+                  INORDERSMgt_LC.SetHideDialog(HideDialog_G);
+                  INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT,FromImport_G);
+                END;
+            ELSE
+              BEGIN
+                ERROR(STRSUBSTNO(Text001_L,SourceType_G));
+              END;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SourceType_G@72300 : Text[6];
+      FromImport_G@72301 : Boolean;
+      HideDialog_G@72302 : Boolean;
+
+    PROCEDURE SetSourceType@71511(SourceType_P@71500 : Text[6];FromImport_P@72300 : Boolean;HideDialog_P@72301 : Boolean);
+    BEGIN
+      SourceType_G := SourceType_P;
+      FromImport_G := FromImport_P;
+      HideDialog_G := HideDialog_P;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

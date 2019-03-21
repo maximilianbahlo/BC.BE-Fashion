@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.03,WHS,MDE;
   }
   PROPERTIES
   {
@@ -173,6 +173,27 @@
                 SourceExpr="Sorting Method";
                 Visible=FALSE }
 
+    { 5232650;2;Field     ;
+                SourceExpr="Process Type" }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Created Date";
+                Visible=False }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Created Time";
+                Visible=False }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Created by user";
+                Visible=False }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Transport Medium" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Transport Medium Description" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -219,6 +240,10 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+      Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
+    }
     END.
   }
 }

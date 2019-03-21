@@ -1,0 +1,38 @@
+﻿OBJECT Table 5079358 Fashion Dimension 2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Dimension 2;
+               ENU=Fashion Dimension 2];
+    LookupPageID=Page5079378;
+    DrillDownPageID=Page5079378;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=USC 11.06.14 Text30 =>Text50 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

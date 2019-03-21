@@ -1,0 +1,43 @@
+﻿OBJECT Page 5053478 POS Campaign EAN Request
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5053384;
+    PageType=StandardDialog;
+    OnOpenPage=BEGIN
+                 DELETEALL();
+                 PK := 1;
+                 INSERT;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                Name=C;
+                ContainerType=ContentArea }
+
+    { 1117300005;1;Group  ;
+                GroupType=Group }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=EAN }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=ColorFilter }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

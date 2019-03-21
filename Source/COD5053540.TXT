@@ -1,0 +1,347 @@
+﻿OBJECT Codeunit 5053540 WCF Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.06.18;
+    Time=15:07:22;
+    Version List=BE.POS 10.00 SIL,WCF;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@65600 : TextConst 'DEU=Es ist ein Kommunikationsfehler aufgetreten. Bitte kontaktieren Sie den BE-POS Support.;ENU=A communication error occured. Please contact BE-POS support.;DES=Es ist ein Kommunikationsfehler aufgetreten. Bitte kontaktieren Sie den BE-POS Support.;DEA=Es ist ein Kommunikationsfehler aufgetreten. Bitte kontaktieren Sie den BE-POS Support.';
+      Text002_G@65601 : TextConst 'DEU=Fehlerhafter Statuscode %1;ENU=Incorrect status code %1;DES=Fehlerhafter Statuscode %1;DEA=Fehlerhafter Statuscode %1';
+      Text003_G@65602 : TextConst 'DEU=Die Anfrage konnte nicht komplett durchgeführt werden. %1;ENU=The request was not complete. %1;DES=Die Anfrage konnte nicht komplett durchgeführt werden. %1;DEA=Die Anfrage konnte nicht komplett durchgeführt werden. %1';
+      Text004_G@65603 : TextConst 'DEU=Es ist ein Kommunikationsfehler aufgetreten. Prüfen Sie, ob der BE-POS Windows Dienst gestartet wurde oder kontaktieren Sie den BE-POS Support.;ENU=A communication error occured. Please check, if the BE-POS windows service is runnig or contact BE-POS support.;DES=Es ist ein Kommunikationsfehler aufgetreten. Prüfen Sie, ob der BE-POS Windows Dienst gestartet wurde oder kontaktieren Sie den BE-POS Support.;DEA=Es ist ein Kommunikationsfehler aufgetreten. Prüfen Sie, ob der BE-POS Windows Dienst gestartet wurde oder kontaktieren Sie den BE-POS Support.';
+      Text005_G@65604 : TextConst 'DEU=Es wurden keine Druckereinstellungen übergeben.;ENU=Missing printer settings.;DES=Es wurden keine Druckereinstellungen übergeben.;DEA=Es wurden keine Druckereinstellungen übergeben.';
+      Text006_G@65605 : TextConst 'DEU=Es wurden keine COM, LPT oder USB Druckereinstellungen gefunden.;ENU=Could not find any COM, LPT or USB printer settings.;DES=Es wurden keine COM, LPT oder USB Druckereinstellungen gefunden.;DEA=Es wurden keine COM, LPT oder USB Druckereinstellungen gefunden.';
+      Text007_G@65606 : TextConst 'DEU=Die folgenden Druckdaten konnten nicht verarbeitet werden: %1;ENU=The following print data could not be processed: %1;DES=Die folgenden Druckdaten konnten nicht verarbeitet werden: %1;DEA=Die folgenden Druckdaten konnten nicht verarbeitet werden: %1';
+      Utility_GC@50000 : Codeunit 5053330;
+      Url_G@65607 : Text;
+      Data_G@65608 : Text;
+      Result_G@65609 : Text;
+      Text008_G@65610 : TextConst 'DEU=Es ist ein Fehler beim Absenden der Anfrage aufgetreten:%1%2;ENU=An error occured while sending the request:%1%2;DES=Es ist ein Fehler beim Absenden der Anfrage aufgetreten:%1%2;DEA=Es ist ein Fehler beim Absenden der Anfrage aufgetreten:%1%2';
+      Text009_G@65611 : TextConst 'DEU=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.;ENU=Expected a temporary record for the internal processing of json data.;DES=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.;DEA=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.';
+      Text010_G@65612 : TextConst 'DEU=Die ZVT-Einstellungen sind ungültig.;ENU=Invalid ZVT settings.;DES=Die ZVT-Einstellungen sind ungültig.;DEA=Die ZVT-Einstellungen sind ungültig.';
+      Text011_G@65613 : TextConst 'DEU=Unbekannter ZVT-Terminaltyp ''%1''.;ENU=Unknown ZVT terminal type ''%1''.;DES=Unbekannter ZVT-Terminaltyp ''%1''.;DEA=Unbekannter ZVT-Terminaltyp ''%1''.';
+      Text012_G@65614 : TextConst 'DEU=Unbekannte ZVT-Zahlart ''%1''.;ENU=Unknown ZVT payment type ''%1''.;DES=Unbekannte ZVT-Zahlart ''%1''.;DEA=Unbekannte ZVT-Zahlart ''%1''.';
+      Text013_G@65615 : TextConst 'DEU=Unbekannter ZVT-Transaktionstyp.;ENU=Unknown ZVT transaction type.;DES=Unbekannter ZVT-Transaktionstyp.;DEA=Unbekannter ZVT-Transaktionstyp.';
+      Text014_G@65616 : TextConst 'DEU=ZVT-Fehler: %1;ENU=ZVT error: %1;DES=ZVT-Fehler: %1;DEA=ZVT-Fehler: %1';
+      Text015_G@50001 : TextConst 'DEU=Das Schreiben in die Datei ist nicht möglich. Die Daten sind ungültig.;ENU=Can not write to file. The data is invalid.;DES=Das Schreiben in die Datei ist nicht möglich. Die Daten sind ungültig.;DEA=Das Schreiben in die Datei ist nicht möglich. Die Daten sind ungültig.';
+
+    PROCEDURE GetDefaultBaseAddress@65605() : Text;
+    BEGIN
+      EXIT('https://localhost:55863/BEPOS/'); // TC100091 // TC100273
+    END;
+
+    PROCEDURE GetBaseAddress@50010() : Text;
+    VAR
+      POSSetup_LT@50000 : Record 5053260;
+    BEGIN
+      POSSetup_LT.GET();
+      IF POSSetup_LT."WCF Base Address" <> '' THEN BEGIN
+        IF COPYSTR(POSSetup_LT."WCF Base Address", STRLEN(POSSetup_LT."WCF Base Address"), 1) <> '/' THEN
+          EXIT(POSSetup_LT."WCF Base Address" + '/');
+      END;
+
+      EXIT(POSSetup_LT."WCF Base Address");
+    END;
+
+    PROCEDURE GetDefaultResultValues@65601(Json_P@65600 : Text;VAR Status_P@65601 : Text;VAR Code_P@65605 : Text;VAR Message_P@65602 : Text) : Boolean;
+    VAR
+      JsonDataTemp_LT@65603 : TEMPORARY Record 5053538;
+      Result_L@65604 : ARRAY [50] OF Text;
+    BEGIN
+      CLEAR(Status_P);
+      CLEAR(Code_P);
+      CLEAR(Message_P);
+
+      IF NOT JsonDataTemp_LT.Parse(Json_P, Message_P) THEN BEGIN
+        Status_P := GetWcfStatusError();
+        EXIT(FALSE);
+      END;
+
+      ProcessDefaultResult(JsonDataTemp_LT, 0, Result_L);
+      Status_P := Result_L[1];
+      Code_P := Result_L[2];
+      IF Code_P <> '' THEN BEGIN
+        Message_P := GetErrorMessage(Code_P, Result_L[3]);
+      END ELSE BEGIN
+        Message_P := Result_L[3];
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetErrorMessage@65603(Code_P@65600 : Text;Message_P@65601 : Text) CompleteMessage_R : Text;
+    VAR
+      NewLine_L@65602 : Text[2];
+    BEGIN
+      NewLine_L[1] := 13;
+      NewLine_L[2] := 10;
+
+      CASE Code_P OF
+        'WcfStatusError':
+          CompleteMessage_R := STRSUBSTNO(Text002_G, Message_P);
+        'WcfIncompleteRequest':
+          CompleteMessage_R := STRSUBSTNO(Text003_G, Message_P);
+        'WcfCommunicationError':
+          CompleteMessage_R := Text004_G;
+        'WcfSendError':
+          CompleteMessage_R := STRSUBSTNO(Text008_G, NewLine_L, Message_P);
+        'EpsonPrinterMissingSettings':
+          CompleteMessage_R := Text005_G;
+        'EpsonPrinterMissingConnection':
+          CompleteMessage_R := Text006_G;
+        'EpsonPrinterCouldNotProcessData':
+          CompleteMessage_R := STRSUBSTNO(Text007_G, Message_P);
+        'ZvtInvalidSettings':
+          CompleteMessage_R := Text010_G;
+        'ZvtUnknownTerminalType':
+          CompleteMessage_R := STRSUBSTNO(Text011_G, Message_P);
+        'ZvtUnknownPaymentType':
+          CompleteMessage_R := STRSUBSTNO(Text012_G, Message_P);
+        'ZvtUnknownTransactionType':
+          CompleteMessage_R := Text013_G;
+        'ZvtError':
+          CompleteMessage_R := STRSUBSTNO(Text014_G, Message_P);
+        'FileInvalidData':
+          CompleteMessage_R := Text015_G;
+        ELSE
+          CompleteMessage_R := Text001_G;
+      END;
+    END;
+
+    PROCEDURE GetJsonLicense@65606() Json_R : Text;
+    BEGIN
+      // TODO
+      // IF TableInstanceManagement.GetLicenseLine(LicenseLines_LT) THEN
+      //   EXIT({"location": "101", "pos": "3", "company": "CRONUS AG", "key": "XYZ"});
+    END;
+
+    PROCEDURE GetJsonAppendLinesToFile@50001(Filepath_P@50000 : Text;LineData_P@50002 : Text) : Text;
+    BEGIN
+      EXIT(STRSUBSTNO('{"data":{"path":%1,"action":"append","lines":[%2]}}', ToJsonString(Filepath_P), LineData_P));
+    END;
+
+    PROCEDURE GetJsonAppendLinesToFile2@50007(Filepath_P@50000 : Text;LineData_P@50002 : Text;Codepage_P@50001 : Integer) : Text;
+    BEGIN
+      EXIT(STRSUBSTNO('{"data":{"path":%1,"action":"append","codepage":%2,"lines":[%3]}}', ToJsonString(Filepath_P), Codepage_P, LineData_P));
+    END;
+
+    PROCEDURE GetJsonAppendLinesToFile3@50008(Filepath_P@50000 : Text;LineData_P@50002 : Text;EncodingName_P@50001 : Text) : Text;
+    BEGIN
+      EXIT(STRSUBSTNO('{"data":{"path":%1,"action":"append","encodingName":"%2","lines":[%3]}}', ToJsonString(Filepath_P), EncodingName_P, LineData_P));
+    END;
+
+    PROCEDURE GetWcfStatusOk@65613() : Text;
+    BEGIN
+      EXIT('ok');
+    END;
+
+    PROCEDURE GetWcfStatusWarning@65614() : Text;
+    BEGIN
+      EXIT('warning');
+    END;
+
+    PROCEDURE GetWcfStatusError@65615() : Text;
+    BEGIN
+      EXIT('error');
+    END;
+
+    PROCEDURE GetUriAvailable@50012() : Text;
+    BEGIN
+      EXIT('General/Available'); // TC100091
+    END;
+
+    PROCEDURE GetUriHostname@50011() : Text;
+    BEGIN
+      EXIT('General/GetHostname'); // TC100091
+    END;
+
+    PROCEDURE GetUriPrint@50002() : Text;
+    BEGIN
+      EXIT('EpsonPrinter/Print'); // TC100091
+    END;
+
+    PROCEDURE GetUriFile@50003() : Text;
+    BEGIN
+      EXIT('File/Write'); // TC100091
+    END;
+
+    PROCEDURE GetUriZvtLogin@50004() : Text;
+    BEGIN
+      EXIT('ZVT/Login'); // TC100091
+    END;
+
+    PROCEDURE GetUriZvtLogout@50005() : Text;
+    BEGIN
+      EXIT('ZVT/Logout'); // TC100091
+    END;
+
+    PROCEDURE GetUriZvtTransaction@50006() : Text;
+    BEGIN
+      EXIT('ZVT/Transaction'); // TC100091
+    END;
+
+    PROCEDURE GetUriDisplayMonitorOpen@50013() : Text;
+    BEGIN
+      EXIT('DisplayMonitor/Open'); // TC100128
+    END;
+
+    PROCEDURE GetUriDisplayMonitorUpdate@50016() : Text;
+    BEGIN
+      EXIT('DisplayMonitor/Update'); // TC100128
+    END;
+
+    PROCEDURE GetUriDisplayMonitorClose@50017() : Text;
+    BEGIN
+      EXIT('DisplayMonitor/Close'); // TC100128
+    END;
+
+    PROCEDURE ToJsonBool@65611(Bool_P@65600 : Boolean) : Text;
+    BEGIN
+      IF Bool_P THEN
+        EXIT('true');
+
+      EXIT('false');
+    END;
+
+    PROCEDURE ToJsonString@50000(Text_P@50000 : Text) : Text;
+    BEGIN
+      Utility_GC.StrReplaceAll(Text_P, '\', '\\');
+      Utility_GC.StrReplaceAll(Text_P, '"', '\"');
+      EXIT(STRSUBSTNO('"%1"', Text_P));
+    END;
+
+    PROCEDURE FindFirst@65617(VAR JsonDataTemp_PT@65600 : Record 5053538;ParentSerNo_P@65601 : Integer;Key_P@65602 : Text;VAR Value_P@65603 : Text;CaseSensitive_P@65605 : Boolean) : Boolean;
+    VAR
+      CurrentSerNo_L@65604 : Integer;
+    BEGIN
+      IF NOT JsonDataTemp_PT.ISTEMPORARY THEN
+        ERROR(Text009_G);
+
+      IF NOT CaseSensitive_P THEN
+        Key_P := LOWERCASE(Key_P);
+
+      JsonDataTemp_PT.RESET();
+      JsonDataTemp_PT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+      IF JsonDataTemp_PT.FINDSET() THEN BEGIN
+        REPEAT
+          CASE JsonDataTemp_PT.Type OF
+            JsonDataTemp_PT.Type::"Array",
+            JsonDataTemp_PT.Type::Object:
+            BEGIN
+              CurrentSerNo_L := JsonDataTemp_PT."Ser. No.";
+              IF FindFirst(JsonDataTemp_PT, CurrentSerNo_L, Key_P, Value_P, CaseSensitive_P) THEN
+                EXIT(TRUE);
+
+              JsonDataTemp_PT.GET(CurrentSerNo_L);
+              JsonDataTemp_PT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+            END;
+            ELSE
+              IF CaseSensitive_P THEN BEGIN
+                IF JsonDataTemp_PT.GetKey() = Key_P THEN BEGIN
+                  Value_P := JsonDataTemp_PT.GetValue();
+                  EXIT(TRUE);
+                END;
+              END ELSE BEGIN
+                IF LOWERCASE(JsonDataTemp_PT.GetKey()) = Key_P THEN BEGIN
+                  Value_P := JsonDataTemp_PT.GetValue();
+                  EXIT(TRUE);
+                END;
+              END;
+          END;
+        UNTIL JsonDataTemp_PT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE FindFirst2@50009(Json_P@65600 : Text;Key_P@65602 : Text;VAR Value_P@65603 : Text;CaseSensitive_P@65605 : Boolean) : Boolean;
+    VAR
+      JsonDataTemp_LT@50000 : TEMPORARY Record 5053538;
+      ErrorMessage_L@50001 : Text;
+    BEGIN
+      IF NOT JsonDataTemp_LT.Parse(Json_P, ErrorMessage_L) THEN
+        EXIT(FALSE);
+
+      EXIT(FindFirst(JsonDataTemp_LT, 0, Key_P, Value_P, CaseSensitive_P));
+    END;
+
+    PROCEDURE ShowDefaultResultValues@65604(Json_P@65600 : Text);
+    VAR
+      Status_L@65601 : Text;
+      Code_L@65603 : Text;
+      Message_L@65602 : Text;
+    BEGIN
+      GetDefaultResultValues(Json_P, Status_L, Code_L, Message_L);
+      IF (Status_L <> GetWcfStatusOk()) AND (Message_L <> '') THEN
+          MESSAGE(Message_L);
+    END;
+
+    LOCAL PROCEDURE ProcessDefaultResult@65600(VAR JsonDataTemp_PT@65600 : TEMPORARY Record 5053538;ParentSerNo_P@65603 : Integer;VAR Result_P@65601 : ARRAY [50] OF Text);
+    VAR
+      CurrentSerNo_L@65602 : Integer;
+    BEGIN
+      IF NOT JsonDataTemp_PT.ISTEMPORARY THEN
+        ERROR(Text009_G);
+
+      JsonDataTemp_PT.RESET();
+      JsonDataTemp_PT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+      IF JsonDataTemp_PT.FINDSET() THEN BEGIN
+        REPEAT
+          CASE JsonDataTemp_PT.Type OF
+            JsonDataTemp_PT.Type::"Array",
+            JsonDataTemp_PT.Type::Object:
+            BEGIN
+              CurrentSerNo_L := JsonDataTemp_PT."Ser. No.";
+              ProcessDefaultResult(JsonDataTemp_PT, CurrentSerNo_L, Result_P);
+              JsonDataTemp_PT.GET(CurrentSerNo_L);
+              JsonDataTemp_PT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+            END;
+            ELSE
+              CASE LOWERCASE(JsonDataTemp_PT.Key) OF
+                'status':
+                  IF Result_P[1] = '' THEN
+                    Result_P[1] := JsonDataTemp_PT.Value;
+                'code':
+                  IF Result_P[2] = '' THEN
+                    Result_P[2] := JsonDataTemp_PT.Value;
+                'message':
+                  IF Result_P[3] = '' THEN
+                    Result_P[3] := JsonDataTemp_PT.Value;
+              END;
+          END;
+        UNTIL JsonDataTemp_PT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE CleanUpWcfCommandQueue@65612(Location_P@65600 : Code[10];POS_P@65601 : Code[10]);
+    VAR
+      WcfCommandQueue_LT@65602 : Record 5053539;
+    BEGIN
+      WcfCommandQueue_LT.SETRANGE(Location, Location_P);
+      WcfCommandQueue_LT.SETRANGE(POS, POS_P);
+      WcfCommandQueue_LT.DELETEALL();
+      COMMIT; // BGF00011
+    END;
+
+    BEGIN
+    {
+
+      TC100079
+      TC100088
+      TC100091
+      TC100128
+      BGF00011
+      TC100273
+    }
+    END.
+  }
+}
+

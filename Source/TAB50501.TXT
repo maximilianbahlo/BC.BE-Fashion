@@ -1,0 +1,78 @@
+﻿OBJECT Table 50501 Permission Set Recording
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.13;
+    Time=15:54:57;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PerSetWorkingUser_LT@1117300000 : Record 50502;
+               PerSetUserSPID_LT@1117300001 : Record 50503;
+               PerSetRecStatement_LT@1117300002 : Record 50505;
+               PerSetRecObject_LT@1117300003 : Record 50506;
+               PerSetRecObjectAction_LT@1117300004 : Record 50507;
+               PerSetRecObjectNotfound_LT@1117300005 : Record 50509;
+               Dia_L@1117300006 : Dialog;
+             BEGIN
+               Dia_L.OPEN(Text001);
+               Dia_L.UPDATE(1,PerSetWorkingUser_LT.TABLECAPTION);
+               PerSetWorkingUser_LT.SETRANGE("Recording No.","Recording No.");
+               PerSetWorkingUser_LT.DELETEALL;
+               Dia_L.UPDATE(1,PerSetUserSPID_LT.TABLECAPTION);
+               PerSetUserSPID_LT.SETRANGE("Recording No.","Recording No.");
+               PerSetUserSPID_LT.DELETEALL;
+               Dia_L.UPDATE(1,PerSetRecStatement_LT.TABLECAPTION);
+               PerSetRecStatement_LT.SETRANGE("Recording No.","Recording No.");
+               PerSetRecStatement_LT.DELETEALL;
+               Dia_L.UPDATE(1,PerSetRecObject_LT.TABLECAPTION);
+               PerSetRecObject_LT.SETRANGE("Recording No.","Recording No.");
+               PerSetRecObject_LT.DELETEALL;
+               Dia_L.UPDATE(1,PerSetRecObjectAction_LT.TABLECAPTION);
+               PerSetRecObjectAction_LT.SETRANGE("Recording No.","Recording No.");
+               PerSetRecObjectAction_LT.DELETEALL;
+               Dia_L.UPDATE(1,PerSetRecObjectNotfound_LT.TABLECAPTION);
+               PerSetRecObjectNotfound_LT.SETRANGE("Recording No.","Recording No.");
+               PerSetRecObjectNotfound_LT.DELETEALL;
+               Dia_L.CLOSE;
+             END;
+
+    LookupPageID=Page50500;
+    DrillDownPageID=Page50500;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Recording No.       ;Integer       ;NotBlank=Yes;
+                                                   Editable=No }
+    { 20  ;   ;Recording Date      ;DateTime      ;Editable=No }
+    { 30  ;   ;Description         ;Text50         }
+    { 40  ;   ;Recorded Rows       ;Integer       ;Editable=No }
+    { 100 ;   ;User Count          ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Per. Set working User" WHERE (Recording No.=FIELD(Recording No.)));
+                                                   Editable=No }
+    { 101 ;   ;Used Objects Count  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Per. Set Rec. Object" WHERE (Recording No.=FIELD(Recording No.)));
+                                                   Editable=No }
+    { 102 ;   ;Object Actions Count;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Per. Set Rec. Object Action" WHERE (Recording No.=FIELD(Recording No.)));
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Recording No.                           ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Delete #1############################################';
+
+    BEGIN
+    END.
+  }
+}
+

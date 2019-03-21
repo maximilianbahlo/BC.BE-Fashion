@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN9.02,MDE,WHS;
   }
   PROPERTIES
   {
@@ -71,6 +71,81 @@
     { 12  ;   ;No. Printed         ;Integer       ;CaptionML=[DEU=Anzahl gedruckt;
                                                               ENU=No. Printed];
                                                    Editable=No }
+    { 5232650;;Process Type        ;Option        ;CaptionML=[DEU=Prozesstyp;
+                                                              ENU=Process Type];
+                                                   OptionCaptionML=[DEU=" ,Einlagerung,Nachschub,Umlagerung,Kommissionierung";
+                                                                    ENU=" ,Stacking,Whse. Replenishment,Transfer,Picking"];
+                                                   OptionString=[ ,Stacking,Whse. Replenishment,Transfer,Pick];
+                                                   Description=FN WHS }
+    { 5232654;;Transport Medium    ;Code20        ;TableRelation="Transport Medium".Code;
+                                                   CaptionML=[DEU=Transport Medium;
+                                                              ENU=Transport Medium];
+                                                   Description=FN MDE }
+    { 5232655;;Transport Medium Description;Text30;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Transport Medium".Description WHERE (Code=FIELD(Transport Medium)));
+                                                   CaptionML=[DEU=Transport Medium Beschreibung;
+                                                              ENU=Transport Medium Description];
+                                                   Description=FN MDE;
+                                                   Editable=No }
+    { 5232656;;Whse. Status        ;Option        ;CaptionML=[DEU=Logistik Status;
+                                                              ENU=Whse. Status];
+                                                   OptionCaptionML=[DEU=" ,Freigegeben für Abstapeln";
+                                                                    ENU=" ,Released for De-Stacking"];
+                                                   OptionString=[ ,Released for De-Stacking];
+                                                   Description=FN MDE }
+    { 5232657;;No. of Whse. Activity Requests;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Regist. Whse. Activity Request" WHERE (Activity Type=FIELD(Type),
+                                                                                                             No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Lagerplatzumlagerungsanforderungen;
+                                                              ENU=No. of Whse. Activity Requests];
+                                                   BlankZero=Yes;
+                                                   Description=FN MDE;
+                                                   Editable=No }
+    { 5232658;;Whse. Replenishment No.;Code20     ;CaptionML=[DEU=Logistik Nachschub Nr.;
+                                                              ENU=Whse. Replenishment No.];
+                                                   Description=FN WHS }
+    { 5232659;;Whse. Replenishment from Zone;Code10;
+                                                   TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
+                                                   CaptionML=[DEU=Logistik Nachschub von Zone;
+                                                              ENU=Whse. Replenishment from Zone];
+                                                   Description=FN WHS }
+    { 5232690;;Registering Time    ;Time          ;CaptionML=[DEU=Registriert um;
+                                                              ENU=Registering Time];
+                                                   Description=FN WHS }
+    { 5232691;;Registering by User ;Code50        ;CaptionML=[DEU=Registriert von;
+                                                              ENU=Registering by User];
+                                                   Description=FN WHS, USC 15.07.14 Code20 => Code50 }
+    { 5407519;;Total Quantity Outstanding;Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
+                                                                                                                       No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtmenge Rest;
+                                                              ENU=Total Quantity Outstanding];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5407520;;Total Quantity      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Warehouse Activity Line".Quantity WHERE (Activity Type=FIELD(Type),
+                                                                                                             No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtmenge;
+                                                              ENU=Total Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5407527;;Pick to Bin Code    ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
+                                                   AccessByPermission=TableData 5771=R;
+                                                   CaptionML=[DEU=Kommissionierung an Lagerplatzcode;
+                                                              ENU=Pick to Bin Code];
+                                                   Description=FN WHS }
+    { 5407528;;No. of 2. Step Whse. Shpt. Doc;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (2 Step Multip. Whse. Act. Doc.=FIELD(Whse. Activity No.)));
+                                                   CaptionML=[DEU=Anzahl WA Belege - 2 Stufige Kommissionierung;
+                                                              ENU=No. of 2. Step Whse. Shpt. Doc];
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -115,6 +190,10 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+      Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
+    }
     END.
   }
 }

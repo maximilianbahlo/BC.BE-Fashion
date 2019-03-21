@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.02,IC;
   }
   PROPERTIES
   {
@@ -17,7 +17,11 @@
             ReturnShptLine.SETCURRENTKEY("Pay-to Vendor No.");
             ReturnShptLine.SETRANGE("Pay-to Vendor No.",PurchHeader."Pay-to Vendor No.");
             ReturnShptLine.SETFILTER("Return Qty. Shipped Not Invd.",'<>0');
-            ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
+
+            // Fashion...
+            // statt: ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
+            ReturnShptLine.SETRANGE("Currency Code Normal",PurchHeader."Currency Code");
+            // ...Fashion
 
             GetReturnShptLines.SETTABLEVIEW(ReturnShptLine);
             GetReturnShptLines.LOOKUPMODE := TRUE;
@@ -176,7 +180,17 @@
       END;
     END;
 
+    PROCEDURE GetSinglePurchLine@5079201(VAR PurchLine_PT@5079200 : Record 39);
     BEGIN
+      // Fashion IC
+      CLEAR(PurchLine_PT);
+      IF PurchLine_PT.GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN;
+    END;
+
+    BEGIN
+    {
+      Fashion IC
+    }
     END.
   }
 }

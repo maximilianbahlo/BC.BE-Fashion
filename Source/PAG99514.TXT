@@ -1,0 +1,220 @@
+﻿OBJECT Page 99514 Client Admin
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table99509;
+    DelayedInsert=Yes;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Client,Funktionen;
+                                ENU=New,Process,Report,Client,Functions];
+    OnNewRecord=BEGIN
+                  "Session No." := xRec."Session No." + 1;
+                  "Test Profile No." := xRec."Test Profile No.";
+                  "Duration in minutes" := xRec."Duration in minutes";
+                  "Start Delay (sec)" := xRec."Start Delay (sec)";
+                  "Log Process" := xRec."Log Process";
+                  "Random Profile No." := xRec."Random Profile No.";
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 18      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Client;
+                                 ENU=&Client] }
+      { 1117300001;2 ;Action    ;
+                      CaptionML=[DEU=Show Client;
+                                 ENU=Show Client];
+                      RunObject=Page 99519;
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Category4 }
+      { 19      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Log Entries;
+                                 ENU=Log Entries];
+                      RunObject=Page 99515;
+                      RunPageView=SORTING(Test Id,Session Id,Date,Start Time,End Time);
+                      RunPageLink=Test Id=FIELD(Test Profile No.),
+                                  Session Id=FIELD(Session No.);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Category4 }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Transaction Log Entries;
+                                 ENU=Transaction Log Entries];
+                      RunObject=Page 99526;
+                      RunPageView=SORTING(Test Profile No,Session Id);
+                      RunPageLink=Test Profile No=FIELD(Test Profile No.),
+                                  Session Id=FIELD(Session No.);
+                      Promoted=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Category4 }
+      { 1117300000;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 28      ;1   ;ActionGroup;
+                      Name=F&unctions;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Functions] }
+      { 8       ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=ENU=&Start/Stop Client(s);
+                      Promoted=Yes;
+                      Image=Status;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Start/Stop Clients",TRUE,TRUE);
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=ENU=Start &Client;
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 ActiveSession_LT@5079200 : Record 2000000110;
+                                 StartStopClient@1000 : Report 99501;
+                               BEGIN
+                                 IF NOT Configured THEN
+                                   BEGIN
+                                     VALIDATE(Configured,TRUE);
+                                     CurrPage.UPDATE(TRUE);
+                                   END;
+
+                                 StartStopClient.StartStopClient(Rec);
+                                 // beterna CLI 18.11.18...
+                                 // SessionRec.GET("Session No.");
+                                 // IF SessionRec."My Session" = TRUE THEN
+                                 //  PAGE.RUN(PAGE::"Start Client");
+                                 ActiveSession_LT.RESET;
+                                 ActiveSession_LT.SETRANGE("Server Instance ID",SERVICEINSTANCEID);
+                                 ActiveSession_LT.SETRANGE("Session ID",SESSIONID);
+                                 IF ActiveSession_LT.FINDFIRST THEN
+                                   PAGE.RUN(PAGE::"Start Client");
+                                 // ...beterna CLI 18.11.18
+
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Set Configured On/Off;
+                                 ENU=Set Configured On/Off];
+                      Promoted=Yes;
+                      Image=Action;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Set Client Configured On/Off");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 43      ;2   ;Action    ;
+                      CaptionML=[DEU=Create Client Profiles;
+                                 ENU=Create Client Profiles];
+                      Promoted=Yes;
+                      Image=New;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Create Client Profiles");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+Alt+U;
+                      CaptionML=ENU=Update Page;
+                      Image=Refresh;
+                      OnAction=BEGIN
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 16      ;2   ;Action    ;
+                      CaptionML=[DEU=Update Workdate;
+                                 ENU=Update Workdate];
+                      Image=CalendarChanged;
+                      OnAction=VAR
+                                 Text001@1001 : TextConst 'ENU=Workdate is set to %1.';
+                               BEGIN
+                                 ProcessMgt.SetClientWorkdate;
+                                 MESSAGE(Text001,WORKDATE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Session No." }
+
+    { 45  ;2   ;Field     ;
+                SourceExpr="Session Available";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="User Profile No." }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 23  ;2   ;Field     ;
+                SourceExpr="Duration in minutes" }
+
+    { 25  ;2   ;Field     ;
+                SourceExpr="Start Delay (sec)" }
+
+    { 41  ;2   ;Field     ;
+                SourceExpr="Ending Time";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Random Profile No." }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Test Profile No." }
+
+    { 31  ;2   ;Field     ;
+                SourceExpr="Display Runtime Errors";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                SourceExpr=Configured;
+                OnValidate=BEGIN
+                             ConfiguredOnAfterValidate;
+                           END;
+                            }
+
+    { 9   ;2   ;Field     ;
+                SourceExpr=Started }
+
+  }
+  CODE
+  {
+    VAR
+      ProcessMgt@1000 : Codeunit 99501;
+
+    LOCAL PROCEDURE ConfiguredOnAfterValidate@19045228();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 18.11.18 Session durch Active Session ersetzt
+    }
+    END.
+  }
+}
+

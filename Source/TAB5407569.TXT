@@ -1,0 +1,55 @@
+﻿OBJECT Table 5407569 Webshop Colour
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,BC;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Webshopfarben;
+               ENU=Webshop Colour];
+    LookupPageID=Page5407574;
+    DrillDownPageID=Page5407574;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Table Translation".Text WHERE (Table ID=CONST(5407569),
+                                                                                                      Code=FIELD(Code),
+                                                                                                      Line Type=CONST(Table ID)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=Flow;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+
+    BEGIN
+    {
+      BE.Commerce
+
+      beterna USC 03.07.17 LookupPageID und DrillDownPageID ergänzt (#948)
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,11;
+    Version List=NAVW113.00,OPP12.00,11,FN11.01,SAL,WHS;
   }
   PROPERTIES
   {
@@ -21,6 +21,16 @@
 
     OnModify=BEGIN
                "Last Modified Date Time" := CURRENTDATETIME;
+             END;
+
+    OnDelete=VAR
+               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
+               RecRefToCheck_LTR@5079200 : RecordRef;
+             BEGIN
+               // Fashion BEDAV THK 10.02.16...
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+               // ...Fashion BEDAV THK 10.02.16
              END;
 
     OnRename=BEGIN
@@ -118,6 +128,23 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5079200;;Is COD              ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT "Is COD" THEN
+                                                                  "COD Bank Account" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachnahme;
+                                                              ENU=COD];
+                                                   Description=FN WHS }
+    { 5079201;;COD Bank Account    ;Code20        ;TableRelation="Bank Account".No.;
+                                                   OnValidate=BEGIN
+                                                                IF "COD Bank Account" <> '' THEN
+                                                                  "Is COD" := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachnahme Bank;
+                                                              ENU=COD Bank Account];
+                                                   Description=FN SAL, beterna USC 13.03.2018 Code10 => Code20 }
     { 5157892;;Default Payment Type Code;Code10   ;TableRelation="Payment Type Code" WHERE (Inactive=CONST(No));
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Vorgabe Zahlungsartencode;
@@ -232,6 +259,12 @@
       PMT  01.11.08   OPplus Payment
                       - New Fields added
       -----------------------------------------------------
+
+      Fashion SAL,WHS
+
+      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
+      BEDAV FL 01.04.16 - Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
     }
     END.
   }

@@ -1,0 +1,1602 @@
+﻿OBJECT Codeunit 5407672 General MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,MDE;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      BinTextConstant_G@5079205 : TextConst 'DEU="Stellplatz:  ";ENU="Bin: "';
+      FromBinTextConstant_G@5079204 : TextConst 'DEU="Von Stellplatz:  ";ENU="From Bin: "';
+      ToBinTextConstant_G@5079200 : TextConst 'DEU="An Stellplatz:  ";ENU="To Bin: "';
+      ContainerTextConstant_G@5079203 : TextConst 'DEU="Behälter:  ";ENU="Container: "';
+      FromContainerTextConstant_G@5079206 : TextConst 'DEU="Von Behälter:  ";ENU="From Container: "';
+      ToContainerTextConstant_G@5079207 : TextConst 'DEU="An Behälter:  ";ENU="To Container: "';
+      TransportMediumTextConstant_G@5079202 : TextConst 'DEU="Tran. Medium:  ";ENU="Palette: "';
+      FromTransportMediumTextConstant_G@5079208 : TextConst 'DEU="Von Tran. Medium:  ";ENU="From Palette: "';
+      ToTransportMediumTextConstant_G@5079209 : TextConst 'DEU="An Tran. Medium:  ";ENU=To Palette:';
+      BarcodeTextConstant_G@5079201 : TextConst 'DEU="EAN:  ";ENU="EAN: "';
+      ItemTextConstant_G@5079214 : TextConst 'DEU="Artikel:  ";ENU="Item: "';
+      InputConstant_G@5079210 : TextConst 'DEU="Nächste Eingabe:  ";ENU="Next Input: "';
+      BEWarehouseSetup_GT@5079211 : Record 5232650;
+      RemainQuantityTextConstant_G@5079217 : TextConst 'DEU="Menge Rest / gepackt:  ";ENU="Quantity Remain / picked: "';
+      RemainQuantityTextConstant2_G@5079220 : TextConst 'DEU="Menge Rest / entnommen:  ";ENU="Quantity Remain / taked "';
+      RemainQuantityTextConstant3_G@5079221 : TextConst 'DEU="Menge Rest:  ";ENU=Quantity Remain:';
+      QuantityTextConstant_G@5079212 : TextConst 'DEU="Menge:  ";ENU="Quantity: "';
+      MinQuantityTextConstant_G@5079218 : TextConst 'DEU="Min. Menge:  ";ENU="Min. Quantity: "';
+      MaxQuantityTextConstant_G@5079219 : TextConst 'DEU="Max. Menge:  ";ENU="Max. Quantity: "';
+      ReasonTextConstant_G@5079213 : TextConst 'DEU="Ursachencode:  ";ENU="Reason Code: "';
+      WhsShipTextConstant_G@5079215 : TextConst 'DEU="WA-Nr.:  ";ENU="Whs.Ship.No.: "';
+      PackageTextConstant_G@5079216 : TextConst 'DEU="Paket:  ";ENU="Package:  "';
+
+    PROCEDURE "---Anzeige der Texte in den MDE Masken----"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageUpdQty@5079206(VAR InfoText_P@5079207 : Text;VAR QuantityText_P@5079206 : Text;Quantity_P@5079208 : Decimal);
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := InputConstant_G + ' ' + QuantityTextConstant_G;
+      QuantityText_P := InitQuantityText(2,Quantity_P);
+    END;
+
+    PROCEDURE InitBinText@5079239(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';BinCode_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(BinTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(BinTextConstant_G,1,STRLEN(BinTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(BinTextConstant_G + GetBinDescription(BinCode_P));
+      END;
+    END;
+
+    PROCEDURE InitFromBinText@5079238(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';FromBinCode_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(FromBinTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(FromBinTextConstant_G,1,STRLEN(FromBinTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(FromBinTextConstant_G + GetBinDescription(FromBinCode_P));
+      END;
+    END;
+
+    PROCEDURE InitToBinText@5079237(ShowOption_P@5079202 : 'FieldCaption,InputCaption,FieldAndContent,OnlyFieldContent';ToBinCode_P@5079201 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+      //!!ShowOption::OnlyFieldContent  --> NUR Anzeige des zugehörigen Inhalts der gescannt wurde
+
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(ToBinTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(ToBinTextConstant_G,1,STRLEN(ToBinTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(ToBinTextConstant_G + GetBinDescription(ToBinCode_P));
+        ShowOption_P::OnlyFieldContent: EXIT(GetBinDescription(ToBinCode_P));
+      END;
+    END;
+
+    PROCEDURE InitContainerText@5079236(ShowOption_P@5079200 : 'FieldCaption,InputCaption,FieldAndContent';Container_P@5079201 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(ContainerTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(ContainerTextConstant_G,1,STRLEN(ContainerTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(ContainerTextConstant_G + GetContainerDescription(Container_P));
+      END;
+    END;
+
+    PROCEDURE InitFromContainerText@5079235(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';FromContainer_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(FromContainerTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(FromContainerTextConstant_G,1,STRLEN(FromContainerTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(FromContainerTextConstant_G + GetContainerDescription(FromContainer_P));
+      END;
+    END;
+
+    PROCEDURE InitToContainerText@5079234(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';ToContainer_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(ToContainerTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(ToContainerTextConstant_G,1,STRLEN(ToContainerTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(ToContainerTextConstant_G + GetContainerDescription(ToContainer_P));
+      END;
+    END;
+
+    PROCEDURE InitTransportMediumText@5079233(ShowOption_P@5079200 : 'FieldCaption,InputCaption,FieldAndContent';TransportMedium_P@5079201 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(TransportMediumTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(TransportMediumTextConstant_G,1,STRLEN(TransportMediumTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(TransportMediumTextConstant_G + GetTransportMediumDescription(TransportMedium_P));
+      END;
+    END;
+
+    PROCEDURE InitFromTransportMediumText@5079232(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';FromTransportMedium_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(FromTransportMediumTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(FromTransportMediumTextConstant_G,1,STRLEN(FromTransportMediumTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(FromTransportMediumTextConstant_G + GetTransportMediumDescription(FromTransportMedium_P));
+      END;
+    END;
+
+    PROCEDURE InitToTransportMediumText@5079231(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';ToTransportMedium_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(ToTransportMediumTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(ToTransportMediumTextConstant_G,1,STRLEN(ToTransportMediumTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(ToTransportMediumTextConstant_G + GetTransportMediumDescription(ToTransportMedium_P));
+      END;
+    END;
+
+    PROCEDURE InitBarcodeText@5079230(ShowOption_P@5079202 : 'FieldCaption,InputCaption,FieldAndContent';Barcode_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(BarcodeTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(BarcodeTextConstant_G,1,STRLEN(BarcodeTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(BarcodeTextConstant_G + Barcode_P);
+      END;
+    END;
+
+    PROCEDURE InitRemainQuantityText@5079261(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';RemainQuantity_P@5079200 : Decimal;QuantityPicked_P@5079202 : Decimal) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(RemainQuantityTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(RemainQuantityTextConstant_G,1,STRLEN(RemainQuantityTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(RemainQuantityTextConstant_G + GetQuantityDescription(RemainQuantity_P) + ' / ' + GetQuantityDescription(QuantityPicked_P));
+      END;
+    END;
+
+    PROCEDURE InitRemainQuantityText2@5079266(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';RemainQuantity_P@5079200 : Decimal;QuantityPicked_P@5079202 : Decimal) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(RemainQuantityTextConstant2_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(RemainQuantityTextConstant2_G,1,STRLEN(RemainQuantityTextConstant2_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(RemainQuantityTextConstant2_G + GetQuantityDescription(RemainQuantity_P) + ' / ' + GetQuantityDescription(QuantityPicked_P));
+      END;
+    END;
+
+    PROCEDURE InitRemainQuantityText3@5079267(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';RemainQuantity_P@5079200 : Decimal) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(RemainQuantityTextConstant2_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(RemainQuantityTextConstant2_G,1,STRLEN(RemainQuantityTextConstant2_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(RemainQuantityTextConstant3_G + GetQuantityDescription(RemainQuantity_P));
+      END;
+    END;
+
+    PROCEDURE InitItemText@5079257(ShowOption_P@5079202 : 'FieldCaption,InputCaption,FieldAndContent,OnlyFieldContent';Barcode_P@5079201 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(ItemTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(ItemTextConstant_G,1,STRLEN(ItemTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(ItemTextConstant_G + GetBarcodeDescription(Barcode_P));
+      END;
+    END;
+
+    PROCEDURE InitQuantityText@5079224(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';Quantity_P@5079200 : Decimal) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(QuantityTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(QuantityTextConstant_G,1,STRLEN(QuantityTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(QuantityTextConstant_G + GetQuantityDescription(Quantity_P));
+      END;
+    END;
+
+    PROCEDURE InitMinQuantityText@5079264(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';Quantity_P@5079200 : Decimal) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(MinQuantityTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(MinQuantityTextConstant_G,1,STRLEN(MinQuantityTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(MinQuantityTextConstant_G + GetQuantityDescription(Quantity_P));
+      END;
+    END;
+
+    PROCEDURE InitMaxQuantityText@5079265(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';Quantity_P@5079200 : Decimal) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(MaxQuantityTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(MaxQuantityTextConstant_G,1,STRLEN(MaxQuantityTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(MaxQuantityTextConstant_G + GetQuantityDescription(Quantity_P));
+      END;
+    END;
+
+    PROCEDURE InitReasonText@5079252(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent,OnlyFieldContent';ReasonCode_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+      //!!ShowOption::OnlyFieldContent  --> NUR Anzeige des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(ReasonTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(ReasonTextConstant_G,1,STRLEN(ReasonTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(ReasonTextConstant_G + GetReasonCodeDescription(ReasonCode_P));
+        ShowOption_P::OnlyFieldContent: EXIT(GetReasonCodeDescription(ReasonCode_P));
+      END;
+    END;
+
+    PROCEDURE InitWhsShipText@5079251(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent';WhsShipNo_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(WhsShipTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(WhsShipTextConstant_G,1,STRLEN(WhsShipTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(WhsShipTextConstant_G + WhsShipNo_P);
+      END;
+    END;
+
+    PROCEDURE InitPackageText@5079256(ShowOption_P@5079201 : 'FieldCaption,InputCaption,FieldAndContent,OnlyFieldContent';PackageNo_P@5079200 : Code[20]) : Text;
+    BEGIN
+      //!!ShowOption::FieldCaption:  ∩ --> Anzeige der Fieldcaption für die Page
+      //!!ShowOption::InputCaption:    --> Anzeige der nächsten Eingabe mit "Eingabe: ..."
+      //!!ShowOption::FieldAndContent  --> Anzeige der Fieldcaption und des zugehörigen Inhalts der gescannt wurde
+      //!!ShowOption::OnlyFieldContent  --> NUR Anzeige des zugehörigen Inhalts der gescannt wurde
+
+      CASE ShowOption_P OF
+        ShowOption_P::FieldCaption: EXIT(PackageTextConstant_G);
+        ShowOption_P::InputCaption: EXIT(InputConstant_G + COPYSTR(PackageTextConstant_G,1,STRLEN(PackageTextConstant_G)-3));
+        ShowOption_P::FieldAndContent: EXIT(PackageTextConstant_G + GetPackageNoDescription(PackageNo_P));
+        ShowOption_P::OnlyFieldContent: EXIT(GetPackageNoDescription(PackageNo_P));
+      END;
+    END;
+
+    PROCEDURE UpdateQuantityShowValues@5079203(VAR Input_P@5079206 : Text;VAR QuantityText_P@5079200 : Text;VAR Quantity_P@5079201 : Decimal);
+    VAR
+      GeneralMDE_LC@5079208 : Codeunit 5407672;
+      Barcode_L@5079212 : Code[20];
+      ItemNo_L@5079213 : Code[20];
+      ItemVariant_L@5079214 : Code[10];
+      Colour_L@5079211 : Code[10];
+      SizeRun_L@5079210 : Code[10];
+      Size_L@5079209 : Code[10];
+      SerialNo_L@5079207 : Code[20];
+      InfoText_L@5079215 : Text;
+    BEGIN
+      InitAllTextsShownInMDEPageUpdQty(InfoText_L,QuantityText_P,Quantity_P);
+      QuantityText_P := InitQuantityText(2,Quantity_P);
+    END;
+
+    PROCEDURE SetFieldLengthForShownField@5079211(VAR FieldCaption_P@5079200 : Text);
+    VAR
+      MaxFieldLength_L@5079201 : Integer;
+    BEGIN
+      GetMaxFieldLengthForFieldsWithSameFieldLengthShownInPage(MaxFieldLength_L);
+      WHILE STRLEN(FieldCaption_P) < MaxFieldLength_L DO
+        FieldCaption_P := FieldCaption_P + ' ';
+    END;
+
+    LOCAL PROCEDURE GetMaxFieldLengthForFieldsWithSameFieldLengthShownInPage@5079210(VAR MaxFieldLength_P@5079200 : Integer);
+    VAR
+      ActuallFieldLength_L@5079201 : Integer;
+    BEGIN
+      // Felder wie Stellplatz, Behälter, Transp. Medium sollen die gleiche Länge in der Anzeige haben, desshalb
+      // soll hier die max. Feldlänge ermittelt werden
+
+      // Stellplatz...
+      ActuallFieldLength_L := STRLEN(BinTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // von Stellplatz...
+      ActuallFieldLength_L := STRLEN(FromBinTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // an Stellplatz...
+      ActuallFieldLength_L := STRLEN(ToBinTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // Behälter...
+      ActuallFieldLength_L := STRLEN(ContainerTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // von Behälter...
+      ActuallFieldLength_L := STRLEN(FromContainerTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // an Behälter...
+      ActuallFieldLength_L := STRLEN(ToContainerTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // Transp. Medium...
+      ActuallFieldLength_L := STRLEN(TransportMediumTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // Barcode...
+      ActuallFieldLength_L := STRLEN(BarcodeTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+
+      // Menge...
+      ActuallFieldLength_L := STRLEN(QuantityTextConstant_G);
+      IF MaxFieldLength_P < ActuallFieldLength_L THEN
+        MaxFieldLength_P := ActuallFieldLength_L;
+    END;
+
+    LOCAL PROCEDURE "----FehlerAnzeige Funktionen------"@5079242();
+    BEGIN
+    END;
+
+    PROCEDURE ShowErrorText@5079243(MessageText_P@5079200 : Text);
+    BEGIN
+      // ggf. muss / kann hier eine eigene Maske anstatt der Fkt. Error ergänzt werden...
+      GetBEWarehouseSetup(FALSE);
+      IF BEWarehouseSetup_GT."Show Message or Error in Page" THEN
+        ShowMessageOrErrorInPage(MessageText_P)
+      ELSE
+        MESSAGE(MessageText_P);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
+    END;
+
+    PROCEDURE ShowMessageText@5079244(MessageText_P@5079200 : Text);
+    BEGIN
+      // ggf. muss / kann hier eine eigene Maske anstatt der Fkt. Message ergänzt werden...
+      GetBEWarehouseSetup(FALSE);
+      IF BEWarehouseSetup_GT."Show Message or Error in Page" THEN
+        ShowMessageOrErrorInPage(MessageText_P)
+      ELSE
+        MESSAGE(MessageText_P);
+    END;
+
+    PROCEDURE ConfirmMessageText@5079245(MessageText_P@5079200 : Text;ShowError_P@5079201 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Benutzerabbruch.;ENU=User skip.';
+    BEGIN
+      IF CONFIRM(MessageText_P,TRUE) THEN
+        EXIT(TRUE)
+      ELSE BEGIN
+        IF ShowError_P THEN BEGIN
+          ERROR(Text001_L);
+          EXIT(FALSE);
+        END ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ShowMessageOrErrorInPage@5079214(MessageText_P@5079200 : Text);
+    VAR
+      MessagePage_LP@5079201 : Page 5407673;
+    BEGIN
+      CLEAR(MessagePage_LP);
+      MessagePage_LP.SetMessage(MessageText_P);
+      MessagePage_LP.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE "----Interne Funktionen------"@5079216();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetBEWarehouseSetup@5079213(CheckMDEInputFieldLength_P@5079200 : Boolean);
+    VAR
+      MDEScanFieldExpression_LT@5079201 : Record 5232652;
+      Text001_L@5079202 : TextConst 'DEU="Es gibt Einrichtungen in der Tabelle %1 die keine Feldlänge hinterlegt haben. ";ENU=Entries in Table %1 with zere field lengh existing.';
+    BEGIN
+      // Bei notwendigkeit von weiteren Prüfungen etc, einfach die Fkt. um diese erweitern. Die Fkt. steht auf lokal --> Parameteranpassung nur in dieser Codeunit notwendig
+      BEWarehouseSetup_GT.GET;
+      BEWarehouseSetup_GT.TESTFIELD("MDE Whse. J. Template");
+      BEWarehouseSetup_GT.TESTFIELD("MDE Whse. J. Batch Name");
+      BEWarehouseSetup_GT.TESTFIELD("Fashion Whse. Entry Posting",TRUE);
+      BEWarehouseSetup_GT.TESTFIELD("Unique Bin Code",TRUE);
+      BEWarehouseSetup_GT.TESTFIELD("Phone Client Control Size");
+      BEWarehouseSetup_GT.TESTFIELD("Whse. Repl. Nos.");
+
+
+      IF CheckMDEInputFieldLength_P THEN BEGIN
+        MDEScanFieldExpression_LT.RESET;
+        MDEScanFieldExpression_LT.SETFILTER("Barcode Type",'<>%1&<>%2',0,1);   // Leer und Menge
+        IF MDEScanFieldExpression_LT.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF (MDEScanFieldExpression_LT."Barcode Length" = 0) AND (MDEScanFieldExpression_LT."Altern. Barcode Length Text" = '') THEN
+              ERROR(Text001_L,MDEScanFieldExpression_LT.TABLECAPTION);
+          UNTIL MDEScanFieldExpression_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetBeWarehouseSetupExternal@5079229(VAR BEWarehouseSetup_PT@5079200 : Record 5232650);
+    BEGIN
+      GetBEWarehouseSetup(FALSE);
+      BEWarehouseSetup_PT := BEWarehouseSetup_GT;
+    END;
+
+    PROCEDURE GetBinDescription@5079217(BinCode_P@5079200 : Code[20]) : Text;
+    VAR
+      Bin_LT@5079201 : Record 7354;
+      BinText_L@5079202 : Text;
+      Text001_L@5079203 : TextConst 'DEU=Stellplatz %1 ist mehreren Lagerorten zugeordnet.;ENU=Bin %1 assigned to different locations.';
+    BEGIN
+      IF BinCode_P = '' THEN
+        EXIT('');
+
+      CLEAR(BinText_L);
+
+      Bin_LT.RESET;
+      Bin_LT.SETCURRENTKEY(Code);
+      Bin_LT.SETRANGE(Code,BinCode_P);
+      IF NOT (Bin_LT.FIND('-') AND (Bin_LT.NEXT = 0)) THEN
+        ERROR(STRSUBSTNO(Text001_L,BinCode_P));
+
+      //!!BinText_L := Bin_LT."Location Code" + ' ' + Bin_LT."Zone Code" + ' ';  --> akt. kein Platz, um Lagerort und Zone anzuzeigen
+
+      IF Bin_LT.Description <> '' THEN
+        BinText_L += Bin_LT.Description
+      ELSE
+        BinText_L += Bin_LT.Code;
+
+      EXIT(BinText_L);
+    END;
+
+    LOCAL PROCEDURE GetContainerDescription@5079221(Container_P@5079200 : Code[20]) : Text;
+    BEGIN
+      IF Container_P = '' THEN
+        EXIT('');
+
+      // aktuell gibt es noch keine Behälter Tabelle, deshalb ist hier der Exit auf den Code --> Später ggf. die Beschreibung ausgeben...
+
+      EXIT(Container_P);
+    END;
+
+    LOCAL PROCEDURE GetTransportMediumDescription@5079223(TransportMedium_P@5079200 : Code[20]) : Text;
+    VAR
+      TransportMedium_LT@5079202 : Record 5407672;
+      TransportMediumText_L@5079201 : Text;
+    BEGIN
+      IF TransportMedium_P = '' THEN
+        EXIT('');
+
+      CLEAR(TransportMediumText_L);
+
+      TransportMedium_LT.GET(TransportMedium_P);
+      //!!TransportMediumText_L := TransportMedium_LT.Code + ' - ' + TransportMedium_LT.Description;
+      IF TransportMedium_LT.Description = '' THEN
+        TransportMediumText_L := TransportMedium_LT.Code
+      ELSE
+        TransportMediumText_L := TransportMedium_LT.Description;
+
+
+      EXIT(TransportMediumText_L);
+    END;
+
+    LOCAL PROCEDURE GetBarcodeDescription@5079225(Barcode_P@5079201 : Code[20]) : Text;
+    VAR
+      EAN_LT@5079200 : Record 5079220;
+      Text001_L@5079202 : TextConst 'DEU=Barcode %1 nicht im System gefunden.;ENU=Barcode %1 not found in system.';
+      Item_LT@5079203 : Record 27;
+      ColoursAssigned_LT@5079206 : Record 5079216;
+      ItemNo_L@5079204 : Code[20];
+      BarcodeText_L@5079205 : Text;
+      Text002_L@5079207 : TextConst 'DEU="Größe ";ENU="Size "';
+    BEGIN
+      IF Barcode_P = '' THEN
+        EXIT('');
+
+
+      // Barcode ist aktuell NUR die EAN, könnte aber später auch eine Serien NR. oder RFID, etc sein.
+      CLEAR(BarcodeText_L);
+
+
+      CASE TRUE OF
+        EAN_LT.GET(Barcode_P):
+          BEGIN
+            Item_LT.GET(EAN_LT."Item No.");
+            IF NOT ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code") THEN
+              CLEAR(ColoursAssigned_LT);
+
+            IF Item_LT."No. 2" <> '' THEN
+              ItemNo_L := Item_LT."No. 2"
+            ELSE
+              ItemNo_L := Item_LT."No.";
+
+            BarcodeText_L := ItemNo_L + ' ' + Item_LT.Description + ' ' + ColoursAssigned_LT."Colour Description" + ' ' + Text002_L + EAN_LT.Size;
+          END
+        // ggf. Serien Nr. .get ...
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Barcode_P));
+      END;
+
+
+      EXIT(BarcodeText_L);
+    END;
+
+    PROCEDURE GetItemDescription@5079205(Barcode_P@5079200 : Code[20]) : Text;
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Barcode %1 nicht im System gefunden.;ENU=Barcode %1 not found in system.';
+      Text002_L@5079201 : TextConst 'DEU=Größegang;ENU=Size Run';
+      Text003_L@5079203 : TextConst 'DEU=Größe;ENU=Size';
+      EAN_LT@5079204 : Record 5079220;
+      Item_LT@5079206 : Record 27;
+      BarcodeText_L@5079205 : Text;
+    BEGIN
+      IF Barcode_P = '' THEN
+        EXIT('');
+
+      // Barcode ist aktuell NUR die EAN, könnte aber später auch eine Serien NR. oder RFID, etc sein.
+      CLEAR(BarcodeText_L);
+
+      CASE TRUE OF
+        EAN_LT.GET(Barcode_P):
+          BEGIN
+            Item_LT.GET(EAN_LT."Item No.");
+            BarcodeText_L := Item_LT.Description;
+          END
+        // ggf. Serien Nr. .get ...
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Barcode_P));
+      END;
+
+
+      EXIT(BarcodeText_L);
+    END;
+
+    PROCEDURE GetItemVariantDescription@5079250(ItemNo_P@5079201 : Code[20];VariantCode_P@5079208 : Code[10]) : Text;
+    VAR
+      ItemVariant_LT@5079200 : Record 5401;
+      Text001_L@5079202 : TextConst 'DEU=Barcode %1 nicht im System gefunden.;ENU=Barcode %1 not found in system.';
+      Item_LT@5079203 : Record 27;
+      ColoursAssigned_LT@5079206 : Record 5079216;
+      ItemNo_L@5079204 : Code[20];
+      BarcodeText_L@5079205 : Text;
+      Text002_L@5079207 : TextConst 'DEU="Größe ";ENU="Size "';
+    BEGIN
+      IF (ItemNo_P = '') OR (VariantCode_P = '') THEN
+        EXIT('');
+
+
+      // Barcode ist aktuell NUR die EAN, könnte aber später auch eine Serien NR. oder RFID, etc sein.
+      CLEAR(BarcodeText_L);
+
+
+      CASE TRUE OF
+        ItemVariant_LT.GET(ItemNo_P,VariantCode_P):
+          BEGIN
+            Item_LT.GET(ItemVariant_LT."Item No.");
+            IF NOT ColoursAssigned_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Colour) THEN
+              CLEAR(ColoursAssigned_LT);
+
+            IF Item_LT."No. 2" <> '' THEN
+              ItemNo_L := Item_LT."No. 2"
+            ELSE
+              ItemNo_L := Item_LT."No.";
+
+            BarcodeText_L := ItemNo_L + ' ' + Item_LT.Description + ' ' + ColoursAssigned_LT."Colour Description" + ' ' + Text002_L + ItemVariant_LT.Size;
+          END
+        // ggf. Serien Nr. .get ...
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,ItemNo_P + ' ' + VariantCode_P));
+      END;
+
+
+      EXIT(BarcodeText_L);
+    END;
+
+    PROCEDURE GetSizeDescription@5079204(Barcode_P@5079200 : Code[20]) : Text;
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Barcode %1 nicht im System gefunden.;ENU=Barcode %1 not found in system.';
+      Text002_L@5079201 : TextConst 'DEU=Größengang;ENU=Size Run';
+      Text003_L@5079203 : TextConst 'DEU=Größe;ENU=Size';
+      EAN_LT@5079204 : Record 5079220;
+      BarcodeText_L@5079205 : Text;
+    BEGIN
+      IF Barcode_P = '' THEN
+        EXIT('');
+
+      // Barcode ist aktuell NUR die EAN, könnte aber später auch eine Serien NR. oder RFID, etc sein.
+      CLEAR(BarcodeText_L);
+
+      CASE TRUE OF
+        EAN_LT.GET(Barcode_P):
+          BEGIN
+            BarcodeText_L := EAN_LT.Size + ' (' + Text002_L + ' ' + EAN_LT."Size Run" + ')';
+          END
+        // ggf. Serien Nr. .get ...
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Barcode_P));
+      END;
+
+
+      EXIT(BarcodeText_L);
+    END;
+
+    PROCEDURE GetColourDescription@5079207(Barcode_P@5079200 : Code[20]) : Text;
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Barcode %1 nicht im System gefunden.;ENU=Barcode %1 not found in system.';
+      Text002_L@5079201 : TextConst 'DEU=Farbe;ENU=Colour';
+      EAN_LT@5079204 : Record 5079220;
+      ColoursAssigned_LT@5079203 : Record 5079216;
+      BarcodeText_L@5079205 : Text;
+    BEGIN
+      IF Barcode_P = '' THEN
+        EXIT('');
+
+      // Barcode ist aktuell NUR die EAN, könnte aber später auch eine Serien NR. oder RFID, etc sein.
+      CLEAR(BarcodeText_L);
+
+      CASE TRUE OF
+        EAN_LT.GET(Barcode_P):
+          BEGIN
+            IF NOT ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code") THEN
+              CLEAR(ColoursAssigned_LT);
+
+            BarcodeText_L := EAN_LT."Colour Code" + ' ' + ColoursAssigned_LT."Colour Description";
+          END
+        // ggf. Serien Nr. .get ...
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Barcode_P));
+      END;
+
+
+      EXIT(BarcodeText_L);
+    END;
+
+    LOCAL PROCEDURE GetQuantityDescription@5079226(Quantity_P@5079201 : Decimal) : Text;
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Der Wert %1 ist keine Zahl.;ENU=Value %1 is not a number.';
+      QuantityText_L@5079205 : Text;
+      Value_L@5079200 : Decimal;
+    BEGIN
+      CLEAR(QuantityText_L);
+
+      QuantityText_L := FORMAT(Quantity_P);
+
+      EXIT(QuantityText_L);
+    END;
+
+    LOCAL PROCEDURE GetReasonCodeDescription@5079253(ReasonCode_P@5079200 : Code[20]) : Text;
+    VAR
+      ReasonCode_LT@5079201 : Record 231;
+      ReasonText_L@5079202 : Text;
+      Text001_L@5079203 : TextConst 'DEU=Ursachencode %1 nicht gefunden.;ENU=Reason code %1 not found.';
+    BEGIN
+      IF ReasonCode_P = '' THEN
+        EXIT('');
+
+      CLEAR(ReasonText_L);
+
+      IF NOT ReasonCode_LT.GET(ReasonCode_P) THEN
+        ERROR(STRSUBSTNO(Text001_L,ReasonCode_P));
+
+      ReasonText_L := ReasonCode_LT.Code + ' - ' + ReasonCode_LT.Description;
+
+      EXIT(ReasonText_L);
+    END;
+
+    LOCAL PROCEDURE GetPackageNoDescription@5079262(PackageNo_P@5079200 : Code[20]) : Text;
+    VAR
+      PackageHeader_LT@5079201 : Record 5079415;
+      PackageText_L@5079202 : Text;
+      Text001_L@5079203 : TextConst 'DEU=Paket %1 nicht gefunden.;ENU=Package %1 not found.';
+    BEGIN
+      IF PackageNo_P = '' THEN
+        EXIT('');
+
+      CLEAR(PackageText_L);
+
+      IF NOT PackageHeader_LT.GET(PackageNo_P) THEN
+        ERROR(STRSUBSTNO(Text001_L,PackageNo_P));
+
+      PackageText_L := PackageHeader_LT."No.";
+
+      EXIT(PackageText_L);
+    END;
+
+    LOCAL PROCEDURE ClearInputValue@5079219(VAR Input_P@5079200 : Text);
+    BEGIN
+      CLEAR(Input_P);
+    END;
+
+    LOCAL PROCEDURE "----Scannwert Interpretieren"@5079212();
+    BEGIN
+    END;
+
+    PROCEDURE GetScanType@1117300009(VAR ScanType_P@1117300001 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';Input_P@5079200 : Text);
+    VAR
+      Text001_L@1117300003 : TextConst 'DEU=Feldlänge nicht bekannt!;ENU=Fieldlenght not known!';
+      MDEScanFieldExpression_LT@5079203 : Record 5232652;
+      Integer_LT@5079201 : Record 2000000026;
+      Quantity_L@1117300004 : Decimal;
+      Integer_L@1117300005 : Integer;
+      Text002_L@5079202 : TextConst 'DEU=Eingabewert (%1) konnte nicht zugeordnet werden.;ENU=Input value (%1) not clear.';
+      FieldLenInput_L@5079204 : Integer;
+    BEGIN
+      ScanType_P := ScanType_P::" ";
+      FieldLenInput_L := STRLEN(Input_P);
+
+      //Aktuell Erfolgt die Interpretation des Barcodes auf Grund der Feldlänge
+      //zu einem späteren Zeitpunkt kann dies auch auf Reguläre Ausdrücke umgestellt werden...
+
+      IF FieldLenInput_L = 0 THEN BEGIN
+        ScanType_P := ScanType_P::" ";
+      END ELSE BEGIN
+        MDEScanFieldExpression_LT.RESET;
+        MDEScanFieldExpression_LT.SETCURRENTKEY("Barcode Length");
+        MDEScanFieldExpression_LT.SETRANGE("Barcode Length",FieldLenInput_L);
+        IF MDEScanFieldExpression_LT.FINDFIRST THEN BEGIN
+          ScanType_P := MDEScanFieldExpression_LT."Barcode Type";
+        END ELSE BEGIN
+          // EAN ggf. ein Textfilter (z.Bsp. 8|12|13)....
+          MDEScanFieldExpression_LT.RESET;
+          MDEScanFieldExpression_LT.SETCURRENTKEY("Altern. Barcode Length Text");
+          MDEScanFieldExpression_LT.SETFILTER("Altern. Barcode Length Text",'<>%1','');
+          IF MDEScanFieldExpression_LT.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              Integer_LT.RESET;
+              Integer_LT.SETFILTER(Number,MDEScanFieldExpression_LT."Altern. Barcode Length Text");
+              IF Integer_LT.FINDSET(FALSE,FALSE) THEN
+                REPEAT
+                  IF FieldLenInput_L = Integer_LT.Number THEN BEGIN
+                    ScanType_P := MDEScanFieldExpression_LT."Barcode Type";
+
+                    Integer_LT.FINDLAST;
+                    MDEScanFieldExpression_LT.FINDLAST;
+                  END;
+                UNTIL Integer_LT.NEXT = 0;
+            UNTIL MDEScanFieldExpression_LT.NEXT = 0;
+        END;
+
+        // Wenn Scanntyp noch leer, dann prüfen ob der Wert ein Mengenfeld ist
+        IF  ScanType_P = ScanType_P::" " THEN
+          IF EVALUATE(Quantity_L,Input_P) THEN
+            ScanType_P := ScanType_P::Quantity
+      END;
+
+      IF ScanType_P = ScanType_P::" " THEN
+        ERROR(STRSUBSTNO(Text002_L,Input_P));
+    END;
+
+    PROCEDURE GetLocation@1117300017(VAR Input_P@1117300000 : Text;VAR LocationCode_P@1117300003 : Code[10]);
+    VAR
+      Location_LT@1117300001 : Record 14;
+      Text001_L@1117300002 : TextConst 'DEU=Lagerort %1 nicht bekannt!;ENU=Location %1 not known!';
+    BEGIN
+      CLEAR(LocationCode_P);
+
+      IF NOT Location_LT.GET(Input_P) THEN
+        ERROR(STRSUBSTNO(Text001_L,Input_P));
+
+      LocationCode_P := Location_LT.Code;
+
+      ClearInputValue(Input_P);
+    END;
+
+    LOCAL PROCEDURE GetLocationForBin@5079259(Bin_P@5079200 : Code[20]) : Code[20];
+    VAR
+      Bin_LT@5079201 : Record 7354;
+      Text001_L@5079202 : TextConst 'DEU=Stellplatz %1 nicht bekannt oder mehrfach!;ENU=Bin %1 not known!';
+    BEGIN
+      Bin_LT.RESET;
+      Bin_LT.SETCURRENTKEY(Code);
+      Bin_LT.SETRANGE(Code,Bin_P);
+      IF NOT (Bin_LT.FIND('-') AND (Bin_LT.NEXT = 0)) THEN
+        ERROR(STRSUBSTNO(Text001_L,Bin_P));
+
+      EXIT(Bin_LT."Location Code");
+    END;
+
+    PROCEDURE GetZone@1117300018(VAR Input_P@1117300000 : Text;VAR Location_P@1117300002 : Code[10];VAR Zone_P@1117300003 : Code[10]);
+    VAR
+      Zone_LT@1117300001 : Record 7300;
+      Text001_L@1117300004 : TextConst 'DEU=Zone %1 nicht bekann oder mehrfach!;ENU=Zone %1 not known!';
+    BEGIN
+      CLEAR(Location_P);
+      CLEAR(Zone_P);
+
+      Zone_LT.RESET;
+      Zone_LT.SETCURRENTKEY(Code);
+      Zone_LT.SETRANGE(Code,Input_P);
+      IF NOT (Zone_LT.FIND('-') AND (Zone_LT.NEXT = 0)) THEN
+        ERROR(STRSUBSTNO(Text001_L,Input_P));
+
+      Location_P := Zone_LT."Location Code";
+      Zone_P := Zone_LT.Code;
+
+      ClearInputValue(Input_P);
+    END;
+
+    PROCEDURE GetBin@1117300014(VAR Input_P@5079200 : Text;VAR LocationCode_P@1117300004 : Code[10];VAR Bin_P@1117300001 : Code[20]);
+    VAR
+      Bin_LT@1117300002 : Record 7354;
+      Text001_L@1117300003 : TextConst 'DEU=Stellplatz %1 nicht bekannt oder mehrfach!;ENU=Bin %1 not known!';
+    BEGIN
+      CLEAR(LocationCode_P);
+      CLEAR(Bin_P);
+
+      Bin_LT.RESET;
+      Bin_LT.SETCURRENTKEY(Code);
+      Bin_LT.SETRANGE(Code,Input_P);
+      IF NOT (Bin_LT.FIND('-') AND (Bin_LT.NEXT = 0)) THEN
+        ERROR(STRSUBSTNO(Text001_L,Input_P));
+
+      LocationCode_P := Bin_LT."Location Code";
+      Bin_P := Bin_LT.Code;
+
+      ClearInputValue(Input_P);
+    END;
+
+    PROCEDURE GetContainer@5079215(VAR Input_P@5079200 : Text;VAR ContainerNo_P@1117300003 : Code[20]);
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=Behälter %1 nicht bekannt!;ENU=Container %1 not known!';
+    BEGIN
+      CLEAR(ContainerNo_P);
+
+      // Behälter holen....
+      {
+      IF NOT Tabelle.GET(Input_P) THEN
+        error(STRSUBSTNO(Text001_L,Input_P));
+
+      ContainerNo_P := Tabelle.Feld;
+      ClearInputValue(Input_P);
+      }
+
+      // aktuell nachfolgende Fkt. als Temp. Anpassung
+      ContainerNo_P := Input_P;
+      ClearInputValue(Input_P);
+    END;
+
+    PROCEDURE GetTransportMedium@5079218(VAR Input_P@1117300000 : Text;VAR TransportMedium_P@1117300003 : Code[20]);
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=Transportmedium %1 nicht bekannt!;ENU=Transport Medium %1 not known!';
+      TransportMedium_LT@5079200 : Record 5407672;
+    BEGIN
+      CLEAR(TransportMedium_P);
+
+      IF NOT TransportMedium_LT.GET(Input_P) THEN
+        ERROR(STRSUBSTNO(Text001_L,Input_P));
+
+      TransportMedium_P := TransportMedium_LT.Code;
+      ClearInputValue(Input_P);
+    END;
+
+    PROCEDURE GetBarcode@1117300013(VAR Input_P@1117300000 : Text;VAR Barcode_P@5079201 : Code[20];VAR ItemNo_P@1117300001 : Code[20];VAR ItemVariant_P@1117300002 : Code[10];VAR Colour_P@1117300005 : Code[35];VAR SizeRun_P@1117300003 : Code[10];VAR Size_P@1117300004 : Code[10];VAR SerialNo_P@5079200 : Code[20]);
+    VAR
+      EAN_LT@1117300006 : Record 5079220;
+      ItemVariant_LT@1117300007 : Record 5401;
+      Text001_L@1117300008 : TextConst 'DEU=Barcode %1 nicht bekannt!;ENU=Barcode %1 not known!';
+      Text002_L@1117300009 : TextConst 'DEU=Artikelvariante %1 - %2 nicht bekannt!;ENU=Item Variant %1 - %2 not known!';
+    BEGIN
+      // Die Parameter Colour, Size Run, Size werden eigentlich in den aufrufenden Fkt. und Pages nicht mehr benötigt, doch falls diese ggf. später doch notwendig sind, wurden diese als Parameter hier belassen...
+      CLEAR(ItemNo_P);
+      CLEAR(ItemVariant_P);
+      CLEAR(Colour_P);
+      CLEAR(SizeRun_P);
+      CLEAR(Size_P);
+      CLEAR(SerialNo_P);
+
+      CASE TRUE OF
+        // EAN .....
+        EAN_LT.GET(Input_P):
+          BEGIN
+            IF NOT ItemVariant_LT.GET(EAN_LT."Item No.",EAN_LT."Variant Code") THEN
+              CLEAR(ItemVariant_LT);
+
+             Barcode_P := EAN_LT.Code;
+             ItemNo_P:= EAN_LT."Item No.";
+             ItemVariant_P := ItemVariant_LT.Code;
+             Colour_P := ItemVariant_LT.Colour;
+             SizeRun_P := ItemVariant_LT."Size Run";
+             Size_P := ItemVariant_LT.Size;
+             SerialNo_P := '';
+          END;
+        // Serien Nr. tbd.....
+
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      ClearInputValue(Input_P);
+    END;
+
+    PROCEDURE GetReasonCode@5079260(VAR Input_P@5079200 : Text;VAR ReasonCode_P@1117300001 : Code[10]);
+    VAR
+      ReasonCode_LT@1117300002 : Record 231;
+      Text001_L@1117300003 : TextConst 'DEU=Ursachencode %1 nicht bekannt!;ENU=Reason Code %1 not known!';
+    BEGIN
+      CLEAR(ReasonCode_P);
+
+      IF NOT ReasonCode_LT.GET(Input_P) THEN
+        ERROR(STRSUBSTNO(Text001_L,Input_P));
+
+      ReasonCode_P := ReasonCode_LT.Code;
+
+      ClearInputValue(Input_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE GetQuantity@5079258(VAR Input_P@5079201 : Text;VAR Quantity_P@5079200 : Decimal);
+    VAR
+      TempQty_L@5079202 : Decimal;
+      Text001_L@5079203 : TextConst 'DEU=Menge %1 nicht bekannt!;ENU=Reason Code %1 not known!';
+    BEGIN
+      IF NOT EVALUATE(TempQty_L,Input_P) THEN
+        ERROR(STRSUBSTNO(Text001_L,Input_P));
+
+      Quantity_P := TempQty_L;
+
+      ClearInputValue(Input_P);
+    END;
+
+    PROCEDURE GetPackage@5079269(VAR Input_P@5079200 : Text;VAR PackageNo_P@1117300001 : Code[10];WhseShipmentNo_P@5079203 : Code[20];CreateNewPackage_P@5079201 : Boolean);
+    VAR
+      WarehouseShipmentHeader_LT@5079204 : Record 7320;
+      PackageHeader_LT@1117300002 : Record 5079415;
+      Text001_L@1117300003 : TextConst 'DEU=Paket mit der Nr. %1 nicht bekannt!;ENU=Package No. %1 not known!';
+      GeneralScanMgt_LC@5079202 : Codeunit 5407507;
+    BEGIN
+      CLEAR(PackageNo_P);
+
+      IF NOT PackageHeader_LT.GET(Input_P) THEN BEGIN
+        IF NOT CreateNewPackage_P THEN
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+
+          // Paket neu anlegen...
+          IF NOT WarehouseShipmentHeader_LT.GET(WhseShipmentNo_P) THEN
+            CLEAR(WarehouseShipmentHeader_LT);
+
+          Input_P := GeneralScanMgt_LC.CreatePackageHeader(WarehouseShipmentHeader_LT,Input_P);
+          PackageHeader_LT.GET(Input_P);
+      END;
+
+      PackageNo_P := PackageHeader_LT."No.";
+
+      ClearInputValue(Input_P);
+    END;
+
+    PROCEDURE "----Style Expressions------"@5079220();
+    BEGIN
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageUpdQty@5079202(InfoText_P@5079207 : Text;Quantity_P@5079202 : Decimal;VAR InfoTextStyleExpression_P@5079213 : Text;VAR QuantityStyleExpression_P@5079208 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in Rot dargestellt werden
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+    END;
+
+    PROCEDURE SetStyleExpressionForTextField@5079241(TextValue_L@5079200 : Text) : Text;
+    BEGIN
+      IF TextValue_L = '' THEN
+        EXIT(GetStyleExpressionEmptyText())
+      ELSE
+        EXIT((GetStyleExpressionEnteredText))
+    END;
+
+    PROCEDURE SetStyleExpressionForDecimalField@5079248(DecimalValue_L@5079200 : Decimal) : Text;
+    BEGIN
+      IF DecimalValue_L = 0 THEN
+        EXIT(GetStyleExpressionEmptyText())
+      ELSE
+        EXIT((GetStyleExpressionEnteredText))
+    END;
+
+    PROCEDURE SetStyleExpressionForDecimalFieldEntered@5079263(DecimalValueEntered_L@5079200 : Boolean) : Text;
+    BEGIN
+      IF DecimalValueEntered_L THEN
+        EXIT((GetStyleExpressionEnteredText))
+      ELSE
+        EXIT(GetStyleExpressionEmptyText())
+    END;
+
+    PROCEDURE GetStyleExpressionEmptyText@5079227() : Text;
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Unfavorable';
+    BEGIN
+      GetBEWarehouseSetup(FALSE);
+      IF BEWarehouseSetup_GT."Style Expression Empty Text" <> '' THEN
+        EXIT(BEWarehouseSetup_GT."Style Expression Empty Text")
+      ELSE
+        EXIT(Text001_L);  // Rot kursiv
+    END;
+
+    PROCEDURE GetStyleExpressionEnteredText@5079228() : Text;
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Favorable';
+    BEGIN
+      GetBEWarehouseSetup(FALSE);
+      IF BEWarehouseSetup_GT."Style Expression Entered Text" <> '' THEN
+        EXIT(BEWarehouseSetup_GT."Style Expression Entered Text")
+      ELSE
+        EXIT(Text001_L); // grün fett
+    END;
+
+    PROCEDURE GetStyleExpressionNextInputInfoText@5079240() : Text;
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=StrongAccent';
+    BEGIN
+      EXIT(Text001_L);     // blau fett
+    END;
+
+    LOCAL PROCEDURE "---Prüfung Funktionen----"@5079246();
+    BEGIN
+    END;
+
+    PROCEDURE CheckQuantityInBin@5079247(ItemNo_P@5079206 : Code[20];VariantCode_P@5079205 : Code[10];LocationCode_P@5079204 : Code[10];ZoneCode_P@5079203 : Code[10];BinCode_P@5079202 : Code[20];Quantity_L@5079208 : Decimal);
+    VAR
+      CalcWHSKeydataMgt_LC@5079200 : Codeunit 5232652;
+      ShowOnlyLines_L@5079201 : Boolean;
+      PhysicalInventory_L@5079207 : Decimal;
+      Text001_L@5079211 : TextConst 'DEU=Restmenge (%4) auf Stellplatz %1 für Artikel %2, Variante %3 nicht ausreichend!;ENU=Qty (%4) on bin %1, Item %2, Variant %3 not enougth!';
+    BEGIN
+      IF Quantity_L <= 0 THEN
+        EXIT;
+
+      PhysicalInventory_L := CalcWHSKeydataMgt_LC.CalcPhysicalInventory(ItemNo_P,VariantCode_P,LocationCode_P,ZoneCode_P,BinCode_P,ShowOnlyLines_L);
+
+      IF Quantity_L > PhysicalInventory_L THEN
+        ERROR(STRSUBSTNO(Text001_L,BinCode_P,ItemNo_P,VariantCode_P,PhysicalInventory_L));
+    END;
+
+    PROCEDURE CheckLocationBinMandatory@5079222(LocationCode_P@5079200 : Code[10]);
+    VAR
+      Location_LT@5079201 : Record 14;
+    BEGIN
+      IF LocationCode_P = '' THEN
+        EXIT;
+
+      Location_LT.GET(LocationCode_P);
+      Location_LT.TESTFIELD("Bin Mandatory",TRUE);
+    END;
+
+    LOCAL PROCEDURE "----Buchungen-----"@5079249();
+    BEGIN
+    END;
+
+    PROCEDURE CompressItemVariantAndContainer@5079201(VAR ItemJournalLine_PT@5079206 : Record 83;ToCompressContainer_P@5079203 : Boolean;Container_P@5079202 : Code[20];FromLocation_P@5079207 : Code[20];FromBin_P@5079208 : Code[20];ToLocation_P@5079211 : Code[10];ToBin_P@5079212 : Code[20];Barcode_P@5079209 : Code[20];ItemNo_P@5079201 : Code[20];ItemVariant_P@5079200 : Code[10];Quantity_P@5079205 : Decimal);
+    VAR
+      GeneralMDE_LC@5079204 : Codeunit 5407672;
+      FromBin_LT@5079210 : Record 7354;
+      ToBin_LT@5079213 : Record 7354;
+    BEGIN
+      // ItemJournalLine_PT muss als Temp. Record übergeben werden!!!!
+
+      IF ToCompressContainer_P THEN BEGIN
+
+        //CompressContainer(ItemJournalLine_PT,FromContainer_P,ItemNo_P,ItemVariant_P,'','','',ToLocation_P,ToBin_P)  // Item No. und Variant Code als Filterfelder, wenn für Behälter gefüllt...
+
+      END ELSE BEGIN
+        IF NOT FromBin_LT.GET(FromLocation_P,FromBin_P) THEN
+          CLEAR(FromBin_LT);
+
+        IF NOT ToBin_LT.GET(ToLocation_P,ToBin_P) THEN
+          CLEAR(ToBin_LT);
+
+        ItemJournalLine_PT.INIT;
+        ItemJournalLine_PT."EAN-Code" := Barcode_P;
+        ItemJournalLine_PT."Item No." := ItemNo_P;
+        ItemJournalLine_PT."Variant Code" := ItemVariant_P;
+        ItemJournalLine_PT.Quantity := Quantity_P;
+        ItemJournalLine_PT."Container No." := Container_P;
+        ItemJournalLine_PT."Location Code" := FromLocation_P;
+        ItemJournalLine_PT."Zone Code" := FromBin_LT."Zone Code";
+        ItemJournalLine_PT."Bin Code" := FromBin_P;
+        ItemJournalLine_PT."New Location Code" := ToLocation_P;
+        ItemJournalLine_PT."New Zone Code" := ToBin_LT."Zone Code";
+        ItemJournalLine_PT."New Bin Code" := ToBin_P;
+
+        ItemJournalLine_PT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CompressContainer@5079255(VAR ItemJournalLine_PT@5079200 : Record 83;ContainerNo_P@5079206 : Code[20];ItemNoFilter_P@5079201 : Text;ItemVariantFilter_P@5079202 : Text;ColourFilter_P@5079203 : Text;SizeRunFilter_P@5079204 : Text;SizeFilter_P@5079205 : Text;ToLocationCode_P@5079207 : Code[10];ToBinCode_P@5079208 : Code[20]);
+    VAR
+      FromBin_LT@5079209 : Record 7354;
+      ToBin_LT@5079210 : Record 7354;
+      NextCounter_L@5079211 : Integer;
+    BEGIN
+      // ItemJournalLine_PT muss als Temp. Record übergeben werden!!!!
+
+      // Behälter gibt es aktuell noch nicht als Tabelle, deshalb die Fkt. über die Behälterzeilen noch nicht ausprogrammiert
+      // Ziel ist es, die Behälterzeilen auf Artikelvariante zu verdichten und diese zurückzugeben. Ggf. auch ein Feld gefüllt mit der Menge übegeben
+
+      //QUERY verwenden!!!!!
+      //!!ItemJournalLine_PT."Container No." := ContainerNo_P;   //--> dies ist unbedingt wichtig!!!
+
+      // Für Lagerplatzumlagerung die Place Zeile kann u.U. der Zielstellplatz noch leer sein, jedoch die Zone vorgegeben werden/ sein, da zu dem Zeitpunkt noch nicht klar ist, wohin der Artikel/ Behälter soll
+      // ggf. kann aber auch der Behälter bereits den Zielstellplatz / die Zielzone vorgeben
+
+      // Von Lagerort und Von Stellplatz muss vom Behälter kommen...
+
+      {
+      ContainerLine_LT.reset;
+      ContainerLine_LT.setrange("document no.",ContainerNo_P);
+      ContainerLine_LT.setfilter("item no.",ItemNoFilter_P);
+      ContainerLine_LT.setfilter("Variant code",ItemVariantFilter_P);
+      ContainerLine_LT.setfilter(colour,ColourFilter_P);
+      ContainerLine_LT.setfilter("size run",SizeRunFilter_p);
+      ContainerLine_LT.setfilter(size,SizeFilter_P);
+      if ContainerLine_LT.findset(false,false) then
+        repeat
+          ItemJournalLine_PT.reset;
+          ItemJournalLine_PT.setrange("item no.",ContainerLine_LT."item no.");
+          ItemJournalLine_PT.setrange("variant code",ContainerLine_LT."variant code");
+          ItemJournalLine_PT.setrange("Container No.",ContainerLine_LT."document no.");
+
+          if not ItemJournalLine_PT.findfirst then begin
+            ItemJournalLine_PT.reset
+            NextCounter_l += 10000;
+            ItemJournalLine_PT."Line No." := NextCounter_L;
+            ItemJournalLine_PT."Item No." := ItemNo_P;
+            ItemJournalLine_PT."variant Code" := ItemVariant_P;
+            ItemJournalLine_PT."quantity" := Quantity_P;
+            ItemJournalLine_PT."Container No." := ContainerLine_LT."document no.";
+            ItemJournalLine_PT."EAN-code" := ContainerLine_LT.ean;
+
+            if not fromBin_LT.GET(fromLocation_P,fromBin_P) then
+              clear(fromBin_LT);
+            ItemJournalLine_PT."Location Code" := ContainerLine_LT."location code";
+            ItemJournalLine_PT."Bin Code" := ContainerLine_LT."bin code";
+            ItemJournalLine_PT."zone Code" := ContainerLine_LT."bin code";
+
+
+            if not toBin_LT.GET(toLocation_P,toBin_P) then
+              clear(toBin_LT);
+
+            ItemJournalLine_PT."new Location Code" := toLocation_P;
+            ItemJournalLine_PT."new Zone Code" := toBin_LT."Zone Code";
+            ItemJournalLine_PT."new Bin Code" := toBin_P;
+
+            ItemJournalLine_PT.insert;
+          end else begin
+            ItemJournalLine_PT."quantity" += Quantity_P;
+            ItemJournalLine_PT.modify;
+          end;
+        until ContainerLine_LT.next = 0;
+      }
+    END;
+
+    PROCEDURE CompressWhseActivityLines@5079270(VAR ItemJournalLine_PT@5079206 : Record 83;VAR WarehouseActivityHeader_PT@5079202 : Record 5766;ToLocationFilter_P@5079211 : Text;ToBinFilter_P@5079212 : Text;ItemNoFilter_P@5079201 : Text;ItemVariantFilter_P@5079200 : Text);
+    VAR
+      WarehouseActivityLine_LT@5079205 : Record 5767;
+      ToBin_LT@5079208 : Record 7354;
+      WhseActivityLineCompress_LQ@5079203 : Query 5407677;
+      GeneralMDE_LC@5079204 : Codeunit 5407672;
+      NextCounter_L@5079207 : Integer;
+    BEGIN
+      // ItemJournalLine_PT muss als Temp. Record übergeben werden!!!!
+
+      WarehouseActivityHeader_PT.TESTFIELD("No.");
+
+      CLEAR(WhseActivityLineCompress_LQ);
+      WhseActivityLineCompress_LQ.SETRANGE(Type_Filter,WarehouseActivityHeader_PT.Type);
+      WhseActivityLineCompress_LQ.SETRANGE(No_Filter,WarehouseActivityHeader_PT."No.");
+      WhseActivityLineCompress_LQ.SETFILTER(Location_Code_Filter,ToLocationFilter_P);
+      WhseActivityLineCompress_LQ.SETRANGE(Action_Type_Filter,WarehouseActivityLine_LT."Action Type"::Place);
+      WhseActivityLineCompress_LQ.SETFILTER(Bin_Code_Filter,ToBinFilter_P);
+      WhseActivityLineCompress_LQ.SETFILTER(Item_No_Filter,ItemNoFilter_P);
+      WhseActivityLineCompress_LQ.SETFILTER(Variant_Code_Filter,ItemVariantFilter_P);
+      WhseActivityLineCompress_LQ.OPEN;
+      WHILE WhseActivityLineCompress_LQ.READ DO BEGIN
+        IF NOT ToBin_LT.GET(WhseActivityLineCompress_LQ.Location_Code,WhseActivityLineCompress_LQ.Bin_Code) THEN
+          CLEAR(ToBin_LT);
+
+        ItemJournalLine_PT.INIT;
+        NextCounter_L += 10000;
+        ItemJournalLine_PT."Line No." := NextCounter_L;
+        ItemJournalLine_PT."EAN-Code" := '';
+        ItemJournalLine_PT."Item No." := WhseActivityLineCompress_LQ.Item_No;
+        ItemJournalLine_PT."Variant Code" := WhseActivityLineCompress_LQ.Variant_Code;
+        ItemJournalLine_PT.Quantity := WhseActivityLineCompress_LQ.Sum_Qty_Outstanding;
+        ItemJournalLine_PT."Container No." := '';
+        ItemJournalLine_PT."Location Code" := WhseActivityLineCompress_LQ.Location_Code;
+        ItemJournalLine_PT."Zone Code" := '';
+        ItemJournalLine_PT."Bin Code" := '';
+        ItemJournalLine_PT."New Location Code" := WhseActivityLineCompress_LQ.Location_Code;
+        ItemJournalLine_PT."New Zone Code" := ToBin_LT."Zone Code";
+        ItemJournalLine_PT."New Bin Code" := ToBin_LT.Code;
+        ItemJournalLine_PT.INSERT;
+      END;
+      WhseActivityLineCompress_LQ.CLOSE;
+    END;
+
+    PROCEDURE CheckAdjustmentAllowed@1117300079();
+    VAR
+      UserSetup_LT@1117300000 : Record 91;
+      Text001_L@1117300002 : TextConst 'DEU=Sie haben keine Berechtigung für diese Funktionalität!;ENU=You have no permission for this function!';
+    BEGIN
+      UserSetup_LT.GET(USERID);
+
+      IF NOT UserSetup_LT."Whse. Pos. & Neg. Adj. allowed" THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE CreateAndPostStock@1119402020(EntryType_P@1119402003 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';Item_P@1119402011 : Code[20];ItemVariant_P@1119402010 : Code[10];FromLocation_P@1119402012 : Code[10];FromBin_P@1119402009 : Code[20];ToLocation_P@1119402013 : Code[10];ToBin_P@1119402007 : Code[20];Quantity_P@1119402004 : Decimal;SourceType_P@1119402017 : Integer;SourceSubType_P@1119402016 : Option;SourceNo_P@1119402015 : Code[20];SourceLineNo_P@1119402014 : Integer;DocumentNo_P@1119402002 : Code[20];FromContainer_P@1117300000 : Code[20];ToContainer_P@1117300001 : Code[20];ReasonCode_P@1119402005 : Code[10];WhseDocumentType_P@1119402001 : 'Whse. Journal,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Whse. Phys. Inventory, ';PostJnlLine_P@1119402000 : Boolean);
+    BEGIN
+      IF (FromLocation_P = '') THEN
+        FromLocation_P := GetLocationForBin(FromBin_P);
+
+      IF (ToLocation_P = '') THEN
+        ToLocation_P := GetLocationForBin(ToBin_P);
+
+
+      CASE EntryType_P OF
+        EntryType_P::"Positive Adjmt.",EntryType_P::"Negative Adjmt.":
+          BEGIN
+            "-CreateAndPostItemJnlLine"(EntryType_P,
+                                        Item_P,
+                                        ItemVariant_P,
+                                        FromLocation_P,
+                                        FromBin_P,
+                                        ToLocation_P,
+                                        ToBin_P,
+                                        Quantity_P,
+                                        SourceNo_P,
+                                        DocumentNo_P,
+                                        ReasonCode_P,
+                                        FromContainer_P,
+                                        ToContainer_P,
+                                        PostJnlLine_P);
+
+
+
+          END;
+        EntryType_P::Transfer:
+          BEGIN
+            IF FromLocation_P = ToLocation_P THEN BEGIN
+              CreateWhseJnlLine(EntryType_P,
+                                Item_P,
+                                ItemVariant_P,
+                                FromBin_P,
+                                ToBin_P,
+                                FromLocation_P,
+                                Quantity_P,
+                                SourceType_P,
+                                SourceSubType_P,
+                                SourceNo_P,
+                                SourceLineNo_P,
+                                WhseDocumentType_P,
+                                FromContainer_P,
+                                ToContainer_P,
+                                ReasonCode_P,
+                                PostJnlLine_P);
+            END ELSE BEGIN
+              "-CreateAndPostItemJnlLine"(EntryType_P,
+                                          Item_P,
+                                          ItemVariant_P,
+                                          FromLocation_P,
+                                          FromBin_P,
+                                          ToLocation_P,
+                                          ToBin_P,
+                                          Quantity_P,
+                                          SourceNo_P,
+                                          DocumentNo_P,
+                                          FromContainer_P,
+                                          ToContainer_P,
+                                          ReasonCode_P,
+                                          PostJnlLine_P);
+            END;
+          END;
+        END;
+    END;
+
+    PROCEDURE "-CreateAndPostItemJnlLine"@1119402026(EntryType_P@1119402009 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';Item_P@1119402012 : Code[20];ItemVariant_P@1119402011 : Code[10];FromLocation_P@1119402010 : Code[10];FromBin_P@1119402003 : Code[20];ToLocation_P@1119402007 : Code[10];ToBin_P@1119402005 : Code[20];Quantity_P@1119402004 : Decimal;SourceNo_P@1119402001 : Code[20];DocumentNo_P@1119402008 : Code[20];ReasonCode_P@1119402013 : Code[10];FromContainer_P@5079201 : Code[20];ToContainer_P@5079200 : Code[20];PostItemJnlLine_P@1119402000 : Boolean);
+    VAR
+      ItemJournalLine_LT@1119402002 : Record 83;
+      ItemJnlPostLine_LC@1119402006 : Codeunit 22;
+    BEGIN
+      // From Container / To Container (Behälter,...) als Übergabeparameter bereits vorgesehen, jedoch noch nicht weiter verwendet, da die Tabellen fehlen...
+
+      CLEAR(ItemJournalLine_LT);
+      ItemJournalLine_LT.INIT;
+
+      // benötigt, da bei Validate der Item No. bereits bei Zugang ein Einstandspreis ermittelt werden soll und für den Währungswechselkurs wird ein Buchungsdatum benötigt
+      ItemJournalLine_LT.VALIDATE("Entry Type",EntryType_P);
+      ItemJournalLine_LT."Posting Date" := WORKDATE;
+
+      ItemJournalLine_LT.VALIDATE("Item No.",Item_P);
+      ItemJournalLine_LT.VALIDATE("Variant Code",ItemVariant_P);
+      ItemJournalLine_LT.VALIDATE("Entry Type",EntryType_P);
+      IF ItemJournalLine_LT."Entry Type" = ItemJournalLine_LT."Entry Type"::Transfer THEN BEGIN
+        IF Quantity_P > 0 THEN BEGIN
+          ItemJournalLine_LT.VALIDATE("Location Code",FromLocation_P);
+          ItemJournalLine_LT.VALIDATE("Bin Code",FromBin_P);
+
+          ItemJournalLine_LT.VALIDATE("New Location Code",ToLocation_P);
+          ItemJournalLine_LT.VALIDATE("New Bin Code",ToBin_P);
+          ItemJournalLine_LT.VALIDATE(Quantity,Quantity_P);
+
+        END ELSE BEGIN
+          ItemJournalLine_LT.VALIDATE("Location Code",ToLocation_P);
+          ItemJournalLine_LT.VALIDATE("Bin Code",ToBin_P);
+
+          ItemJournalLine_LT.VALIDATE("New Location Code",FromLocation_P);
+          ItemJournalLine_LT.VALIDATE("New Bin Code",FromBin_P);
+          ItemJournalLine_LT.VALIDATE(Quantity,-Quantity_P);
+
+        END;
+      END ELSE BEGIN
+        ItemJournalLine_LT.VALIDATE("Location Code",FromLocation_P);
+        ItemJournalLine_LT.VALIDATE("Bin Code",FromBin_P);
+        ItemJournalLine_LT.VALIDATE(Quantity,Quantity_P);
+      END;
+
+      ItemJournalLine_LT.VALIDATE("Source No.",SourceNo_P);
+      ItemJournalLine_LT.VALIDATE("Posting Date",WORKDATE);
+      ItemJournalLine_LT.VALIDATE("Document No.",DocumentNo_P);
+      ItemJournalLine_LT.VALIDATE("Reason Code",ReasonCode_P);
+
+      IF PostItemJnlLine_P THEN BEGIN
+        CLEAR(ItemJnlPostLine_LC);
+        ItemJnlPostLine_LC.RUN(ItemJournalLine_LT);
+      END;
+    END;
+
+    PROCEDURE CreateWhseJnlLine@1119402022(EntryType_P@1119402000 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';Item_P@1119402008 : Code[20];ItemVariant_P@1119402007 : Code[10];FromBin_P@1119402006 : Code[20];ToBin_P@1119402004 : Code[20];LocationCode_P@1119402002 : Code[10];Quantity_P@1119402001 : Decimal;SourceType_P@1119402016 : Integer;SourceSubType_P@1119402013 : Option;SourceNo_P@1119402012 : Code[20];SourceLineNo_P@1119402010 : Integer;WhseDocumentType_P@1119402003 : 'Whse. Journal,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Whse. Phys. Inventory, ';FromContainer_P@1117300001 : Code[20];ToContainer_P@1117300000 : Code[20];ReasonCode_P@1117300002 : Code[10];PostWhseJnlLine_P@1119402011 : Boolean);
+    VAR
+      WhseJnlLine_LT@1119402014 : Record 7311;
+      WhseJnlRegLine_LC@1119402015 : Codeunit 7301;
+      Location_LT@1119402009 : Record 14;
+    BEGIN
+      // From Container / To Container (Behälter,...) als Übergabeparameter bereits vorgesehen, jedoch noch nicht weiter verwendet, da die Tabellen fehlen...
+
+      Location_LT.GET(LocationCode_P);
+      IF NOT Location_LT."Bin Mandatory" THEN
+        EXIT;
+
+      CASE EntryType_P OF
+        EntryType_P::"Positive Adjmt.":
+          BEGIN
+            //------Whse. Zugang-------------
+            FillWhseJnlLine(1,                                                        // positive Adjustment
+                            WhseDocumentType_P,                                       // 3, Internal Put-away
+                            Item_P,
+                            ItemVariant_P,
+                            FromBin_P,
+                            ToBin_P,
+                            LocationCode_P,
+                            Quantity_P,
+                            SourceType_P,
+                            SourceSubType_P,
+                            SourceNo_P,
+                            SourceLineNo_P,
+                            FromContainer_P,
+                            ToContainer_P,
+                            ReasonCode_P,
+                            WhseJnlLine_LT);
+
+            IF PostWhseJnlLine_P THEN BEGIN
+              CLEAR(WhseJnlRegLine_LC);
+              WhseJnlRegLine_LC.RUN(WhseJnlLine_LT);
+            END;
+          END;
+        EntryType_P::"Negative Adjmt.":
+          BEGIN
+            //------Whse. Abgang-------------
+            FillWhseJnlLine(0,                                                        // negative Adjustment
+                            WhseDocumentType_P,                                       // 3, Internal Put-away
+                            Item_P,
+                            ItemVariant_P,
+                            FromBin_P,
+                            ToBin_P,
+                            LocationCode_P,
+                            Quantity_P,
+                            SourceType_P,
+                            SourceSubType_P,
+                            SourceNo_P,
+                            SourceLineNo_P,
+                            FromContainer_P,
+                            ToContainer_P,
+                            ReasonCode_P,
+                            WhseJnlLine_LT);
+
+            IF PostWhseJnlLine_P THEN BEGIN
+              CLEAR(WhseJnlRegLine_LC);
+              WhseJnlRegLine_LC.RUN(WhseJnlLine_LT);
+            END;
+          END;
+        EntryType_P::Transfer:
+          BEGIN
+            IF (FromBin_P <> '') AND (ToBin_P <> '') THEN BEGIN
+              //------Whse. Umlagerung-------------
+              FillWhseJnlLine(2,                                                      // Movement
+                              WhseDocumentType_P,                                     // 3, Internal Put-away
+                              Item_P,
+                              ItemVariant_P,
+                              FromBin_P,
+                              ToBin_P,
+                              LocationCode_P,
+                              Quantity_P,
+                              SourceType_P,
+                              SourceSubType_P,
+                              SourceNo_P,
+                              SourceLineNo_P,
+                              FromContainer_P,
+                              ToContainer_P,
+                              ReasonCode_P,
+                              WhseJnlLine_LT);
+
+              IF PostWhseJnlLine_P THEN BEGIN
+                CLEAR(WhseJnlRegLine_LC);
+                WhseJnlRegLine_LC.RUN(WhseJnlLine_LT);
+              END;
+            END ELSE BEGIN
+              IF FromBin_P <> '' THEN BEGIN
+                //------Whse. Abgang-------------
+                FillWhseJnlLine(0,                                                    // negative Adjustment
+                                WhseDocumentType_P,                                   // 3, Internal Put-away
+                                Item_P,
+                                ItemVariant_P,
+                                FromBin_P,
+                                ToBin_P,
+                                LocationCode_P,
+                                Quantity_P,
+                                SourceType_P,
+                                SourceSubType_P,
+                                SourceNo_P,
+                                SourceLineNo_P,
+                                FromContainer_P,
+                                ToContainer_P,
+                                ReasonCode_P,
+                                WhseJnlLine_LT);
+
+                IF PostWhseJnlLine_P THEN BEGIN
+                  CLEAR(WhseJnlRegLine_LC);
+                  WhseJnlRegLine_LC.RUN(WhseJnlLine_LT);
+                END;
+              END;
+
+              IF ToBin_P <> '' THEN BEGIN
+                //------Whse. Zugang-------------
+                FillWhseJnlLine(1,                                                    // positive Adjustment
+                                WhseDocumentType_P,                                   // 3, Internal Put-away
+                                Item_P,
+                                ItemVariant_P,
+                                FromBin_P,
+                                ToBin_P,
+                                LocationCode_P,
+                                Quantity_P,
+                                SourceType_P,
+                                SourceSubType_P,
+                                SourceNo_P,
+                                SourceLineNo_P,
+                                FromContainer_P,
+                                ToContainer_P,
+                                ReasonCode_P,
+                                WhseJnlLine_LT);
+
+                IF PostWhseJnlLine_P THEN BEGIN
+                  CLEAR(WhseJnlRegLine_LC);
+                  WhseJnlRegLine_LC.RUN(WhseJnlLine_LT);
+                END;
+              END;
+            END;
+          END;
+        END;
+    END;
+
+    PROCEDURE FillWhseJnlLine@1119402001(EntryType_P@1119402010 : 'Negative Adjmt.,Positive Adjmt.,Movement';WhseDocumentType_P@1119402000 : 'Whse. Journal,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Whse. Phys. Inventory, ';Item_P@1119402009 : Code[20];ItemVariant_P@1119402008 : Code[10];FromBin_P@1119402007 : Code[20];ToBin_P@1119402005 : Code[20];LocationCode_P@1119402003 : Code[10];Quantity_P@1119402002 : Decimal;SourceType_P@1119402004 : Integer;SourceSubType_P@1119402006 : Option;SourceNo_P@1119402001 : Code[20];SourceLineNo_P@1119402013 : Integer;FromContainer_P@1117300000 : Code[20];ToContainer_P@1117300001 : Code[20];ReasonCode_P@1117300002 : Code[10];VAR WhseJnlLine_PT@1119402011 : Record 7311);
+    BEGIN
+      // From Container / To Container (Behälter,...) als Übergabeparameter bereits vorgesehen, jedoch noch nicht weiter verwendet, da die Tabellen fehlen...
+
+      GetBEWarehouseSetup(FALSE);
+
+      CLEAR(WhseJnlLine_PT);
+      WhseJnlLine_PT.INIT;
+      WhseJnlLine_PT."Journal Template Name" := BEWarehouseSetup_GT."MDE Whse. J. Template";
+      WhseJnlLine_PT."Journal Batch Name" := BEWarehouseSetup_GT."MDE Whse. J. Batch Name";
+      WhseJnlLine_PT.VALIDATE("Location Code",LocationCode_P);
+      WhseJnlLine_PT.VALIDATE("Registering Date",WORKDATE);
+      WhseJnlLine_PT.VALIDATE("Whse. Document Type",WhseDocumentType_P);
+      WhseJnlLine_PT.VALIDATE("Entry Type",EntryType_P);
+      WhseJnlLine_PT.VALIDATE("User ID",USERID);
+      WhseJnlLine_PT.VALIDATE("Item No.",Item_P);
+      WhseJnlLine_PT.VALIDATE("Variant Code",ItemVariant_P);
+      WhseJnlLine_PT.VALIDATE("From Bin Code",FromBin_P);
+      WhseJnlLine_PT.VALIDATE("To Bin Code",ToBin_P);
+      WhseJnlLine_PT.VALIDATE(Quantity,Quantity_P);
+      WhseJnlLine_PT."Source Type" := SourceType_P;
+      WhseJnlLine_PT."Source Subtype" := SourceSubType_P;
+      WhseJnlLine_PT."Source No." := SourceNo_P;
+      WhseJnlLine_PT."Source Line No." := SourceLineNo_P;
+      WhseJnlLine_PT.VALIDATE("Reason Code",ReasonCode_P);
+
+      CASE SourceType_P OF
+        DATABASE::"Transfer Shipment Header": WhseJnlLine_PT."Reference Document" :=
+                                             WhseJnlLine_PT."Reference Document"::"Posted T. Shipment";
+        DATABASE::"Transfer Receipt Header": WhseJnlLine_PT."Reference Document" :=
+                                             WhseJnlLine_PT."Reference Document"::"Posted T. Receipt";
+      END;
+
+      WhseJnlLine_PT."Reference No." := SourceNo_P;
+    END;
+
+    LOCAL PROCEDURE "----Zeilen zusammenfassen----"@5079254();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE "----Allg. Fkt.Setzen von Werten----"@5079208();
+    BEGIN
+    END;
+
+    PROCEDURE SetInitQuantity@5079209(VAR ScanQuantity_P@5079200 : Decimal);
+    BEGIN
+      ScanQuantity_P := 1;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

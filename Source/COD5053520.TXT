@@ -1,0 +1,1117 @@
+﻿OBJECT Codeunit 5053520 Voucher Card Transaction Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.07.18;
+    Time=18:37:21;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Der Anfrage-Typ wird nicht unterstützt.;ENU=The request type is not supported.;DES=Der Anfrage-Typ wird nicht unterstützt.;DEA=Der Anfrage-Typ wird nicht unterstützt.';
+      Text002_G@1117300006 : TextConst 'DEU=Transaktion läuft ...;ENU=Transaction in progress ...;DES=Transaktion läuft ...;DEA=Transaktion läuft ...';
+      Text003_G@1117300001 : TextConst 'DEU=''%1'' ist inaktiv.;ENU=''%1'' is inactive.;DES=''%1'' ist inaktiv.;DEA=''%1'' ist inaktiv.';
+      Text004_G@1117300003 : TextConst 'DEU=Das Senden der Anfrage ist fehlgeschlagen:\%1\Erneut versuchen?;ENU=Sending the request failed:\%1\Try again?;DES=Das Senden der Anfrage ist fehlgeschlagen:\%1\Erneut versuchen?;DEA=Das Senden der Anfrage ist fehlgeschlagen:\%1\Erneut versuchen?';
+      Text005_G@1117300002 : TextConst 'DEU=Verarbeite Lagerort: #1######## Kasse: #2########\Nummer: #3########;ENU=Processing Location: #1######## POS: #2########\Number: #3########;DES=Verarbeite Lagerort: #1######## Kasse: #2########\Nummer: #3########;DEA=Verarbeite Lagerort: #1######## Kasse: #2########\Nummer: #3########';
+      Text006_G@1117300005 : TextConst 'DEU=Es wurde keine Gutscheinkartenart gefunden.;ENU=Voucher card type was not found.;DES=Es wurde keine Gutscheinkartenart gefunden.;DEA=Es wurde keine Gutscheinkartenart gefunden.';
+      Text007_G@1117300009 : TextConst 'DEU=Die Transaktion hat bereits Antwortdaten. Es muss eine neue Transaktion initialisiert werden.;ENU=The transaction already has response data. A new transaction has to be initialized.;DES=Die Transaktion hat bereits Antwortdaten. Es muss eine neue Transaktion initialisiert werden.;DEA=Die Transaktion hat bereits Antwortdaten. Es muss eine neue Transaktion initialisiert werden.';
+      Text008_G@1117300007 : TextConst 'DEU=Der aktuelle Datensatz wird an ''%1'' gesendet. Fortfahren?;ENU=The current record will be send to ''%1''. Continue?;DES=Der aktuelle Datensatz wird an ''%1'' gesendet. Fortfahren?;DEA=Der aktuelle Datensatz wird an ''%1'' gesendet. Fortfahren?';
+
+    PROCEDURE CreateBalanceCheckTransaction@1117300019(CashRegisterSetup_PT@1117300001 : Record 5053250;CurrencyCode_P@1117300006 : Code[10];CardNo_P@1117300005 : Text;VAR VoucherCardTransaction_PT@1117300003 : Record 5053527;VAR ErrorMessage_P@1117300000 : Text) Success_R : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300002 : Record 5053536;
+      PresentCardManagement_LC@1117300004 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+
+      VoucherCardSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      IF VoucherCardSetup_LT.Active THEN BEGIN
+        SetRequestValues(VoucherCardTransaction_PT, VoucherCardTransaction_PT."Transaction Type"::Balance, 0.0, CurrencyCode_P, CardNo_P, '');
+
+        CASE VoucherCardSetup_LT."Voucher Card Type" OF
+          VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+            Success_R := PresentCardManagement_LC.CreateBalanceCheckTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 +++
+          VoucherCardSetup_LT."Voucher Card Type"::AVS:
+            Success_R := AVSVoucherCardManagement_LC.CreateBalanceCheckTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 ---
+          // TC100295 +++
+          VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+            Success_R := WirecardMgt_LC.CreateBalanceCheckTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100295 ---
+          // TC100299 +++
+          VoucherCardSetup_LT."Voucher Card Type"::SVS:
+            Success_R := SvsMgt_LC.CreateBalanceCheckTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100299 ---
+          ELSE
+            ErrorMessage_P := Text001_G;
+        END;
+      END ELSE BEGIN
+        ErrorMessage_P := STRSUBSTNO(Text003_G, VoucherCardSetup_LT.TABLECAPTION);
+      END;
+    END;
+
+    PROCEDURE CreateActivationTransaction@50009(CashRegisterSetup_PT@50005 : Record 5053250;Amount_P@50006 : Decimal;CurrencyCode_P@50004 : Code[10];CardNo_P@50003 : Text;VAR VoucherCardTransaction_PT@50002 : Record 5053527;VAR ErrorMessage_P@50001 : Text) : Boolean;
+    VAR
+      VoucherCardSetup_LT@50000 : Record 5053536;
+      WirecardMgt_LC@50007 : Codeunit 5053523;
+      SvsMgt_LC@50008 : Codeunit 5053525;
+    BEGIN
+      // TC100295
+
+      CLEAR(ErrorMessage_P);
+
+      VoucherCardSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      IF VoucherCardSetup_LT.Active THEN BEGIN
+        SetRequestValues(VoucherCardTransaction_PT, VoucherCardTransaction_PT."Transaction Type"::Activate, Amount_P, CurrencyCode_P, CardNo_P, '');
+
+        CASE VoucherCardSetup_LT."Voucher Card Type" OF
+          VoucherCardSetup_LT."Voucher Card Type"::Wirecard: EXIT(WirecardMgt_LC.CreateActivationTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P));
+          // TC100299 +++
+          VoucherCardSetup_LT."Voucher Card Type"::SVS: EXIT(SvsMgt_LC.CreateActivationTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P));
+          // TC100299 ---
+          ELSE
+            ErrorMessage_P := Text001_G;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateCreditTransaction@1117300017(CashRegisterSetup_PT@1117300001 : Record 5053250;Amount_P@1117300012 : Decimal;CurrencyCode_P@1117300006 : Code[10];CardNo_P@1117300005 : Text;VAR VoucherCardTransaction_PT@1117300003 : Record 5053527;VAR ErrorMessage_P@1117300000 : Text) Success_R : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300002 : Record 5053536;
+      PresentCardManagement_LC@1117300004 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+
+      VoucherCardSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      IF VoucherCardSetup_LT.Active THEN BEGIN
+        SetRequestValues(VoucherCardTransaction_PT, VoucherCardTransaction_PT."Transaction Type"::Credit, Amount_P, CurrencyCode_P, CardNo_P, '');
+
+        CASE VoucherCardSetup_LT."Voucher Card Type" OF
+          VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+            Success_R := PresentCardManagement_LC.CreateCreditTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 +++
+          VoucherCardSetup_LT."Voucher Card Type"::AVS:
+            Success_R := AVSVoucherCardManagement_LC.CreateCreditTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 ---
+          // TC100295 +++
+          VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+            Success_R := WirecardMgt_LC.CreateCreditTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100295 ---
+          // TC100299 +++
+          VoucherCardSetup_LT."Voucher Card Type"::SVS:
+            Success_R := WirecardMgt_LC.CreateCreditTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100299 ---
+          ELSE
+            ErrorMessage_P := Text001_G;
+        END;
+      END ELSE BEGIN
+        ErrorMessage_P := STRSUBSTNO(Text003_G, VoucherCardSetup_LT.TABLECAPTION);
+      END;
+    END;
+
+    PROCEDURE CreateDebitTransaction@1117300016(CashRegisterSetup_PT@1117300001 : Record 5053250;Amount_P@1117300007 : Decimal;CurrencyCode_P@1117300006 : Code[10];CardNo_P@1117300005 : Text;VAR VoucherCardTransaction_PT@1117300003 : Record 5053527;VAR ErrorMessage_P@1117300000 : Text) Success_R : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300002 : Record 5053536;
+      PresentCardManagement_LC@1117300004 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+
+      VoucherCardSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      IF VoucherCardSetup_LT.Active THEN BEGIN
+        SetRequestValues(VoucherCardTransaction_PT, VoucherCardTransaction_PT."Transaction Type"::Debit, Amount_P, CurrencyCode_P, CardNo_P, '');
+
+        CASE VoucherCardSetup_LT."Voucher Card Type" OF
+          VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+            Success_R := PresentCardManagement_LC.CreateDebitTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 +++
+          VoucherCardSetup_LT."Voucher Card Type"::AVS:
+            Success_R := AVSVoucherCardManagement_LC.CreateDebitTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 ---
+          // TC100295 +++
+          VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+            Success_R := WirecardMgt_LC.CreateDebitTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100295 ---
+          // TC100299 +++
+          VoucherCardSetup_LT."Voucher Card Type"::SVS:
+            Success_R := SvsMgt_LC.CreateDebitTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100299 ---
+          ELSE
+            ErrorMessage_P := Text001_G;
+        END;
+      END ELSE BEGIN
+        ErrorMessage_P := STRSUBSTNO(Text003_G, VoucherCardSetup_LT.TABLECAPTION);
+      END;
+    END;
+
+    PROCEDURE CreateReversalTransaction@1117300009(CashRegisterSetup_PT@1117300012 : Record 5053250;Amount_P@1117300006 : Decimal;CurrencyCode_P@1117300005 : Code[10];CardNo_P@1117300003 : Text;ReversalReferenceNo_P@1117300013 : Text;VAR VoucherCardTransaction_PT@1117300001 : Record 5053527;VAR ErrorMessage_P@1117300000 : Text) Success_R : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300002 : Record 5053536;
+      PresentCardManagement_LC@1117300004 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+
+      VoucherCardSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      IF VoucherCardSetup_LT.Active THEN BEGIN
+        SetRequestValues(VoucherCardTransaction_PT, VoucherCardTransaction_PT."Transaction Type"::Reversal, Amount_P, CurrencyCode_P, CardNo_P, ReversalReferenceNo_P);
+
+        CASE VoucherCardSetup_LT."Voucher Card Type" OF
+          VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+            Success_R := PresentCardManagement_LC.CreateReversalTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 +++
+          VoucherCardSetup_LT."Voucher Card Type"::AVS:
+            Success_R := AVSVoucherCardManagement_LC.CreateManualReversalTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100294 ---
+          // TC100295 +++
+          VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+            Success_R := WirecardMgt_LC.CreateManualReversalTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100295 ---
+          // TC100299 +++
+          VoucherCardSetup_LT."Voucher Card Type"::SVS:
+            Success_R := SvsMgt_LC.CreateReversalTransaction(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+          // TC100299 ---
+          ELSE
+            ErrorMessage_P := Text001_G;
+        END;
+      END ELSE BEGIN
+        ErrorMessage_P := STRSUBSTNO(Text003_G, VoucherCardSetup_LT.TABLECAPTION);
+      END;
+    END;
+
+    PROCEDURE CreateAdditionalTransaction@50008(CashRegisterSetup_PT@50000 : Record 5053250;VAR CurrentVoucherCardTransaction_PT@50001 : Record 5053527;VAR NewVoucherCardTransaction_PT@50002 : Record 5053527;VAR ErrorMessage_P@50003 : Text) TransactionCreated_R : Boolean;
+    VAR
+      VoucherCardSetup_LT@50004 : Record 5053536;
+      AVSVoucherCardManagement_LC@50005 : Codeunit 5053524;
+      ReversalReferenceNo_L@50006 : Text;
+      WirecardMgt_LC@50007 : Codeunit 5053523;
+      SvsMgt_LC@50008 : Codeunit 5053525;
+    BEGIN
+      // TC100294
+      CLEAR(ErrorMessage_P);
+
+      VoucherCardSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      IF VoucherCardSetup_LT.Active THEN BEGIN
+
+        CASE VoucherCardSetup_LT."Voucher Card Type" OF
+          VoucherCardSetup_LT."Voucher Card Type"::AVS:
+            IF AVSVoucherCardManagement_LC.CheckAutomaticReversal(CurrentVoucherCardTransaction_PT) THEN BEGIN
+              ReversalReferenceNo_L := CurrentVoucherCardTransaction_PT."Document No.";
+              IF ReversalReferenceNo_L = '' THEN
+                ReversalReferenceNo_L := FORMAT(CurrentVoucherCardTransaction_PT."Ser. No.", 0, 9);
+
+              SetRequestValues(NewVoucherCardTransaction_PT, CurrentVoucherCardTransaction_PT."Transaction Type"::Reversal, CurrentVoucherCardTransaction_PT."Request Amount",
+                               CurrentVoucherCardTransaction_PT."Request Currency Code", CurrentVoucherCardTransaction_PT."Request Card No.", ReversalReferenceNo_L);
+              TransactionCreated_R := AVSVoucherCardManagement_LC.CreateAutomaticReversalTransaction(NewVoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+            END;
+            // TC100295 +++
+            VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+            BEGIN
+              IF WirecardMgt_LC.CheckAutomaticReversal(CurrentVoucherCardTransaction_PT) THEN BEGIN
+                ReversalReferenceNo_L := CurrentVoucherCardTransaction_PT."Document No.";
+                IF ReversalReferenceNo_L = '' THEN
+                  ReversalReferenceNo_L := FORMAT(CurrentVoucherCardTransaction_PT."Ser. No.", 0, 9);
+
+                SetRequestValues(NewVoucherCardTransaction_PT, CurrentVoucherCardTransaction_PT."Transaction Type"::Reversal, CurrentVoucherCardTransaction_PT."Request Amount",
+                                 CurrentVoucherCardTransaction_PT."Request Currency Code", CurrentVoucherCardTransaction_PT."Request Card No.", ReversalReferenceNo_L);
+                TransactionCreated_R := WirecardMgt_LC.CreateAutomaticReversalTransaction(NewVoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+              END;
+            END;
+            // TC100295 ---
+            // TC100299 +++
+            VoucherCardSetup_LT."Voucher Card Type"::SVS:
+            BEGIN
+              IF SvsMgt_LC.CheckAutomaticReversal(CurrentVoucherCardTransaction_PT) THEN BEGIN
+                SetRequestValues(NewVoucherCardTransaction_PT, CurrentVoucherCardTransaction_PT."Transaction Type"::Reversal, CurrentVoucherCardTransaction_PT."Request Amount",
+                                 CurrentVoucherCardTransaction_PT."Request Currency Code", CurrentVoucherCardTransaction_PT."Request Card No.", ReversalReferenceNo_L);
+                TransactionCreated_R := SvsMgt_LC.CreateAutomaticReversalTransaction(NewVoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+              END;
+            END;
+            // TC100295 ---
+        END;
+
+      END;
+    END;
+
+    PROCEDURE InsertNewTransaction@1117300021(VAR VoucherCardTransaction_PT@1117300005 : Record 5053527;Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];Url_P@1117300008 : Text;Request_P@1117300002 : Text;RequestType_P@1117300004 : Text;RequestContentType_P@1117300003 : Text;RequestAcceptHeader_P@1117300006 : Text);
+    VAR
+      BigText_L@1117300007 : BigText;
+      SerNo_L@1117300010 : Integer;
+    BEGIN
+      IF NOT VoucherCardTransaction_PT.ISTEMPORARY THEN BEGIN
+        SerNo_L := GetNextSerNo(Location_P, POS_P);
+      END ELSE BEGIN
+        SerNo_L := VoucherCardTransaction_PT."Ser. No." + 1;
+      END;
+
+      VoucherCardTransaction_PT."Ser. No." := SerNo_L;
+      VoucherCardTransaction_PT.Location := Location_P;
+      VoucherCardTransaction_PT.POS := POS_P;
+      VoucherCardTransaction_PT.Url := Url_P;
+
+      IF Request_P <> '' THEN BEGIN
+        BigText_L.ADDTEXT(Request_P);
+        VoucherCardTransaction_PT.SetRequest(BigText_L);
+      END;
+
+      VoucherCardTransaction_PT."Request Type" := RequestType_P;
+      VoucherCardTransaction_PT."Request Date" := TODAY;
+      VoucherCardTransaction_PT."Request Time" := TIME;
+      // TC100242 +++
+      //VoucherCardTransaction_PT."Request Accept Header" := RequestContentType_P;
+      //VoucherCardTransaction_PT."Request Content Type" := RequestAcceptHeader_P;
+      VoucherCardTransaction_PT."Request Accept Header" := RequestAcceptHeader_P;
+      VoucherCardTransaction_PT."Request Content Type" := RequestContentType_P;
+      // TC100242 ---
+      VoucherCardTransaction_PT."Transaction Status Code" := GetStatusRequestCreated();
+
+      VoucherCardTransaction_PT.INSERT(NOT VoucherCardTransaction_PT.ISTEMPORARY);
+    END;
+
+    PROCEDURE SendTransaction@1117300006(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527) : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300001 : Record 5053536;
+    BEGIN
+      VoucherCardSetup_LT.GET(VoucherCardTransaction_PT.Location, VoucherCardTransaction_PT.POS);
+      EXIT(SendTransaction2(VoucherCardTransaction_PT, VoucherCardSetup_LT."Number of Send Retries"));
+    END;
+
+    PROCEDURE SendTransaction2@1117300024(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527;MaximumRetries_PT@1117300009 : Integer) : Boolean;
+    VAR
+      TransactionProcessMgt_LC@1117300001 : Codeunit 5053521;
+      Response_L@1117300002 : Text;
+      HttpStatusText_L@1117300003 : Text;
+      BigText_L@1117300005 : BigText;
+      HttpStatusCode_L@1117300004 : Integer;
+      Retry_L@1117300008 : Boolean;
+      VoucherCardSetup_LT@50000 : Record 5053536;
+    BEGIN
+      // Warnung: Wegen des VAR-Attributs kann der Parameter temporär sein oder nicht. Im Zweifelsfall prüfen!!
+      REPEAT
+        ClearStatusData(VoucherCardTransaction_PT);
+        VoucherCardTransaction_PT."Transaction Status Code" := GetStatusSendingRequest();
+        VoucherCardTransaction_PT.MODIFY(FALSE);
+        COMMIT;
+
+        CLEAR(TransactionProcessMgt_LC);
+        TransactionProcessMgt_LC.Initialize(VoucherCardTransaction_PT);
+        IF TransactionProcessMgt_LC.RUN THEN ;
+
+        VoucherCardTransaction_PT.LOCKTABLE;
+        IF TransactionProcessMgt_LC.CheckSuccess() THEN BEGIN
+          TransactionProcessMgt_LC.GetResponse(Response_L, HttpStatusCode_L, HttpStatusText_L);
+          CLEAR(BigText_L);
+          BigText_L.ADDTEXT(Response_L);
+          VoucherCardTransaction_PT.SetResponse(BigText_L);
+          VoucherCardTransaction_PT."Response Date" := TODAY;
+          VoucherCardTransaction_PT."Response Time" := TIME;
+          VoucherCardTransaction_PT."Transaction Status Code" := GetStatusOk();
+          CLEAR(VoucherCardTransaction_PT."Transaction Status Message");
+          VoucherCardTransaction_PT."Http Status Code" := FORMAT(HttpStatusCode_L, 0, 9);
+          VoucherCardTransaction_PT."Http Status Text" := HttpStatusText_L;
+        END ELSE BEGIN
+          // TC100237 +++
+          //VoucherCardTransaction_PT."Transaction Status Code" := GetStatusError();
+          VoucherCardTransaction_PT."Transaction Status Code" := GetStatusIgnore();
+          // TC100237 ---
+          // TC100299 +++
+          //VoucherCardTransaction_PT."Transaction Status Message" := COPYSTR(GETLASTERRORTEXT, 1, 250);
+          CLEAR(BigText_L);
+          BigText_L.ADDTEXT(GETLASTERRORTEXT);
+          VoucherCardTransaction_PT.SetStatusMessage(BigText_L);
+          // TC100299 ---
+        END;
+
+        VoucherCardTransaction_PT.MODIFY(FALSE); // Einmal ohne Trigger, um die BLOB-Felder in die Datenbank zu schreiben
+        VoucherCardTransaction_PT.MODIFY(NOT VoucherCardTransaction_PT.ISTEMPORARY);
+        COMMIT;
+
+        CLEAR(Retry_L);
+        IF MaximumRetries_PT > 1 THEN BEGIN
+          MaximumRetries_PT -= 1;
+          IF VoucherCardTransaction_PT."Transaction Status Code" <> GetStatusOk() THEN BEGIN
+            // TC100299 +++
+            //Retry_L := CONFIRM(Text004_G, FALSE, VoucherCardTransaction_PT."Transaction Status Message");
+            CLEAR(BigText_L);
+            VoucherCardTransaction_PT.GetStatusMessage(BigText_L);
+            Retry_L := CONFIRM(Text004_G, FALSE, FORMAT(BigText_L));
+            // TC100299 ---
+
+            // TC100299 +++
+            IF Retry_L THEN BEGIN
+              VoucherCardSetup_LT.GET(VoucherCardTransaction_PT.Location, VoucherCardTransaction_PT.POS);
+              IF VoucherCardSetup_LT."HTTP Failover URL" <> '' THEN BEGIN
+                VoucherCardTransaction_PT.Url := VoucherCardSetup_LT."HTTP Failover URL";
+                VoucherCardTransaction_PT.MODIFY;
+              END;
+            END;
+            // TC100299 ---
+          END;
+        END;
+      UNTIL NOT Retry_L;
+
+      EXIT(VoucherCardTransaction_PT."Transaction Status Code" = GetStatusOk());
+    END;
+
+    PROCEDURE ProcessResponseData@1117300010(VAR VoucherCardTransaction_PT@1117300004 : Record 5053527) : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300003 : Record 5053536;
+      PresentcardManagement_LC@1117300000 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      VoucherCardSetup_LT.GET(VoucherCardTransaction_PT.Location, VoucherCardTransaction_PT.POS);
+
+      CASE VoucherCardSetup_LT."Voucher Card Type" OF
+        VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+          PresentcardManagement_LC.ProcessResponseData(VoucherCardTransaction_PT);
+        // TC100294 +++
+        VoucherCardSetup_LT."Voucher Card Type"::AVS:
+          AVSVoucherCardManagement_LC.ProcessResponseData(VoucherCardTransaction_PT);
+        // TC100294 ---
+        // TC100295 +++
+        VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+          WirecardMgt_LC.ProcessResponseData(VoucherCardTransaction_PT);
+        // TC100295 ---
+        // TC100299 +++
+        VoucherCardSetup_LT."Voucher Card Type"::SVS:
+          SvsMgt_LC.ProcessResponseData(VoucherCardTransaction_PT);
+        // TC100299 ---
+      END;
+
+      EXIT(VoucherCardTransaction_PT."Transaction Status Code" = GetStatusOk());
+    END;
+
+    PROCEDURE HasResponseData@1117300022(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527) : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300001 : Record 5053536;
+      PresentcardManagement_LC@1117300002 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      VoucherCardSetup_LT.GET(VoucherCardTransaction_PT.Location, VoucherCardTransaction_PT.POS);
+
+      CASE VoucherCardSetup_LT."Voucher Card Type" OF
+        VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+          EXIT(PresentcardManagement_LC.HasResponseData(VoucherCardTransaction_PT));
+        // TC100294 +++
+        VoucherCardSetup_LT."Voucher Card Type"::AVS:
+          EXIT(AVSVoucherCardManagement_LC.HasResponseData(VoucherCardTransaction_PT));
+        // TC100294 ---
+        // TC100295 +++
+        VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+          EXIT(WirecardMgt_LC.HasResponseData(VoucherCardTransaction_PT));
+        // TC100295 ---
+        // TC100299 +++
+        VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+          EXIT(SvsMgt_LC.HasResponseData(VoucherCardTransaction_PT));
+        // TC100299 ---
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE IsResponseSuccessfull@1117300025(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527;VAR ErrorMessage_PT@1117300001 : Text) : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300002 : Record 5053536;
+      PresentcardManagement_LC@1117300003 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      CLEAR(ErrorMessage_PT);
+      VoucherCardSetup_LT.GET(VoucherCardTransaction_PT.Location, VoucherCardTransaction_PT.POS);
+
+      CASE VoucherCardSetup_LT."Voucher Card Type" OF
+        VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+          EXIT(PresentcardManagement_LC.IsResponseSuccessfull(VoucherCardTransaction_PT, ErrorMessage_PT));
+        // TC100294 +++
+        VoucherCardSetup_LT."Voucher Card Type"::AVS:
+          EXIT(AVSVoucherCardManagement_LC.IsResponseSuccessfull(VoucherCardTransaction_PT, ErrorMessage_PT));
+        // TC100294 ---
+        // TC100295 +++
+        VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+          EXIT(WirecardMgt_LC.IsResponseSuccessfull(VoucherCardTransaction_PT, ErrorMessage_PT));
+        // TC100295 ---
+        // TC100299 +++
+        VoucherCardSetup_LT."Voucher Card Type"::SVS:
+          EXIT(SvsMgt_LC.IsResponseSuccessfull(VoucherCardTransaction_PT, ErrorMessage_PT));
+        // TC100299 ---
+      END;
+
+      ErrorMessage_PT := Text006_G;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE IsResponseSuccessfull2@1117300011(VAR VoucherCardTransactArchive_PT@1117300000 : Record 5053528;VAR ErrorMessage_PT@1117300001 : Text) : Boolean;
+    VAR
+      TempVoucherCardTransaction_LT@1117300002 : TEMPORARY Record 5053527;
+    BEGIN
+      // TC100183
+      VoucherCardTransactArchive_PT.CALCFIELDS(Request, Response);
+
+      TempVoucherCardTransaction_LT.INIT();
+      TempVoucherCardTransaction_LT.CALCFIELDS(Request, Response);
+      TempVoucherCardTransaction_LT.TRANSFERFIELDS(VoucherCardTransactArchive_PT);
+      TempVoucherCardTransaction_LT.INSERT(FALSE);
+
+      EXIT(IsResponseSuccessfull(TempVoucherCardTransaction_LT, ErrorMessage_PT));
+    END;
+
+    PROCEDURE MarkReferenceAsCanceled@50005(VAR VoucherCardTransaction_PT@50000 : Record 5053527);
+    VAR
+      LocalVoucherCardTransaction_LT@50002 : Record 5053527;
+      ReversalReferenceNo_L@50003 : Text;
+      TempText_L@50001 : Text;
+    BEGIN
+      // TC100294
+      // Aktuell kann nur innerhalb eines Bons eine Gutscheinkarten-Transaktion stoniert werden.
+      // Falls sich dies ändert, muss der folgende Code entsprechend angepasst werden (per Web Service "Reversal := TRUE" setzen).
+
+      IF VoucherCardTransaction_PT."Transaction Type" <> VoucherCardTransaction_PT."Transaction Type"::Reversal THEN
+        EXIT;
+
+      ReversalReferenceNo_L := VoucherCardTransaction_PT."Reversal Reference No.";
+      IF ReversalReferenceNo_L = '' THEN
+        ReversalReferenceNo_L := VoucherCardTransaction_PT."Request Reversal Reference No.";
+
+      IF (ReversalReferenceNo_L <> '') AND IsResponseSuccessfull(VoucherCardTransaction_PT, TempText_L) THEN BEGIN
+        LocalVoucherCardTransaction_LT.SETRANGE("Document No.", ReversalReferenceNo_L);
+        // TC100295 +++
+        //LocalVoucherCardTransaction_LT.SETFILTER("Transaction Type", '%1|%2', LocalVoucherCardTransaction_LT."Transaction Type"::Credit, LocalVoucherCardTransaction_LT."Transaction Type"::Debit);
+        LocalVoucherCardTransaction_LT.SETFILTER("Transaction Type", '%1|%2|%3', LocalVoucherCardTransaction_LT."Transaction Type"::Credit, LocalVoucherCardTransaction_LT."Transaction Type"::Debit,
+                                                                                                                                            LocalVoucherCardTransaction_LT."Transaction Type"::Activate);
+        // TC100295 ---
+        IF LocalVoucherCardTransaction_LT.FINDLAST() THEN BEGIN
+          LocalVoucherCardTransaction_LT.Reversal := TRUE;
+          LocalVoucherCardTransaction_LT.MODIFY(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetTransactionUrl@1117300030(VoucherCardSetup_PT@1117300000 : Record 5053536;VAR ErrorMessage_P@1117300001 : Text) : Text;
+    VAR
+      PresentcardManagement_LC@1117300002 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+    BEGIN
+
+      CASE VoucherCardSetup_PT."Voucher Card Type" OF
+        VoucherCardSetup_PT."Voucher Card Type"::Presentcard:
+          EXIT(PresentcardManagement_LC.GetTransactionUrl(VoucherCardSetup_PT));
+        // TC100294 +++
+        VoucherCardSetup_PT."Voucher Card Type"::AVS:
+          EXIT(AVSVoucherCardManagement_LC.GetTransactionUrl(VoucherCardSetup_PT));
+        // TC100294 ---
+        // TC100295 +++
+        VoucherCardSetup_PT."Voucher Card Type"::Wirecard:
+          EXIT(WirecardMgt_LC.GetTransactionUrl(VoucherCardSetup_PT));
+        // TC100295 ---
+      END;
+
+      ErrorMessage_P := Text006_G;
+    END;
+
+    PROCEDURE GetReversalReference@1117300029(VAR VoucherCardTransaction_PT@1117300001 : Record 5053527;VoucherCardSetup_PT@1117300002 : Record 5053536;VAR Reference_P@1117300009 : Text;VAR ErrorMessage_P@1117300010 : Text) : Boolean;
+    VAR
+      PresentcardManagement_LC@1117300000 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+    BEGIN
+
+      CASE VoucherCardSetup_PT."Voucher Card Type" OF
+        VoucherCardSetup_PT."Voucher Card Type"::Presentcard:
+          EXIT(PresentcardManagement_LC.GetReversalReference(VoucherCardTransaction_PT, Reference_P));
+        // TC100294 +++
+        VoucherCardSetup_PT."Voucher Card Type"::AVS:
+          EXIT(AVSVoucherCardManagement_LC.GetReversalReference(VoucherCardTransaction_PT, Reference_P));
+        // TC100294 ---
+        // TC100295 +++
+        VoucherCardSetup_PT."Voucher Card Type"::Wirecard:
+          EXIT(WirecardMgt_LC.GetReversalReference(VoucherCardTransaction_PT, Reference_P));
+        // TC100295 ---
+      END;
+
+      ErrorMessage_P := Text006_G;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetReversalReferenceDocumentNo@50004(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527;VAR Reference_P@1117300001 : Text) : Boolean;
+    VAR
+      VoucherCardTransaction_LT@1117300009 : Record 5053527;
+      VoucherCardTransactArchive_LT@1117300008 : Record 5053528;
+      ErrorMsg_L@50000 : Text;
+    BEGIN
+      // TC100294
+      CLEAR(Reference_P);
+
+      IF NOT VoucherCardTransaction_PT.ISTEMPORARY THEN BEGIN
+        VoucherCardTransaction_LT.SETRANGE("Receipt No.", VoucherCardTransaction_PT."Receipt No.");
+        VoucherCardTransaction_LT.SETRANGE("Process No.", VoucherCardTransaction_PT."Process No.");
+        IF VoucherCardTransaction_PT."Receipt Line No." > 0 THEN
+          VoucherCardTransaction_LT.SETRANGE("Receipt Line No.", VoucherCardTransaction_PT."Receipt Line No.");
+        IF VoucherCardTransaction_PT."Request Card No." <> '' THEN
+          VoucherCardTransaction_LT.SETRANGE("Card No.", VoucherCardTransaction_PT."Request Card No.");
+        VoucherCardTransaction_LT.SETRANGE("Receipt Location", VoucherCardTransaction_PT."Receipt Location");
+        VoucherCardTransaction_LT.SETRANGE("Receipt POS", VoucherCardTransaction_PT."Receipt POS");
+        // TC100295 +++
+        //VoucherCardTransaction_LT.SETFILTER("Transaction Type", '%1|%2', VoucherCardTransaction_LT."Transaction Type"::Credit, VoucherCardTransaction_LT."Transaction Type"::Debit);
+        VoucherCardTransaction_LT.SETFILTER("Transaction Type", '%1|%2|%3', VoucherCardTransaction_LT."Transaction Type"::Credit, VoucherCardTransaction_LT."Transaction Type"::Debit,
+                                                                                                                                  VoucherCardTransaction_LT."Transaction Type"::Activate);
+        // TC100295 ---
+        VoucherCardTransaction_LT.SETRANGE(Reversal, FALSE);
+        IF VoucherCardTransaction_LT.FINDSET() THEN BEGIN
+          REPEAT
+            // TC100295 +++
+            //IF (VoucherCardTransaction_LT."Document No." <> '' THEN BEGIN
+            IF (VoucherCardTransaction_LT."Document No." <> '') AND IsResponseSuccessfull(VoucherCardTransaction_LT, ErrorMsg_L) THEN BEGIN
+            // TC100295 ---
+              Reference_P := VoucherCardTransaction_LT."Document No.";
+            END;
+          UNTIL (Reference_P <> '') OR (VoucherCardTransaction_LT.NEXT() = 0);
+        END;
+
+        IF Reference_P = '' THEN BEGIN
+          VoucherCardTransactArchive_LT.SETRANGE("Receipt No.", VoucherCardTransaction_PT."Receipt No.");
+          VoucherCardTransactArchive_LT.SETRANGE("Process No.", VoucherCardTransaction_PT."Process No.");
+          IF VoucherCardTransaction_PT."Receipt Line No." > 0 THEN
+            VoucherCardTransactArchive_LT.SETRANGE("Receipt Line No.", VoucherCardTransaction_PT."Receipt Line No.");
+          IF VoucherCardTransaction_PT."Request Card No." <> '' THEN
+            VoucherCardTransactArchive_LT.SETRANGE("Card No.", VoucherCardTransaction_PT."Request Card No.");
+          VoucherCardTransactArchive_LT.SETRANGE("Receipt Location", VoucherCardTransaction_PT."Receipt Location");
+          VoucherCardTransactArchive_LT.SETRANGE("Receipt POS", VoucherCardTransaction_PT."Receipt POS");
+          // TC100295 +++
+          //VoucherCardTransactArchive_LT.SETFILTER("Transaction Type", '%1|%2', VoucherCardTransactArchive_LT."Transaction Type"::Credit, VoucherCardTransactArchive_LT."Transaction Type"::Debit);
+          VoucherCardTransactArchive_LT.SETFILTER("Transaction Type", '%1|%2|%3', VoucherCardTransactArchive_LT."Transaction Type"::Credit, VoucherCardTransactArchive_LT."Transaction Type"::Debit,
+                                                                                                                                            VoucherCardTransactArchive_LT."Transaction Type"::Activate);
+          // TC100295 ---
+          VoucherCardTransactArchive_LT.SETRANGE(Reversal, FALSE);
+          IF VoucherCardTransactArchive_LT.FINDSET() THEN BEGIN
+            REPEAT
+              IF VoucherCardTransactArchive_LT."Document No." <> '' THEN BEGIN
+                Reference_P := VoucherCardTransactArchive_LT."Document No.";
+              END;
+            UNTIL (Reference_P <> '') OR (VoucherCardTransactArchive_LT.NEXT() = 0);
+          END;
+        END;
+      END ELSE BEGIN
+        VoucherCardTransaction_LT := VoucherCardTransaction_PT;
+        VoucherCardTransaction_LT.COPYFILTERS(VoucherCardTransaction_PT);
+
+        VoucherCardTransaction_PT.SETRANGE("Receipt No.", VoucherCardTransaction_LT."Receipt No.");
+        VoucherCardTransaction_PT.SETRANGE("Process No.", VoucherCardTransaction_LT."Process No.");
+        IF VoucherCardTransaction_LT."Receipt Line No." > 0 THEN
+          VoucherCardTransaction_PT.SETRANGE("Receipt Line No.", VoucherCardTransaction_LT."Receipt Line No.");
+        IF VoucherCardTransaction_LT."Request Card No." <> '' THEN
+          VoucherCardTransaction_PT.SETRANGE("Card No.", VoucherCardTransaction_LT."Request Card No.");
+        VoucherCardTransaction_PT.SETRANGE("Receipt Location", VoucherCardTransaction_LT."Receipt Location");
+        VoucherCardTransaction_PT.SETRANGE("Receipt POS", VoucherCardTransaction_LT."Receipt POS");
+        VoucherCardTransaction_PT.SETFILTER("Transaction Type", '%1|%2', VoucherCardTransaction_PT."Transaction Type"::Credit, VoucherCardTransaction_PT."Transaction Type"::Debit);
+        VoucherCardTransaction_PT.SETRANGE(Reversal, FALSE);
+        IF VoucherCardTransaction_PT.FINDSET() THEN BEGIN
+          REPEAT
+            // TC100295 +++
+            //IF VoucherCardTransaction_PT."Document No." <> '' THEN BEGIN
+            IF (VoucherCardTransaction_PT."Document No." <> '') AND IsResponseSuccessfull(VoucherCardTransaction_PT, ErrorMsg_L) THEN BEGIN
+            // TC100295 ---
+              Reference_P := VoucherCardTransaction_PT."Document No.";
+            END;
+          UNTIL (Reference_P <> '') OR (VoucherCardTransaction_PT.NEXT() = 0);
+        END;
+
+        VoucherCardTransaction_PT := VoucherCardTransaction_LT;
+        VoucherCardTransaction_PT.COPYFILTERS(VoucherCardTransaction_LT);
+      END;
+
+      EXIT(Reference_P <> '');
+    END;
+
+    PROCEDURE UpdateRequestData@1117300000(VAR VoucherCardTransaction_PT@1117300001 : Record 5053527;VAR ErrorMessage_P@1117300000 : Text) Success_R : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300003 : Record 5053536;
+      PresentcardManagement_LC@1117300002 : Codeunit 5053522;
+      AVSVoucherCardManagement_LC@50000 : Codeunit 5053524;
+      WirecardMgt_LC@50001 : Codeunit 5053523;
+      SvsMgt_LC@50002 : Codeunit 5053525;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+
+      VoucherCardSetup_LT.GET(VoucherCardTransaction_PT.Location, VoucherCardTransaction_PT.POS);
+      CASE VoucherCardSetup_LT."Voucher Card Type" OF
+        VoucherCardSetup_LT."Voucher Card Type"::Presentcard:
+          Success_R := PresentcardManagement_LC.UpdateRequestData(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+        // TC100294 +++
+        VoucherCardSetup_LT."Voucher Card Type"::AVS:
+          Success_R := AVSVoucherCardManagement_LC.UpdateRequestData(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+        // TC100294 ---
+        // TC100295 +++
+        VoucherCardSetup_LT."Voucher Card Type"::Wirecard:
+          Success_R := WirecardMgt_LC.UpdateRequestData(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+        // TC100295 ---
+        // TC100299 +++
+        VoucherCardSetup_LT."Voucher Card Type"::SVS:
+          Success_R := SvsMgt_LC.UpdateRequestData(VoucherCardTransaction_PT, VoucherCardSetup_LT, ErrorMessage_P);
+        // TC100299 ---
+        ELSE
+          ErrorMessage_P := Text006_G;
+      END;
+    END;
+
+    PROCEDURE SendAndProcessAllTransactions@1117300023(ShowStatus_P@1117300003 : Boolean;VAR TransactionCount_P@1117300007 : Integer;VAR TransactionErrorCount_P@1117300008 : Integer);
+    VAR
+      VoucherCardSetup_LT@1117300004 : Record 5053536;
+      VoucherCardTransaction_LT@1117300001 : Record 5053527;
+      TempText_L@1117300005 : Text;
+      Url_L@1117300006 : Text;
+      HasResponse_L@1117300002 : Boolean;
+      Window_L@1117300000 : Dialog;
+    BEGIN
+      CLEAR(TransactionCount_P);
+      CLEAR(TransactionErrorCount_P);
+
+      VoucherCardTransaction_LT.LOCKTABLE;
+      VoucherCardTransaction_LT.SETRANGE("Transaction Status Code", GetStatusError());
+      IF VoucherCardTransaction_LT.FINDSET() THEN BEGIN
+        IF ShowStatus_P THEN BEGIN
+          Window_L.OPEN(Text005_G);
+        END;
+
+        REPEAT
+          IF ShowStatus_P THEN BEGIN
+            Window_L.UPDATE(1, VoucherCardTransaction_LT.Location);
+            Window_L.UPDATE(2, VoucherCardTransaction_LT.POS);
+            Window_L.UPDATE(3, VoucherCardTransaction_LT."Ser. No.");
+          END;
+
+          TransactionCount_P += 1;
+          HasResponse_L := HasResponseData(VoucherCardTransaction_LT);
+          IF NOT HasResponse_L THEN BEGIN
+            IF (VoucherCardSetup_LT.Location <> VoucherCardTransaction_LT.Location) OR (VoucherCardSetup_LT.POS <> VoucherCardTransaction_LT.POS) THEN BEGIN
+              VoucherCardSetup_LT.GET(VoucherCardTransaction_LT.Location, VoucherCardTransaction_LT.POS);
+              Url_L := GetTransactionUrl(VoucherCardSetup_LT, TempText_L);
+            END;
+
+            IF (Url_L <> '') AND (VoucherCardTransaction_LT.Url <> Url_L) THEN BEGIN
+              VoucherCardTransaction_LT.Url := Url_L;
+            END;
+
+            IF SendTransaction2(VoucherCardTransaction_LT, 1) THEN BEGIN
+              HasResponse_L := HasResponseData(VoucherCardTransaction_LT);
+            END;
+          END;
+
+          IF HasResponse_L THEN BEGIN
+            ProcessResponseData(VoucherCardTransaction_LT);
+          END;
+
+          // TC100259 +++
+          //IF VoucherCardTransaction_LT."Transaction Status Code" = GetStatusError() THEN BEGIN
+          IF VoucherCardTransaction_LT."Transaction Status Code" <> GetStatusOk() THEN BEGIN
+          // TC100259 ---
+            TransactionErrorCount_P += 1;
+          END;
+        UNTIL VoucherCardTransaction_LT.NEXT() = 0;
+
+        IF ShowStatus_P THEN BEGIN
+          Window_L.CLOSE();
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetRequestValues@1117300032(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527;TransactionType_P@1117300005 : Integer;Amount_P@1117300001 : Decimal;CurrencyCode_P@1117300002 : Code[10];CardNo_P@1117300003 : Text;ReversalReferenceNo_P@1117300004 : Text);
+    BEGIN
+      VoucherCardTransaction_PT."Transaction Type" := TransactionType_P;
+      VoucherCardTransaction_PT."Request Amount" := Amount_P;
+      VoucherCardTransaction_PT."Request Currency Code" := CurrencyCode_P;
+      VoucherCardTransaction_PT."Request Card No." := CardNo_P;
+      VoucherCardTransaction_PT."Request Reversal Reference No." := ReversalReferenceNo_P;
+    END;
+
+    PROCEDURE ClearStatusData@1117300002(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527);
+    BEGIN
+      CLEAR(VoucherCardTransaction_PT."Transaction Status Code");
+      CLEAR(VoucherCardTransaction_PT."Transaction Status Message");
+      CLEAR(VoucherCardTransaction_PT."Http Status Code");
+      CLEAR(VoucherCardTransaction_PT."Http Status Text");
+    END;
+
+    PROCEDURE ClearResponseData@1117300003(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527);
+    BEGIN
+      CLEAR(VoucherCardTransaction_PT.Response);
+      CLEAR(VoucherCardTransaction_PT."Response Type");
+      CLEAR(VoucherCardTransaction_PT."Response Date");
+      CLEAR(VoucherCardTransaction_PT."Response Time");
+    END;
+
+    PROCEDURE ClearProcessedData@1117300008(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527);
+    BEGIN
+      CLEAR(VoucherCardTransaction_PT."Transaction Result");
+      CLEAR(VoucherCardTransaction_PT."Transaction Amount");
+      CLEAR(VoucherCardTransaction_PT."Currency Code");
+      CLEAR(VoucherCardTransaction_PT.Date);
+      CLEAR(VoucherCardTransaction_PT.Time);
+      CLEAR(VoucherCardTransaction_PT."Document No.");
+      CLEAR(VoucherCardTransaction_PT."Sequence No.");
+      CLEAR(VoucherCardTransaction_PT."Reversal Reference No.");
+      CLEAR(VoucherCardTransaction_PT."Terminal ID");
+      CLEAR(VoucherCardTransaction_PT."Card No.");
+      CLEAR(VoucherCardTransaction_PT."Expiry Date");
+      CLEAR(VoucherCardTransaction_PT.Reversal);
+      CLEAR(VoucherCardTransaction_PT."Remaining Amount");
+      CLEAR(VoucherCardTransaction_PT."Transaction Result Message");
+
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Text1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Text2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Text3");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Text4");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Text5");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Boolean1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Boolean2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Boolean3");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Boolean4");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Boolean5");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Option1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Option2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Option3");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Option4");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Option5");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Integer1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Integer2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Integer3");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Integer4");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Integer5");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Code1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Code2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Code3");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Code4");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Code5");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Decimal1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Decimal2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Decimal3");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Decimal4");
+      // TC100294 +++
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Decimal5");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Time1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Time2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Date1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Date2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve DateTime1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve DateTime2");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Blob1");
+      CLEAR(VoucherCardTransaction_PT."Repl Reserve Blob2");
+      // TC100294 ---
+    END;
+
+    PROCEDURE GetNextSerNo@1117300001(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]) SerNo_R : Integer;
+    VAR
+      VoucherCardTransaction_LT@1117300002 : Record 5053527;
+      VoucherCardTransactArchive_LT@1117300003 : Record 5053528;
+    BEGIN
+      VoucherCardTransaction_LT.LOCKTABLE();
+      VoucherCardTransactArchive_LT.LOCKTABLE();
+
+      VoucherCardTransaction_LT.SETRANGE(Location, Location_P);
+      VoucherCardTransaction_LT.SETRANGE(POS, POS_P);
+      IF VoucherCardTransaction_LT.FINDLAST() THEN BEGIN
+        SerNo_R := VoucherCardTransaction_LT."Ser. No.";
+      END;
+
+      VoucherCardTransactArchive_LT.SETRANGE(Location, Location_P);
+      VoucherCardTransactArchive_LT.SETRANGE(POS, POS_P);
+      IF VoucherCardTransactArchive_LT.FINDLAST() THEN BEGIN
+        IF VoucherCardTransactArchive_LT."Ser. No." > SerNo_R THEN
+          SerNo_R := VoucherCardTransactArchive_LT."Ser. No.";
+      END;
+
+      SerNo_R += 1;
+    END;
+
+    PROCEDURE GetStatusOk@1117300014() : Text;
+    BEGIN
+      EXIT('ok');
+    END;
+
+    PROCEDURE GetStatusError@1117300015() : Text;
+    BEGIN
+      EXIT('error');
+    END;
+
+    PROCEDURE GetStatusWarning@1117300018() : Text;
+    BEGIN
+      EXIT('warning');
+    END;
+
+    PROCEDURE GetStatusRequestCreated@1117300012() : Text;
+    BEGIN
+      EXIT('request_created');
+    END;
+
+    PROCEDURE GetStatusSendingRequest@1117300013() : Text;
+    BEGIN
+      EXIT('sending_request');
+    END;
+
+    PROCEDURE GetStatusIgnore@1117300027() : Text;
+    BEGIN
+      // TC100237
+      EXIT('ignore');
+    END;
+
+    PROCEDURE GetRequestTypeHttpGet@1117300004() : Text;
+    BEGIN
+      EXIT('http_get');
+    END;
+
+    PROCEDURE GetRequestTypeHttpPost@1117300005() : Text;
+    BEGIN
+      EXIT('http_post');
+    END;
+
+    PROCEDURE GetRequestTypeTcpIp@50006() : Text;
+    BEGIN
+      // TC100299
+
+      EXIT('tcp_ip');
+    END;
+
+    PROCEDURE PopulateTestPageTransaction@1117300007(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];VAR TestPageTransaction_PT@1117300002 : Record 5053527);
+    VAR
+      VoucherCardSetup_LT@1117300003 : Record 5053536;
+      TempText_L@1117300004 : Text;
+    BEGIN
+      VoucherCardSetup_LT.GET(Location_P, POS_P);
+
+      CLEAR(TestPageTransaction_PT);
+      TestPageTransaction_PT.INIT();
+      TestPageTransaction_PT."Ser. No." := GetNextSerNo(Location_P, POS_P);
+      TestPageTransaction_PT.Location := Location_P;
+      TestPageTransaction_PT.POS := POS_P;
+      TestPageTransaction_PT.Url := GetTransactionUrl(VoucherCardSetup_LT, TempText_L);
+      //TestPageTransaction_PT."Request Type" := GetRequestTypeHttpGet(); // TC100294
+      TestPageTransaction_PT."Request Date" := TODAY;
+      TestPageTransaction_PT."Request Time" := TIME;
+      TestPageTransaction_PT."Transaction Status Code" := GetStatusRequestCreated();
+      TestPageTransaction_PT.INSERT(TRUE);
+    END;
+
+    PROCEDURE InitializeTestPageTransaction@1117300034(CashRegisterSetup_PT@1117300005 : Record 5053250;TransactionType_P@1117300001 : Integer;Amount_P@1117300006 : Decimal;CurrencyCode_P@1117300009 : Code[10];CardNo_P@1117300007 : Text;ReversalReferenceNo_P@1117300008 : Text;VAR TestPageTransaction_PT@1117300004 : Record 5053527);
+    VAR
+      VoucherCardTransaction_LT@1117300002 : Record 5053527;
+      ErrorMessage_L@1117300000 : Text;
+    BEGIN
+      CLEAR(ErrorMessage_L);
+      VoucherCardTransaction_LT := TestPageTransaction_PT;
+      VoucherCardTransaction_LT.COPYFILTERS(TestPageTransaction_PT);
+
+      IF (HasResponseData(TestPageTransaction_PT)) OR (IsResponseSuccessfull(TestPageTransaction_PT, ErrorMessage_L)) THEN BEGIN
+        TestPageTransaction_PT.INIT();
+
+        CASE TransactionType_P OF
+          TestPageTransaction_PT."Transaction Type"::Balance:
+            CreateBalanceCheckTransaction(CashRegisterSetup_PT, CurrencyCode_P, CardNo_P, TestPageTransaction_PT, ErrorMessage_L);
+          TestPageTransaction_PT."Transaction Type"::Credit:
+            CreateCreditTransaction(CashRegisterSetup_PT, Amount_P, CurrencyCode_P, CardNo_P, TestPageTransaction_PT, ErrorMessage_L);
+          TestPageTransaction_PT."Transaction Type"::Debit:
+            CreateDebitTransaction(CashRegisterSetup_PT, Amount_P, CurrencyCode_P, CardNo_P, TestPageTransaction_PT, ErrorMessage_L);
+          TestPageTransaction_PT."Transaction Type"::Reversal:
+            CreateReversalTransaction(CashRegisterSetup_PT, Amount_P, CurrencyCode_P, CardNo_P, ReversalReferenceNo_P, TestPageTransaction_PT, ErrorMessage_L)
+          ELSE
+            ERROR(Text001_G);
+        END;
+      END ELSE BEGIN
+        SetRequestValues(TestPageTransaction_PT, TransactionType_P, Amount_P, CurrencyCode_P, CardNo_P, ReversalReferenceNo_P);
+        TestPageTransaction_PT."Request Date" := TODAY;
+        TestPageTransaction_PT."Request Time" := TIME;
+        IF UpdateRequestData(TestPageTransaction_PT, ErrorMessage_L) THEN BEGIN
+          TestPageTransaction_PT.MODIFY(FALSE); // Zuerst die BLOB-Felder in die Datenbank schreiben
+          TestPageTransaction_PT.MODIFY(NOT TestPageTransaction_PT.ISTEMPORARY);
+        END;
+      END;
+
+      IF ErrorMessage_L <> '' THEN BEGIN
+        TestPageTransaction_PT := VoucherCardTransaction_LT;
+        TestPageTransaction_PT.COPYFILTERS(VoucherCardTransaction_LT);
+        MESSAGE(ErrorMessage_L);
+      END;
+    END;
+
+    PROCEDURE SendTestPageTransaction@1117300033(VAR TestPageTransaction_PT@1117300002 : Record 5053527) UpdatePage_R : Boolean;
+    VAR
+      Window_L@1117300001 : Dialog;
+      ErrorMessage_L@1117300000 : Text;
+      BigText_L@50001 : BigText;
+    BEGIN
+      IF HasResponseData(TestPageTransaction_PT) THEN BEGIN
+        ERROR(Text007_G);
+      END;
+
+      IF CONFIRM(Text008_G, FALSE, TestPageTransaction_PT.Url) THEN BEGIN
+        Window_L.OPEN(Text002_G);
+
+        IF SendTransaction(TestPageTransaction_PT) THEN BEGIN
+          IF ProcessResponseData(TestPageTransaction_PT) THEN BEGIN
+            IsResponseSuccessfull(TestPageTransaction_PT, ErrorMessage_L);
+          END;
+        END;
+        Window_L.CLOSE();
+        UpdatePage_R := TRUE;
+
+        IF ErrorMessage_L <> '' THEN BEGIN
+          MESSAGE(ErrorMessage_L);
+        END;
+
+        IF TestPageTransaction_PT."Transaction Status Code" <> GetStatusOk() THEN BEGIN
+          // TC100299 +++
+          //MESSAGE(TestPageTransaction_PT."Transaction Status Message");
+          TestPageTransaction_PT.GetStatusMessage(BigText_L);
+          MESSAGE(FORMAT(BigText_L));
+          // TC100299 ---
+        END;
+      END;
+    END;
+
+    PROCEDURE GetCurrencyCode@1117300020(ReceiptLine_PT@1117300000 : Record 5053251) CurrencyCode_R : Code[10];
+    VAR
+      POSFormTextInfo_LT@1117300001 : Record 5053500;
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+      TableInstanceManagement_LC@1117300003 : Codeunit 5053348;
+    BEGIN
+      IF ReceiptLine_PT."Currency Code" <> '' THEN BEGIN
+        CurrencyCode_R := ReceiptLine_PT."Currency Code";
+      END ELSE BEGIN
+        CurrencyCode_R := 'EUR';
+        IF TableInstanceManagement_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+          IF POSFormTextInfo_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS) THEN BEGIN
+            IF POSFormTextInfo_LT."POS Curreny Code" <> '' THEN BEGIN
+              CurrencyCode_R := POSFormTextInfo_LT."POS Curreny Code";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ArchiveTransactions@1117300031(VAR TransactionFilter_PT@1117300000 : Record 5053527);
+    VAR
+      VoucherCardTransaction_LT@1117300002 : Record 5053527;
+      VoucherCardTransactArchive_LT@1117300003 : Record 5053528;
+    BEGIN
+      VoucherCardTransaction_LT.LOCKTABLE;
+      VoucherCardTransaction_LT.COPYFILTERS(TransactionFilter_PT);
+      IF VoucherCardTransaction_LT.FINDSET() THEN BEGIN
+        REPEAT
+          VoucherCardTransaction_LT.CALCFIELDS(Request, Response);
+          VoucherCardTransactArchive_LT.INIT();
+          VoucherCardTransactArchive_LT.CALCFIELDS(Request, Response);
+          VoucherCardTransactArchive_LT.TRANSFERFIELDS(VoucherCardTransaction_LT, TRUE);
+          VoucherCardTransactArchive_LT."Archive Date" := TODAY;
+          VoucherCardTransactArchive_LT."Archive Time" := TIME;
+          VoucherCardTransactArchive_LT.INSERT();
+        UNTIL VoucherCardTransaction_LT.NEXT() = 0;
+
+        IF VoucherCardTransaction_LT.FINDSET() THEN BEGIN
+          VoucherCardTransaction_LT.DELETEALL();
+        END;
+      END;
+    END;
+
+    PROCEDURE ChangeStatusIfNotSuccessfull@1117300026(VAR VoucherCardTransaction_PT@1117300000 : Record 5053527;NewStatus_P@1117300001 : Text) : Boolean;
+    BEGIN
+      // TC100237
+      IF VoucherCardTransaction_PT."Transaction Status Code" = GetStatusOk() THEN
+        EXIT;
+
+      VoucherCardTransaction_PT."Transaction Status Code" := NewStatus_P;
+      VoucherCardTransaction_PT.MODIFY(NOT VoucherCardTransaction_PT.ISTEMPORARY);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetAmountIntegerText@50003(Amount_P@1117300003 : Decimal;CurrencyCode_P@1117300002 : Code[10]) : Text;
+    VAR
+      Integer_L@1117300000 : Integer;
+      RoundingPrecision_L@1117300001 : Decimal;
+    BEGIN
+      // TC100294
+      RoundingPrecision_L := GetCurrencyPrecision(CurrencyCode_P);
+      Integer_L := ABS(Amount_P) / RoundingPrecision_L;
+      EXIT(FORMAT(Integer_L, 0, 9));
+    END;
+
+    PROCEDURE ConvertAmountTextToDecimal@50000(AmountText_P@1117300000 : Text;CurrencyCode_P@1117300001 : Code[10];VAR Amount_P@1117300004 : Decimal) : Boolean;
+    VAR
+      RoundingPrecision_L@1117300002 : Decimal;
+      AmountInteger_L@1117300003 : Integer;
+    BEGIN
+      // TC100294
+      CLEAR(Amount_P);
+      IF EVALUATE(AmountInteger_L, AmountText_P, 9) THEN BEGIN
+        RoundingPrecision_L := GetCurrencyPrecision(CurrencyCode_P);
+        Amount_P := AmountInteger_L * RoundingPrecision_L;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetMappedCurrencyCode@50001(ISO4217Code_P@1117300000 : Code[10]) CurrencyCode_R : Code[10];
+    VAR
+      CurrencyCodeMapping_LT@1117300001 : Record 5053542;
+      TempReceiptLine_LT@1117300002 : TEMPORARY Record 5053251;
+      VoucherCardTransactionMgt_LC@1117300003 : Codeunit 5053520;
+    BEGIN
+      // TC100294
+      CurrencyCodeMapping_LT.SETRANGE("ISO 4217 Code", ISO4217Code_P);
+      IF CurrencyCodeMapping_LT.FINDFIRST() THEN BEGIN
+        CurrencyCode_R := CurrencyCodeMapping_LT."Currency Code";
+      END ELSE BEGIN
+        CurrencyCode_R := GetCurrencyCode(TempReceiptLine_LT);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetCurrencyPrecision@50002(CurrencyCode_P@1117300000 : Code[10]) ReturnValue_R : Decimal;
+    VAR
+      Currency_LT@1117300001 : Record 4;
+      GLSetup_LT@1117300002 : Record 98;
+    BEGIN
+      // TC100294
+      // Rundungspräzision für die Betragsübernahme ermitteln
+      IF Currency_LT.GET(CurrencyCode_P) THEN BEGIN
+        ReturnValue_R := Currency_LT."Amount Rounding Precision";
+      END ELSE BEGIN
+        GLSetup_LT.GET();
+        ReturnValue_R := GLSetup_LT."Amount Rounding Precision";
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100177
+      TC100183
+      TC100237
+      TC100242
+      TC100259
+      TC100294
+      TC100295
+      TC100299
+    }
+    END.
+  }
+}
+

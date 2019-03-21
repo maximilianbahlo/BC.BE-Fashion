@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,FN10.00;
   }
   PROPERTIES
   {
@@ -109,7 +109,9 @@
                                   FormatDocumentFields(Header);
 
                                   IF NOT IsReportInPreviewMode AND ArchiveDocument THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,FALSE);
+                                    ArchiveManagement.StoreSalesDocument(Header,
+                                                                         FALSE,
+                                                                         FALSE);  //Fashion
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;

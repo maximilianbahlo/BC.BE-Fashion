@@ -1,0 +1,149 @@
+﻿OBJECT Page 5053630 POS Lookup Receipt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.17;
+    Time=18:05:36;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bonauswahl;
+               ENU=Receipt selection;
+               ESP=Bonauswahl;
+               FRA=Bonauswahl;
+               ITA=Bonauswahl;
+               DES=Bonauswahl;
+               DEA=Bonauswahl];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053252;
+    PageType=List;
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 50004;1  ;Group     ;
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location;
+                           ESP=Ubicación;
+                           FRA=Site;
+                           ITA=Ubicazione;
+                           DES=Lagerort;
+                           DEA=Lagerort];
+                SourceExpr=Location_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;   // TC100114
+                           END;
+                            }
+
+    { 50003;2  ;Field     ;
+                CaptionML=[DEU=Kasse;
+                           ENU=POS;
+                           ESP=TPV;
+                           FRA=Caisse;
+                           ITA=POS;
+                           DES=Kasse;
+                           DEA=Kasse];
+                SourceExpr=Pos_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;   // TC100114
+                           END;
+                            }
+
+    { 50000;2  ;Field     ;
+                CaptionML=[DEU=Bonnummer;
+                           ENU=Receipt No.;
+                           ESP=Nº recibo;
+                           FRA=Nº bon;
+                           ITA=Num. scontrino;
+                           DES=Bonnummer;
+                           DEA=Bonnummer];
+                SourceExpr=Receipt_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;   // TC100114
+                           END;
+                            }
+
+    { 50001;2  ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date;
+                           DES=Datum;
+                           DEA=Datum];
+                SourceExpr=Date_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;   // TC100114
+                           END;
+                            }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Date }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Clock Time" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Salesperson Code" }
+
+  }
+  CODE
+  {
+    VAR
+      Location_G@50003 : Code[10];
+      Pos_G@50002 : Code[10];
+      Receipt_G@50001 : Text;
+      Date_G@50000 : Text;
+
+    LOCAL PROCEDURE PerformFilter@50000();
+    BEGIN
+      // TC100114
+
+      SETRANGE(Location);
+      SETRANGE(POS);
+      SETRANGE("Receipt No.");
+      SETRANGE(Date);
+
+      IF Location_G <> '' THEN
+        SETFILTER(Location, Location_G);
+
+      IF Pos_G <> '' THEN
+        SETFILTER(POS, Pos_G);
+
+      IF Receipt_G <> '' THEN
+        SETFILTER("Receipt No.", Receipt_G);
+
+      IF Date_G <> '' THEN
+        SETFILTER(Date, Date_G);
+
+      IF FINDSET THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+      TC100114
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,653 @@
+﻿OBJECT Codeunit 5053551 Sales Data XML Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300008 : TextConst 'DEU=SalesData;ENU=SalesData;ESP=SalesData;FRA=SalesData;ITA=SalesData;DES=SalesData;DEA=SalesData';
+      Text002_G@1117300007 : TextConst 'DEU=LineTypeName;ENU=LineTypeName;ESP=LineTypeName;FRA=LineTypeName;ITA=LineTypeName;DES=LineTypeName;DEA=LineTypeName';
+      Text003_G@1117300006 : TextConst 'DEU=LineTypeId;ENU=LineTypeId;ESP=LineTypeId;FRA=LineTypeId;ITA=LineTypeId;DES=LineTypeId;DEA=LineTypeId';
+      Text004_G@1117300005 : TextConst 'DEU=Current;ENU=Current;ESP=Current;FRA=Current;ITA=Current;DES=Current;DEA=Current';
+      Text005_G@1117300004 : TextConst 'DEU=Original;ENU=Original;ESP=Original;FRA=Original;ITA=Original;DES=Original;DEA=Original';
+      XML_G@1117300000 : Text;
+      LineTypeName_G@1117300001 : Text;
+      LineTypeId_G@1117300002 : Text;
+      Text006_G@1117300011 : TextConst 'DEU=<![CDATA[;ENU=<![CDATA[;ESP=<![CDATA[;FRA=<![CDATA[;ITA=<![CDATA[;DES=<![CDATA[;DEA=<![CDATA[';
+      Text007_G@1117300012 : TextConst 'DEU=]]>;ENU=]]>;ESP=]]>;FRA=]]>;ITA=]]>;DES=]]>;DEA=]]>';
+      Text008_G@1117300010 : TextConst 'DEU=ValueType;ENU=ValueType;ESP=ValueType;FRA=ValueType;ITA=ValueType;DES=ValueType;DEA=ValueType';
+      Text009_G@1117300013 : TextConst 'DEU=Undefined;ENU=Undefined;ESP=Undefined;FRA=Undefined;ITA=Undefined;DES=Undefined;DEA=Undefined';
+      Text100_G@1117300003 : TextConst 'DEU=Ungültige XML-Struktur: %1;ENU=Invalid XML-structure: %1;ESP=estructura XML válido: %1;FRA=Structure XML non valide: %1;ITA=Struttura XML non valida: %1;DES=Ungültige XML-Struktur: %1;DEA=Ungültige XML-Struktur: %1';
+      ChildIteratorXml_G@1117300009 : Text;
+      Text101_G@1117300023 : TextConst 'DEU="Das Ändern des Werttyps ist nicht erlaubt. Ursprünglicher Werttyp=''%1'', neuer Werttyp=''%2''";ENU="It is not allowed to change the valuetype. Original valuetype=''%1'', new valuetype=''%2''";ESP=No se permite cambiar el tipo de valor.;FRA=Modification du type de valeur n''est pas autorisée.;ITA=Cambiando il tipo di valore non è consentito.;DES="Das Ändern des Werttyps ist nicht erlaubt. Ursprünglicher Werttyp=''%1'', neuer Werttyp=''%2''";DEA="Das Ändern des Werttyps ist nicht erlaubt. Ursprünglicher Werttyp=''%1'', neuer Werttyp=''%2''"';
+      Text200_G@1117300024 : TextConst 'DEU=Boolean;ENU=Boolean;ESP=Boolean;FRA=Boolean;ITA=Boolean;DES=Boolean;DEA=Boolean';
+      Text201_G@1117300025 : TextConst 'DEU=Integer;ENU=Integer;ESP=Integer;FRA=Integer;ITA=Integer;DES=Integer;DEA=Integer';
+      Text202_G@1117300026 : TextConst 'DEU=Decimal;ENU=Decimal;ESP=Decimal;FRA=Decimal;ITA=Decimal;DES=Decimal;DEA=Decimal';
+      Text203_G@1117300027 : TextConst 'DEU=Text;ENU=Text;ESP=Text;FRA=Text;ITA=Text;DES=Text;DEA=Text';
+      Text204_G@1117300028 : TextConst 'DEU=Code;ENU=Code;ESP=Code;FRA=Code;ITA=Code;DES=Code;DEA=Code';
+      Text205_G@1117300029 : TextConst 'DEU=Date;ENU=Date;ESP=Date;FRA=Date;ITA=Date;DES=Date;DEA=Date';
+      Text206_G@1117300030 : TextConst 'DEU=Time;ENU=Time;ESP=Time;FRA=Time;ITA=Time;DES=Time;DEA=Time';
+      Utility_G@1117300014 : Codeunit 5053330;
+
+    PROCEDURE LoadXml@1117300074(Xml_P@1117300000 : Text);
+    VAR
+      SubString_L@1117300004 : Text;
+      AttributeStart_L@1117300005 : Text;
+      Tag_L@1117300006 : Text;
+      CurrentValue_L@1117300007 : Text;
+      OriginalValue_L@1117300008 : Text;
+      RootStartElementClosingPosition_L@1117300003 : Integer;
+      AttributePosition_L@1117300002 : Integer;
+      AttributeEndPosition_L@1117300001 : Integer;
+      LineNo_L@1117300009 : Integer;
+    BEGIN
+      // @LoadXml()
+
+      XML_G := Xml_P;
+
+      RootStartElementClosingPosition_L := STRPOS(XML_G,'>');
+
+      CLEAR(LineTypeName_G);
+      AttributeStart_L := STRSUBSTNO('%1="',Text002_G);
+      AttributePosition_L := STRPOS(XML_G,AttributeStart_L);
+
+      IF RootStartElementClosingPosition_L > AttributePosition_L THEN BEGIN
+        AttributePosition_L += STRLEN(AttributeStart_L);
+
+        SubString_L := COPYSTR(XML_G,AttributePosition_L,RootStartElementClosingPosition_L - AttributePosition_L);
+        AttributeEndPosition_L := STRPOS(SubString_L,'"');
+        IF AttributeEndPosition_L > 0 THEN
+          LineTypeName_G := COPYSTR(SubString_L,1,AttributeEndPosition_L - 1);
+      END;
+
+      CLEAR(LineTypeId_G);
+      AttributeStart_L := STRSUBSTNO('%1="',Text003_G);
+      AttributePosition_L := STRPOS(XML_G,AttributeStart_L);
+
+      IF RootStartElementClosingPosition_L > AttributePosition_L THEN BEGIN
+        AttributePosition_L += STRLEN(AttributeStart_L);
+
+        SubString_L := COPYSTR(XML_G,AttributePosition_L,RootStartElementClosingPosition_L - AttributePosition_L);
+        AttributeEndPosition_L := STRPOS(SubString_L,'"');
+        IF AttributeEndPosition_L > 0 THEN
+          LineTypeId_G := COPYSTR(SubString_L,1,AttributeEndPosition_L - 1);
+      END;
+    END;
+
+    PROCEDURE GetCurrentXml@1117300013() : Text;
+    VAR
+      Xml_L@1117300008 : Text;
+      Tag_L@1117300000 : Text;
+      ValueType_L@1117300003 : Text;
+      Value_L@1117300001 : Text;
+      OriginalValue_L@1117300002 : Text;
+    BEGIN
+      // @GetCurrentXml()
+
+      OpenXmlDocument(Xml_L,LineTypeName_G,LineTypeId_G);
+
+      ResetChildPosition;
+      WHILE MoveToNextChild DO BEGIN
+        GetChildData(Tag_L,ValueType_L,Value_L,OriginalValue_L);
+        AppendChildToXmlDocument(Xml_L,Tag_L,ValueType_L,Value_L,OriginalValue_L);
+      END;
+
+      CloseXmlDocument(Xml_L);
+
+      EXIT(Xml_L);
+    END;
+
+    PROCEDURE GetOriginalXml@1117300003() : Text;
+    VAR
+      Xml_L@1117300000 : Text;
+      Tag_L@1117300003 : Text;
+      ValueType_L@1117300004 : Text;
+      Value_L@1117300002 : Text;
+      OriginalValue_L@1117300001 : Text;
+    BEGIN
+      // @GetOriginalXml()
+
+      OpenXmlDocument(Xml_L,LineTypeName_G,LineTypeId_G);
+
+      ResetChildPosition;
+      WHILE MoveToNextChild DO BEGIN
+        GetChildData(Tag_L,ValueType_L,Value_L,OriginalValue_L);
+        AppendChildToXmlDocument(Xml_L,Tag_L,ValueType_L,OriginalValue_L,OriginalValue_L);
+      END;
+
+      CloseXmlDocument(Xml_L);
+
+      EXIT(Xml_L);
+    END;
+
+    PROCEDURE SetValue@1117300053(Name_P@1117300000 : Text;Value_P@1117300001 : Text;ValueType_P@1117300005 : Text);
+    VAR
+      EncodedValue_L@1117300002 : Text;
+      ChildXml_L@1117300003 : Text;
+      ValueStartTag_L@1117300006 : Text;
+      OriginalValueType_L@1117300012 : Text;
+      ChildPosition_L@1117300010 : Integer;
+      TagStartPosition_L@1117300007 : Integer;
+      TagEndPosition_L@1117300008 : Integer;
+      ValueStartPosition_L@1117300009 : Integer;
+      ValueEndPosition_L@1117300011 : Integer;
+      RootEndElementPosition_L@1117300004 : Integer;
+    BEGIN
+      // @SetValue()
+
+      EncodedValue_L := EncodeCDataInXmlValue(Value_P);
+      ChildXml_L := GetChildXmlWithPosition(Name_P,ChildPosition_L);
+
+      IF ChildXml_L <> '' THEN BEGIN
+        OriginalValueType_L := GetChildValue(ChildXml_L,Text008_G);
+        IF ValueType_P <> OriginalValueType_L THEN
+          ERROR(Text101_G,OriginalValueType_L,ValueType_P);
+
+        ValueStartTag_L := STRSUBSTNO('<%1><![CDATA[',Text004_G);
+        TagStartPosition_L := STRPOS(ChildXml_L,ValueStartTag_L);
+        TagEndPosition_L := Utility_G.StrLastPos(ChildXml_L,STRSUBSTNO(']]></%1>',Text004_G));
+
+        IF TagEndPosition_L > TagStartPosition_L THEN BEGIN
+          ValueStartPosition_L :=  ChildPosition_L + TagStartPosition_L + STRLEN(ValueStartTag_L);
+          ValueEndPosition_L := ChildPosition_L + TagEndPosition_L;
+
+          XML_G := DELSTR(XML_G,ValueStartPosition_L,ValueEndPosition_L - ValueStartPosition_L);
+          XML_G := INSSTR(XML_G,EncodedValue_L,ValueStartPosition_L);
+        END;
+      END ELSE BEGIN
+        RootEndElementPosition_L := STRPOS(XML_G,STRSUBSTNO('</%1>',Text001_G));
+        XML_G := INSSTR(XML_G,CreateChildXml(Name_P,ValueType_P,EncodedValue_L,EncodedValue_L),RootEndElementPosition_L);
+      END;
+    END;
+
+    PROCEDURE GetCurrentValue@1117300043(Name_P@1117300000 : Text) : Text;
+    VAR
+      ChildXml_L@1117300004 : Text;
+      ValueStartTag_L@1117300003 : Text;
+      TagStartPosition_L@1117300002 : Integer;
+      TagEndPosition_L@1117300001 : Integer;
+    BEGIN
+      // @GetCurrentValue()
+
+      ChildXml_L := GetChildXml(Name_P);
+      IF ChildXml_L <> '' THEN
+        EXIT(GetChildValue(ChildXml_L,Text004_G));
+
+      EXIT('');
+    END;
+
+    PROCEDURE GetCurrentValue_Boolean@1117300016(Name_P@1117300001 : Text) : Boolean;
+    VAR
+      Bool_L@1117300000 : Boolean;
+    BEGIN
+      // @GetCurrentValue_Boolean()
+
+      IF EVALUATE(Bool_L,GetCurrentValue(Name_P)) THEN
+        EXIT(Bool_L);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetCurrentValue_Integer@1117300015(Name_P@1117300001 : Text) : Integer;
+    VAR
+      Integer_L@1117300000 : Integer;
+    BEGIN
+      // @GetCurrentValue_Integer()
+
+      IF EVALUATE(Integer_L,GetCurrentValue(Name_P)) THEN
+        EXIT(Integer_L);
+
+      EXIT(0);
+    END;
+
+    PROCEDURE GetCurrentValue_Decimal@1117300017(Name_P@1117300000 : Text) : Decimal;
+    VAR
+      Decimal_L@1117300001 : Decimal;
+    BEGIN
+      // @GetCurrentValue_Decimal()
+
+      IF EVALUATE(Decimal_L,GetCurrentValue(Name_P)) THEN
+        EXIT(Decimal_L);
+
+      EXIT(0.0);
+    END;
+
+    PROCEDURE GetOriginalValue@1117300014(Name_P@1117300002 : Text) : Text;
+    VAR
+      ChildXml_L@1117300003 : Text;
+      ValueStartTag_L@1117300004 : Text;
+      TagStartPosition_L@1117300000 : Integer;
+      TagEndPosition_L@1117300001 : Integer;
+    BEGIN
+      // @GetOriginalValue()
+
+      ChildXml_L := GetChildXml(Name_P);
+      IF ChildXml_L <> '' THEN
+        EXIT(GetChildValue(ChildXml_L,Text005_G));
+
+      EXIT('');
+    END;
+
+    PROCEDURE GetOriginalValue_Boolean@1117300068(Name_P@1117300001 : Text) : Boolean;
+    VAR
+      Bool_L@1117300000 : Boolean;
+    BEGIN
+      // @GetOriginalValue_Boolean()
+
+      IF EVALUATE(Bool_L,GetOriginalValue(Name_P)) THEN
+        EXIT(Bool_L);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetOriginalValue_Integer@1117300069(Name_P@1117300001 : Text) : Integer;
+    VAR
+      Integer_L@1117300000 : Integer;
+    BEGIN
+      // @GetOriginalValue_Integer()
+
+      IF EVALUATE(Integer_L,GetOriginalValue(Name_P)) THEN
+        EXIT(Integer_L);
+
+      EXIT(0);
+    END;
+
+    PROCEDURE GetOriginalValue_Decimal@1117300072(Name_P@1117300000 : Text) : Decimal;
+    VAR
+      Decimal_L@1117300001 : Decimal;
+    BEGIN
+      // @GetOriginalValue_Decimal()
+
+      IF EVALUATE(Decimal_L,GetOriginalValue(Name_P)) THEN
+        EXIT(Decimal_L);
+
+      EXIT(0.0);
+    END;
+
+    PROCEDURE GetLineTypeName@1117300006() : Text;
+    BEGIN
+      // @GetLineTypeName()
+
+      EXIT(LineTypeName_G);
+    END;
+
+    PROCEDURE GetLineTypeId@1117300009() : Text;
+    BEGIN
+      // @GetLineTypeId()
+
+      EXIT(LineTypeId_G);
+    END;
+
+    PROCEDURE OpenXmlDocument@1117300021(VAR Xml_P@1117300000 : Text;LineTypeName_P@1117300001 : Text;LineTypeId_P@1117300002 : Text);
+    BEGIN
+      // @OpenXmlDocument()
+
+      Xml_P := STRSUBSTNO('<%1 %2="%3" %4="%5">',Text001_G,Text002_G,LineTypeName_P,Text003_G,LineTypeId_P);
+    END;
+
+    PROCEDURE AppendChildToXmlDocument@1117300024(VAR Xml_P@1117300000 : Text;Name_P@1117300001 : Text;ValueType_P@1117300007 : Text;CurrentValue_P@1117300002 : Text;OriginalValue_P@1117300003 : Text);
+    VAR
+      CurrentEncodedValue_L@1117300004 : Text;
+      OriginalEncodedValue_L@1117300005 : Text;
+    BEGIN
+      // @AppendChildToXmlDocument()
+
+      // Die Namen der XML-Knoten dürfen keine Leerzeichen enthalten, müssen mit einem Buchstaben oder Unterstrich beginnen
+      // und dürfen nicht mit "xml" anfangen. Außerdem sollten '-', '.', ':' und Klammern vermieden werden.
+
+      CurrentEncodedValue_L := EncodeCDataInXmlValue(CurrentValue_P);
+      OriginalEncodedValue_L := EncodeCDataInXmlValue(OriginalValue_P);
+
+      Xml_P += CreateChildXml(Name_P,ValueType_P,CurrentEncodedValue_L,OriginalEncodedValue_L);
+    END;
+
+    PROCEDURE CloseXmlDocument@1117300030(VAR Xml_P@1117300000 : Text);
+    BEGIN
+      // @CloseXmlDocument()
+
+      Xml_P += STRSUBSTNO('</%1>',Text001_G);
+    END;
+
+    PROCEDURE ResetChildPosition@1117300000();
+    BEGIN
+      // @ResetChildPosition()
+
+      ChildIteratorXml_G := '';
+    END;
+
+    PROCEDURE MoveToNextChild@1117300001() : Boolean;
+    VAR
+      ChildName_L@1117300002 : Text;
+      ChildEndTag_L@1117300003 : Text;
+      Position_L@1117300000 : Integer;
+      Position2_L@1117300001 : Integer;
+    BEGIN
+      // @MoveToNextChild()
+
+      IF ChildIteratorXml_G <> '' THEN BEGIN
+        Position_L := STRPOS(ChildIteratorXml_G,'>');
+
+        IF Position_L = 0 THEN
+          ERROR(Text100_G,XML_G);
+
+        ChildName_L := COPYSTR(ChildIteratorXml_G,1,Position_L - 1);
+        ChildEndTag_L := STRSUBSTNO('</%1>',ChildName_L);
+        Position_L := Utility_G.StrLastPos(ChildIteratorXml_G,ChildEndTag_L);
+
+        IF Position_L = 0 THEN
+          ERROR(Text100_G,XML_G);
+
+        ChildIteratorXml_G := DELSTR(ChildIteratorXml_G,1,Position_L + STRLEN(ChildEndTag_L) - 1);
+      END ELSE BEGIN
+        Position_L := STRPOS(XML_G,'>');
+
+        IF Position_L = 0 THEN
+          ERROR(Text100_G,XML_G);
+
+        ChildIteratorXml_G := COPYSTR(XML_G,Position_L)
+      END;
+
+      Position_L := STRPOS(ChildIteratorXml_G,'<');
+      Position2_L := STRPOS(ChildIteratorXml_G,'</');
+      IF (Position_L > 0) AND (Position2_L > Position_L) THEN BEGIN
+        ChildIteratorXml_G := DELSTR(ChildIteratorXml_G,1,Position_L);
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetChildData@1117300002(VAR Name_P@1117300000 : Text;VAR Valuetype_P@1117300005 : Text;VAR CurrentValue_P@1117300001 : Text;VAR OriginalValue_P@1117300002 : Text);
+    VAR
+      ChildXml_L@1117300004 : Text;
+      Position_L@1117300003 : Integer;
+    BEGIN
+      // @GetChildData()
+
+      Position_L := STRPOS(ChildIteratorXml_G,'>');
+
+      IF Position_L = 0 THEN
+        ERROR(Text100_G,XML_G);
+
+      Name_P := COPYSTR(ChildIteratorXml_G,1,Position_L - 1);
+      ChildXml_L := GetChildXml(Name_P);
+
+      IF ChildXml_L <> '' THEN BEGIN
+        CurrentValue_P := GetChildValue(ChildXml_L,Text004_G);
+        OriginalValue_P := GetChildValue(ChildXml_L,Text005_G);
+        Valuetype_P := GetChildValue(ChildXml_L,Text008_G);
+      END ELSE BEGIN
+        CurrentValue_P := '';
+        OriginalValue_P := '';
+        Valuetype_P := Text009_G;
+      END;
+    END;
+
+    PROCEDURE IsValidTypeIdentifier@1117300004(Identifier_P@1117300000 : Text) : Boolean;
+    BEGIN
+      // @IsValidTypeIdentifier()
+
+      CASE Identifier_P OF
+        GetBooleanTypeIdentifier: EXIT(TRUE);
+        GetIntegerTypeIdentifier: EXIT(TRUE);
+        GetDecimalTypeIdentifier: EXIT(TRUE);
+        GetTextTypeIdentifier: EXIT(TRUE);
+        GetCodeTypeIdentifier: EXIT(TRUE);
+        GetDateTypeIdentifier: EXIT(TRUE);
+        GetTimeTypeIdentifier: EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetBooleanTypeIdentifier@1117300005() : Text;
+    BEGIN
+      // @GetBooleanTypeIdentifier()
+
+      EXIT(Text200_G);
+    END;
+
+    PROCEDURE IsValidBooleanXmlValue@1117300026(Value_P@1117300000 : Text) : Boolean;
+    BEGIN
+      // @IsValidBooleanXmlValue()
+
+      EXIT((Value_P = '0') OR (Value_P = '1'));
+    END;
+
+    PROCEDURE GetIntegerTypeIdentifier@1117300008() : Text;
+    BEGIN
+      // @GetIntegerTypeIdentifier()
+
+      EXIT(Text201_G);
+    END;
+
+    PROCEDURE IsValidIntegerXmlValue@1117300027(Value_P@1117300001 : Text) : Boolean;
+    VAR
+      Position_L@1117300000 : Integer;
+      Integer_L@1117300002 : Integer;
+    BEGIN
+      // @IsValidIntegerXmlValue()
+
+      Position_L := STRPOS(Value_P,'.');
+      IF Position_L <> 0 THEN
+        EXIT(FALSE);
+
+      Position_L := STRPOS(Value_P,',');
+      IF Position_L <> 0 THEN
+        EXIT(FALSE);
+
+      IF EVALUATE(Integer_L,Value_P) THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetDecimalTypeIdentifier@1117300011() : Text;
+    BEGIN
+      // @GetDecimalTypeIdentifier()
+
+      EXIT(Text202_G);
+    END;
+
+    PROCEDURE IsValidDecimalXmlValue@1117300028(Value_P@1117300000 : Text) : Boolean;
+    VAR
+      Decimal_L@1117300001 : Decimal;
+    BEGIN
+      // @IsValidDecimalXmlValue()
+
+      IF EVALUATE(Decimal_L,Value_P) THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetTextTypeIdentifier@1117300018() : Text;
+    BEGIN
+      // @GetTextTypeIdentifier()
+
+      EXIT(Text203_G);
+    END;
+
+    PROCEDURE IsValidTextXmlValue@1117300029(Value_P@1117300000 : Text) : Boolean;
+    BEGIN
+      // @IsValidTextXmlValue()
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetCodeTypeIdentifier@1117300019() : Text;
+    BEGIN
+      // @GetCodeTypeIdentifier()
+
+      EXIT(Text204_G);
+    END;
+
+    PROCEDURE IsValidCodeXmlValue@1117300032(Value_P@1117300000 : Text) : Boolean;
+    BEGIN
+      // @IsValidCodeXmlValue()
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetDateTypeIdentifier@1117300023() : Text;
+    BEGIN
+      // @GetDateTypeIdentifier()
+
+      EXIT(Text205_G);
+    END;
+
+    PROCEDURE IsValidDateXmlValue@1117300033(Value_P@1117300000 : Text) : Boolean;
+    VAR
+      Date_L@1117300001 : Date;
+    BEGIN
+      // @IsValidDateXmlValue()
+
+      IF EVALUATE(Date_L,Value_P) THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetTimeTypeIdentifier@1117300025() : Text;
+    BEGIN
+      // @GetTimeTypeIdentifier
+
+      EXIT(Text206_G);
+    END;
+
+    PROCEDURE IsValidTimeXmlValue@1117300034(Value_P@1117300000 : Text) : Boolean;
+    VAR
+      Time_L@1117300001 : Time;
+    BEGIN
+      // @IsValidTimeXmlValue
+
+      IF EVALUATE(Time_L,Value_P) THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetChildXml@1117300010(Name_P@1117300001 : Text) : Text;
+    VAR
+      Position_L@1117300000 : Integer;
+    BEGIN
+      // @GetChildXml()
+
+      EXIT(GetChildXmlWithPosition(Name_P,Position_L));
+    END;
+
+    LOCAL PROCEDURE GetChildXmlWithPosition@1117300049(Name_P@1117300000 : Text;VAR ChildPosition_P@1117300004 : Integer) : Text;
+    VAR
+      AllChildsXml_L@1117300001 : Text;
+      ChildEndTag_L@1117300005 : Text;
+      TagStartPosition_L@1117300002 : Integer;
+      TagEndPosition_L@1117300003 : Integer;
+    BEGIN
+      // @GetChildXmlWithPosition()
+
+      TagStartPosition_L := STRPOS(XML_G,'>');
+      TagEndPosition_L := Utility_G.StrLastPos(XML_G,STRSUBSTNO('</%1>',Text001_G));
+
+      IF TagEndPosition_L > TagStartPosition_L THEN BEGIN
+        TagStartPosition_L += 1;
+        ChildPosition_P := TagStartPosition_L - 1;
+
+        AllChildsXml_L := COPYSTR(XML_G,TagStartPosition_L,TagEndPosition_L - TagStartPosition_L);
+
+        ChildEndTag_L := STRSUBSTNO('</%1>',Name_P);
+
+        TagStartPosition_L := STRPOS(AllChildsXml_L,STRSUBSTNO('<%1>',Name_P));
+        TagEndPosition_L := Utility_G.StrLastPos(AllChildsXml_L,ChildEndTag_L);
+
+        IF TagEndPosition_L > TagStartPosition_L THEN BEGIN
+          TagEndPosition_L += STRLEN(ChildEndTag_L);
+          ChildPosition_P += TagStartPosition_L - 1;
+
+          EXIT(COPYSTR(AllChildsXml_L,TagStartPosition_L,TagEndPosition_L - TagStartPosition_L));
+        END;
+      END;
+
+      ChildPosition_P := 0;
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE GetChildValue@1117300157(ChildXml_P@1117300003 : Text;ChildType_P@1117300005 : Text) : Text;
+    VAR
+      ValueStartTag_L@1117300004 : Text;
+      ChildValue_L@1117300006 : Text;
+      TagStartPosition_L@1117300000 : Integer;
+      TagEndPosition_L@1117300001 : Integer;
+    BEGIN
+      // @GetChildValue()
+
+      ValueStartTag_L := STRSUBSTNO('<%1>%2',ChildType_P,Text006_G);
+
+      TagStartPosition_L := STRPOS(ChildXml_P,ValueStartTag_L);
+      TagEndPosition_L := Utility_G.StrLastPos(ChildXml_P,STRSUBSTNO('%1</%2>',Text007_G,ChildType_P));
+
+      IF TagEndPosition_L > TagStartPosition_L THEN BEGIN
+        TagStartPosition_L += STRLEN(ValueStartTag_L);
+
+        ChildValue_L := COPYSTR(ChildXml_P,TagStartPosition_L,TagEndPosition_L - TagStartPosition_L);
+        EXIT(DecodeCDataInXmlValue(ChildValue_L));
+      END;
+
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE CreateChildXml@1117300020(Name_P@1117300000 : Text;ValueType_P@1117300003 : Text;CurrentValue_P@1117300001 : Text;OriginalValue_P@1117300002 : Text) : Text;
+    BEGIN
+      // @CreateChildXml()
+
+      // %1 = Tagname, %2 = 'Current', %3 = aktueller Wert, %4 = 'Original', %5 = ursprünglicher Wert
+      // %6 = 'ValueType', %7 = Werttyp, %8 = '<![CDATA[', %9 = ']]>'
+
+      EXIT(STRSUBSTNO('<%1><%2>%8%3%9</%2><%4>%8%5%9</%4><%6>%8%7%9</%6></%1>',Name_P,Text004_G,CurrentValue_P,Text005_G,OriginalValue_P,Text008_G,ValueType_P,Text006_G,Text007_G));
+    END;
+
+    LOCAL PROCEDURE EncodeCDataInXmlValue@1117300022(XmlValue_P@1117300000 : Text) : Text;
+    VAR
+      CurrentText_L@1117300005 : Text;
+      CDataEncodeString_L@1117300007 : Text;
+      CDataStartLength_L@1117300002 : Integer;
+      CDataEndLength_L@1117300003 : Integer;
+      Position_L@1117300001 : Integer;
+      LastPosition_L@1117300004 : Integer;
+    BEGIN
+      // @EncodeCDATAInXmlValue()
+
+      CDataEncodeString_L := INSSTR(Text007_G,Text007_G + Text006_G,STRLEN(Text007_G));
+      Utility_G.StrReplaceAll(XmlValue_P,Text007_G,CDataEncodeString_L);
+      EXIT(XmlValue_P);
+    END;
+
+    LOCAL PROCEDURE DecodeCDataInXmlValue@1117300031(XmlValue_P@1117300000 : Text) : Text;
+    VAR
+      CurrentText_L@1117300005 : Text;
+      CDataEncodeString_L@1117300001 : Text;
+      CDataEncodeStringLength_L@1117300003 : Integer;
+      Position_L@1117300002 : Integer;
+      LastPosition_L@1117300004 : Integer;
+    BEGIN
+      // @DecodeCDATAInXmlValue()
+
+      CDataEncodeString_L := Text007_G + Text006_G;
+      Utility_G.StrRemoveAll(XmlValue_P,CDataEncodeString_L);
+      EXIT(XmlValue_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

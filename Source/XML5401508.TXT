@@ -1,0 +1,52 @@
+﻿OBJECT XMLport 5401508 BEM General Mgt. Setup Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.12.15;
+    Time=13:58:27;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    TransactionType=Browse;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+  }
+  ELEMENTS
+  {
+    { [{8DAC1DCD-88AC-4ED5-B171-38ABEE6FC050}];  ;GeneralMgtExport    ;Element ;Table   ;
+                                                  SourceTable=Table5401508;
+                                                  MaxOccurs=Once }
+
+    { [{6CCE39E6-DCE8-4F64-9312-3FA53578EFFE}];1 ;Language            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=BEM Setup::Language }
+
+    { [{B1AD04FB-657E-4C35-A3A3-4D3E0D67057C}];1 ;BinRegex            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=BEM Setup::Bin Regex }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      RB 16.12.2015 Erstellung
+    }
+    END.
+  }
+}
+

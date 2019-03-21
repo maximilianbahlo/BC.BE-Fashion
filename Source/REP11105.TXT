@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01,NAVDE13.01;
+    Version List=NAVDACH13.01,NAVDE13.01,FN7.05;
   }
   PROPERTIES
   {
@@ -411,7 +411,7 @@
       OldJournalBatchName@1140004 : Code[10];
       OldType@1140005 : Integer;
       OldCountry_RegionCode@1140006 : Code[10];
-      OldTariffNo@1140001 : Code[10];
+      OldTariffNo@1140001 : Code[20];
       OldTransactionType@1140008 : Code[10];
       OldTransportMethod@1140009 : Code[10];
       OldArea@1140010 : Code[10];
@@ -435,6 +435,9 @@
       NoOfRecords_Control62CaptionLbl@1758 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
 
     BEGIN
+    {
+      Fashion OldTariffNo von 10 auf 20 Feldlänge geändert
+    }
     END.
   }
   RDLDATA

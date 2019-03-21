@@ -1,0 +1,114 @@
+﻿OBJECT Codeunit 5407799 P_344_Navigate_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Page,344,OnAfterNavigateFindRecords)]
+    LOCAL PROCEDURE OnAfterNavigateFindRecords@5079201(VAR DocumentEntry@5079200 : Record 265;DocNoFilter@5079201 : Text;PostingDateFilter@5079202 : Text);
+    BEGIN
+      // IF NOT DocumentEntry.ISTEMPORARY THEN BEGIN
+        FindPostedLogCorrHeader(DocumentEntry,DocNoFilter,PostingDateFilter);
+        FindStockValueEntries(DocumentEntry,DocNoFilter,PostingDateFilter);
+      // END;
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateShowRecords)]
+    LOCAL PROCEDURE OnAfterNavigateShowRecords@5079200(TableID@5079200 : Integer;DocNoFilter@5079201 : Text;PostingDateFilter@5079202 : Text;ItemTrackingSearch@5079203 : Boolean);
+    BEGIN
+      IF NOT ItemTrackingSearch THEN BEGIN
+        CASE TableID OF
+          DATABASE::"Posted Log. Correction Header":
+            ShowPostedLogCorrHeader(DocNoFilter,PostingDateFilter);
+
+          DATABASE::"Stock Value Entry":
+            ShowStockValueEntries(DocNoFilter,PostingDateFilter);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPostedLogCorrHeader@5079202(VAR DocumentEntry_PT@5079202 : Record 265;DocNoFilter_P@5079201 : Text;PostingDateFilter_P@5079200 : Text);
+    VAR
+      PostedLogCorrectionHeader_LT@5079203 : Record 5407655;
+    BEGIN
+      // Fashion BEDAV AxS 29.10.15...
+      IF PostedLogCorrectionHeader_LT.READPERMISSION THEN BEGIN
+        PostedLogCorrectionHeader_LT.RESET;
+        PostedLogCorrectionHeader_LT.SETFILTER("No.",DocNoFilter_P);
+        PostedLogCorrectionHeader_LT.SETFILTER("Posting Date",PostingDateFilter_P);
+        InsertIntoDocEntry(DATABASE::"Posted Log. Correction Header",0,PostedLogCorrectionHeader_LT.TABLECAPTION,PostedLogCorrectionHeader_LT.COUNT,DocumentEntry_PT);
+      END;
+      // ...Fashion BEDAV AxS 29.10.15
+    END;
+
+    LOCAL PROCEDURE FindStockValueEntries@5079203(VAR DocumentEntry_PT@5079202 : Record 265;DocNoFilter_P@5079201 : Text;PostingDateFilter_P@5079200 : Text);
+    VAR
+      StockValueEntry_LT@5079203 : Record 5232589;
+    BEGIN
+      // Fashion..
+      IF StockValueEntry_LT.READPERMISSION THEN BEGIN
+        StockValueEntry_LT.RESET;
+        StockValueEntry_LT.SETCURRENTKEY("Document No.");
+        StockValueEntry_LT.SETFILTER("Document No.",DocNoFilter_P);
+        StockValueEntry_LT.SETFILTER("Posting Date",PostingDateFilter_P);
+        InsertIntoDocEntry(
+          DATABASE::"Stock Value Entry",0,StockValueEntry_LT.TABLECAPTION,StockValueEntry_LT.COUNT,DocumentEntry_PT);
+      END;
+      // ..Fashion
+    END;
+
+    LOCAL PROCEDURE ShowPostedLogCorrHeader@5079206(DocNoFilter_P@5079201 : Text;PostingDateFilter_P@5079200 : Text);
+    VAR
+      PostedLogCorrectionHeader_LT@5079202 : Record 5407655;
+    BEGIN
+      PostedLogCorrectionHeader_LT.RESET;
+      PostedLogCorrectionHeader_LT.SETCURRENTKEY("No.");
+      PostedLogCorrectionHeader_LT.SETFILTER("No.",DocNoFilter_P);
+      PostedLogCorrectionHeader_LT.SETFILTER("Posting Date",PostingDateFilter_P);
+      PAGE.RUN(0,PostedLogCorrectionHeader_LT);
+    END;
+
+    LOCAL PROCEDURE ShowStockValueEntries@5079207(DocNoFilter_P@5079201 : Text;PostingDateFilter_P@5079200 : Text);
+    VAR
+      StockValueEntry_LT@5079202 : Record 5232589;
+    BEGIN
+      StockValueEntry_LT.RESET;
+      StockValueEntry_LT.SETCURRENTKEY("Document No.");
+      StockValueEntry_LT.SETFILTER("Document No.",DocNoFilter_P);
+      StockValueEntry_LT.SETFILTER("Posting Date",PostingDateFilter_P);
+      PAGE.RUN(0,StockValueEntry_LT);
+    END;
+
+    LOCAL PROCEDURE InsertIntoDocEntry@3(DocTableID@1000 : Integer;DocType@1003 : Option;DocTableName@1001 : Text[1024];DocNoOfRecords@1002 : Integer;VAR DocumentEntry_PT@5079201 : Record 265);
+    VAR
+      DocumentEntry_LT@5079200 : Record 265;
+    BEGIN
+      IF DocNoOfRecords = 0 THEN
+        EXIT;
+      WITH DocumentEntry_PT DO BEGIN
+        INIT;
+        "Entry No." := "Entry No." + 1;
+        "Table ID" := DocTableID;
+        "Document Type" := DocType;
+        "Table Name" := COPYSTR(DocTableName,1,MAXSTRLEN("Table Name"));
+        "No. of Records" := DocNoOfRecords;
+        INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN10.04;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       ApplicationAreaMgmtFacade@1007 : Codeunit 9179;
       IdentityManagement@1002 : Codeunit 9801;
       CompanyInformationMgt@1000 : Codeunit 1306;
+      FashionInitialize_LC@5079200 : Codeunit 5079200;
       LanguageManagement@1001 : Codeunit 43;
     BEGIN
       IF NOT CompanyInformationMgt.IsDemoCompany THEN
@@ -113,6 +114,20 @@
       InitializeCompany;
       UpdateUserPersonalization;
       CreateProfiles;
+
+      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
+      {
+      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
+
+      // Fashion...
+      FashionInitialize_LC.RUN;
+      COMMIT;
+      CLEAR(FashionInitialize_LC);
+      // ...Fashion
+
+      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
+      }
+      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
 
       LogInDate := TODAY;
       LogInTime := TIME;
@@ -461,6 +476,9 @@
     END;
 
     BEGIN
+    {
+      BE.Terna FN FL 20.03.17 - FN Ticket 509 - Codeunit FashionInitialize soll nicht mit jeder User Anmeldung durchlaufen werden und ggf. unbewusst DS anlegen (#Unbewusst und #Performance)
+    }
     END.
   }
 }

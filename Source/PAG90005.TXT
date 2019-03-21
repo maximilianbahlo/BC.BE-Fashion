@@ -1,0 +1,81 @@
+﻿OBJECT Page 90005 Migration Record Type Subpage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.04.15;
+    Time=12:00:00;
+    Version List=MIG-OA;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table90000;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Objekt Type";
+                Enabled=false }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Process Type" }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Field No." }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Field Name" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Key Field" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Text Description" }
+
+    { 1000000013;2;Field  ;
+                SourceExpr="Field Length" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Delimiter }
+
+    { 1000000009;2;Field  ;
+                SourceExpr="Field No. in Transfer Table" }
+
+    { 1000000015;2;Field  ;
+                SourceExpr="Transfer Table No." }
+
+    { 1000000011;2;Field  ;
+                SourceExpr="Field Name in Transfer Table" }
+
+    { 1000000017;2;Field  ;
+                SourceExpr="Transfer Table Name" }
+
+    { 1000000045;2;Field  ;
+                SourceExpr="Process Type Text" }
+
+    { 1000000047;2;Field  ;
+                SourceExpr="Sign Text" }
+
+    { 1000000019;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Record Length" }
+
+  }
+  CODE
+  {
+    VAR
+      MSA@1117300000 : Record 90000;
+
+    BEGIN
+    END.
+  }
+}
+

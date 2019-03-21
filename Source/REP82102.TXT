@@ -1,0 +1,78 @@
+﻿OBJECT Report 82102 Calculate Tables for Scour.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.01.12;
+    Time=14:44:21;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table82101;
+               DataItemTableView=SORTING(Document No.,Table No.);
+               OnPreDataItem=BEGIN
+                               SETRANGE("Document No.",ScouringDoc);
+                               Window.OPEN('Recalculating Entries     \'+
+                                           '@1@@@@@@@@@@@@@@@@@@@@@@@@');
+                               Sum := COUNT;
+                               Actual := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Actual := Actual + 1;
+                                  Window.UPDATE(1,ROUND(Actual / Sum * 10000,1));
+                                  IF TableInfo.GET(Company,"Table No.") THEN BEGIN
+                                    Entries := TableInfo."No. of Records";
+                                    "Calculation Date" := WORKDATE;
+                                    "Calcualtion Time" := TIME;
+                                    MODIFY;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Window@1117300000 : Dialog;
+      Sum@1117300001 : Integer;
+      Actual@1117300002 : Integer;
+      ScouringDoc@1117300003 : Code[10];
+      ScouringLine@1117300004 : Record 82101;
+      AllTables@1117300005 : Boolean;
+      TableInfo@1117300006 : Record 2000000028;
+
+    PROCEDURE SetDocument@1117300002(ScouringLoc@1117300000 : Record 82100);
+    BEGIN
+      ScouringDoc := ScouringLoc."No.";
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP12.00;
+    Version List=NAVW113.01,OPP12.00,FN7.00;
   }
   PROPERTIES
   {
@@ -549,6 +549,14 @@
                 ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Type No.";
                 Importance=Promoted }
+
+    { 5079200;1;Group     ;
+                CaptionML=[DEU=Fashion;
+                           ENU=Fashion];
+                Description=FN }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Create Cr. Memo" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=09.12.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.01,FN12.00;
   }
   PROPERTIES
   {
@@ -21,8 +21,13 @@
               EXIT;
 
             SETRANGE(Type,Type::Item);
+            // Fashion...
             IF NOT FIND('-') THEN
-              ERROR(Text005);
+              EXIT;
+            // statt:
+            // IF NOT FIND('-') THEN
+              // ERROR(Text005);
+            // ...Fashion
 
             IF NOT HideDialog THEN
               IF NOT CONFIRM(Text000) THEN
@@ -70,6 +75,7 @@
       ItemShptEntryNo@1000 : Integer;
       DocLineNo@1002 : Integer;
       PostedWhseShptLineFound@1004 : Boolean;
+      Text001_L@5079200 : TextConst 'DEU=ist unzulässig.;ENU=is not valid.';
     BEGIN
       WITH ReturnShptLine DO BEGIN
         CLEAR(ItemJnlPostLine);
@@ -103,7 +109,15 @@
               "Return Order No.",
               "Return Order Line No.");
 
-          ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
+          // Fashion...
+          CASE TRUE OF
+            Type = Type::Item : ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
+            Type = Type::"G/L Account" : ItemShptEntryNo := 0;
+            ELSE
+              FIELDERROR(Type,Text001_L);
+          END;
+          // statt: ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
+          // ...Fashion
 
           InsertNewReturnShptLine(ReturnShptLine,ItemShptEntryNo,DocLineNo);
           OnAfterInsertNewReturnShptLine(ReturnShptLine,PostedWhseShptLine,PostedWhseShptLineFound,DocLineNo);
@@ -137,6 +151,7 @@
         END;
 
         WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
+
       END;
 
       OnAfterCode(ReturnShptLine);
@@ -149,15 +164,19 @@
       OnBeforeCheckReturnShptLine(ReturnShptLine);
 
       WITH ReturnShptLine DO BEGIN
-        TESTFIELD(Type,Type::Item);
+        // TESTFIELD(Type,Type::Item);   // Fashion
         IF "Return Qty. Shipped Not Invd." <> Quantity THEN
           ERROR(Text004);
         TESTFIELD("Prod. Order No.",'');
 
         UndoPostingMgt.TestReturnShptLine(ReturnShptLine);
-        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Shipment Line",
-          "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
-        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
+
+        IF Type = Type::Item THEN BEGIN   // Fashion
+          UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Shipment Line",
+            "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
+          UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
+        END;   // Fashion
+
       END;
     END;
 
@@ -216,6 +235,46 @@
         ItemJnlLine.Quantity := "Quantity (Base)";
         ItemJnlLine."Quantity (Base)" := "Quantity (Base)";
         ItemJnlLine."Document Date" := ReturnShptHeader."Document Date";
+
+        // Fashion...
+        ItemJnlLine."Item Category Code" := "Item Category Code";
+        //ItemJnlLine."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        ItemJnlLine.Colour := Colour;
+        ItemJnlLine."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
+        ItemJnlLine."Size Run" := "Size Run";
+        ItemJnlLine.Size := Size;
+        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
+        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
+        ItemJnlLine."EAN-Code" := "EAN-Code";
+        ItemJnlLine.Season := Season;
+        ItemJnlLine."Order Season" := "Order Season";
+        ItemJnlLine.Brand := Brand;
+        ItemJnlLine.Division := Division;
+        ItemJnlLine."Main Waregroup" := "Main Waregroup";
+        ItemJnlLine."Campaign No." := "Campaign No.";
+        ItemJnlLine."Label Type" := "Label Type";
+        ItemJnlLine."Vendor Item No." := "Vendor Item No.";
+        ItemJnlLine."Vendor No." := "Buy-from Vendor No.";
+        ItemJnlLine."Source Document No." := "Document No.";
+        ItemJnlLine."Source Purchaser Code" := "Purchaser Code";
+        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
+        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
+        ItemJnlLine.FDim1 := FDim1;
+        ItemJnlLine.FDim2 := FDim2;
+        ItemJnlLine.FDim3 := FDim3;
+        ItemJnlLine.FDim4 := FDim4;
+        ItemJnlLine.FDim5 := FDim5;
+        ItemJnlLine.FDim6 := FDim6;
+        ItemJnlLine.FDim7 := FDim7;
+        ItemJnlLine.FDim8 := FDim8;
+        ItemJnlLine.FDim9 := FDim9;
+        ItemJnlLine.FDim10 := FDim10;
+        // BEDAV TK 29.10.2015 Ticket 537
+        ItemJnlLine."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Group";
+        ItemJnlLine."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
+        // Ende
+        // ...Fashion
 
         OnAfterCopyItemJnlLineFromReturnShpt(ItemJnlLine,ReturnShptHeader,ReturnShptLine);
 
@@ -338,6 +397,12 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV TK 29.10.2015 Ticket 537 Buchungsgruppen übertragen
+      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
+    }
     END.
   }
 }

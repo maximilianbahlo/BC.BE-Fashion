@@ -1,0 +1,431 @@
+﻿OBJECT Page 5053571 Enterprise Cash Register II
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.09.17;
+    Time=15:34:07;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Enterprise Kassenstamm II;
+               ENU=Enterprise Cash Register II;
+               ESP=tribu de caja de la empresa II;
+               FRA=tribu de trésorerie d'entreprise II;
+               ITA=Enterprise contanti tribù II;
+               DES=Enterprise Kassenstamm II;
+               DEA=Enterprise Kassenstamm II];
+    SourceTable=Table5053261;
+    PageType=Card;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=VAR
+                       InStream_LI@1117300000 : InStream;
+                     BEGIN
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300001;  ;ActionContainer;
+                      Name=Page;
+                      ActionContainerType=NewDocumentItems }
+      { 5079200 ;1   ;Action    ;
+                      Name=<Transfer Template>;
+                      CaptionML=[DEU=Standard Kassenstammvorl. holen;
+                                 ENU=Get Standard Cash Register Template;
+                                 ESP=Kassenstammvorl estándar.;
+                                 FRA=Norme Kassenstammvorl.;
+                                 ITA=Kassenstammvorl standard.;
+                                 DES=Standard Kassenstammvorl. holen;
+                                 DEA=Standard Kassenstammvorl. holen];
+                      Promoted=Yes;
+                      Image=Return;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 IF PAGE.RUNMODAL(5053251,CashRegIITemplate_GT) = ACTION::LookupOK THEN BEGIN
+                                   Rec := CashRegIITemplate_GT;
+                                   INSERT;
+                                 END;
+                               END;
+                                }
+      { 1117300002;1 ;Action    ;
+                      Name=<Transfer to all Cash Register>;
+                      CaptionML=[DEU=Auf alle Kassenstämme übertragen;
+                                 ENU=Transfer to all Cash Register;
+                                 ESP=se aplica a todas las tribus de efectivo;
+                                 FRA=appliquée à toutes les tribus en espèces;
+                                 ITA=applicato a tutte le tribù di cassa;
+                                 DES=Auf alle Kassenstämme übertragen;
+                                 DEA=Auf alle Kassenstämme übertragen];
+                      Promoted=Yes;
+                      Image=Track;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EnterpriseStoreManager_LC@1117300006 : Codeunit 5053570;
+                                 CashRegSetII_LT@1117300005 : Record 5053261;
+                                 RecordRef_Target_L@1117300002 : RecordRef;
+                                 RecRef_Enter_L@1117300001 : RecordRef;
+                                 RecRef_Muster_L@1117300000 : RecordRef;
+                                 Text001_L@71502 : TextConst 'DEU=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.);ENU=Do you want transfer this setups to all Cash Register? (Note: Image files can not be reversed in the archive. This must be in the Enterprise Store Manager be changed again.);ESP=¿Quieres transferir la Einstellugen en todas las tribus de efectivo?;FRA=Voulez-vous transférer la Einstellugen sur toutes les tribus en espèces?;ITA=Vuoi trasferire l''Einstellugen su tutte le tribù di cassa?;DES=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.);DEA=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)';
+                                 Text002_L@71501 : TextConst 'DEU=Fertig!;ENU=Finished!;ESP=Hecho!;FRA=Fait!;ITA=Fatto!;DES=Fertig!;DEA=Fertig!';
+                                 Text003_L@71500 : TextConst
+                                   'DEU=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)',
+                                   'ENU=Do you want transfer this setups to all Cash Register, which have Location %1? (Note: Image files can not be reversed in the archive. This must be in the Enterprise Store Manager be changed again.)',
+                                   'ESP=¿Le gustaría transferir los ajustes a todas las cepas de efectivo pertenecientes a la ubicación de almacenamiento %1?',
+                                   'FRA=Voulez-vous transférer les paramètres à toutes les souches de fonds appartenant à l''emplacement de stockage %1?',
+                                   'ITA=Vuoi per trasferire le impostazioni per tutti i ceppi di cassa appartenenti al percorso di archiviazione %1?',
+                                   'DES=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)',
+                                   'DEA=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)';
+                               BEGIN
+                                 IF LocationFilter_G <> '' THEN BEGIN
+                                   CashRegSetII_LT.SETFILTER(Location,LocationFilter_G);
+                                   IF NOT CONFIRM(STRSUBSTNO(Text003_L,LocationFilter_G),FALSE) THEN
+                                     EXIT;
+                                 END ELSE BEGIN
+                                   IF NOT CONFIRM(Text001_L,FALSE) THEN
+                                     EXIT;
+                                 END;
+
+                                 RecordRef_Target_L.GETTABLE(CashRegSetII_LT);
+                                 RecRef_Enter_L.GETTABLE(Rec);
+                                 RecRef_Muster_L.GETTABLE(CashRegIITemplate_GT);
+
+                                 EnterpriseStoreManager_LC.FillCashReg(5053261,RecordRef_Target_L,RecRef_Muster_L,RecRef_Enter_L);
+                               END;
+                                }
+      { 1117300006;1 ;Action    ;
+                      CaptionML=[DEU=Archiv;
+                                 ENU=Archiv;
+                                 ESP=archivo;
+                                 FRA=archives;
+                                 ITA=archivio;
+                                 DES=Archiv;
+                                 DEA=Archiv];
+                      RunObject=Page 5053579;
+                      RunPageLink=Table ID=FILTER(5053261);
+                      Image=Archive }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300081;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300080;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300079;2;Field  ;
+                SourceExpr=Location;
+                Importance=Promoted;
+                Style=None;
+                StyleExpr=TRUE }
+
+    { 1117300078;2;Field  ;
+                SourceExpr=POS;
+                Importance=Promoted }
+
+    { 1117300075;1;Group  ;
+                CaptionML=[DEU=Einstellungen für Artikelanzeige;
+                           ENU=Settings for item showing;
+                           ESP=Ajustes para la representación del producto;
+                           FRA=Réglages pour l'affichage du produit;
+                           ITA=Impostazioni per visualizzazione del prodotto;
+                           DES=Einstellungen für Artikelanzeige;
+                           DEA=Einstellungen für Artikelanzeige];
+                GroupType=Group }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="No. of Char. for 2nd Monitor";
+                Visible=False }
+
+    { 1117300073;2;Field  ;
+                SourceExpr="Picture Path";
+                Importance=Promoted;
+                StyleExpr=False;
+                OnAssistEdit=VAR
+                               POSManagement_LC@1117300000 : Codeunit 5053250;
+                               Folder_L@1117300002 : Text[250];
+                             BEGIN
+                             END;
+                              }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Picture File Name";
+                OnAssistEdit=VAR
+                               POSManagement_LC@1117300000 : Codeunit 5053250;
+                               File_L@1117300002 : Text[250];
+                             BEGIN
+                             END;
+                              }
+
+    { 1117300071;2;Field  ;
+                SourceExpr="Picture File Type" }
+
+    { 1117300070;1;Group  ;
+                CaptionML=[DEU=Erweiterte Einstellungen;
+                           ENU=Enhanced settings;
+                           ESP=configuración avanzada;
+                           FRA=paramètres avancés;
+                           ITA=impostazioni avanzate;
+                           DES=Erweiterte Einstellungen;
+                           DEA=Erweiterte Einstellungen];
+                GroupType=Group }
+
+    { 1117300069;2;Field  ;
+                SourceExpr="Prefilter Search" }
+
+    { 1117300068;2;Field  ;
+                SourceExpr=Upselling }
+
+    { 1117300067;2;Field  ;
+                SourceExpr="Demoscopic Queries" }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Show Item Pictures" }
+
+    { 1117300065;2;Field  ;
+                SourceExpr="Type Campaign Module" }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Write Campaign Reaction" }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Lock closing POS Page" }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="Use Collective Sale" }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="Automatic Update" }
+
+    { 1117300060;1;Group  ;
+                CaptionML=[DEU=Auswahlen;
+                           ENU=Selection;
+                           ESP=selecciones;
+                           FRA=sélections;
+                           ITA=Selezioni;
+                           DES=Auswahlen;
+                           DEA=Auswahlen];
+                GroupType=Group }
+
+    { 1117300059;2;Field  ;
+                SourceExpr="Selection Period" }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Selection Text 1" }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Selection Text 2" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Selection Text 3" }
+
+    { 1117300055;1;Group  ;
+                CaptionML=[DEU=Logo;
+                           ENU=Logo;
+                           ESP=Logo;
+                           FRA=Logo;
+                           ITA=Logo;
+                           DES=Logo;
+                           DEA=Logo];
+                GroupType=Group }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Print Company Picture" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr="Company Picture" }
+
+    { 1117300052;1;Group  ;
+                CaptionML=[DEU=Werbungsdruck;
+                           ENU=Advertisment printing;
+                           ESP=la impresión de publicidad;
+                           FRA=impression publicitaire;
+                           ITA=stampa pubblicitaria;
+                           DES=Werbungsdruck;
+                           DEA=Werbungsdruck];
+                GroupType=Group }
+
+    { 1117300051;2;Field  ;
+                SourceExpr="Print Promotional Picture I" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Print Promotional Picture II" }
+
+    { 1117300049;2;Field  ;
+                SourceExpr="Print Promotional Picture III" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Print Promotional Picture IV" }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Print Promotional Picture V" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Promotional Picture I" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Promotional Picture II" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Promotional Picture III" }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Promotional Picture IV" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Promotional Picture V" }
+
+    { 1117300041;1;Group  ;
+                CaptionML=[DEU="Webserviceeinrichtung ";
+                           ENU="Webservice Administration ";
+                           ESP=dispositivo web;
+                           FRA=Dispositif web;
+                           ITA=dispositivo web;
+                           DES="Webserviceeinrichtung ";
+                           DEA="Webserviceeinrichtung "];
+                GroupType=Group }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="WS-Server" }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="WS-Port" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="WS-NavServer" }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="WS-Company" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="WS-Codeunit" }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="WS-Page Inventory" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="WS-Page Retoure" }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="WS-Page Selection Sale" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="WS-Page Item Ledger" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="WS-Page Collective Sale" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="WS-Page Customer Sale" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="WS User" }
+
+    { 1117300028;2;Field  ;
+                ExtendedDatatype=Masked;
+                SourceExpr="WS Password" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="WS-Timeout" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="WS-SSL" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Cust.Templ. Cust. from POS";
+                Visible=FALSE }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Cust.Templ. Cust. from POS Des";
+                Visible=FALSE }
+
+    { 1117300023;1;Group  ;
+                CaptionML=[DEU=Sign-Pad;
+                           ENU=Sign-Pad;
+                           ESP=Sign-Pad;
+                           FRA=Sign-Pad;
+                           ITA=Sign-Pad;
+                           DES=Sign-Pad;
+                           DEA=Sign-Pad];
+                GroupType=Group }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="SP Connected" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="SP Transfer Folder" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="SP Capture Title" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="SP Certificate" }
+
+    { 1117300018;2;Field  ;
+                ExtendedDatatype=Masked;
+                SourceExpr="SP Certificate Password" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="SP Show Signature" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="SP Confirm After Signing" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="SP After Signing" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="SP Visible Buttons" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="SP Visible Pages" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="SP Confirm Timeout" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="SP No Interact Timeout" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="SP Font" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="SP Font Color" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="SP Font Size" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="SP Font Bold" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="SP Font Italic" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="SP Font Underline" }
+
+  }
+  CODE
+  {
+    VAR
+      CashRegIITemplate_GT@5079200 : Record 5053261;
+      LocationFilter_G@1117300001 : Text;
+
+    BEGIN
+    {
+      TC100063
+      TC100069
+    }
+    END.
+  }
+}
+

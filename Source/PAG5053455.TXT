@@ -1,0 +1,87 @@
+﻿OBJECT Page 5053455 POS Cash Counting List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:36:55;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassensturz Übersicht;
+               ENU=POS Cash Counting List;
+               ESP=Kassensturz general;
+               FRA=Kassensturz Vue d'ensemble;
+               ITA=Kassensturz Panoramica;
+               DES=Kassensturz Übersicht;
+               DEA=Kassensturz Übersicht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053283;
+    PageType=List;
+    CardPageID=POS Cash Counting Card;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Counting No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Cashier Code" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Counting Date" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Counting Time" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Counting to Receipt No." }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=Reversal }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="POS Close" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="POS Start" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Transferred;
+                Visible=false }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

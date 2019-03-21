@@ -1,0 +1,654 @@
+﻿OBJECT Codeunit 5053330 Utility
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.12.18;
+    Time=08:17:56;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50001 : TextConst 'DEU=<![CDATA[;ENU=<![CDATA[;ESP=<![CDATA[;FRA=<![CDATA[;ITA=<![CDATA[;DES=<![CDATA[;DEA=<![CDATA[';
+      Text002_G@50000 : TextConst 'DEU=]]>;ENU=]]>;ESP=]]>;FRA=]]>;ITA=]]>;DES=]]>;DEA=]]>';
+
+    PROCEDURE PADSTR2@5079219(Text_P@1117300000 : Text;Length_P@1117300001 : Integer;FillCharacter_P@1117300003 : Text;Alignment_P@1117300004 : Text[1]) : Text;
+    VAR
+      Position_L@1117300002 : Integer;
+    BEGIN
+      // @PADSTR3()
+      // TC100176
+
+      IF Length_P > 0 THEN BEGIN
+        WHILE STRLEN(Text_P) < Length_P DO BEGIN
+          CASE Alignment_P OF
+            '<': Text_P := FillCharacter_P + Text_P;
+            '>': Text_P += FillCharacter_P;
+            '=':
+              BEGIN
+                Text_P := FillCharacter_P + Text_P;
+                IF STRLEN(Text_P) < Length_P THEN BEGIN
+                  Text_P += FillCharacter_P;
+                END;
+              END;
+            ELSE EXIT(Text_P);
+          END;
+        END;
+      END;
+
+      EXIT(Text_P);
+    END;
+
+    PROCEDURE StrLastPos@1117300057(String_P@1117300000 : Text;SubString_P@1117300001 : Text) LastPosition_R : Integer;
+    VAR
+      CurrentString_L@1117300004 : Text;
+      CurrentPosition_L@1117300002 : Integer;
+      LastPosition_L@1117300003 : Integer;
+    BEGIN
+      // @StrLastPos()
+      LastPosition_R := 0;
+      CurrentString_L := COPYSTR(String_P,1);
+
+      REPEAT
+        CurrentPosition_L := STRPOS(CurrentString_L,SubString_P);
+        IF CurrentPosition_L > 0 THEN BEGIN
+          LastPosition_R += CurrentPosition_L;
+          CurrentString_L := COPYSTR(CurrentString_L,CurrentPosition_L + 1);
+        END;
+      UNTIL CurrentPosition_L = 0;
+    END;
+
+    PROCEDURE StrReplaceAll@1117300007(VAR Text_P@1117300000 : Text;SearchFor_P@1117300001 : Text;ReplaceWith_P@1117300002 : Text);
+    VAR
+      TempText_L@1117300003 : Text;
+      Position_L@1117300004 : Integer;
+      LastPosition_L@1117300005 : Integer;
+      ReplaceOffset_L@1117300008 : Integer;
+      SearchForStringlength_L@1117300006 : Integer;
+      ReplaceWithStringlength_L@1117300007 : Integer;
+    BEGIN
+      // @StrReplaceAll()
+      TempText_L := Text_P;
+      LastPosition_L := 0;
+      ReplaceOffset_L := 0;
+      SearchForStringlength_L := STRLEN(SearchFor_P);
+      ReplaceWithStringlength_L := STRLEN(ReplaceWith_P);
+
+      REPEAT
+        Position_L := STRPOS(TempText_L,SearchFor_P);
+        IF Position_L <> 0 THEN BEGIN
+          TempText_L := COPYSTR(TempText_L,Position_L + SearchForStringlength_L);
+          LastPosition_L += Position_L + ReplaceOffset_L;
+
+          Text_P := DELSTR(Text_P,LastPosition_L,SearchForStringlength_L);
+          Text_P := INSSTR(Text_P,ReplaceWith_P,LastPosition_L);
+          ReplaceOffset_L := ReplaceWithStringlength_L - 1; // -1 wegen einsbasiertem Index & Offset wird erst nach dem 1. Entfernen benötigt
+        END;
+      UNTIL Position_L = 0;
+    END;
+
+    PROCEDURE StrRemoveAll@1117300012(VAR Text_P@1117300000 : Text;ToRemove_P@1117300001 : Text);
+    VAR
+      TempText_L@1117300002 : Text;
+      Position_L@1117300003 : Integer;
+      LastPosition_L@1117300004 : Integer;
+      Offset_L@1117300006 : Integer;
+      ToRemoveStringLength_L@1117300005 : Integer;
+    BEGIN
+      // @StrRemoveAll()
+      TempText_L := Text_P;
+      LastPosition_L := 0;
+      Offset_L := 0;
+      ToRemoveStringLength_L := STRLEN(ToRemove_P);
+
+      REPEAT
+        Position_L := STRPOS(TempText_L,ToRemove_P);
+        IF Position_L > 0 THEN BEGIN
+          TempText_L := COPYSTR(TempText_L,Position_L + ToRemoveStringLength_L);
+          LastPosition_L += Position_L + Offset_L;
+
+          Text_P := DELSTR(Text_P,LastPosition_L,ToRemoveStringLength_L);
+          Offset_L := -1; // -1 wegen einsbasiertem Index & Offset wird erst nach dem 1. Entfernen benötigt
+        END;
+      UNTIL Position_L = 0;
+    END;
+
+    PROCEDURE TrimEndBytes@5079203(VAR ByteArray_PD@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;ByteToTrim_P@5079201 : Byte);
+    VAR
+      ExitLoop_L@5079206 : Boolean;
+      NavByte_L@5079205 : Char;
+      CurrentLength_L@5079204 : Integer;
+      Byte_LD@5079203 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type" RUNONCLIENT;
+      ByteArray2_LD@5079202 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+    BEGIN
+      // @TrimEndBytes()
+      CurrentLength_L := ByteArray_PD.Length;
+
+      WHILE (CurrentLength_L > 0) AND (NOT ExitLoop_L) DO BEGIN
+        NavByte_L := ByteArray_PD.GetValue(CurrentLength_L - 1);
+        IF NavByte_L = ByteToTrim_P THEN
+          CurrentLength_L -= 1
+        ELSE
+          ExitLoop_L := TRUE;
+      END;
+
+      IF ByteArray_PD.Length <> CurrentLength_L THEN BEGIN
+          Byte_LD := Byte_LD.GetType('System.Byte');
+          ByteArray2_LD := ByteArray2_LD.CreateInstance(Byte_LD,CurrentLength_L);
+          ByteArray_PD.Copy(ByteArray_PD,0,ByteArray2_LD,0,CurrentLength_L);
+          ByteArray_PD := ByteArray2_LD;
+      END;
+    END;
+
+    PROCEDURE Base64StreamToByteArray@5079200(VAR Base64Stream_PS@5079200 : InStream;VAR ByteArray_PD@5079201 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT);
+    VAR
+      Base64_L@5079204 : Text;
+      BigText_L@5079202 : BigText;
+      Convert_LD@5079203 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert" RUNONCLIENT;
+    BEGIN
+      // @Base64StreamToByteArray()
+      BigText_L.READ(Base64Stream_PS);
+      ByteArray_PD := Convert_LD.FromBase64String(BigText_L);
+      TrimEndBytes(ByteArray_PD,0); // Abschließende NULL-Bytes entfernen
+    END;
+
+    PROCEDURE Base64StreamToByteArray2@5079202(VAR Base64Stream_PS@5079201 : InStream;Size_P@5079202 : Integer;VAR ByteArray_PD@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT);
+    VAR
+      BigText_L@5079204 : BigText;
+      Byte_LD@5079206 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type" RUNONCLIENT;
+      ByteArray2_LD@5079207 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Convert_LD@5079203 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert" RUNONCLIENT;
+    BEGIN
+      // @Base64StreamToByteArray2()
+      IF Size_P > 0 THEN BEGIN
+        BigText_L.READ(Base64Stream_PS);
+        ByteArray_PD := Convert_LD.FromBase64String(BigText_L);
+        IF ByteArray_PD.Length <> Size_P THEN BEGIN
+          Byte_LD := Byte_LD.GetType('System.Byte');
+          ByteArray2_LD := ByteArray2_LD.CreateInstance(Byte_LD,Size_P);
+          ByteArray_PD.Copy(ByteArray_PD,0,ByteArray2_LD,0,Size_P);
+          ByteArray_PD := ByteArray2_LD;
+        END;
+      END;
+    END;
+
+    PROCEDURE OpenFileDialogAndWriteAsBase64@5079201(Title_P@5079209 : Text;Filter_P@5079202 : Text;VAR Stream_P@5079201 : OutStream) : Boolean;
+    VAR
+      OutStream_L@5079208 : OutStream;
+      BigText_L@5079207 : BigText;
+      Convert_LD@5079206 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert" RUNONCLIENT;
+      DialogResult_LD@5079205 : DotNet "'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.DialogResult" RUNONCLIENT;
+      File_LD@5079204 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File" RUNONCLIENT;
+      OpenFileDialog_LD@5079203 : DotNet "'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.OpenFileDialog" RUNONCLIENT;
+    BEGIN
+      // @OpenFileDialogAndWriteAsBase64()
+      OpenFileDialog_LD := OpenFileDialog_LD.OpenFileDialog;
+      OpenFileDialog_LD.Multiselect := FALSE;
+      IF Title_P <> '' THEN
+        OpenFileDialog_LD.Title := Title_P;
+      IF Filter_P <> '' THEN
+        OpenFileDialog_LD.Filter := Filter_P;
+      DialogResult_LD := OpenFileDialog_LD.ShowDialog();
+
+      IF DialogResult_LD.Equals(DialogResult_LD.OK) THEN BEGIN
+        IF OpenFileDialog_LD.FileName <> '' THEN BEGIN
+          BigText_L.ADDTEXT(Convert_LD.ToBase64String(File_LD.ReadAllBytes(OpenFileDialog_LD.FileName)));
+          BigText_L.WRITE(Stream_P);
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetTextListCount@5079222(Properties_P@5079200 : Text) Count_R : Integer;
+    VAR
+      DelimiterText_L@5079201 : Text;
+    BEGIN
+      // führende & abschließende Trennzeichen werden vor der Zählung abgeschnitten
+      Properties_P := DELCHR(Properties_P,'<>',',');
+      IF Properties_P <> '' THEN
+        Count_R := STRLEN(DELCHR(Properties_P, '=', DELCHR(Properties_P,'=', ','))) + 1;
+    END;
+
+    PROCEDURE AppendTextListElement@1117300004(Properties_P@1117300000 : Text;NewProperty_P@1117300001 : Text) : Text;
+    BEGIN
+      IF Properties_P <> '' THEN
+        EXIT(STRSUBSTNO('%1,%2', Properties_P, NewProperty_P));
+      EXIT(NewProperty_P);
+    END;
+
+    PROCEDURE AppendTextListElementIfNotExists@1117300003(Properties_P@1117300001 : Text;NewProperty_P@1117300000 : Text;CompareCaseSensitive_P@1117300002 : Boolean) : Text;
+    VAR
+      Count_L@1117300003 : Integer;
+      Integer_L@1117300004 : Integer;
+      CurrentProperty_L@1117300005 : Text;
+      PropertyToFind_L@1117300006 : Text;
+    BEGIN
+      IF CompareCaseSensitive_P THEN
+        PropertyToFind_L := NewProperty_P
+      ELSE
+        PropertyToFind_L := LOWERCASE(NewProperty_P);
+
+      Count_L := GetTextListCount(Properties_P);
+      FOR Integer_L := 1 TO Count_L DO BEGIN
+        IF CompareCaseSensitive_P THEN
+          CurrentProperty_L := SELECTSTR(Integer_L, Properties_P)
+        ELSE
+          CurrentProperty_L := LOWERCASE(SELECTSTR(Integer_L, Properties_P));
+
+        IF CurrentProperty_L = PropertyToFind_L THEN
+          EXIT(Properties_P);
+      END;
+
+      EXIT(AppendTextListElement(Properties_P, NewProperty_P));
+    END;
+
+    PROCEDURE PrintDocument@1117300005(FilePath_P@1117300000 : Text;PrinterName_P@1117300001 : Text;TimeoutInMs_P@1117300002 : Integer);
+    VAR
+      Process_LD@1117300003 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Diagnostics.Process" RUNONCLIENT;
+      ProcessStartInfo_LD@1117300004 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Diagnostics.ProcessStartInfo" RUNONCLIENT;
+      PrinterSettings_LD@1117300005 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Printing.PrinterSettings" RUNONCLIENT;
+    BEGIN
+      IF PrinterName_P = '' THEN BEGIN
+        // Falls kein Drucker angegeben, den Standarddrucker verwenden
+        PrinterSettings_LD := PrinterSettings_LD.PrinterSettings;
+        PrinterName_P := PrinterSettings_LD.PrinterName;
+      END;
+
+      ProcessStartInfo_LD := ProcessStartInfo_LD.ProcessStartInfo;
+      ProcessStartInfo_LD.Verb := 'PrintTo';
+      ProcessStartInfo_LD.FileName := FilePath_P;
+      ProcessStartInfo_LD.Arguments := '"' + PrinterName_P + '"';
+
+      Process_LD := Process_LD.Process;
+      Process_LD.StartInfo := ProcessStartInfo_LD;
+
+      Process_LD.Start;
+      IF NOT Process_LD.WaitForExit(TimeoutInMs_P) THEN BEGIN
+        Process_LD.Kill;
+      END;
+    END;
+
+    PROCEDURE OpenInputDialog@1117300002(Title_P@1117300000 : Text;Message_P@1117300001 : Text;VAR InputValue_P@1117300002 : Text) : Boolean;
+    VAR
+      Form_L@1117300003 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.Form" RUNONCLIENT;
+      Label_L@1117300004 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.Label" RUNONCLIENT;
+      TextBox_L@1117300005 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.TextBox" RUNONCLIENT;
+      ButtonOk_L@1117300006 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.Button" RUNONCLIENT;
+      ButtonCancel_L@1117300007 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.Button" RUNONCLIENT;
+      DialogResult_L@1117300008 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.DialogResult" RUNONCLIENT;
+      AnchorStyles_L@1117300009 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.AnchorStyles" RUNONCLIENT;
+      FormBorderStyle_L@1117300012 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FormBorderStyle" RUNONCLIENT;
+      FormStartPosition_L@1117300013 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FormStartPosition" RUNONCLIENT;
+      Size_L@1117300010 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Size" RUNONCLIENT;
+      Math_L@1117300011 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Math" RUNONCLIENT;
+      Text001_L@1117300014 : TextConst 'DEU=OK;ENU=OK;ESP=OK;FRA=OK;ITA=OK;DES=OK;DEA=OK';
+      Text002_L@1117300015 : TextConst 'DEU=Abbrechen;ENU=Cancel;ESP=abortar;FRA=abandonner;ITA=abortire;DES=Abbrechen;DEA=Abbrechen';
+      AnchorInteger_L@5079200 : Integer;
+      AnchorInteger2_L@5079201 : Integer;
+    BEGIN
+
+      Form_L := Form_L.Form();
+      Label_L := Label_L.Label();
+      TextBox_L := TextBox_L.TextBox();
+      ButtonOk_L := ButtonOk_L.Button();
+      ButtonCancel_L := ButtonCancel_L.Button();
+
+      Form_L.Text := Title_P;
+      Label_L.Text := Message_P;
+      TextBox_L.Text := InputValue_P;
+
+      ButtonOk_L.Text := Text001_L;
+      ButtonCancel_L.Text := Text002_L;
+      ButtonOk_L.DialogResult := DialogResult_L.OK;
+      ButtonCancel_L.DialogResult := DialogResult_L.Cancel;
+
+      Label_L.SetBounds(9, 20, 372, 13);
+      TextBox_L.SetBounds(12, 36, 372, 20);
+      ButtonOk_L.SetBounds(228, 72, 75, 23);
+      ButtonCancel_L.SetBounds(309, 72, 75, 23);
+
+      Label_L.AutoSize := TRUE;
+      AnchorInteger_L := TextBox_L.Anchor;
+      AnchorInteger2_L := AnchorStyles_L.Right;
+      TextBox_L.Anchor := AnchorInteger_L + AnchorInteger2_L;
+
+      AnchorInteger_L := AnchorStyles_L.Bottom;
+      AnchorInteger2_L := AnchorStyles_L.Right;
+      ButtonOk_L.Anchor := AnchorInteger_L + AnchorInteger2_L;
+      ButtonCancel_L.Anchor := AnchorInteger_L + AnchorInteger2_L;
+
+      Form_L.ClientSize := Size_L.Size(396, 107);
+      Form_L.Controls.Add(Label_L);
+      Form_L.Controls.Add(TextBox_L);
+      Form_L.Controls.Add(ButtonOk_L);
+      Form_L.Controls.Add(ButtonCancel_L);
+      Form_L.ClientSize := Size_L.Size(Math_L.Max(300, Label_L.Right + 10), Form_L.ClientSize.Height);
+      Form_L.FormBorderStyle := FormBorderStyle_L.FixedDialog;
+      Form_L.StartPosition := FormStartPosition_L.CenterScreen;
+      Form_L.MinimizeBox := FALSE;
+      Form_L.MaximizeBox := FALSE;
+      Form_L.AcceptButton := ButtonOk_L;
+      Form_L.CancelButton := ButtonCancel_L;
+
+      DialogResult_L := Form_L.ShowDialog();
+      InputValue_P := TextBox_L.Text;
+      EXIT(DialogResult_L.Equals(DialogResult_L.OK));
+    END;
+
+    PROCEDURE LogDuration@1117300000(StartTime_P@1117300000 : Time;FileName_P@1117300005 : Text;Message_P@1117300006 : Text);
+    VAR
+      Directory_LD@1117300001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      Path_LD@1117300003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+      File_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File" RUNONCLIENT;
+      Text001_L@1117300004 : TextConst 'DEU=C:\Kasse\Logs;ENU=C:\Kasse\Logs;ESP=C:\Kasse\Logs;FRA=C:\Kasse\Logs;ITA=C:\Kasse\Logs;DES=C:\Kasse\Logs;DEA=C:\Kasse\Logs';
+      Text002_L@1117300007 : TextConst 'DEU=Zeit-Log;ENU=Time-Log;ESP=tiempo de registro;FRA=Heure Connexion;ITA=tempo Log;DES=Zeit-Log;DEA=Zeit-Log';
+      Duration_L@1117300010 : Duration;
+      DurationText_L@1117300011 : Text;
+      Char1_L@1117300008 : Char;
+      Char2_L@1117300009 : Char;
+      Text003_L@1117300012 : TextConst 'DEU=Weniger als 1 ms;ENU=Less than 1 ms;ESP=Menos de 1 ms;FRA=Moins de 1 ms;ITA=Meno di 1 ms;DES=Weniger als 1 ms;DEA=Weniger als 1 ms';
+      Text004_L@1117300013 : TextConst 'DEU=<Day,2>.<Month,2>.<Year4> <Hours24,2>:<Minutes,2>:<Seconds,2>:<Thousands,3>;ENU=<Day,2>.<Month,2>.<Year4> <Hours24,2>:<Minutes,2>:<Seconds,2>:<Thousands,3>;ESP=<Day,2>.<Month,2>.<Year4> <Hours24,2>:<Minutes,2>:<Seconds,2>:<Thousands,3>;FRA=<Day,2>.<Month,2>.<Year4> <Hours24,2>:<Minutes,2>:<Seconds,2>:<Thousands,3>;ITA=<Day,2>.<Month,2>.<Year4> <Hours24,2>:<Minutes,2>:<Seconds,2>:<Thousands,3>;DES=<Day,2>.<Month,2>.<Year4> <Hours24,2>:<Minutes,2>:<Seconds,2>:<Thousands,3>;DEA=<Day,2>.<Month,2>.<Year4> <Hours24,2>:<Minutes,2>:<Seconds,2>:<Thousands,3>';
+    BEGIN
+      Duration_L := TIME - StartTime_P;
+      DurationText_L := FORMAT(Duration_L);
+      IF DurationText_L = '' THEN
+        DurationText_L := Text003_L;
+      IF Message_P = '' THEN
+        Message_P := Text002_L;
+
+      Char1_L := 13;
+      Char2_L := 10;
+
+      IF NOT Directory_LD.Exists(Text001_L) THEN
+        Directory_LD.CreateDirectory(Text001_L);
+      File_LD.AppendAllText(Path_LD.Combine(Text001_L, FileName_P), STRSUBSTNO('[%1] %2: %3%4%5', FORMAT(CURRENTDATETIME, 0, Text004_L), Message_P, DurationText_L, Char1_L, Char2_L));
+    END;
+
+    PROCEDURE TextToBase64Url@1117300006(Text_P@1117300000 : Text) : Text;
+    VAR
+      Encoding_LD@1117300001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding" RUNONCLIENT;
+    BEGIN
+      EXIT(BytesToBase64Url(Encoding_LD.UTF8.GetBytes(Text_P)));
+    END;
+
+    PROCEDURE BytesToBase64Url@1117300008(ByteArray_PD@1117300000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT) Result_R : Text;
+    VAR
+      Convert_LD@1117300001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert" RUNONCLIENT;
+    BEGIN
+      Result_R := Convert_LD.ToBase64String(ByteArray_PD);
+      Result_R := DELCHR(Result_R, '>', '=');
+      StrReplaceAll(Result_R, '+', '-');
+      StrReplaceAll(Result_R, '/', '_');
+    END;
+
+    PROCEDURE IsLittleEndian@1117300080() : Boolean;
+    VAR
+      BitConverter_LD@1117300000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.BitConverter" RUNONCLIENT;
+      Bytes_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Int32_LD@1117300001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Int32" RUNONCLIENT;
+      Byte_L@1117300003 : Char;
+    BEGIN
+      Bytes_LD := BitConverter_LD.GetBytes(Int32_LD.Parse('1'));
+      Byte_L := Bytes_LD.GetValue(0);
+      EXIT(Byte_L = 1);
+    END;
+
+    PROCEDURE GetProcessClosingBalances@1117300045(Process_PT@1117300000 : Record 5053253;CashRegisterSetup_PT@1117300001 : Record 5053250;VAR DebitClosingBalance_P@1117300002 : Decimal;VAR ActualClosingBalance_P@1117300003 : Decimal;VAR Difference_P@1117300004 : Decimal);
+    VAR
+      ACYAmount_L@1117300005 : Decimal;
+    BEGIN
+      // @GetProcessClosingBalances()
+      CLEAR(DebitClosingBalance_P);
+      CLEAR(ActualClosingBalance_P);
+      CLEAR(Difference_P);
+
+      IF NOT Process_PT.ISEMPTY() AND NOT CashRegisterSetup_PT.ISEMPTY() THEN BEGIN
+        Process_PT.SETFILTER("Currency Code Filter", '<>%1', CashRegisterSetup_PT.Currency);
+        Process_PT.CALCFIELDS("Fore. Currencys Turnover (LCY)");
+        ACYAmount_L := Process_PT."Fore. Currencys Turnover (LCY)";
+        Process_PT.SETRANGE("Currency Code Filter");
+
+        Process_PT.CALCFIELDS("Cash-Turnover");
+        Process_PT.CALCFIELDS("CAB Cash to Bank");
+
+        DebitClosingBalance_P := Process_PT."Estimated Balance";
+
+        IF NOT CashRegisterSetup_PT."Register Change Withdrawal" THEN BEGIN
+          ActualClosingBalance_P := Process_PT."Cash Money Closing Balance"; // Ist-Endbestand
+
+          Difference_P := ActualClosingBalance_P - DebitClosingBalance_P;
+        END ELSE BEGIN
+          ActualClosingBalance_P := Process_PT."Cash Money Closing Balance";
+          Difference_P := ActualClosingBalance_P - DebitClosingBalance_P;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetQRCodeToTempBLOB@1117300009(QRCode_P@1117300000 : Text) : Boolean;
+    VAR
+      QRCodeProvider_LD@1117300001 : DotNet "'Microsoft.Dynamics.Nav.MX, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.MX.BarcodeProviders.QRCodeProvider" RUNONCLIENT;
+      TempBLOB_LT@1117300005 : Record 99008535;
+      FileManagement_LC@1117300003 : Codeunit 419;
+      Filepath_L@1117300002 : Text;
+      TempPath_L@1117300004 : Text;
+    BEGIN
+      // TC100001
+      // TC100024
+
+      // QRCodeProvider_LD:
+      // - RunOnClient=TRUE für Report-Nachdruck von EFSTA-Belegen
+      // - Für Kompilierung die Version der Variablen an die entsprechende NAV-Version anpassen
+
+      IF STRLEN(QRCode_P) = 0 THEN
+        EXIT(FALSE);
+
+      QRCodeProvider_LD := QRCodeProvider_LD.QRCodeProvider();
+      Filepath_L := QRCodeProvider_LD.GetBarcode(QRCode_P);
+      TempPath_L := FileManagement_LC.ClientTempFileName('bmp');
+      FileManagement_LC.MoveFile(Filepath_L, TempPath_L);
+
+      TempBLOB_LT.INIT();
+      FileManagement_LC.BLOBImport(TempBLOB_LT, TempPath_L);
+      IF NOT TempBLOB_LT.INSERT() THEN BEGIN
+        TempBLOB_LT.MODIFY();
+      END;
+
+      IF NOT ISSERVICETIER THEN BEGIN
+        IF EXISTS(TempPath_L) THEN
+          ERASE(TempPath_L);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DownloadFile@1117300001(Url_P@1117300000 : Text;ErrorMessage_P@1117300001 : Text) Success_R : Boolean;
+    BEGIN
+      // TODO ...
+    END;
+
+    PROCEDURE Convert2Base64@1117300010(VAR Blob_PT@1117300000 : Record 99008535) : Text;
+    VAR
+      InStream_L@1117300006 : InStream;
+      Bytes_LD@1117300004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      MemoryStream_LD@1117300003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
+      Convert_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+    BEGIN
+      // TC100001
+
+      Blob_PT.CALCFIELDS(Blob);
+      IF Blob_PT.Blob.HASVALUE THEN BEGIN
+        Blob_PT.Blob.CREATEINSTREAM(InStream_L);
+        MemoryStream_LD := MemoryStream_LD.MemoryStream;
+        COPYSTREAM(MemoryStream_LD, InStream_L);
+        Bytes_LD := MemoryStream_LD.GetBuffer;
+        EXIT(Convert_LD.ToBase64String(Bytes_LD));
+      END;
+    END;
+
+    PROCEDURE CreateMissingDirectories@50000(FilePath_P@50000 : Text);
+    VAR
+      BasePath_L@50001 : Text;
+      Directory_LD@50003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      Path_LD@50002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+    BEGIN
+      // TC100087
+
+      BasePath_L := Path_LD.GetDirectoryName(FilePath_P);
+      IF NOT Directory_LD.Exists(BasePath_L) THEN
+        Directory_LD.CreateDirectory(BasePath_L);
+    END;
+
+    PROCEDURE ToXmlNode@50033(NodeName_P@50000 : Text;Value_P@50001 : Text;Indention_P@50003 : Integer;UseCData_P@50004 : Boolean) : Text;
+    VAR
+      NewLine_L@50002 : Text[2];
+      CDataStart_L@50005 : Text;
+      CDataEnd_L@50006 : Text;
+    BEGIN
+      // @ToXmlNode()
+      // TC100091
+      NewLine_L[1] := 13;
+      NewLine_L[2] := 10;
+
+      IF UseCData_P THEN BEGIN
+        Value_P := STRSUBSTNO('%1%2%3', Text001_G, EncodeCDataInXmlValue(Value_P), Text002_G);
+      END;
+
+      EXIT(STRSUBSTNO('%4<%1>%2</%1>%3', NodeName_P, Value_P, NewLine_L, PADSTR('', Indention_P, ' ') ));
+    END;
+
+    PROCEDURE EncodeCDataInXmlValue@1117300022(XmlValue_P@1117300000 : Text) : Text;
+    VAR
+      CurrentText_L@1117300005 : Text;
+      CDataEncodeString_L@1117300007 : Text;
+      CDataStartLength_L@1117300002 : Integer;
+      CDataEndLength_L@1117300003 : Integer;
+      Position_L@1117300001 : Integer;
+      LastPosition_L@1117300004 : Integer;
+    BEGIN
+      // @EncodeCDATAInXmlValue()
+      // TC100091
+      CDataEncodeString_L := INSSTR(Text002_G,Text002_G + Text001_G,STRLEN(Text002_G));
+      StrReplaceAll(XmlValue_P,Text002_G,CDataEncodeString_L);
+      EXIT(XmlValue_P);
+    END;
+
+    PROCEDURE DecodeCDataInXmlValue@1117300031(XmlValue_P@1117300000 : Text) : Text;
+    VAR
+      CurrentText_L@1117300005 : Text;
+      CDataEncodeString_L@1117300001 : Text;
+      CDataEncodeStringLength_L@1117300003 : Integer;
+      Position_L@1117300002 : Integer;
+      LastPosition_L@1117300004 : Integer;
+    BEGIN
+      // @DecodeCDATAInXmlValue()
+      // TC100091
+      CDataEncodeString_L := Text002_G + Text001_G;
+      StrRemoveAll(XmlValue_P,CDataEncodeString_L);
+      EXIT(XmlValue_P);
+    END;
+
+    PROCEDURE GetMaskedData@50001(Data_P@50001 : Text;VisibleCharacters_P@50000 : Integer) : Text;
+    BEGIN
+      // TC100321
+      EXIT(GetMaskedData2(Data_P, 0, VisibleCharacters_P, 'X'));
+    END;
+
+    PROCEDURE GetMaskedData2@50002(Data_P@50000 : Text;LeadingVisibleCharacters_P@50002 : Integer;ClosingVisibleCharacters_P@50004 : Integer;MaskCharacter_P@50003 : Text) : Text;
+    VAR
+      Length_L@50001 : Integer;
+      TotalVisibleCharacters_L@50005 : Integer;
+    BEGIN
+      // TC100321
+      IF Data_P = '' THEN
+        EXIT;
+      IF LeadingVisibleCharacters_P < 0 THEN
+        LeadingVisibleCharacters_P := 0;
+      IF ClosingVisibleCharacters_P < 0 THEN
+        ClosingVisibleCharacters_P := 0;
+
+      Length_L := STRLEN(Data_P);
+      TotalVisibleCharacters_L := LeadingVisibleCharacters_P + ClosingVisibleCharacters_P;
+      IF Length_L <= TotalVisibleCharacters_L THEN
+        EXIT(Data_P);
+      IF TotalVisibleCharacters_L < 1 THEN
+        EXIT(PADSTR('', Length_L, MaskCharacter_P));
+
+      EXIT(
+        COPYSTR(Data_P, 1, LeadingVisibleCharacters_P) +
+        PADSTR('', Length_L - TotalVisibleCharacters_L, MaskCharacter_P) +
+        COPYSTR(Data_P, Length_L - ClosingVisibleCharacters_P + 1)
+      );
+    END;
+
+    PROCEDURE RoundDecimal@50005(Value_P@50001 : Decimal) : Decimal;
+    VAR
+      CashRegisterSetup_LT@50003 : Record 5053250;
+      GLSetup_LT@50000 : Record 98;
+      TableInstanceMgt_LC@50004 : Codeunit 5053348;
+      Precision_L@50002 : Decimal;
+      Type_L@50005 : Text;
+    BEGIN
+      // TC100326
+
+      IF TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        Precision_L := CashRegisterSetup_LT."Rounding Precision";
+        CASE CashRegisterSetup_LT."Rounding Type" OF
+          CashRegisterSetup_LT."Rounding Type"::Nearest: Type_L := '=';
+          CashRegisterSetup_LT."Rounding Type"::Down: Type_L := '<';
+          CashRegisterSetup_LT."Rounding Type"::Up: Type_L := '>';
+        END;
+      END ELSE BEGIN
+        GLSetup_LT.GET;
+        Precision_L := GLSetup_LT."Inv. Rounding Precision (LCY)";
+        CASE GLSetup_LT."Inv. Rounding Type (LCY)" OF
+          GLSetup_LT."Inv. Rounding Type (LCY)"::Nearest: Type_L := '=';
+          GLSetup_LT."Inv. Rounding Type (LCY)"::Down: Type_L := '<';
+          GLSetup_LT."Inv. Rounding Type (LCY)"::Up: Type_L := '>';
+        END;
+      END;
+
+      EXIT(ROUND(Value_P, Precision_L, Type_L));
+    END;
+
+    PROCEDURE FormatDecimal@50004(Value_P@50000 : Decimal) : Text;
+    BEGIN
+      // TC100326
+
+      EXIT(FORMAT(Value_P, 0, FormattingPrecision));
+    END;
+
+    PROCEDURE RoundAndFormatDecimal@50003(Value_P@50000 : Decimal) : Text;
+    BEGIN
+      // TC100326
+
+      EXIT(FormatDecimal(RoundDecimal(Value_P)));
+    END;
+
+    PROCEDURE FormattingPrecision@50006() : Text;
+    BEGIN
+      // TC100326
+
+      EXIT('<precision,2:2><sign><integer thousand><decimals>');
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+      TC100024
+      TC100087
+      TC100091
+      TC100176
+      TC100321
+      TC100326
+    }
+    END.
+  }
+}
+

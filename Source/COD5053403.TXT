@@ -1,0 +1,601 @@
+﻿OBJECT Codeunit 5053403 OPI Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.08.18;
+    Time=11:09:05;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OpiMessage_GD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.Messages.OpiMessage" RUNONCLIENT;
+      OpiActionResponse_GD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.OpiActionResponse" RUNONCLIENT;
+      OpiError_GD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.Errors.OpiConnectionError" RUNONCLIENT;
+      OpiErrorType_GD@1117300003 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.Errors.OpiConnectionError+ErrorType" RUNONCLIENT;
+      ActionLogin_GD@1117300016 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.LoginAction" RUNONCLIENT;
+      ActionCardPayment_GD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.CardPaymentAction" RUNONCLIENT;
+      ActionReversal_GD@1117300005 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.ReversalAction" RUNONCLIENT;
+      ActionRefund_GD@1117300007 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.RefundAction" RUNONCLIENT;
+      OriginalTransaction_GD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.CardServiceRequest+OriginalTransactionClass" RUNONCLIENT;
+      Text001_G@1117300010 : TextConst 'DEU=Betrag negativ eingeben!;ENU=Enter Amount negative!;ESP=Introduzca la cantidad es negativa!;FRA=Entrez le montant est négatif!;ITA=Inserire importo è negativo!;DES=Betrag negativ eingeben!;DEA=Betrag negativ eingeben!';
+      Text002_G@1117300009 : TextConst 'DEU=Betrag muss %1 sein!;ENU=Amount must be %1!;ESP=El importe debe ser %1!;FRA=Le montant doit être %1!;ITA=L''importo deve essere %1!;DES=Betrag muss %1 sein!;DEA=Betrag muss %1 sein!';
+      Text003_G@1117300008 : TextConst 'DEU=Anmeldung per OPI-Protokoll fehlgeschlagen!;ENU=Login with OPI-protocoll failed!;ESP=Inicio de sesión fallido por el protocolo OPI!;FRA=Échec de la connexion par le protocole OPI!;ITA=Accesso non riuscito per protocollo OPI!;DES=Anmeldung per OPI-Protokoll fehlgeschlagen!;DEA=Anmeldung per OPI-Protokoll fehlgeschlagen!';
+      Text004_G@1117300012 : TextConst 'DEU=Der Vorgang wurde ans Terminal übergeben...;ENU=Operation was handed over to the terminal...;ESP=La operación fue entregado a la terminal ...;FRA=L''opération a été remis à la borne ...;ITA=L''operazione è stata consegnata al terminal ...;DES=Der Vorgang wurde ans Terminal übergeben...;DEA=Der Vorgang wurde ans Terminal übergeben...';
+      Text005_G@1117300011 : TextConst 'DEU=Das OPI-Terminal lauscht nicht auf eingehende Nachrichten.;ENU=OPI-Terminal is not listening for incomming messages.;ESP=El terminal OPI no escucha a los mensajes entrantes.;FRA=Le terminal OPI ne l''écoute pas aux messages entrants.;ITA=Il terminale OPI non ascolta i messaggi in arrivo.;DES=Das OPI-Terminal lauscht nicht auf eingehende Nachrichten.;DEA=Das OPI-Terminal lauscht nicht auf eingehende Nachrichten.';
+      OpiXmlObject_GD@1117300013 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.OpiXmlObject" RUNONCLIENT;
+      Text006_G@1117300014 : TextConst 'DEU=Es kann nicht mit dem Terminal kommuniziert werden, da der Abhör-Port %1 von einer anderen Anwendung benutzt wird.;ENU=Cannot communicate with the terminal, because the listenport %1 is already in use.;ESP=No puede ser comunicada a la terminal, como el puerto de escucha es utilizado por otra aplicación, %1.;FRA=Il ne peut être communiquée au terminal, comme le port d''écoute est utilisé par une autre application, %1.;ITA=Non può essere comunicato al terminale, come la porta di attesa è utilizzato da un''altra applicazione, %1.;DES=Es kann nicht mit dem Terminal kommuniziert werden, da der Abhör-Port %1 von einer anderen Anwendung benutzt wird.;DEA=Es kann nicht mit dem Terminal kommuniziert werden, da der Abhör-Port %1 von einer anderen Anwendung benutzt wird.';
+      Text007_G@1117300018 : TextConst 'DEU=Anmelden am Terminal...;ENU=Login at terminal...;ESP=Iniciar sesión en el terminal de ...;FRA=Connectez-vous à la borne ...;ITA=Accedere al terminale ...;DES=Anmelden am Terminal...;DEA=Anmelden am Terminal...';
+      Text008_G@1117300017 : TextConst 'DEU=Das Einloggen am Terminal ist fehlgeschlagen.;ENU=Could not login at terminal.;ESP=Inicio de sesión en la terminal falló.;FRA=Connexion à au terminal a échoué.;ITA=Accedendo al terminale fallito.;DES=Das Einloggen am Terminal ist fehlgeschlagen.;DEA=Das Einloggen am Terminal ist fehlgeschlagen.';
+      ActionLogoff_GD@1117300019 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.LogoffAction" RUNONCLIENT;
+      LoginOccured_G@1117300015 : Boolean;
+      Text009_G@1117300020 : TextConst 'DEU=Abmelden vom Terminal...;ENU=Logoff from terminal...;ESP=Darse de baja de la terminal de ...;FRA=Se désabonner du terminal ...;ITA=Cancellati dal terminale ...;DES=Abmelden vom Terminal...;DEA=Abmelden vom Terminal...';
+
+    PROCEDURE DoLogin@1117300002(EFTCashRegisterSetup_PT@1117300000 : Record 5053268) Success_R : Boolean;
+    VAR
+      ActionReversalType_LD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.ReversalAction+ActionType" RUNONCLIENT;
+      LicenseMgt_LC@1117300002 : Codeunit 5053405;
+    BEGIN
+      DoLogout;
+
+      IF NOT LicenseMgt_LC.IsValidLicense THEN BEGIN
+        Success_R := FALSE;
+        EXIT;
+      END;
+
+      OpiMessage_GD := OpiMessage_GD.OpiMessage;
+      OpiMessage_GD.SendIP := EFTCashRegisterSetup_PT."OPI Send IP";
+      OpiMessage_GD.SendPort := EFTCashRegisterSetup_PT."OPI Send Port";
+      OpiMessage_GD.ListenPort := EFTCashRegisterSetup_PT."OPI Listen Port";
+
+      OpiMessage_GD.TimeoutT0 := EFTCashRegisterSetup_PT."OPI Timeout T0";
+      OpiMessage_GD.TimeoutT1 := EFTCashRegisterSetup_PT."OPI Timeout T1";
+      OpiMessage_GD.TimeoutT2 := EFTCashRegisterSetup_PT."OPI Timeout T2";
+      OpiMessage_GD.InternalSendTimeout := EFTCashRegisterSetup_PT."OPI Internal Send Timeout";
+
+      OpiMessage_GD.WorkstationID := EFTCashRegisterSetup_PT."OPI Workstation ID";
+
+      ActionLogin_GD := ActionLogin_GD.LoginAction;
+      ActionLogin_GD.LanguageCode := FORMAT(EFTCashRegisterSetup_PT."OPI Language Code");
+
+      ActionLogoff_GD := ActionLogoff_GD.LogoffAction;
+      ActionLogoff_GD.LanguageCode := FORMAT(EFTCashRegisterSetup_PT."OPI Language Code");
+
+      ActionCardPayment_GD := ActionCardPayment_GD.CardPaymentAction;
+      ActionCardPayment_GD.Currency := FORMAT(EFTCashRegisterSetup_PT."OPI Currency Code");
+      ActionCardPayment_GD.LanguageCode := FORMAT(EFTCashRegisterSetup_PT."OPI Language Code");
+
+      ActionReversal_GD := ActionReversal_GD.ReversalAction(ActionReversalType_LD.PaymentReversal);
+      ActionReversal_GD.LanguageCode := FORMAT(EFTCashRegisterSetup_PT."OPI Language Code");
+
+      ActionRefund_GD := ActionRefund_GD.RefundAction;
+      ActionRefund_GD.Currency := FORMAT(EFTCashRegisterSetup_PT."OPI Currency Code");
+      ActionRefund_GD.LanguageCode := FORMAT(EFTCashRegisterSetup_PT."OPI Language Code");
+
+      Success_R := CheckLogin();
+      IF NOT Success_R THEN
+        DoLogout;
+    END;
+
+    PROCEDURE DoLogout@1117300007();
+    VAR
+      Window_L@1117300000 : Dialog;
+    BEGIN
+      IF (NOT ISNULL(OpiMessage_GD)) THEN BEGIN
+        IF (OpiMessage_GD.IsListeningOnChannel1) THEN BEGIN
+          IF LoginOccured_G THEN BEGIN
+            //Window_L.OPEN(Text009_G); // TC100099
+            OpiMessage_GD.SendActionRequest(ActionLogoff_GD);
+            //Window_L.CLOSE; // TC100099
+            LoginOccured_G := FALSE;
+          END;
+          OpiMessage_GD.StopAsyncListeningOnChannel1;
+        END;
+      END;
+    END;
+
+    PROCEDURE DoTransaction@1117300001(POSReceipt_PT@1117300003 : Record 5053252;VAR POSReceiptLine_PT@1117300002 : Record 5053251;VAR Tender_PT@1117300001 : Record 5053256;Storno_P@1117300000 : Boolean) Result_R : Boolean;
+    BEGIN
+      IF (POSReceiptLine_PT."Line Type" <> POSReceiptLine_PT."Line Type"::"Card No.") THEN
+        EXIT;
+      IF (NOT CheckLogin()) THEN
+        EXIT;
+
+      IF Storno_P THEN BEGIN
+        IF (POSReceiptLine_PT."Line Type" = POSReceiptLine_PT."Line Type"::"Card No.") THEN BEGIN
+          // TC100067 +++
+          //IF POSReceiptLine_PT."EC-Cash Document No." <> '' THEN BEGIN
+          IF POSReceiptLine_PT."EC-Cash Traceid" <> '' THEN BEGIN
+          // TC100067 ---
+            Result_R := StartReversal(POSReceiptLine_PT);
+          END;
+        END;
+      END ELSE BEGIN
+        IF (POSReceipt_PT."Balance (LCY)#" < 0) AND (POSReceiptLine_PT."Amount (LCY)" < 0) THEN BEGIN
+          MESSAGE(Text001_G);
+          Result_R := FALSE;
+        END ELSE BEGIN
+          IF (POSReceipt_PT."Balance (LCY)#" < 0) AND
+             (ABS(POSReceiptLine_PT."Amount (LCY)") <> ABS(POSReceipt_PT."Balance (LCY)#"))
+          THEN BEGIN
+            MESSAGE(STRSUBSTNO(Text002_G, POSReceipt_PT."Balance (LCY)#"));
+            Result_R := FALSE;
+          END ELSE IF POSReceiptLine_PT."Amount (LCY)" < 0 THEN BEGIN
+            Result_R := StartDebit(POSReceiptLine_PT, Tender_PT);
+          END ELSE IF POSReceiptLine_PT."Amount (LCY)" > 0 THEN BEGIN
+            Result_R := StartCredit(POSReceiptLine_PT);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DoClosing@1117300008();
+    VAR
+      ActionReconciliation_LD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.ReconciliationAction" RUNONCLIENT;
+      ActionReconType_LD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.ReconciliationAction+ActionType" RUNONCLIENT;
+      Window_L@1117300003 : Dialog;
+      Success_L@1117300002 : Boolean;
+    BEGIN
+      // TC100292
+
+      IF NOT CheckLogin THEN
+        EXIT;
+
+      ActionReconciliation_LD := ActionReconciliation_LD.ReconciliationAction(ActionReconType_LD.ReconciliationWithClosure);
+
+      //Window_L.OPEN(Text004_G); // TC100099
+      OpiActionResponse_GD := OpiMessage_GD.SendActionRequest(ActionReconciliation_LD);
+      //Window_L.CLOSE; // TC100099
+
+      // TC100278 +++
+      //Success_L := OpiActionResponse_GD.OverallResult = 'Success';
+      Success_L := TransactionSuccessfull();
+      // TC100278 ---
+      IF Success_L THEN BEGIN
+        WriteReceiptInTable(2);
+      END ELSE BEGIN
+        CheckAndHandleError;
+      END;
+    END;
+
+    PROCEDURE StartDebit@1117300016(VAR POSReceiptLine_PT@1117300001 : Record 5053251;VAR Tender_PT@1117300000 : Record 5053256) Success_R : Boolean;
+    VAR
+      ECManagement_LC@1117300002 : Codeunit 5053259;
+      TempValue_L@1117300003 : Decimal;
+      Window_L@1117300004 : Dialog;
+    BEGIN
+
+      IF NOT CheckLogin THEN
+        EXIT;
+
+      ActionCardPayment_GD.Amount := ABS(POSReceiptLine_PT."Amount (LCY)");
+
+      //Window_L.OPEN(Text004_G); // TC100099
+      OpiActionResponse_GD := OpiMessage_GD.SendActionRequest(ActionCardPayment_GD);
+      //Window_L.CLOSE; // TC100099
+
+      // TC100278 +++
+      //Success_R := OpiActionResponse_GD.OverallResult = 'Success';
+      Success_R := TransactionSuccessfull();
+      // TC100278 ---
+      IF Success_R THEN BEGIN
+        WriteReceiptInTable(0);
+        WriteReceiptInTable(1);
+        WriteResults(POSReceiptLine_PT);
+        ECManagement_LC.ECZahlungsmittelSchreiben(POSReceiptLine_PT, Tender_PT);
+      END ELSE BEGIN
+        WriteReceiptInTable(2);
+        CheckAndHandleError;
+      END;
+    END;
+
+    PROCEDURE StartCredit@1117300017(VAR POSReceiptLine_PT@1117300001 : Record 5053251) Success_R : Boolean;
+    VAR
+      OpiXmlObject_LD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.OpiXmlObject" RUNONCLIENT;
+      Window_L@1117300002 : Dialog;
+    BEGIN
+
+      IF NOT CheckLogin THEN
+        EXIT;
+
+      SetOriginalTransaction(POSReceiptLine_PT);
+
+      ActionRefund_GD.TerminalID := OriginalTransaction_GD.TerminalID;
+      ActionRefund_GD.TerminalBatch := OriginalTransaction_GD.TerminalBatch;
+      ActionRefund_GD.STAN := OriginalTransaction_GD.STAN;
+      ActionRefund_GD.Timestamp := OriginalTransaction_GD.TimeStamp;
+      ActionRefund_GD.Amount := ABS(POSReceiptLine_PT."Amount (LCY)");
+
+      //Window_L.OPEN(Text004_G); // TC100099
+      OpiActionResponse_GD := OpiMessage_GD.SendActionRequest(ActionRefund_GD);
+      //Window_L.CLOSE; // TC100099
+
+      // TC100278 +++
+      //Success_R := OpiActionResponse_GD.OverallResult = 'Success';
+      Success_R := TransactionSuccessfull();
+      // TC100278 ---
+      IF Success_R THEN BEGIN
+        WriteReceiptInTable(0);
+        WriteReceiptInTable(1);
+        WriteResults(POSReceiptLine_PT);
+        POSReceiptLine_PT."EC-Cash Re-Credit" := TRUE;
+      END ELSE BEGIN
+        WriteReceiptInTable(2);
+        CheckAndHandleError;
+      END;
+    END;
+
+    PROCEDURE StartReversal@1117300019(VAR POSReceiptLine_PT@1117300000 : Record 5053251) Success_R : Boolean;
+    VAR
+      Window_L@1117300002 : Dialog;
+    BEGIN
+
+      IF NOT CheckLogin THEN
+        EXIT;
+
+      SetOriginalTransaction(POSReceiptLine_PT);
+
+      ActionReversal_GD.TerminalID := OriginalTransaction_GD.TerminalID;
+      ActionReversal_GD.TerminalBatch := OriginalTransaction_GD.TerminalBatch;
+      ActionReversal_GD.STAN := OriginalTransaction_GD.STAN;
+      ActionReversal_GD.Timestamp := OriginalTransaction_GD.TimeStamp;
+
+      //Window_L.OPEN(Text004_G); // TC100099
+      OpiActionResponse_GD := OpiMessage_GD.SendActionRequest(ActionReversal_GD);
+      //Window_L.CLOSE; // TC100099
+
+      // TC100278 +++
+      //Success_R := OpiActionResponse_GD.OverallResult = 'Success';
+      Success_R := TransactionSuccessfull();
+      // TC100278 ---
+      IF Success_R THEN BEGIN
+        WriteReceiptInTable(0);
+        WriteReceiptInTable(1);
+        WriteResults(POSReceiptLine_PT);
+        POSReceiptLine_PT."EC- Cash Reversal" := TRUE;
+      END ELSE BEGIN
+        WriteReceiptInTable(2);
+        CheckAndHandleError;
+      END;
+    END;
+
+    PROCEDURE CheckLogin@1117300009() Success_R : Boolean;
+    VAR
+      Window_L@1117300000 : Dialog;
+    BEGIN
+      IF (NOT ISNULL(OpiMessage_GD)) THEN BEGIN
+        IF (NOT OpiMessage_GD.IsListeningOnChannel1()) THEN BEGIN
+         IF (NOT OpiMessage_GD.IsPortAvailableForListening(OpiMessage_GD.ListenPort)) THEN
+           OpiMessage_GD.StopAsyncListeningOnChannel1();
+
+         IF OpiMessage_GD.IsPortAvailableForListening(OpiMessage_GD.ListenPort) THEN
+           OpiMessage_GD.StartAsyncListeningOnChannel1()
+         ELSE
+           MESSAGE(Text006_G, OpiMessage_GD.ListenPort);
+        END;
+
+        IF (NOT CheckAndHandleError()) THEN BEGIN
+          IF (OpiMessage_GD.IsListeningOnChannel1())THEN BEGIN
+            IF NOT LoginOccured_G THEN BEGIN
+              OpiActionResponse_GD := OpiMessage_GD.SendActionRequest(ActionLogin_GD);
+              IF (NOT ISNULL(OpiActionResponse_GD)) THEN // TC100280
+                Success_R := OpiActionResponse_GD.OverallResult = 'Success';
+              IF NOT Success_R THEN BEGIN
+                // Eigene Fehlermeldung nur dann anzeigen, wenn es keine Fehlermeldung vom Terminal gibt
+                IF (NOT CheckAndHandleError()) THEN
+                  MESSAGE(Text008_G);
+              END;
+            END ELSE BEGIN
+              Success_R := TRUE;
+            END;
+          END;
+        END;
+      END ELSE BEGIN
+        MESSAGE(Text003_G);
+      END;
+      LoginOccured_G := Success_R;
+    END;
+
+    PROCEDURE CheckAndHandleError@1117300018() HasError_R : Boolean;
+    BEGIN
+      HasError_R := FALSE;
+
+      IF NOT ISNULL(OpiMessage_GD) THEN BEGIN
+        OpiError_GD := OpiMessage_GD.LastError;
+        HasError_R := FORMAT(OpiError_GD.Error) <> FORMAT(OpiErrorType_GD.None);
+
+        IF HasError_R THEN BEGIN
+          MESSAGE(OpiError_GD.ErrorMessage);
+          OpiMessage_GD.ResetLastError;
+        END;
+      END;
+    END;
+
+    PROCEDURE WriteReceiptInTable@1117300000(Mark_P@1117300000 : Integer);
+    VAR
+      ReceiptType_LD@1117300011 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.OpiActionResponse+ReceiptType" RUNONCLIENT;
+      ReceiptTerminalText_LT@1117300007 : Record 5053269;
+      CashRegisterSetup_LT@1117300006 : Record 5053250;
+      POSProcess_LT@1117300005 : Record 5053253;
+      POSReceipt_LT@1117300004 : Record 5053252;
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      POSManagement_LC@1117300002 : Codeunit 5053250;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+      Line_L@1117300008 : Integer;
+      CurrentIndex_L@1117300009 : Integer;
+      Count_L@1117300010 : Integer;
+    BEGIN
+      IF (NOT ISNULL(OpiActionResponse_GD)) THEN BEGIN
+        IF (POSManagement_LC.GetCashRegister(CashRegisterSetup_LT)) THEN BEGIN
+
+          CASE Mark_P OF
+            0:
+              IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Dealer) THEN
+                ReceiptType_LD := ReceiptType_LD.Dealer
+              ELSE
+                EXIT;
+            1:
+              IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Customer) THEN
+                ReceiptType_LD := ReceiptType_LD.Customer
+              ELSE
+                EXIT;
+            2:
+              // Probiere zuerst einen Kassenabschluss zu schreiben, falls nicht vorhanden, dann
+              // schreibe eine andere Bonart falls vorhanden.
+              IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Closure) THEN
+                ReceiptType_LD := ReceiptType_LD.Closure
+              ELSE IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Dealer) THEN
+                ReceiptType_LD := ReceiptType_LD.Dealer
+              ELSE IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Customer) THEN
+                ReceiptType_LD := ReceiptType_LD.Customer
+              ELSE
+                EXIT;
+            ELSE
+              EXIT;
+          END;
+
+          Count_L := OpiActionResponse_GD.GetReceiptLineCount(ReceiptType_LD);
+          IF Count_L > 0 THEN BEGIN
+            POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_LT, POSFormTextInfo_LT, POSProcess_LT, POSReceipt_LT);
+
+            ReceiptTerminalText_LT.RESET();
+            ReceiptTerminalText_LT.SETRANGE(Location, POSReceipt_LT.Location);
+            ReceiptTerminalText_LT.SETRANGE(POS, POSReceipt_LT.POS);
+            ReceiptTerminalText_LT.SETRANGE("POS Process No.", POSReceipt_LT."POS Process No.");
+            ReceiptTerminalText_LT.SETRANGE("Receipt No.", POSReceipt_LT."Receipt No.");
+
+            IF ReceiptTerminalText_LT.FINDLAST THEN BEGIN
+              Line_L := ReceiptTerminalText_LT."Line No.";
+            END ELSE
+              Line_L := 0;
+
+            FOR CurrentIndex_L := 0 TO Count_L - 1 DO BEGIN
+              Line_L += 1000;
+
+              ReceiptTerminalText_LT.RESET();
+              ReceiptTerminalText_LT.INIT();
+
+              ReceiptTerminalText_LT.Location := POSReceipt_LT.Location;
+              ReceiptTerminalText_LT.POS := POSReceipt_LT.POS;
+              ReceiptTerminalText_LT."POS Process No." := POSReceipt_LT."POS Process No.";
+              ReceiptTerminalText_LT."Receipt No." := POSReceipt_LT."Receipt No.";
+              ReceiptTerminalText_LT."Line No." := Line_L;
+              ReceiptTerminalText_LT.Mark := Mark_P;
+              ReceiptTerminalText_LT."EFT Text" := OpiActionResponse_GD.GetReceiptLine(ReceiptType_LD, CurrentIndex_L);
+
+              ReceiptTerminalText_LT.INSERT(TRUE);
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE WriteResults@1117300027(VAR POSReceiptLine_PT@1117300000 : Record 5053251);
+    VAR
+      CardServiceResponse_L@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.CardServiceResponse" RUNONCLIENT;
+      TerminalManagement_LC@50000 : Codeunit 5053267;
+      ResultAmount_L@50001 : Decimal;
+      TimeStamp_L@1117300002 : Text[40];
+      CardName_L@1117300003 : Text;
+    BEGIN
+      IF NOT ISNULL(OpiActionResponse_GD) THEN BEGIN
+        TimeStamp_L := OpiXmlObject_GD.GetTimeStampString;
+        // TC100067 +++
+        //POSReceiptLine_PT."EC-Cash Date" := OpiXmlObject_GD.GetTimeStampStringInFormat(TimeStamp_L, 'dd.MM.yyyy');
+        //POSReceiptLine_PT."EC-Cash Time" := OpiXmlObject_GD.GetTimeStampStringInFormat(TimeStamp_L, 'HH:mm:ss');
+        POSReceiptLine_PT."EC-Cash Date" := OpiXmlObject_GD.GetTimeStampStringInFormat(TimeStamp_L, 'MMdd');
+        POSReceiptLine_PT."EC-Cash Time" := OpiXmlObject_GD.GetTimeStampStringInFormat(TimeStamp_L, 'HHmmss');
+        // TC100067 ---
+
+        // Anpassung für SignPad: Das SignPad erwartet immer eine gesetzte KTO & BLZ
+        POSReceiptLine_PT."EC-Cash Bank Id" := '0';
+        POSReceiptLine_PT."EC-Cash Bank Code" := '0';
+
+        CardServiceResponse_L := OpiActionResponse_GD.GetCardServiceResponse;
+        IF NOT ISNULL(CardServiceResponse_L) THEN BEGIN
+          POSReceiptLine_PT."EC-Cash Result Code" := COPYSTR(CardServiceResponse_L.OverallResult, 1, 30);
+          IF NOT ISNULL(CardServiceResponse_L.Terminal) THEN BEGIN
+            POSReceiptLine_PT."EC-Cash TerminalID" := CardServiceResponse_L.Terminal.TerminalID;
+            // TC100067 +++
+            //POSReceiptLine_PT."EC-Cash Document No." := CardServiceResponse_L.Terminal.STAN;
+            // TC100067 ---
+            POSReceiptLine_PT."EC-Cash Traceid" := CardServiceResponse_L.Terminal.STAN;
+          END;
+
+          IF NOT ISNULL(CardServiceResponse_L.Tender) THEN BEGIN
+            IF NOT ISNULL(CardServiceResponse_L.Tender.Authorisation) THEN BEGIN
+              CardName_L := CardServiceResponse_L.Tender.Authorisation.CardCircuit;
+              POSReceiptLine_PT."EC-Cash Card Type" := GetCardTypeIdByCardName(CardServiceResponse_L.Tender.Authorisation.CardCircuit);
+              POSReceiptLine_PT."EC-Cash PAN EFID" := COPYSTR(CardServiceResponse_L.Tender.Authorisation.CardPAN, 1, 30);
+              // TC100067 +++
+              POSReceiptLine_PT."EC-Cash Document No." := COPYSTR(CardServiceResponse_L.Tender.Authorisation.ReceiptNumber, 1, 30);
+              // TC100067 ---
+            END;
+
+            IF NOT ISNULL(CardServiceResponse_L.Tender.TotalAmount) THEN BEGIN
+              POSReceiptLine_PT."EC-Cash Amount" := FORMAT(CardServiceResponse_L.Tender.TotalAmount.Value);
+              POSReceiptLine_PT."EC-Cash Currency Sign" := CardServiceResponse_L.Tender.TotalAmount.Currency;
+              // TC100305 +++
+              IF EVALUATE(ResultAmount_L, CardServiceResponse_L.Tender.TotalAmount.Value) THEN
+                TerminalManagement_LC.ValidateTransactionAmount(POSReceiptLine_PT, ResultAmount_L);
+              // TC100305 ---
+            END;
+          END;
+
+          // Alternative PAN / EFID und Kartenart, falls bisher keine gefunden wurden
+          IF NOT ISNULL(CardServiceResponse_L.CardValue) THEN BEGIN
+            IF CardName_L = '' THEN
+              CardName_L := CardServiceResponse_L.CardValue.CardCircuit;
+            IF POSReceiptLine_PT."EC-Cash Card Type" = '' THEN
+              POSReceiptLine_PT."EC-Cash Card Type" := GetCardTypeIdByCardName(CardServiceResponse_L.CardValue.CardCircuit);
+
+            IF POSReceiptLine_PT."EC-Cash PAN EFID" = '' THEN
+              POSReceiptLine_PT."EC-Cash PAN EFID" := COPYSTR(CardServiceResponse_L.CardValue.CardPAN, 1, 30);
+          END;
+
+          // Falls bisher gar keine Karten-ID ermittelt werden konnte, speichere den aktuellen Kartennamen
+          IF POSReceiptLine_PT."EC-Cash Card Type" = '' THEN
+            POSReceiptLine_PT."EC-Cash Card Type" := COPYSTR(CardName_L, 1, 30);
+
+          // TC100067 +++
+          CASE LOWERCASE(POSReceiptLine_PT."EC-Cash Result Code") OF
+            'success': POSReceiptLine_PT."EC-Cash Result Code" := '0';
+          END;
+
+          POSReceiptLine_PT."EC-Cash Amount" := CONVERTSTR(POSReceiptLine_PT."EC-Cash Amount", '.', ',');
+
+          CASE LOWERCASE(POSReceiptLine_PT."EC-Cash Currency Sign") OF
+            'eur': POSReceiptLine_PT."EC-Cash Currency Sign" := '0978';
+            'pln': POSReceiptLine_PT."EC-Cash Currency Sign" := '0985';
+          END;
+
+          IF POSReceiptLine_PT."EC-Cash PAN EFID" <> '' THEN BEGIN
+            POSReceiptLine_PT."EC-Cash Bank Code" := COPYSTR(POSReceiptLine_PT."EC-Cash PAN EFID", 3, 8);
+            POSReceiptLine_PT."EC-Cash Bank Id" := COPYSTR(POSReceiptLine_PT."EC-Cash PAN EFID", 13, 20);
+          END;
+          // TC100067 ---
+        END;
+      END;
+    END;
+
+    PROCEDURE SetOriginalTransaction@1117300032(VAR POSReceiptLine_PT@1117300000 : Record 5053251);
+    BEGIN
+      OriginalTransaction_GD := OriginalTransaction_GD.OriginalTransactionClass;
+      OriginalTransaction_GD.TerminalID := POSReceiptLine_PT."EC-Cash TerminalID";
+      // TC100067 +++
+      //OriginalTransaction_GD.STAN := POSReceiptLine_PT."EC-Cash Document No.";
+      OriginalTransaction_GD.STAN := POSReceiptLine_PT."EC-Cash Traceid";
+      // TC100067 ---
+      OriginalTransaction_GD.TerminalBatch := '';
+      OriginalTransaction_GD.TimeStamp := OpiXmlObject_GD.GetTimeStampString; // Gibt den aktuellen Zeitpunkt als String im OPI-Format zurück
+    END;
+
+    PROCEDURE GetCardTypeIdByCardName@1117300003(CardName_P@1117300000 : Code[250]) : Code[30];
+    VAR
+      ECCashCardMapping_LT@1117300001 : Record 5053580;
+    BEGIN
+      // @GetCardTypeIdByCardName
+      // OPI speichert nun Kartenart-IDs statts der Kartenbezeichnung
+
+      ECCashCardMapping_LT.INIT;
+      ECCashCardMapping_LT.SETRANGE("Terminal-Type", ECCashCardMapping_LT."Terminal-Type"::OPI);
+      ECCashCardMapping_LT.SETRANGE("EC-Cash Card Name",UPPERCASE(CardName_P));
+      IF ECCashCardMapping_LT.FINDFIRST THEN
+        EXIT(ECCashCardMapping_LT."EC-Cash Card Type ID");
+
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE HasAnyReceipts@50000() : Boolean;
+    VAR
+      ReceiptType_LD@50000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.OpiActions.OpiActionResponse+ReceiptType" RUNONCLIENT;
+    BEGIN
+      // @HasAnyReceipts()
+      // TC100278
+      // TC100280 +++
+      IF ISNULL(OpiActionResponse_GD) THEN
+        EXIT;
+      // TC100280 ---
+      IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Dealer) THEN
+        EXIT(TRUE);
+      IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Customer) THEN
+        EXIT(TRUE);
+      IF OpiActionResponse_GD.HasReceiptOfType(ReceiptType_LD.Closure) THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE TransactionSuccessfull@50001() Success_R : Boolean;
+    VAR
+      Result_L@50000 : Text;
+      ServiceResponse_L@50002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.ServiceResponse" RUNONCLIENT;
+      CardServiceResponse_L@50001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.CardServiceResponse" RUNONCLIENT;
+    BEGIN
+      // @TransactionSuccessfull()
+      // TC100278
+      // TC100280 +++
+      IF ISNULL(OpiActionResponse_GD) THEN
+        EXIT;
+      // TC100280 ---
+      Result_L := OpiActionResponse_GD.OverallResult;
+
+      CardServiceResponse_L := OpiActionResponse_GD.GetCardServiceResponse();
+      IF NOT ISNULL(CardServiceResponse_L) THEN BEGIN
+        IF (LOWERCASE(CardServiceResponse_L.RequestType) = 'repeatlastmessage') AND NOT ISNULL(CardServiceResponse_L.OriginalHeader) THEN BEGIN
+          IF CardServiceResponse_L.OriginalHeader.OverallResult <> '' THEN BEGIN
+            Result_L := CardServiceResponse_L.OriginalHeader.OverallResult;
+          END;
+        END;
+      END;
+
+      ServiceResponse_L := OpiActionResponse_GD.GetServiceResponse();
+      IF NOT ISNULL(ServiceResponse_L) THEN BEGIN
+        IF (LOWERCASE(ServiceResponse_L.RequestType) = 'repeatlastmessage') AND NOT ISNULL(ServiceResponse_L.OriginalHeader) THEN BEGIN
+          IF ServiceResponse_L.OriginalHeader.OverallResult <> '' THEN BEGIN
+            Result_L := ServiceResponse_L.OriginalHeader.OverallResult;
+          END;
+        END;
+      END;
+
+      CASE LOWERCASE(Result_L) OF
+        'success':
+          Success_R := TRUE;
+        'busy',
+        'timedout',
+        'partialfailure':
+          Success_R := HasAnyReceipts();
+        ELSE
+          Success_R := FALSE;
+      END;
+    END;
+
+    EVENT OpiMessage_GD@1117300000::BeforeSendingMessage@36(sender@1117300001 : Variant;e@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.OpiXmlObject");
+    BEGIN
+    END;
+
+    EVENT OpiMessage_GD@1117300000::AfterMessageReceived@37(sender@1117300001 : Variant;e@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.OPI.XmlObjects.OpiXmlObject");
+    BEGIN
+    END;
+
+    BEGIN
+    {
+
+      TC100067
+      TC100099
+      TC100278
+      TC100280
+      TC100292
+      TC100305
+    }
+    END.
+  }
+}
+

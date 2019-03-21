@@ -1,0 +1,129 @@
+﻿OBJECT Page 5407565 Dynamic Attributes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dynamische Attribute;
+               ENU=Dynamic Attributes];
+    SourceTable=Table5407548;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE := NOT CurrPage.LOOKUPMODE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079204 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079205 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Stammdaten;
+                                 ENU=Master Data] }
+      { 5079206 ;2   ;Action    ;
+                      Name=Werte;
+                      CaptionML=[DEU=Werte;
+                                 ENU=Values];
+                      RunObject=Page 5407566;
+                      RunPageLink=Dynamic Attribute Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Relationship;
+                      PromotedCategory=Process }
+      { 5079211 ;2   ;Action    ;
+                      Name=Translations;
+                      CaptionML=[DEU=Übersetzungen;
+                                 ENU=Translations];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Translations;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                               BEGIN
+                                 WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Dynamic Attribute",
+                                                                            Code,
+                                                                            '',
+                                                                            '',
+                                                                            '',
+                                                                            FALSE,
+                                                                            TRUE,
+                                                                            FIELDNO(Description));
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50002   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50001   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Function] }
+      { 50000   ;2   ;Action    ;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      RunObject=XMLport 5407545;
+                      Image=XMLFile }
+    }
+  }
+  CONTROLS
+  {
+    { 5079212;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079210;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Description;
+                OnLookup=VAR
+                           WebshopTextMgt_LC@50001 : Codeunit 5407544;
+                         BEGIN
+                           WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Dynamic Attribute",
+                                                                      Code,
+                                                                      '',
+                                                                      '',
+                                                                      '',
+                                                                      FALSE,
+                                                                      TRUE,
+                                                                      FIELDNO(Description));
+                           CurrPage.UPDATE(FALSE);
+                         END;
+                          }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Filter }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Show }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

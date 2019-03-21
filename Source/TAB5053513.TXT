@@ -1,0 +1,682 @@
+﻿OBJECT Table 5053513 POS Form Text Info2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.04.18;
+    Time=15:17:50;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRename=VAR
+               Text001_L@1117300000 : TextConst 'DEU=Nicht erlaubt!;ENU=Not allowed!;ESP=¡No permitido!;FRA=Non autorisé !;ITA=Non consentito!;DES=Nicht erlaubt!;DEA=Nicht erlaubt!';
+             BEGIN
+             END;
+
+    CaptionML=[DEU=POS Form Text Info2;
+               ENU=POS Form Text Info2;
+               ESP=POS Form Text Info2;
+               FRA=POS Form Text Info2;
+               ITA=POS Form Text Info2;
+               DES=POS Form Text Info2;
+               DEA=POS Form Text Info2];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Process No.         ;Integer       ;CaptionML=[DEU=VorgangsNr.;
+                                                              ENU=Process No.;
+                                                              ESP=Nº proceso;
+                                                              FRA=Nº processus;
+                                                              ITA=Num. processo;
+                                                              DES=VorgangsNr.;
+                                                              DEA=VorgangsNr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Receipt Line No.    ;Integer       ;CaptionML=[DEU=Bonzeilennr.;
+                                                              ENU=Receipt Line No.;
+                                                              ESP=Nº línea recibo;
+                                                              FRA=Nº ligne bon;
+                                                              ITA=Num. riga scontrino;
+                                                              DES=Bonzeilennr.;
+                                                              DEA=Bonzeilennr.] }
+    { 10  ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code;
+                                                              ESP=Código variante;
+                                                              FRA=Code variante;
+                                                              ITA=Codice variante;
+                                                              DES=Variantencode;
+                                                              DEA=Variantencode] }
+    { 11  ;   ;Variant Process No. ;Integer       ;CaptionML=[DEU=Varianten VorgangsNr.;
+                                                              ENU=Variant Process No.;
+                                                              ESP=Nº proceso variante;
+                                                              FRA=Nº processus variante;
+                                                              ITA=Num. processo variante;
+                                                              DES=Varianten VorgangsNr.;
+                                                              DEA=Varianten VorgangsNr.] }
+    { 12  ;   ;Variant Receipt No. ;Integer       ;CaptionML=[DEU=Varianten Bonnummer;
+                                                              ENU=Variant Receipt No.;
+                                                              ESP=Nº recibo variante;
+                                                              FRA=Nº bon variante;
+                                                              ITA=Num. scontrino variante;
+                                                              DES=Varianten Bonnummer;
+                                                              DEA=Varianten Bonnummer] }
+    { 13  ;   ;Variant Receipt Line No.;Integer   ;CaptionML=[DEU=Varianten Bonzeilennr.;
+                                                              ENU=Variant Receipt Line No.;
+                                                              ESP=Nº línea recibo variante;
+                                                              FRA=Nº ligne bon variante;
+                                                              ITA=Num. riga scontrino variante;
+                                                              DES=Varianten Bonzeilennr.;
+                                                              DEA=Varianten Bonzeilennr.] }
+    { 20  ;   ;Salesperson Code    ;Code10        ;CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code;
+                                                              ESP=Código vendedor;
+                                                              FRA=Code vendeur;
+                                                              ITA=Codice addetto alle vendite;
+                                                              DES=Verkäufercode;
+                                                              DEA=Verkäufercode] }
+    { 21  ;   ;Salesperson Name    ;Text20        ;CaptionML=[DEU=Verkäufername;
+                                                              ENU=Salesperson Name;
+                                                              ESP=Nombre vendedor;
+                                                              FRA=Nom vendeur;
+                                                              ITA=Nome addetto alle vendite;
+                                                              DES=Verkäufername;
+                                                              DEA=Verkäufername] }
+    { 30  ;   ;Show Search List    ;Boolean       ;CaptionML=[DEU=Zeige Suchliste;
+                                                              ENU=Show Search List;
+                                                              ESP=Mostrar lista de búsqueda;
+                                                              FRA=Afficher liste recherche;
+                                                              ITA=Mostrare elenco ricerche;
+                                                              DES=Zeige Suchliste;
+                                                              DEA=Zeige Suchliste] }
+    { 31  ;   ;Search List Type    ;Option        ;CaptionML=[DEU=Suchlistenart;
+                                                              ENU=Search List Type;
+                                                              ESP=Buscar tipo de lista;
+                                                              FRA=Type liste recherche;
+                                                              ITA=Tipo elenco ricerche;
+                                                              DES=Suchlistenart;
+                                                              DEA=Suchlistenart];
+                                                   OptionCaptionML=[DEU="Artikel,Kunde,Verkäufer,Zahlungsmittel,Serviceleistungen,GutscheineFrei,Lagerort,Kassenbuchkonten,Kontakt,RabattgründeVkNeu,Mitarbeiter,Artikelvariante,RabattgründeNachlass,RabattgründeRabatt,Debitorenposten,Artikelposten,GutscheineVerkauft,CrossSelling,Stückelung,ZAMIStückelung,DemoskopischeAbfragen,Bon,ItemCrossReference,SuperVisor,Auswahlbon,Bonstorno,Aktionen,Kassensturz,Bonretoure,ZweiteWahl,Mitarbeiterauswahl,Sammelkauf,Wareneingang,Heimlieferservice ";
+                                                                    ENU=Item,Customer,Salesperson,Tender,Services,VoucherFree,Location,CashBookAccount,Contact,DiscountReasonsNewPrice,Employee,Item Variant,DiscountReasonsReduce,DiscountReasonsDiscount,CustomerLedgerEntry,ItemLedgerEntry,VoucherSaled,CrossSelling,Denomination,TenderDenomination,DemoscopicQueries,Receipt,ItemCrossReference,SuperVisor,ReceiptSelection,ReceiptReversal,Campain,CashCounting,ReceiptReturn,SecondQuality,EmployeeSelection,CollectiveSale,WarehouseReceipt,HomeShipmentService;
+                                                                    ESP=Artículos, clientes, proveedores, dinero en efectivo, servicios, cupones gratis, almacenamiento, cuentas de libro de caja, el contacto RabattgründeVkNeu, empleados, versión del producto, Descuento Razones descuento, motivos de descuento de descuento, los artículos cliente, artículos artículos, cupones vendidos, venta cruzada, denominación, ZAMIStückelung, DemoskopischeAbfragen, Bon, ItemCrossReference, supervisor, Auswahlbon;
+                                                                    FRA=Articles, clients, fournisseurs, trésorerie, services, des coupons gratuits, le stockage, les comptes de livre de caisse, contactez RabattgründeVkNeu, les employés, la version du produit, Raisons prix discount, motifs prix discount, articles de clients, les objets d'articles, des coupons vendus, la vente croisée, la dénomination, ZAMIStückelung, DemoskopischeAbfragen, Bon, ItemCrossReference, superviseure, Auswahlbon;
+                                                                    ITA=Gli articoli, cliente, fornitore, contanti, servizi, buoni liberi, lo stoccaggio, i conti libro di cassa, il contatto RabattgründeVkNeu, dipendenti, versione del prodotto, sconto Ragioni di sconto, motivi di sconto di sconto, articoli cliente, elementi articoli, tagliandi venduti, cross selling, denominazione, ZAMIStückelung, DemoskopischeAbfragen, Bon, ItemCrossReference, supervisore, Auswahlbon;
+                                                                    DES="Artikel,Kunde,Verkäufer,Zahlungsmittel,Serviceleistungen,GutscheineFrei,Lagerort,Kassenbuchkonten,Kontakt,RabattgründeVkNeu,Mitarbeiter,Artikelvariante,RabattgründeNachlass,RabattgründeRabatt,Debitorenposten,Artikelposten,GutscheineVerkauft,CrossSelling,Stückelung,ZAMIStückelung,DemoskopischeAbfragen,Bon,ItemCrossReference,SuperVisor,Auswahlbon,Bonstorno,Aktionen,Kassensturz,Bonretoure,ZweiteWahl,Mitarbeiterauswahl,Sammelkauf,Wareneingang,Heimlieferservice ";
+                                                                    DEA="Artikel,Kunde,Verkäufer,Zahlungsmittel,Serviceleistungen,GutscheineFrei,Lagerort,Kassenbuchkonten,Kontakt,RabattgründeVkNeu,Mitarbeiter,Artikelvariante,RabattgründeNachlass,RabattgründeRabatt,Debitorenposten,Artikelposten,GutscheineVerkauft,CrossSelling,Stückelung,ZAMIStückelung,DemoskopischeAbfragen,Bon,ItemCrossReference,SuperVisor,Auswahlbon,Bonstorno,Aktionen,Kassensturz,Bonretoure,ZweiteWahl,Mitarbeiterauswahl,Sammelkauf,Wareneingang,Heimlieferservice "];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,31,32,33,34 }
+    { 32  ;   ;Prefilter Search    ;Boolean       ;CaptionML=[DEU=Vorfiltersuche;
+                                                              ENU=Prefilter Search;
+                                                              ESP=Búsqueda prefiltro;
+                                                              FRA=Recherche prefiltre;
+                                                              ITA=Ricerca prefiltro;
+                                                              DES=Vorfiltersuche;
+                                                              DEA=Vorfiltersuche] }
+    { 33  ;   ;Filter              ;Text50        ;CaptionML=[DEU=Filter;
+                                                              ENU=Filter;
+                                                              ESP=Filter;
+                                                              FRA=Filter;
+                                                              ITA=Filter;
+                                                              DES=Filter;
+                                                              DEA=Filter] }
+    { 34  ;   ;Manual Search       ;Boolean       ;CaptionML=[DEU="Manuelle Suche ";
+                                                              ENU=Manual Search;
+                                                              ESP=búsqueda manual;
+                                                              FRA=recherche manuelle;
+                                                              ITA=ricerca manuale;
+                                                              DES="Manuelle Suche ";
+                                                              DEA="Manuelle Suche "] }
+    { 40  ;   ;BOM Component       ;Boolean       ;CaptionML=[DEU=Stückliste;
+                                                              ENU=BOM Component;
+                                                              ESP=Componente BOM;
+                                                              FRA=Composant nomenclature;
+                                                              ITA=Componente distinta base;
+                                                              DES=Stückliste;
+                                                              DEA=Stückliste] }
+    { 41  ;   ;BOM Item            ;Code20        ;CaptionML=[DEU=Stücklistenartikel;
+                                                              ENU=BOM Item;
+                                                              ESP=Elemento BOM;
+                                                              FRA=Article nomenclature;
+                                                              ITA=Articolo distinta base;
+                                                              DES=Stücklistenartikel;
+                                                              DEA=Stücklistenartikel] }
+    { 42  ;   ;BOM Variant Code    ;Code10        ;CaptionML=[DEU=Stücklistenvariante;
+                                                              ENU=BOM Variant Code;
+                                                              ESP=Código variante BOM;
+                                                              FRA=Code variante nomenclature;
+                                                              ITA=Codice variante distinta base;
+                                                              DES=Stücklistenvariante;
+                                                              DEA=Stücklistenvariante] }
+    { 43  ;   ;Parent Item No.     ;Code20        ;CaptionML=[DEU=Hauptartikel;
+                                                              ENU=Parent Item No.;
+                                                              ESP=Elemento principal;
+                                                              FRA=Article principal;
+                                                              ITA=Articolo principale;
+                                                              DES=Hauptartikel;
+                                                              DEA=Hauptartikel] }
+    { 44  ;   ;Parent Variant Code ;Code10        ;CaptionML=[DEU=Hauptartikelvariante;
+                                                              ENU=Parent Variant Code;
+                                                              ESP=Código variante principal;
+                                                              FRA=Code variante parent;
+                                                              ITA=Codice variante articolo principale;
+                                                              DES=Hauptartikelvariante;
+                                                              DEA=Hauptartikelvariante] }
+    { 45  ;   ;Parent Receipt Line ;Integer       ;CaptionML=[DEU=Hauptartikelbonzeile;
+                                                              ENU=Parent Receipt Line;
+                                                              ESP=Línea recibo principal;
+                                                              FRA=Ligne bon parent;
+                                                              ITA=Riga scontrino articolo principale;
+                                                              DES=Hauptartikelbonzeile;
+                                                              DEA=Hauptartikelbonzeile] }
+    { 46  ;   ;Check Password      ;Option        ;CaptionML=[DEU=Passwort prüfen;
+                                                              ENU=Check Password;
+                                                              ESP=Comprobar contraseña;
+                                                              FRA=Vérifier le mot de passe;
+                                                              ITA=Controllare password;
+                                                              DES=Passwort prüfen;
+                                                              DEA=Passwort prüfen];
+                                                   OptionCaptionML=[DEU=Kassierer,Verkäufer,Supervisor,LadeÖffnen,LKassenabschluss;
+                                                                    ENU=Cashier,Salesperson,Supervisor,Drawer,POSClose;
+                                                                    ESP=Cajero,Vendedor,Supervisor,Cajón,CierreTPV;
+                                                                    FRA=caissier,vendeur,superviseur,tiroir,clôture caisse;
+                                                                    ITA=Cassiere,addetto alle vendite,supervisore,cassetto,chiusuraPOS;
+                                                                    DES=Kassierer,Verkäufer,Supervisor,LadeÖffnen,LKassenabschluss;
+                                                                    DEA=Kassierer,Verkäufer,Supervisor,LadeÖffnen,LKassenabschluss];
+                                                   OptionString=Cashier,Salesperson,Supervisor,Drawer,POSClose }
+    { 47  ;   ;Enter Password      ;Boolean       ;CaptionML=[DEU=Passwort registriert;
+                                                              ENU=Enter Password;
+                                                              ESP=Introducir contraseña;
+                                                              FRA=Entrer mot de passe;
+                                                              ITA=Inserire password;
+                                                              DES=Passwort registriert;
+                                                              DEA=Passwort registriert] }
+    { 48  ;   ;Action Type Save Supervisor;Option ;CaptionML=[DEU=VorgStufeAlt Supervisor;
+                                                              ENU=Action Type Save Supervisor;
+                                                              ESP=Supervisor guardar tipo acción;
+                                                              FRA=Superviseur sauvegarder type action;
+                                                              ITA=Supervisore salvataggio tipo azione;
+                                                              DES=VorgStufeAlt Supervisor;
+                                                              DEA=VorgStufeAlt Supervisor];
+                                                   OptionCaptionML=[DEU=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe;
+                                                                    ENU=Login,Sale,Discount,Reduce,Credit Memo,Closing,Payment,Reversal,Changing,Money at Start,Transfer,Selection Slip,Selection Sale,Selection-Reversal,Selection,Size,Size Run,Colour,Item,Print,Voucher-Sale,Cash Account Book,Services,Info,Open Item Balance,Diff,Start,End,Bonus,Return,Input;
+                                                                    ESP=InicioSesión,Venta,Descuento,Reducir,NotaCrédito,Cierre,Pago,Anulación,Cambio,DineroenInicio,Transferencia,ComprobanteSelección,VentaSelección,Selección-Anulación,Selección,Talla,GamaTallas,Color,Elemento,Imprimir,Cupón-Venta,LibroCuentaEfectivo,Servicios,Info,AbrirBalanceElemento,Dif,Inicio,Final,Bono,Devolución,Entrada;
+                                                                    FRA=Inscrivez-vente, escompte, rabais, crédit, achèvement, paiement, annulation, modification, approvisionnement en argent, transfert d'actions, AW Bill, AW-vente, AW-retour, la sélection, la taille, la transition de taille, la couleur, des articles, des estampes, GS-vente;
+                                                                    ITA=Login,vendita,sconto,ribasso,nota di credito,chiusura,pagamento,storno,cambio,denaro iniziale,trasferimento,modulo selezione,vendita selezione,storno-selezione,selezione,dimensioni,gamma dimensioni,colore,articolo,stampa,vendita-voucher,libro di cassa,servizi,info,saldo voce aperta,diff,inizio,fine,bonus,reso,input;
+                                                                    DES=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe;
+                                                                    DEA=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe];
+                                                   OptionString=Login,Sale,Discount,Reduce,Credit Memo,Closing,Payment,Reversal,Changing,Money at Start,Transfer,Selection Slip,Selection Sale,Selection-Reversal,Selection,Size,Size Run,Colour,Item,Print,Voucher-Sale,Cash Account Book,Services,Info,Open Item Balance,Diff,Start,End,Bonus,Return,Input }
+    { 49  ;   ;Line Type Save Supervisor;Option   ;CaptionML=[DEU=ZeileArtAlt Supervisor;
+                                                              ENU=Line Type Save Supervisor;
+                                                              ESP=Supervisor guardar tipo línea;
+                                                              FRA=Superviseur sauvegarder type ligne;
+                                                              ITA=Supervisore salvataggio tipo riga;
+                                                              DES=ZeileArtAlt Supervisor;
+                                                              DEA=ZeileArtAlt Supervisor];
+                                                   OptionCaptionML=[DEU=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort;
+                                                                    ENU=POS,Cashier,Salesperson,Customer,Idno,Description,Quantity,Price,Discount%,Amount,Total,Service,Pos.,Cash,Check No.,Card No.,V-No.,EANCode,WG,Line,Reduce,Tender,Location,Receipt,Discount Code,Reduce Code,Bank ID,Bank Account,Filter,Text,Remainder,Invoice,TradeIn,Withdrawal,Credit Memo,Set,Change,BonusV-Sales,RVNo.,VReturn,V-Payment,V-Amount,Credit M,UnknownV,Password;
+                                                                    ESP=Cajero, cajero, vendedor, cliente, ref IdNr., Cantidad, precio, descuento%, cantidad2, suma, el servicio, pos., Bar, Schecknr, Número de tarjeta, GSNr, EAN code, WG, descuento de línea, Zahl. mediano;
+                                                                    FRA=Caissier, caissier, vendeur, client, ref IDNr., Quantité, prix,% d'escompte, le montant, la somme, le service, pos., Bar, Schecknr, N ° de carte, GSNr, EANCode, GT, discount ligne, Zahl.-moyen;
+                                                                    ITA=Cassiere, cassiere, commesso, cliente, ref IdNr., Quantità, prezzo, sconto%, importo, somma, di servizio, pos., Bar, Schecknr, Card No, GSNr, Codice EAN, WG, line convenienti, Zahl.-media;
+                                                                    DES=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort;
+                                                                    DEA=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort];
+                                                   OptionString=POS,Cashier,Salesperson,Customer,Idno,Description,Quantity,Price,Discount%,Amount,Total,Service,Pos.,Cash,Check No.,Card No.,V-No.,EANCode,WG,Line,Reduce,Tender,Location,Receipt,Discount Code,Reduce Code,Bank ID,Bank Account,Filter,Text,Remainder,Invoice,TradeIn,Withdrawal,Credit Memo,Set,Change,BonusV-Sales,RVNo.,VReturn,V-Payment,V-Amount,Credit M,UnknownV,Password }
+    { 50  ;   ;Password            ;Text50        ;CaptionML=[DEU=Passwort;
+                                                              ENU=Password;
+                                                              ESP=Contraseña;
+                                                              FRA=Mot de passe;
+                                                              ITA=Password;
+                                                              DES=Passwort;
+                                                              DEA=Passwort] }
+    { 51  ;   ;Register Password   ;Boolean       ;CaptionML=[DEU=Passwort registriert;
+                                                              ENU=Register Password;
+                                                              ESP=Introducir contraseña;
+                                                              FRA=Entrer mot de passe;
+                                                              ITA=Inserire password;
+                                                              DES=Passwort registriert;
+                                                              DEA=Passwort registriert] }
+    { 52  ;   ;Campaign Code       ;Code20        ;CaptionML=[DEU=Aktionscode;
+                                                              ENU=Campaign Code;
+                                                              ESP=Código campaña;
+                                                              FRA=Code campagne;
+                                                              ITA=Codice campagna;
+                                                              DES=Aktionscode;
+                                                              DEA=Aktionscode] }
+    { 53  ;   ;Set Break           ;Boolean       ;CaptionML=[DEU=Pause setzen;
+                                                              ENU=Set Break;
+                                                              ESP=Fijar salto;
+                                                              FRA=Définir pause;
+                                                              ITA=Impostare pausa;
+                                                              DES=Pause setzen;
+                                                              DEA=Pause setzen] }
+    { 54  ;   ;Number of parked receipts;Integer  ;CaptionML=[DEU=Anzahl geparkter Bons;
+                                                              ENU=Number of parked receipts;
+                                                              ESP=Número de recibos aparcados;
+                                                              FRA=Nombre de bons en attente;
+                                                              ITA=Numero di scontrini sospesi;
+                                                              DES=Anzahl geparkter Bons;
+                                                              DEA=Anzahl geparkter Bons] }
+    { 55  ;   ;Show Change Icon    ;Boolean       ;CaptionML=[DEU=Zeige Rückgeldbild;
+                                                              ENU=Show Change Icon;
+                                                              ESP=Mostrar icono cambio;
+                                                              FRA=Afficher image monnaie;
+                                                              ITA=Mostrare modifica resto;
+                                                              DES=Zeige Rückgeldbild;
+                                                              DEA=Zeige Rückgeldbild] }
+    { 56  ;   ;POS Cash Inventory (LCY);Decimal   ;CaptionML=[DEU=Kassensturz Sollbestand (MW);
+                                                              ENU=POS Cash Inventory (LCY);
+                                                              ESP=Inventario efectivo TPV (LCY);
+                                                              FRA=Liquidités théoriques caisse DS;
+                                                              ITA=Fondo cassa POS (VL);
+                                                              DES=Kassensturz Sollbestand (MW);
+                                                              DEA=Kassensturz Sollbestand (MW)] }
+    { 57  ;   ;POS Cash Inventory (ACY);Decimal   ;CaptionML=[DEU=Kassensturz Sollbestand (FW);
+                                                              ENU=POS Cash Inventory (ACY);
+                                                              ESP=Inventario efectivo TPV (ACY);
+                                                              FRA=Liquidités théoriques caisse DR;
+                                                              ITA=Fondo cassa POS (VE);
+                                                              DES=Kassensturz Sollbestand (FW);
+                                                              DEA=Kassensturz Sollbestand (FW)] }
+    { 58  ;   ;Counted Cash Amount (LCY);Decimal  ;CaptionML=[DEU=Gezählter Barbestand (MW);
+                                                              ENU=Counted Cash Inventory (LCY);
+                                                              ESP=Inventario efectivo efectivo (LCY);
+                                                              FRA=Liquidités comptées DS;
+                                                              ITA=Fondo cassa contato POS (VL);
+                                                              DES=Gezählter Barbestand (MW);
+                                                              DEA=Gezählter Barbestand (MW)] }
+    { 59  ;   ;Counted Cash Inventory (ACY);Decimal;
+                                                   CaptionML=[DEU=Gezählter Barbestand (FW);
+                                                              ENU=Counted Cash Inventory (ACY);
+                                                              ESP=Inventario efectivo efectivo (ACY);
+                                                              FRA=Liquidités comptées DR;
+                                                              ITA=Fondo cassa contato POS (VE);
+                                                              DES=Gezählter Barbestand (FW);
+                                                              DEA=Gezählter Barbestand (FW)] }
+    { 60  ;   ;Counting No.        ;Integer       ;CaptionML=[DEU=Zählungsnummer;
+                                                              ENU=Counting No.;
+                                                              ESP=Nº recuento;
+                                                              FRA=Nº comptage;
+                                                              ITA=Conteggio num.;
+                                                              DES=Zählungsnummer;
+                                                              DEA=Zählungsnummer] }
+    { 61  ;   ;CAB Amount          ;Decimal        }
+    { 70  ;   ;Receipt Return      ;Boolean       ;CaptionML=[DEU=Bonretoure;
+                                                              ENU=Receipt Return;
+                                                              ESP=Devolución recibo;
+                                                              FRA=Retour bon;
+                                                              ITA=Reso scontrino;
+                                                              DES=Bonretoure;
+                                                              DEA=Bonretoure] }
+    { 71  ;   ;Return Entry No.    ;Integer       ;CaptionML=[DEU=Retoure Lfd. Nr.;
+                                                              ENU=Return Entry No.;
+                                                              ESP=Nº entrada devolución;
+                                                              FRA=Nº entrée retour;
+                                                              ITA=Num. voce reso;
+                                                              DES=Retoure Lfd. Nr.;
+                                                              DEA=Retoure Lfd. Nr.] }
+    { 72  ;   ;Retoure Receipt POS Process ID;Integer;
+                                                   CaptionML=[DEU=Retourebon Kassenvorgangsnummer;
+                                                              ENU=Retoure Receipt POS Process ID;
+                                                              ESP=Devolución recibo TPV ID proceso;
+                                                              FRA=Nº processus caisse bon retour;
+                                                              ITA=ID processo scontrino restituzione POS;
+                                                              DES=Retourebon Kassenvorgangsnummer;
+                                                              DEA=Retourebon Kassenvorgangsnummer] }
+    { 73  ;   ;Retoure Receipt No. ;Integer       ;CaptionML=[DEU=Retourebon Bonnummer;
+                                                              ENU=Retoure Receipt No.;
+                                                              ESP=Devolución nº recibo;
+                                                              FRA=Nº bon retour;
+                                                              ITA=Num. scontrino restituzione;
+                                                              DES=Retourebon Bonnummer;
+                                                              DEA=Retourebon Bonnummer] }
+    { 74  ;   ;Retoure Receipt Line No.;Integer   ;CaptionML=[DEU=Retourebon Bonzeilennummer;
+                                                              ENU=Retoure Receipt Line No.;
+                                                              ESP=Devolución nº línea recibo;
+                                                              FRA=Nº ligne bon retour;
+                                                              ITA=Num. riga scontrino restituzione;
+                                                              DES=Retourebon Bonzeilennummer;
+                                                              DEA=Retourebon Bonzeilennummer] }
+    { 75  ;   ;Retoure Receipt Location;Code10    ;CaptionML=[DEU=Retourebon Lagerort;
+                                                              ENU=Retoure Receipt Location;
+                                                              ESP=Devolución ubicación recibo;
+                                                              FRA=Site bon retour;
+                                                              ITA=Ubicazione scontrino restituzione;
+                                                              DES=Retourebon Lagerort;
+                                                              DEA=Retourebon Lagerort] }
+    { 76  ;   ;Retoure Receipt POS ;Code10        ;CaptionML=[DEU=Retourebon Kasse;
+                                                              ENU=Retoure Receipt POS;
+                                                              ESP=Devolución TPV recibo;
+                                                              FRA=Caisse bon retour;
+                                                              ITA=POS scontrino restituzione;
+                                                              DES=Retourebon Kasse;
+                                                              DEA=Retourebon Kasse] }
+    { 77  ;   ;Retoure Amount      ;Decimal       ;CaptionML=[DEU=Rückgabebetrag;
+                                                              ENU=Retoure Amount;
+                                                              ESP=Devolución importe;
+                                                              FRA=Montant retour;
+                                                              ITA=Importo restituzione;
+                                                              DES=Rückgabebetrag;
+                                                              DEA=Rückgabebetrag];
+                                                   DecimalPlaces=2:2 }
+    { 78  ;   ;Return Reason       ;Code10        ;CaptionML=[DEU=Reklamationsgrund;
+                                                              ENU=Return Reason;
+                                                              ESP=Razón devolución;
+                                                              FRA=Motif retour;
+                                                              ITA=Motivazione reso;
+                                                              DES=Reklamationsgrund;
+                                                              DEA=Reklamationsgrund] }
+    { 80  ;   ;Addition Item No.   ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                POSCampaign_LT@1117300000 : Record 5053397;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Zugabeartikelnr.;
+                                                              ENU=Addition Item No.;
+                                                              ESP=Añadido nº elemento;
+                                                              FRA=Nº article ajout;
+                                                              ITA=Num. articolo aggiuntivo;
+                                                              DES=Zugabeartikelnr.;
+                                                              DEA=Zugabeartikelnr.] }
+    { 81  ;   ;Addition Item Text  ;Text200       ;OnValidate=VAR
+                                                                POSCampaign_LT@1117300000 : Record 5053397;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Zugabeartikeltext;
+                                                              ENU=Addition Item Text;
+                                                              ESP=Añadido texto elemento;
+                                                              FRA=Texte article ajout;
+                                                              ITA=Testo articolo aggiuntivo;
+                                                              DES=Zugabeartikeltext;
+                                                              DEA=Zugabeartikeltext] }
+    { 82  ;   ;Addition Item Variant Code;Code10  ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Addition Item No.));
+                                                   CaptionML=[DEU=Zugabeartikelvariantencode;
+                                                              ENU=Addition Item Variant Code;
+                                                              ESP=Añadido código variante elemento;
+                                                              FRA=Code variante article ajout;
+                                                              ITA=Codice variante articolo aggiuntivo;
+                                                              DES=Zugabeartikelvariantencode;
+                                                              DEA=Zugabeartikelvariantencode] }
+    { 83  ;   ;Addition Item       ;Boolean       ;CaptionML=[DEU=Zugabeartikel;
+                                                              ENU=Addition Item;
+                                                              ESP=Añadido elemento;
+                                                              FRA=Article en prime;
+                                                              ITA=Articolo aggiuntivo;
+                                                              DES=Zugabeartikel;
+                                                              DEA=Zugabeartikel] }
+    { 90  ;   ;Receipt Selection   ;Boolean       ;CaptionML=[DEU=Auswahlverkauf;
+                                                              ENU=Receipt Selection;
+                                                              ESP=Venta selección;
+                                                              FRA=Vente sélection;
+                                                              ITA=Vendita selezione;
+                                                              DES=Auswahlverkauf;
+                                                              DEA=Auswahlverkauf] }
+    { 91  ;   ;Selection Entry No. ;Integer       ;CaptionML=[DEU=Auswahl Lfd. Nr.;
+                                                              ENU=Selection Entry No.;
+                                                              ESP=Nº entrada selección;
+                                                              FRA=Nº entrée sélection;
+                                                              ITA=Num. voce selezione;
+                                                              DES=Auswahl Lfd. Nr.;
+                                                              DEA=Auswahl Lfd. Nr.] }
+    { 92  ;   ;Selection Receipt Process ID;Integer;
+                                                   CaptionML=[DEU=Auswahlverkauf Kassenvorgangsnummer;
+                                                              ENU=Selection Receipt POS Process ID;
+                                                              ESP=Selección recibo TPV ID proceso;
+                                                              FRA=Nº processus bon sélection;
+                                                              ITA=ID processo POS scontrino selezione;
+                                                              DES=Auswahlverkauf Kassenvorgangsnummer;
+                                                              DEA=Auswahlverkauf Kassenvorgangsnummer] }
+    { 93  ;   ;Selection Receipt No.;Integer      ;CaptionML=[DEU=Auswahlverkauf Bonnummer;
+                                                              ENU=Selection Receipt No.;
+                                                              ESP=Selección Nº recibo;
+                                                              FRA=Nº bon sélection;
+                                                              ITA=Num. scontrino selezione;
+                                                              DES=Auswahlverkauf Bonnummer;
+                                                              DEA=Auswahlverkauf Bonnummer] }
+    { 94  ;   ;Selection Receipt Line No.;Integer ;CaptionML=[DEU=Auswahlverkauf Bonzeilennummer;
+                                                              ENU=Selection Receipt Line No.;
+                                                              ESP=Selección Nº línea recibo;
+                                                              FRA=Nº ligne bon sélection;
+                                                              ITA=Num. riga scontrino selezione;
+                                                              DES=Auswahlverkauf Bonzeilennummer;
+                                                              DEA=Auswahlverkauf Bonzeilennummer] }
+    { 95  ;   ;Selection Receipt Location;Code10  ;CaptionML=[DEU=Auswahlverkauf Lagerort;
+                                                              ENU=Selection Receipt Location;
+                                                              ESP=Selección ubicación recibo;
+                                                              FRA=Site bon sélection;
+                                                              ITA=Ubicazione scontrino selezione;
+                                                              DES=Auswahlverkauf Lagerort;
+                                                              DEA=Auswahlverkauf Lagerort] }
+    { 96  ;   ;Selection Receipt POS;Code10       ;CaptionML=[DEU=Auswahlverkauf Kasse;
+                                                              ENU=Selection Receipt POS;
+                                                              ESP=Selección recibo TPV;
+                                                              FRA=Caisse bon sélection;
+                                                              ITA=POS scontrino selezione;
+                                                              DES=Auswahlverkauf Kasse;
+                                                              DEA=Auswahlverkauf Kasse] }
+    { 97  ;   ;Selection Customer No.;Code20      ;CaptionML=[DEU=Auswahlkundennr.;
+                                                              ENU=Selection Customer No.;
+                                                              ESP=Nº cliente selección;
+                                                              FRA=Nº client sélection;
+                                                              ITA=Num. cliente selezione;
+                                                              DES=Auswahlkundennr.;
+                                                              DEA=Auswahlkundennr.] }
+    { 98  ;   ;Selection PLU Price ;Decimal       ;CaptionML=[DEU=Auswahl PLU Preis;
+                                                              ENU=Selection PLU Price;
+                                                              ESP=Precio PLU selección;
+                                                              FRA=Prix PLU sélection;
+                                                              ITA=Prezzo selezione PLU;
+                                                              DES=Auswahl PLU Preis;
+                                                              DEA=Auswahl PLU Preis] }
+    { 100 ;   ;Receipt Text 1      ;Text40        ;CaptionML=[DEU=Bontext 1;
+                                                              ENU=Receipt Text 1;
+                                                              ESP=Texto recibo 1;
+                                                              FRA=Texte bon 1;
+                                                              ITA=Testo scontrino 1;
+                                                              DES=Bontext 1;
+                                                              DEA=Bontext 1] }
+    { 101 ;   ;Receipt Text 2      ;Text40        ;CaptionML=[DEU=Bontext 2;
+                                                              ENU=Receipt Text 2;
+                                                              ESP=Texto recibo 2;
+                                                              FRA=Texte bon 2;
+                                                              ITA=Testo scontrino 2;
+                                                              DES=Bontext 2;
+                                                              DEA=Bontext 2] }
+    { 110 ;   ;Employee Discount Amount (LCY);Decimal;
+                                                   CaptionML=[DEU=Mitarbeiterrabattbetrag (MW);
+                                                              ENU=Employee Discount Amount (LCY);
+                                                              ESP=Importe descuento empleado (LCY);
+                                                              FRA=Montant réduction employé DS;
+                                                              ITA=Importo sconto dipendente (VL);
+                                                              DES=Mitarbeiterrabattbetrag (MW);
+                                                              DEA=Mitarbeiterrabattbetrag (MW)];
+                                                   DecimalPlaces=2:2 }
+    { 120 ;   ;Collective Sale     ;Boolean       ;CaptionML=[DEU=Sammelkauf;
+                                                              ENU=Collective Sale;
+                                                              ESP=compra colectiva;
+                                                              FRA=achat collectif;
+                                                              ITA=acquisto collettivo;
+                                                              DES=Sammelkauf;
+                                                              DEA=Sammelkauf] }
+    { 121 ;   ;Collective Sale Entry No.;Integer  ;CaptionML=[DEU=Sammelkauf Lfd. Nr.;
+                                                              ENU=Collective Sale Entry No.;
+                                                              ESP=Ser compra en bloque.;
+                                                              FRA=Bloquer l'achat Ser.;
+                                                              ITA=Blocca l'acquisto di Ser.;
+                                                              DES=Sammelkauf Lfd. Nr.;
+                                                              DEA=Sammelkauf Lfd. Nr.] }
+    { 122 ;   ;Collective Sale Document No.;Code20;CaptionML=[DEU=Sammelkaufbelegnr.;
+                                                              ENU=Collective Sale Document No.;
+                                                              ESP=Sammelkaufbelegnr.;
+                                                              FRA=Sammelkaufbelegnr.;
+                                                              ITA=Sammelkaufbelegnr.;
+                                                              DES=Sammelkaufbelegnr.;
+                                                              DEA=Sammelkaufbelegnr.] }
+    { 123 ;   ;Collective Sale Doc. Line No.;Integer;
+                                                   CaptionML=[DEU=Sammelkaufbelegzeilennr.;
+                                                              ENU=Collective Sale Doc. Line No.;
+                                                              ESP=Sammelkaufbelegzeilennr.;
+                                                              FRA=Sammelkaufbelegzeilennr.;
+                                                              ITA=Sammelkaufbelegzeilennr.;
+                                                              DES=Sammelkaufbelegzeilennr.;
+                                                              DEA=Sammelkaufbelegzeilennr.] }
+    { 124 ;   ;Collective Sale Item;Code20        ;CaptionML=[DEU=Sammelartikel;
+                                                              ENU=Collective Sale Item;
+                                                              ESP=artículos genéricos;
+                                                              FRA=articles génériques;
+                                                              ITA=articoli generici;
+                                                              DES=Sammelartikel;
+                                                              DEA=Sammelartikel] }
+    { 125 ;   ;Collective Sale Variant Code;Code10;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Addition Item No.));
+                                                   CaptionML=[DEU=Sammelkaufvariantencode;
+                                                              ENU=Collective Sale Variant Code;
+                                                              ESP=Bloque de código variante de compra;
+                                                              FRA=Bloc code variante d'achat;
+                                                              ITA=Blocca codice della variante di acquisto;
+                                                              DES=Sammelkaufvariantencode;
+                                                              DEA=Sammelkaufvariantencode] }
+    { 126 ;   ;Collective Sale Package;Code10     ;CaptionML=[DEU=Sammelkauf Verpackung;
+                                                              ENU=Collective Sale Package;
+                                                              ESP=Recogida de envases de compra;
+                                                              FRA=La collecte des emballages d'achat;
+                                                              ITA=Raccolta degli imballaggi acquisto;
+                                                              DES=Sammelkauf Verpackung;
+                                                              DEA=Sammelkauf Verpackung] }
+    { 130 ;   ;Voucher Card Amount ;Decimal       ;CaptionML=[DEU=Gutscheinkartenbetrag;
+                                                              ENU=Voucher Card Amount;
+                                                              ESP=cantidad de tarjetas de regalo;
+                                                              FRA=Montant de la carte-cadeau;
+                                                              ITA=importo Gift Card;
+                                                              DES=Gutscheinkartenbetrag;
+                                                              DEA=Gutscheinkartenbetrag] }
+    { 131 ;   ;Get Voucher Card Amount;Boolean    ;CaptionML=[DEU=Gutscheinkartenabfrage;
+                                                              ENU=Get Voucher Card Amount;
+                                                              ESP=consulta Tarjetas de regalo;
+                                                              FRA=Cartes-cadeaux requête;
+                                                              ITA=interrogazione Gift Cards;
+                                                              DES=Gutscheinkartenabfrage;
+                                                              DEA=Gutscheinkartenabfrage] }
+    { 132 ;   ;Contact No.         ;Code20        ;CaptionML=[DEU=Kundennummer;
+                                                              ENU=Contact No.;
+                                                              ESP=Nº cliente;
+                                                              FRA=Nº client;
+                                                              ITA=Num. cliente;
+                                                              DES=Kundennummer;
+                                                              DEA=Kundennummer] }
+    { 133 ;No ;Cust Card No.       ;Code20        ;CaptionML=[DEU=Kundenkartennummer;
+                                                              ENU=Cust Card No.;
+                                                              ESP=número de tarjeta de débito;
+                                                              FRA=numéro de carte de débit;
+                                                              ITA=numero di carta di debito;
+                                                              DES=Kundenkartennummer;
+                                                              DEA=Kundenkartennummer] }
+    { 134 ;   ;Cust Card Action    ;Integer       ;CaptionML=[DEU=Kundenkartenaktion;
+                                                              ENU=Cust Card Action;
+                                                              ESP=Tarjetas de fidelización Acción;
+                                                              FRA=Cartes de fidélité d'action;
+                                                              ITA=Carte fedeltà Azione;
+                                                              DES=Kundenkartenaktion;
+                                                              DEA=Kundenkartenaktion] }
+    { 135 ;   ;Cust Card Price     ;Decimal       ;CaptionML=[DEU=Kundenkartenpreis;
+                                                              ENU=Cust Card Price;
+                                                              ESP=precio de la tarjeta del cliente;
+                                                              FRA=Prix de la carte client;
+                                                              ITA=prezzo della carta del cliente;
+                                                              DES=Kundenkartenpreis;
+                                                              DEA=Kundenkartenpreis] }
+    { 136 ;   ;Voucher Card Currency;Code10       ;CaptionML=[DEU=Währung Gutscheinkarte;
+                                                              ENU=Voucher Card Currency];
+                                                   Description=TC100203 }
+    { 137 ;   ;Amount Remaining Voucher Card;Decimal;
+                                                   CaptionML=[DEU=Restbetrag Gutscheinkarte;
+                                                              ENU=Amount Remaining Voucher Card];
+                                                   Description=TC100203 }
+    { 200 ;   ;Order Item No.      ;Code20        ;CaptionML=[DEU=Auftragsartikelnummer;
+                                                              ENU=Order Item No.;
+                                                              ESP=número de posición de pedido;
+                                                              FRA=numéro d'article de la commande;
+                                                              ITA=numero di posizione dell'ordine;
+                                                              DES=Auftragsartikelnummer;
+                                                              DEA=Auftragsartikelnummer] }
+    { 201 ;   ;Order Variant Code  ;Code10        ;CaptionML=[DEU=Auftragsvariantencode;
+                                                              ENU=Order Variant Code;
+                                                              ESP=Código de variante fin;
+                                                              FRA=Code commande variante;
+                                                              ITA=Ordine codice della variante;
+                                                              DES=Auftragsvariantencode;
+                                                              DEA=Auftragsvariantencode] }
+    { 202 ;   ;Create Order Line   ;Boolean       ;CaptionML=[DEU=Erstelle Auftragszeile;
+                                                              ENU=Create Order Line;
+                                                              ESP=Crear línea de la orden;
+                                                              FRA=Créer une ligne de commande;
+                                                              ITA=Creare riga ordine;
+                                                              DES=Erstelle Auftragszeile;
+                                                              DEA=Erstelle Auftragszeile] }
+    { 204 ;   ;Order Location      ;Code20        ;CaptionML=[DEU=Auftragslagerort;
+                                                              ENU=Order Location;
+                                                              ESP=Auftragslagerort;
+                                                              FRA=Auftragslagerort;
+                                                              ITA=Auftragslagerort;
+                                                              DES=Auftragslagerort;
+                                                              DEA=Auftragslagerort] }
+    { 205 ;   ;Online Order No.    ;Code20        ;CaptionML=[DEU=Online Bestellnr.;
+                                                              ENU=Online Order No.;
+                                                              DES=Online Bestellnr.;
+                                                              DEA=Online Bestellnr.];
+                                                   Description=TC100019 }
+    { 206 ;   ;Online Order Line No.;Integer      ;CaptionML=[DEU=Online Bestellzeilennr.;
+                                                              ENU=Online Order Line No.;
+                                                              DES=Online Bestellzeilennr.;
+                                                              DEA=Online Bestellzeilennr.];
+                                                   Description=TC100019 }
+    { 207 ;   ;Online Reserve      ;Boolean       ;CaptionML=[DEU=Onlinebestellung;
+                                                              ENU=Online Reserve;
+                                                              DES=Onlinebestellung;
+                                                              DEA=Onlinebestellung];
+                                                   Description=TC100019 }
+    { 300 ;   ;Item Category Sale  ;Boolean        }
+    { 301 ;   ;Item Category Sale EAN;Code20      ;CaptionML=[DEU=Warengruppenverkauf EAN;
+                                                              ENU=Item Category Sale EAN;
+                                                              ESP=Departamento de ventas EAN;
+                                                              FRA=ventes Département EAN;
+                                                              ITA=Dipartimento EAN vendite;
+                                                              DES=Warengruppenverkauf EAN;
+                                                              DEA=Warengruppenverkauf EAN] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      TC100019
+      TC100203
+    }
+    END.
+  }
+}
+

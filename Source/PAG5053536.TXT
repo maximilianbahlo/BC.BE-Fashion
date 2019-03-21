@@ -1,0 +1,125 @@
+﻿OBJECT Page 5053536 EFSTA Setup List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,EFSTA;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EFSTA Einrichtung;
+               ENU=EFSTA Setup;
+               ESP=instalación EFSTA;
+               FRA=installation EFSTA;
+               ITA=impianto EFSTA;
+               DES=EFSTA Einrichtung;
+               DEA=EFSTA Einrichtung];
+    SourceTable=Table5053532;
+    PageType=List;
+    CardPageID=EFSTA Setup Card;
+    ActionList=ACTIONS
+    {
+      { 1117300007;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300016;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 1117300008;2 ;Action    ;
+                      Name=Initialize all cash registers;
+                      CaptionML=[DEU=Initialisiere alle Kassenstämme;
+                                 ENU=Initialize all cash registers;
+                                 ESP=Inicializar todas las tribus de efectivo;
+                                 FRA=Initialiser toutes les tribus en espèces;
+                                 ITA=Inizializzare tutte le tribù di cassa;
+                                 DES=Initialisiere alle Kassenstämme;
+                                 DEA=Initialisiere alle Kassenstämme];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CashRegisterSetup_LT@1117300002 : Record 5053250;
+                                 EfstaSetup_LT@1117300000 : Record 5053532;
+                                 Overwrite_L@1117300001 : Boolean;
+                               BEGIN
+                                 IF NOT EfstaSetup_LT.ISEMPTY() THEN BEGIN
+                                   Overwrite_L := CONFIRM(Text001_G, FALSE);
+                                 END;
+
+                                 IF CashRegisterSetup_LT.FINDSET() THEN BEGIN
+                                   REPEAT
+                                     IF EfstaSetup_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS) THEN BEGIN
+                                       IF Overwrite_L THEN BEGIN
+                                         EfstaSetup_LT.DELETE();
+                                         EfstaSetup_LT.InitializeForRksv(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS);
+                                       END;
+                                     END ELSE BEGIN
+                                       EfstaSetup_LT.InitializeForRksv(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS);
+                                     END;
+                                   UNTIL CashRegisterSetup_LT.NEXT() = 0;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS;
+                Editable=FALSE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Location ID" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Cash Register ID" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Business Premises ID" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Module }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Default Tax Rate" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Ignore Warnings" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Request Uri" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Signature Print" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Active }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="In Use";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Es existieren bereits Einrichtungen. Sollen diese Einstellungen Überschrieben werden?;ENU=Setups already exist. Do you want to overwrite these settings?;ESP=Ya hay instituciones.;FRA=Il existe déjà des institutions.;ITA=Ci sono già le istituzioni.;DES=Es existieren bereits Einrichtungen. Sollen diese Einstellungen Überschrieben werden?;DEA=Es existieren bereits Einrichtungen. Sollen diese Einstellungen Überschrieben werden?';
+      Text002_G@1117300001 : TextConst 'DEU=Soll die EFR-Funktion ''%1'' aufgerufen werden?;ENU=Do you want to call the EFR-function ''%1''?;ESP=Si se llama el ERA-función '' %1''?;FRA=Si l''être appelé ERA-fonction « %1 »?;ITA=Se l''ERA-funzione '' %1'' essere chiamato?;DES=Soll die EFR-Funktion ''%1'' aufgerufen werden?;DEA=Soll die EFR-Funktion ''%1'' aufgerufen werden?';
+
+    BEGIN
+    END.
+  }
+}
+

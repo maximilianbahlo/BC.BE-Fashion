@@ -1,0 +1,169 @@
+﻿OBJECT Table 5053299 Salesperson Grp. Administr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               ModifySalespersonPermission();
+             END;
+
+    CaptionML=[DEU=Verkäufervorlagenverwaltung;
+               ENU=Salesperson Templ. Administration;
+               ESP=Vendedores de gestión de plantillas;
+               FRA=Vendeurs gestion des modèles;
+               ITA=Venditori Gestione dei modelli;
+               DES=Verkäufervorlagenverwaltung;
+               DEA=Verkäufervorlagenverwaltung];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code30         }
+    { 2   ;   ;Discount allowed    ;Boolean       ;CaptionML=[DEU=Rabatt erlaubt;
+                                                              ENU=Discount allowed;
+                                                              ESP=Descuento permitido;
+                                                              FRA=Réduction autorisée;
+                                                              ITA=Sconto consentito;
+                                                              DES=Rabatt erlaubt;
+                                                              DEA=Rabatt erlaubt] }
+    { 3   ;   ;Receipt/Costs allowed;Boolean      ;CaptionML=[DEU=Kassenbuch erlaubt;
+                                                              ENU=Receipt/Costs allowed;
+                                                              ESP=Recibo/costes permitidos;
+                                                              FRA=Recettes/dépenses autorisées;
+                                                              ITA=Scontrino/costi consentito/i;
+                                                              DES=Kassenbuch erlaubt;
+                                                              DEA=Kassenbuch erlaubt] }
+    { 4   ;   ;Reduction allowed   ;Boolean       ;CaptionML=[DEU=Neupreis erlaubt;
+                                                              ENU=Reduction allowed;
+                                                              ESP=Reducción permitida;
+                                                              FRA=Remise autorisée;
+                                                              ITA=Ribasso consentito;
+                                                              DES=Neupreis erlaubt;
+                                                              DEA=Neupreis erlaubt] }
+    { 5   ;   ;Return allowed      ;Boolean       ;CaptionML=[DEU=Retoure erlaubt;
+                                                              ENU=Return allowed;
+                                                              ESP=Devolución permitida;
+                                                              FRA=Retour autorisé;
+                                                              ITA=Reso consentito;
+                                                              DES=Retoure erlaubt;
+                                                              DEA=Retoure erlaubt] }
+    { 6   ;   ;Change Item Text allowed;Boolean   ;CaptionML=[DEU=Text ändern erlaubt;
+                                                              ENU=Change Item Text allowed;
+                                                              ESP=Cambiar texto elemento permitido;
+                                                              FRA=Modification texte article autorisée;
+                                                              ITA=Modifica testo articolo consentita;
+                                                              DES=Text ändern erlaubt;
+                                                              DEA=Text ändern erlaubt] }
+    { 7   ;   ;Item choice allowed ;Boolean       ;CaptionML=[DEU=Auswahl erlaubt;
+                                                              ENU=Item choice allowed;
+                                                              ESP=Elección elemento permitido;
+                                                              FRA=Sélection article autorisée;
+                                                              ITA=Scelta articolo consentita;
+                                                              DES=Auswahl erlaubt;
+                                                              DEA=Auswahl erlaubt] }
+    { 8   ;   ;Cancel allowed      ;Boolean       ;CaptionML=[DEU=Storno erlaubt;
+                                                              ENU=Cancel allowed;
+                                                              ESP=Anulación permitida;
+                                                              FRA=Annulation autorisée;
+                                                              ITA=Storno consentito;
+                                                              DES=Storno erlaubt;
+                                                              DEA=Storno erlaubt] }
+    { 9   ;   ;Re-store allowed    ;Boolean       ;CaptionML=[DEU=Umlagerung erlaubt;
+                                                              ENU=Re-store allowed;
+                                                              ESP=Restauración permitido;
+                                                              FRA=Transfert stock autorisé;
+                                                              ITA=Ricollocamento consentito;
+                                                              DES=Umlagerung erlaubt;
+                                                              DEA=Umlagerung erlaubt] }
+    { 10  ;   ;Set allowed         ;Boolean       ;CaptionML=[DEU=Set erlaubt;
+                                                              ENU=Set allowed;
+                                                              ESP=Fijar permitido;
+                                                              FRA=Ensemble autorisé;
+                                                              ITA=Impostazione consentita;
+                                                              DES=Set erlaubt;
+                                                              DEA=Set erlaubt] }
+    { 11  ;   ;Employee Sale allowed;Boolean      ;CaptionML=[DEU=Personalverkauf erlaubt;
+                                                              ENU=Employee Sale allowed;
+                                                              ESP=Venta empleado permitida;
+                                                              FRA=Vente employé autorisée;
+                                                              ITA=Vendita dipendente consentita;
+                                                              DES=Personalverkauf erlaubt;
+                                                              DEA=Personalverkauf erlaubt] }
+    { 12  ;   ;Daily Closing allowed;Boolean      ;CaptionML=[DEU=Tagesabschluss erlaubt;
+                                                              ENU=Daily Closing allowed;
+                                                              ESP=Cierre diario permitido;
+                                                              FRA=Clôture journalière autorisée;
+                                                              ITA=Chiusura giornaliera consentita;
+                                                              DES=Tagesabschluss erlaubt;
+                                                              DEA=Tagesabschluss erlaubt] }
+    { 13  ;   ;Open Cash Drawer allowed;Boolean   ;CaptionML=[DEU=Lade öffnen erlaubt;
+                                                              ENU=Open Cash Drawer allowed;
+                                                              ESP=Apertura cajón efectivo permitida;
+                                                              FRA=Ouverture tiroir autorisée;
+                                                              ITA=Apertura del cassetto del registratore di cassa consentita;
+                                                              DES=Lade öffnen erlaubt;
+                                                              DEA=Lade öffnen erlaubt] }
+    { 14  ;   ;Voucher Return allowed;Boolean     ;CaptionML=[DEU=Gutscheinauszahlung erlaubt;
+                                                              ENU=Voucher Return allowed;
+                                                              ESP=Devolución vale permitida;
+                                                              FRA=Retour bon autorisé;
+                                                              ITA=Reso del voucher consentito;
+                                                              DES=Gutscheinauszahlung erlaubt;
+                                                              DEA=Gutscheinauszahlung erlaubt] }
+    { 15  ;   ;Supervisor          ;Boolean       ;CaptionML=[DEU=Supervisor;
+                                                              ENU=Supervisor;
+                                                              ESP=Supervisor;
+                                                              FRA=Supervisor;
+                                                              ITA=Supervisor;
+                                                              DES=Supervisor;
+                                                              DEA=Supervisor] }
+    { 16  ;   ;Cash Check Allowed  ;Boolean       ;CaptionML=[DEU=Kassensturz erlaubt;
+                                                              ENU=Cash Check Allowed;
+                                                              ESP=Cheque efectivo permitido;
+                                                              FRA=Contrôle caisse autorisé;
+                                                              ITA=Verifica di cassa consentita;
+                                                              DES=Kassensturz erlaubt;
+                                                              DEA=Kassensturz erlaubt] }
+    { 17  ;   ;Warehouse Receipt Allowed;Boolean  ;CaptionML=[DEU=Wareneingang erlaubt;
+                                                              ENU=Warehouse Receipt Allowed;
+                                                              ESP=las mercancías entrantes permitidos;
+                                                              FRA=produits entrants autorisés;
+                                                              ITA=merci in entrata ammessi;
+                                                              DES=Wareneingang erlaubt;
+                                                              DEA=Wareneingang erlaubt] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ModifySalespersonPermission@1117300000();
+    VAR
+      SalespersonCashierPOS_LT@1117300000 : Record 5053305;
+      POSBaseDataManagement_LC@1117300001 : Codeunit 5053262;
+    BEGIN
+      MODIFY; // Modifizieren, damit dann die aktuellen Rechte übermittelt werden
+
+      SalespersonCashierPOS_LT.RESET;
+      SalespersonCashierPOS_LT.SETRANGE(SalespersonCashierPOS_LT."Salesperson Grp.",Code);
+      IF SalespersonCashierPOS_LT.FINDSET THEN BEGIN
+        REPEAT
+          SalespersonCashierPOS_LT.VALIDATE("Salesperson Grp.");
+        UNTIL SalespersonCashierPOS_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

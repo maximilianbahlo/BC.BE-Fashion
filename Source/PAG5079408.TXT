@@ -1,0 +1,304 @@
+﻿OBJECT Page 5079408 Contact Selector Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    ModifyAllowed=Yes;
+    SourceTable=Table5050;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Type }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Name }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Surname;
+                Visible=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="First Name";
+                Visible=FALSE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Country/Region Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Post Code" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=City }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Address }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Customer No." }
+
+  }
+  CODE
+  {
+    VAR
+      TextParam_G@1117300000 : Text[30];
+
+    PROCEDURE FilterReset@2() : Integer;
+    BEGIN
+      RESET;
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE FilterName@4(FilterText_P@1000 : Text[80];ParameterTall_P@1001 : Code[1];SearchOption_P@1002 : Option) : Integer;
+    BEGIN
+      TextParam_G:=FilterText_P;
+
+      IF TextParam_G='' THEN
+        SETRANGE(Name)
+      ELSE BEGIN
+        IF GETFILTERS='' THEN
+          SETCURRENTKEY(Name,"First Name",City,"Post Code",Address);
+        CASE SearchOption_P OF
+          0:
+            TextParam_G:=ParameterTall_P + TextParam_G;
+          1:
+            TextParam_G:=ParameterTall_P + TextParam_G+'*';
+          2:
+            TextParam_G:=ParameterTall_P + '*' + TextParam_G + '*';
+        END;
+        SETFILTER(Name,TextParam_G);
+      END;
+
+      IF GETFILTERS='' THEN
+        FilterReset();
+
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE FilterFirstName@5(FilterText_P@1000 : Text[80];ParameterTall_P@1002 : Code[1];SearchOption_P@1001 : Option) : Integer;
+    BEGIN
+      TextParam_G:=FilterText_P;
+
+      IF TextParam_G='' THEN
+        SETRANGE("First Name")
+      ELSE BEGIN
+        IF (GETFILTERS='') THEN
+          SETCURRENTKEY("First Name");
+        CASE SearchOption_P OF
+          0:
+            TextParam_G:=ParameterTall_P + TextParam_G;
+          1:
+            TextParam_G:=ParameterTall_P + TextParam_G+'*';
+          2:
+            TextParam_G:=ParameterTall_P + '*' + TextParam_G + '*';
+        END;
+        SETFILTER("First Name",TextParam_G);
+      END;
+
+      IF (GETFILTERS='') THEN
+        FilterReset();
+
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE FilterCity@3(FilterText_P@1000 : Text[80];ParameterTall_P@1002 : Code[1];SearchOption_P@1001 : Option) : Integer;
+    BEGIN
+      TextParam_G:=FilterText_P;
+
+      IF TextParam_G='' THEN
+        SETRANGE(City)
+      ELSE BEGIN
+        IF GETFILTERS='' THEN
+          SETCURRENTKEY(City);
+        CASE SearchOption_P OF
+          0:
+            TextParam_G:=ParameterTall_P + TextParam_G;
+          1:
+            TextParam_G:=ParameterTall_P + TextParam_G+'*';
+          2:
+            TextParam_G:=ParameterTall_P + '*' + TextParam_G + '*';
+        END;
+        SETFILTER(City,TextParam_G);
+      END;
+
+      IF (GETFILTERS='') THEN
+        FilterReset();
+
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE FilterPostCode@6(FilterText_P@1000 : Text[80];ParameterTall_P@1002 : Code[1];SearchOption_P@1001 : Option) : Integer;
+    BEGIN
+      TextParam_G:=FilterText_P;
+
+      IF TextParam_G='' THEN
+        SETRANGE("Post Code")
+      ELSE BEGIN
+        IF GETFILTERS='' THEN
+          SETCURRENTKEY("Post Code");
+        CASE SearchOption_P OF
+          0:
+            TextParam_G:=ParameterTall_P + TextParam_G;
+          1:
+            TextParam_G:=ParameterTall_P + TextParam_G+'*';
+          2:
+            TextParam_G:=ParameterTall_P + '*' + TextParam_G + '*';
+        END;
+        SETFILTER("Post Code",TextParam_G);
+      END;
+      IF (GETFILTERS='') THEN
+        FilterReset();
+
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE FilterSteet@1(FilterText_P@1000 : Text[80];ParameterTall_P@1002 : Code[1];SearchOption_P@1001 : Option) : Integer;
+    BEGIN
+      TextParam_G:=FilterText_P;
+
+      IF TextParam_G='' THEN
+        SETRANGE(Address)
+      ELSE BEGIN
+        IF GETFILTERS='' THEN
+          SETCURRENTKEY(Address);
+        CASE SearchOption_P OF
+          0:
+            TextParam_G:=ParameterTall_P + TextParam_G;
+          1:
+            TextParam_G:=ParameterTall_P + TextParam_G+'*';
+          2:
+            TextParam_G:=ParameterTall_P + '*' + TextParam_G + '*';
+        END;
+        SETFILTER(Address,TextParam_G);
+      END;
+      IF (GETFILTERS='') THEN
+        FilterReset();
+
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE FilterungNo@13(FilterText_P@1000 : Text[80];ParameterTall_P@1002 : Code[1];SearchOption_P@1001 : Option) : Integer;
+    BEGIN
+      TextParam_G:=FilterText_P;
+
+      CASE SearchOption_P OF
+        0:
+          TextParam_G:=ParameterTall_P + TextParam_G;
+        1:
+          TextParam_G:=ParameterTall_P + TextParam_G+'*';
+        2:
+          TextParam_G:=ParameterTall_P + '*' + TextParam_G + '*';
+      END;
+
+      SETFILTER("No.",TextParam_G);
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE FilterCountry@10(FilterText_P@1000 : Text[80];ParameterTall_P@1002 : Code[1];SearchOption_P@1001 : Option) : Integer;
+    BEGIN
+      TextParam_G:=FilterText_P;
+
+      IF TextParam_G='' THEN
+        SETRANGE("Country/Region Code")
+      ELSE BEGIN
+        IF GETFILTERS='' THEN
+          SETCURRENTKEY("Country/Region Code");
+        CASE SearchOption_P OF
+          0:
+            TextParam_G:=ParameterTall_P + TextParam_G;
+          1:
+            TextParam_G:=ParameterTall_P + TextParam_G+'*';
+          2:
+            TextParam_G:=ParameterTall_P + '*' + TextParam_G + '*';
+        END;
+        SETFILTER("Country/Region Code",TextParam_G);
+      END;
+      IF (GETFILTERS='') THEN
+        FilterReset();
+
+      CurrPage.UPDATE(FALSE);
+      EXIT(COUNT);
+    END;
+
+    PROCEDURE GetCustomer@8() : Code[10];
+    BEGIN
+      EXIT("Customer No.");
+    END;
+
+    PROCEDURE GetContact@9() : Code[20];
+    BEGIN
+      EXIT("No.");
+    END;
+
+    PROCEDURE ShowCard@11();
+    BEGIN
+      PAGE.RUNMODAL(5050,Rec);
+    END;
+
+    PROCEDURE RunCreateCustomer@1117300000();
+    VAR
+      Contact_LT@1117300003 : Record 5050;
+      CustTemplate_LT@1117300004 : Record 5105;
+      CompInfo_LT@1117300005 : Record 79;
+      TempCountryCode_L@1117300006 : Code[10];
+      TempTemplCustCode_L@1117300001 : Code[10];
+    BEGIN
+      IF "Customer No." <> '' THEN
+        EXIT
+      ELSE BEGIN
+        CLEAR(TempTemplCustCode_L);
+        TempCountryCode_L := "Country/Region Code";
+        IF TempCountryCode_L = '' THEN BEGIN
+          CompInfo_LT.GET;
+          TempCountryCode_L := CompInfo_LT."Country/Region Code";
+        END;
+        IF TempCountryCode_L <> '' THEN BEGIN
+          CustTemplate_LT.RESET;
+          CustTemplate_LT.SETRANGE("Country/Region Code",TempCountryCode_L);
+          IF CustTemplate_LT.FIND('-') AND
+             (CustTemplate_LT.COUNT = 1)
+          THEN
+            TempTemplCustCode_L := CustTemplate_LT.Code
+          ELSE BEGIN
+            IF PAGE.RUNMODAL(0,CustTemplate_LT) = ACTION::LookupOK THEN
+              TempTemplCustCode_L := CustTemplate_LT.Code
+          END;
+        END;
+        Contact_LT.GET("No.");
+        Contact_LT.SetNoMessage_FN(TRUE);
+        Contact_LT.CreateCustomer(TempTemplCustCode_L);
+        COMMIT;
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

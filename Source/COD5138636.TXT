@@ -1,0 +1,1885 @@
+﻿OBJECT Codeunit 5138636 Calculate Planning Values
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PlanDoc_GT@1117300014 : Record 5138642;
+      Text001@1117300001 : TextConst 'DEU=Preise müssen größer als 0 sein!';
+      Text002@1117300003 : TextConst 'DEU=Keine Berechnungsvorschriften für diese Ebene definiert!';
+      Text003@1117300000 : TextConst 'DEU=Preisänderung %1 muß < 100 sein!';
+      DepMatrix_GT@1117300009 : Record 5138642;
+      Text004@1117300005 : TextConst 'DEU=Planungsebene nicht vorhanden.';
+      Text005@1117300006 : TextConst 'DEU=Eingabe von %1 unzulässig, da %2 und %3 fixiert!';
+      Text006@1117300008 : TextConst 'DEU=Planungsbeleg nicht gefunden.';
+      BoolVar_G@1117300002 : Boolean;
+      Text007@1117300010 : TextConst 'DEU=Fixierte Menge %1 darf nicht 0 sein!';
+      Text008@1117300011 : TextConst 'DEU=Fixierter Wert %1 darf nicht 0 sein!';
+      Text009@1117300012 : TextConst 'DEU=Negativer Bestand ist nicht zulässig!';
+      Text010@1117300013 : TextConst 'DEU=Negative Abschriften nicht zulässig!';
+      Text011@1117300015 : TextConst 'DEU=Abschriften dürfen nicht höher als Bestand sein!';
+      Text012@1117300016 : TextConst 'DEU=Fixierter Preis %1 darf nicht 0 sein!';
+
+    PROCEDURE EnterFromViewTable@1117300056(VAR PlanView_RT@1117300002 : Record 5138649;FieldNo_P@1117300001 : Integer;CurrFieldNo_P@1117300000 : Integer;PlanView_xRec_VP@1117300003 : Record 5138649);
+    BEGIN
+      PlanDoc_GT.GET(PlanView_RT."Planning Document No.");
+      //### 13.04.07: Berechnungsvorschriften nicht mehr pro Ebene sondern pro Beleg:
+      IF NOT DepMatrix_GT.GET(PlanView_RT."Planning Document No.") THEN    //### DepMatrix = PlanDoc
+        ERROR(Text006);
+
+      CASE PlanDoc_GT."Document Type" OF
+        PlanDoc_GT."Document Type"::"Planning Document" :
+          BEGIN
+            StartCalculation(PlanView_RT, FieldNo_P, CurrFieldNo_P, PlanView_xRec_VP);
+          END;
+        PlanDoc_GT."Document Type"::"Control Document" :
+          BEGIN
+            //StartCalculationControlDoc(PlanView_RT, FieldNoLoc_P, CurrFieldNoLoc_P, PlanView_xRec_VP);
+            StartCalculation(PlanView_RT, FieldNo_P, CurrFieldNo_P, PlanView_xRec_VP);
+          END;
+      END;
+    END;
+
+    PROCEDURE StartCalculation@1117300005(VAR PlanView_RT@1117300002 : Record 5138649;FieldNo_P@1117300000 : Integer;CurrFieldNo_P@1117300001 : Integer;PlanView_xRec_VP@1117300003 : Record 5138649);
+    VAR
+      PlanDoc_LT@1117300004 : Record 5138642;
+      EB_old_L@1117300005 : Decimal;
+      EB_new_L@1117300006 : Decimal;
+      Text001_L@5079200 : TextConst 'DEU=Anfangsbestand darf hier nicht eingegeben werden.;ENU=It is not allowed to insert start inventory here.';
+      TotalSalesAmount_L@5079201 : Decimal;
+    BEGIN
+      //### bei true: Berechnung von Umsatz, WE und EB je nach Einstellung im Beleg; false: Standard (WE)
+
+      IF FieldNo_P = CurrFieldNo_P THEN
+        BoolVar_G := TRUE
+      ELSE
+        BoolVar_G := FALSE;
+
+      WITH PlanView_RT DO BEGIN
+        CASE FieldNo_P OF
+
+        //##########
+        //### VK ###
+        //##########
+
+          2010 :  //### Plan VK Umsatz
+            BEGIN
+              CalcTotalPlanSalesAmount(PlanView_RT, TRUE);   //### BEDAV ASH 160107 : %-Anteil neu berechnen (Basis: PlanCube)
+
+              //### 070806
+              //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
+              CASE DepMatrix_GT."Sales Value (Margin)" OF
+                DepMatrix_GT."Sales Value (Margin)"::"Cost Value" :       //### EK Umsatz berechnen:
+                  BEGIN
+                    //### berechne EK, VK PÄ aus Kalk und PÄ:
+                    //### EK:
+                    IF "Plan Sales Amount" <> 0 THEN BEGIN
+                      BerechneEKausVKundSP("Plan Cost of Sales", "Plan Sales Amount", "Plan Calc. Sales %");  //### BEDAV LINK 120326
+                    END ELSE ;
+                      //IF "Plan Cost of Sales" <> 0 THEN
+                      //  ERROR(Text008);
+
+                    //### VK PÄ aus Kalk:
+                    //### BEDAV LINK 120326:
+                    BerechneVKausEKundSP("Plan Sal. Am. incl. Discount", "Plan Cost of Sales", "Plan Calc. Sales incl. Disc. %");
+
+                    "Plan Sales Discount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Amount";
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+
+                DepMatrix_GT."Sales Value (Margin)"::Margin :
+                  BEGIN
+                    Berechne_PÄ_int(PlanView_RT, 2010);
+                    IF FieldNo_P = CurrFieldNo_P THEN
+                      VKBerechneAusUmsatz(PlanView_RT);   //### Änd. v. Umsatz: WE oder EB berechnen?
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+              END;
+            END;
+
+          2011 :  //### Plan VK Umsatz Teuerung/Korrektur %
+            BEGIN
+              IF "Ref. Sales Amount" <> 0 THEN BEGIN
+                "Plan Sales Amount" := ("Plan Sal. Am. Difference %" + 100) * "Ref. Sales Amount" / 100;
+
+                StartCalculation(PlanView_RT, 2010, 2010, PlanView_xRec_VP);
+              END;
+            END;
+
+          2012 :  //### Plan VK Umsatz mit PÄ
+            BEGIN
+              Berechne_PÄ_int(PlanView_RT, 2012);
+              IF BoolVar_G THEN
+                VKBerechneAusUmsatz(PlanView_RT);
+              //### bei PÄ nicht mehr EK berechnen, sondern _immer_ Kalkulation:
+              Berechne_WE_Kalk(PlanView_RT);
+            END;
+
+
+          //### BEDAV ASH 160107... : "Plan Sales Percentage" --> Umsatz neu berechnen und Umsatzeingabe simulieren
+          2016 :
+            BEGIN
+              TotalSalesAmount_L := CalcTotalPlanSalesAmount(PlanView_RT, FALSE);
+              PlanView_RT."Plan Sales Amount" := TotalSalesAmount_L * PlanView_RT."Plan Sales Percentage" / 100;
+              StartCalculation(PlanView_RT, 2010, 2010, PlanView_xRec_VP);
+            END;
+          //### ...BEDAV ASH 160107
+
+
+          2020 :  //### Plan VK Umsatz PÄ
+            BEGIN
+              Berechne_PÄ_int(PlanView_RT, 2020);
+              "PlanPÄ%"(PlanView_RT);           //### "Plan VK Umsatz PÄ %"  (aus pä + umsatz mit pä)
+              IF BoolVar_G THEN
+                VKBerechneAusUmsatz(PlanView_RT);
+              //### bei PÄ nicht mehr EK berechnen, sondern _immer_ Kalkulation:
+              Berechne_WE_Kalk(PlanView_RT);
+            END;
+
+          2021 :  //### Plan VK Umsatz PÄ %
+            BEGIN
+              IF "Plan Sales Discount %" >= 100 THEN
+                ERROR(Text003, '%')
+              ELSE BEGIN
+                Berechne_PÄ_int(PlanView_RT, 2021);
+                "Plan Sales Discount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Amount";
+                IF BoolVar_G THEN
+                  VKBerechneAusUmsatz(PlanView_RT);
+                //### bei PÄ nicht mehr EK berechnen, sondern _immer_ Kalkulation:
+                Berechne_WE_Kalk(PlanView_RT);
+              END;
+            END;
+
+          2030 :  //### Plan Anfangsbestand VK
+            BEGIN
+              IF (CurrFieldNo_P = FieldNo_P) AND
+                 (Date <> 0D) AND
+                 (NOT "First Month") THEN
+                ERROR(Text001_L);
+              Berechne_VK_int(PlanView_RT);
+            END;
+
+          2031 :  //###  Plan Endbestand VK
+            BEGIN
+              "Plan Sales Am. Purchase" := "Plan Sales Closing Inv." - "Plan Sales Init. Inv." + "Plan Sales Amount" +
+                                      "Plan Sales Discount" + "Plan Gross Sales Pr. Reduction"; // - "Plan VK Lageränderung";
+              Berechne_VK_int(PlanView_RT);
+            END;
+
+          2032 : //### Plan Lageränderung VK
+            BEGIN
+              IF ("Plan Sales Init. Inv." + "Plan Sales Inv. Change") > 0 THEN
+                "Plan Sales Am. Purchase" := "Plan Sales Inv. Change" + "Plan Sales Amount" + "Plan Sales Discount" + "Plan Gross Sales Pr. Reduction"
+              ELSE
+                ERROR(Text009);
+              Berechne_VK_int(PlanView_RT);
+            END;
+
+          2040 :  //### Plan BPA VK
+            BEGIN
+              Berechne_VK_int(PlanView_RT);
+            END;
+
+          2041 :  //### Plan BPA VK %
+            BEGIN
+              "Plan Gross Sales Pr. Reduction" := "Plan Sales Amount" * "Plan Gross Sales Pr. Red. %" / 100;
+              Berechne_VK_int(PlanView_RT);
+            END;
+
+          2050 :  //### Plan WE (Limit) VK
+            BEGIN
+              IF FieldNo_P = CurrFieldNo_P THEN BEGIN
+                //### 070806 : Berechnung ohne Bestände
+                //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
+                IF PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand THEN BEGIN
+                  CASE DepMatrix_GT."Sales Value (Margin)" OF
+                    DepMatrix_GT."Sales Value (Margin)"::"Cost Value" :       //### EK Umsatz berechnen:
+                      BEGIN
+                        //### berechne EK Limit, EK Umsatz, VK Umsatz, VK Umsatz mit PÄ, PÄ:
+                        //### EK Limit:
+                        IF "Plan Sales Am. Purchase" <> 0 THEN BEGIN
+                          //### BEDAV LINK 120326:
+                          BerechneEKausVKundSP("Plan Cost Am. Purchase", "Plan Sales Am. Purchase", "Plan Calc. Purchase %");
+                        END ELSE
+                          IF "Plan Cost Am. Purchase" <> 0 THEN
+                            ERROR(Text008);
+                        //### EK Umsatz:
+                        "Plan Cost of Sales" := "Plan Cost Am. Purchase";
+                        //### VK Umsatz:
+                        IF "Plan Cost of Sales" <> 0 THEN BEGIN
+                          //### BEDAV LINK 120326:
+                          BerechneVKausEKundSP("Plan Sales Amount", "Plan Cost of Sales", "Plan Calc. Sales %");
+                        END ELSE
+                          IF "Plan Sales Amount" <> 0 THEN
+                            ERROR(Text008);
+                        //### VK PÄ aus Kalk:
+                        //### BEDAV LINK 120326:
+                        BerechneVKausEKundSP("Plan Sal. Am. incl. Discount", "Plan Cost of Sales", "Plan Calc. Sales incl. Disc. %");
+                        "Plan Sales Discount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Amount";
+                      END;
+                    DepMatrix_GT."Sales Value (Margin)"::Margin :
+                      BEGIN
+                        VKBerechneAusWE(PlanView_RT);
+                        Berechne_VK_int(PlanView_RT);
+                      END;
+                  END;
+
+                END ELSE BEGIN
+                  VKBerechneAusWE(PlanView_RT);
+                  Berechne_VK_int(PlanView_RT);
+                END;
+              END;
+            END;
+
+
+        //##############
+        //### Mengen ###
+        //##############
+
+          2110 :  //### Plan Menge Umsatz
+            BEGIN
+              Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+            END;
+
+          2111 :  //### Plan Menge Umsatz Entw. %
+            BEGIN
+              IF "Ref. Qty. Sale" <> 0 THEN BEGIN  //### nur wenn Vergleichsdaten vorhanden
+                "Plan Qty. Sale" := "Ref. Qty. Sale" + ("Ref. Qty. Sale" * "Plan Qty. Sale Diff. %" / 100);
+                Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+              END ELSE
+                "Plan Qty. Sale Diff. %" := 0;
+            END;
+
+          2130 :  //### Plan Anfangsbestand Menge
+            BEGIN
+              IF (CurrFieldNo_P = FieldNo_P) AND
+                 (Date <> 0D) AND
+                 (NOT "First Month") THEN
+                ERROR(Text001_L);
+              Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+            END;
+
+          2131 :  //### Plan Menge Endbestand
+            BEGIN
+              "Plan Qty. Purchase" := "Plan Qty. Closing Inv." - "Plan Qty. Init. Inv." + "Plan Qty. Sale";
+              Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+            END;
+
+          2132 :  //### Plan Menge Lageränderung
+            BEGIN
+              IF ("Plan Qty. Init. Inv." + "Plan Qty. Inv. Change") > 0 THEN
+                "Plan Qty. Purchase" := "Plan Qty. Inv. Change" + "Plan Qty. Sale"
+              ELSE
+                ERROR(Text009);
+              Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+            END;
+
+          2133 :  //### Plan Menge Endbestand %
+            BEGIN
+              "Plan Qty. Purchase" := ("Plan Qty. Closing Inv. %" / 100 * "Plan Qty. Sale")
+                                          - "Plan Qty. Init. Inv." + "Plan Qty. Sale";
+              Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+            END;
+
+          2150 :  //### Plan Menge WE (Limit)
+            BEGIN
+              IF BoolVar_G THEN BEGIN
+                MengeBerechneAusWE(PlanView_RT);
+                Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+              END;
+            END;
+
+
+        //##########
+        //### EK ###
+        //##########
+
+          2210 :  //### Plan Umsatz EK
+            BEGIN
+              //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
+              CASE DepMatrix_GT."Cost Value (Margin)" OF
+                DepMatrix_GT."Cost Value (Margin)"::"Sales Value" :       //### VK Umsatz berechnen:
+                  BEGIN
+                    //### berechne VK, VK PÄ aus Kalk und PÄ:
+                    //### VK:
+                    IF "Plan Cost of Sales" <> 0 THEN BEGIN
+                      //### BEDAV LINK 120326:
+                      BerechneVKausEKundSP("Plan Sales Amount", "Plan Cost of Sales", "Plan Calc. Sales %");
+                    END ELSE ;
+                      //IF "Plan Sales Amount" <> 0 THEN
+                      //  ERROR(Text008);
+
+                    //### VK PÄ aus Kalk:
+                    //### BEDAV LINK 120326:
+                    BerechneVKausEKundSP("Plan Sal. Am. incl. Discount", "Plan Cost of Sales", "Plan Calc. Sales incl. Disc. %");
+                    "Plan Sales Discount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Amount";
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+
+                DepMatrix_GT."Cost Value (Margin)"::Margin :
+                  BEGIN
+                    CheckValidityEK(PlanView_RT, PlanView_xRec_VP);   // ....
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+              END;
+
+            END;
+
+          2230 :  //### Plan Anfangsbestand EK
+            BEGIN
+              IF (CurrFieldNo_P = FieldNo_P) AND
+                 (Date <> 0D) AND
+                 (NOT "First Month") THEN
+                ERROR(Text001_L);
+
+              Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+            END;
+
+          2231 : //### Plan Endbestand EK
+            BEGIN
+              "Plan Cost Am. Purchase" := "Plan Cost Closing Inv." - "Plan Cost Init. Inv." + "Plan Cost of Sales";
+              Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+            END;
+
+          2232 :  //### Plan Lageränderung EK
+            BEGIN
+              //### wenn VK-Limit=0 und Kalk.>0 dann Fehlermeldung:
+              IF ("Plan Sales Am. Purchase" = 0) AND ("Plan Calc. Purchase %" > 0) THEN BEGIN
+                MESSAGE(Text008);
+                RecReset(PlanView_RT, PlanView_xRec_VP);
+              END;
+
+              IF ("Plan Cost Init. Inv." + "Plan Cost Inv. Change") > 0 THEN
+                "Plan Cost Am. Purchase" := "Plan Cost Inv. Change" + "Plan Cost of Sales"
+              ELSE
+                ERROR(Text009);
+              Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+            END;
+
+          2250 :  //### Plan WE (Limit) EK
+            BEGIN
+
+              IF FieldNo_P = CurrFieldNo_P THEN BEGIN
+                //### 070806 : Berechnung ohne Bestände
+                //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
+                IF PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand THEN BEGIN
+                  CASE DepMatrix_GT."Cost Value (Margin)" OF
+                    DepMatrix_GT."Cost Value (Margin)"::"Sales Value" :       //### EK Umsatz berechnen:
+                      BEGIN
+                        //### berechne EK Umsatz, VK Limit, VK Umsatz, VK Umsatz mit PÄ, PÄ:
+                        //### EK Umsatz:
+                        "Plan Cost of Sales" := "Plan Cost Am. Purchase";
+
+                        //### VK Umsatz:
+                        IF "Plan Cost of Sales" <> 0 THEN BEGIN
+                          //### BEDAV LINK 120326:
+                          BerechneVKausEKundSP("Plan Sales Amount", "Plan Cost of Sales", "Plan Calc. Sales %");
+                        END ELSE
+                          IF "Plan Sales Amount" <> 0 THEN
+                            ERROR(Text008);
+                        //### VK PÄ aus Kalk:
+                        //### BEDAV LINK 120326:
+                        BerechneVKausEKundSP("Plan Sal. Am. incl. Discount", "Plan Cost of Sales", "Plan Calc. Sales incl. Disc. %");
+                        "Plan Sales Discount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Amount";
+                      END;
+                    DepMatrix_GT."Sales Value (Margin)"::Margin :
+                      BEGIN
+                        EKBerechneAusWE(PlanView_RT);
+                        Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                      END;
+                  END;
+
+                END ELSE BEGIN
+                  EKBerechneAusWE(PlanView_RT);
+                  Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                END;
+              END;
+            END;
+
+
+      //##############
+      //### Preise ###
+      //##############
+
+
+        //#################
+        //### VK-Preise ###
+        //#################
+
+          2310 :  //### Plan d. VKP Umsatz
+            BEGIN
+              IF "Plan S.Price Sales" <= 0 THEN
+                ERROR(Text001);
+
+              //### über Kalk. den VK-Preis berechnen (wenn Kalk fest) :
+              IF DepMatrix_GT.Margin = DepMatrix_GT.Margin::"Cost Value" THEN
+                //"Plan d.EKP Umsatz" := 100 * "Plan d.VKP Umsatz" / ("Plan Sp% Umsatz" + 100);
+                //### BEDAV LINK 120326:
+                BerechneEKausVKundSP("Plan P.Price Sales", "Plan S.Price Sales", "Plan Calc. Sales %");
+              CASE DepMatrix_GT."Sales Price" OF
+                //### Berechne VK:
+                DepMatrix_GT."Sales Price"::"Sales Value" :
+                  BEGIN
+                    IF "Plan Qty. Sale" <> 0 THEN
+                      "Plan Sales Amount" := "Plan S.Price Sales" * "Plan Qty. Sale"
+                    ELSE
+                      IF "Plan Sales Amount" = 0 THEN
+                        "Plan Sales Amount" := "Plan S.Price Sales" * "Plan Qty. Sale"
+                      ELSE
+                        ERROR(Text007, '(VK Umsatz)');    //### bei Menge=0 und Wert<>0 : Fehlerm. (verhindert Überschreiben d. Wertes)
+                    IF BoolVar_G THEN
+                      VKBerechneAusUmsatz(PlanView_RT);
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+
+                //### Berechne Menge:
+                DepMatrix_GT."Unit Price"::Quantity :
+                  BEGIN
+                    IF "Plan Sales Amount" <> 0 THEN
+                      "Plan Qty. Sale" := "Plan Sales Amount" / "Plan S.Price Sales"
+                    ELSE
+                      IF "Plan Qty. Sale" <> 0 THEN
+                        ERROR(Text008, '(VK Umsatz)');
+                    Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+                  END;
+              END;
+            END;
+
+          2330 :  //### Plan d. VKP Limit
+            BEGIN
+              IF "Plan S.Price Purchase" <= 0 THEN
+                ERROR(Text001);
+
+              //### über Kalk. den VK-Preis berechnen (wenn Kalk fest) :
+              IF DepMatrix_GT.Margin = DepMatrix_GT.Margin::"Cost Value" THEN
+                //"Plan d.EKP WE (Limit)" := 100 * "Plan d.VKP WE (Limit)" / ("Plan Sp% WE (Limit)" + 100);
+                //### BEDAV LINK 120326:
+                BerechneEKausVKundSP("Plan P.Price Purchase", "Plan S.Price Purchase", "Plan Calc. Purchase %");
+
+              CASE DepMatrix_GT."Sales Price" OF
+                DepMatrix_GT."Sales Price"::"Sales Value" :
+                  BEGIN
+                    IF "Plan Qty. Purchase" <> 0 THEN
+                      "Plan Sales Am. Purchase" := "Plan Qty. Purchase" * "Plan S.Price Purchase"
+                    ELSE
+                      IF "Plan Sales Am. Purchase" <> 0 THEN
+                        ERROR(Text007, '(VK WE Limit)');
+
+                    IF BoolVar_G THEN
+                      VKBerechneAusWE(PlanView_RT);
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+                DepMatrix_GT."Sales Price"::Quantity :
+                  BEGIN
+                    IF "Plan Sales Am. Purchase" <> 0 THEN
+                      "Plan Qty. Purchase" := "Plan Sales Am. Purchase" / "Plan S.Price Purchase"
+                    ELSE
+                      IF "Plan Qty. Purchase" <> 0 THEN
+                        ERROR(Text008, '(VK WE Limit)');
+
+                    Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+                  END;
+              END;
+            END;
+
+          2340 :  //### Plan d. VKP Anfangsbestand
+            BEGIN
+              IF "Plan S.Price Init. Inv." <= 0 THEN
+                ERROR(Text001);
+
+              //### über Kalk. den VK-Preis berechnen (wenn Kalk fest) :
+              IF DepMatrix_GT.Margin = DepMatrix_GT.Margin::"Cost Value" THEN
+                //"Plan d.EKP Anfangsbestand" := 100 * "Plan d.VKP Anfangsbestand" / ("Plan Sp% Anfangsbestand" + 100);
+                //### BEDAV LINK 120326:
+                BerechneEKausVKundSP("Plan P.Price Init. Inv.", "Plan S.Price Init. Inv.", "Plan Calc. Init. Inv. %");
+
+              IF (CurrFieldNo_P = FieldNo_P) AND (NOT "First Month") THEN
+                ERROR(Text001_L);
+              CASE DepMatrix_GT."Sales Price" OF
+                DepMatrix_GT."Sales Price"::"Sales Value" :        //### VKW
+                  BEGIN
+                    IF "Plan Qty. Init. Inv." <> 0 THEN
+                      "Plan Sales Init. Inv." := "Plan S.Price Init. Inv." * "Plan Qty. Init. Inv."
+                    ELSE
+                      IF "Plan Sales Init. Inv." <> 0 THEN
+                        ERROR(Text007, '(VK Anfangsbestand)');
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+                DepMatrix_GT."Sales Price"::Quantity :            //### MENGE
+                  BEGIN
+                    IF "Plan Sales Init. Inv." <> 0 THEN
+                      "Plan Qty. Init. Inv." := "Plan Sales Init. Inv." / "Plan S.Price Init. Inv."
+                    ELSE
+                      IF "Plan Qty. Init. Inv." <> 0 THEN
+                        ERROR(Text008, '(VK Anfangsbestand)');
+                    Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+                  END;
+              END;
+            END;
+
+        //#################
+        //### EK-Preise ###
+        //#################
+
+          2410 :  //### Plan d. EKP Umsatz
+            BEGIN
+              IF "Plan P.Price Sales" <= 0 THEN
+                ERROR(Text001);
+
+              //### über Kalk. den VK-Preis berechnen (wenn Kalk fest) :
+              IF DepMatrix_GT.Margin = DepMatrix_GT.Margin::"Sales Value" THEN
+                //"Plan d.VKP Umsatz" := ("Plan Sp% Umsatz" * "Plan d.EKP Umsatz") / 100 + "Plan d.EKP Umsatz";
+                //### BEDAV LINK 120326:
+                BerechneVKausEKundSP("Plan S.Price Sales", "Plan P.Price Sales", "Plan Calc. Sales %");
+
+              IF (CurrFieldNo_P = FieldNo_P) THEN
+                CASE DepMatrix_GT."Unit Price" OF
+                  DepMatrix_GT."Unit Price"::"Cost Value" :
+                    BEGIN                                           //### EKW
+                      IF "Plan Qty. Sale" <> 0 THEN
+                        "Plan Cost of Sales" := "Plan Qty. Sale" * "Plan P.Price Sales"
+                      ELSE
+                        IF "Plan Cost of Sales" <> 0 THEN
+                          ERROR(Text007, '(EK Umsatz)');
+                      Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                    END;
+                  DepMatrix_GT."Unit Price"::Quantity :              //### MENGE
+                    BEGIN
+                      IF "Plan Cost of Sales" <> 0 THEN
+                        "Plan Qty. Sale" := "Plan Cost of Sales" / "Plan P.Price Sales"
+                      ELSE
+                        IF "Plan Qty. Sale" <> 0 THEN
+                          ERROR(Text008, '(EK Umsatz)');
+                      Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+                    END;
+                END;
+            END;
+
+          2430 :  //### Plan d.EKP WE (Limit)
+            BEGIN
+              IF "Plan P.Price Purchase" <= 0 THEN
+                ERROR(Text001);
+
+              //### über Kalk. den VK-Preis berechnen (wenn Kalk fest) :
+              IF DepMatrix_GT.Margin = DepMatrix_GT.Margin::"Sales Value" THEN
+                //"Plan d.VKP WE (Limit)" := ("Plan Sp% WE (Limit)" * "Plan d.EKP WE (Limit)") / 100 + "Plan d.EKP WE (Limit)";
+                //### BEDAV LINK 120326:
+                BerechneVKausEKundSP("Plan S.Price Purchase", "Plan P.Price Purchase", "Plan Calc. Purchase %");
+
+              IF (CurrFieldNo_P = FieldNo_P) THEN
+                CASE DepMatrix_GT."Unit Price" OF
+                  DepMatrix_GT."Unit Price"::"Cost Value" :          //### EKW
+                    BEGIN
+                      IF "Plan Qty. Purchase" <> 0 THEN
+                        "Plan Cost Am. Purchase" := "Plan Qty. Purchase" * "Plan P.Price Purchase"
+                      ELSE
+                        IF "Plan Cost Am. Purchase" <> 0 THEN
+                          ERROR(Text007, '(EK WE Limit)');
+                      IF BoolVar_G THEN
+                        EKBerechneAusWE(PlanView_RT);
+                      Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                    END;
+                  DepMatrix_GT."Unit Price"::Quantity :              //### MENGE
+                    BEGIN
+                      IF "Plan Cost Am. Purchase" <> 0 THEN
+                        "Plan Qty. Purchase" := "Plan Cost Am. Purchase" / "Plan P.Price Purchase"
+                      ELSE
+                        IF "Plan Qty. Purchase" <> 0 THEN
+                          ERROR(Text008, '(EK WE Limit)');
+                      Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+                    END;
+                END; //case
+            END;
+
+          2440 :  //### Plan d. EKP Anfangsbestand
+            BEGIN
+              IF "Plan P.Price Init. Inv." <= 0 THEN
+                ERROR(Text001);
+
+              //### über Kalk. den VK-Preis berechnen (wenn Kalk fest) :
+              IF DepMatrix_GT.Margin = DepMatrix_GT.Margin::"Sales Value" THEN
+                //"Plan d.VKP Anfangsbestand" := ("Plan Sp% Anfangsbestand" * "Plan d.EKP Anfangsbestand") / 100 +
+                //                              "Plan d.EKP Anfangsbestand";
+                //### BEDAV LINK 120326:
+                BerechneVKausEKundSP("Plan S.Price Init. Inv.", "Plan P.Price Init. Inv.", "Plan Calc. Init. Inv. %");
+
+              IF (CurrFieldNo_P = FieldNo_P) AND (NOT "First Month") THEN
+                ERROR(Text001_L);
+              CASE DepMatrix_GT."Unit Price" OF
+                DepMatrix_GT."Unit Price"::"Cost Value" :
+                  BEGIN
+                    IF "Plan Qty. Init. Inv." <> 0 THEN
+                      "Plan Cost Init. Inv." := "Plan P.Price Init. Inv." * "Plan Qty. Init. Inv."
+                    ELSE
+                      IF "Plan Cost Init. Inv." <> 0 THEN
+                        ERROR(Text007, '(EK Anfangsbestand)');
+
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+                DepMatrix_GT."Unit Price"::Quantity :
+                  BEGIN
+                    IF "Plan Cost Init. Inv." <> 0 THEN
+                      "Plan Qty. Init. Inv." := "Plan Cost Init. Inv." / "Plan P.Price Init. Inv."
+                    ELSE
+                      IF "Plan Qty. Init. Inv." <> 0 THEN
+                        ERROR(Text008, '(EK Anfangsbestand)');
+
+                    Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+                  END;
+              END;
+            END;
+
+
+        //#######################
+        //### Spannen / Kalk. ###
+        //#######################
+
+          2520 :  //### Plan Umsatz-Spanne
+            BEGIN
+              CASE DepMatrix_GT.Margin OF
+                DepMatrix_GT.Margin::"Sales Value" :       //### VK Umsatz berechnen:
+                  BEGIN
+                    IF "Plan Cost of Sales" <> 0 THEN
+                      //### BEDAV LINK 120326:
+                      //"Plan VK Umsatz" := ("Plan Sp% Umsatz" * "Plan EK Umsatz") / 100 + "Plan EK Umsatz"
+                      BerechneVKausEKundSP("Plan Sales Amount", "Plan Cost of Sales", "Plan Calc. Sales %")
+                    ELSE
+                      IF "Plan Sales Amount" <> 0 THEN
+                        ERROR(Text008);
+                    IF BoolVar_G THEN
+                      VKBerechneAusUmsatz(PlanView_RT);
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+                DepMatrix_GT.Margin::"Cost Value" :        //### EK Umsatz berechnen:
+                  BEGIN
+                    IF "Plan Sales Amount" <> 0 THEN
+                      //### BEDAV LINK 120326:
+                      //"Plan EK Umsatz" := 100 * "Plan VK Umsatz" / ("Plan Sp% Umsatz" + 100)
+                      BerechneEKausVKundSP("Plan Cost of Sales", "Plan Sales Amount", "Plan Calc. Sales %")
+                    ELSE
+                      IF "Plan Cost of Sales" <> 0 THEN
+                        ERROR(Text008);
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+              END;
+            END;
+
+          2530 :  //### Plan Umsatz-Spanne mit PÄ
+            BEGIN
+              CASE DepMatrix_GT.Margin OF
+                DepMatrix_GT.Margin::"Sales Value" :
+                  BEGIN
+                    //### BEDAV LINK 120326:
+                    //"Plan VK Umsatz mit PÄ" := ("Plan Sp% Umsatz mit PÄ" + 100) * "Plan EK Umsatz" / 100;
+                    BerechneVKausEKundSP("Plan Sal. Am. incl. Discount", "Plan Cost of Sales", "Plan Calc. Sales incl. Disc. %");
+
+                    Berechne_PÄ_int(PlanView_RT, 2012);
+                    IF BoolVar_G THEN
+                      VKBerechneAusUmsatz(PlanView_RT);
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+                DepMatrix_GT.Margin::"Cost Value" :
+                  BEGIN
+                    IF ("Plan Calc. Sales incl. Disc. %" + 100) <> 0 THEN
+                      //### BEDAV LINK 120326:
+                      //"Plan EK Umsatz" := "Plan VK Umsatz mit PÄ" /  ("Plan Sp% Umsatz mit PÄ" + 100) * 100;
+                      BerechneEKausVKundSP("Plan Cost of Sales", "Plan Sal. Am. incl. Discount", "Plan Calc. Sales incl. Disc. %");
+
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+              END;
+            END;
+
+          2540 :  //### Plan WE-Spanne
+            BEGIN
+              CASE DepMatrix_GT.Margin OF
+                DepMatrix_GT.Margin::"Sales Value" :
+                  BEGIN
+                    IF "Plan Cost Am. Purchase" <> 0 THEN
+                      //### BEDAV LINK 120326:
+                      //"Plan VK WE (Limit)" := ("Plan Sp% WE (Limit)" + 100) * "Plan EK WE (Limit)" / 100
+                      BerechneVKausEKundSP("Plan Sales Am. Purchase", "Plan Cost Am. Purchase", "Plan Calc. Purchase %")
+                    ELSE
+                      IF "Plan Sales Am. Purchase" <> 0 THEN
+                        ERROR(Text008);
+                    IF BoolVar_G THEN
+                      VKBerechneAusWE(PlanView_RT);
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+                DepMatrix_GT.Margin::"Cost Value" :
+                  BEGIN
+                    IF ("Plan Sales Am. Purchase" <> 0) AND
+                       (("Plan Calc. Purchase %" + 100) <> 0) THEN
+                      //### BEDAV LINK 120326:
+                      //"Plan EK WE (Limit)" := "Plan VK WE (Limit)" /  ("Plan Sp% WE (Limit)" + 100) * 100
+                      BerechneEKausVKundSP("Plan Cost Am. Purchase", "Plan Sales Am. Purchase", "Plan Calc. Purchase %")
+                    ELSE
+                      IF "Plan Cost Am. Purchase" <> 0 THEN
+                        ERROR(Text008);
+
+                    IF BoolVar_G THEN
+                      EKBerechneAusWE(PlanView_RT);
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+              END;
+            END;
+
+          2550 :  //### Plan Anfangsbestand-Spanne
+            BEGIN
+              IF (CurrFieldNo_P = FieldNo_P) AND (NOT "First Month") THEN
+                ERROR(Text001_L);
+              CASE DepMatrix_GT.Margin OF
+                DepMatrix_GT.Margin::"Sales Value" :      //### VK berechnen
+                  BEGIN
+                    IF "Plan Cost Init. Inv." <> 0 THEN
+                      //### BEDAV LINK 120326:
+                      //"Plan VK Anfangsbestand" := ("Plan Sp% Anfangsbestand" + 100) * "Plan EK Anfangsbestand" / 100
+                      BerechneVKausEKundSP("Plan Sales Init. Inv.", "Plan Cost Init. Inv.", "Plan Calc. Init. Inv. %")
+                    ELSE
+                      IF "Plan Sales Init. Inv." <> 0 THEN
+                        ERROR(Text008);
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+                DepMatrix_GT.Margin::"Cost Value" :       //### EK berechnen
+                  BEGIN
+                    IF ("Plan Sales Init. Inv." <> 0) AND
+                       (("Plan Calc. Init. Inv. %" + 100) <> 0) THEN
+                      //### BEDAV LINK 120326:
+                      //"Plan EK Anfangsbestand" := "Plan VK Anfangsbestand" / ("Plan Sp% Anfangsbestand" + 100) * 100
+                      BerechneEKausVKundSP("Plan Cost Init. Inv.", "Plan Sales Init. Inv.", "Plan Calc. Init. Inv. %")
+                    ELSE
+                      IF "Plan Cost Init. Inv." <> 0 THEN
+                        ERROR(Text008);
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+              END;
+            END;
+
+
+          2560 :  //### Plan Endbestand-Spanne
+            BEGIN
+              CASE DepMatrix_GT.Margin OF
+                DepMatrix_GT.Margin::"Sales Value" :      //### VK berechnen
+                  BEGIN
+                    IF "Plan Cost Closing Inv." <> 0 THEN BEGIN
+                      EB_old_L := "Plan Sales Closing Inv.";
+                      //### BEDAV LINK 120326:
+                      //EB_new := ("Plan Sp% Endbestand" + 100) * "Plan EK Endbestand" / 100;
+                      BerechneVKausEKundSP(EB_new_L, "Plan Cost Closing Inv.", "Plan Calc. Closing Inv. %");
+
+                      "Plan Sales Am. Purchase" := "Plan Sales Am. Purchase" - EB_old_L + EB_new_L;
+                    END ELSE
+                      IF "Plan Sales Closing Inv." <> 0 THEN
+                        ERROR(Text008);
+                    Berechne_VK_int(PlanView_RT);
+                  END;
+
+                DepMatrix_GT.Margin::"Cost Value" :       //### EK berechnen
+                  BEGIN
+                    IF ("Plan Sales Closing Inv." <> 0) AND
+                       (("Plan Calc. Closing Inv. %" + 100) <> 0) THEN BEGIN
+                      EB_old_L := "Plan Cost Closing Inv.";
+                      //### BEDAV LINK 120326:
+                      //EB_new := "Plan VK Endbestand" / ("Plan Sp% Endbestand" + 100) * 100;
+                      BerechneEKausVKundSP(EB_new_L, "Plan Sales Closing Inv.", "Plan Calc. Closing Inv. %");
+
+                      "Plan Cost Am. Purchase" := "Plan Cost Am. Purchase" - EB_old_L + EB_new_L;
+                    END ELSE
+                      IF "Plan Cost Closing Inv." <> 0 THEN
+                        ERROR(Text008);
+
+                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                  END;
+              END;
+            END;
+
+          4070 :  //### Vorgabe Spanne
+            BEGIN
+            END;
+
+          11111111, 22222222 :         //### Berechne Alles  (für Bestandsaktualisierung)
+            BEGIN
+              BerechneVK(PlanView_RT, FALSE, FieldNo_P);  //### 070918
+              BerechneEK(PlanView_RT, FALSE);
+              BerechneMengen(PlanView_RT, FALSE);
+              BerechneSpannen(PlanView_RT);
+              BerechnePreise(PlanView_RT);
+
+              PlanSpannegeplUmsatz(PlanView_RT);   //### "Plan Sp% Umsatz mit PÄ"
+              BerechneSonstigePreise(PlanView_RT);    // Preise: VK mit PÄ VK/EK Endbestand
+              //BerechneLUG(PlanView_RT);
+              EXIT;
+            END;
+
+          33333333 : //### Berechne VJ Alles
+            BEGIN
+              VJBerechneAlles(PlanView_RT);
+              EXIT;
+            END;
+
+        END;  // case
+
+        BerechneVK(PlanView_RT, TRUE, FieldNo_P);     //### 070918
+        BerechneEK(PlanView_RT, TRUE);
+        BerechneMengen(PlanView_RT, TRUE);
+
+        //### 070731
+        //### wenn ohne Bestände gerechnet wird, dann eventuelle Bestände auf Limit rechnen:
+        IF PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand THEN BEGIN
+          "Plan Sales Am. Purchase" -= "Plan Sales Closing Inv.";
+          "Plan Cost Am. Purchase" -= "Plan Cost Closing Inv.";
+          "Plan Qty. Purchase" -= "Plan Qty. Closing Inv.";
+          "Plan Sales Closing Inv." := 0;
+          "Plan Cost Closing Inv." := 0;
+          "Plan Qty. Closing Inv." := 0;
+          "Plan Sales Inv. Change" := 0;
+          "Plan Cost Inv. Change" := 0;
+          "Plan Qty. Inv. Change" := 0;
+          "Plan Sales Avg. Inv." := 0;
+          "Plan Cost Avg. Inv." := 0;
+          "Plan Qty. Avg. Inv." := 0;
+        END;
+
+        BerechneSpannen(PlanView_RT);
+
+        //### - bei automatischem Rechnen (Top-Down) muß das automatische Aufschlagen negativer
+        //###   Endbestände auf das Limit unterbunden werden (wegen inkonsistenter Zahlen auf
+        //###   unteren Ebenen
+        //### - Fkt. max. 1 mal aufrufen wegen evtl. Endlosschleife)
+        IF (FieldNo_P < 10000) AND (FieldNo_P = CurrFieldNo_P) AND
+           PlanDoc_GT."Correct Inventory" THEN     // (08.06.07)
+          SetzeEndbeständeNull(PlanView_RT, PlanView_xRec_VP);
+
+      END;
+
+      PlanSpannegeplUmsatz(PlanView_RT);   //### "Plan Sp% Umsatz mit PÄ"
+      BerechneSonstigePreise(PlanView_RT);    // Preise: VK mit PÄ VK/EK Endbestand
+    END;
+
+    PROCEDURE StartCalculationControlDoc@1119402000(VAR PlanView_RT@1117300002 : Record 5138649;FieldNo_P@1117300000 : Integer;CurrFieldNo_P@1117300001 : Integer;PlanView_xRec_VP@1117300003 : Record 5138649);
+    VAR
+      PlanDoc_LT@1117300004 : Record 5138642;
+      EB_old@1117300005 : Decimal;
+      EB_new@1117300006 : Decimal;
+    BEGIN
+      //### separate Berechnung für Kontrollbeleg (Stand 26.06.09: nur EK-Werte)
+
+      WITH PlanView_RT DO BEGIN
+        CASE FieldNo_P OF
+
+        //##########
+        //### EK ###
+        //##########
+
+          //### Plan Umsatz EK:
+          2210 :
+            BEGIN
+
+            END;
+
+          //### Plan Anfangsbestand EK:
+          2230 :
+            BEGIN
+              IF (CurrFieldNo_P = FieldNo_P) AND
+                 (Date <> 0D) AND
+                 (NOT "First Month") THEN
+                ERROR('Anfangsbestand darf hier nicht eingegeben werden');
+              Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+            END;
+
+          //### Plan Endbestand EK:
+          2231 :
+            BEGIN
+              "Plan Cost Am. Purchase" := "Plan Cost Closing Inv." - "Plan Cost Init. Inv." + "Plan Cost of Sales";
+              Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+            END;
+
+          //### Plan Lageränderung EK:
+          2232 :
+            BEGIN
+
+            END;
+
+          //### Plan WE (Limit) EK:
+          2250 :
+            BEGIN
+
+            END;
+
+        END;
+
+
+        "Plan Cost Closing Inv." := "Plan Cost Init. Inv." - "Plan Cost of Sales" + "Plan Cost Am. Purchase";
+
+        //"Free Purchase Limit" := "Plan Cost Am. Purchase" - "Purch. Order Outst. Amt. Net.";    //### BEDAV ASH 141112: deaktiviert
+
+        //### - bei automatischem Rechnen (Top-Down) muß das automatische Aufschlagen negativer
+        //###   Endbestände auf das Limit unterbunden werden (wegen inkonsistenter Zahlen auf
+        //###   unteren Ebenen
+        //### - Fkt. max. 1 mal aufrufen wegen evtl. Endlosschleife)
+        IF (FieldNo_P < 10000) AND (FieldNo_P = CurrFieldNo_P) AND
+           PlanDoc_GT."Correct Inventory" THEN     // (08.06.07)
+          SetzeEndbeständeNull(PlanView_RT, PlanView_xRec_VP);
+
+      END;
+    END;
+
+    PROCEDURE BerechneVK@1117300001(VAR PlanView_RT@1117300001 : Record 5138649;CalcClosingInv_P@1117300000 : Boolean;FieldNo_P@1117300002 : Integer);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        PlanKorrekturVK(PlanView_RT);        //### Korrektur %
+
+        "Plan Sales Inv. Change" := "Plan Sales Am. Purchase" - "Plan Sales Amount" - "Plan Sales Discount" - "Plan Gross Sales Pr. Reduction";
+
+        IF CalcClosingInv_P THEN
+          "Plan Sales Closing Inv." := "Plan Sales Init. Inv." + "Plan Sales Inv. Change";
+
+        "Plan Sales Avg. Inv." := ("Plan Sales Init. Inv." + "Plan Sales Closing Inv.") / 2;   // 12.06.07
+
+        //### wenn ohne Bestände gerechnet wird, dann müssen errechnete Bestände aufs Limit gerechnet werden:
+        IF PlanDoc_GT."Correct Inventory" AND
+           (PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand) AND
+           (FieldNo_P < 100000) THEN BEGIN     //### 070918
+          "Plan Sales Am. Purchase" := "Plan Sales Am. Purchase" - "Plan Sales Closing Inv.";
+          "Plan Sales Inv. Change" := 0;
+          "Plan Sales Closing Inv." := 0;
+          "Plan Sales Avg. Inv." := 0;
+        END;
+
+        "Plan Sal. Am. incl. Discount" := "Plan Sales Amount" + "Plan Sales Discount";
+        IF ROUND("Plan Sal. Am. incl. Discount", 0.01) <> 0 THEN
+          "Plan Sales Discount %" := "Plan Sales Discount" * 100 / "Plan Sal. Am. incl. Discount"
+        ELSE
+          "Plan Sales Discount %" := 0;
+        PlanSpanneEndbestand(PlanView_RT);
+
+        IF ROUND("Plan Sales Amount", 0.01) <> 0 THEN
+          "Plan Gross Sales Pr. Red. %" := "Plan Gross Sales Pr. Reduction" * 100 / "Plan Sales Amount"
+        ELSE
+          "Plan Gross Sales Pr. Red. %" := 0;
+      END;
+    END;
+
+    PROCEDURE BerechneEK@1117300007(VAR PlanView_RT@1117300000 : Record 5138649;CalcClosingInv_P@1117300001 : Boolean);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        "Plan Cost Inv. Change" := "Plan Cost Am. Purchase" - "Plan Cost of Sales";
+
+        IF CalcClosingInv_P THEN
+          "Plan Cost Closing Inv." := "Plan Cost Init. Inv." + "Plan Cost Inv. Change";
+
+        "Plan Cost Avg. Inv." := ("Plan Cost Init. Inv." + "Plan Cost Closing Inv.") / 2;    // 12.06.07
+
+        PlanSpanneEndbestand(PlanView_RT);
+      END;
+    END;
+
+    PROCEDURE BerechneMengen@1117300044(VAR PlanView_RT@1117300001 : Record 5138649;CalcClosingInv_P@1117300000 : Boolean);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        "Plan Qty. Inv. Change" := "Plan Qty. Purchase" - "Plan Qty. Sale";
+
+        IF CalcClosingInv_P THEN
+          "Plan Qty. Closing Inv." := "Plan Qty. Init. Inv." + "Plan Qty. Inv. Change";
+
+        "Plan Qty. Avg. Inv." := ("Plan Qty. Init. Inv." + "Plan Qty. Closing Inv.") / 2;    // 12.06.07
+
+        IF ROUND("Plan Qty. Sale", 1) <> 0 THEN
+          "Plan Qty. Closing Inv. %" := "Plan Qty. Closing Inv." / "Plan Qty. Sale" * 100
+        ELSE
+          "Plan Qty. Closing Inv. %" := 0;
+        PlanKorrekturMenge(PlanView_RT);
+      END;
+    END;
+
+    PROCEDURE BerechneSpannen@1117300008(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      //PlanSpannegeplUmsatz(PlanView_RT);   //### "Plan Sp% Umsatz mit PÄ"
+      PlanSpanneerzUmsatz(PlanView_RT);    //### "Plan Sp% Umsatz"
+      PlanSpanneBestand(PlanView_RT);      //### Plan Sp% (Anfangsbestand, Endbestand)
+      PlanSpanneLimit(PlanView_RT);
+      PlanSpanneEndbestand(PlanView_RT);
+    END;
+
+    PROCEDURE BerechnePreise@1117300067(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        //### VK-Preise berechnen
+        IF ROUND("Plan Qty. Sale", 1) <> 0 THEN BEGIN
+          "Plan S.Price Sales" := "Plan Sales Amount" / "Plan Qty. Sale";
+          "Plan S.Price incl. Discount" := "Plan Sal. Am. incl. Discount" / "Plan Qty. Sale";
+        END
+        ELSE BEGIN
+          IF ROUND("Plan S.Price Sales", 0.01) = 0 THEN
+            "Plan S.Price Sales" := 0;
+          IF ROUND("Plan S.Price incl. Discount", 0.01) = 0 THEN
+            "Plan S.Price incl. Discount" := 0;
+        END;
+
+        IF ROUND("Plan Qty. Init. Inv.", 1) <> 0 THEN
+          "Plan S.Price Init. Inv." := "Plan Sales Init. Inv." / "Plan Qty. Init. Inv."
+        ELSE
+          IF ROUND("Plan S.Price Init. Inv.", 0.01) = 0 THEN
+            "Plan S.Price Init. Inv." := 0;
+
+        IF ROUND("Plan Qty. Purchase", 1) <> 0 THEN
+          "Plan S.Price Purchase" := "Plan Sales Am. Purchase" / "Plan Qty. Purchase"
+        ELSE
+          IF ROUND("Plan S.Price Purchase", 0.01) = 0 THEN
+            "Plan S.Price Purchase" := 0;
+
+        IF ROUND("Plan Qty. Closing Inv.", 1) <> 0 THEN
+          "Plan S.Price Closing Inv." := "Plan Sales Closing Inv." / "Plan Qty. Closing Inv."
+        ELSE
+          IF ROUND("Plan S.Price Closing Inv.", 0.01) = 0 THEN
+            "Plan S.Price Closing Inv." := 0;
+
+
+        //### EK-Preise berechnen
+        IF ROUND("Plan Qty. Sale", 1) <> 0 THEN
+          "Plan P.Price Sales" := "Plan Cost of Sales" / "Plan Qty. Sale"
+        ELSE
+          IF ROUND("Plan P.Price Sales", 0.01) = 0 THEN
+            "Plan P.Price Sales" := 0;
+
+        IF ROUND("Plan Qty. Init. Inv.", 1) <> 0 THEN
+          "Plan P.Price Init. Inv." := "Plan Cost Init. Inv." / "Plan Qty. Init. Inv."
+        ELSE
+          IF ROUND("Plan P.Price Init. Inv.", 0.01) = 0 THEN
+            "Plan P.Price Init. Inv." := 0;
+
+        IF ROUND("Plan Qty. Purchase", 1) <> 0 THEN
+          "Plan P.Price Purchase" := "Plan Cost Am. Purchase" / "Plan Qty. Purchase"
+        ELSE
+          IF ROUND("Plan P.Price Purchase", 0.01) = 0 THEN
+            "Plan P.Price Purchase" := 0;
+
+
+        IF ROUND("Plan Qty. Closing Inv.", 1) <> 0 THEN
+          "Plan P.Price Closing Inv." := "Plan Cost Closing Inv." / "Plan Qty. Closing Inv."
+        ELSE
+          IF ROUND("Plan P.Price Closing Inv.", 0.01) = 0 THEN
+            "Plan P.Price Closing Inv." := 0;
+      END;
+    END;
+
+    PROCEDURE "Berechne_PÄ_int"@1117300014(VAR PlanView_RT@1117300000 : Record 5138649;FieldNo_P@1117300001 : Integer);
+    BEGIN
+      //### 3er Block PÄ...
+      WITH PlanView_RT DO BEGIN
+        CASE FieldNo_P OF
+          2010 :  //--- Umsatz
+            CASE DepMatrix_GT."CiP Sales Value" OF
+              DepMatrix_GT."CiP Sales Value"::"Sales Value incl. CiP" :
+                "Plan Sal. Am. incl. Discount" := "Plan Sales Amount" + "Plan Sales Discount";
+              DepMatrix_GT."CiP Sales Value"::"Change in Prices" : BEGIN
+                IF "Plan Sal. Am. incl. Discount" = 0 THEN
+                  "Plan Sal. Am. incl. Discount" := "Plan Sales Amount";
+                PlanPÄVKausWert(PlanView_RT);
+                "PlanPÄ%"(PlanView_RT);
+              END;
+            END;
+          2012 :  //--- Umsatz incl. PÄ
+            CASE DepMatrix_GT."CiP Sales Value incl. CiP" OF
+              DepMatrix_GT."CiP Sales Value incl. CiP"::"Change in Prices" :    // Preisänderung
+                BEGIN
+                  "Plan Sales Discount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Amount";
+                  "PlanPÄ%"(PlanView_RT);
+                END;
+              DepMatrix_GT."CiP Sales Value incl. CiP"::"Sales Value" :     // "Plan VK Umsatz"
+                BEGIN
+                  "Plan Sales Amount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Discount";
+                END;
+            END;
+          2020 :  //--- PÄ
+            CASE DepMatrix_GT."CiP Change in Prices" OF
+              DepMatrix_GT."CiP Change in Prices"::"Sales Value" : BEGIN
+                "Plan Sales Amount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Discount";
+              END;
+              DepMatrix_GT."CiP Change in Prices"::"Sales Value incl. CiP" : BEGIN
+                "Plan Sal. Am. incl. Discount" := "Plan Sales Amount" + "Plan Sales Discount";
+              END;
+            END;
+          2021 :  //--- PÄ %
+            CASE DepMatrix_GT."CiP Change in Prices" OF
+              DepMatrix_GT."CiP Change in Prices"::"Sales Value" : BEGIN
+                "Plan Sales Amount" := "Plan Sal. Am. incl. Discount" - ("Plan Sales Discount %" * "Plan Sal. Am. incl. Discount" / 100);
+              END;
+              DepMatrix_GT."CiP Change in Prices"::"Sales Value incl. CiP" : BEGIN
+                "Plan Sal. Am. incl. Discount" := (100 * "Plan Sales Amount") / (100 - "Plan Sales Discount %");
+              END;
+            END;
+        END; // case
+      END;
+    END;
+
+    PROCEDURE Berechne_VK_int@1117300006(VAR PlanView_RT@1117300001 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        //### VK-Umsatz => EK vs. Spanne, Menge vs. Preis (bei Preis od. Spanne ändert sich nichts)
+        //### jetzt je nach Abhängigkeit den EK-Block oder die Spannen berechnen
+        CASE DepMatrix_GT."Sales Value (Margin)" OF
+          DepMatrix_GT."Sales Value (Margin)"::"Cost Value" : BEGIN        //### EK berechnen
+
+            IF ("Plan Calc. Sales %" + 100) <> 0 THEN
+              //### BEDAV LINK 120326:
+              //"Plan EK Umsatz" := 100 * "Plan VK Umsatz" / ("Plan Sp% Umsatz" + 100)
+              BerechneEKausVKundSP("Plan Cost of Sales", "Plan Sales Amount", "Plan Calc. Sales %")
+            ELSE
+              "Plan Cost of Sales" := 0;
+            IF ("Plan Calc. Init. Inv. %" + 100) <> 0 THEN
+              //### BEDAV LINK 120326:
+              //"Plan EK Anfangsbestand" := 100 * "Plan VK Anfangsbestand" / ("Plan Sp% Anfangsbestand" + 100)
+              BerechneEKausVKundSP("Plan Cost Init. Inv.", "Plan Sales Init. Inv.", "Plan Calc. Init. Inv. %")
+            ELSE
+              "Plan Cost Init. Inv." := 0;
+            IF ("Plan Calc. Purchase %" + 100) <> 0 THEN
+              //### BEDAV LINK 120326:
+              //"Plan EK WE (Limit)" := 100 * "Plan VK WE (Limit)" / ("Plan Sp% WE (Limit)" + 100)
+              BerechneEKausVKundSP("Plan Cost Am. Purchase", "Plan Sales Am. Purchase", "Plan Calc. Purchase %")
+            ELSE
+              "Plan Cost Am. Purchase" := 0;
+          END;
+          DepMatrix_GT."Sales Value (Margin)"::Margin :
+            BerechneSpannen(PlanView_RT);              //### Spannen berechnen
+        END;
+        //### jetzt je nach Abhängigkeit Preise oder Mengen berechnen
+        CASE DepMatrix_GT."Sales Value" OF
+          DepMatrix_GT."Sales Value"::Quantity : BEGIN
+
+            IF "Plan S.Price Sales" <> 0 THEN
+              "Plan Qty. Sale" := "Plan Sales Amount" / "Plan S.Price Sales"
+            ELSE
+              "Plan Qty. Sale" := 0;
+            IF "Plan S.Price Init. Inv." <> 0 THEN
+              "Plan Qty. Init. Inv." := "Plan Sales Init. Inv." / "Plan S.Price Init. Inv."
+            ELSE
+              "Plan Qty. Init. Inv." := 0;
+            IF "Plan S.Price Purchase" <> 0 THEN
+              "Plan Qty. Purchase" := "Plan Sales Am. Purchase" / "Plan S.Price Purchase"
+            ELSE
+              "Plan Qty. Purchase" := 0;
+          END;
+
+          DepMatrix_GT."Sales Value"::"Sales Price" :
+            BerechnePreise(PlanView_RT);
+        END;
+      END;
+    END;
+
+    PROCEDURE Berechne_EK_int@1117300068(VAR PlanView_RT@1117300001 : Record 5138649;PlanView_xRec_VP@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        CASE DepMatrix_GT."Cost Value (Margin)" OF
+          DepMatrix_GT."Cost Value (Margin)"::"Sales Value" : BEGIN    //### VK berechnen
+
+            //### BEDAV LINK 120326...
+            //"Plan VK Umsatz" := ("Plan Sp% Umsatz" + 100) * "Plan EK Umsatz" / 100;
+            BerechneVKausEKundSP("Plan Sales Amount", "Plan Cost of Sales", "Plan Calc. Sales %");
+
+            //"Plan VK Anfangsbestand" := ("Plan Sp% Anfangsbestand" + 100) * "Plan EK Anfangsbestand" / 100;
+            BerechneVKausEKundSP("Plan Sales Init. Inv.", "Plan Cost Init. Inv.", "Plan Calc. Init. Inv. %");
+
+            //"Plan VK WE (Limit)" := ("Plan Sp% WE (Limit)" + 100) * "Plan EK WE (Limit)" / 100;
+            BerechneVKausEKundSP("Plan Sales Am. Purchase", "Plan Cost Am. Purchase", "Plan Calc. Purchase %");
+            //### ...BEDAV LINK 120326
+          END;
+          DepMatrix_GT."Cost Value (Margin)"::Margin :
+            BEGIN
+              BerechneSpannen(PlanView_RT);           //### Spannen berechnen
+            END;
+        END;
+
+        CASE DepMatrix_GT."Cost Value" OF
+          DepMatrix_GT."Cost Value"::Quantity : BEGIN                  //### Mengen
+
+            IF "Plan P.Price Sales" <> 0 THEN
+              "Plan Qty. Sale" := "Plan Cost of Sales" / "Plan P.Price Sales"
+            ELSE
+              "Plan Qty. Sale" := 0;
+            IF "Plan P.Price Init. Inv." <> 0 THEN
+              "Plan Qty. Init. Inv." := "Plan Cost Init. Inv." / "Plan P.Price Init. Inv."
+            ELSE
+              "Plan Qty. Init. Inv." := 0;
+            IF "Plan P.Price Purchase" <> 0 THEN
+              "Plan Qty. Purchase" := "Plan Cost Am. Purchase" / "Plan P.Price Purchase"
+            ELSE
+              "Plan Qty. Purchase" := 0;
+          END;
+
+          DepMatrix_GT."Cost Value"::"Unit Price" :
+            BerechnePreise(PlanView_RT);          //### Preise berechnen
+        END;
+      END;
+    END;
+
+    PROCEDURE Berechne_Mengen_int@1117300069(VAR PlanView_RT@1117300000 : Record 5138649;PlanView_xRec_VP@1117300001 : Record 5138649;FieldNo_P@1117300002 : Integer);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        CASE DepMatrix_GT.Quantity OF
+          DepMatrix_GT.Quantity::Values : BEGIN      //### EK/VK berechnen
+
+            //### Prüfung: wenn Preise fix und 0, dann darf EK/VK nicht überschrieben werden!
+            //### EK:
+            IF ("Plan P.Price Sales" = 0) AND ("Plan Cost of Sales" <> 0) THEN BEGIN
+              MESSAGE(Text012, '(EK-Umsatz)');
+              RecReset(PlanView_RT, PlanView_xRec_VP);
+              EXIT;
+            END;
+            IF ("Plan P.Price Init. Inv." = 0) AND ("Plan Cost Init. Inv." <> 0) THEN BEGIN
+              MESSAGE(Text012, '(EK-Anfangsbestand)');
+              RecReset(PlanView_RT, PlanView_xRec_VP);
+              EXIT;
+            END;
+            IF ("Plan P.Price Purchase" = 0) AND ("Plan Cost Am. Purchase" <> 0) THEN BEGIN
+              MESSAGE(Text012, '(EK-Limit)');
+              RecReset(PlanView_RT, PlanView_xRec_VP);
+              EXIT;
+            END;
+            //### VK:
+            IF ("Plan S.Price Sales" = 0) AND ("Plan Sales Amount" <> 0) THEN BEGIN
+              MESSAGE(Text012, '(VK-Umsatz)');
+              RecReset(PlanView_RT, PlanView_xRec_VP);
+              EXIT;
+            END;
+            IF ("Plan S.Price Init. Inv." = 0) AND ("Plan Sales Init. Inv." <> 0) THEN BEGIN
+              MESSAGE(Text012, '(VK-Anfangsbestand)');
+              RecReset(PlanView_RT, PlanView_xRec_VP);
+              EXIT;
+            END;
+            IF ("Plan S.Price Purchase" = 0) AND ("Plan Sales Am. Purchase" <> 0) THEN BEGIN
+              MESSAGE(Text012, '(VK-Limit)');
+              RecReset(PlanView_RT, PlanView_xRec_VP);
+              EXIT;
+            END;
+
+            "Plan Cost of Sales" := "Plan Qty. Sale" * "Plan P.Price Sales";
+            "Plan Cost Init. Inv." := "Plan Qty. Init. Inv." * "Plan P.Price Init. Inv.";
+            "Plan Cost Am. Purchase" := "Plan Qty. Purchase" * "Plan P.Price Purchase";
+            "Plan Sales Amount" := "Plan Qty. Sale" * "Plan S.Price Sales";
+            "Plan Sales Init. Inv." := "Plan Qty. Init. Inv." * "Plan S.Price Init. Inv.";
+            "Plan Sales Am. Purchase" := "Plan Qty. Purchase" * "Plan S.Price Purchase";
+          END;
+
+          DepMatrix_GT.Quantity::Prices :
+            BEGIN
+              //### Prüfung: wenn Werte fix und 0, dann dürfen Preise (EK/VK) nicht überschrieben werden!
+              //### VK:
+              IF ("Plan Sales Amount" = 0) AND ("Plan S.Price Sales" <> 0) AND (FieldNo_P = 2110) THEN BEGIN
+                MESSAGE(Text008, '(VK-Umsatz)');
+                RecReset(PlanView_RT, PlanView_xRec_VP);
+                EXIT;
+              END;
+              IF ("Plan Sales Init. Inv." = 0) AND ("Plan S.Price Init. Inv." <> 0) AND (FieldNo_P = 2130) THEN BEGIN
+                MESSAGE(Text008, '(VK-Anfangsbestand)');
+                RecReset(PlanView_RT, PlanView_xRec_VP);
+                EXIT;
+              END;
+              IF ("Plan Sales Am. Purchase" = 0) AND ("Plan S.Price Purchase" <> 0) AND (FieldNo_P = 2150) THEN BEGIN
+                MESSAGE(Text008, '(VK-Limit)');
+                RecReset(PlanView_RT, PlanView_xRec_VP);
+                EXIT;
+              END;
+
+              //### EK:
+              IF ("Plan Cost of Sales" = 0) AND ("Plan P.Price Sales" <> 0) AND (FieldNo_P = 2110) THEN BEGIN
+                MESSAGE(Text008, '(EK-Umsatz)');
+                RecReset(PlanView_RT, PlanView_xRec_VP);
+                EXIT;
+              END;
+              IF ("Plan Cost Init. Inv." = 0) AND ("Plan P.Price Init. Inv." <> 0) AND (FieldNo_P = 2130) THEN BEGIN
+                MESSAGE(Text008, '(EK-Anfangsbestand)');
+                RecReset(PlanView_RT, PlanView_xRec_VP);
+                EXIT;
+              END;
+              IF ("Plan Cost Am. Purchase" = 0) AND ("Plan P.Price Purchase" <> 0) AND (FieldNo_P = 2150) THEN BEGIN
+                MESSAGE(Text008, '(EK-Limit)');
+                RecReset(PlanView_RT, PlanView_xRec_VP);
+                EXIT;
+              END;
+
+              BerechnePreise(PlanView_RT);         //### Preise berechnen
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE "SetzeEndbeständeNull"@1117300064(VAR PlanView_RT@1117300000 : Record 5138649;PlanView_xRec_VP@1117300001 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF "Plan Qty. Closing Inv." < 0 THEN BEGIN         //### Menge
+          "Plan Qty. Purchase" := "Plan Qty. Purchase" - "Plan Qty. Closing Inv.";
+          StartCalculation(PlanView_RT, 2150, 0, PlanView_xRec_VP);      // sim. Eingabe von Menge Limit
+        END;
+        IF "Plan Cost Closing Inv." < 0 THEN BEGIN           //### EK
+          "Plan Cost Am. Purchase" := "Plan Cost Am. Purchase" - "Plan Cost Closing Inv.";
+          StartCalculation(PlanView_RT, 2250, 0, PlanView_xRec_VP);      // sim. Eingabe von EK Limit
+        END;
+        IF "Plan Sales Closing Inv." < 0 THEN BEGIN
+          "Plan Sales Am. Purchase" := "Plan Sales Am. Purchase" - "Plan Sales Closing Inv.";
+          StartCalculation(PlanView_RT, 2050, 0, PlanView_xRec_VP);      // sim. Eingabe von VK Limit
+        END;
+
+        //### nochmal Preise berechnen:
+        BerechnePreise(PlanView_RT);
+      END;
+    END;
+
+    PROCEDURE "-----------------------"@1117300002();
+    BEGIN
+    END;
+
+    PROCEDURE VKBerechneAusUmsatz@1117300040(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        //### Limit nur rechnen, wenn Option 'Korrigiere Bestände' aktiv ist:
+        IF PlanDoc_GT."Correct Inventory" THEN BEGIN
+
+          //###  WE oder Bestand neu berechnen?
+          CASE PlanDoc_GT."Fixed Value" OF
+            PlanDoc_GT."Fixed Value"::WE :   ;              // WE fest, AB berechnen (-> EB berechnen)
+              // ... Standard
+            PlanDoc_GT."Fixed Value"::Bestand :          // Bestand fest, WE berechnen
+              "Plan Sales Am. Purchase" := "Plan Sales Closing Inv." - "Plan Sales Init. Inv." + "Plan Sales Amount" +
+                                      "Plan Gross Sales Pr. Reduction" + "Plan Sales Discount";
+
+            PlanDoc_GT."Fixed Value"::Umsatz :          // Umsatz fest, WE berechnen
+              "Plan Sales Am. Purchase" := "Plan Sales Closing Inv." - "Plan Sales Init. Inv." + "Plan Sales Amount" +
+                                      "Plan Gross Sales Pr. Reduction" + "Plan Sales Discount";
+          END;
+
+        END;
+      END;
+    END;
+
+    PROCEDURE VKBerechneAusWE@1117300041(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        //### Bestand oder Umsatz neu berechnen:
+        CASE PlanDoc_GT."Fixed Value" OF
+          PlanDoc_GT."Fixed Value"::Umsatz :
+            "Plan Sales Closing Inv." := "Plan Sales Init. Inv." - "Plan Sales Amount" + "Plan Sales Am. Purchase" -
+                                    "Plan Sales Discount" - "Plan Gross Sales Pr. Reduction";
+          PlanDoc_GT."Fixed Value"::Bestand :
+            "Plan Sales Amount" := "Plan Sales Am. Purchase" - "Plan Sales Closing Inv." + "Plan Sales Init. Inv." -
+                                "Plan Sales Discount" - "Plan Gross Sales Pr. Reduction";
+
+          PlanDoc_GT."Fixed Value"::WE :          // WE fest, WE berechnen
+            "Plan Sales Amount" := "Plan Sales Am. Purchase" - "Plan Sales Closing Inv." + "Plan Sales Init. Inv." -
+                                "Plan Sales Discount" - "Plan Gross Sales Pr. Reduction";
+        END;
+      END;
+    END;
+
+    PROCEDURE EKBerechneAusWE@1117300047(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        //### Bestand oder Umsatz neu berechnen:
+        CASE PlanDoc_GT."Fixed Value" OF
+          PlanDoc_GT."Fixed Value"::Umsatz :
+            "Plan Cost Closing Inv." := "Plan Cost Init. Inv." - "Plan Cost of Sales" + "Plan Cost Am. Purchase";
+          PlanDoc_GT."Fixed Value"::Bestand :
+            "Plan Cost of Sales" := "Plan Cost Am. Purchase" - "Plan Cost Closing Inv." + "Plan Cost Init. Inv.";
+
+          PlanDoc_GT."Fixed Value"::WE :
+            "Plan Cost of Sales" := "Plan Cost Am. Purchase" - "Plan Cost Closing Inv." + "Plan Cost Init. Inv.";
+        END;
+      END;
+    END;
+
+    PROCEDURE MengeBerechneAusWE@1117300052(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        //### Bestand oder Umsatz neu berechnen:
+        CASE PlanDoc_GT."Fixed Value" OF
+          PlanDoc_GT."Fixed Value"::Umsatz :
+            "Plan Qty. Closing Inv." := "Plan Qty. Init. Inv." - "Plan Qty. Sale" + "Plan Qty. Purchase";
+          PlanDoc_GT."Fixed Value"::Bestand :
+            "Plan Qty. Sale" := "Plan Qty. Purchase" - "Plan Qty. Closing Inv." + "Plan Qty. Init. Inv.";
+
+          PlanDoc_GT."Fixed Value"::WE :
+            "Plan Qty. Sale" := "Plan Qty. Purchase" - "Plan Qty. Closing Inv." + "Plan Qty. Init. Inv.";
+        END;
+      END;
+    END;
+
+    PROCEDURE "---------------------------"@1117300038();
+    BEGIN
+    END;
+
+    PROCEDURE PlanKorrekturVK@1117300024(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        //IF Belegart = Belegart::Planung THEN BEGIN
+          IF ROUND("Ref. Sales Amount", 0.01) <> 0 THEN
+            "Plan Sal. Am. Difference %" := ("Plan Sales Amount" - "Ref. Sales Amount") / "Ref. Sales Amount" * 100
+          ELSE
+             "Plan Sal. Am. Difference %" := 0;
+      END;
+    END;
+
+    PROCEDURE PlanKorrekturMenge@1117300022(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF PlanDoc_GT."Document Type" = PlanDoc_GT."Document Type"::"Planning Document" THEN BEGIN
+          IF ROUND("Ref. Qty. Sale", 0.01) <> 0 THEN
+            "Plan Qty. Sale Diff. %" := ("Plan Qty. Sale" - "Ref. Qty. Sale") / "Ref. Qty. Sale" * 100
+          ELSE
+            "Plan Qty. Sale Diff. %" := 0;
+        END ELSE BEGIN
+          IF ROUND("Plan Qty. Sale", 0.01) <> 0 THEN
+            "Plan Qty. Sale Diff. %" := ("Ref. Qty. Sale" - "Plan Qty. Sale") / "Plan Qty. Sale" * 100
+          ELSE
+            "Plan Qty. Sale Diff. %" := 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE "PlanPÄVKausWert"@1117300037(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO
+        "Plan Sales Discount" := "Plan Sal. Am. incl. Discount" - "Plan Sales Amount";
+    END;
+
+    PROCEDURE "PlanPÄ%"@1117300039(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF ROUND("Plan Sal. Am. incl. Discount", 0.01) <> 0 THEN
+          "Plan Sales Discount %" := "Plan Sales Discount" / "Plan Sal. Am. incl. Discount" * 100
+        ELSE
+          "Plan Sales Discount %" := 0;
+      END;
+    END;
+
+    PROCEDURE PlanSpanneerzUmsatz@1117300035(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF ROUND("Plan Cost of Sales", 0.01) <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Plan Sp% Umsatz" := ("Plan VK Umsatz" - "Plan EK Umsatz") / "Plan EK Umsatz" * 100
+          BerechneSPausVKundEK("Plan Calc. Sales %", "Plan Sales Amount", "Plan Cost of Sales")
+        ELSE
+          IF ROUND("Plan Sales Amount", 0.01) <> 0 THEN
+            "Plan Calc. Sales %" := 0;
+      END;
+    END;
+
+    PROCEDURE PlanSpannegeplUmsatz@1117300013(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF ROUND("Plan Cost of Sales", 0.01) <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Plan Sp% Umsatz mit PÄ" := ("Plan VK Umsatz mit PÄ" - "Plan EK Umsatz") / "Plan EK Umsatz" * 100
+          BerechneSPausVKundEK("Plan Calc. Sales incl. Disc. %", "Plan Sal. Am. incl. Discount", "Plan Cost of Sales")
+        ELSE
+          IF ROUND("Plan Sal. Am. incl. Discount", 0.01) <> 0 THEN
+            "Plan Calc. Sales incl. Disc. %" := 0;
+      END;
+    END;
+
+    PROCEDURE PlanSpanneLimit@1117300019(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF ROUND("Plan Cost Am. Purchase", 0.01) <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Plan Sp% WE (Limit)" := ("Plan VK WE (Limit)" - "Plan EK WE (Limit)") / "Plan EK WE (Limit)" * 100
+          BerechneSPausVKundEK("Plan Calc. Purchase %", "Plan Sales Am. Purchase", "Plan Cost Am. Purchase")
+        ELSE
+          IF ROUND("Plan Sales Am. Purchase", 0.01) <> 0 THEN
+            "Plan Calc. Purchase %" := 0;
+      END;
+    END;
+
+    PROCEDURE PlanSpanneBestand@1117300020(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF ROUND("Plan Cost Closing Inv.", 0.01) <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Plan Sp% Endbestand" := ("Plan VK Endbestand" - "Plan EK Endbestand") / "Plan EK Endbestand" * 100
+          BerechneSPausVKundEK("Plan Calc. Closing Inv. %", "Plan Sales Closing Inv.", "Plan Cost Closing Inv.")
+        ELSE
+          IF ROUND("Plan Sales Closing Inv.", 0.01) <> 0 THEN
+            "Plan Calc. Closing Inv. %" := 0;
+
+        IF ROUND("Plan Cost Init. Inv.", 0.01) <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Plan Sp% Anfangsbestand" := ("Plan VK Anfangsbestand" - "Plan EK Anfangsbestand") / "Plan EK Anfangsbestand" * 100
+          BerechneSPausVKundEK("Plan Calc. Init. Inv. %", "Plan Sales Init. Inv.", "Plan Cost Init. Inv.")
+        ELSE
+          IF ROUND("Plan Sales Init. Inv.", 0.01) <> 0 THEN
+            "Plan Calc. Init. Inv. %" := 0;
+      END;
+    END;
+
+    PROCEDURE PlanSpanneEndbestand@1117300094(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF ROUND("Plan Cost Closing Inv.", 0.01) <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Plan Sp% Endbestand" := ("Plan VK Endbestand" - "Plan EK Endbestand") / "Plan EK Endbestand" * 100
+          BerechneSPausVKundEK("Plan Calc. Closing Inv. %", "Plan Sales Closing Inv.", "Plan Cost Closing Inv.")
+        ELSE
+          //IF ROUND("Plan VK Endbestand", 0.01) <> 0 THEN
+            "Plan Calc. Closing Inv. %" := 0;
+      END;
+    END;
+
+    PROCEDURE BerechneLUG@1117300025(VAR PlanView_RT@1117300000 : Record 5138649);
+    VAR
+      PlanDoc_LT@1117300002 : Record 5138642;
+      DateUnitsPerYear@1117300003 : Integer;
+      NoOfDateRecords@1117300001 : Integer;
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+      //### LUG nur nach EK
+        IF ROUND("Plan Cost Avg. Inv.", 0.01) <> 0 THEN
+          "Plan Inv. Turnover" := "Plan Cost of Sales" / "Plan Cost Avg. Inv."
+        ELSE
+          "Plan Inv. Turnover" := 0;
+
+        IF "Plan Inv. Turnover" < 0 THEN
+          "Plan Inv. Turnover" := 0;
+      END;
+    END;
+
+    PROCEDURE VJBerechneAlles@1117300045(VAR PlanView_RT@1117300000 : Record 5138649);
+    VAR
+      PlanDoc_LT@1117300001 : Record 5138642;
+      DateUnitsPerYear@1117300002 : Integer;
+      NoOfDateRecords@1117300003 : Integer;
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        PlanKorrekturVK(PlanView_RT);
+        PlanKorrekturMenge(PlanView_RT);
+
+        //### 071123
+        //### 090615
+      {
+        "Vgl. EK Endbestand" := "Vgl. EK Anfangsbestand" + "Vgl. EK WE (Limit)" - "Vgl. EK Umsatz";
+        "Vgl. VK Endbestand" := "Vgl. VK Anfangsbestand"
+                                + "Vgl. VK WE (Limit)"
+                                - "Vgl. VK Umsatz"
+                                - "Vgl. VK BPA"
+                                - "Vgl. VK Umsatz PÄ";
+
+        "Vgl. Menge Endbestand" := "Vgl. Menge Anfangsbestand" + "Vgl. Menge WE (Limit)" - "Vgl. Menge Umsatz";
+      }
+
+
+        //### 071123
+        "Ref. Cost Inv. Change" := "Ref. Cost Closing Inv." - "Ref. Cost Init. Inv.";
+        "Ref. Sales Inv. Change" := "Ref. Sales Closing Inv." - "Ref. Sales Init. Inv.";
+        "Ref. Qty. Inv. Change" := "Ref. Qty. Closing Inv." - "Ref. Qty. Init. Inv.";
+
+        IF "Ref. Qty. Sale" <> 0 THEN
+          "Ref. Qty. Closing Inv. %" := "Ref. Qty. Closing Inv." / "Ref. Qty. Sale" * 100
+        ELSE
+          "Ref. Qty. Closing Inv. %" := 0;
+
+
+      //#### ALT ####
+        "Ref. Cost Avg. Inv." := ("Ref. Cost Init. Inv." + "Ref. Cost Closing Inv.") / 2;
+        "Ref. Sales Avg. Inv." := ("Ref. Sales Init. Inv." + "Ref. Sales Closing Inv.") / 2;
+        "Ref. Qty. Avg. Inv." := ("Ref. Qty. Init. Inv." + "Ref. Qty. Closing Inv.") / 2;
+
+        IF "Ref. Qty. Sale" <> 0 THEN
+          "Ref. S.Price Sales" := "Ref. Sales Amount" / "Ref. Qty. Sale"
+        ELSE
+          "Ref. S.Price Sales" := 0;
+
+        IF "Ref. Qty. Sale" <> 0 THEN
+          "Ref. S.Price incl. Discount" := ("Ref. Sales Amount"  + "Ref. Sales Discount") / "Ref. Qty. Sale"
+        ELSE
+          "Ref. S.Price incl. Discount" := 0;
+
+        IF "Ref. Qty. Sale" <> 0 THEN
+          "Ref. P.Price Sales" := "Ref. Cost of Sales" / "Ref. Qty. Sale"
+        ELSE
+          "Ref. P.Price Sales" := 0;
+
+        IF "Ref. Qty. Purchase" <> 0 THEN
+          "Ref. P.Price Purchase" := "Ref. Cost Am. Purchase" / "Ref. Qty. Purchase"
+        ELSE
+          "Ref. P.Price Purchase" := 0;
+
+        IF "Ref. Qty. Purchase" <> 0 THEN
+          "Ref. S.Price Purchase" := "Ref. Sales Am. Purchase" / "Ref. Qty. Purchase"
+        ELSE
+          "Ref. S.Price Purchase" := 0;
+
+        IF "Ref. Qty. Closing Inv." <> 0 THEN
+          "Ref. P.Price Closing Inv." := "Ref. Cost Closing Inv." / "Ref. Qty. Closing Inv."
+        ELSE
+          "Ref. P.Price Closing Inv." := 0;
+
+        IF "Ref. Qty. Closing Inv." <> 0 THEN
+          "Ref. S.Price Closing Inv." := "Ref. Sales Closing Inv." / "Ref. Qty. Closing Inv."
+        ELSE
+          "Ref. S.Price Closing Inv." := 0;
+
+        IF "Ref. Qty. Init. Inv." <> 0 THEN
+          "Ref. P.Price Init. Inv." := "Ref. Cost Init. Inv." / "Ref. Qty. Init. Inv."
+        ELSE
+          "Ref. P.Price Init. Inv." := 0;
+
+        IF "Ref. Qty. Init. Inv." <> 0 THEN
+          "Ref. S.Price Init. Inv." := "Ref. Sales Init. Inv." / "Ref. Qty. Init. Inv."
+        ELSE
+          "Ref. S.Price Init. Inv." := 0;
+
+        IF "Ref. Sales Amount" <> 0 THEN
+          "Ref. Sales Discount %" := "Ref. Sales Discount" / "Ref. Sales Amount" * 100
+        ELSE
+          "Ref. Sales Discount %" := 0;
+
+        IF "Ref. Cost of Sales" <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Vgl. Sp% Umsatz" := ("Vgl. VK Umsatz" - "Vgl. EK Umsatz") / "Vgl. EK Umsatz" * 100
+          BerechneSPausVKundEK("Ref. Calc. Sales %", "Ref. Sales Amount", "Ref. Cost of Sales")
+        ELSE
+          "Ref. Calc. Sales %" := 0;
+
+        IF "Ref. Cost of Sales" <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Vgl. Sp% Umsatz mit PÄ" := ("Vgl. VK Umsatz" + "Vgl. VK Umsatz PÄ" - "Vgl. EK Umsatz") / "Vgl. EK Umsatz" * 100
+          BerechneSPausVKundEK("Ref. Calc. Sales incl. Disc. %", "Ref. Sales Amount" + "Ref. Sales Discount", "Ref. Cost of Sales")
+        ELSE
+          "Ref. Calc. Sales incl. Disc. %" := 0;
+
+        IF "Ref. Cost Am. Purchase" <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Vgl. Sp% WE (Limit)" := ("Vgl. VK WE (Limit)" - "Vgl. EK WE (Limit)") / "Vgl. EK WE (Limit)" * 100
+          BerechneSPausVKundEK("Ref. Calc. Purchase %", "Ref. Sales Am. Purchase", "Ref. Cost Am. Purchase")
+        ELSE
+          "Ref. Calc. Purchase %" := 0;
+
+        IF "Ref. Cost Closing Inv." <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Vgl. Sp% Endbestand" := ("Vgl. VK Endbestand" - "Vgl. EK Endbestand") / "Vgl. EK Endbestand" * 100
+          BerechneSPausVKundEK("Ref. Calc. Closing Inv. %", "Ref. Sales Closing Inv.", "Ref. Cost Closing Inv.")
+        ELSE
+          "Ref. Calc. Closing Inv. %" := 0;
+
+        IF "Ref. Cost Init. Inv." <> 0 THEN
+          //### BEDAV LINK 120326:
+          //"Vgl. Sp% Anfangsbestand" := ("Vgl. VK Anfangsbestand" - "Vgl. EK Anfangsbestand") / "Vgl. EK Anfangsbestand" * 100
+          BerechneSPausVKundEK("Ref. Calc. Init. Inv. %", "Ref. Sales Init. Inv.", "Ref. Cost Init. Inv.")
+        ELSE
+          "Ref. Calc. Init. Inv. %" := 0;
+
+      //### NEU (26.01.07)
+        IF "Ref. Sales Amount" <> 0 THEN
+          "Ref. Gross Sales Pr. Red. %" := "Ref. Gross Sales Pr. Reduction" *100 / "Ref. Sales Amount"
+        ELSE
+          "Ref. Gross Sales Pr. Red. %" := 0;
+
+      //### LUG nur nach EK
+        IF ROUND("Ref. Cost Avg. Inv.", 0.01) <> 0 THEN
+          "Ref. Inv. Turnover" := "Ref. Cost of Sales" / "Ref. Cost Avg. Inv."
+        ELSE
+          "Ref. Inv. Turnover" := 0;
+        IF "Ref. Inv. Turnover" < 0 THEN
+          "Ref. Inv. Turnover" := 0;
+      END;
+    END;
+
+    PROCEDURE BerechneSonstigePreise@1117300088(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF ROUND("Plan Qty. Sale", 1) <> 0 THEN
+          "Plan S.Price incl. Discount" := "Plan Sal. Am. incl. Discount" / "Plan Qty. Sale"
+        ELSE
+          "Plan S.Price incl. Discount" := 0;
+        IF ROUND("Plan Qty. Closing Inv.", 1) <> 0 THEN BEGIN
+          "Plan S.Price Closing Inv." := "Plan Sales Closing Inv." / "Plan Qty. Closing Inv.";
+          "Plan P.Price Closing Inv." := "Plan Cost Closing Inv." / "Plan Qty. Closing Inv.";
+        END ELSE BEGIN
+          "Plan S.Price Closing Inv." := 0;
+          "Plan P.Price Closing Inv." := 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE "--------------------------"@1117300010();
+    BEGIN
+    END;
+
+    PROCEDURE RecReset@1117300009(VAR RecView_RT@1117300000 : Record 5138649;xRecView_PT@1117300001 : Record 5138649);
+    BEGIN
+      RecView_RT := xRecView_PT;
+      RecView_RT.MODIFY;
+      EXIT;
+    END;
+
+    PROCEDURE Berechne_WE_Kalk@1117300032(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_RT DO BEGIN
+        IF (ROUND("Plan Cost Am. Purchase", 0.01) <> 0) AND
+           (ROUND("Plan Sales Am. Purchase", 0.01) <> 0) THEN
+          //### BEDAV LINK 120326:
+          //"Plan Sp% WE (Limit)" := ("Plan VK WE (Limit)" - "Plan EK WE (Limit)") / "Plan EK WE (Limit)" * 100;
+          BerechneSPausVKundEK("Plan Calc. Purchase %", "Plan Sales Am. Purchase", "Plan Cost Am. Purchase");
+      END;
+    END;
+
+    PROCEDURE CheckValidityEK@1117300070(VAR PlanView_PT@1117300001 : Record 5138649;PlanView_xRec_PT@1117300000 : Record 5138649);
+    BEGIN
+      WITH PlanView_PT DO BEGIN
+        IF DepMatrix_GT."Cost Value (Margin)" = DepMatrix_GT."Cost Value (Margin)"::Margin THEN BEGIN
+          //### wenn VK-Umsatz=0 und Kalk.>0 dann Fehlermeldung:
+          IF ("Plan Sales Amount" = 0) AND ("Plan Calc. Sales %" > 0) THEN BEGIN
+            //error(Text008);
+            MESSAGE(Text008);
+            RecReset(PlanView_PT, PlanView_xRec_PT);
+          END;
+        END;
+
+        //...
+
+      END;
+    END;
+
+    PROCEDURE BerechneEKausVKundSP@1117300015(VAR EK_R@1117300000 : Decimal;VK_P@1117300001 : Decimal;SP_P@1117300002 : Decimal);
+    BEGIN
+      //### BEDAV LINK 120326...
+      IF PlanDoc_GT."Calculation Type" = PlanDoc_GT."Calculation Type"::Calculation THEN BEGIN
+        IF (SP_P + 100) <> 0 THEN
+          EK_R := 100 * VK_P / (SP_P + 100)   //### Aufschlag
+        ELSE
+          EK_R := 0;
+      END ELSE BEGIN
+        EK_R := VK_P * (100 - SP_P) / 100;  //### Abschlag/Spanne
+      END;
+      //### ...BEDAV LINK 120326
+    END;
+
+    PROCEDURE BerechneVKausEKundSP@1117300018(VAR VK_R@1117300000 : Decimal;EK_P@1117300001 : Decimal;SP_P@1117300002 : Decimal);
+    BEGIN
+      //### BEDAV LINK 120326...
+      IF PlanDoc_GT."Calculation Type" = PlanDoc_GT."Calculation Type"::Calculation THEN
+        VK_R := (SP_P + 100) * EK_P / 100
+      ELSE BEGIN
+        IF (100 - SP_P) <> 0 THEN
+          VK_R := EK_P / (100 - SP_P) * 100
+        ELSE
+          VK_R := 0;
+      END;
+      //### ...BEDAV LINK 120326
+    END;
+
+    PROCEDURE BerechneSPausVKundEK@1117300072(VAR SP_R@1117300000 : Decimal;VK_P@1117300001 : Decimal;EK_P@1117300002 : Decimal);
+    BEGIN
+      //### BEDAV LINK 120326...
+      IF PlanDoc_GT."Calculation Type" = PlanDoc_GT."Calculation Type"::Calculation THEN BEGIN
+        IF  EK_P <> 0 THEN
+          SP_R := (VK_P - EK_P) / EK_P * 100
+        ELSE
+          SP_R := 0
+      END ELSE BEGIN
+        IF VK_P <> 0 THEN
+          SP_R := (VK_P - EK_P) / VK_P * 100
+        ELSE
+          SP_R := 0;
+      END;
+      //### ...BEDAV LINK 120326
+    END;
+
+    PROCEDURE SetPlanDoc@1117300003(PlanDoc_PT@1117300000 : Record 5138642);
+    BEGIN
+      //### BEDAV LINK 120326 : für separaten Aufruf der Kalkulationsberechnungen aus Masken:
+      PlanDoc_GT := PlanDoc_PT;
+    END;
+
+    PROCEDURE "---------------------- PL5 ----------------------"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE CalcTotalPlanSalesAmount@5079201(VAR PlanView_RT@5079200 : Record 5138649;UpdatePercentage_P@5079203 : Boolean) : Decimal;
+    VAR
+      PlanCube_LT@5079201 : Record 5138650;
+      i_L@5079202 : Integer;
+    BEGIN
+      //### BEDAV ASH 160107... : Berechnung des zugehörigen VJ-Gesamtumsatzes für eine Viewzeile
+      //### - Zeile mit Datum --> alle zugehörigen Cubezeilen )
+      //### - Ziele ohne Datum --> alle zugehörigen Cubezeilen ohne Filter auf akt. Ebenenindex
+
+      PlanCube_LT.RESET;
+      PlanCube_LT.SETCURRENTKEY("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanCube_LT.SETRANGE("Planning Document No.", PlanView_RT."Planning Document No.");
+
+      i_L := 0;
+
+      //### bei Datumsebene einen Ebenenindex zusätzlich filtern (Index der Viewzeile):
+      IF PlanView_RT.Date <> 0D THEN
+        i_L := 1;
+
+      IF PlanView_RT."Planning Document Level" > (1 - i_L) THEN
+        PlanCube_LT.SETRANGE("Index 1", PlanView_RT."Index 1");
+      IF PlanView_RT."Planning Document Level" > (2 - i_L) THEN
+        PlanCube_LT.SETRANGE("Index 2", PlanView_RT."Index 2");
+      IF PlanView_RT."Planning Document Level" > (3 - i_L) THEN
+        PlanCube_LT.SETRANGE("Index 3", PlanView_RT."Index 3");
+      IF PlanView_RT."Planning Document Level" > (4 - i_L) THEN
+        PlanCube_LT.SETRANGE("Index 4", PlanView_RT."Index 4");
+      IF PlanView_RT."Planning Document Level" > (5 - i_L) THEN
+        PlanCube_LT.SETRANGE("Index 5", PlanView_RT."Index 5");
+
+      PlanCube_LT.CALCSUMS("Plan Sales Amount");
+
+      //### optional gleich ins Rec zurückschreiben:
+      IF UpdatePercentage_P THEN BEGIN
+        IF PlanCube_LT."Plan Sales Amount" <> 0 THEN
+          PlanView_RT."Plan Sales Percentage" := PlanView_RT."Plan Sales Amount" / PlanCube_LT."Plan Sales Amount" * 100
+        ELSE
+          PlanView_RT."Plan Sales Percentage" := 0;
+      END;
+
+      EXIT(PlanCube_LT."Plan Sales Amount");
+      //### ...BEDAV ASH 160107
+    END;
+
+    PROCEDURE CalcClosingInventory@5079202(VAR PlanView_RT@5079200 : Record 5138649);
+    BEGIN
+      //### Berechnung Endbestände EK, VK, Menge
+
+      PlanView_RT."Plan Sales Closing Inv." := PlanView_RT."Plan Sales Init. Inv."
+                                               - PlanView_RT."Plan Sales Amount"
+                                               - PlanView_RT."Plan Sales Discount"
+                                               - PlanView_RT."Plan Gross Sales Pr. Reduction"
+                                               + PlanView_RT."Plan Sales Am. Purchase";
+
+      PlanView_RT."Plan Cost Closing Inv." := PlanView_RT."Plan Cost Init. Inv."
+                                              - PlanView_RT."Plan Cost of Sales"
+                                              + PlanView_RT."Plan Cost Am. Purchase";
+
+      PlanView_RT."Plan Qty. Closing Inv." := PlanView_RT."Plan Qty. Init. Inv."
+                                              - PlanView_RT."Plan Qty. Sale"
+                                              + PlanView_RT."Plan Qty. Purchase";
+    END;
+
+    BEGIN
+    {
+      //### letzte Änderung
+      //###
+      //### 070731 : bei Berechnung ohne Beständen werden evtl. berechnete Bestände auf Limit gerechnet
+      //### 070806 : fixe Kalkulationen bei Eingabe von VK/EK Umsatz und VK/EK Limit nicht beu berechnen
+      //### 070918 : bei Aktualisierung der Kontrollbelege Bestände lassen!
+      //### 071123 : Zugänge und Umlagerungen mit beachten!
+      //### 071123 : Lageränderung
+      //### 090615 : Endbestand wird direkt ermittelt und nicht aus AB/Umsatz/We errechnet
+    }
+    END.
+  }
+}
+

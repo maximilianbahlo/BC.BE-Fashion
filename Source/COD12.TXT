@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,OPP12.00,11;
+    Version List=NAVW113.01,NAVDACH13.01,OPP12.00,11,FN10.00,IC;
   }
   PROPERTIES
   {
@@ -3096,6 +3096,7 @@
       AdjAmount@1003 : ARRAY [4] OF Decimal;
       DtldCustLedgEntryNoOffset@1006 : Integer;
       SaveEntryNo@1014 : Integer;
+      PrepaymentFNMgt_LC@5079200 : Codeunit 5407527;
     BEGIN
       IF GenJnlLine."Account Type" <> GenJnlLine."Account Type"::Customer THEN
         EXIT;
@@ -3124,6 +3125,8 @@
              ((AddCurrencyCode <> '') AND (DtldCVLedgEntryBuf."Additional-Currency Amount" <> 0))
           THEN
             PostDtldCustLedgEntry(GenJnlLine,DtldCVLedgEntryBuf,CustPostingGr,AdjAmount);
+
+          PrepaymentFNMgt_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry."Cust. Ledger Entry No.");  // Fashion BEDAV SF 16.03.16
         UNTIL DtldCVLedgEntryBuf.NEXT = 0;
       END;
 
@@ -7553,6 +7556,16 @@
       PMT  01.11.08   OPplus Payment
       FA   01.01.17   Fixed Asset
       -----------------------------------------------------
+
+      Fashion IC
+
+      BEDAV SF 16.03.16 Vorauszahlung -->WA Freigabe
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001793  02.01.2018  gbedv.ast   correction of creating entries
+      CHG_001798  08.01.2018  gbedv.ast   insert entries with no doc. type and same doc. no.
     }
     END.
   }

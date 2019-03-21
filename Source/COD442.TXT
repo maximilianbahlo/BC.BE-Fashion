@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP11.00;
+    Version List=NAVW113.00,OPP11.00,FN11.00;
   }
   PROPERTIES
   {
@@ -96,6 +96,12 @@
       LineCount@1000000004 : Integer;
       PostedDocTabNo@1025 : Integer;
       LineNo@1026 : Integer;
+      WindowsLanguage_L@5079202 : Integer;
+      Text001_1031_L@5079204 : TextConst 'DEU=Auftragsnr.: %1 (%2);ENU=Order No. %1 (%2):';
+      Text001_1033_L@5079203 : TextConst 'DEU=Order No.: %1 (%2)';
+      SalesInvLine_LT@5079200 : Record 113;
+      SalesCrMemoLine_LT@5079205 : Record 115;
+      Language_LT@5079201 : Record 8;
     BEGIN
       OnBeforePostPrepayments(SalesHeader2,DocumentType,SuppressCommit);
 
@@ -291,8 +297,8 @@
                 TESTFIELD("Prepayment No. Series");
                 "Prepayment No." := NoSeriesMgt.GetNextNo("Prepayment No. Series","Posting Date",TRUE);
                 MODIFY;
-                IF NOT SuppressCommit THEN
-                  COMMIT;
+                IF NOT SuppressCommit THEN;
+                  // Fashion : COMMIT;
               END;
               DocNo := "Prepayment No.";
               NoSeriesCode := "Prepayment No. Series";
@@ -304,8 +310,8 @@
                 TESTFIELD("Prepmt. Cr. Memo No. Series");
                 "Prepmt. Cr. Memo No." := NoSeriesMgt.GetNextNo("Prepmt. Cr. Memo No. Series","Posting Date",TRUE);
                 MODIFY;
-                IF NOT SuppressCommit THEN
-                  COMMIT;
+                IF NOT SuppressCommit THEN;
+                  // Fashion : COMMIT;
               END;
               DocNo := "Prepmt. Cr. Memo No.";
               NoSeriesCode := "Prepmt. Cr. Memo No. Series";
@@ -579,6 +585,10 @@
         IF NOT SalesHeader."Compress Prepayment" THEN BEGIN
           "Line No." := SalesLine."Line No.";
           Description := SalesLine.Description;
+          // Fashion BEDAV SF 15.03.16...
+          "Source Document No." := SalesLine."Document No.";
+          "Source Document Line No." := SalesLine."Line No.";
+          // ...Fashion BEDAV SF 15.03.16
         END;
 
         CopyFromSalesLine(SalesLine);
@@ -1356,6 +1366,7 @@
     LOCAL PROCEDURE InsertSalesInvLine@18(SalesInvHeader@1001 : Record 112;LineNo@1004 : Integer;PrepmtInvLineBuffer@1000 : Record 461);
     VAR
       SalesInvLine@1002 : Record 113;
+      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesInvLine.INIT;
@@ -1427,6 +1438,7 @@
     LOCAL PROCEDURE InsertSalesCrMemoLine@32(SalesCrMemoHeader@1001 : Record 114;LineNo@1002 : Integer;PrepmtInvLineBuffer@1003 : Record 461);
     VAR
       SalesCrMemoLine@1000 : Record 115;
+      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesCrMemoLine.INIT;
@@ -1616,6 +1628,10 @@
       -----------------------------------------------------
       PMT  14.04.11   OPplus Payment
       -----------------------------------------------------
+      Fashion
+
+      BEDAV SF 15.03.16 + 16.03.16 Vorauszahlung
+      BEDAV LT 17.03.16 Commit auskommentiert
     }
     END.
   }

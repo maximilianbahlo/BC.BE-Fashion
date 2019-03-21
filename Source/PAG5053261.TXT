@@ -1,0 +1,95 @@
+﻿OBJECT Page 5053261 Cash Register Setup List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=09:52:20;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassenstamm Übersicht;
+               ENU=Cash Register List;
+               ESP=Descripción general de la tribu de efectivo;
+               FRA=Argent comptant tribu Vue d'ensemble;
+               ITA=tribù Cash Panoramica;
+               DES=Kassenstamm Übersicht;
+               DEA=Kassenstamm Übersicht];
+    SourceTable=Table5053250;
+    PageType=List;
+    CardPageID=Cash Register Setup Card;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079216;2;Field     ;
+                SourceExpr=Location }
+
+    { 5079215;2;Field     ;
+                SourceExpr=POS }
+
+    { 5079214;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079213;2;Field     ;
+                SourceExpr="POS Mode" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Header Message Line 1" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Header Message Line 2" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Header Message Line 3" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Header Message Line 4" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Header Message Line 5" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Header Message Line 6" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Connected to Receipt Printer" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Connected to Cash Drawer" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Connected to Pole Display" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="POS active" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Import active" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Cash Register ID" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

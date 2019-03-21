@@ -1,0 +1,65 @@
+﻿OBJECT Query 5053253 POS Receipt Line Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 1117300000;;DataItem;POSReceiptLine    ;
+               DataItemTable=Table5053251 }
+
+    { 1117300013;1;Column;                   ;
+               DataSource=Location }
+
+    { 1117300012;1;Column;                   ;
+               DataSource=POS }
+
+    { 1117300011;1;Column;                   ;
+               DataSource=POS Process No. }
+
+    { 1117300010;1;Column;                   ;
+               ColumnFilter=Receipt_No=CONST(1);
+               DataSource=Receipt No. }
+
+    { 1117300004;1;Column;                   ;
+               DataSource=Action Type }
+
+    { 1117300003;1;Column;                   ;
+               DataSource=Line Type }
+
+    { 1117300002;1;Column;                   ;
+               DataSource=Ser. No. }
+
+    { 1117300005;1;Column;                   ;
+               DataSource=Selection Receipt Location }
+
+    { 1117300006;1;Column;                   ;
+               DataSource=Selection Receipt POS }
+
+    { 1117300007;1;Column;                   ;
+               DataSource=Selection Receipt Process ID }
+
+    { 1117300008;1;Column;                   ;
+               DataSource=Selection Receipt No. }
+
+    { 1117300009;1;Column;                   ;
+               DataSource=Selection Receipt Line No. }
+
+    { 1117300001;1;Column;                   ;
+               DataSource=Reversal }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

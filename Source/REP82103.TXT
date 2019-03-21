@@ -1,0 +1,86 @@
+﻿OBJECT Report 82103 Delete Data From Scouring
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.06.12;
+    Time=15:08:59;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               MaxIteration=1 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE DeleteForOneTable@1117300000(TableNo_P@1117300000 : Integer);
+    VAR
+      ScouringLine_LT@1117300005 : Record 82101;
+      ScouringDelete_LTT@1117300004 : TEMPORARY Record 82102;
+      Field_LT@1117300003 : Record 2000000041;
+      RecRef_LTR@1117300002 : RecordRef;
+      FieldRef_LTR@1117300001 : FieldRef;
+    BEGIN
+      RecRef_LTR.OPEN(TableNo_P);
+
+      ScouringDelete_LTT.RESET;
+      ScouringDelete_LTT.DELETEALL;
+
+      Field_LT.RESET;
+      Field_LT.SETRANGE(TableNo,ScouringLine_LT."Table No.");
+      Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+      Field_LT.FINDSET(FALSE,FALSE);
+      REPEAT
+        ScouringDelete_LTT.INIT;
+        ScouringDelete_LTT."Table Name" := Field_LT.TableName;
+        ScouringDelete_LTT."Table Field" := Field_LT.FieldName;
+        ScouringDelete_LTT."Field No." := Field_LT."No.";
+        ScouringDelete_LTT.INSERT;
+      UNTIL Field_LT.NEXT = 0;
+      COMMIT;
+
+      ScouringDelete_LTT.RESET;
+      ScouringDelete_LTT.SETCURRENTKEY("Field No.");
+      IF PAGE.RUNMODAL(0,ScouringDelete_LTT) = ACTION::LookupOK THEN BEGIN
+        ScouringDelete_LTT.RESET;
+        ScouringDelete_LTT.SETFILTER(Filter,'<>%1','');
+        IF ScouringDelete_LTT.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            FieldRef_LTR := RecRef_LTR.FIELD(ScouringDelete_LTT."Field No.");
+            FieldRef_LTR.SETFILTER(ScouringDelete_LTT.Filter);
+          UNTIL ScouringDelete_LTT.NEXT = 0;
+        END;
+        IF NOT RecRef_LTR.ISEMPTY THEN
+          RecRef_LTR.DELETEALL(TRUE);
+      END;
+      RecRef_LTR.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

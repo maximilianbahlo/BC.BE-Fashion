@@ -1,0 +1,388 @@
+﻿OBJECT Page 5079310 Item Distribution
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,DISTR;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelverteilung;
+               ENU=Item Distribution];
+    SourceTable=Table5079311;
+    DataCaptionFields=Allocation Type,No.;
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 FashionSetup_GT.GET;
+                 CurrPage.DistribSubform.PAGE.SetColumnVisible(FashionSetup_GT."Default Distribution Option");
+               END;
+
+    OnAfterGetRecord=VAR
+                       DistribLinePurch_LT@1117300000 : Record 5079310;
+                     BEGIN
+                       DistribLinePurch_LT.RESET;
+                       DistribLinePurch_LT.SETRANGE("Allocation Type","Allocation Type");
+                       DistribLinePurch_LT.SETRANGE("Distribution No.","No.");
+                       DistribLinePurch_LT.SETRANGE("Line Type",DistribLinePurch_LT."Line Type"::Size);
+                       DistribLinePurch_LT.SETRANGE("Item No.","Item No.");
+                       DistribLinePurch_LT.SETRANGE(Colour,Colour);
+                       IF DistribLinePurch_LT.FIND('-') THEN
+                         CurrPage.DistribSubform.PAGE.ShowSize(DistribLinePurch_LT);
+
+                       CurrPage.DistribSubform.PAGE.SetColumnVisible("Distribution Option");
+
+                       Editable_G := "Allocation Type" = "Allocation Type"::Inventory;
+                       DistrEnabled_G := NOT ("Distribution Option" IN ["Distribution Option"::"Shop Class","Distribution Option"::Proposal]);
+                       RestEnabled_G := (NOT "Distribute Rests") AND ("Distribution Option" IN ["Distribution Option"::Ranking,"Distribution Option"::"Shop Class","Distribution Option"::"Packing Unit"]);
+                       CreateTransfOrderVisible_G := "Allocation Type" <> "Allocation Type"::Purchase;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Errichte &neuen Verteiler;
+                                 ENU=&Create New Distribution];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewWarehouseShipment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 CurrPage.SAVERECORD;
+
+                                 CLEAR(ItemDistributionMgt_GC);
+                                 ItemDistributionMgt_GC.CreateDistrLines(Rec);
+                               END;
+                                }
+      { 1117300018;2 ;Action    ;
+                      CaptionML=[DEU=Ver&teilen;
+                                 ENU=Distribute];
+                      Promoted=Yes;
+                      Enabled=DistrEnabled_G;
+                      PromotedIsBig=Yes;
+                      Image=Track;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ItemDistributionMgt_GC);
+
+                                 CASE "Distribution Option" OF
+                                   "Distribution Option"::Ranking: BEGIN
+                                     ItemDistributionMgt_GC.DistributeQty(Rec);
+                                   END;
+                                   "Distribution Option"::"Packing Unit": BEGIN
+                                     ItemDistributionMgt_GC.DistributeLots(Rec);
+                                   END;
+                                 END;
+
+                                 IF "Distribute Rests" THEN
+                                   ItemDistributionMgt_GC.DistributeRest(Rec);
+                               END;
+                                }
+      { 1117300019;2 ;Action    ;
+                      CaptionML=[DEU=Reste verteilen;
+                                 ENU=Distribute &rests];
+                      Promoted=Yes;
+                      Enabled=RestEnabled_G;
+                      PromotedIsBig=Yes;
+                      Image=Reconcile;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TESTFIELD("Distribute Rests",FALSE); // Manuelle Verteilung nicht erlaubt
+
+                                 CLEAR(ItemDistributionMgt_GC);
+                                 ItemDistributionMgt_GC.DistributeRest(Rec);
+                               END;
+                                }
+      { 1117300012;2 ;Action    ;
+                      CaptionML=[DEU=&Verteiler kopieren;
+                                 ENU=C&opy Disribution];
+                      Image=CopyDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ItemDistributionMgt_GC);
+                                 ItemDistributionMgt_GC.CopyDistribution(Rec);
+                               END;
+                                }
+      { 1117300006;2 ;Action    ;
+                      CaptionML=[DEU=Direkt beliefern J/N;
+                                 ENU=Direct &Shipment Y/N];
+                      Promoted=Yes;
+                      Visible=NOT CreateTransfOrderVisible_G;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 CLEAR(ItemDistributionMgt_GC);
+                                 ItemDistributionMgt_GC.SetDirectShipment(Rec);
+                               END;
+                                }
+      { 1117300007;2 ;Action    ;
+                      CaptionML=[DEU=Ordermenge anpassen;
+                                 ENU=Change Order &Quantities];
+                      Promoted=Yes;
+                      Visible=NOT CreateTransfOrderVisible_G;
+                      PromotedIsBig=Yes;
+                      Image=SuggestLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ItemDistributionMgt_GC);
+
+                                 IF CONFIRM(Text5079203_G,TRUE) THEN
+                                   ItemDistributionMgt_GC.AdjustOrderQuantity(Rec);
+                               END;
+                                }
+      { 1117300008;2 ;Action    ;
+                      CaptionML=[DEU=Speichern (Direktorder erstellen);
+                                 ENU=Sa&ve (Create Direct Orders)];
+                      Promoted=Yes;
+                      Visible=NOT CreateTransfOrderVisible_G;
+                      Enabled=NOT CreateTransfOrderVisible_G;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DistribLinePurch_LT@1117300001 : Record 5079310;
+                               BEGIN
+
+                                 CLEAR(ItemDistributionMgt_GC);
+                                 ItemDistributionMgt_GC.StoreDistributionHeader(Rec);
+                               END;
+                                }
+      { 5079225 ;2   ;Action    ;
+                      CaptionML=[DEU=Speichern (Umlagerungsauftrag erstellen);
+                                 ENU=Sa&ve (Create Transfer Order)];
+                      Promoted=Yes;
+                      Visible=CreateTransfOrderVisible_G;
+                      Enabled=CreateTransfOrderVisible_G;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DistribLinePurch_LT@1117300001 : Record 5079310;
+                               BEGIN
+
+                                 CLEAR(ItemDistributionMgt_GC);
+                                 ItemDistributionMgt_GC.StoreDistributionHeader(Rec);
+                               END;
+                                }
+      { 5079226 ;2   ;Action    ;
+                      CaptionML=[DEU=IC-Verkaufsaufträge errichten;
+                                 ENU=Create IC Orders];
+                      Promoted=Yes;
+                      Visible=false;
+                      Enabled=false;
+                      PromotedIsBig=Yes;
+                      Image=IntercompanyOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 CLEAR(ItemDistributionMgt_GC);
+                                 ItemDistributionMgt_GC.CreateICSalesOrder(Rec);
+                               END;
+                                }
+      { 5079227 ;2   ;Action    ;
+                      CaptionML=[DEU=Sollmengen &erstellen;
+                                 ENU=Create &Keep in Stock Qties.];
+                      Image=CreateForm;
+                      OnAction=VAR
+                                 FNPurchaseMgt_LC@5079200 : Codeunit 5407684;
+                               BEGIN
+                                 // Fashion BEDAV YB 29.11.16 ...
+                                 FNPurchaseMgt_LC.CreateKeepInStockQtyFromDistribPurchaseFromDocument(Rec,TRUE);
+                                 // ... Fashion BEDAV YB 29.11.16
+                               END;
+                                }
+      { 28      ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print] }
+      { 31      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Verteilerliste;
+                                 ENU=Distribution List];
+                      Image=PrintDocument;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 DistributionHeader_LT@5079200 : Record 5079311;
+                               BEGIN
+                                 DistributionHeader_LT.RESET;
+                                 DistributionHeader_LT.SETRANGE("Allocation Type","Allocation Type");
+                                 DistributionHeader_LT.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Distribution List",TRUE,TRUE,DistributionHeader_LT);
+                               END;
+                                }
+      { 5079228 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079229 ;1   ;Action    ;
+                      CaptionML=DEU=Verteilerposten;
+                      RunObject=Page 5079435;
+                      RunPageView=SORTING(Distribution No.,Item No.,Variant Code,Allocation Type);
+                      RunPageLink=Distribution No.=FIELD(No.),
+                                  Allocation Type=FIELD(Allocation Type);
+                      Image=Entries }
+    }
+  }
+  CONTROLS
+  {
+    { 5079224;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079223;1;Group     ;
+                Name=Kopf;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079222;2;Group      }
+
+    { 5079221;3;Field     ;
+                SourceExpr="Allocation Type" }
+
+    { 5079220;3;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5079219;3;Field     ;
+                SourceExpr="Item No.";
+                Editable=Editable_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079218;3;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079217;3;Field     ;
+                SourceExpr=Colour;
+                Editable=Editable_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5407620;3;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079216;3;Field     ;
+                SourceExpr="Size Run";
+                Editable=Editable_G }
+
+    { 5079215;3;Field     ;
+                SourceExpr="Distribute from Location Code";
+                Editable=Editable_G }
+
+    { 5079214;3;Field     ;
+                SourceExpr=Stored;
+                Editable=Stored }
+
+    { 5079213;2;Group      }
+
+    { 5079212;3;Field     ;
+                SourceExpr="Distribute %";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 5079211;3;Field     ;
+                SourceExpr="Distribution Option";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079210;3;Field     ;
+                SourceExpr="Purchaser Code" }
+
+    { 5079209;3;Field     ;
+                SourceExpr="Purchasers Distribution Ranki." }
+
+    { 5079208;3;Field     ;
+                SourceExpr="Distribution Key" }
+
+    { 5079207;3;Field     ;
+                SourceExpr="Qty. of Proposal Lines" }
+
+    { 5079206;3;Field     ;
+                SourceExpr="Distribute Rests";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079205;1;Part      ;
+                Name=DistribSubform;
+                SubPageView=SORTING(Attached to);
+                SubPageLink=Allocation Type=FIELD(Allocation Type),
+                            Distribution No.=FIELD(No.);
+                PagePartID=Page5079311 }
+
+    { 5079204;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079203;1;Part      ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5079202;1;Part      ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page9090;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FashionSetup_GT@5079207 : Record 5079200;
+      ItemDistributionMgt_GC@5079206 : Codeunit 5079320;
+      Text5079202_G@5079215 : TextConst 'DEU=Umlagerungsauftrag errichten ?;ENU=Create Transfer Document ?';
+      Editable_G@5407620 : Boolean;
+      DistrEnabled_G@5079217 : Boolean;
+      Text5079203_G@5079200 : TextConst 'DEU=Ordermengen anpassen ?;ENU=Change order quantities?';
+      RestEnabled_G@5079201 : Boolean;
+      CreateTransfOrderVisible_G@5079203 : Boolean;
+
+    LOCAL PROCEDURE DeleteLines@1117300000();
+    VAR
+      DistributionLine_LT@5079200 : Record 5079310;
+    BEGIN
+      TESTFIELD(Stored,FALSE);
+
+      DistributionLine_LT.RESET;
+      DistributionLine_LT.SETRANGE("Allocation Type","Allocation Type");
+      DistributionLine_LT.SETRANGE("Distribution No.","No.");
+      DistributionLine_LT.DELETEALL();
+    END;
+
+    BEGIN
+    {
+      Fashion BEDAV YB 29.11.2016 Sollmengen erstellen (Ticket 750)
+      BEDAV DAN #786 23.12.16 Aufruf Verteilerposten
+    }
+    END.
+  }
+}
+

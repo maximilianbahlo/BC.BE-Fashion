@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN10.03,EDI,MDE,WHS,SAL;
   }
   PROPERTIES
   {
@@ -88,12 +88,198 @@
                                                               ENU=Whse. Shipment No.] }
     { 48  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
                                                               ENU=External Document No.] }
+    { 5079200;;Allocation Document No.;Code20     ;CaptionML=[DEU=Zuteilungsbelegnr.;
+                                                              ENU=Allocation Document No.];
+                                                   Description=FN }
+    { 5079201;;Charge forward      ;Boolean       ;CaptionML=[DEU=Nachnahme;
+                                                              ENU=Charge forward];
+                                                   Description=FN WHS }
+    { 5079211;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079212;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079213;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079215;;Source Document     ;Option        ;CaptionML=[DEU=Herkunftsbeleg;
+                                                              ENU=Source Document];
+                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,,Ausgeh. Umlagerung;
+                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer];
+                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079216;;Destination Type    ;Option        ;CaptionML=[DEU=Für Art;
+                                                              ENU=Destination Type];
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Lagerort";
+                                                                    ENU=" ,Customer,Vendor,Location"];
+                                                   OptionString=[ ,Customer,Vendor,Location];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079217;;Destination No.     ;Code20        ;TableRelation=IF (Destination Type=CONST(Customer)) Customer.No.
+                                                                 ELSE IF (Destination Type=CONST(Vendor)) Vendor.No.
+                                                                 ELSE IF (Destination Type=CONST(Location)) Location.Code;
+                                                   CaptionML=[DEU=Für Nr.;
+                                                              ENU=Destination No.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079218;;Customer Name       ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Destination No.)));
+                                                   CaptionML=[DEU=Debitor Name;
+                                                              ENU=Customer Name];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079222;;Total Quantity      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Posted Whse. Shipment Line".Quantity WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtmenge;
+                                                              ENU=Total Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079225;;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
+                                                   CaptionML=[DEU=Zlg.-Bedingungscode;
+                                                              ENU=Payment Terms Code];
+                                                   Description=FN }
+    { 5079226;;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code];
+                                                   Description=FN }
+    { 5079227;;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code];
+                                                   Description=FN }
+    { 5079228;;Total Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Posted Whse. Shipment Line".Amount WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtbetrag;
+                                                              ENU=Total Amount];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079229;;Total Amount (LCY)  ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Posted Whse. Shipment Line"."Amount (LCY)" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtbetrag (MW);
+                                                              ENU=Total Amount (LCY)];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079232;;Pickinglist Printed ;Boolean       ;CaptionML=[DEU=Kommissionierschein gedruckt;
+                                                              ENU=Pickinglist Printed];
+                                                   Description=FN }
+    { 5079233;;First Printdate Pickinglist;Date   ;CaptionML=[DEU=Erste Druckdatum Kommissionierschein;
+                                                              ENU=First Printdate Pickinglist];
+                                                   Description=FN }
+    { 5079234;;No. Printed         ;Integer       ;CaptionML=[DEU=Anzahl gedruckt;
+                                                              ENU=No. Printed];
+                                                   Description=FN }
+    { 5079236;;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Destination No.));
+                                                   CaptionML=[DEU=Lief. an Code;
+                                                              ENU=Ship-to Code];
+                                                   Description=FN }
+    { 5079300;;Prepayment Necessary;Boolean       ;CaptionML=[DEU=Vorauszahlung notwendig;
+                                                              ENU=Prepayment Necessary];
+                                                   Description=FN BEDAV SF 15.03.16 }
+    { 5079301;;Prepayment Invoice Posted;Boolean  ;CaptionML=[DEU=Vorauszahlung Rechnung Gebucht;
+                                                              ENU=Prepayment Invoice Posted];
+                                                   Description=FN BEDAV SF 15.03.16 }
+    { 5079302;;Prepayment Cr. Memo Posted;Boolean ;CaptionML=[DEU=Vorauszahlung Gutschrift Gebucht;
+                                                              ENU=Prepayment Cr. Memo Posted];
+                                                   Description=FN BEDAV SF 15.03.16 }
+    { 5079303;;Prepayment Invoice No.;Code20      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Invoice Header".No. WHERE (Prepayment for Whse.Shipm.=FIELD(Whse. Shipment No.)));
+                                                   CaptionML=[DEU=Vorauszahlung Geb. Rechnung Nr.;
+                                                              ENU=Prepayment Posted Invoice No.];
+                                                   Description=FN BEDAV SF 15.03.16;
+                                                   Editable=No }
+    { 5079304;;Prepayment Cr. Memo No.;Code20     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Cr.Memo Header".No. WHERE (Prepayment for Whse.Shipm.=FIELD(Whse. Shipment No.)));
+                                                   CaptionML=[DEU=Vorauszahlung Geb. Gutschrift Nr.;
+                                                              ENU=Prepayment Posted Cr. Memo No.];
+                                                   Description=FN BEDAV SF 15.03.16;
+                                                   Editable=No }
+    { 5079305;;Advance Prepayments ;Boolean       ;CaptionML=[DEU=Vorauszahlung geleistet;
+                                                              ENU=Advance Prepayments];
+                                                   Description=FN BEDAV SF 15.03.16 }
+    { 5079306;;Advance Prepayments from;Text50    ;CaptionML=[DEU=Vorauszahlung geleistet von;
+                                                              ENU=Advance Prepayments from];
+                                                   Description=FN BEDAV SF 15.03.16 }
+    { 5079307;;Advance Prepayments at;DateTime    ;CaptionML=[DEU=Vorauszahlung geleistet am;
+                                                              ENU=Advance Prepayments at];
+                                                   Description=FN BEDAV SF 15.03.16 }
+    { 5079389;;Collective Delivery ;Boolean       ;CaptionML=[DEU=Sammellieferung;
+                                                              ENU=Collective Delivery];
+                                                   Description=FN WHS }
+    { 5079390;;Ship. Consolidation No.;Code10     ;CaptionML=[DEU=Versand Konsolidierungsnr.;
+                                                              ENU=Ship. Consolidation No.];
+                                                   Description=FN WHS }
+    { 5232720;;Last Tracking ID    ;Code20        ;CaptionML=[DEU=Letzte Tracking ID;
+                                                              ENU=Last Tracking ID];
+                                                   Description=FN SAL }
+    { 5407508;;Ship-to Name        ;Text50        ;CaptionML=[DEU=Lief. an Name;
+                                                              ENU=Ship-to Name];
+                                                   Description=FN }
+    { 5407509;;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
+                                                              ENU=Ship-to Name 2];
+                                                   Description=FN }
+    { 5407510;;Ship-to Address     ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
+                                                              ENU=Ship-to Address];
+                                                   Description=FN }
+    { 5407511;;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
+                                                              ENU=Ship-to Address 2];
+                                                   Description=FN }
+    { 5407512;;Ship-to City        ;Text30        ;CaptionML=[DEU=Lief. an Ort;
+                                                              ENU=Ship-to City];
+                                                   Description=FN }
+    { 5407513;;Ship-to Contact     ;Text50        ;CaptionML=[DEU=Lief. an Kontakt;
+                                                              ENU=Ship-to Contact];
+                                                   Description=FN }
+    { 5407514;;Ship-to Post Code   ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Lief. an PLZ-Code;
+                                                              ENU=Ship-to Post Code];
+                                                   Description=FN }
+    { 5407515;;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
+                                                              ENU=Ship-to County];
+                                                   Description=FN }
+    { 5407516;;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code];
+                                                   Description=FN }
+    { 5407517;;Per Order one Whs.Shipment;Boolean ;CaptionML=[DEU=Pro Auftrag ein Warenausgang;
+                                                              ENU=Per Order one Whs.Shipment];
+                                                   Description=FN BEDAV LT 27.04.15 }
+    { 5407523;;2 Step Multip. Whse. Act. Doc.;Code20;
+                                                   TableRelation="Warehouse Activity Header";
+                                                   CaptionML=[DEU=2 Stufiges Multipicking - zugeordnete Belegnr.;
+                                                              ENU=2 Step Multip. Whse. Act. Doc.];
+                                                   Description=FN WHS Multipicking 2 Step }
+    { 5407524;;2 Step Multip. P. W. Act. Doc.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Registered Whse. Activity Hdr." WHERE (Whse. Activity No.=FIELD(2 Step Multip. Whse. Act. Doc.)));
+                                                   CaptionML=[DEU=2 Stufiges Multipicking - Anzahl zugeordnete geb. Belegnr.;
+                                                              ENU=2 Step Multip. - No. of posted Whse. Act. Doc.];
+                                                   Description=FN WHS Multipicking 2 Step;
+                                                   Editable=No }
+    { 5407526;;2 Step Multip. Pick From Bin;Code20;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
+                                                   CaptionML=[DEU=2 Stufiges Multipicking - Kommissionierung von Stellplatz;
+                                                              ENU=2 Step Multip. Pick From Bin];
+                                                   Description=FN WHS Multipicking 2 Step }
+    { 5407527;;1 Step Multip. Doc. No.;Code20     ;CaptionML=[DEU=1 Stufiges Mulitpicking - Belegnr.;
+                                                              ENU=1 Step Multip. Doc. No.];
+                                                   Description=FN MDE Multipicking 1 Stufig }
   }
   KEYS
   {
     {    ;No.                                     ;Clustered=Yes }
     {    ;Location Code                            }
     {    ;Whse. Shipment No.                       }
+    {    ;Destination No.,Destination Type         }
   }
   FIELDGROUPS
   {
@@ -178,15 +364,31 @@
     PROCEDURE ErrorIfUserIsNotWhseEmployee@4();
     VAR
       WhseEmployee@1000 : Record 7301;
+      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF USERID <> '' THEN BEGIN
-        WhseEmployee.SETRANGE("User ID",USERID);
-        IF WhseEmployee.ISEMPTY THEN
-          ERROR(Text000,USERID);
-      END;
+      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
+        IF USERID <> '' THEN BEGIN
+          WhseEmployee.SETRANGE("User ID",USERID);
+          IF WhseEmployee.ISEMPTY THEN
+            ERROR(Text000,USERID);
+        END;
+      END;  // Fashion BEDAV CLI 06.04.16
     END;
 
     BEGIN
+    {
+      FASHION KEYS:  Destination No.,Destination Type
+                     Create OUT DESADV  => EDI
+
+      Fashion EDI,MDE,WHS
+
+      BEDAV LT 27.04.15 Field 5407517
+      BEDAV SF 15.03.16 new fields 5079300..5079304, Vorauszahlung
+      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
+      FN WHS Multipicking 2 Step FL 08.04.16 Felder 5407523f
+      BEDAV BL 27.05.2016 : altes EDI Feld 5079445 "Create OUT DESADV" gelöscht -> jetzt über EDI Partner, Key 5 = "Create OUT DESADV" gelöscht
+      BEDAV FN SAL - Feld "Last Tracking ID"
+    }
     END.
   }
 }

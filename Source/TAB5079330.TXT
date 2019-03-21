@@ -1,0 +1,2032 @@
+﻿OBJECT Table 5079330 Purchase Line Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Document Type,Document No.;
+    OnInsert=BEGIN
+               AddColourLine(xRec."Size Line Line No.",xRec);
+             END;
+
+    OnDelete=BEGIN
+               TESTFIELD("Line Type","Line Type"::"Qty.");
+             END;
+
+    CaptionML=[DEU=Einkaufzeile Matrix;
+               ENU=Purchase Line Matrix];
+    LookupPageID=Page5079330;
+    DrillDownPageID=Page5079330;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Anfrage/Angebot,Auftrag/Order;
+                                                                    ENU=Request/Offer,Order];
+                                                   OptionString=Request/Offer,Order;
+                                                   Editable=No }
+    { 2   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   Editable=No }
+    { 4   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 5   ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Menge,Größe,Lauf,EK-Preis,Brutto-VK,Etikettenpreis,Druckgröße,Summe,Betrag,----------,Urprungsmenge,Referenzgröße;
+                                                                    ENU=Qty.,Size,Size Run,Unit Cost,Gross Sales Price,Label Price,Print Size,Total,Amount,----------,Source Qty.,Reference Size];
+                                                   OptionString=Qty.,Size,Size Run,Unit Cost,Gross Sales Price,Label Price,Print Size,Total,Amount,Space,Source Qty.,Reference Size;
+                                                   Editable=No }
+    { 6   ;   ;Colour              ;Code35        ;TableRelation=IF (Line Type=CONST(Qty.)) "Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ColourAss_LT@1117300001 : Record 5079216;
+                                                                Text001_L@5079200 : TextConst 'DEU=Für Farbcode %1 existiert keine zugeordnete Kreditorenfarbe. Möchten Sie eine zugeordnete Kreditorenfarbe anlegen?;ENU=For colour code %1 exists no assigned vendor colour. Do you want to create an assigned vendor colour?';
+                                                                Colours_LT@5079201 : Record 5079215;
+                                                              BEGIN
+                                                                // BEDAV USC 06.11.15..
+                                                                IF Colour = '' THEN BEGIN
+                                                                  "Statistic Colour Code" := '';
+                                                                  "Colour Description" := '';
+                                                                END ELSE BEGIN  // Colour <> ''
+                                                                  IF ColourAss_LT.GET("Item No.",Colour) THEN BEGIN
+                                                                    "Statistic Colour Code" := ColourAss_LT."Statistic Colour Code";
+                                                                    "Colour Description" := ColourAss_LT."Colour Description";
+                                                                  END ELSE BEGIN
+                                                                    Colours_LT.GET(Colour);
+                                                                    "Statistic Colour Code" := Colours_LT."Statistic Colour Code";
+                                                                    "Colour Description" := Colours_LT.Description;
+                                                                  END;
+                                                                END;
+                                                                // neue zugeordnete Farbe eintragen
+                                                                IF (NOT ColourAss_LT.GET("Item No.",Colour)) THEN BEGIN
+                                                                  ColourAss_LT.INIT;
+                                                                  ColourAss_LT."Item No." := "Item No.";
+                                                                  ColourAss_LT."Colour Code" := Colour;
+                                                                  ColourAss_LT."Colour Description" := "Colour Description";
+                                                                  ColourAss_LT."Statistic Colour Code" := "Statistic Colour Code";
+                                                                  ColourAss_LT.INSERT;
+                                                                END;
+                                                                // ..BEDAV USC 06.11.15
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=ValidateTableRelation=No, BEDAV USC 15.10.15 Code10 => Code35 }
+    { 7   ;   ;Number              ;Decimal       ;CaptionML=[DEU=Anzahl;
+                                                              ENU=Number];
+                                                   Editable=No }
+    { 8   ;   ;Colour Description  ;Text50        ;OnValidate=VAR
+                                                                ColoursAssigned_LT@1117300000 : Record 5079216;
+                                                              BEGIN
+                                                                // BEDAV USC 06.11.15..
+                                                                IF "Colour Description" <> xRec."Colour Description" THEN BEGIN
+                                                                  IF ColoursAssigned_LT.GET("Item No.",Colour) THEN BEGIN
+                                                                    ColoursAssigned_LT."Colour Description" := "Colour Description";
+                                                                    ColoursAssigned_LT.MODIFY;
+                                                                  END;
+                                                                END;
+                                                                // ..BEDAV USC 06.11.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50 }
+    { 9   ;   ;Transmitted         ;Boolean       ;CaptionML=[DEU=Übertragen;
+                                                              ENU=Transmitted];
+                                                   Editable=No }
+    { 10  ;   ;Text                ;Text50        ;CaptionML=[DEU=Text;
+                                                              ENU=Text];
+                                                   Editable=No }
+    { 11  ;   ;Direct Unit Cost    ;Decimal       ;OnValidate=BEGIN
+                                                                AddUp(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=EK-Preis;
+                                                              ENU=Direct Unit Cost];
+                                                   Editable=No }
+    { 12  ;   ;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
+                                                              ENU=Gross Sales Amount (LCY)];
+                                                   Editable=No }
+    { 13  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=Fashion Code20 -> Code35;
+                                                   Editable=No }
+    { 15  ;   ;Calculation         ;Decimal       ;CaptionML=[DEU=Kalkulation;
+                                                              ENU=Calculation];
+                                                   Editable=No }
+    { 16  ;   ;Buy-from Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Eink. von Kred.-Nr.;
+                                                              ENU=Buy-from Vendor No.];
+                                                   Editable=No }
+    { 18  ;   ;Lot Code            ;Code10        ;TableRelation="Lot Header"."Lot Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Lotcode;
+                                                              ENU=Lot Code];
+                                                   Editable=No }
+    { 19  ;   ;Lot Quantity        ;Decimal       ;InitValue=1;
+                                                   CaptionML=[DEU=Lot Menge;
+                                                              ENU=Lot Quantity];
+                                                   DecimalPlaces=0:3;
+                                                   MinValue=1;
+                                                   BlankZero=Yes }
+    { 25  ;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code];
+                                                   Description=beterna USC 01.03.18 Code10 => Code20;
+                                                   Editable=No }
+    { 27  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   Editable=No }
+    { 40  ;   ;Total Qty.          ;Decimal       ;CaptionML=[DEU=Gesamtmenge;
+                                                              ENU=Total Qty.];
+                                                   DecimalPlaces=0:3;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 42  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 53  ;   ;Assigned Order Line No.;Integer    ;CaptionML=[DEU=Zugehörige Orderzeilennr.;
+                                                              ENU=Assigned Order Line No.];
+                                                   Editable=No }
+    { 60  ;   ;Statistic Colour Code;Code10       ;TableRelation="Statistic Colour";
+                                                   CaptionML=[DEU=Statistikfarbcode;
+                                                              ENU=Statistic Colour Code];
+                                                   Description=BEDAV USC 15.10.15 }
+    { 61  ;   ;Vendor Colour Code  ;Code35        ;TableRelation="Vendor Colour"."Vendor Colour Code";
+                                                   OnValidate=VAR
+                                                                Vendor_LT@5079200 : Record 23;
+                                                                VendorColour_LT@5079202 : Record 5079214;
+                                                                VendorColoursAssigned_LT@5079201 : Record 5079217;
+                                                              BEGIN
+                                                                // BEDAV USC 08.11.15..
+                                                                IF "Vendor Colour Code" = '' THEN
+                                                                  "Vendor Colour Description" := ''
+                                                                ELSE BEGIN  // "Vendor Colour Code" <> ''
+                                                                  IF VendorColoursAssigned_LT.GET("Item No.",Colour,"Buy-from Vendor No.","Vendor Colour Code") THEN
+                                                                    "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description"
+                                                                  ELSE BEGIN
+                                                                    Vendor_LT.GET("Buy-from Vendor No.");
+                                                                    IF Vendor_LT."Unified Vendor Colour List" THEN BEGIN
+                                                                      IF VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+                                                                        "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+                                                                        IF Colour = '' THEN BEGIN
+                                                                          Colour := VendorColour_LT."Colour Code";
+                                                                          "Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
+                                                                        END;
+                                                                      END;
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                                // neue Vendor Colours Assigned und ggf. Vendor Colour eintragen
+                                                                IF (NOT VendorColoursAssigned_LT.GET("Item No.",Colour,"Buy-from Vendor No.","Vendor Colour Code")) THEN BEGIN
+                                                                  VendorColoursAssigned_LT.INIT;
+                                                                  VendorColoursAssigned_LT."Item No." := "Item No.";
+                                                                  VendorColoursAssigned_LT."Colour Code" := Colour;
+                                                                  VendorColoursAssigned_LT."Vendor No." := "Buy-from Vendor No.";
+                                                                  VendorColoursAssigned_LT."Vendor Colour Code" := "Vendor Colour Code";
+                                                                  VendorColoursAssigned_LT."Vendor Colour Description" := "Vendor Colour Description";
+                                                                  VendorColoursAssigned_LT."Colour Description" := "Colour Description";
+                                                                  VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
+                                                                  VendorColoursAssigned_LT.INSERT;
+                                                                END;
+                                                                IF Vendor_LT."Unified Vendor Colour List" THEN BEGIN
+                                                                  IF NOT VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+                                                                    VendorColour_LT.INIT;
+                                                                    VendorColour_LT."Vendor No." := "Buy-from Vendor No.";
+                                                                    VendorColour_LT."Vendor Colour Code" := "Vendor Colour Code";
+                                                                    VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
+                                                                    VendorColour_LT."Colour Code" := Colour;
+                                                                    VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
+                                                                    VendorColour_LT.INSERT;
+                                                                  END;
+                                                                END;
+                                                                // ..BEDAV USC 08.11.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Kred.-Farbe;
+                                                              ENU=Vendor Colour];
+                                                   Description=BEDAV USC 15.10.15;
+                                                   Editable=Yes }
+    { 62  ;   ;Vendor Colour Description;Text50   ;OnValidate=VAR
+                                                                Vendor_LT@5079200 : Record 23;
+                                                                VendorColour_LT@5079201 : Record 5079214;
+                                                                VendorColoursAssigned_LT@5079202 : Record 5079217;
+                                                              BEGIN
+                                                                // BEDAV USC 06.11.15
+                                                                IF "Vendor Colour Description" <> xRec."Vendor Colour Description" THEN BEGIN
+                                                                  Vendor_LT.GET("Buy-from Vendor No.");
+                                                                  IF Vendor_LT."Unified Vendor Colour List" THEN BEGIN
+                                                                    IF VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+                                                                      VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
+                                                                      VendorColour_LT.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  IF VendorColoursAssigned_LT.GET("Item No.",Colour,"Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+                                                                    VendorColoursAssigned_LT."Vendor Colour Description" := "Vendor Colour Description";
+                                                                    VendorColoursAssigned_LT.MODIFY;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kred.-Farbbeschreibung;
+                                                              ENU=Vendor Colour Description];
+                                                   Description=BEDAV USC 15.10.15 }
+    { 92  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Editable=No }
+    { 100 ;   ;Document Class      ;Option        ;OnLookup=VAR
+                                                              Vendor_LT@5079200 : Record 23;
+                                                              VendorColour_LT@5079201 : Record 5079214;
+                                                              VendorColoursAssigned_LT@5079202 : Record 5079217;
+                                                            BEGIN
+                                                            END;
+
+                                                   CaptionML=[DEU=Belegtyp;
+                                                              ENU=Document Class];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf;
+                                                                    ENU=Purchase,Sale];
+                                                   OptionString=Purchase,Sale;
+                                                   Editable=No }
+    { 101 ;   ;Size Line Line No.  ;Integer       ;CaptionML=[DEU=Zeilennr. der Größenzeile;
+                                                              ENU=Size Line Line No.];
+                                                   Editable=No }
+    { 103 ;   ;Label Price (LCY)   ;Decimal       ;CaptionML=[DEU=Etikettenpreis (MW);
+                                                              ENU=Label Price (LCY)];
+                                                   Editable=No }
+    { 106 ;   ;Line Discount %     ;Decimal       ;CaptionML=[DEU=Zeilenrabatt %;
+                                                              ENU=Line Discount %];
+                                                   Editable=No }
+    { 108 ;   ;Prefacing           ;Boolean       ;CaptionML=[DEU=Vorerfassung;
+                                                              ENU=Prefacing];
+                                                   Editable=No }
+    { 401 ;   ;Field 1             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,401);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 1;
+                                                              ENU=Size 1] }
+    { 402 ;   ;Field 2             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,402);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 2;
+                                                              ENU=Size 2] }
+    { 403 ;   ;Field 3             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,403);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 3;
+                                                              ENU=Size 3] }
+    { 404 ;   ;Field 4             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,404);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 4;
+                                                              ENU=Size 4] }
+    { 405 ;   ;Field 5             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,405);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 5;
+                                                              ENU=Size 5] }
+    { 406 ;   ;Field 6             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,406);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 6;
+                                                              ENU=Size 6] }
+    { 407 ;   ;Field 7             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,407);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 7;
+                                                              ENU=Size 7] }
+    { 408 ;   ;Field 8             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,408);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 8;
+                                                              ENU=Size 8] }
+    { 409 ;   ;Field 9             ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,409);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 9;
+                                                              ENU=Size 9] }
+    { 410 ;   ;Field 10            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,410);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 10;
+                                                              ENU=Size 10] }
+    { 411 ;   ;Field 11            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,411);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 11;
+                                                              ENU=Size 11] }
+    { 412 ;   ;Field 12            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,412);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 12;
+                                                              ENU=Size 12] }
+    { 413 ;   ;Field 13            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,413);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 13;
+                                                              ENU=Size 13] }
+    { 414 ;   ;Field 14            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,414);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 14;
+                                                              ENU=Size 14] }
+    { 415 ;   ;Field 15            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,415);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 15;
+                                                              ENU=Size 15] }
+    { 416 ;   ;Field 16            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,416);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 16;
+                                                              ENU=Size 16] }
+    { 417 ;   ;Field 17            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,417);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 17;
+                                                              ENU=Size 17] }
+    { 418 ;   ;Field 18            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,418);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 18;
+                                                              ENU=Size 18] }
+    { 419 ;   ;Field 19            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,419);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 19;
+                                                              ENU=Size 19] }
+    { 420 ;   ;Field 20            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,420);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 20;
+                                                              ENU=Size 20] }
+    { 421 ;   ;Field 21            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 21"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 21;
+                                                              ENU=Size 21] }
+    { 422 ;   ;Field 22            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 22"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 22;
+                                                              ENU=Size 22] }
+    { 423 ;   ;Field 23            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 23"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 23;
+                                                              ENU=Size 23] }
+    { 424 ;   ;Field 24            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 24"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 24;
+                                                              ENU=Size 24] }
+    { 425 ;   ;Field 25            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 25"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 25;
+                                                              ENU=Size 25] }
+    { 426 ;   ;Field 26            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 26"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 26;
+                                                              ENU=Size 26] }
+    { 427 ;   ;Field 27            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 27"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 27;
+                                                              ENU=Size 27] }
+    { 428 ;   ;Field 28            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 28"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 28;
+                                                              ENU=Size 28] }
+    { 429 ;   ;Field 29            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 29"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 29;
+                                                              ENU=Size 29] }
+    { 430 ;   ;Field 30            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 30"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 30;
+                                                              ENU=Size 30] }
+    { 431 ;   ;Field 31            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 31"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 31;
+                                                              ENU=Size 31] }
+    { 432 ;   ;Field 32            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 32"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 32;
+                                                              ENU=Size 32] }
+    { 433 ;   ;Field 33            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 33"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 33;
+                                                              ENU=Size 33] }
+    { 434 ;   ;Field 34            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 34"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 34;
+                                                              ENU=Size 34] }
+    { 435 ;   ;Field 35            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 35"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 35;
+                                                              ENU=Size 35] }
+    { 436 ;   ;Field 36            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 36"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 36;
+                                                              ENU=Size 36] }
+    { 437 ;   ;Field 37            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 37"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 37;
+                                                              ENU=Size 37] }
+    { 438 ;   ;Field 38            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 38"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 38;
+                                                              ENU=Size 38] }
+    { 439 ;   ;Field 39            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 39"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 39;
+                                                              ENU=Size 39] }
+    { 440 ;   ;Field 40            ;Code10        ;TableRelation=IF (Line Type=FILTER(Size|Print Size)) "Sizes Total".Code
+                                                                 ELSE IF (Line Type=CONST(Size Run)) "Size Runs Total".Code;
+                                                   OnValidate=BEGIN
+                                                                TestCell(Rec,FIELDNO("Field 40"));//FN ROP 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Grösse 40;
+                                                              ENU=Size 40] }
+  }
+  KEYS
+  {
+    {    ;Document Class,Document Type,Document No.,Item Category Code,Item No.,Assigned Order Line No.,Entry No.;
+                                                   SumIndexFields=Number,Total Qty.,Amount;
+                                                   Clustered=Yes }
+    {    ;Document Class,Document Type,Document No.,Item No.,Line Type,Colour;
+                                                   SumIndexFields=Number,Total Qty.,Amount }
+    {    ;Entry No.                                }
+    {    ;Item No.                                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MatrixLineWork_GT@1117300004 : Record 5079330;
+      TempOldPurchLine_GT@1117300012 : TEMPORARY Record 39;
+      MatrixLineRef_GTR@1117300007 : RecordRef;
+      MatrixLineRefSize_GTR@1117300009 : RecordRef;
+      MatrixLineFieldRef_G@1117300008 : FieldRef;
+      MatrixLineFieldRefSize_G@1117300010 : FieldRef;
+      Text5079200_G@1001 : TextConst 'DEU=Keine Größengänge zu Artikel %1 gefunden.;ENU=No Size Run to Item %1 found.';
+      Text5079202_G@1007 : TextConst 'DEU=Größe darf nicht leer sein.;ENU=Size must not be empty.';
+      Text5079203_G@1006 : TextConst 'DEU=Die Eingabe muss numerisch sein.;ENU=The Input must be numeric.';
+      Text5079204_G@1117300000 : TextConst 'DEU=Farbe %1 schon vorhanden.;ENU=Colour %1 already exist.';
+      Text5079205_G@1117300013 : TextConst 'DEU=Gesamtmenge ist kein Vielfaches der Lot-Basismenge.;ENU=Quantity <> Lot Quantity (Base) * Lot Quantity.';
+      NewOrderLineNo_G@1117300015 : Integer;
+      UseVendorColours_G@5079200 : Boolean;
+      Prefacing_G@5079201 : Boolean;
+      CurrentColour_G@5079202 : Code[35];
+
+    PROCEDURE UpdateLotQuantity@1117300001(MatrixLine_PT@1117300000 : Record 5079330);
+    VAR
+      MatrixLine_LT@1117300001 : Record 5079330;
+    BEGIN
+      MatrixLine_LT.RESET;
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLine_LT.SETRANGE("Item Category Code",MatrixLine_PT."Item Category Code");
+      MatrixLine_LT.SETRANGE("Item No.",MatrixLine_PT."Item No.");
+      MatrixLine_LT.SETRANGE("Lot Code",MatrixLine_PT."Lot Code");
+      MatrixLine_LT.SETRANGE("Assigned Order Line No.",MatrixLine_PT."Assigned Order Line No.");
+      MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+      MatrixLine_LT.SETFILTER(MatrixLine_LT."Entry No.",'<>%1',MatrixLine_PT."Entry No.");
+      IF MatrixLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          MatrixLine_LT."Lot Quantity" := MatrixLine_PT."Lot Quantity";
+          MatrixLine_LT.MODIFY;
+        UNTIL MatrixLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE AddColourLine@5079208(SizeLineNo_P@1117300007 : Integer;xLine_PT@1117300004 : Record 5079330);
+    VAR
+      MatrixLineSize_LT@1117300002 : Record 5079330;
+      MatrixLine_LT@1117300003 : Record 5079330;
+      LineNo_L@1117300006 : Integer;
+    BEGIN
+      MatrixLineSize_LT.SETRANGE("Document Class","Document Class");
+      MatrixLineSize_LT.SETRANGE("Document Type","Document Type");
+      MatrixLineSize_LT.SETRANGE("Document No.","Document No.");
+      MatrixLineSize_LT.SETRANGE("Line Type",MatrixLineSize_LT."Line Type"::Size);
+      MatrixLineSize_LT.SETRANGE("Entry No.",SizeLineNo_P);
+      MatrixLineSize_LT.FIND('-');
+
+      IF xLine_PT."Line Type" <> xLine_PT."Line Type"::"Qty." THEN BEGIN
+        MatrixLine_LT.RESET;
+        MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Purchase);
+        MatrixLine_LT.SETRANGE("Document Type",MatrixLineSize_LT."Document Type");
+        MatrixLine_LT.SETRANGE("Document No.",MatrixLineSize_LT."Document No.");
+        MatrixLine_LT.SETRANGE("Item No.",MatrixLineSize_LT."Item No.");
+        MatrixLine_LT.SETRANGE("Size Run",MatrixLineSize_LT."Size Run");
+        MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+        IF MatrixLine_LT.FINDLAST THEN
+          LineNo_L := MatrixLine_LT."Entry No." + 100
+        ELSE
+          LineNo_L := MatrixLineSize_LT."Entry No." + 100;
+      END ELSE
+        LineNo_L := "Entry No.";
+
+      "Document Class" := "Document Class"::Purchase;
+      "Document Type" := MatrixLineSize_LT."Document Type";
+      "Document No." := MatrixLineSize_LT."Document No.";
+      "Entry No." := LineNo_L;
+      "Item Category Code" := MatrixLineSize_LT."Item Category Code";
+      "Item No." := MatrixLineSize_LT."Item No.";
+      "Assigned Order Line No." := MatrixLineSize_LT."Assigned Order Line No.";
+      "Line Type" := MatrixLine_LT."Line Type"::"Qty.";
+      "Size Run" := MatrixLineSize_LT."Size Run";
+      "Size Line Line No." := MatrixLineSize_LT."Size Line Line No.";
+      "Buy-from Vendor No." := MatrixLineSize_LT."Buy-from Vendor No.";
+      "Vendor Item No." := MatrixLineSize_LT."Vendor Item No.";
+
+      "Lot Quantity" := 1;
+    END;
+
+    PROCEDURE AddUp@5079200(MatrixLine_PT@1008 : Record 5079330);
+    VAR
+      FieldNo_L@1002 : Integer;
+      Quantity_L@1003 : Decimal;
+      Total_L@1006 : Decimal;
+      Amount_L@1007 : Decimal;
+      MatrixLine_LT@1000 : Record 5079330;
+      SumMatrixLine_LT@1001 : Record 5079330;
+      SumMatrixLineRef_LTR@1005 : RecordRef;
+      SumMatrixLineFieldRef_L@1004 : FieldRef;
+      FieldSum_L@1009 : Decimal;
+      xSizeLine_L@1010 : Integer;
+      LineTotal_L@1011 : Decimal;
+      LineAmount_L@1012 : Decimal;
+      EKMatrixLine_LT@1013 : Record 5079330;
+      EKMatrixLineRef_LTR@1016 : RecordRef;
+      EKMatrixLineFieldRef_L@1014 : FieldRef;
+      UnitCost_L@1015 : Decimal;
+    BEGIN
+      // Column Sum
+      SumMatrixLine_LT.RESET;
+      SumMatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      SumMatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      SumMatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      SumMatrixLine_LT.SETRANGE("Line Type",SumMatrixLine_LT."Line Type"::Total);
+      IF SumMatrixLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SumMatrixLineRef_LTR.GETTABLE(SumMatrixLine_LT);
+          //FN ROP 11.06.18...
+          FOR FieldNo_L := FIELDNO("Field 1") TO FIELDNO("Field 40") DO BEGIN
+          //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+          // ...FN ROP 11.06.18
+            SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.FIELD(FieldNo_L);
+            SumMatrixLineFieldRef_L.VALUE('');
+          END;
+          SumMatrixLineRef_LTR.MODIFY;
+        UNTIL SumMatrixLine_LT.NEXT = 0;
+      END;
+
+      // Price Line
+      EKMatrixLine_LT.RESET;
+      EKMatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      EKMatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      EKMatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      EKMatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Unit Cost");
+
+      // Calc Sums
+      MatrixLine_LT.RESET;
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+      IF MatrixLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SumMatrixLine_LT.SETRANGE("Size Line Line No.",MatrixLine_LT."Size Line Line No.");
+          SumMatrixLine_LT.FIND('-');
+          SumMatrixLineRef_LTR.GETTABLE(SumMatrixLine_LT);
+
+          EKMatrixLine_LT.SETRANGE("Size Line Line No.",MatrixLine_LT."Size Line Line No.");
+          EKMatrixLine_LT.FIND('-');
+          EKMatrixLineRef_LTR.GETTABLE(EKMatrixLine_LT);
+
+          MatrixLineRef_GTR.GETTABLE(MatrixLine_LT);
+          IF xSizeLine_L <> MatrixLine_LT."Size Line Line No." THEN BEGIN
+            CLEAR(Total_L);
+            CLEAR(Amount_L);
+          END;
+          CLEAR(LineTotal_L);
+          CLEAR(LineAmount_L);
+
+          xSizeLine_L := MatrixLine_LT."Size Line Line No.";
+
+          //FN ROP 11.06.18...
+          FOR FieldNo_L := FIELDNO("Field 1") TO FIELDNO("Field 40") DO BEGIN
+          //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+          // ...FN ROP 11.06.18
+            SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.FIELD(FieldNo_L);
+            MatrixLineFieldRef_G := MatrixLineRef_GTR.FIELD(FieldNo_L);
+            IF NOT EVALUATE(Quantity_L,FORMAT(MatrixLineFieldRef_G.VALUE)) THEN
+              Quantity_L := 0;
+
+            IF NOT EVALUATE(FieldSum_L,FORMAT(SumMatrixLineFieldRef_L.VALUE)) THEN
+              FieldSum_L := 0;
+
+            IF (FieldSum_L + Quantity_L) <> 0 THEN
+              SumMatrixLineFieldRef_L.VALUE(FORMAT(FieldSum_L + Quantity_L))
+            ELSE
+              SumMatrixLineFieldRef_L.VALUE('');
+
+            EKMatrixLineFieldRef_L := EKMatrixLineRef_LTR.FIELD(FieldNo_L);
+            IF NOT EVALUATE(UnitCost_L,FORMAT(EKMatrixLineFieldRef_L.VALUE)) THEN
+              UnitCost_L := 0;
+
+            Total_L := Total_L + Quantity_L * MatrixLine_LT."Lot Quantity";
+            Amount_L := Amount_L + (Quantity_L * UnitCost_L * MatrixLine_LT."Lot Quantity");
+            LineTotal_L := LineTotal_L + Quantity_L * MatrixLine_LT."Lot Quantity";
+            LineAmount_L := LineAmount_L + (Quantity_L * UnitCost_L* MatrixLine_LT."Lot Quantity");
+
+          END;
+
+          SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.FIELD(SumMatrixLine_LT.FIELDNO("Total Qty."));
+          SumMatrixLineFieldRef_L.VALUE(Total_L);
+          SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.FIELD(SumMatrixLine_LT.FIELDNO(Amount));
+          SumMatrixLineFieldRef_L.VALUE(Amount_L);
+          SumMatrixLineRef_LTR.MODIFY;
+
+          MatrixLine_LT."Total Qty." := LineTotal_L;
+          MatrixLine_LT.Amount := LineAmount_L;
+          MatrixLine_LT.MODIFY;
+        UNTIL MatrixLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateLines@5079201(PurchLine_PT@1000 : Record 39;Prefacing_P@1001 : Boolean);
+    VAR
+      MatrixMgt_LC@5079200 : Codeunit 5079202;
+      RecordRef_LRR@5079201 : RecordRef;
+      SizeRunsAssigned_LT@1117300002 : Record 5079206;
+      MatrixLine_LT@1005 : Record 5079330;
+      PurchLine_LT@1006 : Record 39;
+      PurchHeader_LT@1007 : Record 38;
+      Item_LT@5079202 : Record 27;
+      Vendor_LT@5079203 : Record 23;
+      SizeLineNo_L@1008 : Integer;
+      LineNo_L@5079204 : Integer;
+    BEGIN
+      PurchLine_PT.TESTFIELD(Type,PurchLine_PT.Type::Item);
+      PurchLine_PT.TESTFIELD("No.");
+      CLEAR(SizeLineNo_L);
+
+      // Fashion beterna SFI 29.06.18 ...
+      Prefacing_G := Prefacing_P;
+      CurrentColour_G := PurchLine_PT.Colour;
+      // ... Fashion beterna SFI 29.06.18
+
+      PurchHeader_LT.GET(PurchLine_PT."Document Type",PurchLine_PT."Document No.");
+      MatrixLine_LT.RESET;
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Purchase);
+      MatrixLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      MatrixLine_LT.DELETEALL;
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_PT.Type::Item);
+      IF NOT Prefacing_P THEN
+        PurchLine_LT.SETFILTER("No.",'<>%1','')
+      ELSE
+        PurchLine_LT.SETRANGE("No.",PurchLine_PT."No.");
+      PurchLine_LT.SETRANGE("Lot Code",PurchLine_PT."Lot Code");
+      IF PurchLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SizeRunsAssigned_LT.RESET;
+          SizeRunsAssigned_LT.SETCURRENTKEY("Item No.");
+          SizeRunsAssigned_LT.SETRANGE("Item No.",PurchLine_LT."No.");
+
+          IF PurchLine_LT."Size Run" <> '' THEN
+            SizeRunsAssigned_LT.SETRANGE("Size Run",PurchLine_LT."Size Run");
+
+          IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
+            REPEAT
+              // Size Line
+              MatrixLine_LT.RESET;
+              MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Purchase);
+              MatrixLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+              MatrixLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+              MatrixLine_LT.SETRANGE("Item No.",PurchLine_LT."No.");
+              MatrixLine_LT.SETRANGE("Size Run",SizeRunsAssigned_LT."Size Run");
+              MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::Size);
+              IF PurchLine_LT."Lot Code" <> '' THEN
+                MatrixLine_LT.SETRANGE("Lot Code",PurchLine_LT."Lot Code");
+              IF MatrixLine_LT.ISEMPTY THEN BEGIN
+
+                SizeLineNo_L := SizeLineNo_L + 10000;
+                MatrixLine_LT.INIT;
+                MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+                MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+                MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+                MatrixLine_LT."Entry No." := SizeLineNo_L;
+                MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
+                MatrixLine_LT."Item No." := PurchLine_LT."No.";
+                MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
+                MatrixLine_LT."Vendor Item No.":=PurchLine_LT."Vendor Item No.";
+                MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
+                MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::Size;
+                MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
+                MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+                MatrixLine_LT."Lot Code" := PurchLine_LT."Lot Code";
+                MatrixLine_LT.Prefacing := Prefacing_P;
+                MatrixLine_LT.INSERT;
+                GetSizes(MatrixLine_LT,SizeRunsAssigned_LT);
+
+                //FN ROP 27.06.18...
+                CLEAR(MatrixMgt_LC);
+                IF MatrixMgt_LC.GetPurchLineMatrixValueForSizeTranslation(PurchLine_LT,RecordRef_LRR,Item_LT,SizeLineNo_L,Vendor_LT) THEN BEGIN
+                  LineNo_L := SizeLineNo_L;
+                  MatrixMgt_LC.SetReferenceSizesPurch(RecordRef_LRR,MatrixLine_LT,Item_LT,LineNo_L,Vendor_LT."Country/Region Code");
+                END;
+                // ...FN ROP 27.06.18
+
+                IF PurchLine_LT."Lot Code" = '' THEN
+                  CreateColourLines(PurchLine_LT,SizeRunsAssigned_LT,SizeLineNo_L)
+                ELSE
+                  CreateColourLinesFromLot(PurchLine_LT,SizeRunsAssigned_LT,SizeLineNo_L);
+
+                // PreisZeilen
+                MatrixLine_LT.INIT;
+                MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+                MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+                MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+                MatrixLine_LT."Entry No." := SizeLineNo_L + 9995;
+                MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
+                MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
+                MatrixLine_LT."Item No." := PurchLine_LT."No.";
+                MatrixLine_LT."Vendor Item No.":=PurchLine_LT."Vendor Item No.";
+                MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
+                MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Unit Cost";
+                MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
+                MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+                MatrixLine_LT.INSERT;
+
+                MatrixLine_LT.INIT;
+                MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+                MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+                MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+                MatrixLine_LT."Entry No." := SizeLineNo_L + 9996;
+                MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
+                MatrixLine_LT."Item No." := PurchLine_LT."No.";
+                MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
+                MatrixLine_LT."Vendor Item No.":=PurchLine_LT."Vendor Item No.";
+                MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
+                MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Gross Sales Price";
+                MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
+                MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+                MatrixLine_LT.INSERT;
+
+                MatrixLine_LT.INIT;
+                MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+                MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+                MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+                MatrixLine_LT."Entry No." := SizeLineNo_L + 9997;
+                MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
+                MatrixLine_LT."Item No." := PurchLine_LT."No.";
+                MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
+                MatrixLine_LT."Vendor Item No.":=PurchLine_LT."Vendor Item No.";
+                MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
+                MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Label Price";
+                MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
+                MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+                MatrixLine_LT.INSERT;
+
+                MatrixLine_LT.INIT;
+                MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+                MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+                MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+                MatrixLine_LT."Entry No." := SizeLineNo_L + 9998;
+                MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
+                MatrixLine_LT."Item No." := PurchLine_LT."No.";
+                MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
+                MatrixLine_LT."Vendor Item No.":=PurchLine_LT."Vendor Item No.";
+                MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
+                MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::Total;
+                MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
+                MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+                MatrixLine_LT.INSERT;
+
+                // USC ???
+                //BEDAV CLI 10.08.15 ..
+                //          MatrixLine_LT.RESET;
+                //          MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Purchase);
+                //          MatrixLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+                //          MatrixLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+                //          MatrixLine_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+                //          MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+                //          MatrixLine_LT.SETRANGE(Colour,PurchLine_PT.Colour);
+                //          MatrixLine_LT.FIND('-');
+                //.. BEDAV CLI 10.08.15
+
+                PickPrice(MatrixLine_LT,PurchLine_PT);
+                MatrixLine_LT.AddUp(MatrixLine_LT);
+
+                MatrixLine_LT.INIT;
+                MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+                MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+                MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+                MatrixLine_LT."Entry No." := SizeLineNo_L + 9999;
+                MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
+                MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::Space;
+                MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+                MatrixLine_LT.INSERT;
+              END;
+            UNTIL SizeRunsAssigned_LT.NEXT = 0;
+          END ELSE
+           ERROR(Text5079200_G,PurchLine_LT."No.");
+        UNTIL PurchLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetSizes@1117300004(VAR MatrixLine_PT@1117300003 : Record 5079330;SizeRunsAssigned_PT@1117300001 : Record 5079206);
+    VAR
+      SizesAssigned_LT@1117300000 : Record 5079208;
+      FieldNo_L@1117300002 : Integer;
+    BEGIN
+      SizesAssigned_LT.RESET;
+      SizesAssigned_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+      SizesAssigned_LT.SETRANGE("Size Run",SizeRunsAssigned_PT."Size Run");
+      IF SizesAssigned_LT.FIND('-') THEN BEGIN
+        //FN ROP 11.06.18...
+        FieldNo_L := MatrixLine_PT.FIELDNO("Field 1");
+        //statt:FieldNo_L := 401;
+        // ...FN ROP 11.06.18
+
+        MatrixLineRef_GTR.GETTABLE(MatrixLine_PT);
+        REPEAT
+          MatrixLineFieldRef_G := MatrixLineRef_GTR.FIELD(FieldNo_L);
+          MatrixLineFieldRef_G.VALUE(SizesAssigned_LT.Size);
+          FieldNo_L := FieldNo_L + 1;
+        UNTIL SizesAssigned_LT.NEXT = 0;
+      END;
+      MatrixLineRef_GTR.MODIFY;
+    END;
+
+    PROCEDURE CreateColourLinesFromLot@1117300000(VAR PurchLine_PT@1117300001 : Record 39;VAR SizeRunsAssigned_PT@1117300006 : Record 5079206;LineNo_P@1117300003 : Integer);
+    VAR
+      LotLines_LT@1117300002 : Record 5079212;
+      MatrixLine_LT@1117300005 : Record 5079330;
+      ColoursAssigned_LT@1117300008 : Record 5079216;
+      SizeLineNo_L@1117300007 : Integer;
+    BEGIN
+      SizeLineNo_L := LineNo_P;
+
+      // Mengen/Farben Line
+      LotLines_LT.RESET;
+      LotLines_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+      LotLines_LT.SETRANGE("Lot Code",PurchLine_PT."Lot Code");
+      LotLines_LT.SETRANGE("Size Run",SizeRunsAssigned_PT."Size Run");
+      LotLines_LT.SETRANGE("Line Type",LotLines_LT."Line Type"::Colour);
+      IF LotLines_LT.FIND('-') THEN BEGIN
+        REPEAT
+          ColoursAssigned_LT.GET(LotLines_LT."Item No.",LotLines_LT.Colour);
+
+          MatrixLine_LT.RESET;
+          MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Purchase);
+          MatrixLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+          MatrixLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+          MatrixLine_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+          MatrixLine_LT.SETRANGE("Size Run",SizeRunsAssigned_PT."Size Run");
+          MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+          MatrixLine_LT.SETRANGE(Colour,LotLines_LT.Colour);
+          IF NOT MatrixLine_LT.FIND('-') THEN BEGIN
+            LineNo_P := LineNo_P + 100;
+            MatrixLine_LT.INIT;
+            MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+            MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+            MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+            MatrixLine_LT."Entry No." := LineNo_P;
+            MatrixLine_LT."Item Category Code" := PurchLine_PT."Item Category Code";
+            MatrixLine_LT."Item No." := PurchLine_PT."No.";
+            MatrixLine_LT."Lot Code" := PurchLine_PT."Lot Code";
+            MatrixLine_LT."Lot Quantity" :=  PurchLine_PT."Lot Quantity";
+            MatrixLine_LT."Buy-from Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+            MatrixLine_LT."Vendor Item No.":= PurchLine_PT."Vendor Item No.";
+            MatrixLine_LT."Statistic Colour Code" := PurchLine_PT."Statistic Colour Code";  // BEDAV USC 05.11.15
+            MatrixLine_LT."Colour Description" := PurchLine_PT."Colour Description";  // BEDAV USC 05.11.15
+            MatrixLine_LT."Vendor Colour Code" := PurchLine_PT."Vendor Colour Code";  // BEDAV USC 05.11.15
+            MatrixLine_LT."Vendor Colour Description" := PurchLine_PT."Vendor Colour Description";  // BEDAV USC 05.11.15
+            MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
+            MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Qty.";
+            MatrixLine_LT.Colour := LotLines_LT.Colour;
+            MatrixLine_LT."Size Run" := SizeRunsAssigned_PT."Size Run";
+            MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+            MatrixLine_LT."Field 1" := LotLines_LT."Field 1";
+            MatrixLine_LT."Field 2" := LotLines_LT."Field 2";
+            MatrixLine_LT."Field 3" := LotLines_LT."Field 3";
+            MatrixLine_LT."Field 4" := LotLines_LT."Field 4";
+            MatrixLine_LT."Field 5" := LotLines_LT."Field 5";
+            MatrixLine_LT."Field 6" := LotLines_LT."Field 6";
+            MatrixLine_LT."Field 7" := LotLines_LT."Field 7";
+            MatrixLine_LT."Field 8" := LotLines_LT."Field 8";
+            MatrixLine_LT."Field 9" := LotLines_LT."Field 9";
+            MatrixLine_LT."Field 10" := LotLines_LT."Field 10";
+            MatrixLine_LT."Field 11" := LotLines_LT."Field 11";//FN ROP 11.06.18...LotLines_LT."Field 14";
+            MatrixLine_LT."Field 12" := LotLines_LT."Field 12";//FN ROP 11.06.18...LotLines_LT."Field 15";
+            MatrixLine_LT."Field 13" := LotLines_LT."Field 13";//FN ROP 11.06.18...LotLines_LT."Field 16";
+            MatrixLine_LT."Field 14" := LotLines_LT."Field 14";//FN ROP 11.06.18...LotLines_LT."Field 17";
+            MatrixLine_LT."Field 15" := LotLines_LT."Field 15";//FN ROP 11.06.18...LotLines_LT."Field 18";
+            MatrixLine_LT."Field 16" := LotLines_LT."Field 16";//FN ROP 11.06.18...LotLines_LT."Field 19";
+            MatrixLine_LT."Field 17" := LotLines_LT."Field 17";//FN ROP 11.06.18...LotLines_LT."Field 20";
+            MatrixLine_LT."Field 18" := LotLines_LT."Field 18";
+            MatrixLine_LT."Field 19" := LotLines_LT."Field 19";
+            MatrixLine_LT."Field 20" := LotLines_LT."Field 20";
+
+            //FN ROP 11.06.18...
+            MatrixLine_LT."Field 21" := LotLines_LT."Field 21";
+            MatrixLine_LT."Field 22" := LotLines_LT."Field 22";
+            MatrixLine_LT."Field 23" := LotLines_LT."Field 23";
+            MatrixLine_LT."Field 24" := LotLines_LT."Field 24";
+            MatrixLine_LT."Field 25" := LotLines_LT."Field 25";
+            MatrixLine_LT."Field 26" := LotLines_LT."Field 26";
+            MatrixLine_LT."Field 27" := LotLines_LT."Field 27";
+            MatrixLine_LT."Field 28" := LotLines_LT."Field 28";
+            MatrixLine_LT."Field 29" := LotLines_LT."Field 29";
+            MatrixLine_LT."Field 30" := LotLines_LT."Field 30";
+            MatrixLine_LT."Field 31" := LotLines_LT."Field 31";
+            MatrixLine_LT."Field 32" := LotLines_LT."Field 32";
+            MatrixLine_LT."Field 33" := LotLines_LT."Field 33";
+            MatrixLine_LT."Field 34" := LotLines_LT."Field 34";
+            MatrixLine_LT."Field 35" := LotLines_LT."Field 35";
+            MatrixLine_LT."Field 36" := LotLines_LT."Field 36";
+            MatrixLine_LT."Field 37" := LotLines_LT."Field 37";
+            MatrixLine_LT."Field 38" := LotLines_LT."Field 38";
+            MatrixLine_LT."Field 39" := LotLines_LT."Field 39";
+            MatrixLine_LT."Field 40" := LotLines_LT."Field 40";
+            // ...FN ROP 11.06.18
+
+            MatrixLine_LT.INSERT;
+            PickQuantity(MatrixLine_LT,PurchLine_PT);
+          END;
+        UNTIL LotLines_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateColourLines@1117300002(VAR PurchLine_PT@1117300001 : Record 39;VAR SizeRunsAssigned_PT@1117300006 : Record 5079206;LineNo_P@1117300003 : Integer);
+    VAR
+      MatrixMgt_LC@5079202 : Codeunit 5079202;
+      RecordRef_LRR@5079204 : RecordRef;
+      RecordRefMod_LRR@5079206 : RecordRef;
+      PurchLineColour_LT@1117300000 : Record 39;
+      ColoursAssigned_LT@1117300002 : Record 5079216;
+      MatrixLine_LT@1117300005 : Record 5079330;
+      PurchaseLineMatrixSize_LT@5079205 : Record 5079330;
+      Vendor_LT@5079201 : Record 23;
+      VendorColoursAssigned_LT@5079200 : Record 5079217;
+      Item_LT@5079203 : Record 27;
+      ShowLine_L@1117300004 : Boolean;
+      SizeLineNo_L@1117300007 : Integer;
+    BEGIN
+      SizeLineNo_L := LineNo_P;
+
+      // Mengen/Farben Line
+      ColoursAssigned_LT.RESET;
+      ColoursAssigned_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+
+      IF CurrentColour_G <> '' THEN
+        ColoursAssigned_LT.SETRANGE("Colour Code",CurrentColour_G);
+
+      IF ColoursAssigned_LT.FIND('-') THEN BEGIN
+        REPEAT
+          // kontrolliere, ob Farbe in Einkaufszeile vorkommt, sonst keine Anzeige
+          ShowLine_L := TRUE;
+          IF NOT Prefacing_G THEN BEGIN // Fashion beterna SFI 29.06.18
+            PurchLineColour_LT.RESET;
+            PurchLineColour_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+            PurchLineColour_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+            PurchLineColour_LT.SETRANGE(Type,PurchLine_PT.Type::Item);
+            PurchLineColour_LT.SETRANGE("No.",PurchLine_PT."No.");
+            PurchLineColour_LT.SETRANGE(Colour,ColoursAssigned_LT."Colour Code");
+            IF NOT PurchLineColour_LT.FIND('-') THEN
+              ShowLine_L := FALSE;
+          END;// Fashion beterna SFI 29.06.18
+
+          IF ShowLine_L THEN BEGIN
+            MatrixLine_LT.RESET;
+            MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Purchase);
+            MatrixLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+            MatrixLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+            MatrixLine_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+            MatrixLine_LT.SETRANGE("Size Run",SizeRunsAssigned_PT."Size Run");
+            MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+            MatrixLine_LT.SETRANGE(Colour,ColoursAssigned_LT."Colour Code");
+            IF NOT MatrixLine_LT.FIND('-') THEN BEGIN
+              LineNo_P := LineNo_P + 99;
+              MatrixLine_LT.INIT;
+              MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+              MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+              MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+              MatrixLine_LT."Entry No." := LineNo_P;
+              MatrixLine_LT."Item Category Code" := PurchLine_PT."Item Category Code";
+              MatrixLine_LT."Item No." := PurchLine_PT."No.";
+              MatrixLine_LT."Lot Code" := PurchLine_PT."Lot Code";
+              MatrixLine_LT."Lot Quantity" := 1;
+              MatrixLine_LT."Buy-from Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+              MatrixLine_LT."Vendor Item No.":=PurchLine_PT."Vendor Item No.";
+              MatrixLine_LT."Statistic Colour Code":=ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+              MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
+              MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
+              MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Source Qty.";
+              MatrixLine_LT.Colour := ColoursAssigned_LT."Colour Code";
+              MatrixLine_LT."Colour Description" :=  ColoursAssigned_LT."Colour Description";
+              //BEDAV CLI 22.09.15 ..
+              IF UseVendorColours_G THEN BEGIN
+                VendorColoursAssigned_LT.RESET;
+                VendorColoursAssigned_LT.SETRANGE("Item No.",MatrixLine_LT."Item No.");
+                VendorColoursAssigned_LT.SETRANGE("Colour Code",MatrixLine_LT.Colour);
+                VendorColoursAssigned_LT.SETRANGE("Vendor No.",MatrixLine_LT."Buy-from Vendor No.");
+                IF VendorColoursAssigned_LT.FINDFIRST THEN BEGIN
+                  MatrixLine_LT."Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
+                  MatrixLine_LT."Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
+                END ELSE BEGIN
+                  MatrixLine_LT."Vendor Colour Code" := '';
+                  MatrixLine_LT."Vendor Colour Description" := '';
+                END;
+              END;
+              //.. BEDAV CLI 22.09.15
+              MatrixLine_LT."Size Run" := SizeRunsAssigned_PT."Size Run";
+              MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+              MatrixLine_LT.INSERT;
+              PickQuantity(MatrixLine_LT,PurchLine_PT);
+
+              LineNo_P := LineNo_P + 100;
+              MatrixLine_LT.INIT;
+              MatrixLine_LT."Document Class" := MatrixLine_LT."Document Class"::Purchase;
+              MatrixLine_LT."Document Type" := PurchLine_PT."Document Type";
+              MatrixLine_LT."Document No." := PurchLine_PT."Document No.";
+              MatrixLine_LT."Entry No." := LineNo_P;
+              MatrixLine_LT."Item Category Code" := PurchLine_PT."Item Category Code";
+              MatrixLine_LT."Item No." := PurchLine_PT."No.";
+              MatrixLine_LT."Lot Code" := PurchLine_PT."Lot Code";
+              MatrixLine_LT."Lot Quantity" := 1;
+              MatrixLine_LT."Buy-from Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+              MatrixLine_LT."Vendor Item No.":=PurchLine_PT."Vendor Item No.";
+              MatrixLine_LT."Statistic Colour Code":=ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+              MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
+              MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
+              MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Qty.";
+              MatrixLine_LT.Colour := ColoursAssigned_LT."Colour Code";
+              MatrixLine_LT."Colour Description" :=  ColoursAssigned_LT."Colour Description";
+              //BEDAV CLI 22.09.15 ..
+              IF UseVendorColours_G THEN BEGIN
+                IF VendorColoursAssigned_LT.FINDFIRST THEN BEGIN
+                  MatrixLine_LT."Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
+                  MatrixLine_LT."Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
+                END ELSE BEGIN
+                  MatrixLine_LT."Vendor Colour Code" := '';
+                  MatrixLine_LT."Vendor Colour Description" := '';
+                END;
+              END;
+              //.. BEDAV CLI 22.09.15
+              MatrixLine_LT."Size Run" := SizeRunsAssigned_PT."Size Run";
+              MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
+              MatrixLine_LT.INSERT;
+              PickQuantity(MatrixLine_LT,PurchLine_PT);
+            END;
+          END;
+        UNTIL ColoursAssigned_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DisbandMatrixlineOrder@5079204(MatrixLine_PT@1011 : Record 5079330);
+    VAR
+      MatrixLineSize_LT@1010 : Record 5079330;
+      MatrixLine_LT@1009 : Record 5079330;
+      FieldNo_L@1006 : Integer;
+      MatrixLineRefEKPrice_LTR@1005 : RecordRef;
+      MatrixLineFieldEKRefPrice_L@1004 : FieldRef;
+      MatrixLineRefVKPrice_LTR@1003 : RecordRef;
+      MatrixLineFieldVKRefPrice_L@1002 : FieldRef;
+      MatrixLineRefLPrice_LTR@1001 : RecordRef;
+      MatrixLineFieldLRefPrice_L@1000 : FieldRef;
+      Quantity_L@1012 : Decimal;
+      DirectCost_L@1007 : Decimal;
+      VKPrice_L@1008 : Decimal;
+      LPrice_L@1013 : Decimal;
+      OrderLine_LT@1014 : Record 39;
+    BEGIN
+      MatrixLine_PT.TESTFIELD("Document Class",MatrixLine_PT."Document Class"::Purchase);
+      MatrixLine_LT.RESET;
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+      IF MatrixLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          // Die ursprünglichen Orderzeilen müssen zwischengespeichert werden
+          IF OrderLine_LT.GET(MatrixLine_LT."Document Type",MatrixLine_LT."Document No.",MatrixLine_LT."Assigned Order Line No.")
+          THEN BEGIN
+            IF NOT TempOldPurchLine_GT.GET(
+            MatrixLine_LT."Document Type",MatrixLine_LT."Document No.",MatrixLine_LT."Assigned Order Line No.") THEN BEGIN
+              TempOldPurchLine_GT.INIT;
+              TempOldPurchLine_GT := OrderLine_LT;
+              TempOldPurchLine_GT.INSERT;
+            END;
+          END;
+        UNTIL MatrixLine_LT.NEXT = 0;
+        MatrixLine_LT.FIND('-');
+        REPEAT
+          MatrixLineSize_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class");
+          MatrixLineSize_LT.SETRANGE("Document Type",MatrixLine_LT."Document Type");
+          MatrixLineSize_LT.SETRANGE("Document No.",MatrixLine_LT."Document No.");
+          MatrixLineSize_LT.SETRANGE("Entry No.",MatrixLine_LT."Size Line Line No.");
+          MatrixLineSize_LT.FIND('-');
+          MatrixLineRefSize_GTR.GETTABLE(MatrixLineSize_LT);
+
+          // Unit Cost Line
+          MatrixLine_PT.SETRANGE("Document Class",MatrixLine_LT."Document Class");
+          MatrixLine_PT.SETRANGE("Document Type",MatrixLine_LT."Document Type");
+          MatrixLine_PT.SETRANGE("Document No.",MatrixLine_LT."Document No.");
+          MatrixLine_PT.SETRANGE("Size Line Line No.",MatrixLine_LT."Size Line Line No.");
+          MatrixLine_PT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Unit Cost");
+          MatrixLine_PT.FIND('-');
+          MatrixLineRefEKPrice_LTR.GETTABLE(MatrixLine_PT);
+
+          // Unit Price Line
+          MatrixLine_PT.SETRANGE("Document Class",MatrixLine_LT."Document Class");
+          MatrixLine_PT.SETRANGE("Document Type",MatrixLine_LT."Document Type");
+          MatrixLine_PT.SETRANGE("Document No.",MatrixLine_LT."Document No.");
+          MatrixLine_PT.SETRANGE("Size Line Line No.",MatrixLine_LT."Size Line Line No.");
+          MatrixLine_PT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Gross Sales Price");
+          MatrixLine_PT.FIND('-');
+          MatrixLineRefVKPrice_LTR.GETTABLE(MatrixLine_PT);
+
+          // LabelPrice Line
+          MatrixLine_PT.SETRANGE("Document Class",MatrixLine_LT."Document Class");
+          MatrixLine_PT.SETRANGE("Document Type",MatrixLine_LT."Document Type");
+          MatrixLine_PT.SETRANGE("Document No.",MatrixLine_LT."Document No.");
+          MatrixLine_PT.SETRANGE("Size Line Line No.",MatrixLine_LT."Size Line Line No.");
+          MatrixLine_PT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Label Price");
+          MatrixLine_PT.FIND('-');
+          MatrixLineRefLPrice_LTR.GETTABLE(MatrixLine_PT);
+
+          MatrixLineRef_GTR.GETTABLE(MatrixLine_LT);
+
+          //FN ROP 11.06.18...
+          FOR FieldNo_L := MatrixLine_PT.FIELDNO("Field 1") TO MatrixLine_PT.FIELDNO("Field 40") DO BEGIN
+          //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+          // ...FN ROP 11.06.18
+            MatrixLineFieldRefSize_G := MatrixLineRef_GTR.FIELD(FieldNo_L);
+            CLEAR(Quantity_L);
+
+            IF NOT EVALUATE(Quantity_L,FORMAT(MatrixLineFieldRefSize_G.VALUE)) THEN
+              Quantity_L := 0;
+            IF Quantity_L >= 0 THEN BEGIN
+              MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.FIELD(FieldNo_L);
+              MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.FIELD(FieldNo_L);
+              MatrixLineFieldVKRefPrice_L := MatrixLineRefVKPrice_LTR.FIELD(FieldNo_L);
+              MatrixLineFieldLRefPrice_L := MatrixLineRefLPrice_LTR.FIELD(FieldNo_L);
+
+              IF NOT EVALUATE(DirectCost_L,FORMAT(MatrixLineFieldEKRefPrice_L.VALUE)) THEN
+                CLEAR(DirectCost_L);
+              IF NOT EVALUATE(VKPrice_L,FORMAT(MatrixLineFieldVKRefPrice_L.VALUE)) THEN
+                CLEAR(VKPrice_L);
+              IF NOT EVALUATE(LPrice_L,FORMAT(MatrixLineFieldLRefPrice_L.VALUE)) THEN
+                CLEAR(LPrice_L);
+
+              WriteOrderline(MatrixLine_LT,MatrixLineSize_LT,Quantity_L,FORMAT(MatrixLineFieldRefSize_G.VALUE),
+                  DirectCost_L,VKPrice_L,LPrice_L,TRUE);
+            END;
+          END;
+          // delete Assigned OrderLine
+          IF OrderLine_LT.GET(MatrixLineSize_LT."Document Type",
+                              MatrixLineSize_LT."Document No.",
+                              MatrixLineSize_LT."Assigned Order Line No.") AND
+            ((OrderLine_LT.Colour = '') OR
+            (OrderLine_LT."Size Run" = '') OR
+            (OrderLine_LT.Size = ''))
+          THEN BEGIN
+            OrderLine_LT.DELETE;
+          END;
+        UNTIL MatrixLine_LT.NEXT = 0;
+      END;
+
+      MatrixLine_LT.RESET;
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      IF NOT MatrixLine_LT.ISEMPTY THEN  // USC
+        MatrixLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE FormatCell@5079207(MatrixLine_PT@1000 : Record 5079330;FieldNo_P@1001 : Integer) : Text[30];
+    VAR
+      MatrixLineRef_LTR@1003 : RecordRef;
+      MatrixLineFieldRef_L@1004 : FieldRef;
+      Number_L@1007 : Decimal;
+    BEGIN
+      MatrixLineRef_LTR.GETTABLE(MatrixLine_PT);
+      MatrixLineFieldRef_L := MatrixLineRef_LTR.FIELD(FieldNo_P);
+
+      IF NOT EVALUATE(Number_L,FORMAT(MatrixLineFieldRef_L.VALUE())) THEN
+        EXIT(FORMAT(MatrixLineFieldRef_L.VALUE()))
+      ELSE BEGIN
+        IF MatrixLine_PT."Line Type" IN [MatrixLine_PT."Line Type"::"Unit Cost",
+                                         MatrixLine_PT."Line Type"::"Gross Sales Price",
+                                         MatrixLine_PT."Line Type"::"Label Price"]
+        THEN BEGIN
+          EXIT(FORMAT(Number_L,10,'<precision,2:5><Sign><Integer><Decimals>'));
+
+        END ELSE IF MatrixLine_PT."Line Type" <> MatrixLine_PT."Line Type"::"Qty." THEN BEGIN
+          EXIT(FORMAT(Number_L,10,'<precision,2:2><Sign><Integer><Decimals>'));
+        END ELSE
+          EXIT(FORMAT(Number_L));
+
+      END;
+    END;
+
+    PROCEDURE PickPrice@5079203(VAR MatrixLine_PT@1000 : Record 5079330;PurchLine_PT@1006 : Record 39);
+    VAR
+      MatrixLineSize_LT@1001 : Record 5079330;
+      MatrixLine_LT@1014 : Record 5079330;
+      PurchLine_LT@1005 : Record 39;
+      TempPurchLine2_LT@1003 : TEMPORARY Record 39;
+      FieldNo_L@1002 : Integer;
+      MatrixLineRefEKPrice_LTR@1007 : RecordRef;
+      MatrixLineFieldEKRefPrice_L@1004 : FieldRef;
+      MatrixLineRefVKPrice_LTR@1011 : RecordRef;
+      MatrixLineFieldVKRefPrice_L@1010 : FieldRef;
+      MatrixLineRefLPrice_LTR@1013 : RecordRef;
+      MatrixLineFieldLRefPrice_L@1012 : FieldRef;
+      SalesPriceCalcMgt_LC@5079200 : Codeunit 7000;
+      ItemVariant_LT@5079201 : Record 5401;
+    BEGIN
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.","Size Run",Size,Colour);
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",MatrixLine_PT."Item No.");
+      PurchLine_LT.SETRANGE("Size Run",MatrixLine_PT."Size Run");
+      PurchLine_LT.SETRANGE(Colour,MatrixLine_PT.Colour);
+
+      MatrixLineSize_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLineSize_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLineSize_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLineSize_LT.SETRANGE("Entry No.",MatrixLine_PT."Size Line Line No.");
+      MatrixLineSize_LT.FIND('-');
+      MatrixLineRefSize_GTR.GETTABLE(MatrixLineSize_LT);
+
+      // EK-Zeile
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLine_LT.SETRANGE("Size Line Line No.",MatrixLine_PT."Size Line Line No.");
+      MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Unit Cost");
+      MatrixLine_LT.FIND('-');
+      MatrixLineRefEKPrice_LTR.GETTABLE(MatrixLine_LT);
+
+      // VK-Zeile
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLine_LT.SETRANGE("Size Line Line No.",MatrixLine_PT."Size Line Line No.");
+      MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Gross Sales Price");
+      MatrixLine_LT.FIND('-');
+      MatrixLineRefVKPrice_LTR.GETTABLE(MatrixLine_LT);
+
+      // LabelPrice-Zeile
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLine_LT.SETRANGE("Size Line Line No.",MatrixLine_PT."Size Line Line No.");
+      MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Label Price");
+      MatrixLine_LT.FIND('-');
+      MatrixLineRefLPrice_LTR.GETTABLE(MatrixLine_LT);
+
+      MatrixLineRef_GTR.GETTABLE(MatrixLine_PT);
+
+      //FN ROP 11.06.18...
+      FOR FieldNo_L := MatrixLine_LT.FIELDNO("Field 1") TO MatrixLine_LT.FIELDNO("Field 40") DO BEGIN
+      //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+      // ...FN ROP 11.06.18
+        MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.FIELD(FieldNo_L);
+        IF FORMAT(MatrixLineFieldRefSize_G.VALUE) <> '' THEN BEGIN
+          PurchLine_LT.SETRANGE(Size,FORMAT(MatrixLineFieldRefSize_G.VALUE));
+          IF PurchLine_LT.FIND('-') THEN BEGIN
+            MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.FIELD(FieldNo_L);
+            MatrixLineFieldEKRefPrice_L.VALUE(FORMAT(PurchLine_LT."Direct Unit Cost",10,'<precision,2:2><Sign><Integer><Decimals>'));
+
+            MatrixLineFieldVKRefPrice_L := MatrixLineRefVKPrice_LTR.FIELD(FieldNo_L);
+            MatrixLineFieldVKRefPrice_L.VALUE(FORMAT(PurchLine_LT."Gross Sales Price (LCY)",10,
+                                                   '<precision,2:2><Sign><Integer><Decimals>'));
+
+            MatrixLineFieldLRefPrice_L := MatrixLineRefLPrice_LTR.FIELD(FieldNo_L);
+            MatrixLineFieldLRefPrice_L.VALUE(FORMAT(PurchLine_LT."Label Price (LCY)",10,'<precision,2:2><Sign><Integer><Decimals>'));
+
+          END ELSE BEGIN  // Pick new Price
+            TempPurchLine2_LT.RESET;
+            TempPurchLine2_LT.INIT;
+            TempPurchLine2_LT.SuspendStatusCheck(TRUE);
+            TempPurchLine2_LT := PurchLine_PT;
+            TempPurchLine2_LT."Line No." := 0;
+            // set all Quantities 0
+            TempPurchLine2_LT.Quantity := 0;
+            TempPurchLine2_LT."Outstanding Quantity" := 0;
+            TempPurchLine2_LT."Qty. to Invoice" := 0;
+            TempPurchLine2_LT."Qty. to Receive" := 0;
+            TempPurchLine2_LT."Qty. Rcd. Not Invoiced" := 0;
+            TempPurchLine2_LT."Quantity Received" := 0;
+            TempPurchLine2_LT."Quantity Invoiced" := 0;
+            TempPurchLine2_LT."Quantity (Base)" := 0;
+            TempPurchLine2_LT."Outstanding Qty. (Base)" := 0;
+            TempPurchLine2_LT."Qty. to Invoice (Base)" := 0;
+            TempPurchLine2_LT."Qty. to Receive (Base)" := 0;
+            TempPurchLine2_LT."Qty. Rcd. Not Invoiced (Base)" := 0;
+            TempPurchLine2_LT."Qty. Received (Base)" := 0;
+            TempPurchLine2_LT."Qty. Invoiced (Base)" := 0;
+            TempPurchLine2_LT."Return Qty. to Ship" := 0;
+            TempPurchLine2_LT."Return Qty. to Ship (Base)" := 0;
+            TempPurchLine2_LT."Return Qty. Shipped Not Invd." := 0;
+            TempPurchLine2_LT."Ret. Qty. Shpd Not Invd.(Base)" := 0;
+            TempPurchLine2_LT."Return Qty. Shipped" := 0;
+            TempPurchLine2_LT."Return Qty. Shipped (Base)" := 0;
+            TempPurchLine2_LT."Reserved Quantity" := 0;
+            TempPurchLine2_LT."Reserved Qty. (Base)" := 0;
+            TempPurchLine2_LT."Whse. Outstanding Qty. (Base)" := 0;
+            TempPurchLine2_LT."Qty. to Assign" := 0;
+            TempPurchLine2_LT."Qty. Assigned" := 0;
+
+            TempPurchLine2_LT."Variant Code" := '';
+            TempPurchLine2_LT.VALIDATE("No.",MatrixLine_PT."Item No.");
+            TempPurchLine2_LT.StopCreateVariants_FN(TRUE);   // sonst Erstellung aller Varianten
+            TempPurchLine2_LT."Size Run" := MatrixLine_PT."Size Run";
+            TempPurchLine2_LT.Colour := MatrixLine_PT.Colour;
+            TempPurchLine2_LT.Size := FORMAT(MatrixLineFieldRefSize_G.VALUE);
+
+            //BEDAV CLI 13.08.15 ..
+            //TempPurchLine2_LT.VALIDATE(Size);
+            //.. BEDAV CLI 13.08.15
+
+            // !!! Funktion gibt es nicht mehr: TempPurchLine2_LT.UpdateDirectUnitCost(TempPurchLine2_LT.FIELDNO(Size));   // wg. EK-Übergrößen
+
+            //BEDAV HW 10.11.15...
+            //      TempPurchLine2_LT.VALIDATE(Size);
+            //      TempPurchLine2_LT."Gross Sales Price (LCY)" := SalesPriceCalcMgt_LC.GetGrossSalesPriceForLocation_FN(
+            //                                                                              TempPurchLine2_LT.Type,
+            //                                                                              TempPurchLine2_LT."No.",
+            //                                                                              TempPurchLine2_LT."Variant Code",
+            //                                                                              TempPurchLine2_LT."Location Code",
+            //                                                                              TempPurchLine2_LT."Expected Receipt Date");
+            //      IF TempPurchLine2_LT."Gross Sales Price (LCY)" > 0 THEN
+            //        TempPurchLine2_LT.VALIDATE("Gross Sales Price (LCY)");
+            //...HB HW 10.11.15
+            TempPurchLine2_LT.CalcGrossSalesPrice_FN();                       // wg. VK-Übergrößen
+
+            MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.FIELD(FieldNo_L);
+            MatrixLineFieldEKRefPrice_L.VALUE(FORMAT(TempPurchLine2_LT."Direct Unit Cost",10,
+                                                   '<precision,2:2><Sign><Integer><Decimals>'));
+
+            MatrixLineFieldVKRefPrice_L := MatrixLineRefVKPrice_LTR.FIELD(FieldNo_L);
+            MatrixLineFieldVKRefPrice_L.VALUE(FORMAT(TempPurchLine2_LT."Gross Sales Price (LCY)",10,
+                                                     '<precision,2:2><Sign><Integer><Decimals>'));
+
+            MatrixLineFieldLRefPrice_L := MatrixLineRefLPrice_LTR.FIELD(FieldNo_L);
+            MatrixLineFieldLRefPrice_L.VALUE(FORMAT(TempPurchLine2_LT."Label Price (LCY)",10,'<precision,2:2><Sign><Integer><Decimals>')
+      );
+
+          END;
+        END;
+      END;
+
+      MatrixLineRefEKPrice_LTR.MODIFY;
+      MatrixLineRefVKPrice_LTR.MODIFY;
+      MatrixLineRefLPrice_LTR.MODIFY;
+    END;
+
+    PROCEDURE PickQuantity@5079202(VAR MatrixLine_PT@1000 : Record 5079330;PurchLine_PT@1006 : Record 39);
+    VAR
+      FashionSetup_LT@5079202 : Record 5079200;
+      Vendor_LT@5079200 : Record 23;
+      ItemVariant_LT@5079201 : Record 5401;
+      MatrixLineSize_LT@1001 : Record 5079330;
+      PurchLine_LT@1005 : Record 39;
+      FieldNo_L@1002 : Integer;
+      TempLotQty_L@1117300000 : Decimal;
+      TempTotalQty_L@1117300001 : Decimal;
+      Text001_L@1117300002 : TextConst 'DEU=Keine Einkaufszeile mit Lot %1 Farbe %2 Größe %3 gefunden.;ENU=Line not found with Lot Code %1 Colour %2 Size%3.';
+      SizeCode_L@1117300003 : Code[10];
+      LotConsistency_L@1117300004 : Boolean;
+    BEGIN
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.","Size Run",Size,Colour);
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",MatrixLine_PT."Item No.");
+      PurchLine_LT.SETRANGE("Size Run",MatrixLine_PT."Size Run");
+      PurchLine_LT.SETRANGE(Colour,MatrixLine_PT.Colour);
+      PurchLine_LT.SETRANGE("Lot Code",MatrixLine_PT."Lot Code");
+      MatrixLineSize_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLineSize_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLineSize_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLineSize_LT.SETRANGE("Entry No.",MatrixLine_PT."Size Line Line No.");
+      MatrixLineSize_LT.SETRANGE("Line Type",MatrixLine_PT."Line Type"::Size);
+      MatrixLineSize_LT.FIND('-');
+      MatrixLineRefSize_GTR.GETTABLE(MatrixLineSize_LT);
+
+      MatrixLineRef_GTR.GETTABLE(MatrixLine_PT);
+
+      //BEDAV CLI 07.08.15 ..
+      FashionSetup_LT.GET;
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",MatrixLine_PT."Item No.");
+      ItemVariant_LT.SETRANGE("Size Run",MatrixLine_PT."Size Run");
+      ItemVariant_LT.SETRANGE(Colour,MatrixLine_PT.Colour);
+      //.. BEDAV CLI 07.08.15
+
+      //FN ROP 11.06.18...
+      FOR FieldNo_L := MatrixLine_PT.FIELDNO("Field 1") TO MatrixLine_PT.FIELDNO("Field 40") DO BEGIN
+      //statt:FOR FieldNo_L := MatrixLine_PT.FIELDNO("Field 1") TO MatrixLine_PT.FIELDNO("Field 20") DO BEGIN
+      // ...FN ROP 11.06.18
+        SizeCode_L := '';
+        MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.FIELD(FieldNo_L);
+        SizeCode_L := FORMAT(MatrixLineFieldRefSize_G.VALUE);
+        IF SizeCode_L <> '' THEN BEGIN
+          PurchLine_LT.SETRANGE(Size,SizeCode_L);
+
+          //BEDAV CLI 07.08.15 ..
+          ItemVariant_LT.SETRANGE(Size,SizeCode_L);
+          Vendor_LT.GET(PurchLine_PT."Buy-from Vendor No.");   // BEDAV USC 08.11.15
+          IF (ItemVariant_LT.ISEMPTY) AND (Vendor_LT."Purchase only allowed Variants")  THEN BEGIN
+            MatrixLineFieldRef_G := MatrixLineRef_GTR.FIELD(FieldNo_L);
+            MatrixLineFieldRef_G.VALUE(FORMAT(FashionSetup_LT."Symb. Invalid Variants Matrix"));
+          END ELSE BEGIN
+          //.. BEDAV CLI 07.08.15
+
+            LotConsistency_L := CheckLotIncludesVariant(MatrixLine_PT,SizeCode_L);
+            IF LotConsistency_L THEN
+              IF NOT PurchLine_LT.FIND('-') THEN
+                ERROR(Text001_L,MatrixLine_PT."Lot Code",MatrixLine_PT.Colour,SizeCode_L);
+
+            TempLotQty_L := PurchLine_LT."Lot Quantity";
+            IF TempLotQty_L = 0 THEN
+              TempLotQty_L := 1;
+
+            IF MatrixLineSize_LT.Prefacing THEN BEGIN
+              PurchLine_LT.CALCSUMS(Quantity);
+              TempTotalQty_L := PurchLine_LT.Quantity;
+              MatrixLineFieldRef_G := MatrixLineRef_GTR.FIELD(FieldNo_L);
+              IF PurchLine_LT.Quantity <> 0 THEN
+                MatrixLineFieldRef_G.VALUE(FORMAT(PurchLine_LT.Quantity / TempLotQty_L));
+            END ELSE BEGIN
+              IF MatrixLine_PT."Line Type" = MatrixLine_PT."Line Type"::"Source Qty." THEN BEGIN
+                PurchLine_LT.CALCSUMS("Outstanding Quantity");
+                TempTotalQty_L := PurchLine_LT."Outstanding Quantity";
+                MatrixLineFieldRef_G := MatrixLineRef_GTR.FIELD(FieldNo_L);
+                IF PurchLine_LT."Outstanding Quantity" <> 0 THEN
+                  MatrixLineFieldRef_G.VALUE(FORMAT(PurchLine_LT."Outstanding Quantity" / TempLotQty_L));
+              END ELSE BEGIN
+                PurchLine_LT.CALCSUMS("Qty. to Receive");
+                TempTotalQty_L := PurchLine_LT."Qty. to Receive";
+                MatrixLineFieldRef_G := MatrixLineRef_GTR.FIELD(FieldNo_L);
+                IF PurchLine_LT."Qty. to Receive" <> 0 THEN
+                  MatrixLineFieldRef_G.VALUE(FORMAT(PurchLine_LT."Qty. to Receive" / TempLotQty_L));
+              END;
+            END;
+
+            IF LotConsistency_L THEN BEGIN
+              IF TempTotalQty_L / TempLotQty_L <> PurchLine_LT."Lot Quantity (Base)" THEN
+                ERROR(Text5079205_G);
+            END;
+          END;
+        END;
+      END;
+      MatrixLineRef_GTR.MODIFY;
+    END;
+
+    PROCEDURE TestCell@5079206(MatrixLine_PT@1000 : Record 5079330;FieldNo_P@1001 : Integer);
+    VAR
+      Vendor_LT@1140000 : Record 23;
+      ColoursAssigned_LT@1117300001 : Record 5079216;
+      VendorColours_LT@1117300000 : Record 5079214;
+      MatrixLineRef_LTR@1003 : RecordRef;
+      MatrixLineFieldRef_L@1004 : FieldRef;
+      MatrixLineSize_LT@1005 : Record 5079330;
+      Number_L@1007 : Decimal;
+    BEGIN
+      MatrixLineSize_LT.SETRANGE("Document Class",MatrixLine_PT."Document Class");
+      MatrixLineSize_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      MatrixLineSize_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      MatrixLineSize_LT.SETRANGE("Entry No.",MatrixLine_PT."Size Line Line No.");
+      MatrixLineSize_LT.FIND('-');
+      MatrixLineRefSize_GTR.GETTABLE(MatrixLineSize_LT);
+      MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.FIELD(FieldNo_P);
+
+      IF FORMAT(MatrixLineFieldRefSize_G.VALUE()) = '' THEN
+        ERROR(Text5079202_G);
+
+      MatrixLineRef_LTR.GETTABLE(MatrixLine_PT);
+      MatrixLineFieldRef_L := MatrixLineRef_LTR.FIELD(FieldNo_P);
+
+      IF NOT EVALUATE(Number_L,FORMAT(MatrixLineFieldRef_L.VALUE())) AND (FORMAT(MatrixLineFieldRef_L.VALUE()) <> '') THEN
+        ERROR(Text5079203_G);
+
+      IF "Line Type"="Line Type"::"Qty." THEN BEGIN
+        TESTFIELD(Colour);
+        IF UseVendorColours_G THEN
+          // BEDAV USC 15.10.15...
+          IF NOT VendorColours_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+            VendorColours_LT."Vendor No." := "Buy-from Vendor No.";
+            VendorColours_LT."Vendor Colour Code" := "Vendor Colour Code";
+            VendorColours_LT."Vendor Colour Description" := "Vendor Colour Description";
+            VendorColours_LT."Colour Code" := Colour;
+            VendorColours_LT."Statistic Colour Code" := "Statistic Colour Code";
+            VendorColours_LT.INSERT;
+          END;
+          // ...BEDAV USC 15.10.15
+        IF NOT ColoursAssigned_LT.GET("Item No.",Colour) THEN BEGIN
+          ColoursAssigned_LT.INIT;
+          ColoursAssigned_LT."Item No." := "Item No.";
+          ColoursAssigned_LT."Colour Code" := Colour;
+          ColoursAssigned_LT."Colour Description" := "Colour Description";
+          ColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 15.10.15
+          ColoursAssigned_LT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE WriteOrderline@5079205(MatrixLine_PT@1000 : Record 5079330;SizeLine_PT@1001 : Record 5079330;Quant_P@1006 : Decimal;Size_P@1003 : Code[10];DirectCost_P@1002 : Decimal;VKPrice_P@1004 : Decimal;LPrice_P@1005 : Decimal;DisbandAtCurrPos_P@1117300002 : Boolean);
+    VAR
+      PurchLine_LT@1008 : Record 39;
+      NewPurchLine_LT@1009 : Record 39;
+      ItemIdentifier_LT@1117300000 : Record 5079220;
+      QuantBase_L@1117300001 : Decimal;
+    BEGIN
+      MatrixLine_PT.FIND;
+      TempOldPurchLine_GT.GET(MatrixLine_PT."Document Type",MatrixLine_PT."Document No.",MatrixLine_PT."Assigned Order Line No.");
+
+      IF NOT DisbandAtCurrPos_P THEN BEGIN
+        PurchLine_LT.RESET;
+        PurchLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+        PurchLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+        IF PurchLine_LT.FIND('+') THEN
+          NewOrderLineNo_G := PurchLine_LT."Line No."
+        ELSE
+          CLEAR(NewOrderLineNo_G);
+      END ELSE BEGIN
+        IF NewOrderLineNo_G = 0 THEN
+          NewOrderLineNo_G := SizeLine_PT."Assigned Order Line No.";
+      END;
+
+      QuantBase_L := Quant_P;
+      Quant_P := Quant_P * MatrixLine_PT."Lot Quantity";
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.","Size Run",Size,Colour);
+      PurchLine_LT.SETRANGE("Document Type",MatrixLine_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",MatrixLine_PT."Document No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",SizeLine_PT."Item No.");
+      PurchLine_LT.SETRANGE("Size Run",SizeLine_PT."Size Run");
+      PurchLine_LT.SETRANGE(Size,Size_P);
+      PurchLine_LT.SETRANGE(Colour,MatrixLine_PT.Colour);
+      PurchLine_LT.SETRANGE("Lot Code",MatrixLine_PT."Lot Code");
+      IF PurchLine_LT.FIND('-') THEN BEGIN    // Lot there -> change Values
+
+        // BEDAV MTH 25.04.13
+        //BEDAV CLI 12.08.15 ..
+        //statt: IF SizeLine_PT.Prefacing THEN
+        //statt: PurchLine_LT.VALIDATE(Quantity,Quant_P)
+        //statt:   ELSE BEGIN
+        IF SizeLine_PT.Prefacing THEN BEGIN
+          PurchLine_LT.VALIDATE(Quantity,Quant_P);
+          PurchLine_LT.VALIDATE(Colour,MatrixLine_PT.Colour);
+          PurchLine_LT.VALIDATE("Vendor Colour Code",MatrixLine_PT."Vendor Colour Code");
+        END ELSE BEGIN
+        //.. BEDAV CLI 12.08.15
+          IF ABS(Quant_P) > ABS(PurchLine_LT."Outstanding Quantity") THEN BEGIN
+            PurchLine_LT.NonPriceActualization_FN(TRUE);
+            PurchLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+            PurchLine_LT.WareHouseAllowOvership_FN(TRUE);
+          END;
+          PurchLine_LT.VALIDATE("Qty. to Receive",Quant_P);
+        END;
+        PurchLine_LT."Lot Code" := MatrixLine_PT."Lot Code";
+
+        IF SizeLine_PT.Prefacing THEN
+          PurchLine_LT."Lot Quantity" := MatrixLine_PT."Lot Quantity";
+
+        //BEDAV CLI 12.08.15 ..
+        //statt: PurchLine_LT."Lot Quantity (Base)" := QuantBase_L;
+        //statt: PurchLine_LT.VALIDATE("Direct Unit Cost",DirectCost_P);
+        //statt: PurchLine_LT.VALIDATE("Gross Sales Price (LCY)",VKPrice_P);
+        //statt: PurchLine_LT.VALIDATE("Label Price (LCY)",LPrice_P);
+        //statt: PurchLine_LT.MODIFY;
+        IF Quant_P = 0 THEN BEGIN
+          PurchLine_LT.DELETE;
+        END ELSE BEGIN
+          PurchLine_LT."Lot Quantity (Base)" := QuantBase_L;
+          PurchLine_LT.VALIDATE("Direct Unit Cost",DirectCost_P);
+          PurchLine_LT.VALIDATE("Gross Sales Price (LCY)",VKPrice_P);
+          PurchLine_LT.VALIDATE("Label Price (LCY)",LPrice_P);
+          PurchLine_LT.MODIFY;
+        END;
+        //.. BEDAV CLI 12.08.15
+
+      END ELSE BEGIN   // new Line
+        IF Quant_P > 0 THEN BEGIN
+          IF NOT DisbandAtCurrPos_P THEN
+            NewOrderLineNo_G := NewOrderLineNo_G + 10000
+          ELSE
+            NewOrderLineNo_G := NewOrderLineNo_G + 10;
+
+          NewPurchLine_LT.INIT;
+          NewPurchLine_LT."Document Type" := MatrixLine_PT."Document Type";
+          NewPurchLine_LT."Document No." := MatrixLine_PT."Document No.";
+          NewPurchLine_LT."Line No." := NewOrderLineNo_G;
+
+          IF NOT NewPurchLine_LT.INSERT(TRUE) THEN BEGIN
+            REPEAT
+              NewOrderLineNo_G := NewOrderLineNo_G + 10;
+              NewPurchLine_LT."Line No." := NewOrderLineNo_G;
+            UNTIL NewPurchLine_LT.INSERT(TRUE);
+          END;
+
+          NewPurchLine_LT.VALIDATE(Type,NewPurchLine_LT.Type::Item);
+          NewPurchLine_LT.VALIDATE("No.",SizeLine_PT."Item No.");
+          NewPurchLine_LT.VALIDATE(Colour,MatrixLine_PT.Colour);
+          NewPurchLine_LT.VALIDATE("Size Run",MatrixLine_PT."Size Run");
+          NewPurchLine_LT.VALIDATE(Size,Size_P);
+          NewPurchLine_LT."Lot Code" := MatrixLine_PT."Lot Code";
+          NewPurchLine_LT."Lot Quantity" := MatrixLine_PT."Lot Quantity";
+          NewPurchLine_LT."Lot Quantity (Base)" := QuantBase_L;
+          NewPurchLine_LT.VALIDATE(Quantity,Quant_P);
+          NewPurchLine_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";  // BEDAV USC 15.10.15
+          NewPurchLine_LT."Colour Description" := MatrixLine_PT."Colour Description";
+          NewPurchLine_LT."Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";  // BEDAV USC 15.10.15
+          NewPurchLine_LT."Vendor Colour Description" := MatrixLine_PT."Vendor Colour Description";  // BEDAV USC 15.10.15
+
+          NewPurchLine_LT.VALIDATE("Direct Unit Cost",DirectCost_P);
+          NewPurchLine_LT.VALIDATE("Gross Sales Price (LCY)",VKPrice_P);
+          NewPurchLine_LT.VALIDATE("Label Price (LCY)",LPrice_P);
+
+          NewPurchLine_LT.Brand := TempOldPurchLine_GT.Brand;
+          NewPurchLine_LT.Division := TempOldPurchLine_GT.Division;
+          NewPurchLine_LT."Main Waregroup" := TempOldPurchLine_GT."Main Waregroup";
+          NewPurchLine_LT."Campaign No." := TempOldPurchLine_GT."Campaign No.";
+          NewPurchLine_LT."Order Season" := TempOldPurchLine_GT."Order Season";
+          IF NewPurchLine_LT."Ident Numbers Type" = NewPurchLine_LT."Ident Numbers Type"::EAN THEN BEGIN
+            ItemIdentifier_LT.RESET;
+            ItemIdentifier_LT.SETCURRENTKEY("Item No.","Vendor Colour","Size Run",Size);
+            ItemIdentifier_LT.SETRANGE("Item No.",SizeLine_PT."Item No.");
+            ItemIdentifier_LT.SETRANGE("Colour Code",MatrixLine_PT.Colour);  // BEDAV USC 15.10.15
+            ItemIdentifier_LT.SETRANGE("Size Run",MatrixLine_PT."Size Run");
+            ItemIdentifier_LT.SETRANGE(Size,Size_P);
+            IF ItemIdentifier_LT.FINDFIRST THEN  // BEDAV USC 15.10.15
+              NewPurchLine_LT."EAN-Code" := ItemIdentifier_LT.Code;
+          END;
+          NewPurchLine_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckLotIncludesVariant@1117300003(MatrixLine_PT@1117300000 : Record 5079330;ToCheckSizeCode_P@1117300001 : Code[10]) CheckThisSize : Boolean;
+    VAR
+      LotHead_LT@1117300002 : Record 5079211;
+      LotSizeLine_LT@1117300003 : Record 5079212;
+      LotColourLine_LT@1117300004 : Record 5079212;
+      LotSizeLineRef_LTR@1117300005 : RecordRef;
+      LotColourLineRef_LTR@1117300006 : RecordRef;
+      LotSizeFieldRef_L@1117300008 : FieldRef;
+      LotColourFieldRef_L@1117300007 : FieldRef;
+      SizeCode_L@1117300010 : Code[10];
+      SizeQty_L@1117300011 : Decimal;
+      i_L@1117300009 : Integer;
+    BEGIN
+      CheckThisSize := FALSE;
+      IF (MatrixLine_PT."Lot Code" <> '') AND (ToCheckSizeCode_P <> '') THEN BEGIN
+        LotHead_LT.GET(MatrixLine_PT."Item No.",MatrixLine_PT."Lot Code");
+        LotSizeLine_LT.RESET;
+        LotSizeLine_LT.SETRANGE("Item No.",LotHead_LT."Item No.");
+        LotSizeLine_LT.SETRANGE("Lot Code",LotHead_LT."Lot Code");
+        LotSizeLine_LT.SETRANGE("Size Run",MatrixLine_PT."Size Run");
+        LotSizeLine_LT.SETRANGE("Line Type",LotSizeLine_LT."Line Type"::Size);
+        LotSizeLine_LT.FIND('-');
+        LotSizeLineRef_LTR.GETTABLE(LotSizeLine_LT);
+        //FN ROP 11.06.18...
+        FOR i_L := LotSizeLine_LT.FIELDNO(LotSizeLine_LT."Field 1") TO  LotSizeLine_LT.FIELDNO(LotSizeLine_LT."Field 40") DO BEGIN
+        //statt:FOR i_L := LotSizeLine_LT.FIELDNO(LotSizeLine_LT."Field 1") TO  LotSizeLine_LT.FIELDNO(LotSizeLine_LT."Field 20") DO BEGIN
+        // ...FN ROP 11.06.18
+          SizeCode_L := '';
+          SizeQty_L := 0;
+          LotSizeFieldRef_L := LotSizeLineRef_LTR.FIELD(i_L);
+          SizeCode_L := FORMAT(LotSizeFieldRef_L.VALUE);
+          IF SizeCode_L = ToCheckSizeCode_P THEN BEGIN
+            LotColourLine_LT.RESET;
+            LotColourLine_LT.SETRANGE("Item No.",LotHead_LT."Item No.");
+            LotColourLine_LT.SETRANGE("Lot Code",LotHead_LT."Lot Code");
+            LotColourLine_LT.SETRANGE("Line Type",LotColourLine_LT."Line Type"::Colour);
+            LotColourLine_LT.SETRANGE(Colour,MatrixLine_PT.Colour);
+            LotColourLine_LT.SETRANGE("Size Run",MatrixLine_PT."Size Run");
+            IF LotColourLine_LT.FIND('-') THEN BEGIN
+              LotColourLineRef_LTR.GETTABLE(LotColourLine_LT);
+              LotColourFieldRef_L := LotColourLineRef_LTR.FIELD(i_L);
+              IF NOT EVALUATE(SizeQty_L,FORMAT(LotColourFieldRef_L.VALUE)) THEN
+                SizeQty_L := 0;
+              IF SizeQty_L <> 0 THEN BEGIN
+                CheckThisSize := TRUE;
+                i_L := LotSizeLine_LT.FIELDNO(LotSizeLine_LT."Field 20") + 1;
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE PriceToRightSide@1119402001(VAR MatrixLine_LP@1119402000 : Record 5079330;FieldNr_P@1119402001 : Integer);
+    VAR
+      MatrixLine_LRR@1119402002 : RecordRef;
+      MatrixLine_LFR@1119402003 : FieldRef;
+      FieldVal_L@1119402004 : Code[10];
+      k@1119402006 : Integer;
+      SizeMxLine_LT@1119402007 : Record 5079330;
+      SizeMxLine_LRR@1119402008 : RecordRef;
+      SizeMxLine_LFR@1119402009 : FieldRef;
+      Size_L@1119402010 : Code[10];
+    BEGIN
+      IF MatrixLine_LP."Line Type" IN[3,4,5,6] THEN BEGIN
+        SizeMxLine_LT.RESET;
+        SizeMxLine_LT.SETRANGE("Document Class",MatrixLine_LP."Document Class");
+        SizeMxLine_LT.SETRANGE("Document Type",MatrixLine_LP."Document Type");
+        SizeMxLine_LT.SETRANGE("Document No.",MatrixLine_LP."Document No.");
+        SizeMxLine_LT.SETRANGE("Entry No.",MatrixLine_LP."Size Line Line No.");
+        SizeMxLine_LT.SETRANGE("Item No.",MatrixLine_LP."Item No.");
+        SizeMxLine_LT.SETRANGE("Lot Code",MatrixLine_LP."Lot Code");
+        SizeMxLine_LT.SETRANGE("Line Type",SizeMxLine_LT."Line Type"::Size);
+        SizeMxLine_LT.SETRANGE(Colour,MatrixLine_LP.Colour);
+        SizeMxLine_LT.SETRANGE("Size Run",MatrixLine_LP."Size Run");
+        SizeMxLine_LT.FINDFIRST;
+        SizeMxLine_LRR.GETTABLE(SizeMxLine_LT);
+
+        MatrixLine_LRR.GETTABLE(MatrixLine_LP);
+        MatrixLine_LFR := MatrixLine_LRR.FIELD(FieldNr_P);
+        FieldVal_L := MatrixLine_LFR.VALUE;
+        //FN ROP 11.06.18...
+        FOR k := FieldNr_P TO FIELDNO("Field 40") DO BEGIN
+        //statt:FOR k := FieldNr_P TO FIELDNO("Field 20") DO BEGIN
+        // ...FN ROP 11.06.18
+
+          Size_L := '';
+          SizeMxLine_LFR := SizeMxLine_LRR.FIELD(k);
+          Size_L := FORMAT(SizeMxLine_LFR.VALUE);
+          IF Size_L <> '' THEN BEGIN
+            MatrixLine_LFR := MatrixLine_LRR.FIELD(k);
+            MatrixLine_LFR.VALUE := FieldVal_L;
+          END;
+        END;
+        MatrixLine_LRR.MODIFY;
+      END;
+    END;
+
+    PROCEDURE CheckItemVariant@5079210(VAR PurchLineMatrix_PT@5079206 : Record 5079330);
+    VAR
+      FashionSetup_LT@5079209 : Record 5079200;
+      ItemVariant_LT@5079204 : Record 5401;
+      PurchMatrixSizeLine_LT@5079203 : Record 5079330;
+      RecRefSizeLine_LRR@5079207 : RecordRef;
+      RecRefSize_LRR@5079200 : RecordRef;
+      FieldRefSizeLine_LFR@5079201 : FieldRef;
+      FieldRefSize_LFR@5079208 : FieldRef;
+      HasChanged_L@5079205 : Boolean;
+      Index_L@5079202 : Integer;
+      Size_L@5079210 : Code[10];
+    BEGIN
+      // BEDAV CLI 14.08.15 ..
+      FashionSetup_LT.GET;
+      PurchMatrixSizeLine_LT.RESET;
+      PurchMatrixSizeLine_LT.SETRANGE("Document Class",PurchLineMatrix_PT."Document Class");
+      PurchMatrixSizeLine_LT.SETRANGE("Document Type",PurchLineMatrix_PT."Document Type");
+      PurchMatrixSizeLine_LT.SETRANGE("Document No.",PurchLineMatrix_PT."Document No.");
+      PurchMatrixSizeLine_LT.SETRANGE("Item No.",PurchLineMatrix_PT."Item No.");
+      PurchMatrixSizeLine_LT.SETRANGE("Line Type",PurchMatrixSizeLine_LT."Line Type"::Size);
+      PurchMatrixSizeLine_LT.FINDFIRST;
+
+      RecRefSizeLine_LRR.GETTABLE(PurchMatrixSizeLine_LT);
+      RecRefSize_LRR.GETTABLE(PurchLineMatrix_PT);
+
+      //FN ROP 11.06.18...
+      FOR Index_L := PurchMatrixSizeLine_LT.FIELDNO("Field 1") TO PurchMatrixSizeLine_LT.FIELDNO("Field 40") DO BEGIN
+      //statt:FOR Index_L := PurchMatrixSizeLine_LT.FIELDNO("Field 1") TO PurchMatrixSizeLine_LT.FIELDNO("Field 20") DO BEGIN
+      // ...FN ROP 11.06.18
+        CLEAR(Size_L);
+        FieldRefSizeLine_LFR := RecRefSizeLine_LRR.FIELD(Index_L);
+        FieldRefSize_LFR := RecRefSize_LRR.FIELD(Index_L);
+
+        Size_L := FieldRefSizeLine_LFR.VALUE;
+
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Colour);
+        ItemVariant_LT.SETRANGE("Item No.",PurchLineMatrix_PT."Item No.");
+        ItemVariant_LT.SETRANGE(Colour,PurchLineMatrix_PT.Colour);
+        ItemVariant_LT.SETRANGE("Size Run",PurchLineMatrix_PT."Size Run");
+        ItemVariant_LT.SETRANGE(Size,Size_L);
+        IF NOT ItemVariant_LT.FINDFIRST THEN BEGIN
+          FieldRefSize_LFR.VALUE(FashionSetup_LT."Symb. Invalid Variants Matrix");
+          HasChanged_L := TRUE;
+        END;
+      END;
+      IF HasChanged_L THEN
+        RecRefSize_LRR.MODIFY;
+      //.. BEDAV CLI 14.08.15
+    END;
+
+    PROCEDURE SetVendorColours@5079209(UseVendorColours_P@5079200 : Boolean);
+    BEGIN
+      UseVendorColours_G := UseVendorColours_P;
+    END;
+
+    BEGIN
+    {
+      BEDAV   MTH 25.04.13 Kein löschen von Einkaufszeilen, wenn Menge "0" eingegeben wurde
+      BEDAV   USC 13.05.14 Colour Text => Colour Description
+      BEDAV   SF  26.03.15 Preise 5 Stellig anzeigen!
+      BEDAV   CLI 07.08.15 Fkt. PickQuantity erweitert => Nicht vorhandene Varianten mit eingerichteter Zeichenfolge belegen
+      BEDAV   CLI 13.08.15 Fkt. PickPrice geändert
+      BEDAV   CLI 14.08.15 Colour - OnValidate und OnLookup erweitert => Prüfung auf Fashion Setup "Einkauf nur erlaubte Varianten"
+      BEDAV   CLI 21.09.15 Colour - OnLookup und Fkt. TestCell => Prüfung auf Kennzeichen "Use Vendor Colours"
+      BEDAV   CLI 22.09.15 Fkt. CreateColourLines erweitert
+                           Fkt. WriteOrderLine erweitert
+                           Fkt. SetVendorColours eingefügt
+      BEDAV   CLI 30.09.15 Colour - OnValidate angepasst
+      BEDAV   USC 15.10.15    + 05.11.15 Anpassungen an neues Farbdatenmodell
+      beterna USC 01.03.2018  - #1074 Code10 => Code20 bei Item Category Code
+      beterna ROP 11.06.2018  - #1141 Fields 421..440, Anp. Fkt. AddUp, CreateColourLinesFromLot, PickPrice, CheckLotIncludesVariant, PriceToRightSide, CheckItemVariant, PickQuantity, DisbandMatrixlineOrder
+      beterna ROP 27.06.2018  - #1139 "Line Type" um Referenzgröße erweitert
+      beterna SFI 29.06.18 Anp. das auch alle Farben angezeigt werden, wenn keine Farbe in Bestellzeile vorhanden
+    }
+    END.
+  }
+}
+

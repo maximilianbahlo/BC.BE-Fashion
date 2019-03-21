@@ -1,0 +1,1153 @@
+﻿OBJECT Codeunit 5053259 POS ZVT Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.08.18;
+    Time=11:07:59;
+    Version List=BE.POS 10.00 SIL,WCF;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text7000@1117300011 : TextConst 'DEU=Belegnummer ungültig!;ESP=Número de documento no válido!;FRA=Numéro de document incorrect!;ITA=Numero documento valido!;DES=Belegnummer ungültig!;DEA=Belegnummer ungültig!';
+      Text7001@1117300012 : TextConst 'DEU=Betrag negativ eingeben!;ENU=Enter Amount negative!;ESP=Introduzca la cantidad es negativa!;FRA=Entrez le montant est négatif!;ITA=Inserire importo è negativo!;DES=Betrag negativ eingeben!;DEA=Betrag negativ eingeben!';
+      Text7002@1117300013 : TextConst 'DEU=Betrag muss %1 sein!;ENU=Amount must be %1!;ESP=El importe debe ser %1!;FRA=Le montant doit être %1!;ITA=L''importo deve essere %1!;DES=Betrag muss %1 sein!;DEA=Betrag muss %1 sein!';
+      Text7003@1117300016 : TextConst 'DEU=Nochmal versuchen?;ESP=Inténtelo de nuevo?;FRA=Essayez à nouveau?;ITA=Prova di nuovo?;DES=Nochmal versuchen?;DEA=Nochmal versuchen?';
+      Text7005@1117300014 : TextConst 'DEU=Storno von Kartengutschriften ist nicht erlaubt!;ESP=No se permite la cancelación de la tarjeta de crédito!;FRA=Annulation du crédit de la carte n''est pas permis!;ITA=Annullamento di una carta di credito non è permesso!;DES=Storno von Kartengutschriften ist nicht erlaubt!;DEA=Storno von Kartengutschriften ist nicht erlaubt!';
+      Text7006@1117300017 : TextConst 'DEU=Vorgang wurde ans Terminal übergeben,\bitte warten...;ESP=La operación se ha entregado al panel \ favor espere ...;FRA=L''opération a été remis au panneau \ s''il vous plaît patienter ...;ITA=L''operazione è stata consegnata al pannello \ attendere prego ...;DES=Vorgang wurde ans Terminal übergeben,\bitte warten...;DEA=Vorgang wurde ans Terminal übergeben,\bitte warten...';
+      Text7007@1117300018 : TextConst 'DEU=Vorgang wurde ans Terminal übergeben,\bitte Karte %1 benutzen!;ESP=La operación se ha entregado al panel \ por favor utilice un mapa %1!;FRA=L''opération a été remis au panneau \ s''il vous plaît utiliser la carte %1!;ITA=L''operazione è stata consegnata al pannello \ utilizzare mappa %1!;DES=Vorgang wurde ans Terminal übergeben,\bitte Karte %1 benutzen!;DEA=Vorgang wurde ans Terminal übergeben,\bitte Karte %1 benutzen!';
+      Text7008@1117300005 : TextConst 'DEU=Kassenschnittbefehl wurde ans Terminal übergeben,\bitte warten...;ESP=interfaz de comandos de control y caja fue entregada al panel \ favor espere ...;FRA=commande d''interface de caisse enregistreuse a été remis au panneau \ s''il vous plaît patienter ...;ITA=comando di interfaccia registratore di cassa è stato consegnato al pannello \ attendere prego ...;DES=Kassenschnittbefehl wurde ans Terminal übergeben,\bitte warten...;DEA=Kassenschnittbefehl wurde ans Terminal übergeben,\bitte warten...';
+      Text7010@1117300019 : TextConst 'DEU=EC-Cash-Terminal Fehler:\;ESP=CE de error terminal de efectivo: \;FRA=CE erreur terminal de trésorerie: \;ITA=Errore di terminale EC cash: \;DES=EC-Cash-Terminal Fehler:\;DEA=EC-Cash-Terminal Fehler:\';
+      Text7011@1117300020 : TextConst 'DEU=Systemfehler;ESP=error del sistema;FRA=erreur système;ITA=errore di sistema;DES=Systemfehler;DEA=Systemfehler';
+      Text7012@1140000 : TextConst 'DEU=Storno am Terminal erfolgreich durchgeführt?;ESP=Cancelación llevó a cabo con éxito en la terminal?;FRA=Annulation effectuée avec succès au terminal?;ITA=Annullamento effettuato con successo presso il terminale?;DES=Storno am Terminal erfolgreich durchgeführt?;DEA=Storno am Terminal erfolgreich durchgeführt?';
+      Text5053250@1140006 : TextConst 'DEU=Prüfsumme falsch!;ESP=Suma de comprobación incorrecta!;FRA=Checksum tort!;ITA=Checksum sbagliato!;DES=Prüfsumme falsch!;DEA=Prüfsumme falsch!';
+      Text5053251@1140005 : TextConst 'DEU=Karte konnte nicht identifiziert werden!;ESP=La tarjeta no pudo ser identificado!;FRA=Carte n''a pas pu être identifié!;ITA=La scheda non poteva essere identificato!;DES=Karte konnte nicht identifiziert werden!;DEA=Karte konnte nicht identifiziert werden!';
+      Text5053252@1140004 : TextConst 'DEU=Kartennummer darf nur aus Zahlen bestehen!;ESP=número de la tarjeta sólo debe contener números!;FRA=numéro de carte ne doit contenir que des chiffres!;ITA=Il numero della carta può consistere solo in numeri!;DES=Kartennummer darf nur aus Zahlen bestehen!;DEA=Kartennummer darf nur aus Zahlen bestehen!';
+      Text5053253@1140003 : TextConst 'DEU=Fehler bei der Prüfsumme!;ESP=Error en la suma de control!;FRA=Erreur dans la somme de contrôle!;ITA=Problemi con la somma di controllo!;DES=Fehler bei der Prüfsumme!;DEA=Fehler bei der Prüfsumme!';
+      Text5053254@1140002 : TextConst 'DEU=Kartendaten konnten nicht ausgewertet werden!;ESP=datos de los mapas no se pudieron evaluar!;FRA=Les données cartographiques ne peuvent pas être évaluées!;ITA=I dati della mappa non potevano essere valutati!;DES=Kartendaten konnten nicht ausgewertet werden!;DEA=Kartendaten konnten nicht ausgewertet werden!';
+      ECLoginOccurred_G@1140001 : Boolean;
+      Wrapper_GD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.ZVT.NAV" RUNONCLIENT;
+      Text8000_G@5079200 : TextConst 'DEU=Unterschrift;ENU=Signature;ESP=firma;FRA=signature;ITA=firma;DES=Unterschrift;DEA=Unterschrift';
+      Text8001_G@50000 : TextConst 'DEU=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.;ENU=Expected a temporary record for the internal processing of json data.;DES=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.;DEA=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.';
+
+    PROCEDURE DoLogin@1117300006(EFTCashRegisterSetup_PT@1117300000 : Record 5053268) : Boolean;
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=EC-Cash Anmeldung fehlgeschlagen,\bitte Gerät und Verbindung prüfen!;ENU=No connection to the ec-cash terminal,\please check the cabels!;ESP=EC-Cash Error de acceso, \ compruebe dispositivo y el contacto!;FRA=CE-Cash Échec de la connexion, \ vérifiez appareil et connecté!;ITA=EC-Cash Accesso non riuscito, \ verificare dispositivo e collegato!;DES=EC-Cash Anmeldung fehlgeschlagen,\bitte Gerät und Verbindung prüfen!;DEA=EC-Cash Anmeldung fehlgeschlagen,\bitte Gerät und Verbindung prüfen!';
+      Wcf_LP@50013 : Page 5053542;
+      WcfManagement_LC@50012 : Codeunit 5053540;
+      LicenseMgt_LC@50011 : Codeunit 5053405;
+      POSManagement_LC@50010 : Codeunit 5053250;
+      Baud_L@50009 : Integer;
+      Parity_L@50008 : Integer;
+      DataBits_L@50007 : Integer;
+      StopBits_L@50006 : Integer;
+      Currency_L@50005 : Text[4];
+      Json_L@50004 : Text;
+      Status_L@50003 : Text;
+      Code_L@50002 : Text;
+      Message_L@50001 : Text;
+      TerminalProviderEnum_LD@50000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.ZVT.TTYPE" RUNONCLIENT;
+    BEGIN
+      IF NOT LicenseMgt_LC.IsValidLicense THEN
+        EXIT(FALSE);
+
+
+      IF NOT ECLoginOccurred_G THEN BEGIN
+        IF (EFTCashRegisterSetup_PT."Terminal Connected") AND
+          (EFTCashRegisterSetup_PT."Terminal-Type" = EFTCashRegisterSetup_PT."Terminal-Type"::ZVT)
+        THEN BEGIN
+          // TC100079 +++
+          IF POSManagement_LC.IsWebClient() THEN BEGIN
+            Json_L := STRSUBSTNO('{%1}', GetJsonLoginSettings(EFTCashRegisterSetup_PT));
+            Json_L := Wcf_LP.ExecuteSingleCommand(WcfManagement_LC.GetUriZvtLogin(), Json_L);
+            IF NOT WcfManagement_LC.GetDefaultResultValues(Json_L, Status_L, Code_L, Message_L) THEN BEGIN
+              MESSAGE(Message_L);
+              EXIT(FALSE);
+            END;
+
+            ECLoginOccurred_G := Status_L = WcfManagement_LC.GetWcfStatusOk();
+          END ELSE BEGIN
+            EVALUATE(Baud_L, FORMAT(EFTCashRegisterSetup_PT."EC-Cash Baudrate"));
+            Parity_L := EFTCashRegisterSetup_PT."EC-Cash Parity";
+            EVALUATE(DataBits_L, FORMAT(EFTCashRegisterSetup_PT."EC-Cash Data Bits"));
+            StopBits_L := EFTCashRegisterSetup_PT."EC-Cash Stop Bits";
+
+        //    CASE EFTCashRegisterSetup_PT."EC-Cash Currency" OF
+        //      EFTCashRegisterSetup_PT."EC-Cash Currency"::PLN :
+        //        Currency_L := '0985'; // Polen
+        //      ELSE
+        //        Currency_L := '0978'; // Euro
+        //    END;
+            Currency_L := GetCurrencyCode(EFTCashRegisterSetup_PT);
+
+            TerminalProviderEnum_LD := 0;
+            CASE EFTCashRegisterSetup_PT."Terminal Provider" OF
+              EFTCashRegisterSetup_PT."Terminal Provider"::ARTHEMA1:
+                TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'ARTHEMA1',TRUE);
+              EFTCashRegisterSetup_PT."Terminal Provider"::INGENICO:
+                TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'INGENICO',TRUE);
+              EFTCashRegisterSetup_PT."Terminal Provider"::DOUGLAS:
+                TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'DOUGLAS',TRUE);
+              ELSE
+                TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'DEFAULT',TRUE);
+            END;
+
+            Wrapper_GD := Wrapper_GD.NAV(FORMAT(EFTCashRegisterSetup_PT."EC-Cash Port"),
+                                         Baud_L,
+                                         Parity_L,
+                                         DataBits_L,
+                                         StopBits_L,
+                                         EFTCashRegisterSetup_PT."EC-Cash ACK Timeout",
+                                         EFTCashRegisterSetup_PT."EC-Cash Frame Timeout",
+                                         EFTCashRegisterSetup_PT."EC-Cash Logging",
+                                         EFTCashRegisterSetup_PT."EC-Cash Block Terminal",
+                                         EFTCashRegisterSetup_PT."EC-Cash Show Status",
+                                         Currency_L,
+                                         EFTCashRegisterSetup_PT."EC-Cash False by Abort",
+                                         EFTCashRegisterSetup_PT."EC-Cash Print on POS",
+                                         TerminalProviderEnum_LD);
+
+            Wrapper_GD.LoadSepaSettingsFromConfig;
+
+            ECLoginOccurred_G := Wrapper_GD.Login(GetPassword(EFTCashRegisterSetup_PT."Terminal Password"), 0);
+            //IF NOT ECLoginOccurred_G THEN
+            //  MESSAGE(Text001_L);
+          END;
+
+          IF NOT ECLoginOccurred_G THEN
+            MESSAGE(Text001_L);
+          // TC100079 ---
+        END;
+      END;
+
+      EXIT(ECLoginOccurred_G);
+    END;
+
+    PROCEDURE DoTransaction@1117300018(Kassenstamm_PT@1117300000 : Record 5053250;VAR Bon_PT@1117300002 : Record 5053252;VAR BonZeile_PT@1117300003 : Record 5053251;VAR Zahlungsmittel_PT@1117300004 : Record 5053256) Result_R : Boolean;
+    VAR
+      POSManagement_LC@50003 : Codeunit 5053250;
+      Window_L@50002 : Dialog;
+      Text_L@50001 : Text[250];
+      IsWebClient_L@50000 : Boolean;
+    BEGIN
+      // TC100292
+
+      IF ECLoginOccurred_G THEN BEGIN
+        Result_R := TRUE; // TC100292
+        IF (Bon_PT."Balance (LCY)#" < 0) AND (BonZeile_PT."Amount (LCY)" < 0) THEN BEGIN
+          MESSAGE(Text7001);
+          Result_R := FALSE; // TC100292
+        END ELSE BEGIN
+          IF (Bon_PT."Balance (LCY)#" < 0) AND (ABS(BonZeile_PT."Amount (LCY)") <> ABS(Bon_PT."Balance (LCY)#")) THEN BEGIN
+            CLEAR(Text_L);
+            Text_L := STRSUBSTNO(Text7002,Bon_PT."Balance (LCY)#");
+            MESSAGE(Text_L);
+            Result_R := FALSE; // TC100292
+          END ELSE BEGIN
+            // TC100079 ---
+            // Dialogfenster können im Web Client die Ausführung von PAGE.RUNMODAL blockieren.
+            IsWebClient_L := POSManagement_LC.IsWebClient();
+            //IF ECLoginOccurred_G THEN
+            IF (NOT IsWebClient_L) AND (ECLoginOccurred_G) THEN BEGIN
+              Window_L.OPEN(Text7006);
+            END;
+            // TC100079 ---
+
+            IF BonZeile_PT."Amount (LCY)" < 0 THEN BEGIN
+              Result_R := ECZahlungStarten(Kassenstamm_PT,BonZeile_PT,Zahlungsmittel_PT); // TC100292
+            END ELSE BEGIN
+              IF BonZeile_PT."Amount (LCY)" > 0 THEN BEGIN
+                Result_R := ECGutschriftStarten(Kassenstamm_PT,BonZeile_PT,Zahlungsmittel_PT); // TC100292
+              END;
+            END;
+            // TC100079 +++
+            //IF ECLoginOccurred_G THEN
+            IF (NOT IsWebClient_L) AND (ECLoginOccurred_G) THEN BEGIN
+              Window_L.CLOSE;
+            END;
+            // TC100079 ---
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DoClosing@1140001(EFTCashRegisterSetup_PT@1117300001 : Record 5053268) Result : Boolean;
+    VAR
+      WcfCommandQueue_LT@50005 : Record 5053539;
+      WcfManagement_LC@50004 : Codeunit 5053540;
+      POSManagement_LC@50003 : Codeunit 5053250;
+      Json_L@50002 : Text;
+      Window_L@50001 : Dialog;
+      IsWebClient_L@50000 : Boolean;
+    BEGIN
+      // TC100079
+      IF ECLoginOccurred_G THEN BEGIN
+        IsWebClient_L := POSManagement_LC.IsWebClient();
+        IF IsWebClient_L THEN BEGIN
+          Json_L := STRSUBSTNO('{%1}', GetJsonClosingSettings(GetPassword(EFTCashRegisterSetup_PT."Terminal Password")));
+          IF NOT DoWcfTransaction(WcfCommandQueue_LT, EFTCashRegisterSetup_PT, Json_L, FALSE) THEN BEGIN
+            MESSAGE(WcfCommandQueue_LT.Message);
+            WcfManagement_LC.CleanUpWcfCommandQueue(EFTCashRegisterSetup_PT.Location, EFTCashRegisterSetup_PT.POS); // TC100094
+            EXIT;
+          END;
+          Result := WcfCommandQueue_LT.Status = WcfManagement_LC.GetWcfStatusOk();
+        END ELSE BEGIN
+          Window_L.OPEN(Text7008);
+          Result := Wrapper_GD.Closing(GetPassword(EFTCashRegisterSetup_PT."Terminal Password"));
+          Window_L.CLOSE;
+        END;
+
+        ECSchreibeBon(FALSE,2); // 2 = Abschluss
+
+        IF IsWebClient_L THEN BEGIN
+          WcfManagement_LC.CleanUpWcfCommandQueue(EFTCashRegisterSetup_PT.Location, EFTCashRegisterSetup_PT.POS);
+        END;
+      END;
+    END;
+
+    PROCEDURE DoLogout@1117300007() Result : Boolean;
+    VAR
+      Wcf_LP@50006 : Page 5053542;
+      WcfManagement_LC@50005 : Codeunit 5053540;
+      POSManagement_LC@50004 : Codeunit 5053250;
+      Json_L@50003 : Text;
+      Status_L@50002 : Text;
+      Code_L@50001 : Text;
+      Message_L@50000 : Text;
+    BEGIN
+      // TC100079
+      IF ECLoginOccurred_G THEN BEGIN
+        IF POSManagement_LC.IsWebClient() THEN BEGIN
+          Json_L := Wcf_LP.ExecuteSingleCommand(WcfManagement_LC.GetUriZvtLogout(), '');
+          IF WcfManagement_LC.GetDefaultResultValues(Json_L, Status_L, Code_L, Message_L) THEN BEGIN
+            IF Status_L = WcfManagement_LC.GetWcfStatusOk() THEN BEGIN
+              ECLoginOccurred_G := FALSE;
+            END;
+          END;
+        END ELSE BEGIN
+          IF Wrapper_GD.Logout(0) THEN
+            ECLoginOccurred_G := FALSE;
+        END;
+      END;
+
+      EXIT(NOT ECLoginOccurred_G);
+    END;
+
+    PROCEDURE ECZahlungStarten@1117300005(Kassenstamm_PT@1117300005 : Record 5053250;VAR Bonzeile_PT@1117300001 : Record 5053251;VAR Zahlungsmittel_PT@1117300004 : Record 5053256) Result : Boolean;
+    VAR
+      EFTCashRegisterSetup_LT@1117300000 : Record 5053268;
+      Vorgang_L@1117300002 : Integer;
+      TerminalArray_LA@1117300003 : ARRAY [20] OF Text[50];
+    BEGIN
+
+      Result := FALSE;
+      IF ECLoginOccurred_G THEN BEGIN
+        Vorgang_L := Zahlungsmittel_PT."EC-Cash Card Type offline";
+        IF EFTCashRegisterSetup_LT.GET(Kassenstamm_PT.Location, Kassenstamm_PT.POS) THEN BEGIN
+          IF ABS(Bonzeile_PT."Amount (LCY)") >= EFTCashRegisterSetup_LT."EC-Cash PIN as Amount" THEN BEGIN
+            Vorgang_L := Zahlungsmittel_PT."EC-Cash Card Type online";
+          END;
+        END;
+        // TC100079 +++
+        //IF ECZahlungV2(ABS(Bonzeile_PT."Amount (LCY)"),Vorgang_L,TerminalArray_LA) THEN BEGIN
+        IF ECZahlungV2(EFTCashRegisterSetup_LT, ABS(Bonzeile_PT."Amount (LCY)"),Vorgang_L,TerminalArray_LA) THEN BEGIN
+        // TC100079 ---
+          ECErgebnis(Bonzeile_PT,TerminalArray_LA);
+          ECZahlungsmittelSchreiben(Bonzeile_PT,Zahlungsmittel_PT);
+          Result := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECGutschriftStarten@1117300020(Kassenstamm_PT@1117300005 : Record 5053250;VAR Bonzeile_PT@1117300001 : Record 5053251;VAR Zahlungsmittel_PT@1117300004 : Record 5053256) Result : Boolean;
+    VAR
+      EFTCashRegisterSetup_LT@1117300000 : Record 5053268;
+      TerminalArray_LA@1117300003 : ARRAY [20] OF Text[50];
+    BEGIN
+      Result := TRUE;
+      Result := FALSE;
+      IF ECLoginOccurred_G AND EFTCashRegisterSetup_LT.GET(Kassenstamm_PT.Location, Kassenstamm_PT.POS) THEN BEGIN
+        // TC100079 +++
+        //IF ECGutschrift(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), ABS(Bonzeile_PT."Amount (LCY)"),TerminalArray_LA)
+        IF ECGutschrift(EFTCashRegisterSetup_LT, GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), ABS(Bonzeile_PT."Amount (LCY)"),TerminalArray_LA)
+        // TC100079 ---
+        THEN BEGIN
+          ECErgebnis(Bonzeile_PT,TerminalArray_LA);
+          Bonzeile_PT."EC-Cash Re-Credit" := TRUE;
+          ECZahlungsmittelSchreiben(Bonzeile_PT,Zahlungsmittel_PT);
+          Result := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECStornoStarten@1117300015(Kassenstamm_PT@1117300001 : Record 5053250;VAR Bonzeile_PT@1117300000 : Record 5053251) Result : Boolean;
+    VAR
+      EFTCashRegisterSetup_LT@50004 : Record 5053268;
+      POSManagement_LC@50003 : Codeunit 5053250;
+      TerminalArray_LA@50002 : ARRAY [20] OF Text[50];
+      IsWebClient_L@50001 : Boolean;
+      Window_L@50000 : Dialog;
+    BEGIN
+      Result := FALSE;
+
+      IF EFTCashRegisterSetup_LT.GET(Kassenstamm_PT.Location, Kassenstamm_PT.POS) AND EFTCashRegisterSetup_LT."EC-Cash Reversal"THEN BEGIN
+        IF (Bonzeile_PT."Line Type" = Bonzeile_PT."Line Type"::"Card No.") THEN BEGIN
+          Result := FALSE;
+          IF Bonzeile_PT."EC-Cash Document No." <> '' THEN BEGIN
+            // TC100079 +++
+            // Dialogfenster können im Web Client die Ausführung von PAGE.RUNMODAL blockieren.
+            //Window_L.OPEN(STRSUBSTNO(Text7007,Bonzeile_PT.Name));
+            IsWebClient_L := POSManagement_LC.IsWebClient();
+            IF NOT IsWebClient_L THEN BEGIN
+              Window_L.OPEN(STRSUBSTNO(Text7007,Bonzeile_PT.Name));
+            END;
+            //IF ECStorno(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), Bonzeile_PT."EC-Cash Document No.", TerminalArray_LA) THEN BEGIN
+            IF ECStorno(EFTCashRegisterSetup_LT, GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), Bonzeile_PT."EC-Cash Document No.", TerminalArray_LA) THEN BEGIN
+            // TC100079 ---
+              ECErgebnis(Bonzeile_PT,TerminalArray_LA);
+              Bonzeile_PT."EC- Cash Reversal" := TRUE;
+              Result := TRUE;
+            END;
+            // TC100079 +++
+            //Window_L.CLOSE;
+            IF NOT IsWebClient_L THEN BEGIN
+              Window_L.CLOSE;
+            END;
+            // TC100079 ---
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECZahlungsmittelSchreiben@1117300013(VAR Bonzeile_PT@1117300000 : Record 5053251;VAR Zahlungsmittel_PT@1117300003 : Record 5053256);
+    VAR
+      Zahlungsmittel_LT@1117300002 : Record 5053256;
+      SchreibeZami_L@1117300001 : Boolean;
+    BEGIN
+      IF Zahlungsmittel_PT."EC-Cash Card Type" <> Bonzeile_PT."EC-Cash Card Type" THEN BEGIN
+        SchreibeZami_L := FALSE;
+
+        Zahlungsmittel_LT.RESET;
+        Zahlungsmittel_LT.SETCURRENTKEY(Branch);
+        Zahlungsmittel_LT.SETRANGE(Branch,Zahlungsmittel_PT.Branch);
+        Zahlungsmittel_LT.SETRANGE(POS,Zahlungsmittel_PT.POS);
+        Zahlungsmittel_LT.SETRANGE("Tender Group",Zahlungsmittel_LT."Tender Group"::Card);
+        Zahlungsmittel_LT.SETRANGE("EC-Cash Card Type",Bonzeile_PT."EC-Cash Card Type");
+        Zahlungsmittel_LT.SETRANGE(Allowed,TRUE);
+        IF Zahlungsmittel_LT.FIND('-') THEN BEGIN
+          SchreibeZami_L := TRUE;
+          IF Bonzeile_PT."EC-Cash Card Type" = '2' THEN BEGIN
+            Zahlungsmittel_LT.SETFILTER("EC-Cash Card Type online",'%1|%2',Zahlungsmittel_LT."EC-Cash Card Type online"::NONE,
+                                                                           Zahlungsmittel_LT."EC-Cash Card Type online"::TerminalLimit);
+            IF NOT Zahlungsmittel_LT.FINDFIRST THEN BEGIN
+              Zahlungsmittel_LT.SETRANGE("EC-Cash Card Type online");
+              Zahlungsmittel_LT.FINDFIRST;
+            END;
+          END;
+        END ELSE BEGIN
+          Zahlungsmittel_LT.RESET;
+          Zahlungsmittel_LT.SETCURRENTKEY(Branch);
+          Zahlungsmittel_LT.SETRANGE(Branch,Zahlungsmittel_PT.Branch);
+          Zahlungsmittel_LT.SETRANGE(POS,Zahlungsmittel_PT.POS);
+          Zahlungsmittel_LT.SETRANGE("EC-Cash Universal Card",TRUE);
+          IF Zahlungsmittel_LT.FIND('-') THEN BEGIN
+            SchreibeZami_L := TRUE;
+          END;
+        END;
+
+        IF SchreibeZami_L THEN BEGIN
+          Zahlungsmittel_PT.GET(Zahlungsmittel_LT.Tender,Zahlungsmittel_LT.Branch,Zahlungsmittel_LT.POS);
+
+          Bonzeile_PT."Identification No." := FORMAT(Zahlungsmittel_PT.Tender);
+          Bonzeile_PT.Name := Zahlungsmittel_PT.Description;
+          Bonzeile_PT."Currency Code" := Zahlungsmittel_PT."Currency Code";
+          Bonzeile_PT."G/L Account Tender" := Zahlungsmittel_PT."G/L Account";
+          CASE Zahlungsmittel_PT."Tender Group" OF
+            Zahlungsmittel_PT."Tender Group"::Check : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"CheckNo.";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::"Check No.";
+            END;
+            Zahlungsmittel_PT."Tender Group"::Card : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"CardNo.";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::"Card No.";
+            END;
+            Zahlungsmittel_PT."Tender Group"::Voucher : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"VoucherNo.";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::"V-No.";
+            END;
+            Zahlungsmittel_PT."Tender Group"::Cash : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"G/L Account";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::Cash;
+            END;
+            Zahlungsmittel_PT."Tender Group"::"Amount Left" : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"G/L Account";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::Remainder;
+             END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECErgebnis@1117300000(VAR Bonzeile_PT@1117300000 : Record 5053251;VAR TerminalArray_PA@1117300001 : ARRAY [20] OF Text[50]);
+    VAR
+      TerminalManagement_LC@50001 : Codeunit 5053267;
+      ResultAmount_L@50000 : Decimal;
+    BEGIN
+      Bonzeile_PT."EC-Cash Result Code" := TerminalArray_PA[1];
+      EVALUATE(Bonzeile_PT."EC-Cash Amount",TerminalArray_PA[2]);
+      Bonzeile_PT."EC-Cash Currency Sign" := TerminalArray_PA[3];
+      Bonzeile_PT."EC-Cash Time" := TerminalArray_PA[4];
+      Bonzeile_PT."EC-Cash Date" := TerminalArray_PA[5];
+      Bonzeile_PT."EC-Cash PAN EFID" := TerminalArray_PA[6];
+      Bonzeile_PT."EC-Cash Bank Code" := TerminalArray_PA[7];
+      IF STRLEN(TerminalArray_PA[8]) > 1 THEN
+        Bonzeile_PT."EC-Cash Bank Id" := COPYSTR(TerminalArray_PA[8],1,STRLEN(TerminalArray_PA[8])-1)
+      ELSE
+        Bonzeile_PT."EC-Cash Bank Id" := TerminalArray_PA[8];
+      Bonzeile_PT."EC-Cash Card Result No." := TerminalArray_PA[9];
+      Bonzeile_PT."EC-Cash Document No." := TerminalArray_PA[10];
+      Bonzeile_PT."EC-Cash Traceid" := TerminalArray_PA[11];
+      Bonzeile_PT."EC-Cash Sale Type" := TerminalArray_PA[12];
+      Bonzeile_PT."EC-Cash TerminalID" := TerminalArray_PA[13];
+      Bonzeile_PT."EC-Cash Card Type" := TerminalArray_PA[15];
+      Bonzeile_PT."EC-Cash Expiration Date" := TerminalArray_PA[14];
+
+      // TC100305 +++
+      IF EVALUATE(ResultAmount_L, TerminalArray_PA[2]) THEN
+        TerminalManagement_LC.ValidateTransactionAmount(Bonzeile_PT, ResultAmount_L);
+      // TC100305 ---
+    END;
+
+    PROCEDURE ECBonStornoErlaubt@1117300017(Bon_PT@1117300000 : Record 5053252) Result : Boolean;
+    VAR
+      Bonzeile_LT@1117300001 : Record 5053251;
+      Kassenstamm_PT@1140000 : Record 5053250;
+    BEGIN
+      Result := TRUE;
+      Bonzeile_LT.RESET;
+      Bonzeile_LT.SETRANGE(Location,Bon_PT.Location);
+      Bonzeile_LT.SETRANGE(POS,Bon_PT.POS);
+      Bonzeile_LT.SETRANGE("POS Process No.",Bon_PT."POS Process No.");
+      Bonzeile_LT.SETRANGE("Receipt No.",Bon_PT."Receipt No.");
+      Bonzeile_LT.SETRANGE("Action Type",Bonzeile_LT."Action Type"::Payment);
+      Bonzeile_LT.SETRANGE("Line Type",Bonzeile_LT."Line Type"::"Card No.");
+      IF Bonzeile_LT.FIND('-') THEN BEGIN
+        IF Bonzeile_LT."Amount (LCY)" > 0 THEN BEGIN
+          MESSAGE(Text7005);
+          Result := FALSE;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ECZahlungV2@1117300001(EftCashRegisterSetup_PT@50009 : Record 5053268;Betrag@1117300000 : Decimal;VorgangLoc@1117300004 : Integer;VAR "RückgabeArray"@1117300001 : ARRAY [20] OF Text[50]) TerminalZahlungErfolgt : Boolean;
+    VAR
+      WcfCommandQueue_LT@50008 : Record 5053539;
+      JsonData_LTT@50007 : TEMPORARY Record 5053538;
+      WcfManagement_LC@50006 : Codeunit 5053540;
+      POSManagement_LC@50005 : Codeunit 5053250;
+      Text_L@50004 : Text[250];
+      Json_L@50003 : Text;
+      Amount_L@50002 : Decimal;
+      BetragI_L@50001 : Integer;
+      IsWebClient_L@50000 : Boolean;
+    BEGIN
+      // @ECZahlungV2()
+      // TC100079
+      CLEAR(RückgabeArray);
+      //BZTLIMIT, ELV, GELDKARTE, NONE(Default), ONLINEOPIN, ONLINEWPIN
+      BetragI_L := Betrag * 100;
+      IsWebClient_L := POSManagement_LC.IsWebClient();
+
+      IF IsWebClient_L THEN BEGIN
+        Json_L := STRSUBSTNO('{%1}', GetJsonPaymentSettings(BetragI_L, VorgangLoc));
+        IF NOT DoWcfTransaction(WcfCommandQueue_LT, EftCashRegisterSetup_PT, Json_L, TRUE) THEN BEGIN
+          MESSAGE(WcfCommandQueue_LT.Message);
+          WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS); // TC100094
+          EXIT;
+        END;
+
+        TerminalZahlungErfolgt := WcfCommandQueue_LT.Status = WcfManagement_LC.GetWcfStatusOk();
+        IF NOT TerminalZahlungErfolgt THEN BEGIN
+          MESSAGE(STRSUBSTNO(Text7010 +'\' + WcfCommandQueue_LT.Message + ' ' + Text7011));
+          WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS); // TC100094
+          EXIT;
+        END;
+        WcfCommandQueue_LT.GetJsonData(JsonData_LTT);
+        ProcessZvtResultWcf(JsonData_LTT, 0, RückgabeArray);
+      END ELSE BEGIN
+        TerminalZahlungErfolgt := Wrapper_GD.Payment(BetragI_L, VorgangLoc, 0, 0);
+        IF NOT TerminalZahlungErfolgt THEN BEGIN
+          MESSAGE(STRSUBSTNO(Text7010 +'\' + Wrapper_GD.ErrorString() + ' ' + Text7011));
+          EXIT;
+        END;
+        ProcessZvtResult(RückgabeArray);
+      END;
+
+      //  IF TerminalPreis = 0 THEN BEGIN
+      //    TerminalPreis := Betrag;
+      //    TerminalWährung := '0978';
+      //    TerminalUhrzeit := FORMAT(TIME);
+      //    TerminalDatum := FORMAT(WORKDATE);
+      //  END;
+      IF EVALUATE(Amount_L, RückgabeArray[2]) THEN ;
+      IF Amount_L = 0.0 THEN BEGIN
+        RückgabeArray[2] := FORMAT(Betrag);   // Betrag
+        RückgabeArray[3] := '0978';           // Währungscode
+        RückgabeArray[4] := FORMAT(TIME);     // Zeit
+        RückgabeArray[5] := FORMAT(WORKDATE); // Datum
+      END;
+      ECSchreibeBon(TerminalZahlungErfolgt, 0); // 0 = Zahlung
+
+      IF IsWebClient_L THEN BEGIN
+        WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS);
+      END;
+    END;
+
+    LOCAL PROCEDURE ECStorno@1117300002(EftCashRegisterSetup_PT@50000 : Record 5053268;Passwort_P@1117300002 : Text[6];Belegnummer_P@1117300000 : Text[30];VAR "RückgabeArray"@1117300003 : ARRAY [20] OF Text[50]) Result : Boolean;
+    VAR
+      WcfCommandQueue_LT@50007 : Record 5053539;
+      JsonData_LTT@50006 : TEMPORARY Record 5053538;
+      WcfManagement_LC@50005 : Codeunit 5053540;
+      POSManagement_LC@50004 : Codeunit 5053250;
+      Json_L@50003 : Text;
+      TerminalStornoErfolgt@50002 : Boolean;
+      IsWebClient_L@50001 : Boolean;
+    BEGIN
+      // TC100079
+      Result := FALSE;
+      CLEAR(RückgabeArray);
+
+      IF Belegnummer_P = '' THEN BEGIN
+        MESSAGE(Text7000);
+      END ELSE BEGIN
+        IsWebClient_L := POSManagement_LC.IsWebClient();
+        IF IsWebClient_L THEN BEGIN
+          Json_L := STRSUBSTNO('{%1}', GetJsonCancelSettings(GetPassword(EftCashRegisterSetup_PT."Terminal Password"), Belegnummer_P));
+          IF NOT DoWcfTransaction(WcfCommandQueue_LT, EftCashRegisterSetup_PT, Json_L, TRUE) THEN BEGIN
+            MESSAGE(WcfCommandQueue_LT.Message);
+            WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS); // TC100094
+            EXIT;
+          END;
+          TerminalStornoErfolgt := WcfCommandQueue_LT.Status = WcfManagement_LC.GetWcfStatusOk();
+          IF NOT TerminalStornoErfolgt THEN BEGIN
+            MESSAGE(WcfCommandQueue_LT.Message);
+            WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS); // TC100094
+            EXIT;
+          END;
+
+          Result := TRUE;
+          WcfCommandQueue_LT.GetJsonData(JsonData_LTT);
+          ProcessZvtResultWcf(JsonData_LTT, 0, RückgabeArray);
+        END ELSE BEGIN
+          Wrapper_GD.Results.Clear();
+          TerminalStornoErfolgt := Wrapper_GD.Cancel(Passwort_P,Belegnummer_P, 0);
+          IF NOT TerminalStornoErfolgt THEN BEGIN
+            MESSAGE(Wrapper_GD.ErrorString());
+            EXIT;
+          END;
+
+          Result := TRUE;
+          ProcessZvtResult(RückgabeArray);
+        END;
+
+        ECSchreibeBon(TerminalStornoErfolgt, 1); // 1 = Storno
+
+        IF IsWebClient_L THEN BEGIN
+          WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS);
+        END;
+      END;
+    END;
+
+    PROCEDURE ECSchreibeBon@1117300009(PaymentDone_P@1117300000 : Boolean;PaymentType_P@5079200 : Integer);
+    VAR
+      EFTCashRegisterSetup_LT@50011 : Record 5053268;
+      ReceiptTerminalText_LT@50010 : Record 5053269;
+      CashRegisterSetup_LT@50009 : Record 5053250;
+      POSProcess_LT@50008 : Record 5053253;
+      POSReceipt_LT@50007 : Record 5053252;
+      POSFormTextInfo_LT@50006 : Record 5053500;
+      WcfCommandQueue_LT@50005 : Record 5053539;
+      JsonDataTemp_LTT@50004 : TEMPORARY Record 5053538;
+      POSManagement_LC@50003 : Codeunit 5053250;
+      POSFormFunction_LC@50002 : Codeunit 5053281;
+      WcfManagement_LC@50001 : Codeunit 5053540;
+      Line_L@50000 : Integer;
+    BEGIN
+      IF ECLoginOccurred_G THEN BEGIN
+        IF POSManagement_LC.GetCashRegister(CashRegisterSetup_LT) AND
+           EFTCashRegisterSetup_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS)
+        THEN BEGIN
+          POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_LT, POSFormTextInfo_LT, POSProcess_LT, POSReceipt_LT);
+
+          ReceiptTerminalText_LT.RESET();
+          ReceiptTerminalText_LT.SETRANGE(Location, POSReceipt_LT.Location);
+          ReceiptTerminalText_LT.SETRANGE(POS, POSReceipt_LT.POS);
+          ReceiptTerminalText_LT.SETRANGE("POS Process No.", POSReceipt_LT."POS Process No.");
+          ReceiptTerminalText_LT.SETRANGE("Receipt No.", POSReceipt_LT."Receipt No.");
+
+          IF ReceiptTerminalText_LT.FINDLAST() THEN
+            Line_L := ReceiptTerminalText_LT."Line No."
+          ELSE
+            Line_L := 0;
+
+          // TC100079 +++
+      //    IF NOT PaymentDone_P THEN BEGIN
+      //      ECSchreibeBonzeilen(ReceiptTerminalText_LT, POSReceipt_LT, 2, Line_L, PaymentType_P);
+      //    END ELSE BEGIN
+      //      IF Wrapper_GD.PrintLastCreditorReceipt(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), FALSE) THEN
+      //        ECSchreibeBonzeilen(ReceiptTerminalText_LT, POSReceipt_LT, 0, Line_L, PaymentType_P);
+      //      IF Wrapper_GD.PrintLastDebitorReceipt(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), FALSE) THEN
+      //        ECSchreibeBonzeilen(ReceiptTerminalText_LT, POSReceipt_LT, 1, Line_L, PaymentType_P);
+      //    END;
+          IF POSManagement_LC.IsWebClient() THEN BEGIN
+            IF NOT PaymentDone_P THEN BEGIN
+              WcfCommandQueue_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS, 1);
+              WcfCommandQueue_LT.GetJsonData(JsonDataTemp_LTT);
+              WriteTerminalTextWcf(JsonDataTemp_LTT, POSReceipt_LT, 2, Line_L, PaymentType_P);
+            END ELSE BEGIN
+              // BGF00011 +++
+              //WcfCommandQueue_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS, 2);
+              IF WcfCommandQueue_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS, 2) THEN BEGIN
+                IF WcfCommandQueue_LT.Status = WcfManagement_LC.GetWcfStatusOk() THEN BEGIN
+                  WcfCommandQueue_LT.GetJsonData(JsonDataTemp_LTT);
+                  WriteTerminalTextWcf(JsonDataTemp_LTT, POSReceipt_LT, 0, Line_L, PaymentType_P);
+                END;
+              END;
+              //WcfCommandQueue_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS, 3);
+              IF WcfCommandQueue_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS, 3) THEN BEGIN
+                IF WcfCommandQueue_LT.Status = WcfManagement_LC.GetWcfStatusOk() THEN BEGIN
+                  WcfCommandQueue_LT.GetJsonData(JsonDataTemp_LTT);
+                  WriteTerminalTextWcf(JsonDataTemp_LTT, POSReceipt_LT, 1, Line_L, PaymentType_P);
+                END;
+              END;
+              // BGF00011 ---
+            END;
+          END ELSE BEGIN
+            IF NOT PaymentDone_P THEN BEGIN
+              ECSchreibeBonzeilen(POSReceipt_LT, 2, Line_L, PaymentType_P);
+            END ELSE BEGIN
+              IF Wrapper_GD.PrintLastCreditorReceipt(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), FALSE) THEN
+                ECSchreibeBonzeilen(POSReceipt_LT, 0, Line_L, PaymentType_P);
+              IF Wrapper_GD.PrintLastDebitorReceipt(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), FALSE) THEN
+                ECSchreibeBonzeilen(POSReceipt_LT, 1, Line_L, PaymentType_P);
+            END;
+          END;
+          // TC100079 ---
+        END;
+      END;
+    END;
+
+    PROCEDURE ECSchreibeBonzeilen@1117300010(POSReceipt_PT@1117300003 : Record 5053252;Mark_P@1117300001 : Integer;VAR Line_P@1117300000 : Integer;PaymentType_P@5079200 : Integer);
+    VAR
+      Position_L@50000 : Integer;
+    BEGIN
+      // TC100079
+      IF (ECLoginOccurred_G) AND (Wrapper_GD.NumPrintLines > 1) THEN BEGIN
+        FOR Position_L := 1 TO Wrapper_GD.NumPrintLines - 1 DO BEGIN
+          AppendTerminalTextLine(POSReceipt_PT, Mark_P, Line_P, Wrapper_GD.GetPrintLine(Position_L));
+        END;
+
+        // Nur Drucken wenn:
+        // - es ein Händlerbeleg ist (Mark_P = 0)
+        // - es eine Zahlung ist (PaymentType_P: 0 = Zahlung, 1 = Storno, 2 = Abschluss, 3 = Gutschrift)
+        // - in der TestForm "drucke SEPA-Mandat" = TRUE ist
+        IF (Mark_P = 0) AND (PaymentType_P = 0) AND (Wrapper_GD.Results.PrintSepaMandate) THEN BEGIN
+          IF (Wrapper_GD.Results.SepaMandateLineCount > 0) THEN BEGIN
+            FOR Position_L := 0 TO Wrapper_GD.Results.SepaMandateLineCount - 1 DO BEGIN
+              AppendTerminalTextLine(POSReceipt_PT, Mark_P, Line_P, Wrapper_GD.Results.SepaMandateLine(Position_L));
+            END;
+            AppendTerminalSignatureLine(POSReceipt_PT, Mark_P, Line_P);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE WriteTerminalTextWcf@50020(VAR JsonDataTemp_PTT@50004 : TEMPORARY Record 5053538;POSReceipt_PT@50003 : Record 5053252;Mark_P@50002 : Integer;VAR Line_P@50001 : Integer;PaymentType_P@50000 : Integer);
+    VAR
+      WcfManagement_LC@50006 : Codeunit 5053540;
+      PrintSepaMandateLines_L@50005 : Text;
+    BEGIN
+      // TC100079
+      IF (ECLoginOccurred_G) THEN BEGIN
+        AppendJsonPrintLines(JsonDataTemp_PTT, 0, 'printLines', POSReceipt_PT, Mark_P, Line_P);
+
+        IF NOT WcfManagement_LC.FindFirst(JsonDataTemp_PTT, 0, 'printSepaMandate', PrintSepaMandateLines_L, FALSE) THEN
+          CLEAR(PrintSepaMandateLines_L);
+
+        // Nur Drucken wenn:
+        // - es ein Händlerbeleg ist (Mark_P = 0)
+        // - es eine Zahlung ist (PaymentType_P: 0 = Zahlung, 1 = Storno, 2 = Abschluss, 3 = Gutschrift)
+        // - in der TestForm "drucke SEPA-Mandat" = TRUE ist
+        IF (Mark_P = 0) AND (PaymentType_P = 0) AND (LOWERCASE(PrintSepaMandateLines_L) = 'true') THEN BEGIN
+          IF AppendJsonPrintLines(JsonDataTemp_PTT, 0, 'sepaMandateLines', POSReceipt_PT, Mark_P, Line_P) THEN BEGIN
+            AppendTerminalSignatureLine(POSReceipt_PT, Mark_P, Line_P);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ECGutschrift@1117300004(EftCashRegisterSetup_PT@50000 : Record 5053268;Passwort_P@1117300003 : Text[6];Betrag_P@1117300002 : Decimal;VAR "RückgabeArray"@1117300001 : ARRAY [20] OF Text[50]) Result : Boolean;
+    VAR
+      WcfCommandQueue_LT@50006 : Record 5053539;
+      JsonData_LTT@50005 : TEMPORARY Record 5053538;
+      POSManagement_LC@50004 : Codeunit 5053250;
+      WcfManagement_LC@50003 : Codeunit 5053540;
+      Json_L@50002 : Text;
+      IsWebClient_L@50001 : Boolean;
+    BEGIN
+      // TC100079
+      Result := FALSE;
+      CLEAR(RückgabeArray);
+      Betrag_P := Betrag_P * 100;
+      IsWebClient_L := POSManagement_LC.IsWebClient();
+
+      IF IsWebClient_L THEN BEGIN
+        Json_L := STRSUBSTNO('{%1}', GetJsonCreditSettings(GetPassword(EftCashRegisterSetup_PT."Terminal Password"), Betrag_P));
+        IF NOT DoWcfTransaction(WcfCommandQueue_LT, EftCashRegisterSetup_PT, Json_L, TRUE) THEN BEGIN
+          MESSAGE(WcfCommandQueue_LT.Message);
+          WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS); // TC100094
+          EXIT;
+        END;
+
+        Result := WcfCommandQueue_LT.Status = WcfManagement_LC.GetWcfStatusOk();
+        IF NOT Result THEN BEGIN
+          MESSAGE(WcfCommandQueue_LT.Message);
+          WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS); // TC100094
+          EXIT;
+        END;
+
+        WcfCommandQueue_LT.GetJsonData(JsonData_LTT);
+        ProcessZvtResultWcf(JsonData_LTT, 0, RückgabeArray);
+      END ELSE BEGIN
+        Wrapper_GD.Results.Clear();
+        Result := Wrapper_GD.Credit(Passwort_P,Betrag_P, 0);
+        IF NOT Result THEN BEGIN
+          MESSAGE(Wrapper_GD.ErrorString());
+          EXIT;
+        END;
+        ProcessZvtResult(RückgabeArray);
+      END;
+
+      ECSchreibeBon(Result, 3); // 3 = Gutschrift
+
+      IF IsWebClient_L THEN BEGIN
+        WcfManagement_LC.CleanUpWcfCommandQueue(EftCashRegisterSetup_PT.Location, EftCashRegisterSetup_PT.POS);
+      END;
+    END;
+
+    LOCAL PROCEDURE AppendTerminalTextLine@50011(Receipt_PT@50000 : Record 5053252;Mark_P@50001 : Integer;VAR LineNo_P@50002 : Integer;EftText_P@50003 : Text);
+    VAR
+      ReceiptTerminalText_LT@50004 : Record 5053269;
+    BEGIN
+      // TC100079
+      LineNo_P += 1000;
+      ReceiptTerminalText_LT.INIT();
+      ReceiptTerminalText_LT.Location := Receipt_PT.Location;
+      ReceiptTerminalText_LT.POS := Receipt_PT.POS;
+      ReceiptTerminalText_LT."POS Process No." := Receipt_PT."POS Process No.";
+      ReceiptTerminalText_LT."Receipt No." := Receipt_PT."Receipt No.";
+      ReceiptTerminalText_LT."Line No." := LineNo_P;
+      ReceiptTerminalText_LT."EFT Text" := EftText_P;
+      ReceiptTerminalText_LT.Mark := Mark_P;
+      ReceiptTerminalText_LT.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE AppendTerminalSignatureLine@50014(Receipt_PT@50002 : Record 5053252;Mark_P@50001 : Integer;VAR LineNo_P@50000 : Integer);
+    BEGIN
+      // TC100079
+      AppendTerminalTextLine(Receipt_PT, Mark_P, LineNo_P, '');
+      AppendTerminalTextLine(Receipt_PT, Mark_P, LineNo_P, PADSTR('',32,'_'));
+      AppendTerminalTextLine(Receipt_PT, Mark_P, LineNo_P, Text8000_G);
+    END;
+
+    PROCEDURE GetPassword@1117300003(Password_P@1117300000 : Code[10]) : Code[10];
+    BEGIN
+      // @GetPassword()
+
+      WHILE STRLEN(Password_P) < 6 DO
+        Password_P := '0' + Password_P;
+
+      EXIT(Password_P);
+    END;
+
+    LOCAL PROCEDURE GetCurrencyCode@50008(EFTCashRegisterSetup_PT@50000 : Record 5053268) CurrencyCode_R : Text;
+    BEGIN
+      CASE EFTCashRegisterSetup_PT."EC-Cash Currency" OF
+        EFTCashRegisterSetup_PT."EC-Cash Currency"::PLN : // TC000237
+          CurrencyCode_R := '0985'; // Polen
+        ELSE
+          CurrencyCode_R := '0978'; // Euro
+      END;
+    END;
+
+    LOCAL PROCEDURE GetJsonLoginSettings@65601(EftCashRegisterSetup_PT@65600 : Record 5053268) Json_R : Text;
+    VAR
+      WcfManagement_LC@65605 : Codeunit 5053540;
+      Currency_L@65607 : Text;
+      TerminalProvider_L@65606 : Text;
+      Baudrate_L@65601 : Integer;
+      Databits_L@65602 : Integer;
+      Parity_L@65603 : Integer;
+      StopBits_L@65604 : Integer;
+    BEGIN
+      // TC100079
+      EVALUATE(Baudrate_L, FORMAT(EftCashRegisterSetup_PT."EC-Cash Baudrate"));
+      EVALUATE(Databits_L, FORMAT(EftCashRegisterSetup_PT."EC-Cash Data Bits"));
+      Parity_L := EftCashRegisterSetup_PT."EC-Cash Parity";
+      StopBits_L := EftCashRegisterSetup_PT."EC-Cash Stop Bits";
+
+      Currency_L := GetCurrencyCode(EftCashRegisterSetup_PT);
+      // TC100146 +++
+      Json_R += '"settings":{';
+      Json_R += '"port":' + WcfManagement_LC.ToJsonString(FORMAT(EftCashRegisterSetup_PT."EC-Cash Port"));
+      Json_R += STRSUBSTNO(',"baudRate":%1', Baudrate_L);
+      Json_R += ',"parity":' + WcfManagement_LC.ToJsonString(FORMAT(Parity_L));
+      Json_R += STRSUBSTNO(',"dataBits":%1', Databits_L);
+      Json_R += STRSUBSTNO(',"stopBits":%1', WcfManagement_LC.ToJsonString(FORMAT(StopBits_L)));
+      Json_R += STRSUBSTNO(',"ackTimeout":%1', EftCashRegisterSetup_PT."EC-Cash ACK Timeout");
+      Json_R += STRSUBSTNO(',"frameTimeout":%1', EftCashRegisterSetup_PT."EC-Cash Frame Timeout");
+      Json_R += ',"logging":' + WcfManagement_LC.ToJsonBool(EftCashRegisterSetup_PT."EC-Cash Logging");
+      Json_R += ',"blockTerminal":' + WcfManagement_LC.ToJsonBool(EftCashRegisterSetup_PT."EC-Cash Block Terminal");
+      Json_R += ',"showIntermediateStatus":' + WcfManagement_LC.ToJsonBool(EftCashRegisterSetup_PT."EC-Cash Show Status");
+      Json_R += ',"currencyCode":' + WcfManagement_LC.ToJsonString(Currency_L);
+      Json_R += ',"falseByAbort":' + WcfManagement_LC.ToJsonBool(EftCashRegisterSetup_PT."EC-Cash False by Abort");
+      Json_R += ',"printOnPos":' + WcfManagement_LC.ToJsonBool(EftCashRegisterSetup_PT."EC-Cash Print on POS");
+      Json_R += ',"terminalProvider":' + WcfManagement_LC.ToJsonString(FORMAT(EftCashRegisterSetup_PT."Terminal Provider"));
+      Json_R += ',"password":' + WcfManagement_LC.ToJsonString(GetPassword(EftCashRegisterSetup_PT."Terminal Password"));
+      Json_R += '}';
+      // TC100146 ---
+    END;
+
+    LOCAL PROCEDURE GetJsonPaymentSettings@65602(Amount_P@65600 : Integer;PaymentType_P@65601 : Integer) : Text;
+    VAR
+      WcfManagement_LC@50000 : Codeunit 5053540;
+      PaymentTypeText_L@65602 : Text;
+    BEGIN
+      // TC100079
+      CASE PaymentType_P OF
+        1: PaymentTypeText_L := 'ELV';
+        2: PaymentTypeText_L := 'GELDKARTE';
+        3: PaymentTypeText_L := 'ONLINEOPIN';
+        4: PaymentTypeText_L := 'ONLINEWPIN';
+        5: PaymentTypeText_L := 'BZTLIMIT';
+        ELSE PaymentTypeText_L := 'NONE';
+      END;
+      // TC100146 +++
+      //EXIT(STRSUBSTNO('"transaction":{"type":"payment","amount":%1,"paymentType":"%2"}', Amount_P, PaymentTypeText_L));
+      EXIT(STRSUBSTNO('"transaction":{"type":"payment","amount":%1,"paymentType":%2}', Amount_P, WcfManagement_LC.ToJsonString(PaymentTypeText_L)));
+      // TC100146 ---
+    END;
+
+    LOCAL PROCEDURE GetJsonCancelSettings@65613(Password_P@65600 : Text;DocumentNumber_P@65601 : Text) : Text;
+    VAR
+      WcfManagement_LC@50000 : Codeunit 5053540;
+    BEGIN
+      // TC100079
+      // TC100146 +++
+      //EXIT(STRSUBSTNO('"transaction":{"type":"cancel","password":"%1","documentNumber":"%2"}', Password_P, DocumentNumber_P));
+      EXIT(STRSUBSTNO('"transaction":{"type":"cancel","password":%1,"documentNumber":%2}', WcfManagement_LC.ToJsonString(Password_P), WcfManagement_LC.ToJsonString(DocumentNumber_P)));
+      // TC100146 ---
+    END;
+
+    LOCAL PROCEDURE GetJsonCreditSettings@65614(Password_P@65600 : Text;Amount_P@65601 : Integer) : Text;
+    VAR
+      WcfManagement_LC@50000 : Codeunit 5053540;
+    BEGIN
+      // TC100079
+      // TC100146 +++
+      //EXIT(STRSUBSTNO('"transaction":{"type":"credit","password":"%1","amount":%2}', Password_P, Amount_P));
+      EXIT(STRSUBSTNO('"transaction":{"type":"credit","password":%1,"amount":%2}', WcfManagement_LC.ToJsonString(Password_P), Amount_P));
+      // TC100146 ---
+    END;
+
+    LOCAL PROCEDURE GetJsonClosingSettings@65616(Password_P@65600 : Text) : Text;
+    VAR
+      WcfManagement_LC@50000 : Codeunit 5053540;
+    BEGIN
+      // TC100079
+      // TC100146 +++
+      //EXIT(STRSUBSTNO('"transaction":{"type":"closing","password":"%1"}', Password_P));
+      EXIT(STRSUBSTNO('"transaction":{"type":"closing","password":%1}', WcfManagement_LC.ToJsonString(Password_P)));
+      // TC100146 ---
+    END;
+
+    LOCAL PROCEDURE GetJsonPrintLastCreditor@65607(Password_P@65601 : Text;EarlyOut_P@65602 : Boolean) : Text;
+    VAR
+      WcfManagement_LC@65600 : Codeunit 5053540;
+    BEGIN
+      // TC100079
+      // TC100146 +++
+      //EXIT(STRSUBSTNO('"transaction":{"type":"printLastCreditorReceipt","password":"%1","earlyOut":%2}', Password_P, WcfManagement_LC.ToJsonBool(EarlyOut_P)));
+      EXIT(STRSUBSTNO('"transaction":{"type":"printLastCreditorReceipt","password":%1,"earlyOut":%2}', WcfManagement_LC.ToJsonString(Password_P), WcfManagement_LC.ToJsonBool(EarlyOut_P)));
+      // TC100146 ---
+    END;
+
+    LOCAL PROCEDURE GetJsonPrintLastDebitor@65608(Password_P@65600 : Text;EarlyOut_P@65601 : Boolean) : Text;
+    VAR
+      WcfManagement_LC@65602 : Codeunit 5053540;
+    BEGIN
+      // TC100079
+      // TC100146 +++
+      //EXIT(STRSUBSTNO('"transaction":{"type":"printLastDebitorReceipt","password":"%1","earlyOut":%2}', Password_P, WcfManagement_LC.ToJsonBool(EarlyOut_P)));
+      EXIT(STRSUBSTNO('"transaction":{"type":"printLastDebitorReceipt","password":%1,"earlyOut":%2}', WcfManagement_LC.ToJsonString(Password_P), WcfManagement_LC.ToJsonBool(EarlyOut_P)));
+      // TC100146 ---
+    END;
+
+    LOCAL PROCEDURE ProcessZvtResult@65600(VAR Result_P@65602 : ARRAY [20] OF Text[50]);
+    VAR
+      CurrencyCode_L@50013 : Code[50];
+      BLZ_L@50009 : Code[50];
+      KTONr_L@50008 : Code[50];
+      CardSequenceNumber_L@50007 : Code[50];
+      DocumentNumber_L@50006 : Code[50];
+      TraceId_L@50005 : Code[50];
+      PaymentType_L@50004 : Code[50];
+      TerminalId_L@50003 : Code[50];
+      Time_L@50012 : Text;
+      Date_L@50011 : Text;
+      ResultCode_L@50015 : Text;
+      ExpiryDate_L@50002 : Text;
+      CardType_L@50001 : Text;
+      PanEfId_L@50000 : Text;
+      Amount_L@50014 : Decimal;
+      MaxValueLength_L@65604 : Integer;
+    BEGIN
+      // TC100079
+      MaxValueLength_L := 50;
+
+      ResultCode_L := COPYSTR(Wrapper_GD.Results.ErgebnisCode, 1, MaxValueLength_L);
+      IF NOT EVALUATE(Amount_L, Wrapper_GD.Results.Betrag) THEN ;
+      Amount_L := Amount_L / 100;
+      CurrencyCode_L := COPYSTR(Wrapper_GD.Results.WKZ, 1, MaxValueLength_L);
+      Time_L := COPYSTR(Wrapper_GD.Results.Zeit, 1, MaxValueLength_L);
+      Date_L := COPYSTR(Wrapper_GD.Results.Datum, 1, MaxValueLength_L);
+      BLZ_L := COPYSTR(Wrapper_GD.Results.PAN_EFID, 3, 8);
+      KTONr_L := COPYSTR(Wrapper_GD.Results.PAN_EFID, 13, 20);
+      CardSequenceNumber_L := COPYSTR(Wrapper_GD.Results.Kartenfolgenummer, 1, MaxValueLength_L);
+      DocumentNumber_L := COPYSTR(Wrapper_GD.Results.Belegnummer, 1, MaxValueLength_L);
+      TraceId_L := COPYSTR(Wrapper_GD.Results.TraceID, 1, MaxValueLength_L);
+      PaymentType_L := COPYSTR(Wrapper_GD.Results.Zahlart, 1, MaxValueLength_L);
+      TerminalId_L := COPYSTR(Wrapper_GD.Results.TerminalID, 1, MaxValueLength_L);
+      ExpiryDate_L := Wrapper_GD.Results.AblaufDatum;
+      CardType_L := COPYSTR(Wrapper_GD.Results.Kartentyp, 1, MaxValueLength_L);
+      PanEfId_L := COPYSTR(Wrapper_GD.Results.PAN_EFID, 1, MaxValueLength_L);
+
+      Result_P[1] := FORMAT(ResultCode_L);
+      Result_P[2] := FORMAT(Amount_L);
+      Result_P[3] := FORMAT(CurrencyCode_L);
+      Result_P[4] := FORMAT(Time_L);
+      Result_P[5] := FORMAT(Date_L);
+      Result_P[6] := FORMAT(PanEfId_L);
+      Result_P[7] := FORMAT(BLZ_L);
+      Result_P[8] := FORMAT(KTONr_L);
+      Result_P[9] := FORMAT(CardSequenceNumber_L);
+      Result_P[10] := FORMAT(DocumentNumber_L);
+      Result_P[11] := FORMAT(TraceId_L);
+      Result_P[12] := FORMAT(PaymentType_L);
+      Result_P[13] := FORMAT(TerminalId_L);
+      Result_P[14] := FORMAT(ExpiryDate_L);
+      Result_P[15] := FORMAT(CardType_L);
+    END;
+
+    LOCAL PROCEDURE ProcessZvtResultWcf@50027(VAR JsonDataTemp_PTT@65600 : TEMPORARY Record 5053538;ParentSerNo_P@65601 : Integer;VAR Result_P@65602 : ARRAY [20] OF Text[50]);
+    VAR
+      Amount_L@65605 : Decimal;
+      CurrentSerNo_L@65603 : Integer;
+      MaxValueLength_L@65604 : Integer;
+    BEGIN
+      // TC100079
+      IF NOT JsonDataTemp_PTT.ISTEMPORARY THEN
+        ERROR(Text8001_G);
+
+      MaxValueLength_L := 50;
+
+      JsonDataTemp_PTT.RESET();
+      JsonDataTemp_PTT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+      IF JsonDataTemp_PTT.FINDSET() THEN BEGIN
+        REPEAT
+          CASE JsonDataTemp_PTT.Type OF
+            JsonDataTemp_PTT.Type::"Array",
+            JsonDataTemp_PTT.Type::Object:
+            BEGIN
+              CurrentSerNo_L := JsonDataTemp_PTT."Ser. No.";
+              ProcessZvtResultWcf(JsonDataTemp_PTT, CurrentSerNo_L, Result_P);
+              JsonDataTemp_PTT.GET(CurrentSerNo_L);
+              JsonDataTemp_PTT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+            END;
+            ELSE
+              CASE LOWERCASE(JsonDataTemp_PTT.GetKey()) OF
+                'resultcode':
+                  IF Result_P[1] = '' THEN
+                    Result_P[1] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'amount':
+                  IF Result_P[2] = '' THEN BEGIN
+                    IF NOT EVALUATE(Amount_L, JsonDataTemp_PTT.GetValue()) THEN ;
+                    Amount_L /= 100;
+                    Result_P[2] := COPYSTR(FORMAT(Amount_L), 1, MaxValueLength_L);
+                  END;
+                'currencycode':
+                  IF Result_P[3] = '' THEN
+                    Result_P[3] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'time':
+                  IF Result_P[4] = '' THEN
+                    Result_P[4] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'date':
+                  IF Result_P[5] = '' THEN
+                    Result_P[5] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'panefid':
+                  IF Result_P[6] = '' THEN BEGIN
+                    Result_P[6] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L); // PAN EFID
+                    Result_P[7] := COPYSTR(Result_P[6], 3, 8);   // BLZ
+                    Result_P[8] := COPYSTR(Result_P[6], 13, 20); // KTO Nr.
+                  END;
+                'cardsequencenumber':
+                  IF Result_P[9] = '' THEN
+                    Result_P[9] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'documentnumber':
+                  IF Result_P[10] = '' THEN
+                    Result_P[10] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'traceid':
+                  IF Result_P[11] = '' THEN
+                    Result_P[11] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'paymenttype':
+                  IF Result_P[12] = '' THEN
+                    Result_P[12] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'terminalid':
+                  IF Result_P[13] = '' THEN
+                    Result_P[13] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'expirydate':
+                  IF Result_P[14] = '' THEN
+                    Result_P[14] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+                'cardtype':
+                  IF Result_P[15] = '' THEN
+                    Result_P[15] := COPYSTR(JsonDataTemp_PTT.GetValue(), 1, MaxValueLength_L);
+              END;
+          END;
+        UNTIL JsonDataTemp_PTT.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE AppendJsonPrintLines@65606(VAR JsonDataTemp_PTT@65604 : TEMPORARY Record 5053538;ParentSerNo_P@65605 : Integer;PrintLinesKey_P@65607 : Text;Receipt_PT@65602 : Record 5053252;Mark_P@65601 : Integer;VAR Line_P@65600 : Integer) : Boolean;
+    VAR
+      CurrentSerNo_L@65606 : Integer;
+    BEGIN
+      // TC100079
+      IF NOT JsonDataTemp_PTT.ISTEMPORARY THEN
+        ERROR(Text8001_G);
+
+      PrintLinesKey_P := LOWERCASE(PrintLinesKey_P);
+
+      JsonDataTemp_PTT.RESET();
+      JsonDataTemp_PTT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+      IF JsonDataTemp_PTT.FINDSET() THEN BEGIN
+        REPEAT
+          CASE JsonDataTemp_PTT.Type OF
+            JsonDataTemp_PTT.Type::"Array",
+            JsonDataTemp_PTT.Type::Object:
+            BEGIN
+              CurrentSerNo_L := JsonDataTemp_PTT."Ser. No.";
+              IF (JsonDataTemp_PTT.Type = JsonDataTemp_PTT.Type::"Array") AND (LOWERCASE(JsonDataTemp_PTT.GetKey()) = PrintLinesKey_P) THEN BEGIN
+                JsonDataTemp_PTT.RESET();
+                JsonDataTemp_PTT.SETRANGE("Parent Ser. No.", CurrentSerNo_L);
+                IF JsonDataTemp_PTT.FINDSET() THEN BEGIN
+                  REPEAT
+                    AppendTerminalTextLine(Receipt_PT, Mark_P, Line_P, COPYSTR(JsonDataTemp_PTT.GetValue(), 1, 250));
+                  UNTIL JsonDataTemp_PTT.NEXT() = 0;
+
+                  EXIT(TRUE);
+                END;
+              END ELSE BEGIN
+                IF AppendJsonPrintLines(JsonDataTemp_PTT, CurrentSerNo_L, PrintLinesKey_P, Receipt_PT, Mark_P, Line_P) THEN
+                  EXIT(TRUE);
+
+                JsonDataTemp_PTT.GET(CurrentSerNo_L);
+                JsonDataTemp_PTT.SETRANGE("Parent Ser. No.", ParentSerNo_P);
+              END;
+            END;
+          END;
+        UNTIL JsonDataTemp_PTT.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE DoWcfTransaction@65609(VAR WcfCommandQueue_PT@65606 : Record 5053539;EFTCashRegisterSetup_PT@65601 : Record 5053268;Data_P@65602 : Text;WithReceipts_P@50001 : Boolean) Success_R : Boolean;
+    VAR
+      WcfManagement_LC@50000 : Codeunit 5053540;
+      Json_L@65600 : Text;
+    BEGIN
+      // TC100079
+      WcfCommandQueue_PT.RESET();
+      WcfCommandQueue_PT.SETRANGE(Location, EFTCashRegisterSetup_PT.Location);
+      WcfCommandQueue_PT.SETRANGE(POS, EFTCashRegisterSetup_PT.POS);
+      WcfCommandQueue_PT.DELETEALL();
+
+      WcfCommandQueue_PT.AppendCommand2(EFTCashRegisterSetup_PT.Location, EFTCashRegisterSetup_PT.POS, WcfManagement_LC.GetUriZvtTransaction(), Data_P, WithReceipts_P, '');
+      IF WithReceipts_P THEN BEGIN
+        Json_L := STRSUBSTNO('{%1}', GetJsonPrintLastCreditor(GetPassword(EFTCashRegisterSetup_PT."Terminal Password"), FALSE));
+        WcfCommandQueue_PT.AppendCommand2(EFTCashRegisterSetup_PT.Location, EFTCashRegisterSetup_PT.POS, WcfManagement_LC.GetUriZvtTransaction(), Json_L, FALSE, '');
+
+        Json_L := STRSUBSTNO('{%1}', GetJsonPrintLastDebitor(GetPassword(EFTCashRegisterSetup_PT."Terminal Password"), FALSE));
+        WcfCommandQueue_PT.AppendCommand2(EFTCashRegisterSetup_PT.Location, EFTCashRegisterSetup_PT.POS, WcfManagement_LC.GetUriZvtTransaction(), Json_L, FALSE, '');
+      END;
+
+      WcfCommandQueue_PT.Execute();
+      IF WcfCommandQueue_PT.FINDFIRST() THEN BEGIN
+        // Die erste WCF-Anweisung ist Zahlung/Gutschrift/Storno, danach folgen Händler- und Kundenbeleg.
+        // Die erste WCF-Anweisung entscheidet deshalb über den Erfolg des gesamten Vorganges.
+        Success_R := NOT WcfCommandQueue_PT."Result Parse Error";
+      END;
+    END;
+
+    LOCAL PROCEDURE "#####CONSTANTS#####"@50000();
+    BEGIN
+    END;
+
+    PROCEDURE PayType_Offline@50001() : Text;
+    BEGIN
+      // TC100289
+
+      EXIT('40');
+    END;
+
+    PROCEDURE PayType_NoAuthorization@50006() : Text;
+    BEGIN
+      // TC100289
+
+      EXIT('50');
+    END;
+
+    PROCEDURE PayType_Online@50004() : Text;
+    BEGIN
+      // TC100289
+
+      EXIT('60');
+    END;
+
+    PROCEDURE PayType_PIN@50005() : Text;
+    BEGIN
+      // TC100289
+
+      EXIT('70');
+    END;
+
+    BEGIN
+    {
+
+      TC100079
+      TC100094
+      TC100146
+      BGF00011
+      TC100289
+      TC100292
+      TC100305
+    }
+    END.
+  }
+}
+

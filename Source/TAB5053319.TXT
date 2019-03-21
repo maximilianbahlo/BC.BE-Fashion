@@ -1,0 +1,170 @@
+﻿OBJECT Table 5053319 POS Closing Denomination
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.04.18;
+    Time=15:54:59;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassenabschlusszählung;
+               ENU=POS Closing Denomination;
+               ESP=Cerrar TPV;
+               FRA=Clôture caisse;
+               ITA=Chiusura POS;
+               DES=Kassenabschlusszählung;
+               DEA=Kassenabschlusszählung];
+    LookupPageID=Page5053324;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort];
+                                                   Editable=No }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse];
+                                                   Editable=No }
+    { 3   ;   ;POS Process No.     ;Integer       ;TableRelation="POS Process"."POS Process No." WHERE (Location=FIELD(Location),
+                                                                                                        POS=FIELD(POS));
+                                                   CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.];
+                                                   Editable=No }
+    { 4   ;   ;Tender Code         ;Integer       ;TableRelation=Tender.Tender WHERE (Branch=FIELD(Location),
+                                                                                      Tender - Denomination=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                "Tender Formated" := FORMAT("Tender Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlungsmittelcode;
+                                                              ENU=Tender Code;
+                                                              ESP=Código medio pago;
+                                                              FRA=Code moyens de paiement;
+                                                              ITA=Codice mezzo di pagamento;
+                                                              DES=Zahlungsmittelcode;
+                                                              DEA=Zahlungsmittelcode];
+                                                   Editable=No }
+    { 5   ;   ;Description         ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Tender.Description WHERE (Tender=FIELD(Tender Code),
+                                                                                                Branch=FIELD(Location)));
+                                                   CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Bezeichnung;
+                                                              DEA=Bezeichnung];
+                                                   Editable=No }
+    { 6   ;   ;Tender Formated     ;Code20        ;CaptionML=[DEU=Zahlungsmittel formatiert;
+                                                              ENU=Tender Formated;
+                                                              ESP=Formato medio pago;
+                                                              FRA=Moyens de paiement formaté;
+                                                              ITA=Mezzo di pagamento formattato;
+                                                              DES=Zahlungsmittel formatiert;
+                                                              DEA=Zahlungsmittel formatiert];
+                                                   Editable=No }
+    { 7   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode];
+                                                   Editable=No }
+    { 10  ;   ;Amount Expected     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("POS Receipt Line"."Amount (LCY)" WHERE (Location=FIELD(Location),
+                                                                                                             POS=FIELD(POS),
+                                                                                                             POS Process No.=FIELD(POS Process No.),
+                                                                                                             Action Type=CONST(Payment),
+                                                                                                             Identification No.=FIELD(Tender Formated),
+                                                                                                             Reversal=CONST(No)));
+                                                   CaptionML=[DEU=Betrag Soll;
+                                                              ENU=Amount Expected;
+                                                              ESP=Importe esperado;
+                                                              FRA=Montant attendu;
+                                                              ITA=Importo previsto;
+                                                              DES=Betrag Soll;
+                                                              DEA=Betrag Soll];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 11  ;   ;Actual Amount       ;Decimal       ;CaptionML=[DEU=Betrag Ist;
+                                                              ENU=Actual Amount;
+                                                              ESP=Importe actual;
+                                                              FRA=Montant réel;
+                                                              ITA=Importo effettivo;
+                                                              DES=Betrag Ist;
+                                                              DEA=Betrag Ist] }
+    { 12  ;   ;Amount Expected (ACY);Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("POS Receipt Line"."Amount (ACY)" WHERE (Location=FIELD(Location),
+                                                                                                             POS=FIELD(POS),
+                                                                                                             POS Process No.=FIELD(POS Process No.),
+                                                                                                             Action Type=CONST(Payment),
+                                                                                                             Identification No.=FIELD(Tender Formated),
+                                                                                                             Reversal=CONST(No)));
+                                                   CaptionML=[DEU=Betrag (FW) Soll;
+                                                              ENU=Amount Expected;
+                                                              ESP=Importe esperado;
+                                                              FRA=Montant attendu;
+                                                              ITA=Importo previsto;
+                                                              DES=Betrag (FW) Soll;
+                                                              DEA=Betrag (FW) Soll];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 13  ;   ;Amount Expected (LCY);Decimal      ;CaptionML=[DEU=Betrag Soll;
+                                                              ENU=Amount Expected;
+                                                              ESP=Importe esperado;
+                                                              FRA=Montant attendu;
+                                                              ITA=Importo previsto;
+                                                              DES=Betrag Soll;
+                                                              DEA=Betrag Soll];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 15  ;   ;Amount Cash to bank ;Decimal       ;CaptionML=[DEU=Betrag Abschöpfung;
+                                                              ESP=importe de la tasa;
+                                                              FRA=prélèvement de montant;
+                                                              ITA=importo del prelievo;
+                                                              DES=Betrag Abschöpfung;
+                                                              DEA=Betrag Abschöpfung] }
+    { 16  ;   ;POS Closing Code    ;Code10        ;CaptionML=[DEU=Kassenabschlusscode;
+                                                              ENU=POS Closing Code;
+                                                              ESP=código de equilibrio efectivo;
+                                                              FRA=Code d'équilibrage de trésorerie;
+                                                              ITA=Codice bilanciamento Cash;
+                                                              DES=Kassenabschlusscode;
+                                                              DEA=Kassenabschlusscode] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Tender Code,POS Closing Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,83 @@
+﻿OBJECT Page 5232581 Ass. Washing Labels FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Modell zugeordnete Pflegesymbole;
+               ENU=Model assigned Washing Labels];
+    SourceTable=Table5138714;
+    PageType=ListPart;
+    CardPageID=Ass. Washing Labels FactBox;
+    OnAfterGetRecord=VAR
+                       RecRef_LRR@5079200 : RecordRef;
+                       PictureMgt_LC@5079201 : Codeunit 5079206;
+                     BEGIN
+                       RecRef_LRR.GETTABLE(Rec);
+                       PictureMgt_LC.GetWashingLabelPicture(RecRef_LRR);
+                       RecRef_LRR.SETTABLE(Rec);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300006;  ;ActionContainer;
+                      Name=<Action1900000004>;
+                      ActionContainerType=ActionItems }
+      { 1117300004;1 ;ActionGroup;
+                      Name=<Action1117300002>;
+                      CaptionML=[DEU=&Pflegesymbole;
+                                 ENU=&Washing Labels] }
+      { 1117300002;2 ;Action    ;
+                      Name=<Action1117300012>;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      RunObject=Page 5079345;
+                      RunPageLink=Item No.=FIELD(Item No.);
+                      Visible=FALSE;
+                      Image=EditList;
+                      RunPageMode=Create }
+      { 1117300001;2 ;Action    ;
+                      Name=Edit;
+                      CaptionML=[DEU=&Bearbeiten;
+                                 ENU=Edit];
+                      RunObject=Page 5079345;
+                      RunPageLink=Item No.=FIELD(Item No.);
+                      Image=EditList }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Picture }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Washing Label Type" }
+
+    { 1117300007;2;Field  ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr="Washing Label Description" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV FD 17.03.16 Editable = No
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,208 @@
+﻿OBJECT Table 5053734 Tax Free Transaction
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.18;
+    Time=14:04:35;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Ser. No.            ;BigInteger    ;CaptionML=[DEU=Lfd.-Nr.;
+                                                              ENU=Ser. No.;
+                                                              DES=Lfd.-Nr.;
+                                                              DEA=Lfd.-Nr.] }
+    { 2   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 3   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 100 ;   ;Transaction Type    ;Option        ;CaptionML=[DEU=Transaktionstyp;
+                                                              ENU=Transaction Type];
+                                                   OptionCaptionML=[DEU=Konfiguration,Berechtigungsprüfung,Ausgabe,Neuausgabe,Nachdruck,Storno,Beleg,Kundensuche,Rückerstattungsbetrag;
+                                                                    ENU=Configuration,Eligibility,Issue,Reissue,Reprint,Void,Voucher,Customer,Refund Amount];
+                                                   OptionString=Configuration,Eligibility,Issue,Reissue,Reprint,Void,Voucher,Customer,RefundAmount }
+    { 101 ;   ;Transaction Date    ;Date          ;CaptionML=[DEU=Transaktionsdatum;
+                                                              ENU=Transaction Date] }
+    { 102 ;   ;Transaction Time    ;Time          ;CaptionML=[DEU=Transaktionszeit;
+                                                              ENU=Transaction Time] }
+    { 103 ;   ;Transaction Status  ;Option        ;CaptionML=[DEU=Transaktionsstatus;
+                                                              ENU=Transaction Status];
+                                                   OptionCaptionML=[DEU=Erfolg,Fehler,Erstellen,Anfrage,Antwort;
+                                                                    ENU=OK,Error,Build,Request,Response];
+                                                   OptionString=OK,Error,Build,Request,Response }
+    { 104 ;   ;Transaction Command ;Text250       ;CaptionML=[DEU=Transaktionsbefehl;
+                                                              ENU=Transaction Command] }
+    { 105 ;   ;Transaction Provider;Text50        ;CaptionML=[DEU=Transaktionsanbieter;
+                                                              ENU=Transaction Provider] }
+    { 106 ;   ;Transaction Message ;BLOB          ;CaptionML=[DEU=Transaktionsnachricht;
+                                                              ENU=Transaction Message] }
+    { 107 ;   ;Transaction Canceled;Boolean       ;CaptionML=[DEU=Transaktion storniert;
+                                                              ENU=Transaction Canceled] }
+    { 200 ;   ;Request             ;BLOB          ;CaptionML=[DEU=Anfrage;
+                                                              ENU=Request;
+                                                              DES=Anfrage;
+                                                              DEA=Anfrage] }
+    { 201 ;   ;Request Card No.    ;Text50        ;CaptionML=[DEU=Anfrage Kartennr.;
+                                                              ENU=Request Card No.] }
+    { 202 ;   ;Request Amount      ;Decimal       ;CaptionML=[DEU=Anfrage Betrag;
+                                                              ENU=Request Amount] }
+    { 203 ;   ;Request Country Code;Code10        ;CaptionML=[DEU=Anfrage Ländercode;
+                                                              ENU=Request Country Code] }
+    { 204 ;   ;Request Document No.;Code20        ;CaptionML=[DEU=Anfrage Dokumentnr.;
+                                                              ENU=Request Document No.] }
+    { 300 ;   ;Response            ;BLOB          ;CaptionML=[DEU=Antwort;
+                                                              ENU=Response;
+                                                              DES=Antwort;
+                                                              DEA=Antwort] }
+    { 301 ;   ;Response Code       ;Code10        ;CaptionML=[DEU=Antwortcode;
+                                                              ENU=Answer Code] }
+    { 302 ;   ;Response Message    ;Text100       ;CaptionML=[DEU=Antwortnachricht;
+                                                              ENU=Response Message] }
+    { 303 ;   ;Response Successfully;Boolean      ;CaptionML=[DEU=Antwort erfolgreich;
+                                                              ENU=Response Successfully] }
+    { 304 ;   ;Response Document No.;Text30       ;CaptionML=[DEU=Antwort Dokumentnr.;
+                                                              ENU=Response Document No.] }
+    { 400 ;   ;Receipt Location    ;Code10        ;CaptionML=[DEU=Bon Lagerort;
+                                                              ENU=Receipt Location;
+                                                              DES=Bon Lagerort;
+                                                              DEA=Bon Lagerort] }
+    { 401 ;   ;Receipt POS         ;Code10        ;CaptionML=[DEU=Bon Kasse;
+                                                              ENU=Receipt POS;
+                                                              DES=Bon Kasse;
+                                                              DEA=Bon Kasse] }
+    { 402 ;   ;Process No.         ;Integer       ;CaptionML=[DEU=Vorgangsnummer;
+                                                              ENU=Process No.;
+                                                              DES=Vorgangsnummer;
+                                                              DEA=Vorgangsnummer] }
+    { 403 ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+  }
+  KEYS
+  {
+    {    ;Ser. No.,Location,POS                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetRequest@1117300014(Value_P@1117300000 : Text);
+    VAR
+      BigText_L@50000 : BigText;
+      OutStream_L@1117300001 : OutStream;
+    BEGIN
+
+      BigText_L.ADDTEXT(Value_P);
+
+      CALCFIELDS(Request);
+      CLEAR(Request);
+      Request.CREATEOUTSTREAM(OutStream_L);
+      BigText_L.WRITE(OutStream_L);
+    END;
+
+    PROCEDURE GetRequest@1117300013() : Text;
+    VAR
+      BigText_L@50000 : BigText;
+      InStream_L@1117300001 : InStream;
+    BEGIN
+
+      CALCFIELDS(Request);
+      IF Request.HASVALUE THEN BEGIN
+        Request.CREATEINSTREAM(InStream_L);
+        BigText_L.READ(InStream_L);
+        EXIT(FORMAT(BigText_L));
+      END;
+    END;
+
+    PROCEDURE SetResponse@1117300001(Value_P@1117300000 : Text);
+    VAR
+      BigText_L@50000 : BigText;
+      OutStream_L@1117300001 : OutStream;
+    BEGIN
+
+      BigText_L.ADDTEXT(Value_P);
+
+      CALCFIELDS(Response);
+      CLEAR(Response);
+      Response.CREATEOUTSTREAM(OutStream_L);
+      BigText_L.WRITE(OutStream_L);
+    END;
+
+    PROCEDURE GetResponse@1117300000() : Text;
+    VAR
+      BigText_L@50000 : BigText;
+      InStream_L@1117300001 : InStream;
+    BEGIN
+
+      CALCFIELDS(Response);
+      IF Response.HASVALUE THEN BEGIN
+        Response.CREATEINSTREAM(InStream_L);
+        BigText_L.READ(InStream_L);
+        EXIT(FORMAT(BigText_L));
+      END;
+    END;
+
+    PROCEDURE SetStatusMessage@50001(Value_P@50000 : Text);
+    VAR
+      BigText_L@50002 : BigText;
+      OutStream_L@50001 : OutStream;
+    BEGIN
+
+      BigText_L.ADDTEXT(Value_P);
+
+      CALCFIELDS("Transaction Message");
+      CLEAR("Transaction Message");
+      "Transaction Message".CREATEOUTSTREAM(OutStream_L);
+      BigText_L.WRITE(OutStream_L);
+    END;
+
+    PROCEDURE GetStatusMessage@50002() : Text;
+    VAR
+      BigText_L@50001 : BigText;
+      InStream_L@50000 : InStream;
+    BEGIN
+
+      CALCFIELDS("Transaction Message");
+      IF "Transaction Message".HASVALUE THEN BEGIN
+        "Transaction Message".CREATEINSTREAM(InStream_L);
+        BigText_L.READ(InStream_L);
+        EXIT(FORMAT(BigText_L));
+      END;
+    END;
+
+    PROCEDURE GetNextSerNo@50000() : BigInteger;
+    VAR
+      CashRegisterSetup_LT@50000 : Record 5053250;
+      TaxFreeTransaction_PT@50001 : Record 5053734;
+      TableInstanceMgt_LC@50002 : Codeunit 5053348;
+    BEGIN
+
+      TaxFreeTransaction_PT.LOCKTABLE;
+      IF TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        TaxFreeTransaction_PT.SETRANGE(Location, CashRegisterSetup_LT.Location);
+        TaxFreeTransaction_PT.SETRANGE(POS, CashRegisterSetup_LT.POS);
+      END;
+
+      IF TaxFreeTransaction_PT.FINDLAST THEN;
+      EXIT(TaxFreeTransaction_PT."Ser. No." + 1);
+    END;
+
+    BEGIN
+    {
+
+      TC100309
+    }
+    END.
+  }
+}
+

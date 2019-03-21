@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.05;
   }
   PROPERTIES
   {
@@ -126,6 +126,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
+    { 5079206;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels voraussichtlich mit dem Montageauftrag montiert werden.;
                            ENU=Specifies how many units of the assembly item that you expect to assemble with the assembly order.];
@@ -143,6 +146,21 @@
                            ENU=Specifies the location to which you want to post output of the assembly item.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079204;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;

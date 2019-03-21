@@ -1,0 +1,156 @@
+﻿OBJECT Page 5053416 POS Omnichannel Overview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.09.17;
+    Time=09:15:38;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Omnichannel Übersicht;
+               ENU=POS Omnichannel Overview];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053366;
+    PageType=Worksheet;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 50011   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50013   ;1   ;ActionGroup;
+                      Visible=FALSE }
+      { 50012   ;2   ;Action    ;
+                      Name=Print;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReceiptPrint_LC@50000 : Codeunit 5053254;
+                               BEGIN
+                                 ReceiptPrint_LC.PrintPackingList(Rec);
+                               END;
+                                }
+      { 50018   ;2   ;Action    ;
+                      Name=View;
+                      CaptionML=[DEU=Ansicht;
+                                 ENU=View];
+                      RunObject=Page 5053414;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      RunPageMode=View }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50010;1  ;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter;
+                           DES=Filter;
+                           DEA=Filter];
+                GroupType=Group }
+
+    { 50009;2  ;Field     ;
+                Name=OrderFilter;
+                CaptionML=[DEU=Auftragsnr.;
+                           ENU=Order no.;
+                           DES=Auftragsnr.;
+                           DEA=Auftragsnr.];
+                SourceExpr=Code_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 50008;2  ;Field     ;
+                Name=CustomerFilter;
+                CaptionML=[DEU=Kundenname;
+                           ENU=Customer Name;
+                           DES=Kundenname;
+                           DEA=Kundenname];
+                SourceExpr=Customer_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No." }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Webshop Order No." }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Type Of Message" }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Customer No." }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Customer Name I" }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Status }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Quantity#" }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Text For Store" }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Order No. Customer" }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="All Parts Confirmed from Store" }
+
+  }
+  CODE
+  {
+    VAR
+      Code_G@50000 : Code[20];
+      Customer_G@50001 : Text;
+
+    LOCAL PROCEDURE PerformFilter@1117300002();
+    BEGIN
+
+      SETRANGE("No.");
+      SETRANGE("Customer Name I");
+
+      IF Code_G <> '' THEN
+        SETFILTER("No.", '%1', STRSUBSTNO('@*%1*', Code_G));
+
+      IF Customer_G <> '' THEN
+        SETFILTER("Customer Name I", STRSUBSTNO('@*%1*', Customer_G));
+
+      IF FINDSET THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+
+      TC100068
+    }
+    END.
+  }
+}
+

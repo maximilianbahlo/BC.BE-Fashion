@@ -194,7 +194,8 @@
                 ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, ein neues Element zu erstellen, wenn kein Element mit der Beschreibung übereinstimmt. HINWEIS: Wenn diese Einstellung aktiviert ist, können Sie ausschließlich transaktionale Textzeilen über das Feld "Beschreibung" hinzufügen.;
                            ENU=Specifies whether the system will suggest to create a new item when no item matches the description. NOTE: With this setting, you cannot add a non-transactional text line by filling in the Description field only.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Create Item from Description" }
+                SourceExpr="Create Item from Description";
+                Visible=FALSE }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob es Pflicht sein soll, eine externe Belegnummer in dem Feld "Externe Belegnummer" im Verkaufskopf oder dem Feld "Externe Belegnummer" in einer Fibu Buch.-Blattzeile einzugeben.;
@@ -561,6 +562,9 @@
   {
 
     BEGIN
+    {
+      beterna CLI 02.11.18 - #1117: Hide field 51 "Create Item from Description"
+    }
     END.
   }
 }

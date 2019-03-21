@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN9.02;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetReport@4(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
+    PROCEDURE GetReport@4(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
     BEGIN
       WITH SalesHeader DO
         CASE DocumentType OF
@@ -80,6 +80,12 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV SF 15.03.16 fkt GetReport nicht mehr lokal, aufrufen von C 5407527 Preypayment Mgt.
+      BEDAV LT 17.03.16 Commit vor Belegdruck
+    }
     END.
   }
 }

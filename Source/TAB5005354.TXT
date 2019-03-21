@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH13.00,FN9.02;
   }
   PROPERTIES
   {
@@ -89,10 +89,10 @@
                                                    CaptionML=[DEU=Herkunftscode;
                                                               ENU=Source Code] }
     { 71  ;   ;No. Finished Recordings;Integer    ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Phys. Invt. Recording Header" WHERE (Order No.=FIELD(No.),
-                                                                                                           Status=CONST(Finished)));
+                                                   CalcFormula=Count("Posted Phys. Invt. Rec. Header" WHERE (Order No.=FIELD(No.)));
                                                    CaptionML=[DEU=Anzahl beendete Erfassungen;
                                                               ENU=No. Finished Recordings];
+                                                   Description=FN Berechnung geändert (geb. Tabelle);
                                                    Editable=No }
     { 110 ;   ;Location Code       ;Code10        ;TableRelation=Location;
                                                    CaptionML=[DEU=Lagerortcode;
@@ -107,6 +107,29 @@
 
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 5079200;;Created by Phys. Inv. Mgt.;Boolean ;CaptionML=[DEU=Erstellt aus Inventurterminverwaltung;
+                                                              ENU=Created by Phys. Inv. Mgt.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079201;;Difference Value    ;Decimal       ;CaptionML=[DEU=Differenzbetrag;
+                                                              ENU=Difference Value];
+                                                   BlankZero=Yes;
+                                                   Description=FN }
+    { 5079204;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079205;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079206;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN;
                                                    Editable=No }
   }
   KEYS
@@ -137,7 +160,85 @@
       DimManagement.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"No."));
     END;
 
+    PROCEDURE FindFirstAllowedRec_FN@5079200(Which@1000 : Text[1024]) : Boolean;
+    VAR
+      PostPhysInvtOrderHeader_LT@1001 : Record 5005354;
+      WMSManagement@1002 : Codeunit 7302;
     BEGIN
+      // Fashion... copy from Whse. Shipment Header
+      IF FIND(Which) THEN BEGIN
+        PostPhysInvtOrderHeader_LT := Rec;
+        WHILE TRUE DO BEGIN
+          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
+            EXIT(TRUE);
+
+          IF NEXT(1) = 0 THEN BEGIN
+            Rec := PostPhysInvtOrderHeader_LT;
+            IF FIND(Which) THEN
+              WHILE TRUE DO BEGIN
+                IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
+                  EXIT(TRUE);
+
+                IF NEXT(-1) = 0 THEN
+                  EXIT(FALSE);
+              END;
+          END;
+        END;
+      END;
+      EXIT(FALSE);
+      // ...Fashion
+    END;
+
+    PROCEDURE FindNextAllowedRec_FN@5079201(Steps@1000 : Integer) : Integer;
+    VAR
+      PostPhysInvtOrderHeader_LT@66001 : Record 5005354;
+      WMSManagement@1001 : Codeunit 7302;
+      RealSteps@1003 : Integer;
+      NextSteps@1004 : Integer;
+    BEGIN
+      // Fashion... copy from Whse. Shipment Header
+      RealSteps := 0;
+      IF Steps <> 0 THEN BEGIN
+        PostPhysInvtOrderHeader_LT := Rec;
+        REPEAT
+          NextSteps := NEXT(Steps / ABS(Steps));
+          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN BEGIN
+            RealSteps := RealSteps + NextSteps;
+            PostPhysInvtOrderHeader_LT := Rec;
+          END;
+        UNTIL (NextSteps = 0) OR (RealSteps = Steps);
+        Rec := PostPhysInvtOrderHeader_LT;
+        IF NOT FIND THEN;
+      END;
+      EXIT(RealSteps);
+      // ...Fashion
+    END;
+
+    PROCEDURE ErrorIfUserIsNotWhseEmployee_FN@5079202();
+    VAR
+      WhseEmployee@1000 : Record 7301;
+      Text001_L@66000 : TextConst 'DEU=Sie müssen den Benutzer %1 erst als Lagermitarbeiter einrichten.;ENU=You must first set up user %1 as a warehouse employee.';
+      WMSManagement_LC@5079200 : Codeunit 7302;
+    BEGIN
+      // Fashion...
+      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // BEDAV CLI 07.04.16
+        // copy from Whse. Shipment Header
+        IF USERID <> '' THEN BEGIN
+          WhseEmployee.SETRANGE("User ID",USERID);
+          IF NOT WhseEmployee.FINDFIRST THEN
+            ERROR(Text001_L,USERID);
+        END;
+      END;  // BEDAV CLI 07.04.16
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion
+
+      BEDAV SF 29.03.15 Merge
+      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
+    }
     END.
   }
 }

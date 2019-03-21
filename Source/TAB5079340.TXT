@@ -1,0 +1,101 @@
+﻿OBJECT Table 5079340 Fashion Analysis View Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Analyseansichtsposten;
+               ENU=Analysis View Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Analysis View Code  ;Code10        ;TableRelation="Fashion Analysis View".Code;
+                                                   CaptionML=[DEU=Analyseansichtscode;
+                                                              ENU=Analysis View Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Item Entry Type     ;Code40        ;TableRelation="Fashion Analysis View Text"."Item Analysis View Code";
+                                                   CaptionML=[DEU=Artikel Postenart;
+                                                              ENU=Item Entry Type] }
+    { 4   ;   ;Dimension 1 Value Code;Code20      ;CaptionML=[DEU=Dimensionswertcode 1;
+                                                              ENU=Dimension 1 Value Code];
+                                                   CaptionClass=GetCaptionClass(1) }
+    { 5   ;   ;Dimension 2 Value Code;Code20      ;CaptionML=[DEU=Dimensionswertcode 2;
+                                                              ENU=Dimension 2 Value Code];
+                                                   CaptionClass=GetCaptionClass(2) }
+    { 6   ;   ;Dimension 3 Value Code;Code20      ;CaptionML=[DEU=Dimensionswertcode 3;
+                                                              ENU=Dimension 3 Value Code];
+                                                   CaptionClass=GetCaptionClass(3) }
+    { 7   ;   ;Dimension 4 Value Code;Code20      ;CaptionML=[DEU=Dimensionswertcode 4;
+                                                              ENU=Dimension 4 Value Code];
+                                                   CaptionClass=GetCaptionClass(4) }
+    { 8   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 9   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1 }
+  }
+  KEYS
+  {
+    {    ;Analysis View Code,Item Entry Type,Dimension 1 Value Code,Dimension 2 Value Code,Dimension 3 Value Code,Dimension 4 Value Code,Posting Date,Entry No.;
+                                                   SumIndexFields=Amount;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1000 : TextConst 'DEU=1,5,,Dimensionswertcode 1;ENU=1,5,,Dimension 1 Value Code';
+      Text5079201_G@1001 : TextConst 'DEU=1,5,,Dimensionswertcode 2;ENU=1,5,,Dimension 2 Value Code';
+      Text5079202_G@1002 : TextConst 'DEU=1,5,,Dimensionswertcode 3;ENU=1,5,,Dimension 3 Value Code';
+      Text5079203_G@1003 : TextConst 'DEU=1,5,,Dimensionswertcode 4;ENU=1,5,,Dimension 4 Value Code';
+      AnalysisView_GT@1004 : Record 5079342;
+
+    PROCEDURE GetCaptionClass@5079200(AnalysisViewDimType_P@1000 : Integer) : Text[250];
+    BEGIN
+      IF AnalysisView_GT.Code <> "Analysis View Code" THEN
+        AnalysisView_GT.GET("Analysis View Code");
+      CASE AnalysisViewDimType_P OF
+        1:
+          BEGIN
+            IF AnalysisView_GT."Dimension 1 Code" <> '' THEN
+              EXIT('1,5,' + AnalysisView_GT."Dimension 1 Code")
+            ELSE
+              EXIT(Text5079200_G);
+          END;
+        2:
+          BEGIN
+            IF AnalysisView_GT."Dimension 2 Code" <> '' THEN
+              EXIT('1,5,' + AnalysisView_GT."Dimension 2 Code")
+            ELSE
+              EXIT(Text5079201_G);
+          END;
+        3:
+          BEGIN
+            IF AnalysisView_GT."Dimension 3 Code" <> '' THEN
+              EXIT('1,5,' + AnalysisView_GT."Dimension 3 Code")
+            ELSE
+              EXIT(Text5079202_G);
+          END;
+        4:
+          BEGIN
+            IF AnalysisView_GT."Dimension 4 Code" <> '' THEN
+              EXIT('1,5,' + AnalysisView_GT."Dimension 4 Code")
+            ELSE
+              EXIT(Text5079203_G);
+          END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

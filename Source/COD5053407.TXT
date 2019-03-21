@@ -1,0 +1,363 @@
+﻿OBJECT Codeunit 5053407 Codeunit Web Service Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.09.17;
+    Time=15:05:54;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Bool_L@1117300000 : Boolean;
+            Limit_L@1117300001 : Decimal;
+            DateTime_L@1117300002 : DateTime;
+            Int_L@1117300003 : Integer;
+            Dec_L@1117300004 : Decimal;
+            Text_L@1117300005 : Text;
+            Text2_L@1117300006 : Text;
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CodeunitWS_GD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.Webservice.Codeunit";
+      Text001_G@1117300001 : TextConst 'DEU=Die Ressource für den Codeunit-Web Service konnte nicht erstellt werden.;ENU=The resource for the codeunit web service could not be created.;ESP=El recurso para el servicio Web de unidad de código no se pudo crear.;FRA=La ressource pour l''unité de code service Web n''a pas pu être créé.;ITA=Non è stato possibile creare la risorsa per il servizio Web unità di codice.;DES=Die Ressource für den Codeunit-Web Service konnte nicht erstellt werden.;DEA=Die Ressource für den Codeunit-Web Service konnte nicht erstellt werden.';
+
+    PROCEDURE Connect@50001(Server_P@1117300000 : Text;Port_P@1117300001 : Integer;Service_P@1117300002 : Text;Company_P@1117300003 : Text;Name_P@1117300004 : Text;UserName_P@1117300005 : Text;Password_P@1117300006 : Text) : Boolean;
+    BEGIN
+      // TC100073
+
+      EXIT(Connect2(Server_P, Port_P, Service_P, Company_P, Name_P, UserName_P, Password_P, FALSE));
+    END;
+
+    PROCEDURE Connect2@1117300006(Server_P@1117300000 : Text;Port_P@1117300001 : Integer;Service_P@1117300002 : Text;Company_P@1117300003 : Text;Name_P@1117300004 : Text;UserName_P@1117300005 : Text;Password_P@1117300006 : Text;SSL_P@50000 : Boolean) : Boolean;
+    BEGIN
+      // TC100073
+
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      EXIT(CodeunitWS_GD.Initialize(Server_P, Port_P, Service_P, Company_P, Name_P, UserName_P, Password_P, SSL_P));
+    END;
+
+    PROCEDURE SetParam@1117300004(Name_P@1117300000 : Text;Value_P@1117300001 : Variant);
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT;
+
+      CodeunitWS_GD.SetParam(Name_P,Value_P);
+    END;
+
+    PROCEDURE Reset@1117300021();
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT;
+
+      CodeunitWS_GD.Reset;
+    END;
+
+    PROCEDURE GetParam_Boolean@1117300008(Name_P@1117300000 : Text;VAR Value_P@1117300002 : Boolean) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISBOOLEAN THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetParam_Char@1117300009(Name_P@1117300001 : Text;VAR Value_P@1117300002 : Char) : Boolean;
+    VAR
+      Temp_LV@1117300000 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISCHAR THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetParam_Text@1117300011(Name_P@1117300000 : Text;VAR Value_P@1117300002 : Text) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISTEXT THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetParam_Code@1117300001(Name_P@1117300000 : Text;VAR Value_P@1117300002 : Code[100]) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISTEXT THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetParam_Integer@1117300012(Name_P@1117300000 : Text;VAR Value_P@1117300002 : Integer) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISINTEGER THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetParam_Decimal@1117300013(Name_P@1117300000 : Text;VAR Value_P@1117300002 : Decimal) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISDECIMAL THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetParam_DateTime@1117300022(Name_P@1117300000 : Text;VAR Value_P@1117300002 : DateTime) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISDATETIME THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetParam_BigInteger@1117300007(Name_P@1117300000 : Text;VAR Value_P@1117300002 : BigInteger) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      // TC100059
+
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.GetParam(Name_P);
+      IF Temp_LV.ISBIGINTEGER THEN BEGIN
+        Value_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction@1117300025(Method_P@1117300000 : Text);
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT;
+
+      CodeunitWS_GD.CallFunction(Method_P);
+    END;
+
+    PROCEDURE CallFunction_Boolean@1117300028(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : Boolean) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISBOOLEAN THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction_Char@1117300029(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : Char) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISCHAR THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction_Text@1117300030(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : Text) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISTEXT THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction_Code@1117300002(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : Code[100]) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISTEXT THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction_Integer@1117300031(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : Integer) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISINTEGER THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction_Decimal@1117300032(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : Decimal) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISDECIMAL THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction_DateTime@1117300023(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : DateTime) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISDATETIME THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CallFunction_BigInteger@1117300005(Method_P@1117300000 : Text;VAR ReturnValue_P@1117300002 : BigInteger) : Boolean;
+    VAR
+      Temp_LV@1117300001 : Variant;
+    BEGIN
+      // TC100059
+
+      IF NOT Initialize THEN
+        EXIT(FALSE);
+
+      Temp_LV := CodeunitWS_GD.CallFunction(Method_P);
+      IF Temp_LV.ISBIGINTEGER THEN BEGIN
+        ReturnValue_P := Temp_LV;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE Initialize@1117300000() : Boolean;
+    VAR
+      LicenseMgt_LC@1117300000 : Codeunit 5053405;
+    BEGIN
+      IF ISNULL(CodeunitWS_GD) THEN BEGIN
+        IF LicenseMgt_LC.IsValidLicense THEN BEGIN
+          CodeunitWS_GD := CodeunitWS_GD.Codeunit;
+          IF ISNULL(CodeunitWS_GD) THEN BEGIN
+            MESSAGE(Text001_G);
+          END;
+        END;
+      END;
+
+      EXIT(NOT ISNULL(CodeunitWS_GD));
+    END;
+
+    PROCEDURE GetLastErrorText@1117300003() : Text;
+    BEGIN
+
+      EXIT(CodeunitWS_GD.LastErrorText);
+    END;
+
+    BEGIN
+    {
+
+      TC100059
+      TC100073
+    }
+    END.
+  }
+}
+

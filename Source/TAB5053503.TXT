@@ -1,0 +1,138 @@
+﻿OBJECT Table 5053503 POS Form Button Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.05.18;
+    Time=08:45:06;
+    Version List=BE.POS 10.00 SIL,UPDATE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Form Button Info;
+               ENU=POS Form Button Info;
+               ESP=POS Form Button Info;
+               FRA=POS Form Button Info;
+               ITA=POS Form Button Info;
+               DES=POS Form Button Info;
+               DEA=POS Form Button Info];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Button No.          ;Integer       ;CaptionML=[DEU=Tastennr.;
+                                                              ENU=Button No.;
+                                                              ESP=Nº botón;
+                                                              FRA=Nº touche;
+                                                              ITA=Pulsante num.;
+                                                              DES=Tastennr.;
+                                                              DEA=Tastennr.] }
+    { 4   ;   ;Caption Line 1      ;Text50        ;CaptionML=[DEU=Caption Line 1;
+                                                              ENU=Caption Line 1;
+                                                              ESP=Caption Line 1;
+                                                              FRA=Caption Line 1;
+                                                              ITA=Caption Line 1;
+                                                              DES=Caption Line 1;
+                                                              DEA=Caption Line 1];
+                                                   Description=TC100254 }
+    { 5   ;   ;Caption Line 2      ;Text50        ;CaptionML=[DEU=Caption Line 2;
+                                                              ENU=Caption Line 2;
+                                                              ESP=Caption Line 2;
+                                                              FRA=Caption Line 2;
+                                                              ITA=Caption Line 2;
+                                                              DES=Caption Line 2;
+                                                              DEA=Caption Line 2];
+                                                   Description=TC100254 }
+    { 6   ;   ;Colour              ;Text30        ;CaptionML=[DEU=Farbe;
+                                                              ENU=Colour;
+                                                              ESP=Color;
+                                                              FRA=Couleur;
+                                                              ITA=Colore;
+                                                              DES=Farbe;
+                                                              DEA=Farbe] }
+    { 7   ;   ;Keyboard            ;Boolean       ;CaptionML=[DEU=Tastatur;
+                                                              ENU=Keyboard;
+                                                              ESP=Teclado;
+                                                              FRA=Clavier;
+                                                              ITA=Tastiera;
+                                                              DES=Tastatur;
+                                                              DEA=Tastatur] }
+    { 8   ;   ;Print Receipt       ;Boolean       ;CaptionML=[DEU=Drucke Bon;
+                                                              ENU=Print Receipt;
+                                                              ESP=Imprimir recibo;
+                                                              FRA=Imprimer bon;
+                                                              ITA=Stampare scontrino;
+                                                              DES=Drucke Bon;
+                                                              DEA=Drucke Bon] }
+    { 9   ;   ;Button Picture      ;BLOB          ;Compressed=No;
+                                                   CaptionML=[DEU=Tastenbild;
+                                                              ENU=Button Picture;
+                                                              ESP=Imagen botón;
+                                                              FRA=Image touche;
+                                                              ITA=Immagine pulsante;
+                                                              DES=Tastenbild;
+                                                              DEA=Tastenbild] }
+    { 10  ;   ;Show Picture        ;Boolean       ;CaptionML=[DEU=Zeige Tastenbild;
+                                                              ENU=Show Picture;
+                                                              ESP=Mostrar imagen;
+                                                              FRA=Afficher image;
+                                                              ITA=Mostrare immagine;
+                                                              DES=Zeige Tastenbild;
+                                                              DEA=Zeige Tastenbild] }
+    { 11  ;   ;Font Color          ;Text50        ;CaptionML=[DEU=Schriftfarbe;
+                                                              ENU=Font Color;
+                                                              ESP=color de fuente;
+                                                              FRA=Couleur de la police;
+                                                              ITA=Colore carattere;
+                                                              DES=Schriftfarbe;
+                                                              DEA=Schriftfarbe] }
+    { 12  ;   ;Level               ;Integer       ;CaptionML=[DEU=Ebene;
+                                                              ENU=Level;
+                                                              ESP=nivel;
+                                                              FRA=niveau;
+                                                              ITA=livello;
+                                                              DES=Ebene;
+                                                              DEA=Ebene];
+                                                   Description=TC100006 }
+    { 13  ;   ;Position            ;Integer       ;CaptionML=[DEU=Position;
+                                                              ENU=Position;
+                                                              ESP=Position;
+                                                              FRA=Position;
+                                                              ITA=Position;
+                                                              DES=Position;
+                                                              DEA=Position];
+                                                   Description=TC100006 }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Button No.,Level           ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100006
+      TC100254
+    }
+    END.
+  }
+}
+

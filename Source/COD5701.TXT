@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN10.06;
   }
   PROPERTIES
   {
@@ -107,7 +107,9 @@
           TempSalesLine.CreateDim(
             DimMgt.TypeToTableID3(TempSalesLine.Type),TempSalesLine."No.",
             DATABASE::Job,TempSalesLine."Job No.",
-            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center");
+            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center"
+            ,DATABASE::Location,TempSalesLine."Location Code"  // Fashion beterna USC 27.12.17
+            );
 
           OnItemSubstGetOnAfterSubstSalesLineItem(TempSalesLine);
 
@@ -650,6 +652,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

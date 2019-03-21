@@ -1,0 +1,220 @@
+﻿OBJECT Page 5053527 Voucher Card Transaction List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.04.18;
+    Time=13:37:21;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gutscheinkarte Transaktion Übersicht;
+               ENU=Voucher Card Transaction List;
+               DES=Gutscheinkarte Transaktion Übersicht;
+               DEA=Gutscheinkarte Transaktion Übersicht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053527;
+    PageType=List;
+    CardPageID=Voucher Card Transaction Card;
+    ActionList=ACTIONS
+    {
+      { 1117300032;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300033;1 ;Action    ;
+                      Name=SendAndProcessAll;
+                      CaptionML=[DEU=Transaktionen Senden und Auswerten;
+                                 ENU=Send and process transactions;
+                                 DES=Transaktionen Senden und Auswerten;
+                                 DEA=Transaktionen Senden und Auswerten];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=LaunchWeb;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 VoucherCardTransactionMgt_LC@1117300000 : Codeunit 5053520;
+                                 TransactionCount_L@1117300001 : Integer;
+                                 TransactionErrorCount_L@1117300002 : Integer;
+                               BEGIN
+                                 IF CONFIRM(Text001_G, FALSE) THEN BEGIN
+                                   VoucherCardTransactionMgt_LC.SendAndProcessAllTransactions(TRUE, TransactionCount_L, TransactionErrorCount_L);
+                                   IF TransactionCount_L < 1 THEN BEGIN
+                                     MESSAGE(Text002_G);
+                                   END ELSE BEGIN
+                                     MESSAGE(Text003_G, TransactionCount_L, TransactionErrorCount_L);
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 50001   ;1   ;Action    ;
+                      Name=MarkAsError;
+                      CaptionML=[DEU=Als fehlerhaft markieren;
+                                 ENU=Mark as error;
+                                 DES=Als fehlerhaft markieren;
+                                 DEA=Als fehlerhaft markieren];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Error;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // TC100237
+                                 ChangeStatus(VoucherCardTransactionMgt_GC.GetStatusError());
+                               END;
+                                }
+      { 50000   ;1   ;Action    ;
+                      Name=MarkAsIgnore;
+                      CaptionML=[DEU=Transaktion ignorieren;
+                                 ENU=Ignore transaction;
+                                 DES=Transaktion ignorieren;
+                                 DEA=Transaktion ignorieren];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // TC100237
+                                 ChangeStatus(VoucherCardTransactionMgt_GC.GetStatusIgnore());
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Ser. No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Url }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Receipt Location" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Receipt POS" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Process No." }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Receipt Line No." }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Transaction Type" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Transaction Status Code" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Transaction Status Message" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Http Status Code" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Http Status Text" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Transaction Result" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Transaction Result Message" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Transaction Amount" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Remaining Amount" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Reversal }
+
+    { 1117300027;2;Field  ;
+                SourceExpr=Date }
+
+    { 1117300028;2;Field  ;
+                SourceExpr=Time }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Terminal ID" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Card No." }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Expiry Date" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Sequence No." }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Reversal Reference No." }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Request Date" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Request Time" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Response Date" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Response Time" }
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Alle fehlerhaften Transaktionen werden erneut gesendet und ausgewertet. Fortfahren?;ENU=Each transaction with an error will be send and processed again. Continue?;DES=Alle fehlerhaften Transaktionen werden erneut gesendet und ausgewertet. Fortfahren?;DEA=Alle fehlerhaften Transaktionen werden erneut gesendet und ausgewertet. Fortfahren?';
+      Text002_G@1117300001 : TextConst 'DEU=Es gibt nichts zu verarbeiten.;ENU=There is nothing to process.;DES=Es gibt nichts zu verarbeiten.;DEA=Es gibt nichts zu verarbeiten.';
+      Text003_G@1117300002 : TextConst 'DEU=Vorgang abgeschlossen\Verarbeitete Transaktionen: %1\Weiterhin fehlerhaft: %2;ENU=Process completed\Processed transactions: %1\Still with error status: %2;DES=Vorgang abgeschlossen\Verarbeitete Transaktionen: %1\Weiterhin fehlerhaft: %2;DEA=Vorgang abgeschlossen\Verarbeitete Transaktionen: %1\Weiterhin fehlerhaft: %2';
+      Text004_G@50002 : TextConst 'DEU=Es wird versucht den Status der Transaktion ''%1'' zu verändern. Fortfahren?;ENU=Trying to change the status of transaction ''%1''. Continue?;DES=Es wird versucht den Status der Transaktion ''%1'' zu verändern. Fortfahren?;DEA=Es wird versucht den Status der Transaktion ''%1'' zu verändern. Fortfahren?';
+      Text005_G@50001 : TextConst 'DEU=Der Status der Transaktion kann nicht geändert werden.;ENU=The transaction status cannot be changed.;DES=Der Status der Transaktion kann nicht geändert werden.;DEA=Der Status der Transaktion kann nicht geändert werden.';
+      Text006_G@50000 : TextConst 'DEU=Der Status wurde geändert.;ENU=The status was changed.;DES=Der Status wurde geändert.;DEA=Der Status wurde geändert.';
+      VoucherCardTransactionMgt_GC@50003 : Codeunit 5053520;
+
+    LOCAL PROCEDURE ChangeStatus@1117300002(NewStatus_P@1117300000 : Text);
+    BEGIN
+      // TC100237
+      IF NOT CONFIRM(Text004_G, FALSE, "Ser. No.") THEN
+        EXIT;
+
+      IF VoucherCardTransactionMgt_GC.ChangeStatusIfNotSuccessfull(Rec, NewStatus_P) THEN
+        MESSAGE(Text006_G)
+      ELSE
+        MESSAGE(Text005_G);
+    END;
+
+    BEGIN
+    {
+      TC100177
+      TC100237
+    }
+    END.
+  }
+}
+

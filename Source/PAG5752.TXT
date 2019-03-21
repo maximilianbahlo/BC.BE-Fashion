@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.00;
   }
   PROPERTIES
   {
@@ -118,11 +118,17 @@
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-from Code" }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Transfer-from Name" }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies the code of the location that the items are transferred to.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-to Code" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Transfer-to Name" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Belegs an.;

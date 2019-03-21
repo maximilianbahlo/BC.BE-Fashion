@@ -1,0 +1,80 @@
+﻿OBJECT Page 5407720 Weight - Shipment Add. Comment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE,Weight;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Versand Bemerkungen;
+               ENU=Shipping Comments];
+    SourceTable=Table5770;
+    DataCaptionExpr='Hallo';
+    PageType=List;
+    OnFindRecord=VAR
+                   Found_L@5079200 : Boolean;
+                 BEGIN
+                   WarehouseCommentLine_GTT.COPY(Rec);
+                   Found_L := WarehouseCommentLine_GTT.FIND(Which);
+                   Rec := WarehouseCommentLine_GTT;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@5079200 : Integer;
+                 BEGIN
+                   WarehouseCommentLine_GTT.COPY(Rec);
+                   ResultSteps_L := WarehouseCommentLine_GTT.NEXT(Steps);
+                   Rec := WarehouseCommentLine_GTT;
+                   EXIT(ResultSteps_L);
+                 END;
+
+    OnModifyRecord=BEGIN
+                     WarehouseCommentLine_GTT := Rec;
+                     WarehouseCommentLine_GTT.MODIFY(FALSE);
+                     EXIT(FALSE);
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr="No.";
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Comment;
+                Style=Unfavorable;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      WarehouseCommentLine_GTT@5079200 : TEMPORARY Record 5770;
+
+    PROCEDURE UpdatePage@1119402000();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE SetRecordsForPage@5079201(VAR WarehouseCommentLine_PT@5079200 : TEMPORARY Record 5770);
+    BEGIN
+      WarehouseCommentLine_GTT.COPY(WarehouseCommentLine_PT,TRUE);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

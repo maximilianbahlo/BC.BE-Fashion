@@ -1,0 +1,450 @@
+﻿OBJECT Page 5079205 Size Run List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,SRT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Größengang Übersicht;
+               ENU=Size Runs List];
+    SourceTable=Table5079205;
+    PageType=List;
+    CardPageID=Size Run Card;
+    OnOpenPage=BEGIN
+                 Over20SizesVisible_G := TRUE;//FN ROP 07.06.18
+               END;
+
+    OnAfterGetRecord=VAR
+                       DimLimit_L@5079200 : Integer;
+                     BEGIN
+                       CLEAR(G_G);
+                       SizesAssi_GT.RESET;
+                       SizesAssi_GT.SETCURRENTKEY("Size Run",Sequence);
+                       SizesAssi_GT.SETRANGE("Size Run",Code);
+                       i_G := 0;
+
+                       //FN ROP 07.06.18...
+                       IF Over20SizesVisible_G THEN BEGIN
+                         DimLimit_L := 40;
+                       END ELSE BEGIN
+                         DimLimit_L := 30;
+                       END;
+                       // ...FN ROP 07.06.18
+
+                       IF SizesAssi_GT.FINDSET THEN REPEAT
+                         i_G := i_G + 1;
+                         G_G[i_G] := SizesAssi_GT.Size;
+                       //FN ROP 07.06.18...
+                       UNTIL (i_G = DimLimit_L) OR (SizesAssi_GT.NEXT = 0)
+                       //statt:UNTIL (i_G = 30) OR (SizesAssi_GT.NEXT = 0)
+                       // ...FN ROP 07.06.18
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140052 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Größengang;
+                                 ENU=Size &Run] }
+      { 1140054 ;2   ;Action    ;
+                      CaptionML=[DEU=Größen;
+                                 ENU=Sizes];
+                      RunObject=Page 5079208;
+                      RunPageView=SORTING(Size Run,Sequence,Size)
+                                  ORDER(Ascending);
+                      RunPageLink=Size Run=FIELD(Code);
+                      Promoted=Yes;
+                      Image=List;
+                      PromotedCategory=Process }
+      { 5079221 ;1   ;Action    ;
+                      CaptionML=[DEU=Ländergrößen;
+                                 ENU=Country Size Translation];
+                      RunObject=Page 5079464;
+                      RunPageLink=Size Run=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CountryRegion;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater;
+                FreezeColumnID=No. of Sizes }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Size Run Group";
+                Visible=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run Group Sequence";
+                Visible=FALSE }
+
+    { 1140001;2;Field     ;
+                SourceExpr=Code }
+
+    { 1140003;2;Field     ;
+                SourceExpr=Description }
+
+    { 1140005;2;Field     ;
+                SourceExpr="No. of Sizes" }
+
+    { 1140012;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.1;
+                           ENU=Size 1];
+                SourceExpr=G_G[1];
+                Editable=FALSE }
+
+    { 1140032;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.2;
+                           ENU=Size 2];
+                SourceExpr=G_G[2];
+                Editable=FALSE }
+
+    { 1140050;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.3;
+                           ENU=Size 3];
+                SourceExpr=G_G[3];
+                Editable=FALSE }
+
+    { 1140048;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.4;
+                           ENU=Size 4];
+                SourceExpr=G_G[4];
+                Editable=FALSE }
+
+    { 1140046;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.5;
+                           ENU=Size 5];
+                SourceExpr=G_G[5];
+                Editable=FALSE }
+
+    { 1140044;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.6;
+                           ENU=Size 6];
+                SourceExpr=G_G[6];
+                Editable=FALSE }
+
+    { 1140042;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.7;
+                           ENU=Size 7];
+                SourceExpr=G_G[7];
+                Editable=FALSE }
+
+    { 1140040;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.8;
+                           ENU=Size 8];
+                SourceExpr=G_G[8];
+                Editable=FALSE }
+
+    { 1140038;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.9;
+                           ENU=Size 9];
+                SourceExpr=G_G[9];
+                Editable=FALSE }
+
+    { 1140036;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.10;
+                           ENU=Size 10];
+                SourceExpr=G_G[10];
+                Editable=FALSE }
+
+    { 1140034;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.11;
+                           ENU=Size 11];
+                SourceExpr=G_G[11];
+                Editable=FALSE }
+
+    { 1140030;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.12;
+                           ENU=Size 12];
+                SourceExpr=G_G[12];
+                Editable=FALSE }
+
+    { 1140028;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.13;
+                           ENU=Size 13];
+                SourceExpr=G_G[13];
+                Editable=FALSE }
+
+    { 1140026;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.14;
+                           ENU=Size 14];
+                SourceExpr=G_G[14];
+                Editable=FALSE }
+
+    { 1140022;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.15;
+                           ENU=Size 15];
+                SourceExpr=G_G[15];
+                Editable=FALSE }
+
+    { 1140020;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.16;
+                           ENU=Size 16];
+                SourceExpr=G_G[16];
+                Editable=FALSE }
+
+    { 1140018;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.17;
+                           ENU=Size 17];
+                SourceExpr=G_G[17];
+                Editable=FALSE }
+
+    { 1140016;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.18;
+                           ENU=Size 18];
+                SourceExpr=G_G[18];
+                Editable=FALSE }
+
+    { 1140014;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.19;
+                           ENU=Size 19];
+                SourceExpr=G_G[19];
+                Editable=FALSE }
+
+    { 1140024;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.20;
+                           ENU=Size 20];
+                SourceExpr=G_G[20];
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.21;
+                           ENU=Size 21];
+                SourceExpr=G_G[21];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079219;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.22;
+                           ENU=Size 22];
+                SourceExpr=G_G[22];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079218;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.23;
+                           ENU=Size 23];
+                SourceExpr=G_G[23];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079217;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.24;
+                           ENU=Size 24];
+                SourceExpr=G_G[24];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079216;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.25;
+                           ENU=Size 25];
+                SourceExpr=G_G[25];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079215;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.26;
+                           ENU=Size 26];
+                SourceExpr=G_G[26];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079214;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.27;
+                           ENU=Size 27];
+                SourceExpr=G_G[27];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079213;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.28;
+                           ENU=Size 28];
+                SourceExpr=G_G[28];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079212;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.29;
+                           ENU=Size 29];
+                SourceExpr=G_G[29];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079211;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.30;
+                           ENU=Size 30];
+                SourceExpr=G_G[30];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.31;
+                           ENU=Size 31];
+                SourceExpr=G_G[31];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079209;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.32;
+                           ENU=Size 32];
+                SourceExpr=G_G[32];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.33;
+                           ENU=Size 33];
+                SourceExpr=G_G[33];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.34;
+                           ENU=Size 34];
+                SourceExpr=G_G[34];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.35;
+                           ENU=Size 35];
+                SourceExpr=G_G[35];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079205;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.36;
+                           ENU=Size 36];
+                SourceExpr=G_G[36];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079204;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.37;
+                           ENU=Size 37];
+                SourceExpr=G_G[37];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079203;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.38;
+                           ENU=Size 38];
+                SourceExpr=G_G[38];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079202;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.39;
+                           ENU=Size 39];
+                SourceExpr=G_G[39];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                Width=7;
+                CaptionML=[DEU=Gr.40;
+                           ENU=Size 40];
+                SourceExpr=G_G[40];
+                Visible=Over20SizesVisible_G;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1117300000;1;Part   ;
+                Visible=false;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SizesAssi_GT@1140001 : Record 5079208;
+      G_G@1140000 : ARRAY [40] OF Code[10];
+      i_G@1140002 : Integer;
+      Over20SizesVisible_G@5079200 : Boolean;
+
+    PROCEDURE GetSelectionFilter@5079201() : Text;
+    VAR
+      SizeRunsTotal_LT@5079201 : Record 5079205;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
+    BEGIN
+      // BEDAV USC 23.07.14..
+      CurrPage.SETSELECTIONFILTER(SizeRunsTotal_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForSizeRun_FN(SizeRunsTotal_LT));
+      // ..BEDAV USC 23.07.14
+    END;
+
+    PROCEDURE SetSelection@5079200(VAR SizeRunsTotal_PT@5079200 : Record 5079205);
+    BEGIN
+      // BEDAV USC 23.07.14
+      CurrPage.SETSELECTIONFILTER(SizeRunsTotal_PT);
+    END;
+
+    BEGIN
+    {
+      BEDAV   USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection
+      beterna ROP 07.06.18 - #1141 Anzeige Sizes 21..40, Array G_G Dim 30 --> 40, OnAfterGetRecord()
+      beterna ROP 03.07.18 - #1139 Fkt. Ländergrößen
+    }
+    END.
+  }
+}
+

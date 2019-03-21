@@ -1,0 +1,102 @@
+﻿OBJECT Page 5407645 Master Data Log Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5407639;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=No;
+    OnInit=BEGIN
+             MasterDataToolkit_GC.TestCompany();
+           END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407620 : Record 2000000001;
+                       Field_LT@5407621 : Record 2000000041;
+                     BEGIN
+                       FieldCaption_G := '';
+
+                       IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                          FieldCaption_G := Field_LT."Field Caption";
+                       END;
+                     END;
+
+    OnNewRecord=BEGIN
+                  FieldCaption_G := '';
+                END;
+
+    OnInsertRecord=VAR
+                     Object_LT@5407622 : Record 2000000001;
+                     Field_LT@5407620 : Record 2000000041;
+                   BEGIN
+                     IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                        FieldCaption_G := Field_LT."Field Caption";
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                Lookup=Yes;
+                AssistEdit=No;
+                SourceExpr="Field No.";
+                LookupPageID=Extended Field List;
+                OnLookup=VAR
+                           Field_LT@1117300000 : Record 2000000041;
+                         BEGIN
+                           //BEDAV-GH 12.08.2015..
+                           Field_LT.RESET;
+                           Field_LT.FILTERGROUP(9);
+                           Field_LT.SETRANGE(Enabled,TRUE);
+                           Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+                           Field_LT.SETRANGE(TableNo,"Table No.");
+                           Field_LT.FILTERGROUP(0);
+                           Field_LT.TableNo := "Table No.";
+                           IF (Text = '') OR NOT EVALUATE(Field_LT."No.",Text) THEN
+                             Field_LT."No." := "Field No.";
+                           IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_LT) = ACTION::LookupOK THEN BEGIN
+                             Text := FORMAT(Field_LT."No.");
+                             EXIT(TRUE);
+                           END;
+                           //..BEDAV-GH 12.08.2015
+                         END;
+                          }
+
+    { 1140003;2;Field     ;
+                SourceExpr="Field Name";
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Feldbezeichnung;
+                           ENU=Field Caption];
+                SourceExpr=FieldCaption_G;
+                Editable=FALSE;
+                HideValue=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      FieldCaption_G@5407622 : Text[80] INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

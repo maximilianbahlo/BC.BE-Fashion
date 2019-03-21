@@ -27,11 +27,7 @@
                                                               ENU=Page Metadata] }
     { 5   ;   ;Page AL             ;BLOB          ;CaptionML=[DEU=Seite AL;
                                                               ENU=Page AL] }
-    { 6   ;   ;Owner               ;Option        ;CaptionML=[DEU=Besitzer;
-                                                              ENU=Owner];
-                                                   OptionCaptionML=[DEU=System,Tenant;
-                                                                    ENU=System,Tenant];
-                                                   OptionString=System,Tenant }
+    { 6   ;   ;Owner               ;Option        ;OptionString=System,Tenant }
   }
   KEYS
   {

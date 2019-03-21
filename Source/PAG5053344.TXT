@@ -1,0 +1,122 @@
+﻿OBJECT Page 5053344 Salespeople/Cashier POS Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:25:41;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkäufer/Kassierer POS Karte;
+               ENU=Salespeople/Cashier POS Card;
+               ESP=tarjeta de POS / cajero vendedor;
+               FRA=Vendeur / caissière carte de point de vente;
+               ITA=carta POS / cassiere vendor;
+               DES=Verkäufer/Kassierer POS Karte;
+               DEA=Verkäufer/Kassierer POS Karte];
+    SourceTable=Table5053305;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Discount allowed" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Receipt/Costs allowed" }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Neupreis erlaubt;
+                           ENU=Reduction allowed;
+                           ESP=Reducción permitida;
+                           FRA=Remise autorisée;
+                           ITA=Ribasso consentito;
+                           DES=Neupreis erlaubt;
+                           DEA=Neupreis erlaubt];
+                SourceExpr="Reduction allowed" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Return allowed" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Change Item Text allowed";
+                Visible=false }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Item choice allowed" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Cancel allowed" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Re-store allowed" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Set allowed";
+                Visible=false }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Employee Sale allowed" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Daily Closing allowed" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Open Cash Drawer allowed" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Voucher Return allowed" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Cash Check Allowed" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Warehouse Receipt Allowed";
+                Visible=false }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Click and reserve allowed" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Supervisor }
+
+    { 72300;2  ;Field     ;
+                SourceExpr="Balance of cash" }
+
+    { 72301;2  ;Field     ;
+                SourceExpr="Opening Balance" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Account No. For Cash" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      TC100019
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

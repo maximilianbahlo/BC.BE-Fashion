@@ -1,0 +1,182 @@
+﻿OBJECT Table 5053360 POS Customer Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,WS;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Location,POS,POS Process No.,Receipt No.;
+    OnDelete=VAR
+               ReceiptRoll_LT@1140001 : Record 5053257;
+               POSReceiptLine_LT@1140000 : Record 5053251;
+               CouponAssigned_LT@1117300000 : Record 5053264;
+               ReceiptTerminalText_LT@1117300001 : Record 5053269;
+               POSReceiptTrans_LT@1117300002 : Record 5053371;
+               CampaignCouponAssigned_LT@1117300003 : Record 5053271;
+               LineCampaignAssigned_LT@1117300004 : Record 5053287;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Bon Debitor Information;
+               ENU=POS Customer Information;
+               ESP=Información cliente TPV;
+               FRA=Information client caisse;
+               ITA=Informazioni cliente POS;
+               DES=Bon Debitor Information;
+               DEA=Bon Debitor Information];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS;
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Customer No.        ;Code20        ;OnValidate=VAR
+                                                                CashRegisterSetup_LT@1117300003 : Record 5053250;
+                                                                Customer_LT@1117300002 : Record 18;
+                                                                Contact_LT@1117300001 : Record 5050;
+                                                                POSReceiptLine_LT@1117300000 : Record 5053251;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Kundennr.;
+                                                              ENU=Customer No.;
+                                                              ESP=Nº cliente;
+                                                              FRA=Nº client;
+                                                              ITA=Num. cliente;
+                                                              DES=Kundennr.;
+                                                              DEA=Kundennr.] }
+    { 6   ;   ;Customer Discount   ;Decimal       ;CaptionML=[DEU=Kundenrabatt;
+                                                              ENU=Customer Discount;
+                                                              ESP=Descuento cliente;
+                                                              FRA=Réduction client;
+                                                              ITA=Sconto cliente;
+                                                              DES=Kundenrabatt;
+                                                              DEA=Kundenrabatt];
+                                                   DecimalPlaces=2:2 }
+    { 7   ;   ;Customer Discount Code;Code20      ;CaptionML=[DEU=Kundenrabattcode;
+                                                              ENU=Customer Discount Code;
+                                                              ESP=Código descuento cliente;
+                                                              FRA=Code réduction client;
+                                                              ITA=Codice sconto cliente;
+                                                              DES=Kundenrabattcode;
+                                                              DEA=Kundenrabattcode] }
+    { 10  ;   ;Selection Limit (LCY);Decimal      ;CaptionML=[DEU=Auswahllimit (LCY);
+                                                              ENU=Selection Limit (LCY);
+                                                              ESP=Límite selección (LCY);
+                                                              FRA=Limite sélection DS;
+                                                              ITA=Limite selezione (VL);
+                                                              DES=Auswahllimit (LCY);
+                                                              DEA=Auswahllimit (LCY)] }
+    { 11  ;   ;Selection Allowed   ;Boolean       ;CaptionML=[DEU=Auswahlen erlaubt;
+                                                              ENU=Selection Allowed;
+                                                              ESP=Selección permitida;
+                                                              FRA=Sélection autorisée;
+                                                              ITA=Selezione consentita;
+                                                              DES=Auswahlen erlaubt;
+                                                              DEA=Auswahlen erlaubt] }
+    { 12  ;   ;Invoice Allowed     ;Boolean       ;CaptionML=[DEU=Kauf auf Rechnung erlaubt;
+                                                              ENU=Invoice Allowed;
+                                                              ESP=Factura permitida;
+                                                              FRA=Facture autorisée;
+                                                              ITA=Fattura consentita;
+                                                              DES=Kauf auf Rechnung erlaubt;
+                                                              DEA=Kauf auf Rechnung erlaubt] }
+    { 13  ;   ;Balance (LCY)       ;Decimal       ;CaptionML=[DEU=Saldo (MW);
+                                                              ENU=Balance (LCY);
+                                                              ESP=Balance (LCY);
+                                                              FRA=Solde DS;
+                                                              ITA=Saldo (VL);
+                                                              DES=Saldo (MW);
+                                                              DEA=Saldo (MW)];
+                                                   DecimalPlaces=2:2 }
+    { 14  ;   ;Credit Limit (LCY)  ;Decimal       ;CaptionML=[DEU=Kreditlimit (MW);
+                                                              ENU=Credit Limit (LCY);
+                                                              ESP=Límite crédito (LCY);
+                                                              FRA=Limite de crédit DS;
+                                                              ITA=Limite credito (VL);
+                                                              DES=Kreditlimit (MW);
+                                                              DEA=Kreditlimit (MW)];
+                                                   DecimalPlaces=2:2 }
+    { 15  ;   ;Selection Balance (LCY);Decimal    ;CaptionML=[DEU=Auswahlsaldo (MW);
+                                                              ENU=Selection Balance (LCY);
+                                                              ESP=Balance selección (LCY);
+                                                              FRA=Solde sélection DS;
+                                                              ITA=Saldo selezione (VL);
+                                                              DES=Auswahlsaldo (MW);
+                                                              DEA=Auswahlsaldo (MW)];
+                                                   DecimalPlaces=2:2 }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE PrintRecords@1(ShowRequestForm@1000 : Boolean);
+    VAR
+      ReportSelection@1001 : Record 5053312;
+      BonkopfTab@1002 : Record 5053252;
+    BEGIN
+    END;
+
+    PROCEDURE PrintKaBuRecords@2(ShowRequestForm@1000 : Boolean);
+    VAR
+      ReportSelection@1001 : Record 5053312;
+      BonkopfTab@1002 : Record 5053252;
+    BEGIN
+    END;
+
+    PROCEDURE PrintGSRecords@3(ShowRequestForm@1000 : Boolean);
+    VAR
+      ReportSelection@1001 : Record 5053312;
+      BonkopfTab@1002 : Record 5053252;
+    BEGIN
+    END;
+
+    PROCEDURE FillCustomer@1117300000(Receipt_PT@1117300001 : Record 5053252);
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      ReceiptLine_LT@1117300002 : Record 5053251;
+      Customer_LT@1117300003 : Record 18;
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

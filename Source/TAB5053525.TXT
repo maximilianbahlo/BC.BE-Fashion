@@ -1,0 +1,113 @@
+﻿OBJECT Table 5053525 POS Dynamic Data Property
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.06.18;
+    Time=12:56:57;
+    Version List=BE.POS 10.00 SIL,DYN;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dynamische Kassendateneigenschaften;
+               ENU=Dynamic POS Data Property;
+               DES=Dynamische Kassendateneigenschaften;
+               DEA=Dynamische Kassendateneigenschaften];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation="Cash Register Setup".Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Table Name          ;Text100       ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name;
+                                                              DES=Tabellenname;
+                                                              DEA=Tabellenname] }
+    { 4   ;   ;Table Caption       ;Text100       ;CaptionML=[DEU=Tabellenüberschrift;
+                                                              ENU=Table Caption;
+                                                              DES=Tabellenüberschrift;
+                                                              DEA=Tabellenüberschrift] }
+    { 5   ;   ;Insert Allowed      ;Boolean       ;CaptionML=[DEU=Einfügen erlaubt;
+                                                              ENU=Insert allowed;
+                                                              DES=Einfügen erlaubt;
+                                                              DEA=Einfügen erlaubt] }
+    { 6   ;   ;Modify Allowed      ;Boolean       ;CaptionML=[DEU=Bearbeiten erlaubt;
+                                                              ENU=Modify allowed;
+                                                              DES=Bearbeiten erlaubt;
+                                                              DEA=Bearbeiten erlaubt] }
+    { 7   ;   ;Delete Allowed      ;Boolean       ;CaptionML=[DEU=Löschen erlaubt;
+                                                              ENU=Delete allowed;
+                                                              DES=Löschen erlaubt;
+                                                              DEA=Löschen erlaubt] }
+    { 9   ;   ;Wrap Column Header  ;Boolean       ;CaptionML=[DEU=Überschriften umbrechen;
+                                                              ENU=Wrap Column Header;
+                                                              DES=Überschriften umbrechen;
+                                                              DEA=Überschriften umbrechen] }
+    { 10  ;   ;Max Row Count       ;Integer       ;CaptionML=[DEU=Maximale Zeilenanzahl;
+                                                              ENU=Maximum Row Count;
+                                                              DES=Maximale Zeilenanzahl;
+                                                              DEA=Maximale Zeilenanzahl];
+                                                   MinValue=0 }
+    { 11  ;   ;View                ;Option        ;CaptionML=[DEU=Ansicht;
+                                                              ENU=View;
+                                                              DES=Ansicht;
+                                                              DEA=Ansicht];
+                                                   OptionCaptionML=[DEU=Tabellenansicht,Kachelansicht;
+                                                                    ENU=Table view,Brick view;
+                                                                    DES=Tabellenansicht,Kachelansicht;
+                                                                    DEA=Tabellenansicht,Kachelansicht];
+                                                   OptionString=ListView,BrickView }
+    { 12  ;   ;Task                ;Option        ;CaptionML=[DEU=Aufgabe;
+                                                              ENU=Task;
+                                                              DES=Aufgabe;
+                                                              DEA=Aufgabe];
+                                                   OptionCaptionML=[DEU=Lookup,Ansicht,Bearbeiten,Auswahl,Bearbeiten & Lookup;
+                                                                    ENU=Lookup,View,Edit,Selection,Edit & Lookup;
+                                                                    DES=Lookup,Ansicht,Bearbeiten,Auswahl,Bearbeiten & Lookup;
+                                                                    DEA=Lookup,Ansicht,Bearbeiten,Auswahl,Bearbeiten & Lookup];
+                                                   OptionString=Lookup,Show,Edit,Select,Edit_Lookup;
+                                                   Description=TC100275 }
+    { 13  ;   ;View Mode           ;Option        ;CaptionML=[DEU=Ansichtsmodus;
+                                                              ENU=View Mode];
+                                                   OptionCaptionML=[DEU=Normal,Maximiert;
+                                                                    ENU=Normal,Maximized];
+                                                   OptionString=Normal,Maximized }
+    { 14  ;   ;Row Height          ;Integer       ;CaptionML=[DEU=Zeilenhöhe;
+                                                              ENU=Row Size];
+                                                   Description=TC100264 }
+    { 15  ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellenidentifikation;
+                                                              ENU=Table iD];
+                                                   Description=TC100283 }
+    { 16  ;   ;Manual Search       ;Boolean       ;CaptionML=[DEU=Manuelle Suche;
+                                                              ENU=Manual Search];
+                                                   Description=TC100286 }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100038
+      TC100264
+      TC100275
+      TC100283
+      TC100286
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,421 @@
+﻿OBJECT Page 5407619 BI Test Tool Listpart
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=BI Test Tool Zeilen;
+               ENU=BI Test Tool Lines];
+    SourceTable=Table5407644;
+    PageType=ListPart;
+    OnInit=BEGIN
+             TextField001_G := Text001_G;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       SetStyle;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater;
+                FreezeColumnID=Division }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Start Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="End Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Error Exists" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Item No.";
+                TableRelation=Item }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Variant Code";
+                TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.)) }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Location Code";
+                TableRelation=Location }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Brand;
+                TableRelation=Brand }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Item Category Code";
+                TableRelation="Item Category" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Main Waregroup";
+                TableRelation="Main Waregroup" }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Season;
+                TableRelation=Season }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Division;
+                TableRelation=Division }
+
+    { 5079217;2;Field     ;
+                SourceExpr="NAV Sale Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleQuantity_G }
+
+    { 5079312;2;Field     ;
+                SourceExpr="BI Sale Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleQuantity_G }
+
+    { 5079311;2;Field     ;
+                SourceExpr="NAV Sale Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleCostAmount_G }
+
+    { 5079310;2;Field     ;
+                SourceExpr="BI Sale Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleCostAmount_G }
+
+    { 5079309;2;Field     ;
+                SourceExpr="NAV Sale Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleCostAmount_G }
+
+    { 5079308;2;Field     ;
+                SourceExpr="BI Sale Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleCostAmount_G }
+
+    { 5079307;2;Field     ;
+                SourceExpr="NAV Sale Margin";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleMargin_G }
+
+    { 5079306;2;Field     ;
+                SourceExpr="BI Sale Margin";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleMargin_G }
+
+    { 5079301;2;Field     ;
+                SourceExpr="NAV Sale Average Gross Price";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleAvgGrossPrice_G }
+
+    { 5079300;2;Field     ;
+                SourceExpr="BI Sale Average Gross Price";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleAvgGrossPrice_G }
+
+    { 5079299;2;Field     ;
+                SourceExpr="NAV Sale Disc Amount Gross";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleDiscAmountGross_G }
+
+    { 5079298;2;Field     ;
+                SourceExpr="BI Sale Disc Amount Gross";
+                Style=Unfavorable;
+                StyleExpr=ErrorSaleDiscAmountGross_G }
+
+    { 5079297;2;Field     ;
+                SourceExpr="NAV Purch Quantity Incl CrMemo";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchQuantityInclCrMemo_G }
+
+    { 5079296;2;Field     ;
+                SourceExpr="BI Purch Quantity Incl CrMemo";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchQuantityInclCrMemo_G }
+
+    { 5079295;2;Field     ;
+                SourceExpr="NAV Purch Quantity Incl Trans";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchQuantityInclTrans_G }
+
+    { 5079294;2;Field     ;
+                SourceExpr="BI Purch Quantity Incl Trans";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchQuantityInclTrans_G }
+
+    { 5079293;2;Field     ;
+                SourceExpr="NAV Purch Cost Amt Incl CrMemo";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchCostAmtInclCrMemo_G }
+
+    { 5079292;2;Field     ;
+                SourceExpr="BI Purch Cost Amt Incl CrMemo";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchCostAmtInclCrMemo_G }
+
+    { 5079291;2;Field     ;
+                SourceExpr="NAV Purch Cost Amt Incl Trans";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchCostAmtInclTrans_G }
+
+    { 5079290;2;Field     ;
+                SourceExpr="BI Purch Cost Amt Incl Trans";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchCostAmtInclTrans_G }
+
+    { 5079289;2;Field     ;
+                SourceExpr="NAV Purch Gross Value Incl CrM";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchGrossValueInclCrMemo_G }
+
+    { 5079288;2;Field     ;
+                SourceExpr="BI Purch Gross Value Incl CrM";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchGrossValueInclCrMemo_G }
+
+    { 5079287;2;Field     ;
+                SourceExpr="NAV Purch Gross Value Incl Tra";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchGrossValueInclTrans_G }
+
+    { 5079286;2;Field     ;
+                SourceExpr="BI Purch Gross Value Incl Tra";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchGrossValueInclTrans_G }
+
+    { 5079285;2;Field     ;
+                SourceExpr="NAV Purch Margin Sale Incl CrM";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchMarginInclCrMemo_G }
+
+    { 5079284;2;Field     ;
+                SourceExpr="BI Purch Margin Sale Incl CrM";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchMarginInclCrMemo_G }
+
+    { 5079283;2;Field     ;
+                SourceExpr="NAV Purch Margin Sale Incl Tra";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchMarginInclTrans_G }
+
+    { 5079282;2;Field     ;
+                SourceExpr="BI Purch Margin Sale Incl Tra";
+                Style=Unfavorable;
+                StyleExpr=ErrorPurchMarginInclTrans_G }
+
+    { 5079281;2;Field     ;
+                SourceExpr="NAV Inventory Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtQuantity_G }
+
+    { 5079280;2;Field     ;
+                SourceExpr="BI Inventory Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtQuantity_G }
+
+    { 5079279;2;Field     ;
+                SourceExpr="NAV Inventory Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtCostAmount_G }
+
+    { 5079278;2;Field     ;
+                SourceExpr="BI Inventory Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtCostAmount_G }
+
+    { 5079277;2;Field     ;
+                SourceExpr="NAV Inventory Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtGrossValue_G }
+
+    { 5079276;2;Field     ;
+                SourceExpr="BI Inventory Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtGrossValue_G }
+
+    { 5079275;2;Field     ;
+                SourceExpr="NAV Inventory Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtMargin_G }
+
+    { 5079274;2;Field     ;
+                SourceExpr="BI Inventory Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtMargin_G }
+
+    { 5079216;2;Field     ;
+                SourceExpr="NAV Order Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderQuantity_G }
+
+    { 5079215;2;Field     ;
+                SourceExpr="BI Order Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderQuantity_G }
+
+    { 5079214;2;Field     ;
+                SourceExpr="NAV Order Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderCostAmount_G }
+
+    { 5079213;2;Field     ;
+                SourceExpr="BI Order Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderCostAmount_G }
+
+    { 5079212;2;Field     ;
+                SourceExpr="NAV Order Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderGrossValue_G }
+
+    { 5079211;2;Field     ;
+                SourceExpr="BI Order Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderGrossValue_G }
+
+    { 5079210;2;Field     ;
+                SourceExpr="NAV Order Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderMargin_G }
+
+    { 5079209;2;Field     ;
+                SourceExpr="BI Order Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderMargin_G }
+
+    { 5079273;2;Field     ;
+                SourceExpr="NAV Disc Amt Gross Incl Deduce";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossInclDeduce_G }
+
+    { 5079272;2;Field     ;
+                SourceExpr="BI Disc Amt Gross Incl Deduce";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossInclDeduce_G }
+
+    { 5079271;2;Field     ;
+                SourceExpr="NAV Deducer Amt Expected Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDeducerAmtExpectedRate_G }
+
+    { 5079270;2;Field     ;
+                SourceExpr="BI Deducer Amt Expected Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDeducerAmtExpectedRate_G }
+
+    { 5079269;2;Field     ;
+                SourceExpr="NAV Disc Amt Gross Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossRate_G }
+
+    { 5079268;2;Field     ;
+                SourceExpr="BI Disc Amt Gross Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossRate_G }
+
+    { 5079267;2;Field     ;
+                SourceExpr="NAV Sale Gross Profit";
+                Style=Unfavorable;
+                StyleExpr=ErrorGrossProfit_G }
+
+    { 5079266;2;Field     ;
+                SourceExpr="BI Sale Gross Profit";
+                Style=Unfavorable;
+                StyleExpr=ErrorGrossProfit_G }
+
+    { 5079265;2;Field     ;
+                SourceExpr="NAV Sale Rate Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorGrossProfitRate_G }
+
+    { 5079264;2;Field     ;
+                SourceExpr="BI Sale Rate Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorGrossProfitRate_G }
+
+    { 5079263;2;Field     ;
+                SourceExpr="NAV LUG" }
+
+    { 5079262;2;Field     ;
+                SourceExpr="BI LUG" }
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@5079200 : TextConst 'DEU=Verkauf Menge;ENU=Sales Quantity';
+      TextField001_G@5079201 : Text;
+      ErrorSaleQuantity_G@5079202 : Boolean;
+      ErrorSaleCostAmount_G@5079203 : Boolean;
+      ErrorSaleGrossValue_G@5079204 : Boolean;
+      ErrorSaleMargin_G@5079205 : Boolean;
+      ErrorSaleAvgGrossPrice_G@5079206 : Boolean;
+      ErrorSaleDiscAmountGross_G@5079207 : Boolean;
+      ErrorPurchQuantityInclCrMemo_G@5079213 : Boolean;
+      ErrorPurchQuantityInclTrans_G@5079214 : Boolean;
+      ErrorPurchCostAmtInclCrMemo_G@5079212 : Boolean;
+      ErrorPurchCostAmtInclTrans_G@5079215 : Boolean;
+      ErrorPurchGrossValueInclCrMemo_G@5079211 : Boolean;
+      ErrorPurchGrossValueInclTrans_G@5079216 : Boolean;
+      ErrorPurchMarginInclCrMemo_G@5079210 : Boolean;
+      ErrorPurchMarginInclTrans_G@5079217 : Boolean;
+      ErrorInvtQuantity_G@5079221 : Boolean;
+      ErrorInvtCostAmount_G@5079220 : Boolean;
+      ErrorInvtGrossValue_G@5079219 : Boolean;
+      ErrorInvtMargin_G@5079218 : Boolean;
+      ErrorOrderQuantity_G@5079229 : Boolean;
+      ErrorOrderCostAmount_G@5079228 : Boolean;
+      ErrorOrderGrossValue_G@5079227 : Boolean;
+      ErrorOrderMargin_G@5079226 : Boolean;
+      ErrorDiscAmtGrossInclDeduce_G@5079209 : Boolean;
+      ErrorDeducerAmtExpectedRate_G@5079208 : Boolean;
+      ErrorDiscAmtGrossRate_G@5079222 : Boolean;
+      ErrorGrossProfit_G@5079223 : Boolean;
+      ErrorGrossProfitRate_G@5079224 : Boolean;
+
+    LOCAL PROCEDURE SetStyle@5079200();
+    BEGIN
+      ErrorSaleQuantity_G := ROUND("NAV Sale Quantity") <> ROUND("BI Sale Quantity");
+      ErrorSaleCostAmount_G := ROUND("NAV Sale Cost Amount") <> ROUND( "BI Sale Cost Amount");
+      ErrorSaleGrossValue_G := ROUND("NAV Sale Gross Amount") <> ROUND( "BI Sale Gross Amount");
+      ErrorSaleMargin_G := ROUND("NAV Sale Margin") <> ROUND( "BI Sale Margin");
+      ErrorSaleAvgGrossPrice_G := ROUND("NAV Sale Average Gross Price") <> ROUND( "BI Sale Average Gross Price");
+      ErrorSaleDiscAmountGross_G := ROUND("NAV Sale Disc Amount Gross") <> ROUND( "BI Sale Disc Amount Gross");
+      ErrorPurchQuantityInclCrMemo_G := ROUND("NAV Purch Quantity Incl CrMemo") <> ROUND( "BI Purch Quantity Incl CrMemo");
+      ErrorPurchQuantityInclTrans_G := ROUND("NAV Purch Quantity Incl Trans") <> ROUND( "BI Purch Quantity Incl Trans");
+      ErrorPurchCostAmtInclCrMemo_G := ROUND("NAV Purch Cost Amt Incl CrMemo") <> ROUND( "BI Purch Cost Amt Incl CrMemo");
+      ErrorPurchCostAmtInclTrans_G := ROUND("NAV Purch Cost Amt Incl Trans") <> ROUND( "BI Purch Cost Amt Incl Trans");
+      ErrorPurchGrossValueInclCrMemo_G := ROUND("NAV Purch Gross Value Incl CrM") <> ROUND( "BI Purch Gross Value Incl CrM");
+      ErrorPurchGrossValueInclTrans_G := ROUND("NAV Purch Gross Value Incl Tra") <> ROUND( "BI Purch Gross Value Incl Tra");
+      ErrorPurchMarginInclCrMemo_G := ROUND("NAV Purch Margin Sale Incl CrM") <> ROUND( "BI Purch Margin Sale Incl CrM");
+      ErrorPurchMarginInclTrans_G := ROUND("NAV Purch Margin Sale Incl Tra") <> ROUND( "BI Purch Margin Sale Incl Tra");
+      ErrorInvtQuantity_G := ROUND("NAV Inventory Quantity") <> ROUND( "BI Inventory Quantity");
+      ErrorInvtCostAmount_G := ROUND("NAV Inventory Cost Amount") <> ROUND( "BI Inventory Cost Amount");
+      ErrorInvtGrossValue_G := ROUND("NAV Inventory Gross Amount") <> ROUND( "BI Inventory Gross Amount");
+      ErrorInvtMargin_G := ROUND("NAV Inventory Margin Sale") <> ROUND( "BI Inventory Margin Sale");
+      ErrorOrderQuantity_G := ROUND("NAV Order Quantity") <> ROUND( "BI Order Quantity");
+      ErrorOrderCostAmount_G := ROUND("NAV Order Cost Amount") <> ROUND( "BI Order Cost Amount");
+      ErrorOrderGrossValue_G := ROUND("NAV Order Gross Amount") <> ROUND( "BI Order Gross Amount");
+      ErrorOrderMargin_G := ROUND("NAV Order Margin Sale") <> ROUND( "BI Order Margin Sale");
+      ErrorDiscAmtGrossInclDeduce_G := ROUND("NAV Disc Amt Gross Incl Deduce") <> ROUND( "BI Disc Amt Gross Incl Deduce");
+      ErrorDeducerAmtExpectedRate_G := ROUND("NAV Deducer Amt Expected Rate") <> ROUND( "BI Deducer Amt Expected Rate");
+      ErrorDiscAmtGrossRate_G := ROUND("NAV Disc Amt Gross Rate") <> ROUND( "BI Disc Amt Gross Rate");
+      ErrorGrossProfit_G := ROUND("NAV Sale Gross Profit") <> ROUND( "BI Sale Gross Profit");
+      ErrorGrossProfitRate_G := ROUND("NAV Sale Rate Cost Amount") <> ROUND( "BI Sale Rate Cost Amount");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

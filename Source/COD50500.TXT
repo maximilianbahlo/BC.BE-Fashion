@@ -1,0 +1,977 @@
+﻿OBJECT Codeunit 50500 Permission Set Recording Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.02.15;
+    Time=18:12:11;
+    Version List=PSR.023;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            SQLTraceView_LT@1117300000 : Record 50500;
+            PermissionSetRecording_LT@1117300001 : Record 50501;
+            PerSetRecObjectNotfound_LT@1117300011 : Record 50509;
+            Count_L@1117300012 : Decimal;
+            TestCount_L@1117300010 : Decimal;
+            FromBlob_L@1117300009 : Decimal;
+            d_L@1117300008 : Decimal;
+            RecNo_L@1117300002 : Integer;
+            ThisStatement_L@1117300003 : BigText;
+            CheckComment_L@1117300007 : Text;
+            DialogText2_L@71500 : Text;
+            Dia_L@1117300004 : Dialog;
+            dur_l@1117300005 : Duration;
+            SaveTime_L@1117300006 : DateTime;
+            EndTime_L@1117300013 : DateTime;
+            LastUpdate_L@71501 : DateTime;
+          BEGIN
+            IF SQLTraceView_LT.ISEMPTY THEN
+              ERROR(Text001);
+            PerSetRecUserSPIDTEMP_GTT.DELETEALL;
+            SaveTime_L := CURRENTDATETIME;
+
+            TestCount_L := SQLTraceView_LT.COUNT;
+            SLEEP(500);
+            IF TestCount_L <> SQLTraceView_LT.COUNT THEN
+              ERROR(Text009);
+
+            IF PermissionSetRecording_LT.FINDLAST THEN
+              RecNo_L := PermissionSetRecording_LT."Recording No." + 1
+            ELSE
+              RecNo_L := 1;
+
+            Dia_L.OPEN(STRSUBSTNO(Text006,RecNo_L)+STRSUBSTNO(Text010,FORMAT(TestCount_L,0,0))+Text012);
+            LastUpdate_L := CURRENTDATETIME;
+
+            PermissionSetRecording_LT.INIT;
+            PermissionSetRecording_LT."Recording No."  := RecNo_L;
+            PermissionSetRecording_LT."Recording Date" := CURRENTDATETIME;
+            PermissionSetRecording_LT.Description      := Text002;
+            PermissionSetRecording_LT.INSERT;
+
+            //SQLTraceView_LT.SETRANGE(RowNumber,1576828);
+
+            SQLTraceView_LT.FINDSET(TRUE);
+            REPEAT
+              IF (SQLTraceView_LT.SPID > 0) AND
+                 (SQLTraceView_LT.ApplicationName <> '') AND
+                 (SQLTraceView_LT.ApplicationName <> 'Report Server') AND
+                 (SQLTraceView_LT.ApplicationName <> 'Microsoft Dynamics NAV Development Environment client') THEN BEGIN
+                Count_L += 1;
+                d_L := SQLTraceView_LT.RowNumber;
+                IF LoadTextData(SQLTraceView_LT,ThisStatement_L) THEN BEGIN
+                  DialogText2_L := FORMAT(d_L,0,0) + Text008;
+                  FromBlob_L += 1;
+                END ELSE
+                  DialogText2_L := FORMAT(d_L,0,0);
+                EndTime_L := SaveTime_L + ROUND(((CURRENTDATETIME - SaveTime_L) * TestCount_L) / SQLTraceView_LT.RowNumber,1);
+
+                IF (CURRENTDATETIME - LastUpdate_L) > 250 THEN BEGIN
+                  Dia_L.UPDATE(2,DialogText2_L);
+                  Dia_L.UPDATE(3,EndTime_L);
+                  LastUpdate_L := CURRENTDATETIME;
+                END;
+
+                IF ThisStatement_L.TEXTPOS(Text003) > 0 THEN
+                  SetUserSPID(RecNo_L,SQLTraceView_LT,ThisStatement_L);
+
+                IF NOT PerSetRecUserSPIDTEMP_GTT.GET(SQLTraceView_LT.SPID) THEN
+                  SetServiceTier(RecNo_L,SQLTraceView_LT);
+
+                SaveStatement(RecNo_L,SQLTraceView_LT,ThisStatement_L);
+
+                ThisStatement_L.GETSUBTEXT(CheckComment_L,1,2);
+                IF CheckComment_L <> '/*' THEN
+                  ParseStmt4Objects(RecNo_L,SQLTraceView_LT,ThisStatement_L);
+
+                IF ThisStatement_L.TEXTPOS(Text004) > 0 THEN
+                  CloseUserSPID(RecNo_L,SQLTraceView_LT,ThisStatement_L);
+
+              END;
+            UNTIL SQLTraceView_LT.NEXT=0;
+
+            PermissionSetRecording_LT."Recorded Rows" := SQLTraceView_LT.RowNumber;
+            PermissionSetRecording_LT.MODIFY;
+
+            Dia_L.UPDATE(2,Text011);
+            //SQLTraceView_LT.DELETEALL;
+
+            PerSetRecObjectNotfound_LT.SETRANGE("Recording No.",RecNo_L);
+            Dia_L.CLOSE;
+            dur_l := CURRENTDATETIME - SaveTime_L;
+            MESSAGE(Text007,dur_l,FORMAT(Count_L,0,0),FORMAT(FromBlob_L,0,0),PerSetRecObjectNotfound_LT.COUNT);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Es wurde kein SQL Trace gefunden!;ENU=The Table SQL Trace is empty!';
+      Text002@1117300001 : TextConst 'DEU=Aufgezeichnete Sitzung;ENU=Recorded Session';
+      Text003@1117300002 : TextConst 'DEU=Get connection from the pool.';
+      Text004@1117300003 : TextConst 'DEU=Return connection to the pool.';
+      PerSetRecUserSPIDTEMP_GTT@1117300004 : TEMPORARY Record 50504;
+      Text005@1117300005 : TextConst 'DEU=Service Tier';
+      Text006@1117300006 : TextConst 'DEU=Import Recording %1 from SQL Trace...\#2########';
+      Text007@1117300007 : TextConst 'DEU=SQL Trace imported.\%1\%2 imported\%3 from blob\%4 Objects not found';
+      Text008@1117300008 : TextConst 'DEU=" (blob)"';
+      Text009@1117300009 : TextConst 'DEU=The Trace Table is not ready yet! Please wait...';
+      Text010@1117300010 : TextConst 'DEU=\(total %1)';
+      Text011@1117300011 : TextConst 'DEU=delete SQL Trace';
+      Text012@1117300012 : TextConst 'DEU=\End Time #3###################';
+
+    PROCEDURE LoadTextData@1117300000(SQLTraceView_PT@1117300002 : Record 50500;VAR ThisStatement_P@1117300001 : BigText) : Boolean;
+    VAR
+      SQLTraceViewBLOB_LT@1117300003 : Record 50508;
+      InStream_L@1117300000 : InStream;
+    BEGIN
+      CLEAR(ThisStatement_P);
+      IF SQLTraceView_PT.Statement8 <> '' THEN BEGIN
+        SQLTraceViewBLOB_LT.GET(SQLTraceView_PT.RowNumber);
+        SQLTraceViewBLOB_LT.CALCFIELDS(TextBlob);
+        SQLTraceViewBLOB_LT.TextBlob.CREATEINSTREAM(InStream_L);
+        ThisStatement_P.READ(InStream_L);
+        EXIT(TRUE);
+      END ELSE BEGIN
+        ThisStatement_P.ADDTEXT(ReplaceReturn(SQLTraceView_PT.Statement1+SQLTraceView_PT.Statement2 +SQLTraceView_PT.Statement3 +SQLTraceView_PT.Statement4+
+                                              SQLTraceView_PT.Statement5+SQLTraceView_PT.Statement6 +SQLTraceView_PT.Statement7 +SQLTraceView_PT.Statement8));
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE ReplaceReturn@1117300011(InputText_P@1117300002 : Text) : Text;
+    VAR
+      CharBuffer_L@1117300005 : Char;
+      I_L@1117300001 : Integer;
+      CountSignsInput_L@1117300004 : Integer;
+    BEGIN
+      CountSignsInput_L := STRLEN(InputText_P);
+      FOR I_L := 1 TO CountSignsInput_L DO BEGIN
+        CharBuffer_L := InputText_P[I_L];
+        IF CharBuffer_L IN [10,13] THEN
+          InputText_P := COPYSTR(InputText_P,1,I_L - 1) + ' ' + COPYSTR(InputText_P,I_L + 1);     // 1 Leerzeichen
+      END;
+
+      EXIT(InputText_P);
+    END;
+
+    PROCEDURE ParseStmt4Objects@1117300004(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;ThisStatement_P@1117300000 : BigText);
+    VAR
+      Command_LTT@1117300003 : TEMPORARY Record 50504;
+    BEGIN
+      WHILE ThisStatement_P.LENGTH > 0 DO BEGIN
+        Command_LTT.DELETEALL;
+        SaveTempCmd(Command_LTT,ThisStatement_P,'SELECT ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'DELETE ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'UPDATE ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'INSERT INTO ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'JOIN ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'select ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'delete ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'update ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'insert into ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'join ');
+        SaveTempCmd(Command_LTT,ThisStatement_P,'/* ');
+        IF Command_LTT.FINDFIRST THEN BEGIN
+          ThisStatement_P.GETSUBTEXT(ThisStatement_P,Command_LTT.SPID+STRLEN(Command_LTT.User));
+          CASE Command_LTT.Command OF
+            'SELECT '      : ParseSelect_Up(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'DELETE '      : ParseDelete_Up(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'UPDATE '      : ParseUpdate_Up(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'JOIN '        : ParseJoin_Up(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'INSERT INTO ' : ParseInsert_Up(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'select '      : ParseSelect_Low(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'delete '      : ParseDelete_Low(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'update '      : ParseUpdate_Low(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'join '        : ParseJoin_Low(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            'insert into ' : ParseInsert_Low(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+            '/* '          : ParseComment(RecNo_P,SQLTraceView_PT,ThisStatement_P);
+          END;
+        END ELSE
+          CLEAR(ThisStatement_P);
+      END;
+    END;
+
+    PROCEDURE ParseComment@1117300023(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      IF ThisStatement_P.TEXTPOS(' */') = 0 THEN BEGIN
+        CLEAR(ThisStatement_P);
+        EXIT;
+      END;
+      ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS(' */')+3);
+    END;
+
+    PROCEDURE ParseSelect_Up@1117300012(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      IF ThisStatement_P.TEXTPOS('FROM ') = 0 THEN BEGIN
+        CLEAR(ThisStatement_P);
+        EXIT;
+      END;
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'FROM ');
+
+      IF ObjBuffer_L = '(SELECT' THEN BEGIN
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,2);
+        EXIT;
+      END;
+
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'SELECT');
+    END;
+
+    PROCEDURE ParseDelete_Up@1117300013(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'FROM ');
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,TRUE,'DELETE');
+    END;
+
+    PROCEDURE ParseUpdate_Up@1117300014(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'UPDATE ');
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,TRUE,FALSE,'UPDATE');
+    END;
+
+    PROCEDURE ParseJoin_Up@1117300015(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'JOIN ');
+      IF ObjBuffer_L = 'INSERTED' THEN
+        EXIT;
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'JOIN');
+    END;
+
+    PROCEDURE ParseInsert_Up@1117300016(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'INSERT INTO ');
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,TRUE,FALSE,FALSE,'INSERT INTO');
+    END;
+
+    PROCEDURE ParseSelect_Low@1117300033(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      IF ThisStatement_P.TEXTPOS('from ') = 0 THEN BEGIN
+        CLEAR(ThisStatement_P);
+        EXIT;
+      END;
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'from ');
+
+      IF ObjBuffer_L = '(select' THEN BEGIN
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,2);
+        EXIT;
+      END;
+
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'SELECT');
+    END;
+
+    PROCEDURE ParseDelete_Low@1117300032(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'from ');
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,TRUE,'DELETE');
+    END;
+
+    PROCEDURE ParseUpdate_Low@1117300031(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'update ');
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,TRUE,FALSE,'UPDATE');
+    END;
+
+    PROCEDURE ParseJoin_Low@1117300030(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'join ');
+      IF ObjBuffer_L = 'inserted' THEN
+        EXIT;
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'JOIN');
+    END;
+
+    PROCEDURE ParseInsert_Low@1117300029(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;VAR ThisStatement_P@1117300000 : BigText);
+    VAR
+      Object_LT@1117300005 : Record 2000000001;
+      ObjBuffer_L@1117300003 : Text;
+    BEGIN
+      ObjBuffer_L := GetObjBuf(ThisStatement_P,'insert into ');
+      IF GetTableObject(RecNo_P,SQLTraceView_PT,Object_LT,ObjBuffer_L,ThisStatement_P) THEN
+        SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,TRUE,FALSE,FALSE,'INSERT INTO');
+    END;
+
+    PROCEDURE GetObjBuf@1117300050(VAR ThisStatement_P@1117300000 : BigText;SearchStmt_P@1117300001 : Text) Return : Text;
+    VAR
+      SearchChar_L@1117300002 : Text;
+      Check_L@1117300003 : Text;
+      GoOn_L@1117300004 : Boolean;
+      ThisPos_L@1117300005 : Integer;
+    BEGIN
+      IF ThisStatement_P.TEXTPOS(SearchStmt_P) = 0 THEN BEGIN
+        CLEAR(ThisStatement_P);
+        Return := '';
+        EXIT;
+      END;
+      ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchStmt_P)+STRLEN(SearchStmt_P));
+      IF GetChar(ThisStatement_P,1) = ' ' THEN
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,2);
+      IF (GetChar(ThisStatement_P,1)+GetChar(ThisStatement_P,2)) = '''''' THEN BEGIN
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,3);
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS('''''')+2);
+      END;
+      IF GetChar(ThisStatement_P,1) = '''' THEN BEGIN
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,2);
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS('''')+1);
+      END;
+      IF GetChar(ThisStatement_P,1) IN ['[','"'] THEN BEGIN
+        CASE GetChar(ThisStatement_P,1) OF
+          '[' : SearchChar_L := ']';
+          '"' : SearchChar_L := '"';
+        END;
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,2);
+        GoOn_L := TRUE;
+        WHILE (GetChar(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+1) IN ['.','''']) AND GoOn_L DO BEGIN
+          IF GetChar(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+1) = '.' THEN BEGIN
+            ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+2);
+            ThisStatement_P.GETSUBTEXT(Check_L,1,4);
+            IF Check_L = 'dbo.' THEN
+              ThisStatement_P.GETSUBTEXT(ThisStatement_P,5);
+            IF GetChar(ThisStatement_P,1) IN ['"','['] THEN BEGIN
+              CASE GetChar(ThisStatement_P,1) OF
+                '[' : SearchChar_L := ']';
+                '"' : SearchChar_L := '"';
+              END;
+              ThisStatement_P.GETSUBTEXT(ThisStatement_P,2);
+            END ELSE BEGIN
+              Return := DelBrackets(ThisStatement_P);
+              IF STRPOS(Return,'$') > 0 THEN
+                Return := COPYSTR(Return,STRPOS(Return,'$')+1);
+            END;
+          END ELSE BEGIN
+            ThisStatement_P.GETSUBTEXT(Check_L,ThisStatement_P.TEXTPOS(SearchChar_L)+2,2);
+            IF Check_L = ',@' THEN BEGIN
+              ThisPos_L := 0;
+              IF GetChar(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+5) = '=' THEN
+                ThisPos_L := 5 ELSE IF GetChar(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+6) = '=' THEN
+                ThisPos_L := 6;
+              IF ThisPos_L IN [5,6] THEN BEGIN
+                ThisStatement_P.GETSUBTEXT(Check_L,ThisStatement_P.TEXTPOS(SearchChar_L)+ThisPos_L,5);
+                IF Check_L = ('=N''.'+SearchChar_L) THEN
+                  ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+ThisPos_L+5)
+                ELSE
+                  GoOn_L := FALSE;
+              END ELSE
+                GoOn_L := FALSE;
+            END ELSE
+              GoOn_L := FALSE;
+          END;
+        END;
+        IF ThisStatement_P.TEXTPOS(SearchChar_L) = 0 THEN BEGIN
+          CLEAR(ThisStatement_P);
+          Return := '';
+          EXIT;
+        END;
+        ThisStatement_P.GETSUBTEXT(Return,1,MAXSTRLEN(Return));
+        IF STRPOS(Return,SearchChar_L+' ') > 0 THEN
+          Return := COPYSTR(Return,1,STRPOS(Return,SearchChar_L+' ')-1);
+        IF STRPOS(Return,SearchChar_L+'(') > 0 THEN
+          Return := COPYSTR(Return,1,STRPOS(Return,SearchChar_L+'(')-1);
+        IF STRPOS(Return,'$') > 0 THEN
+          Return := COPYSTR(Return,STRPOS(Return,'$')+1);
+        IF STRPOS(Return,SearchChar_L) > 0 THEN
+          Return := COPYSTR(Return,1,STRPOS(Return,SearchChar_L)-1);
+      END ELSE BEGIN
+        IF (ThisStatement_P.TEXTPOS('dbo.') > 0) AND (ThisStatement_P.TEXTPOS('dbo.') < ThisStatement_P.TEXTPOS(' ')) THEN
+          ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS('dbo.')+4);
+        Return := DelBrackets(ThisStatement_P);
+        IF STRPOS(Return,'$') > 0 THEN
+          Return := COPYSTR(Return,STRPOS(Return,'$')+1);
+      END;
+      IF STRPOS(Return,'$VSIFT$') > 0 THEN
+        Return := COPYSTR(Return,1,STRPOS(Return,'$VSIFT$')-1);
+      IF STRPOS(Return,''''',@') > 0 THEN BEGIN
+        SearchChar_L := COPYSTR(Return,1,STRPOS(Return,''''',@')-1);
+        Return := COPYSTR(Return,STRPOS(Return,''''',@')+4);
+        Return := COPYSTR(Return,STRPOS(Return,'''''')+2);
+        Return := SearchChar_L + Return;
+      END;
+      IF STRPOS(Return,''',@') > 0 THEN BEGIN
+        SearchChar_L := COPYSTR(Return,1,STRPOS(Return,''',@')-1);
+        Return := COPYSTR(Return,STRPOS(Return,''',@')+3);
+        Return := COPYSTR(Return,STRPOS(Return,'''')+1);
+        Return := SearchChar_L + Return;
+      END;
+      IF STRPOS(Return,',@') > 0 THEN BEGIN
+        SearchChar_L := COPYSTR(Return,1,STRPOS(Return,',@')-1);
+        Return := COPYSTR(Return,STRPOS(Return,',@')+2);
+        Return := COPYSTR(Return,STRPOS(Return,'''')+1);
+        Return := SearchChar_L + Return;
+      END;
+      Return := COPYSTR(Return,1,1024);
+    END;
+
+    PROCEDURE DelBrackets@1117300009(ThisStatement_P@1117300000 : BigText) Return : Text;
+    VAR
+      SearchChar_L@1117300001 : Text;
+    BEGIN
+      IF GetChar(ThisStatement_P,1) IN ['[','"'] THEN BEGIN
+        CASE GetChar(ThisStatement_P,1) OF
+          '[' : SearchChar_L := ']';
+          '"' : SearchChar_L := '"';
+        END;
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,2);
+        WHILE GetChar(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+1) = '.' DO
+          ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS(SearchChar_L)+3);
+
+        ThisStatement_P.GETSUBTEXT(ThisStatement_P,1,ThisStatement_P.TEXTPOS(SearchChar_L)-1);
+      END ELSE BEGIN
+        IF ThisStatement_P.TEXTPOS(' ') > 0 THEN
+          ThisStatement_P.GETSUBTEXT(ThisStatement_P,1,ThisStatement_P.TEXTPOS(' ')-1);
+      END;
+      ThisStatement_P.GETSUBTEXT(Return,1,MAXSTRLEN(Return));
+    END;
+
+    PROCEDURE SaveTempCmd@1117300006(VAR Command_PTT@1117300000 : TEMPORARY Record 50504;ThisStatement_P@1117300002 : BigText;ThisCommand_P@1117300001 : Text);
+    BEGIN
+      Command_PTT.SPID := ThisStatement_P.TEXTPOS(ThisCommand_P);
+      IF Command_PTT.SPID > 0 THEN BEGIN
+        Command_PTT.Command := ThisCommand_P;
+        Command_PTT.INSERT;
+      END;
+    END;
+
+    PROCEDURE SaveObject@1117300005(RecNo_P@1117300003 : Integer;SQLTraceView_PT@1117300002 : Record 50500;ObjType_P@1117300005 : Integer;ObjID_P@1117300004 : Integer;ObjName_P@1117300007 : Text;R_P@1117300006 : Boolean;I_P@1117300011 : Boolean;M_P@1117300008 : Boolean;D_P@1117300009 : Boolean;Command_P@1117300010 : Text);
+    VAR
+      PerSetRecObject_LT@1117300000 : Record 50506;
+      PerSetRecObjectAction_LT@1117300001 : Record 50507;
+      DoModify_L@1117300012 : Boolean;
+    BEGIN
+      IF NOT PerSetRecObject_LT.GET(RecNo_P,ObjType_P,ObjID_P) THEN BEGIN
+        PerSetRecObject_LT.INIT;
+        PerSetRecObject_LT."Recording No." := RecNo_P;
+        PerSetRecObject_LT."Object Type"   := ObjType_P;
+        PerSetRecObject_LT."Object ID"     := ObjID_P;
+        PerSetRecObject_LT."Object Name"   := ObjName_P;
+        PerSetRecObject_LT.INSERT;
+      END;
+
+      IF NOT PerSetRecObjectAction_LT.GET(RecNo_P,SQLTraceView_PT.RowNumber,ObjType_P,ObjID_P) THEN BEGIN
+        PerSetRecObjectAction_LT.INIT;
+        PerSetRecObjectAction_LT."Recording No." := RecNo_P;
+        PerSetRecObjectAction_LT."Row No."       := SQLTraceView_PT.RowNumber;
+        PerSetRecObjectAction_LT."Object Type"   := ObjType_P;
+        PerSetRecObjectAction_LT."Object ID"     := ObjID_P;
+        PerSetRecObjectAction_LT."Object Name"   := ObjName_P;
+        PerSetRecObjectAction_LT.R               := R_P;
+        PerSetRecObjectAction_LT.I               := I_P;
+        PerSetRecObjectAction_LT.M               := M_P;
+        PerSetRecObjectAction_LT.D               := D_P;
+        PerSetRecObjectAction_LT.Command         := Command_P;
+        PerSetRecObjectAction_LT."Working User"  := PerSetRecUserSPIDTEMP_GTT.User;
+        PerSetRecObjectAction_LT.SPID            := SQLTraceView_PT.SPID;
+        PerSetRecObjectAction_LT.DatabaseID      := SQLTraceView_PT.DatabaseID;
+        PerSetRecObjectAction_LT.DatabaseName    := SQLTraceView_PT.DatabaseName;
+        PerSetRecObjectAction_LT.INSERT;
+      END ELSE BEGIN
+        IF (PerSetRecObjectAction_LT.R = FALSE) AND (R_P = TRUE) THEN BEGIN
+          PerSetRecObjectAction_LT.R := TRUE;
+          DoModify_L := TRUE;
+        END;
+        IF (PerSetRecObjectAction_LT.I = FALSE) AND (I_P = TRUE) THEN BEGIN
+          PerSetRecObjectAction_LT.I := TRUE;
+          DoModify_L := TRUE;
+        END;
+        IF (PerSetRecObjectAction_LT.M = FALSE) AND (M_P = TRUE) THEN BEGIN
+          PerSetRecObjectAction_LT.M := TRUE;
+          DoModify_L := TRUE;
+        END;
+        IF (PerSetRecObjectAction_LT.D = FALSE) AND (D_P = TRUE) THEN BEGIN
+          PerSetRecObjectAction_LT.D := TRUE;
+          DoModify_L := TRUE;
+        END;
+        IF DoModify_L THEN
+          PerSetRecObjectAction_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE GetParamID@1117300021(ThisStatement_P@1117300000 : BigText;Param_P@1117300001 : Text) Return : Integer;
+    VAR
+      Buffer_L@1117300002 : Text;
+    BEGIN
+      IF ThisStatement_P.TEXTPOS('"'+Param_P+'"=@') > 0 THEN BEGIN
+        ThisStatement_P.GETSUBTEXT(Buffer_L,ThisStatement_P.TEXTPOS('"'+Param_P+'"=@')+STRLEN('"'+Param_P+'"=@'));
+        IF STRPOS(Buffer_L,' ') > 0 THEN
+          Buffer_L := COPYSTR(Buffer_L,1,STRPOS(Buffer_L,' ')-1);
+        IF STRPOS(Buffer_L,')') > 0 THEN
+          Buffer_L := COPYSTR(Buffer_L,1,STRPOS(Buffer_L,')')-1);
+        IF STRPOS(Buffer_L,'.') > 0 THEN
+          Buffer_L := COPYSTR(Buffer_L,1,STRPOS(Buffer_L,',')-1);
+        EVALUATE(Return,Buffer_L);
+      END ELSE
+        Return := -1;
+    END;
+
+    PROCEDURE GetTableObject@1117300010(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300003 : Record 50500;VAR Object_PT@1117300000 : Record 2000000001;ObjBuffer_P@1117300001 : Text;ThisStatement_P@1117300010 : BigText) : Boolean;
+    VAR
+      Object_LT@1117300004 : Record 2000000001;
+      SQLTraceView_LT@1117300005 : Record 50500;
+      PerSetRecObjectNotfound_LT@1117300016 : Record 50509;
+      ParamStatement_P@1117300011 : BigText;
+      Params_L@1117300006 : Text;
+      ParamBuffer_L@1117300009 : Text;
+      From_L@1117300007 : Integer;
+      To_L@1117300008 : Integer;
+      ParamID_Type_L@1117300012 : Integer;
+      ParamID_Comp_L@1117300013 : Integer;
+      ParamID_ID_L@1117300014 : Integer;
+      ParamID_Name_L@1117300015 : Integer;
+    BEGIN
+      CLEAR(Object_PT);
+      IF ObjBuffer_P = '' THEN
+        EXIT(FALSE);
+      IF FORMAT(ObjBuffer_P[1]) = '@' THEN
+        EXIT(FALSE);
+      IF ObjBuffer_P = 'Object' THEN BEGIN
+        IF GetNextRow(SQLTraceView_PT,SQLTraceView_LT) THEN BEGIN
+          LoadTextData(SQLTraceView_LT,ParamStatement_P);
+          ParamStatement_P.GETSUBTEXT(Params_L,1,MAXSTRLEN(Params_L));
+          ParamID_Type_L := GetParamID(ThisStatement_P,'Type');
+          ParamID_Comp_L := GetParamID(ThisStatement_P,'Company Name');
+          ParamID_ID_L   := GetParamID(ThisStatement_P,'ID');
+          Object_LT.Type := GetParamInt(Params_L,ParamID_Type_L);
+          IF Object_LT.Type > -1 THEN BEGIN
+            CASE Object_LT.Type OF
+              Object_LT.Type::TableData :
+                BEGIN
+                  Object_LT."Company Name" := GetParamTxt(Params_L,ParamID_Comp_L);
+                  Object_LT.ID             := GetParamInt(Params_L,ParamID_ID_L);
+                END;
+              Object_LT.Type::Table :
+                BEGIN
+                  Object_LT.SETRANGE(Type,Object_PT.Type::Table);
+                  Object_LT.SETRANGE("Company Name",'');
+                  Object_LT.ID := GetParamInt(Params_L,ParamID_ID_L);
+                  IF Object_LT.ID > 0 THEN
+                    Object_LT.SETRANGE(ID,Object_LT.ID)
+                  ELSE BEGIN
+                    ParamID_Name_L := GetParamID(ThisStatement_P,'Name');
+                    ParamBuffer_L  := GetParamTxt(Params_L,ParamID_Name_L);
+                    IF ParamBuffer_L = '' THEN
+                      EXIT(FALSE);
+                    Object_LT.SETFILTER(Name,ParamBuffer_L);
+                  END;
+                  Object_LT.FINDFIRST;
+                END;
+            ELSE
+              Object_LT."Company Name" := '';
+              Object_LT.ID             := GetParamInt(Params_L,ParamID_ID_L);
+            END;
+          END ELSE
+            Object_LT.ID := 0;
+          IF Object_LT.ID > 0 THEN BEGIN
+            FindTableObject(RecNo_P,SQLTraceView_PT,Object_LT);
+            SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'READ OBJECT');
+          END;
+        END;
+      END ELSE BEGIN
+        ObjBuffer_P := CONVERTSTR(ObjBuffer_P,'_()&=','?????');
+
+        IF UPPERCASE(COPYSTR(ObjBuffer_P,1,7)) IN ['DELETED'] THEN
+          EXIT(FALSE);
+        IF UPPERCASE(COPYSTR(ObjBuffer_P,1,8)) IN ['INSERTED'] THEN
+          EXIT(FALSE);
+
+        IF ObjBuffer_P IN ['ndo$tableversion',
+                           'ndo$srvproperty',
+                           'ndo$cachesync'] THEN
+          EXIT(FALSE);
+
+        IF ObjBuffer_P = 'Object Metadata' THEN BEGIN
+          IF GetNextRow(SQLTraceView_PT,SQLTraceView_LT) THEN BEGIN
+            LoadTextData(SQLTraceView_LT,ParamStatement_P);
+            ParamStatement_P.GETSUBTEXT(Params_L,1,MAXSTRLEN(Params_L));
+            From_L := GetParamInt(Params_L,1);
+            IF From_L <> -1 THEN BEGIN
+              To_L   := GetParamInt(Params_L,2);
+              IF To_L = 0 THEN
+                To_L := From_L;
+              Object_LT.SETRANGE(Type,GetParamInt(Params_L,0));
+              Object_LT.SETRANGE(ID,From_L,To_L);
+              IF Object_LT.FINDSET THEN REPEAT
+                SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'Object Metadata');
+              UNTIL Object_LT.NEXT=0;
+            END;
+          END;
+        END;
+
+        IF ObjBuffer_P = 'Profile Metadata' THEN BEGIN
+          IF GetNextRow(SQLTraceView_PT,SQLTraceView_LT) THEN BEGIN
+            LoadTextData(SQLTraceView_LT,ParamStatement_P);
+            ParamStatement_P.GETSUBTEXT(Params_L,1,MAXSTRLEN(Params_L));
+            Object_LT.Type           := Object_LT.Type::Page;
+            Object_LT."Company Name" := '';
+            Object_LT.ID             := GetParamInt(Params_L,1);
+            IF Object_LT.ID > 0 THEN BEGIN
+              FindTableObject(RecNo_P,SQLTraceView_PT,Object_LT);
+              SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'Profile Metadata');
+            END;
+          END;
+        END;
+
+        IF ObjBuffer_P = 'Page Data Personalization' THEN BEGIN
+          IF ThisStatement_P.TEXTPOS('VALUES') > 0 THEN BEGIN
+            ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS('VALUES')+6);
+            IF ThisStatement_P.TEXTPOS(')') > 0 THEN BEGIN
+              ThisStatement_P.GETSUBTEXT(ThisStatement_P,ThisStatement_P.TEXTPOS(')')+1);
+              Object_LT.Type           := GetBigParamInt(ThisStatement_P,1);
+              Object_LT."Company Name" := '';
+              Object_LT.ID             := GetBigParamInt(ThisStatement_P,2);
+              IF Object_LT.ID > 0 THEN BEGIN
+                FindTableObject(RecNo_P,SQLTraceView_PT,Object_LT);
+                SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'Page Data Personalization');
+              END;
+            END;
+          END ELSE IF GetNextRow(SQLTraceView_PT,SQLTraceView_LT) THEN BEGIN
+            LoadTextData(SQLTraceView_LT,ParamStatement_P);
+            ParamStatement_P.GETSUBTEXT(Params_L,1,MAXSTRLEN(Params_L));
+            IF UPPERCASE(COPYSTR(Params_L,1,5)) = 'EXEC ' THEN BEGIN
+              Object_LT.Type           := GetParamInt(Params_L,1);
+              Object_LT."Company Name" := '';
+              Object_LT.ID             := GetParamInt(Params_L,2);
+              IF Object_LT.ID > 0 THEN BEGIN
+                FindTableObject(RecNo_P,SQLTraceView_PT,Object_LT);
+                SaveObject(RecNo_P,SQLTraceView_PT,Object_LT.Type,Object_LT.ID,Object_LT.Name,TRUE,FALSE,FALSE,FALSE,'READ OBJECT');
+              END;
+            END;
+          END;
+        END;
+
+        IF UPPERCASE(COPYSTR(ObjBuffer_P,1,9)) = 'DESTTABLE' THEN BEGIN
+          ObjBuffer_P := GetObjBuf(ThisStatement_P,'FROM ');
+          ObjBuffer_P := CONVERTSTR(ObjBuffer_P,'_()&=','?????');
+        END;
+
+        Object_PT.SETRANGE(Type,Object_PT.Type::TableData);
+        Object_PT.SETFILTER(Name,ObjBuffer_P);
+        IF NOT Object_PT.FINDFIRST THEN BEGIN
+          Object_PT.SETRANGE(Type,Object_PT.Type::Table);
+          IF NOT Object_PT.FINDFIRST THEN BEGIN
+            PerSetRecObjectNotfound_LT.INIT;
+            PerSetRecObjectNotfound_LT."Recording No." := RecNo_P;
+            PerSetRecObjectNotfound_LT."Object Type"   := Object_PT.Type::Table;
+            PerSetRecObjectNotfound_LT."Object ID"     := Object_PT.ID;
+            PerSetRecObjectNotfound_LT."Object Name"   := COPYSTR(ObjBuffer_P,1,MAXSTRLEN(PerSetRecObjectNotfound_LT."Object Name"));
+            PerSetRecObjectNotfound_LT."Row No."       := SQLTraceView_PT.RowNumber;
+            IF PerSetRecObjectNotfound_LT.INSERT THEN;
+            CLEAR(Object_PT);
+            EXIT(FALSE);
+          END;
+        END ELSE
+          EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE FindTableObject@1117300020(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300003 : Record 50500;VAR Object_PT@1117300000 : Record 2000000001);
+    VAR
+      PerSetRecObjectNotfound_LT@1117300001 : Record 50509;
+    BEGIN
+      CASE Object_PT.ID OF
+        2000000001 : Object_PT.Name := 'Object';
+        2000000007 : Object_PT.Name := 'Date';
+        2000000009 : Object_PT.Name := 'Session';
+        2000000020 : Object_PT.Name := 'Drive';
+        2000000022 : Object_PT.Name := 'File';
+        2000000024 : Object_PT.Name := 'Monitor';
+        2000000026 : Object_PT.Name := 'Integer';
+        2000000028 : Object_PT.Name := 'Table Information';
+        2000000029 : Object_PT.Name := 'System Object';
+        2000000038 : Object_PT.Name := 'AllObj';
+        2000000039 : Object_PT.Name := 'Printer';
+        2000000040 : Object_PT.Name := 'License Information';
+        2000000041 : Object_PT.Name := 'Field';
+        2000000042 : Object_PT.Name := 'OLE Control';
+        2000000043 : Object_PT.Name := 'License Permission';
+        2000000044 : Object_PT.Name := 'Permission Range';
+        2000000045 : Object_PT.Name := 'Windows Language';
+        2000000046 : Object_PT.Name := 'Automation Server';
+        2000000047 : Object_PT.Name := 'Server';
+        2000000048 : Object_PT.Name := 'Database';
+        2000000049 : Object_PT.Name := 'Code Coverage';
+        2000000055 : Object_PT.Name := 'SID - Account ID';
+        2000000058 : Object_PT.Name := 'AllObjWithCaption';
+        2000000063 : Object_PT.Name := 'Key';
+        2000000070 : Object_PT.Name := 'Error List';
+        2000000101 : Object_PT.Name := 'Debugger Call Stack';
+        2000000102 : Object_PT.Name := 'Debugger Variable';
+        2000000103 : Object_PT.Name := 'Debugger Watch Value';
+      ELSE
+        IF NOT Object_PT.FIND('=') THEN BEGIN
+          PerSetRecObjectNotfound_LT.INIT;
+          PerSetRecObjectNotfound_LT."Recording No." := RecNo_P;
+          PerSetRecObjectNotfound_LT."Object Type"   := Object_PT.Type;
+          PerSetRecObjectNotfound_LT."Object ID"     := Object_PT.ID;
+          PerSetRecObjectNotfound_LT."Object Name"   := Object_PT.Name;
+          PerSetRecObjectNotfound_LT."Row No."       := SQLTraceView_PT.RowNumber;
+          IF PerSetRecObjectNotfound_LT.INSERT THEN;
+          CLEAR(Object_PT);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetNextRow@1117300017(SQLTraceView_PT@1117300000 : Record 50500;VAR NextSQLTraceView_PT@1117300001 : Record 50500) : Boolean;
+    BEGIN
+      CLEAR(NextSQLTraceView_PT);
+      NextSQLTraceView_PT.SETFILTER(RowNumber,'>%1',SQLTraceView_PT.RowNumber);
+      NextSQLTraceView_PT.SETRANGE(SPID,SQLTraceView_PT.SPID);
+      EXIT(NextSQLTraceView_PT.FINDFIRST);
+    END;
+
+    PROCEDURE GetParamTxt@1117300018(Params_P@1117300000 : Text;ParamNo_P@1117300001 : Integer) : Text;
+    VAR
+      Buffer_L@1117300002 : Text;
+    BEGIN
+      IF STRPOS(Params_P,'@'+FORMAT(ParamNo_P)+'=') = 0 THEN
+        EXIT('');
+      Buffer_L := COPYSTR(Params_P,STRPOS(Params_P,'@'+FORMAT(ParamNo_P)+'=')+STRLEN(FORMAT(ParamNo_P))+2);
+      IF STRPOS(Buffer_L,'''') > 0 THEN
+        Buffer_L := COPYSTR(Buffer_L,1,STRPOS(Buffer_L,'''')-1);
+      EXIT(Buffer_L);
+    END;
+
+    PROCEDURE GetParamInt@1117300019(Params_P@1117300000 : Text;ParamNo_P@1117300001 : Integer) : Integer;
+    VAR
+      Buffer_L@1117300002 : Text;
+      i_L@1117300003 : Integer;
+    BEGIN
+      IF STRPOS(Params_P,'@'+FORMAT(ParamNo_P)+'=') = 0 THEN
+        EXIT(0);
+      Buffer_L := COPYSTR(Params_P,STRPOS(Params_P,'@'+FORMAT(ParamNo_P)+'=')+STRLEN(FORMAT(ParamNo_P))+2);
+      IF STRPOS(Buffer_L,',') > 0 THEN
+        Buffer_L := COPYSTR(Buffer_L,1,STRPOS(Buffer_L,',')-1);
+      IF STRPOS(Buffer_L,' ') > 0 THEN
+        Buffer_L := COPYSTR(Buffer_L,1,STRPOS(Buffer_L,' ')-1);
+      IF STRPOS(Buffer_L,'int') > 0 THEN
+        EXIT(-1);
+      IF STRPOS(Buffer_L,'AND') > 0 THEN
+        EXIT(-1);
+      IF Buffer_L = '''' THEN
+        EXIT(-1);
+      IF Buffer_L = '''''' THEN
+        EXIT(-1);
+      EVALUATE(i_L,Buffer_L);
+      EXIT(i_L);
+    END;
+
+    PROCEDURE GetBigParamInt@1117300022(Params_P@1117300000 : BigText;ParamNo_P@1117300001 : Integer) : Integer;
+    VAR
+      Buffer_L@1117300002 : Text;
+      i_L@1117300003 : Integer;
+    BEGIN
+      IF Params_P.TEXTPOS('@'+FORMAT(ParamNo_P)+'=') = 0 THEN
+        EXIT(0);
+      Params_P.GETSUBTEXT(Params_P,Params_P.TEXTPOS('@'+FORMAT(ParamNo_P)+'=')+STRLEN(FORMAT(ParamNo_P))+2);
+      IF Params_P.TEXTPOS(',') > 0 THEN
+        Params_P.GETSUBTEXT(Buffer_L,1,Params_P.TEXTPOS(',')-1);
+      EVALUATE(i_L,Buffer_L);
+      EXIT(i_L);
+    END;
+
+    PROCEDURE SaveStatement@1117300008(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300001 : Record 50500;ThisStatement_P@1117300003 : BigText);
+    VAR
+      PerSetRecStatement_LT@1117300000 : Record 50505;
+      OutStream_L@1117300004 : OutStream;
+    BEGIN
+      PerSetRecStatement_LT.INIT;
+      PerSetRecStatement_LT."Recording No." := RecNo_P;
+      PerSetRecStatement_LT."Working User"  := PerSetRecUserSPIDTEMP_GTT.User;
+      PerSetRecStatement_LT."From Row No."  := PerSetRecUserSPIDTEMP_GTT."From RowNo";
+      PerSetRecStatement_LT."Row No."       := SQLTraceView_PT.RowNumber;
+      PerSetRecStatement_LT.EventClass      := SQLTraceView_PT.EventClass;
+      PerSetRecStatement_LT.SPID            := SQLTraceView_PT.SPID;
+      PerSetRecStatement_LT.Statement1      := SQLTraceView_PT.Statement1;
+      PerSetRecStatement_LT.Statement2      := SQLTraceView_PT.Statement2;
+      PerSetRecStatement_LT.Statement3      := SQLTraceView_PT.Statement3;
+      PerSetRecStatement_LT.Statement4      := SQLTraceView_PT.Statement4;
+      PerSetRecStatement_LT.DatabaseID      := SQLTraceView_PT.DatabaseID;
+      PerSetRecStatement_LT.DatabaseName    := SQLTraceView_PT.DatabaseName;
+      PerSetRecStatement_LT."Complete Statement".CREATEOUTSTREAM(OutStream_L);
+      ThisStatement_P.WRITE(OutStream_L);
+      PerSetRecStatement_LT.INSERT;
+    END;
+
+    PROCEDURE SetServiceTier@1117300007(RecNo_P@1117300002 : Integer;SQLTraceView_PT@1117300000 : Record 50500);
+    VAR
+      PerSetUserSPID_LT@1117300001 : Record 50503;
+      PerSetworkingUser_LT@1117300003 : Record 50502;
+    BEGIN
+      PerSetUserSPID_LT.SETRANGE("Recording No.",RecNo_P);
+      PerSetUserSPID_LT.SETRANGE("Working User" ,Text005);
+      PerSetUserSPID_LT.SETRANGE(DatabaseID     ,SQLTraceView_PT.DatabaseID);
+      PerSetUserSPID_LT.SETRANGE(SPID           ,SQLTraceView_PT.SPID);
+      IF NOT PerSetUserSPID_LT.FINDFIRST THEN BEGIN
+        PerSetUserSPID_LT.INIT;
+        PerSetUserSPID_LT."Recording No." := RecNo_P;
+        PerSetUserSPID_LT."Working User"  := Text005;
+        PerSetUserSPID_LT.DatabaseID      := SQLTraceView_PT.DatabaseID;
+        PerSetUserSPID_LT."From Row No."  := SQLTraceView_PT.RowNumber;
+        PerSetUserSPID_LT.DatabaseName    := SQLTraceView_PT.DatabaseName;
+        PerSetUserSPID_LT.SPID            := SQLTraceView_PT.SPID;
+        PerSetUserSPID_LT.INSERT;
+      END;
+
+      IF NOT PerSetworkingUser_LT.GET(RecNo_P,Text005,SQLTraceView_PT.DatabaseID) THEN BEGIN
+        PerSetworkingUser_LT.INIT;
+        PerSetworkingUser_LT."Recording No." := RecNo_P;
+        PerSetworkingUser_LT."Working User"  := Text005;
+        PerSetworkingUser_LT.DatabaseID      := SQLTraceView_PT.DatabaseID;
+        PerSetworkingUser_LT.DatabaseName    := SQLTraceView_PT.DatabaseName;
+        PerSetworkingUser_LT."Service Tier"  := TRUE;
+        PerSetworkingUser_LT.INSERT;
+      END;
+
+      IF NOT PerSetRecUserSPIDTEMP_GTT.GET(SQLTraceView_PT.SPID) THEN BEGIN
+        PerSetRecUserSPIDTEMP_GTT.INIT;
+        PerSetRecUserSPIDTEMP_GTT.SPID         := SQLTraceView_PT.SPID;
+        PerSetRecUserSPIDTEMP_GTT.User         := Text005;
+        PerSetRecUserSPIDTEMP_GTT."From RowNo" := SQLTraceView_PT.RowNumber;
+        PerSetRecUserSPIDTEMP_GTT.INSERT;
+      END;
+    END;
+
+    PROCEDURE SetUserSPID@1117300001(RecNo_P@1117300002 : Integer;SQL_Trace_View_PT@1117300000 : Record 50500;ThisStatement_P@1117300003 : BigText);
+    VAR
+      PerSetUserSPID_LT@1117300001 : Record 50503;
+      PerSetworkingUser_LT@1117300004 : Record 50502;
+    BEGIN
+      IF PerSetRecUserSPIDTEMP_GTT.GET(SQL_Trace_View_PT.SPID) THEN BEGIN
+        IF PerSetUserSPID_LT.GET(RecNo_P,
+                                 PerSetRecUserSPIDTEMP_GTT.User,
+                                 PerSetRecUserSPIDTEMP_GTT.DatabaseID,
+                                 PerSetRecUserSPIDTEMP_GTT."From RowNo") THEN BEGIN
+          PerSetUserSPID_LT."To Row No." := SQL_Trace_View_PT.RowNumber-1;
+          PerSetUserSPID_LT.MODIFY;
+        END;
+        PerSetRecUserSPIDTEMP_GTT.DELETE;
+      END;
+
+      PerSetUserSPID_LT.RESET;
+      PerSetUserSPID_LT.INIT;
+      PerSetUserSPID_LT."Recording No." := RecNo_P;
+      PerSetUserSPID_LT."Working User"  := GetUser(ThisStatement_P);
+      PerSetUserSPID_LT.DatabaseID      := SQL_Trace_View_PT.DatabaseID;
+      PerSetUserSPID_LT."From Row No."  := SQL_Trace_View_PT.RowNumber;
+      PerSetUserSPID_LT.DatabaseName    := SQL_Trace_View_PT.DatabaseName;
+      PerSetUserSPID_LT.SPID            := SQL_Trace_View_PT.SPID;
+      PerSetUserSPID_LT.INSERT;
+
+      IF NOT PerSetworkingUser_LT.GET(RecNo_P,PerSetUserSPID_LT."Working User",PerSetUserSPID_LT.DatabaseID) THEN BEGIN
+        PerSetworkingUser_LT.INIT;
+        PerSetworkingUser_LT."Recording No." := RecNo_P;
+        PerSetworkingUser_LT."Working User"  := PerSetUserSPID_LT."Working User";
+        PerSetworkingUser_LT.DatabaseID      := SQL_Trace_View_PT.DatabaseID;
+        PerSetworkingUser_LT.DatabaseName    := SQL_Trace_View_PT.DatabaseName;
+        PerSetworkingUser_LT.INSERT;
+      END;
+
+      PerSetRecUserSPIDTEMP_GTT.INIT;
+      PerSetRecUserSPIDTEMP_GTT.SPID         := PerSetUserSPID_LT.SPID;
+      PerSetRecUserSPIDTEMP_GTT.User         := PerSetUserSPID_LT."Working User";
+      PerSetRecUserSPIDTEMP_GTT."From RowNo" := PerSetUserSPID_LT."From Row No.";
+      PerSetRecUserSPIDTEMP_GTT.DatabaseID   := PerSetUserSPID_LT.DatabaseID;
+      PerSetRecUserSPIDTEMP_GTT.INSERT;
+    END;
+
+    PROCEDURE CloseUserSPID@1117300002(RecNo_P@1117300002 : Integer;SQL_Trace_View_PT@1117300000 : Record 50500;ThisStatement_P@1117300004 : BigText);
+    VAR
+      PerSetUserSPID_LT@1117300001 : Record 50503;
+    BEGIN
+      PerSetUserSPID_LT.SETRANGE("Recording No.",RecNo_P);
+      PerSetUserSPID_LT.SETRANGE("Working User" ,GetUser(ThisStatement_P));
+      PerSetUserSPID_LT.SETRANGE(DatabaseID     ,SQL_Trace_View_PT.DatabaseID);
+      PerSetUserSPID_LT.SETRANGE(SPID           ,SQL_Trace_View_PT.SPID);
+      IF PerSetUserSPID_LT.FINDLAST THEN BEGIN
+        PerSetUserSPID_LT."To Row No." := SQL_Trace_View_PT.RowNumber;
+        PerSetUserSPID_LT.MODIFY;
+      END ELSE BEGIN
+        IF PerSetRecUserSPIDTEMP_GTT.GET(SQL_Trace_View_PT.SPID) THEN BEGIN
+          PerSetUserSPID_LT.INIT;
+          PerSetUserSPID_LT."Recording No." := RecNo_P;
+          PerSetUserSPID_LT."Working User"  := PerSetRecUserSPIDTEMP_GTT.User;
+          PerSetUserSPID_LT.DatabaseID      := SQL_Trace_View_PT.DatabaseID;
+          PerSetUserSPID_LT.DatabaseName    := SQL_Trace_View_PT.DatabaseName;
+          PerSetUserSPID_LT."From Row No."  := PerSetRecUserSPIDTEMP_GTT."From RowNo";
+          PerSetUserSPID_LT."To Row No."    := SQL_Trace_View_PT.RowNumber;
+          PerSetUserSPID_LT.SPID            := SQL_Trace_View_PT.SPID;
+          IF PerSetUserSPID_LT.INSERT THEN;
+        END ELSE BEGIN
+          PerSetUserSPID_LT.INIT;
+          PerSetUserSPID_LT."Recording No." := RecNo_P;
+          PerSetUserSPID_LT."Working User"  := GetUser(ThisStatement_P);
+          PerSetUserSPID_LT.DatabaseID      := SQL_Trace_View_PT.DatabaseID;
+          PerSetUserSPID_LT.DatabaseName    := SQL_Trace_View_PT.DatabaseName;
+          PerSetUserSPID_LT."From Row No."  := 0;
+          PerSetUserSPID_LT."To Row No."    := SQL_Trace_View_PT.RowNumber;
+          PerSetUserSPID_LT.SPID            := SQL_Trace_View_PT.SPID;
+          IF PerSetUserSPID_LT.INSERT THEN;
+        END;
+      END;
+      IF PerSetRecUserSPIDTEMP_GTT.GET(SQL_Trace_View_PT.SPID) THEN
+        PerSetRecUserSPIDTEMP_GTT.DELETE;
+    END;
+
+    PROCEDURE GetUser@1117300003(ThisStatement_P@1117300000 : BigText) Return : Text;
+    VAR
+      ThisUser_L@1117300001 : Text;
+    BEGIN
+      ThisStatement_P.GETSUBTEXT(ThisUser_L,ThisStatement_P.TEXTPOS(':')+1);
+      Return := COPYSTR(ThisUser_L,1,STRPOS(ThisUser_L,'*')-2);
+    END;
+
+    PROCEDURE GetChar@1117300034(ThisStatement_P@1117300000 : BigText;Pos_P@1117300001 : Integer) Return : Text[1];
+    BEGIN
+      ThisStatement_P.GETSUBTEXT(Return,Pos_P,1);
+    END;
+
+    BEGIN
+    {
+      OK - extralange Statements verarbeiten
+      OK - "Die Einträge mit "Object Metadata" müssen noch aufgelöst werden -> die enthalten die Pages, Reports usw.
+      OK - "Aus den Objekt Relationen muss noch per Report eine Rolle erstellt werden
+      OK - "Diverse Calcfields in die Tabellen einbauen, damit man eine bessere Übersicht hat
+      OK - "In den verwendeten Tabellen einen Link zu den Rollen einbauen, wo die Tabelle bereits verwendet wird (auch FlowField)
+      - Systemrechte parsen
+      - "Dokumentation schreiben
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP12.00,13;
+    Version List=NAVW113.01,OPP12.00,13,FN10.02,EMail;
   }
   PROPERTIES
   {
@@ -115,6 +115,92 @@
         ToAddress := Vendor."E-Mail";
 
       EXIT(ToAddress);
+    END;
+
+    LOCAL PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE EmailFileFromPurchHeader_FN@5079201(PurchHeader_PT@1000 : Record 38;AttachmentFilePath_P@1001 : Text[250]);
+    BEGIN
+      // Fashion BEDAV USC 10.07.15...
+      EmailFilePurch_FN(AttachmentFilePath_P,
+        PurchHeader_PT."No.",
+        PurchHeader_PT."Buy-from Vendor No.",
+        PurchHeader_PT."Buy-from Vendor Name",
+        FORMAT(PurchHeader_PT."Document Type"));
+      // ...Fashion BEDAV USC 10.07.15
+    END;
+
+    LOCAL PROCEDURE EmailFilePurch_FN@5079203(AttachmentFilePath@1001 : Text[250];PostedDocNo@1000 : Code[20];SendEmaillToVendNo@1006 : Code[20];SendEmaillToVendName@1007 : Text[50];EmailDocName@1008 : Text[50]);
+    VAR
+      TempEmailItem@1002 : TEMPORARY Record 9500;
+      AttachmentFileName@1004 : Text[250];
+    BEGIN
+      // Fashion BEDAV USC 26.08.15...
+      AttachmentFileName := STRSUBSTNO(ReportAsPdfFileNameMsg,EmailDocName,PostedDocNo);
+
+      WITH TempEmailItem DO BEGIN
+        "Send to" := GetToAddressFromVendor_FN(SendEmaillToVendNo);
+        Subject := COPYSTR(
+            STRSUBSTNO(
+              EmailSubjectCapTxt,SendEmaillToVendName,EmailDocName,PostedDocNo),1,
+            MAXSTRLEN(Subject));
+        "Attachment File Path" := AttachmentFilePath;
+        "Attachment Name" := AttachmentFileName;
+        Send(FALSE);
+      END;
+      // ...Fashion BEDAV USC 26.08.15
+    END;
+
+    LOCAL PROCEDURE GetToAddressFromVendor_FN@5079202(BuyFromVendorNo@1000 : Code[20]) : Text[250];
+    VAR
+      Vendor@1002 : Record 23;
+      ToAddress@1001 : Text;
+    BEGIN
+      // Fashion BEDAV USC 26.08.15...
+      IF Vendor.GET(BuyFromVendorNo) THEN
+        ToAddress := Vendor."E-Mail";
+
+      EXIT(ToAddress);
+      // ...Fashion BEDAV USC 26.08.15
+    END;
+
+    PROCEDURE SendAttachmentWithBodyWithExtendedText_FN@5079205(DocumentNo_P@1000 : Code[20];EmailDocType_P@5079201 : Text[50];SendTo_P@5079200 : Text;SendToName_P@1003 : Text;ParmAttachmentFilePath@1002 : Text;VAR ExtendedTextLine_PT@72300 : Record 280);
+    VAR
+      TempEmailItem@1004 : TEMPORARY Record 9500;
+      AttachmentFileName@1006 : Text;
+      LR_L@72301 : Char;
+      FF_L@72303 : Char;
+      TextendedText_L@5079202 : Text;
+      ReportAsPdfFileNameMsg_L@5079203 : TextConst 'DEU=%1 %2.pdf;ENU=%1 %2.pdf';
+    BEGIN
+      // Fashion BEDAV SF 23.03.16 Automatisches Senden von E-Mails (aktuell geb. Rechnung / geb. Gutschrift
+      AttachmentFileName := STRSUBSTNO(ReportAsPdfFileNameMsg_L,EmailDocType_P,DocumentNo_P);
+
+      WITH TempEmailItem DO BEGIN
+        CLEAR(TempEmailItem);
+        Init;
+        "Send to" := SendTo_P;
+        Subject := COPYSTR(STRSUBSTNO(EmailSubjectCapTxt,SendToName_P,EmailDocType_P,DocumentNo_P),1,MAXSTRLEN(Subject));
+
+        SetBodyText('');
+        "Attachment File Path" := COPYSTR(ParmAttachmentFilePath,1,MAXSTRLEN("Attachment File Path"));
+        "Attachment Name" := COPYSTR(AttachmentFileName,1,MAXSTRLEN("Attachment Name"));
+        // Zur Sicherheit: Nur Textzeilen verwenden, wenn diese zuvor in der vorherigen Fkt. auch gefiltert übergeben wurden.
+        LR_L := 13;
+        FF_L := 10;
+        CLEAR(TextendedText_L);
+        IF ExtendedTextLine_PT.GETFILTERS <> '' THEN BEGIN
+          IF ExtendedTextLine_PT.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              TextendedText_L := TextendedText_L + FORMAT(LR_L) + FORMAT(FF_L) + ExtendedTextLine_PT.Text +'<br>';
+            UNTIL ExtendedTextLine_PT.NEXT = 0;
+        END;
+        SetBodyText(TextendedText_L);
+        Send(TRUE);
+      END;
+      // ...Fashion
     END;
 
     [External]
@@ -744,6 +830,13 @@
 
     BEGIN
     {
+      Fashion EMail
+
+      BEDAV USC 10.07.15 - Erweiterung für E-Mail-Versand von Einkaufsbelegen
+                                   neue Fktn: EmailFileFromPurchHeader_FN
+      BEDAV USC 26.08.15 - Erweiterung für E-Mail-Versand von Einkaufsbelegen (Ticket 524)
+                                   neue Fktn: EmailFilePurch_FN, GetToAddressFromVendor_FN
+      BEDAV SF 23.03.16 - new fkt. SendAttachmentWithBodyWithExtendedText_FN
       -----------------------------------------------------
       (c) gbedv, OPplus, All rights reserved
 

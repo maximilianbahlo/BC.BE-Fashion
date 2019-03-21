@@ -1,0 +1,153 @@
+﻿OBJECT Codeunit 5053740 POS Omnichannel Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.18;
+    Time=17:15:34;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50002 : TextConst 'DEU=Es sind Omnichannel-Aufträge vorhanden.;ENU=There are Omnichannel orders available.;DES=Es sind Omnichannel-Aufträge vorhanden.;DEA=Es sind Omnichannel-Aufträge vorhanden.';
+      Text002_G@50000 : TextConst 'DEU=Es sind keine Omnichannel-Aufträge vorhanden.;ENU=There are no Omnichannel orders available.;DES=Es sind keine Omnichannel-Aufträge vorhanden.;DEA=Es sind keine Omnichannel-Aufträge vorhanden.';
+      Text003_G@50003 : TextConst 'DEU=Es gibt keine Omnichannel-Aufträge zu bestätigen.;ENU=There are no Omnichannel orders to confirm.;DES=Es gibt keine Omnichannel-Aufträge zu bestätigen.;DEA=Es gibt keine Omnichannel-Aufträge zu bestätigen.';
+      Text004_G@50004 : TextConst 'DEU=Diese Funktion ist nur in einem leeren Verkaufsbon möglich.;ENU=THis function is only possible in a empty sale receipt.;DES=Diese Funktion ist nur in einem leeren Verkaufsbon möglich.;DEA=Diese Funktion ist nur in einem leeren Verkaufsbon möglich.';
+
+    PROCEDURE CheckForOmnichannels@50008(CashRegisterSetup_PT@50002 : Record 5053250) : Boolean;
+    VAR
+      OmnichannelHeader_LT@50000 : Record 5053366;
+    BEGIN
+
+      OmnichannelHeader_LT.LOCKTABLE;
+      OmnichannelHeader_LT.SETRANGE("Location Code", CashRegisterSetup_PT.Location);
+      OmnichannelHeader_LT.SETRANGE(OmnichannelHeader_LT."Type Of Message", OmnichannelHeader_LT."Type Of Message"::ClickReserve);
+      OmnichannelHeader_LT.SETRANGE("All Parts Confirmed from Store", FALSE);
+      IF OmnichannelHeader_LT.FINDFIRST THEN BEGIN
+        MESSAGE(Text001_G);
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE ShowOverview@50000(CashRegisterSetup_PT@50002 : Record 5053250);
+    VAR
+      OmnichannelHeader_LT@50000 : Record 5053366;
+    BEGIN
+
+      OmnichannelHeader_LT.LOCKTABLE;
+      OmnichannelHeader_LT.ASCENDING(FALSE);
+      OmnichannelHeader_LT.SETRANGE("Location Code", CashRegisterSetup_PT.Location);
+      OmnichannelHeader_LT.SETFILTER(Status,'<>%1',OmnichannelHeader_LT.Status::Closed);
+      IF OmnichannelHeader_LT.FINDFIRST THEN BEGIN
+        COMMIT;
+        PAGE.RUNMODAL(5053416, OmnichannelHeader_LT);
+      END ELSE
+        MESSAGE(Text002_G);
+    END;
+
+    PROCEDURE ProceedConfirmationProcess@50001(CashRegisterSetup_PT@50001 : Record 5053250;Receipt_PT@50003 : Record 5053252);
+    VAR
+      OmnichannelHeader_LT@50000 : Record 5053366;
+      Page_LP@50002 : Page 5053417;
+    BEGIN
+
+      Receipt_PT.CALCFIELDS("Number of Receipt Lines#");
+      IF NOT ((Receipt_PT."Receipt Type" = Receipt_PT."Receipt Type"::"Standard Receipt") AND (Receipt_PT."Number of Receipt Lines#" = 0)) THEN BEGIN
+        MESSAGE(Text004_G);
+        EXIT;
+      END;
+
+      OmnichannelHeader_LT.LOCKTABLE;
+      OmnichannelHeader_LT.SETRANGE("Location Code", CashRegisterSetup_PT.Location);
+      OmnichannelHeader_LT.SETFILTER(OmnichannelHeader_LT."Type Of Message", '%1|%2', OmnichannelHeader_LT."Type Of Message"::ClickCollect, OmnichannelHeader_LT."Type Of Message"::ClickReserve);
+      OmnichannelHeader_LT.SETRANGE("All Parts Confirmed from Store", FALSE);
+      IF OmnichannelHeader_LT.FINDFIRST THEN BEGIN
+        COMMIT;
+        Page_LP.SETTABLEVIEW(OmnichannelHeader_LT);
+        Page_LP.RUNMODAL;
+        IF Page_LP.GetConfirmResult <> '' THEN BEGIN
+          IF OmnichannelHeader_LT.GET(Page_LP.GetConfirmResult) THEN BEGIN
+          IF OmnichannelHeader_LT."Type Of Message" = OmnichannelHeader_LT."Type Of Message"::ClickReserve THEN
+            ProceedSelectionProcess(OmnichannelHeader_LT, CashRegisterSetup_PT, Receipt_PT);
+          END;
+        END;
+      END ELSE
+        MESSAGE(Text003_G);
+    END;
+
+    LOCAL PROCEDURE ProceedSelectionProcess@50004(OmnichannelHeader_PT@50000 : Record 5053366;CashRegisterSetup_PT@50005 : Record 5053250;Receipt_PT@50003 : Record 5053252);
+    VAR
+      OmnichannelLine_LT@50001 : Record 5053367;
+      Page_LP@50002 : Page 5053418;
+      FormFunction_LT@50004 : Codeunit 5053281;
+      SelectionMgt_LC@50006 : Codeunit 5053285;
+      TableInstanceMgt_LC@50007 : Codeunit 5053348;
+      FormTextInfo_LT@50008 : Record 5053500;
+      ItemCrossReference_LT@50009 : Record 5717;
+      POSSetup_LT@50011 : Record 5053260;
+      POSFashionManagement_LC@50012 : Codeunit 5053553;
+      EANCode_L@50013 : Code[20];
+    BEGIN
+      // TC100157
+
+      OmnichannelLine_LT.SETRANGE("Document No.", OmnichannelHeader_PT."No.");
+      IF OmnichannelLine_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        POSSetup_LT.GET;
+        COMMIT;
+        Page_LP.SETTABLEVIEW(OmnichannelLine_LT);
+        Page_LP.RUNMODAL;
+        IF Page_LP.GetSelectionResult THEN BEGIN
+          OmnichannelLine_LT.SETFILTER("Confirmed Quantity", '>%1', 0);
+          IF OmnichannelLine_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+            Receipt_PT."Customer No." := OmnichannelHeader_PT."Customer No.";
+            Receipt_PT."Receipt Type" := Receipt_PT."Receipt Type"::"Selection Slip";
+            Receipt_PT."Action Type" := Receipt_PT."Action Type"::"Selection Slip";
+            Receipt_PT."Line Type" := Receipt_PT."Line Type"::Idno;
+            Receipt_PT."Click & Reserve Order No." := OmnichannelHeader_PT."No.";
+            Receipt_PT.MODIFY;
+
+            REPEAT
+              TableInstanceMgt_LC.GetFormTextInfo(FormTextInfo_LT);
+              IF TableInstanceMgt_LC.GetItemCrossReferenceFromVariant(ItemCrossReference_LT,OmnichannelLine_LT."Item No.",OmnichannelLine_LT."Variant Code") THEN
+                FormTextInfo_LT.Scanfield := ItemCrossReference_LT."Cross-Reference No."
+              ELSE
+                IF POSSetup_LT."POS Module" = POSSetup_LT."POS Module"::Fashion THEN
+                  IF POSFashionManagement_LC.SearchEAN(OmnichannelLine_LT."Item No.",OmnichannelLine_LT."Variant Code",EANCode_L) THEN
+                    FormTextInfo_LT.Scanfield := EANCode_L;
+              FormTextInfo_LT.MODIFY;
+              SelectionMgt_LC.ReadSelectionIdno(CashRegisterSetup_PT);
+            UNTIL OmnichannelLine_LT.NEXT = 0;
+          END;
+          FormFunction_LT.CloseReceipt(CashRegisterSetup_PT);
+        END;
+
+      END;
+    END;
+
+    PROCEDURE ConfirmDeliveryToStore@50002(No_P@50001 : Code[20]) : Boolean;
+    VAR
+      WebserviceMgt_LC@50000 : Codeunit 5053722;
+    BEGIN
+
+      EXIT(WebserviceMgt_LC.ConfirmDeliveryToStore(No_P));
+    END;
+
+    BEGIN
+    {
+      TC100068
+      TC100157
+
+      Click & Collect -> Im Webshop bestellt & bezahlt und in die Filiale zur Abholung geliefert
+      Click & Reserve -> Reservierung von Filialartikeln im Webshop -> Abholung in der Filiale (Auswahl-Bon)
+      B2C Retoure -> Im Webshop bestellt -> Paket nachhause geliefert -> Retoure unerwünschter Artikel in Filiale
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW113.01,NAVDACH13.01,FN10.05;
   }
   PROPERTIES
   {
@@ -55,7 +55,9 @@
                                   IF NOT IsReportInPreviewMode THEN BEGIN
                                     CODEUNIT.RUN(CODEUNIT::"Purch.Header-Printed","Purchase Header");
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction
+                                                                           ,FALSE   // Fashion beterna USC 01.06.2017
+                                                                           );
                                   END;
                                 END;
 
@@ -1090,6 +1092,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      beterna USC 01.06.2017 Parameter in Funktionsaufruf ergänzt
+    }
     END.
   }
   RDLDATA

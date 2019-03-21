@@ -9,17 +9,12 @@
   PROPERTIES
   {
     DataPerCompany=No;
-    CaptionML=[DEU=Power BI-Standardauswahl;
-               ENU=Power BI Default Selection];
   }
   FIELDS
   {
-    { 1   ;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
-                                                              ENU=Id] }
-    { 2   ;   ;Context             ;Text30        ;CaptionML=[DEU=Kontext;
-                                                              ENU=Context] }
-    { 3   ;   ;Selected            ;Boolean       ;CaptionML=[DEU=Ausgewählt;
-                                                              ENU=Selected] }
+    { 1   ;   ;Id                  ;GUID           }
+    { 2   ;   ;Context             ;Text30         }
+    { 3   ;   ;Selected            ;Boolean        }
   }
   KEYS
   {

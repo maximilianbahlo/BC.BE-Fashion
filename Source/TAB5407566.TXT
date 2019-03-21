@@ -1,0 +1,81 @@
+﻿OBJECT Table 5407566 Webshop Order History Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               WebshopOrderHistoryHeader_LT@1117300000 : Record 5407566;
+               Text01_L@1117300001 : TextConst 'DEU=Der Request existiert bereits. (%1 %2);ENU=The request already exisits (%1 %2)';
+             BEGIN
+               TESTFIELD("Entry No.",0);
+
+               WebshopOrderHistoryHeader_LT.RESET;
+               WebshopOrderHistoryHeader_LT.LOCKTABLE;
+
+               IF WebshopOrderHistoryHeader_LT.FINDLAST THEN BEGIN
+                 "Entry No." := WebshopOrderHistoryHeader_LT."Entry No." + 1;
+               END ELSE BEGIN
+                 "Entry No." := 1;
+               END;
+             END;
+
+    CaptionML=[DEU=Webshop Auftragskopfhistorie;
+               ENU=Webshop Order History Header];
+    LookupPageID=Page5407592;
+    DrillDownPageID=Page5407592;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 8   ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code];
+                                                   NotBlank=Yes }
+    { 9   ;   ;Webshop Order No.   ;Code20        ;CaptionML=[DEU=Webshopauftragsnr.;
+                                                              ENU=Webshop Order No.] }
+    { 10  ;   ;Sales Order No.     ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Auftragsnr.;
+                                                              ENU=Order No.] }
+    { 11  ;   ;Created at          ;DateTime      ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Created at] }
+    { 12  ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=,Storno,Lieferung,Retoure,Gutschrift,Rechnung;
+                                                                    ENU=,Cancel,Ship,Return,Credit,Invoice];
+                                                   OptionString=,Cancel,Ship,Return,Credit,Invoice }
+    { 13  ;   ;Posted Document No. ;Code20        ;CaptionML=[DEU=Geb. Belegnr.;
+                                                              ENU=Posted Document No.] }
+    { 14  ;   ;Tracking No.        ;Code20        ;CaptionML=[DEU=Trackingnr.;
+                                                              ENU=Tracking No.] }
+    { 15  ;   ;Package No.         ;Code20        ;TableRelation="Package Header";
+                                                   CaptionML=[DEU=Paketnr.;
+                                                              ENU=Package No.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Webshop Channel Code,Sales Order No.     }
+    {    ;Webshop Channel Code,Webshop Order No.,Created at }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

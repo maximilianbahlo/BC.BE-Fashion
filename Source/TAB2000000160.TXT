@@ -77,16 +77,11 @@
                                                               ENU=Tenant ID] }
     { 29  ;   ;Show My Code        ;Boolean       ;CaptionML=[DEU=Meinen Code anzeigen;
                                                               ENU=Show My Code] }
-    { 30  ;   ;Scope               ;Integer       ;CaptionML=[DEU=Bereich;
-                                                              ENU=Scope] }
+    { 30  ;   ;Scope               ;Integer        }
     { 31  ;   ;Tenant Visible      ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("NAV App Extra"."Tenant Visible" WHERE (Package ID=FIELD(Package ID)));
-                                                   CaptionML=[DEU=Tenant sichtbar;
-                                                              ENU=Tenant Visible] }
+                                                   CalcFormula=Lookup("NAV App Extra"."Tenant Visible" WHERE (Package ID=FIELD(Package ID))) }
     { 32  ;   ;PerTenant Or Installed;Boolean     ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("NAV App Extra"."PerTenant Or Installed" WHERE (Package ID=FIELD(Package ID)));
-                                                   CaptionML=[DEU=PerTenant oder Installiert;
-                                                              ENU=PerTenant Or Installed] }
+                                                   CalcFormula=Lookup("NAV App Extra"."PerTenant Or Installed" WHERE (Package ID=FIELD(Package ID))) }
   }
   KEYS
   {

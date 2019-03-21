@@ -1,0 +1,92 @@
+﻿OBJECT Codeunit 5407803 T_36_SalesHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,36,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079200(VAR Rec@5079200 : Record 36;RunTrigger@5079201 : Boolean);
+    VAR
+      SalesHeaderExtended_LT@5079202 : Record 5232540;
+    BEGIN
+      // beterna USC 25.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        SalesHeaderExtended_LT.InsertSalesHeaderExtFromSalesHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079201(VAR Rec@5079200 : Record 36;RunTrigger@5079201 : Boolean);
+    VAR
+      SalesHeaderExtended_LT@5079202 : Record 5232540;
+      CommissionMgt_LC@5079203 : Codeunit 5079326;
+    BEGIN
+      // beterna USC 25.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        SalesHeaderExtended_LT.DeleteSalesHeaderExtFromSalesHeader(Rec);
+
+        // beterna MTH 12.03.18...
+        IF (Rec."Document Type" = Rec."Document Type"::"Credit Memo") AND RunTrigger THEN BEGIN
+          CLEAR(CommissionMgt_LC);
+          CommissionMgt_LC.ResetCommissionHeaderClosed(2,Rec."No.");
+        END;
+        // ...beterna MTH 12.03.18
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Customer Block Reason Code")]
+    LOCAL PROCEDURE OnAfterValidateBlockReason_FN@5079224(VAR Rec@5079200 : Record 36;VAR xRec@5079201 : Record 36;CurrFieldNo@5079202 : Integer);
+    VAR
+      CustomerBlockReasonMgt_LC@5079203 : Codeunit 5138653;
+    BEGIN
+      CustomerBlockReasonMgt_LC.OnAfterValidateSalesHeaderBlockReason_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterInitRecord)]
+    LOCAL PROCEDURE OnAfterInitRecord_FN@50794300(VAR SalesHeader@5079200 : Record 36);
+    VAR
+      SalesHeaderFunctions_LC@5079201 : Codeunit 5079400;
+    BEGIN
+      // beterna USC 01.02.2018
+      SalesHeaderFunctions_LC.InitSalesHeader_FN(SalesHeader);
+    END;
+
+    [EventSubscriber(Table,36,OnUpdateSalesLineByChangedFieldName)]
+    PROCEDURE OnUpdateSalesLineByChangedFieldName_FN@5079203(SalesHeader@5079200 : Record 36;VAR SalesLine@5079201 : Record 37;ChangedFieldName@5079202 : Text[100]);
+    VAR
+      SalesHeaderFunctions_LC@5079203 : Codeunit 5079400;
+    BEGIN
+      // beterna USC 01.02.2018
+      SalesHeaderFunctions_LC.UpdateSalesLineByChangedFieldName_FN(SalesHeader,SalesLine,ChangedFieldName);
+    END;
+
+    [EventSubscriber(Table,36,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyEvent_FN@5079204(VAR Rec@5079200 : Record 36;VAR xRec@5079201 : Record 36;RunTrigger@5079202 : Boolean);
+    VAR
+      SalesHeaderFunctions_LC@5079203 : Codeunit 5079400;
+    BEGIN
+      // beterna SFI 13.08.18
+      SalesHeaderFunctions_LC.ModifySalesHeader_FN(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna USC 25.04.2017 Datensätze in Sales Header Extended-Tabelle mit anlegen und löschen (#901)
+      beterna USC 01.02.2018 - Auslagerungen aus T36 im Rahmen des Upgrades auf NAV 2018
+      beterna SFI 13.08.18 new OnBeforeModifyEvent_FN
+      beterna CLI 02.11.2018 #1183 Fct. OnAfterModifyEvent_FN deleted
+    }
+    END.
+  }
+}
+

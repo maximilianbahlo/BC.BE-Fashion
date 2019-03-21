@@ -1,0 +1,174 @@
+﻿OBJECT Codeunit 5079246 Gratification Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,Bonus;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE ReleaseGratificationDoc@1117300001(VAR GratificationHeader_PT@1117300000 : Record 5079247);
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Möchten Sie wirklich den Beleg freigeben?;ENU=Do you really want to release the document?';
+      Text002_L@1117300002 : TextConst 'DEU=Der Beleg ist bereits freigegeben.;ENU=The document is already released.';
+      Text003_L@1117300003 : TextConst 'DEU=Der Beleg ist bereits gebucht.;ENU=The document is already finished.';
+      GratificationLine_LT@1117300004 : Record 5079248;
+      Text004_L@1117300005 : TextConst 'DEU=Es gibt nichts freizugeben.;ENU=There is nothing to release.';
+      GratificationDetailLines_LT@1117300006 : Record 5079249;
+    BEGIN
+      IF NOT CONFIRM(Text001_L) THEN
+        EXIT;
+
+      CASE GratificationHeader_PT.Status OF
+        GratificationHeader_PT.Status::Released:
+          BEGIN
+            MESSAGE(Text002_L);
+            EXIT;
+          END;
+        GratificationHeader_PT.Status::Posted:
+          BEGIN
+            MESSAGE(Text003_L);
+            EXIT;
+          END;
+      END;
+
+      GratificationHeader_PT.CALCFIELDS("Calculated Grat. Amount (LCY)");
+      IF GratificationHeader_PT."Calculated Grat. Amount (LCY)" = 0 THEN BEGIN
+        MESSAGE(Text004_L);
+        EXIT;
+      END;
+
+      GratificationHeader_PT.Status := GratificationHeader_PT.Status::Released;
+      GratificationHeader_PT.MODIFY;
+
+      GratificationLine_LT.RESET;
+      GratificationLine_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      GratificationLine_LT.MODIFYALL(Status,GratificationLine_LT.Status::Released);
+
+      GratificationDetailLines_LT.RESET;
+      GratificationDetailLines_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      GratificationDetailLines_LT.MODIFYALL(Status,GratificationDetailLines_LT.Status::Released);
+    END;
+
+    PROCEDURE ReopenGratificationDoc@1117300002(VAR GratificationHeader_PT@1117300000 : Record 5079247);
+    VAR
+      GratificationLine_LT@1117300001 : Record 5079248;
+      Text001_L@1117300002 : TextConst 'DEU=Der Beleg ist bereits gebucht.;ENU=The document is already finished.';
+      GratificationDetailLines_LT@1117300003 : Record 5079249;
+    BEGIN
+      CASE GratificationHeader_PT.Status OF
+        GratificationHeader_PT.Status::Open: EXIT;
+        GratificationHeader_PT.Status::Posted:
+          BEGIN
+            MESSAGE(Text001_L);
+            EXIT;
+          END;
+      END;
+
+      GratificationHeader_PT.Status := GratificationHeader_PT.Status::Open;
+      GratificationHeader_PT.MODIFY;
+
+      GratificationLine_LT.RESET;
+      GratificationLine_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      GratificationLine_LT.MODIFYALL(Status,GratificationLine_LT.Status::Open);
+
+      GratificationDetailLines_LT.RESET;
+      GratificationDetailLines_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      GratificationDetailLines_LT.MODIFYALL(Status,GratificationDetailLines_LT.Status::Open);
+    END;
+
+    PROCEDURE CalcGratification@1117300003(GratificationLine_PT@1117300002 : Record 5079248);
+    VAR
+      GratificationHeader_LT@1117300003 : Record 5079247;
+      GratificationLine_LT@1117300000 : Record 5079248;
+      GratificationDetailLines_LT@1117300006 : Record 5079249;
+      Gratification_LT@1117300001 : Record 5079246;
+      DialogMgt_LC@1117300004 : Codeunit 5232540;
+      Text001_L@1117300005 : TextConst 'DEU=Neuberechnung Bonus:;ENU=Recalcualte Gratification:';
+    BEGIN
+      GratificationHeader_LT.GET(GratificationLine_PT."Document No.");
+      GratificationLine_LT.GET(GratificationLine_PT."Document No.",GratificationLine_PT."Contact No.");
+      GetExpectedAndActualGratification(GratificationLine_LT);
+
+      Gratification_LT.RESET;
+      Gratification_LT.SETCURRENTKEY("No.",Type,Code,"Sales from (LCY)");
+      Gratification_LT.SETRANGE(Type,Gratification_LT.Type::Contact);
+      Gratification_LT.SETRANGE(Code,GratificationHeader_LT."No.");
+      Gratification_LT.SETFILTER("No.",'%1|%2',GratificationLine_LT."Contact No.",'');
+      Gratification_LT.SETFILTER("From Date",'<=%1|%2',GratificationHeader_LT."Ending Date",0D);
+      Gratification_LT.SETFILTER("To Date",'>=%1|%2',GratificationHeader_LT."Starting Date",0D);
+      IF Gratification_LT.FINDSET THEN BEGIN
+        DialogMgt_LC.OpenDialog(Gratification_LT.COUNT,Text001_L);
+        REPEAT
+          GratificationDetailLines_LT.RESET;
+          GratificationDetailLines_LT.SETCURRENTKEY("Document No.","Contact No.");
+          GratificationDetailLines_LT.SETRANGE("Document No.",GratificationLine_LT."Document No.");
+          GratificationDetailLines_LT.SETRANGE("Contact No.",GratificationLine_LT."Contact No.");
+
+          CASE TRUE OF
+            (Gratification_LT."From Date" <> 0D) AND (Gratification_LT."To Date" <> 0D): GratificationDetailLines_LT.SETRANGE("Item Ledger Entry Posting Date",Gratification_LT."From Date",Gratification_LT."To Date");
+            (Gratification_LT."From Date" <> 0D) AND (Gratification_LT."To Date" = 0D): GratificationDetailLines_LT.SETFILTER("Item Ledger Entry Posting Date",'>=%1',Gratification_LT."From Date");
+            (Gratification_LT."From Date" = 0D) AND (Gratification_LT."To Date" <> 0D): GratificationDetailLines_LT.SETFILTER("Item Ledger Entry Posting Date",'<=%1',Gratification_LT."To Date");
+          END;
+
+          GratificationDetailLines_LT.CALCSUMS("Sales (LCY)");
+
+          IF GratificationDetailLines_LT."Sales (LCY)" > 0 THEN BEGIN
+            IF ((Gratification_LT."Sales from (LCY)" = 0) AND (Gratification_LT."Sales to (LCY)" = 0)) OR
+               ((GratificationDetailLines_LT."Sales (LCY)" > Gratification_LT."Sales from (LCY)") AND (GratificationDetailLines_LT."Sales (LCY)" < Gratification_LT."Sales to (LCY)")) OR
+               ((GratificationDetailLines_LT."Sales (LCY)" > Gratification_LT."Sales from (LCY)") AND (Gratification_LT."Sales to (LCY)" = 0))
+            THEN
+              WriteGratificationInDetailLines(GratificationDetailLines_LT,Gratification_LT."Gratification %");
+          END;
+
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL Gratification_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog();
+      END;
+    END;
+
+    PROCEDURE WriteGratificationInDetailLines@1117300006(VAR GratificationDetailLines_PT@1117300000 : Record 5079249;Gratification_P@1117300001 : Decimal);
+    BEGIN
+      IF GratificationDetailLines_PT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          GratificationDetailLines_PT."Gratification %" := Gratification_P;
+          GratificationDetailLines_PT."Gratification Amount (LCY)" := ROUND(GratificationDetailLines_PT."Sales (LCY)" * Gratification_P / 100);
+          GratificationDetailLines_PT.MODIFY;
+        UNTIL GratificationDetailLines_PT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetExpectedAndActualGratification@1117300004(VAR GratificationLine_PT@1117300000 : Record 5079248);
+    VAR
+      GratificationHeader_LT@1117300002 : Record 5079247;
+      GratificationEntry_LT@1117300001 : Record 5079244;
+    BEGIN
+      GratificationHeader_LT.GET(GratificationLine_PT."Document No.");
+      GratificationEntry_LT.RESET;
+      GratificationEntry_LT.SETCURRENTKEY("Contact No.","Item Ledger Entry Posting Date");
+      GratificationEntry_LT.SETRANGE("Contact No.",GratificationLine_PT."Contact No.");
+      GratificationEntry_LT.SETRANGE("Item Ledger Entry Posting Date",GratificationHeader_LT."Starting Date",GratificationHeader_LT."Ending Date");
+      IF NOT GratificationEntry_LT.ISEMPTY THEN BEGIN
+        GratificationEntry_LT.CALCSUMS("Gratification Amount (Exp.)","Gratification Amount (Actual)");
+        GratificationLine_PT."Given Gratification (Expected)" := GratificationEntry_LT."Gratification Amount (Exp.)";
+        GratificationLine_PT."Given Gratification (Actual)" := GratificationEntry_LT."Gratification Amount (Actual)";
+        GratificationLine_PT.MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV THK 23.04.14 - komplett überarbeitet
+    }
+    END.
+  }
+}
+

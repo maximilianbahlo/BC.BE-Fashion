@@ -1,0 +1,51 @@
+﻿OBJECT Table 5138718 Sample Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Musterart;
+               ENU=Sample Type];
+    LookupPageID=Page5138717;
+    DrillDownPageID=Page5138717;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes;
+                                                   Description=BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Sample Order Type   ;Option        ;CaptionML=[DEU=Muster Auftragsart;
+                                                              ENU=Sample Order Type];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf;
+                                                                    ENU=Purchase,Sale];
+                                                   OptionString=Purchase,Sale }
+    { 4   ;   ;Order Type Code     ;Code10        ;TableRelation="Order Type".Code WHERE (Type=FIELD(Sample Order Type));
+                                                   CaptionML=[DEU=Auftragsart Code;
+                                                              ENU=Order Type Code];
+                                                   NotBlank=Yes }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
+    }
+    END.
+  }
+}
+

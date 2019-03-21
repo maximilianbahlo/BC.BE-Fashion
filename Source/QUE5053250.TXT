@@ -1,0 +1,156 @@
+﻿OBJECT Query 5053250 POS Receipt Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.07.18;
+    Time=14:29:44;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 1117300000;;DataItem;POSReceiptLine    ;
+               DataItemTable=Table5053251 }
+
+    { 1117300023;1;Column;                   ;
+               DataSource=Location }
+
+    { 1117300024;1;Column;                   ;
+               DataSource=POS }
+
+    { 1117300001;1;Column;                   ;
+               DataSource=POS Process No. }
+
+    { 1117300002;1;Column;                   ;
+               DataSource=Receipt No. }
+
+    { 1117300014;1;Column;                   ;
+               DataSource=Action Type }
+
+    { 1117300022;1;Column;                   ;
+               DataSource=Line Type }
+
+    { 1117300003;1;Column;                   ;
+               DataSource=Ser. No. }
+
+    { 1117300005;1;Column;                   ;
+               DataSource=Salesperson Code }
+
+    { 1117300004;1;Column;                   ;
+               DataSource=Item No. }
+
+    { 1117300006;1;Column;                   ;
+               DataSource=Variant Code }
+
+    { 1117300007;1;Column;                   ;
+               DataSource=Colour }
+
+    { 1117300008;1;Column;                   ;
+               DataSource=Size }
+
+    { 1117300009;1;Column;                   ;
+               DataSource=Discount Reason }
+
+    { 1117300010;1;Column;                   ;
+               DataSource=Customer No. }
+
+    { 1117300011;1;Column;                   ;
+               DataSource=Quantity }
+
+    { 1117300012;1;Column;                   ;
+               DataSource=PLU-Price }
+
+    { 1117300013;1;Column;                   ;
+               DataSource=Realised Cross Sales Amount }
+
+    { 1117300015;1;Column;                   ;
+               DataSource=Description }
+
+    { 1117300016;1;Column;                   ;
+               DataSource=Description 2 }
+
+    { 1117300017;1;Column;                   ;
+               DataSource=New Location }
+
+    { 1117300018;1;Column;                   ;
+               DataSource=Identification No. }
+
+    { 1117300019;1;Column;                   ;
+               DataSource=Ident No. }
+
+    { 1117300020;1;Column;                   ;
+               DataSource=EAN }
+
+    { 1117300021;1;Column;                   ;
+               DataSource=Entry No. }
+
+    { 1117300025;1;Column;                   ;
+               DataSource=Reversal }
+
+    { 1117300026;1;Column;                   ;
+               DataSource=Addition Item }
+
+    { 1117300027;1;Column;                   ;
+               DataSource=Posted Return Quantity }
+
+    { 1117300028;1;Column;                   ;
+               DataSource=Employee Discount Amount (LCY) }
+
+    { 1117300029;1;Column;                   ;
+               DataSource=Selection Sale }
+
+    { 1117300030;1;Column;                   ;
+               DataSource=Price (LCY) }
+
+    { 1117300031;1;Column;                   ;
+               DataSource=Campaign Code }
+
+    { 1117300032;1;Column;                   ;
+               DataSource=Price Change }
+
+    { 1117300034;1;Column;                   ;
+               DataSource=Parent Item }
+
+    { 1117300035;1;Column;                   ;
+               DataSource=BOM Component }
+
+    { 1117300033;1;Column;                   ;
+               DataSource=BOM Real. Cross Sales Amount }
+
+    { 5079200;1;Column  ;                    ;
+               DataSource=Name }
+
+    { 50000;1  ;Column  ;                    ;
+               DataSource=Gen. Bus. Posting Group }
+
+    { 5079201;1;Column  ;                    ;
+               DataSource=VAT Bus. Posting Group }
+
+    { 71003;1  ;Column  ;                    ;
+               DataSource=EPC }
+
+    { 71002;1  ;Column  ;                    ;
+               DataSource=Brand }
+
+    { 71001;1  ;Column  ;                    ;
+               DataSource=Receipt Date }
+
+    { 50001;1  ;Column  ;                    ;
+               DataSource=Discount Receiver }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      TC100107
+      TC100174
+      TC100288
+    }
+    END.
+  }
+}
+

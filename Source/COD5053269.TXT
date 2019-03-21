@@ -1,0 +1,300 @@
+﻿OBJECT Codeunit 5053269 POS Display Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.07.18;
+    Time=16:26:36;
+    Version List=BE.POS 10.00 SIL,WCF;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Display_GD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.DisplayMonitor.DisplayWrapper" RUNONCLIENT;
+      PreceiptPreview_GD@1117300003 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.DisplayMonitor.ReceiptPreviewWrapper" RUNONCLIENT;
+      TableInstanceMgt_GC@1117300002 : Codeunit 5053348;
+
+    PROCEDURE Open@1117300002();
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      WcfCommandQueue_LT@50008 : Record 5053539;
+      POSManagement_LC@50001 : Codeunit 5053250;
+      WcfManagement_LC@50003 : Codeunit 5053540;
+      Json_L@50002 : Text;
+      PictureExtensions_L@50006 : Text;
+      PictureIntervall_L@50005 : Integer;
+      Integer_L@50004 : Integer;
+      IsWebClient_L@50000 : Boolean;
+    BEGIN
+      // TC100128 +++
+      //IF NOT ISNULL(Display_GD) THEN Close;
+      IsWebClient_L := POSManagement_LC.IsWebClient();
+
+      IF IsWebClient_L THEN BEGIN
+        Close();
+      END ELSE BEGIN
+        IF NOT ISNULL(Display_GD) THEN
+          Close();
+      END;
+      // TC100128 ---
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      IF NOT CashRegisterSetup_LT."Connected to Pole Display" THEN EXIT;
+      IF CashRegisterSetup_LT."Pole Display Control" <> CashRegisterSetup_LT."Pole Display Control"::Desktop THEN EXIT;
+
+      // TC100128 +++
+      PictureIntervall_L := 5;
+      PictureExtensions_L := '.jpg;.jpeg;.gif;.png;.tif;.tiff;.bmp';
+
+      IF IsWebClient_L THEN BEGIN
+        Json_L := '{';
+        Json_L += '"settings": {';
+        Json_L += STRSUBSTNO('"font":%1', WcfManagement_LC.ToJsonString(CashRegisterSetup_LT."Display Font"));
+        Json_L += STRSUBSTNO(',"fontColor":%1', WcfManagement_LC.ToJsonString(CashRegisterSetup_LT."Display Font Color"));
+        Json_L += STRSUBSTNO(',"fontSize":%1', CashRegisterSetup_LT."Display Font Size");
+        Json_L += STRSUBSTNO(',"background":%1', WcfManagement_LC.ToJsonString(CashRegisterSetup_LT."Display Background"));
+        Integer_L := CashRegisterSetup_LT."Display Receipt Preview";
+        Json_L += STRSUBSTNO(',"receiptPosition":%1', Integer_L);
+        IF CashRegisterSetup_LT."Picture Path" <> '' THEN BEGIN
+          Json_L += STRSUBSTNO(',"picturePath":%1', WcfManagement_LC.ToJsonString(CashRegisterSetup_LT."Picture Path"));
+          Json_L += STRSUBSTNO(',"pictureIntervall":%1', PictureIntervall_L);
+          Json_L += STRSUBSTNO(',"pictureExtensions":%1', WcfManagement_LC.ToJsonString(PictureExtensions_L));
+        END ELSE BEGIN
+          IF CashRegisterSetup_LT."Video Path" <> '' THEN BEGIN
+            Json_L += STRSUBSTNO(',"videoPath":%1', WcfManagement_LC.ToJsonString(CashRegisterSetup_LT."Video Path"));
+          END;
+        END;
+        Json_L += '}}';
+        WcfCommandQueue_LT.AppendCommand(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS, WcfManagement_LC.GetUriDisplayMonitorOpen(), Json_L);
+      END ELSE BEGIN
+      // TC100128 ---
+        PreceiptPreview_GD := PreceiptPreview_GD.ReceiptPreviewWrapper;
+        PreceiptPreview_GD.Initialize();
+        PreceiptPreview_GD.SetStyle(CashRegisterSetup_LT."Display Font", CashRegisterSetup_LT."Display Font Color", CashRegisterSetup_LT."Display Font Size");
+
+        Display_GD := Display_GD.DisplayWrapper;
+
+        // TC100125 +++
+        Display_GD.Initialize();
+        //Display_GD.Initialize(1);
+        // TC100125 ---
+
+        Display_GD.SetBackground(CashRegisterSetup_LT."Display Background");
+        Display_GD.SetReceiptPreview(PreceiptPreview_GD, CashRegisterSetup_LT."Display Receipt Preview");
+
+        IF CashRegisterSetup_LT."Picture Path" <> '' THEN
+          // TC100128 +++
+          //Display_GD.PlaySlideShow(CashRegisterSetup_LT."Picture Path", 5, '.jpg;.jpeg;.gif;.png;.tif;.tiff;.bmp')
+          Display_GD.PlaySlideShow(CashRegisterSetup_LT."Picture Path", PictureIntervall_L, PictureExtensions_L)
+          // TC100128 ---
+        ELSE IF CashRegisterSetup_LT."Video Path" <> '' THEN
+          Display_GD.PlayVideo(CashRegisterSetup_LT."Video Path");
+
+        Display_GD.Show;
+      END; // TC100128
+    END;
+
+    PROCEDURE Update@1117300000();
+    VAR
+      Receipt_LT@1117300000 : Record 5053252;
+      ReceiptRoll_LT@1117300001 : Record 5053257;
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+    BEGIN
+      // TC100076
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+      IF NOT CashRegisterSetup_LT."Connected to Pole Display" THEN EXIT;
+
+      CASE CashRegisterSetup_LT."Pole Display Control" OF
+        CashRegisterSetup_LT."Pole Display Control"::Desktop:
+        BEGIN
+          UpdateDesktop(CashRegisterSetup_LT);
+        END;
+        ELSE
+          UpdateDevice(CashRegisterSetup_LT);
+      END;
+    END;
+
+    PROCEDURE UpdateDesktop@50000(CashRegisterSetup_PT@50000 : Record 5053250);
+    VAR
+      Receipt_LT@1117300000 : Record 5053252;
+      ReceiptRoll_LT@1117300001 : Record 5053257;
+      WcfCommandQueue_LT@50003 : Record 5053539;
+      POSManagement_LC@50002 : Codeunit 5053250;
+      WcfManagement_LC@50007 : Codeunit 5053540;
+      Json_L@50004 : Text;
+      Integer_L@50006 : Integer;
+      IsWebClient_L@50001 : Boolean;
+      IsFirstElement_L@50005 : Boolean;
+      DeviceControl_LT@50008 : Record 5053508;
+    BEGIN
+      // TC100076
+      // TC100128 +++
+      //IF ISNULL(PreceiptPreview_GD) THEN EXIT;
+      IsWebClient_L := POSManagement_LC.IsWebClient();
+
+      IF NOT IsWebClient_L THEN BEGIN
+        IF ISNULL(PreceiptPreview_GD) THEN EXIT;
+      END;
+      // TC100128 ---
+      TableInstanceMgt_GC.GetReceipt(Receipt_LT);
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_PT);
+
+      // TC100128 +++
+      //PreceiptPreview_GD.Clear;
+      //Display_GD.SetReceiptPreview(PreceiptPreview_GD, CashRegisterSetup_PT."Display Receipt Preview"::None);
+      IF NOT IsWebClient_L THEN BEGIN
+        PreceiptPreview_GD.Clear;
+        Display_GD.SetReceiptPreview(PreceiptPreview_GD, CashRegisterSetup_PT."Display Receipt Preview"::None);
+      END;
+      // TC100128 ---
+
+      // TC100256 +++
+      IF CashRegisterSetup_PT."Display Receipt Preview" IN [CashRegisterSetup_PT."Display Receipt Preview"::Top, CashRegisterSetup_PT."Display Receipt Preview"::Bottom] THEN BEGIN
+        TableInstanceMgt_GC.GetDeviceControl(DeviceControl_LT);
+        IF IsWebClient_L THEN BEGIN
+          Integer_L := CashRegisterSetup_PT."Display Receipt Preview";
+          Json_L := '{';
+          Json_L += '"settings":{';
+          Json_L += STRSUBSTNO('"receiptPosition":%1', Integer_L);
+          Json_L += STRSUBSTNO(',"text1":%1', WcfManagement_LC.ToJsonString(DeviceControl_LT."Monitor Text Line 1"));
+          Json_L += STRSUBSTNO(',"text2":%1', WcfManagement_LC.ToJsonString(DeviceControl_LT."Monitor Text Line 2"));
+          Json_L += '}}';
+          WcfCommandQueue_LT.AppendCommand(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS, WcfManagement_LC.GetUriDisplayMonitorUpdate(), Json_L);
+        END ELSE BEGIN
+          Display_GD.SetReceiptPreview(PreceiptPreview_GD, CashRegisterSetup_PT."Display Receipt Preview");
+          PreceiptPreview_GD.SetText(DeviceControl_LT."Monitor Text Line 1", DeviceControl_LT."Monitor Text Line 2");
+        END;
+        EXIT;
+      END;
+      // TC100256 ---
+
+      ReceiptRoll_LT.SETRANGE(Location, Receipt_LT.Location);
+      ReceiptRoll_LT.SETRANGE(POS, Receipt_LT.POS);
+      ReceiptRoll_LT.SETRANGE("POS Process No.", Receipt_LT."POS Process No.");
+      ReceiptRoll_LT.SETRANGE("Receipt No.", Receipt_LT."Receipt No.");
+      //ReceiptRoll_LT.SETRANGE(Reversal, FALSE); // TC100288
+      IF ReceiptRoll_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        // TC100128 +++
+        IF IsWebClient_L THEN BEGIN
+          Integer_L := CashRegisterSetup_PT."Display Receipt Preview";
+          Json_L := '{';
+          Json_L += '"settings":{';
+          Json_L += STRSUBSTNO('"receiptPosition":%1', Integer_L);
+          Json_L += ',"receiptLines":[';
+          IsFirstElement_L := TRUE;
+          REPEAT
+            IF IsFirstElement_L THEN BEGIN
+              IsFirstElement_L := FALSE;
+            END ELSE BEGIN
+              Json_L += ',';
+            END;
+
+            Json_L += '{';
+            Json_L += STRSUBSTNO('"description":%1', WcfManagement_LC.ToJsonString(ReceiptRoll_LT.Column2));
+            Json_L += STRSUBSTNO(',"amount":%1', WcfManagement_LC.ToJsonString(ReceiptRoll_LT.Column3));
+            Json_L += STRSUBSTNO(',"color":%1', WcfManagement_LC.ToJsonString( GetColorFromReceiptRoll(ReceiptRoll_LT)) );
+            Json_L += '}';
+          UNTIL ReceiptRoll_LT.NEXT() = 0;
+          Json_L += ']}}';
+        END ELSE BEGIN
+          Display_GD.SetReceiptPreview(PreceiptPreview_GD, CashRegisterSetup_PT."Display Receipt Preview");
+          REPEAT
+          PreceiptPreview_GD.AddRow(ReceiptRoll_LT.Column2, ReceiptRoll_LT.Column3, GetColorFromReceiptRoll(ReceiptRoll_LT));
+          UNTIL ReceiptRoll_LT.NEXT = 0;
+        END;
+        // TC100128 ---
+      END;
+
+      // TC100128 +++
+      //PreceiptPreview_GD.ScrollToEnd;
+      IF IsWebClient_L THEN BEGIN
+        WcfCommandQueue_LT.AppendCommand(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS, WcfManagement_LC.GetUriDisplayMonitorUpdate(), Json_L);
+      END ELSE BEGIN
+        PreceiptPreview_GD.ScrollToEnd;
+      END;
+      // TC100128 ---
+    END;
+
+    PROCEDURE UpdateDevice@50001(CashRegisterSetup_PT@50000 : Record 5053250);
+    VAR
+      DeviceControl_LT@50001 : Record 5053508;
+      ReceiptPrint_LC@50002 : Codeunit 5053254;
+      POSManagement_LC@50003 : Codeunit 5053250;
+    BEGIN
+      // TC100076
+
+      TableInstanceMgt_GC.GetDeviceControl(DeviceControl_LT);
+      // TC100128 +++
+      //ReceiptPrint_LC.WriteToDisplay(CashRegisterSetup_PT, DeviceControl_LT."Display Text");
+      IF POSManagement_LC.IsWebClient() THEN BEGIN
+        ReceiptPrint_LC.SendToDeviceWcf(ReceiptPrint_LC.GetDisplaySlip(CashRegisterSetup_PT, DeviceControl_LT."Display Text"), '', 2, FALSE);
+      END ELSE BEGIN
+        ReceiptPrint_LC.WriteToDisplay(CashRegisterSetup_PT, DeviceControl_LT."Display Text");
+      END;
+      // TC100128 ---
+    END;
+
+    PROCEDURE Close@1117300003();
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      WcfCommandQueue_LT@50002 : Record 5053539;
+      POSManagement_LC@50000 : Codeunit 5053250;
+      WcfManagement_LC@50003 : Codeunit 5053540;
+      IsWebClient_L@50001 : Boolean;
+    BEGIN
+      // TC100128 +++
+      //IF ISNULL(Display_GD) THEN EXIT;
+      IsWebClient_L := POSManagement_LC.IsWebClient();
+
+      IF NOT IsWebClient_L THEN BEGIN
+        IF ISNULL(Display_GD) THEN EXIT;
+      END;
+      // TC100128 ---
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      // TC100128 +++
+      IF IsWebClient_L THEN BEGIN
+        WcfCommandQueue_LT.AppendCommand(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS, WcfManagement_LC.GetUriDisplayMonitorClose(), '');
+      END ELSE BEGIN
+      // TC100128 ---
+        IF CashRegisterSetup_LT."Picture Path" <> '' THEN
+          Display_GD.StopSlideShow
+        ELSE IF CashRegisterSetup_LT."Video Path" <> '' THEN
+          Display_GD.StopVideo;
+
+        Display_GD.Close;
+      END;// TC100128
+    END;
+
+    LOCAL PROCEDURE GetColorFromReceiptRoll@1117300039(ReceiptRoll_PT@1117300000 : Record 5053257) : Text;
+    BEGIN
+
+      CASE ReceiptRoll_PT."Line Colour" OF
+        ReceiptRoll_PT."Line Colour"::black: EXIT('BLACK');
+        ReceiptRoll_PT."Line Colour"::blue: EXIT('DODGERBLUE');
+        ReceiptRoll_PT."Line Colour"::green: EXIT('LIMEGREEN');
+        ReceiptRoll_PT."Line Colour"::red: EXIT('CRIMSON');
+      END;
+
+      EXIT('BLACK');
+    END;
+
+    BEGIN
+    {
+
+      TC100076
+      TC100125
+      TC100128
+      TC100256
+      TC100288
+    }
+    END.
+  }
+}
+

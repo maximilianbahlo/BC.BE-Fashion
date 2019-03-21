@@ -1,0 +1,113 @@
+﻿OBJECT Page 5407576 Webshop Vendor Colours
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshop Lieferantenfarben;
+               ENU=Webshop Vendor Colours];
+    SourceTable=Table5079214;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       GetDescription;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079212 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079211 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Lieferantenfarben;
+                                 ENU=Vendor Colours] }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=Übersetzungen;
+                                 ENU=Translations];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Translations;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LookUpDescription;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Vendor Colour Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Vendor Colour Description" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Statistic Colour Code" }
+
+    { 5079203;2;Field     ;
+                CaptionML=[DEU=Webshopbeschreibung;
+                           ENU=Webshop Description];
+                SourceExpr=WebshopDescription_G;
+                Editable=false;
+                OnLookup=BEGIN
+                           LookUpDescription;
+                         END;
+                          }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      WebshopDescription_G@50000 : Text[50];
+
+    PROCEDURE GetDescription@50000();
+    VAR
+      WebshopTextMgt_LC@50000 : Codeunit 5407544;
+    BEGIN
+      CLEAR(WebshopTextMgt_LC);
+      WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(DATABASE :: "Vendor Colour","Vendor No.","Vendor Colour Code",'','',FIELDNO("Vendor Colour Description"));
+    END;
+
+    PROCEDURE LookUpDescription@50001();
+    VAR
+      WebshopTextMgt_LC@50000 : Codeunit 5407544;
+    BEGIN
+      CLEAR(WebshopTextMgt_LC);
+      WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE :: "Vendor Colour","Vendor No.","Vendor Colour Code",'','',FALSE,TRUE,FIELDNO("Vendor Colour Description"));
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

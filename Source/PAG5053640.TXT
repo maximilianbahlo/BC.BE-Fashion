@@ -1,0 +1,230 @@
+﻿OBJECT Page 5053640 POS Denomination
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=17:07:28;
+    Version List=BE.POS 10.00 SIL,WC,WCF;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eingabe Zählung;
+               ENU=Enter denomination;
+               ESP=contaje de entrada;
+               FRA=comptage d'entrée;
+               ITA=conteggio dell'ingresso;
+               DES=Eingabe Zählung;
+               DEA=Eingabe Zählung];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053254;
+    PageType=List;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+
+                 ChangeInventory_G := GetChangeInventory;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CalcTotalAmount;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 65607   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 65608   ;1   ;Action    ;
+                      Name=AcceptDenomination;
+                      CaptionML=[DEU=Zählung bestätigen;
+                                 ENU=Accept denomination;
+                                 ESP=confirmar el conteo;
+                                 FRA=confirmer comptage;
+                                 ITA=confermare il conteggio;
+                                 DES=Zählung bestätigen;
+                                 DEA=Zählung bestätigen];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CashRegisterSetup_LT@65601 : Record 5053250;
+                                 CountingLine_LT@65603 : Record 5053284;
+                                 Process_LT@65604 : Record 5053253;
+                                 FormFunction_LC@65600 : Codeunit 5053281;
+                                 TableInstanceMgt_LC@65602 : Codeunit 5053348;
+                               BEGIN
+
+                                 CurrPage.CLOSE;
+
+                                 TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+                                 TableInstanceMgt_LC.GetProcess(Process_LT);
+
+                                 IF FINDSET(TRUE, FALSE) THEN REPEAT
+                                   CountingLine_LT.SETRANGE(Location, Branch);
+                                   CountingLine_LT.SETRANGE(POS, POS);
+                                   CountingLine_LT.SETRANGE("POS Process No.", Process_LT."POS Process No.");
+                                   CountingLine_LT.SETRANGE(Value, Value);
+                                   IF CountingLine_LT.FINDLAST THEN BEGIN
+                                     CountingLine_LT."Number Of" := "Number Of";
+                                     CountingLine_LT.MODIFY;
+                                   END;
+                                 UNTIL NEXT = 0;
+
+                                 // TC100118 +++
+                                 //Process_LT."Change-Withdrawal" := ChangeInventory_G;
+                                 CASE CashRegisterSetup_LT."Register Change Withdrawal" OF
+                                   TRUE: Process_LT."Change-Withdrawal" := ChangeInventory_G;
+                                   FALSE: Process_LT."Cash to Bank" := ChangeInventory_G;
+                                 END;
+                                 // TC100118 ---
+                                 Process_LT.MODIFY;
+
+                                 FormFunction_LC.CheckOnCashCounting(CashRegisterSetup_LT, TRUE);
+                               END;
+                                }
+      { 65609   ;1   ;Action    ;
+                      Name=ResetDenomination;
+                      CaptionML=[DEU=Neue Zählung;
+                                 ENU=Reset denomination;
+                                 ESP=nuevo recuento;
+                                 FRA=nouveau décompte;
+                                 ITA=nuovo conteggio;
+                                 DES=Neue Zählung;
+                                 DEA=Neue Zählung];
+                      Promoted=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 MODIFYALL("Number Of", 0);
+                                 MODIFYALL(Amount, 0);
+                               END;
+                                }
+      { 65613   ;1   ;Action    ;
+                      Name=OpenDrawer;
+                      CaptionML=[DEU=Lade öffnen;
+                                 ENU=Open drawer;
+                                 ESP=carga abierta;
+                                 FRA=la charge ouverte;
+                                 ITA=carica aperto;
+                                 DES=Lade öffnen;
+                                 DEA=Lade öffnen];
+                      Promoted=Yes;
+                      Image=MachineCenterLoad;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReceiptPrint_LC@50000 : Codeunit 5053254;
+                               BEGIN
+                                 // TC100082 +++
+                                 //OpenDrawer;
+                                 ReceiptPrint_LC.OpenDrawer();
+                                 // TC100082 ---
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 65600;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 65606;1  ;Field     ;
+                Name=ChangeInventory_G;
+                CaptionML=[DEU=Wechselgeldbestand;
+                           ENU=Change Inventory;
+                           ESP=Cambiar inventario;
+                           FRA=Stock monnaie;
+                           ITA=Modificare magazzino;
+                           DES=Wechselgeldbestand;
+                           DEA=Wechselgeldbestand];
+                SourceExpr=ChangeInventory_G;
+                Visible=ShowInventory_G }
+
+    { 65601;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 65602;2  ;Field     ;
+                SourceExpr=Description;
+                Editable=false }
+
+    { 65603;2  ;Field     ;
+                SourceExpr=Value;
+                Editable=false }
+
+    { 65604;2  ;Field     ;
+                SourceExpr="Number Of";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 65605;2  ;Field     ;
+                SourceExpr=Amount;
+                Editable=false }
+
+    { 65610;1  ;Group     ;
+                GroupType=Group }
+
+    { 65611;2  ;Field     ;
+                Name=TotalAmount_G;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount;
+                           ESP=cantidad;
+                           FRA=montant;
+                           ITA=importo;
+                           DES=Betrag;
+                           DEA=Betrag];
+                SourceExpr=TotalAmount_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      ChangeInventory_G@65600 : Decimal;
+      TotalAmount_G@65601 : Decimal;
+      ShowInventory_G@65602 : Boolean;
+      AddIn_G@65603 : Integer;
+
+    LOCAL PROCEDURE CalcTotalAmount@65600();
+    VAR
+      Denomination_LT@65600 : Record 5053254;
+    BEGIN
+
+      TotalAmount_G := 0;
+
+      Denomination_LT.COPYFILTERS(Rec);
+      IF Denomination_LT.FINDSET THEN REPEAT
+        TotalAmount_G += Denomination_LT.Amount;
+      UNTIL Denomination_LT.NEXT = 0;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE ShowChangeInventory@65601(Value_P@65600 : Boolean);
+    BEGIN
+
+      ShowInventory_G := Value_P;
+    END;
+
+    LOCAL PROCEDURE GetChangeInventory@1117300001() : Decimal;
+    VAR
+      CashRegisterSetup_LT@65602 : Record 5053250;
+      TableInstanceMgt_LC@65600 : Codeunit 5053348;
+    BEGIN
+
+      TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+      EXIT(CashRegisterSetup_LT."Change Inventory");
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+      TC100082
+      TC100118
+    }
+    END.
+  }
+}
+

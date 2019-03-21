@@ -4,7 +4,7 @@
   {
     Date=16.11.18;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW113.00,OPP12.00,FN11.02,SRT;
   }
   PROPERTIES
   {
@@ -72,6 +72,37 @@
                                                               ENU=County Name] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
+                                                                Text001_L@1117300000 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
+                                                                Country_LT@1117300001 : Record 9;
+                                                              BEGIN
+                                                                // Fashion ...
+                                                                IF "ISO Code" <> '' THEN BEGIN
+                                                                  Country_LT.RESET;
+                                                                  Country_LT.SETFILTER(Code,'<>%1',Code);
+                                                                  Country_LT.SETRANGE("ISO Code","ISO Code");
+                                                                  IF Country_LT.FINDFIRST THEN
+                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Country_LT.Code);
+                                                                END;
+                                                                // ... Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=ISO Code;
+                                                              ENU=ISO Code];
+                                                   Description=FN }
+    { 5079201;;Reference Size      ;Boolean       ;OnValidate=VAR
+                                                                MatrixMgt_LC@5079200 : Codeunit 5079202;
+                                                              BEGIN
+                                                                //FN ROP 27.06.18...
+                                                                CLEAR(MatrixMgt_LC);
+                                                                MatrixMgt_LC.CheckCountryForSizeTranslation(Rec,TRUE);
+                                                                // ...FN ROP 27.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Referenz Größe;
+                                                              ENU=Reference Size];
+                                                   Description=FN ROP 29.06.18 }
     { 5157892;;Default Length Branch Code;Integer ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Vorgabe Länge Bankleitzahl;
                                                               ENU=Default Length Branch Code];
@@ -95,6 +126,7 @@
     {    ;EU Country/Region Code                   }
     {    ;Intrastat Code                           }
     {    ;Name                                     }
+    {    ;Reference Size                           }
   }
   FIELDGROUPS
   {
@@ -217,6 +249,10 @@
       OPP  01.02.13   OPplus Granule
                       - New Fields added
       -----------------------------------------------------
+
+      Fashion
+
+      beterna ROP 29.06.18  #1139, Field 5079201
     }
     END.
   }

@@ -1,0 +1,99 @@
+﻿OBJECT Page 5079312 Item Distribution List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,DISTR;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Artikelverteilung Übers.;
+               ENU=Item Distribution List];
+    SourceTable=Table5079311;
+    DataCaptionFields=Allocation Type,No.;
+    PageType=List;
+    CardPageID=Item Distribution;
+    ActionList=ACTIONS
+    {
+      { 5079201 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079200 ;1   ;Action    ;
+                      CaptionML=DEU=Verteilerposten;
+                      RunObject=Page 5079435;
+                      RunPageView=SORTING(Distribution No.,Item No.,Variant Code,Allocation Type);
+                      RunPageLink=Distribution No.=FIELD(No.),
+                                  Allocation Type=FIELD(Allocation Type);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Entries;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Allocation Type";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr=Description;
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                SourceExpr="Item No." }
+
+    { 25  ;2   ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Colour }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Distribute %" }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="Distribute from Location Code" }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr=Stored }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Distribution Option" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV DAN #786 23.12.16 Aufruf Verteilerposten
+    }
+    END.
+  }
+}
+

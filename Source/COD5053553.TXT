@@ -1,0 +1,2826 @@
+﻿OBJECT Codeunit 5053553 POS Fashion Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.08.18;
+    Time=16:18:07;
+    Version List=BE.POS 10.00 SIL,FN;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Setup_GT@50000 : Record 5053260;
+      InitReplication_GC@50002 : Codeunit 5053745;
+      EventSubscriptionMgt_GC@50003 : Codeunit 5053743;
+      POSCreateInventoryMatrix_GC@50004 : Codeunit 5053273;
+      Window_G@50001 : Dialog;
+      Text001_G@50005 : TextConst 'DEU=Tabelle ''%1'' (ID: %2) konnte nicht verarbeitet werden.\;ENU=Record ''%1'' (id: %2) could not be processed.\;DES=Tabelle ''%1'' (ID: %2) konnte nicht verarbeitet werden.\;DEA=Tabelle ''%1'' (ID: %2) konnte nicht verarbeitet werden.\';
+
+    PROCEDURE SetReceiptLineFieldsForItem@1117300000(VAR ReceiptLine_PT@1117300000 : Record 5053251;Item_PT@1117300001 : Record 27);
+    BEGIN
+      IF NOT Item_PT.ISEMPTY THEN BEGIN
+        ReceiptLine_PT.Division := Item_PT.Division;
+        ReceiptLine_PT."Main Waregroup" := Item_PT."Main Waregroup";
+        ReceiptLine_PT.Brand := Item_PT.Brand;
+        ReceiptLine_PT.Season := Item_PT.Season;
+        ReceiptLine_PT."Sales Zone" := Item_PT."Sales Zone";
+        ReceiptLine_PT."Season Type" := Item_PT."Season Type";
+        ReceiptLine_PT.FDim1 := Item_PT.FDim1;
+        ReceiptLine_PT.FDim2 := Item_PT.FDim2;
+        ReceiptLine_PT.FDim3 := Item_PT.FDim3;
+        ReceiptLine_PT.FDim4 := Item_PT.FDim4;
+        ReceiptLine_PT.FDim5 := Item_PT.FDim5;
+        ReceiptLine_PT.FDim6 := Item_PT.FDim6;
+        ReceiptLine_PT.FDim7 := Item_PT.FDim7;
+        ReceiptLine_PT.FDim8 := Item_PT.FDim8;
+        ReceiptLine_PT.FDim9 := Item_PT.FDim9;
+        ReceiptLine_PT.FDim10 := Item_PT.FDim10;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineFieldsForVariantCode@1117300005(VAR ReceiptLine_PT@1117300001 : Record 5053251;ItemVariant_PT@1117300000 : Record 5401);
+    BEGIN
+      IF NOT ItemVariant_PT.ISEMPTY THEN BEGIN
+        ReceiptLine_PT.Size := ItemVariant_PT.Size;
+        ReceiptLine_PT.Colour := ItemVariant_PT.Colour;
+      END;
+    END;
+
+    PROCEDURE SetWSCollectiveSaleFieldsForItemNo@5079200(VAR POSWSCollectiveSale_PT@5079201 : Record 5053323;Item_PT@5079202 : Record 27);
+    VAR
+      Brand_LT@5079200 : Record 5079226;
+    BEGIN
+      IF NOT Item_PT.ISEMPTY THEN BEGIN
+        IF Item_PT.Brand <> '' THEN BEGIN
+          Brand_LT.RESET();
+          IF Brand_LT.GET(Item_PT.Brand) THEN BEGIN
+            IF Brand_LT.Description <> '' THEN
+              POSWSCollectiveSale_PT.Brand := Brand_LT.Description
+            ELSE
+              POSWSCollectiveSale_PT.Brand := Brand_LT.Code;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetWSCollectiveSaleFieldsForVariantCode@5079202(VAR POSWSCollectiveSale_PT@5079200 : Record 5053323;ItemVariant_PT@5079202 : Record 5401);
+    BEGIN
+      IF NOT ItemVariant_PT.ISEMPTY THEN BEGIN
+        POSWSCollectiveSale_PT.Colour := ItemVariant_PT.Colour;
+        POSWSCollectiveSale_PT.Size := ItemVariant_PT.Size;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForItem@5079209(VAR ReceiptLineNew_PT@1117300000 : Record 5053501;Item_PT@1117300001 : Record 27);
+    BEGIN
+      IF NOT Item_PT.ISEMPTY THEN BEGIN
+        ReceiptLineNew_PT.Division := Item_PT.Division;
+        ReceiptLineNew_PT."Main Waregroup" := Item_PT."Main Waregroup";
+        ReceiptLineNew_PT.Brand := Item_PT.Brand;
+        ReceiptLineNew_PT.Season := Item_PT.Season;
+        ReceiptLineNew_PT."Sales Zone" := Item_PT."Sales Zone";
+        ReceiptLineNew_PT."Season Type" := Item_PT."Season Type";
+        ReceiptLineNew_PT.FDim1 := Item_PT.FDim1;
+        ReceiptLineNew_PT.FDim2 := Item_PT.FDim2;
+        ReceiptLineNew_PT.FDim3 := Item_PT.FDim3;
+        ReceiptLineNew_PT.FDim4 := Item_PT.FDim4;
+        ReceiptLineNew_PT.FDim5 := Item_PT.FDim5;
+        ReceiptLineNew_PT.FDim6 := Item_PT.FDim6;
+        ReceiptLineNew_PT.FDim7 := Item_PT.FDim7;
+        ReceiptLineNew_PT.FDim8 := Item_PT.FDim8;
+        ReceiptLineNew_PT.FDim9 := Item_PT.FDim9;
+        ReceiptLineNew_PT.FDim10 := Item_PT.FDim10;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForVariantCode@5079208(VAR ReceiptLineNew_PT@5079200 : Record 5053501;ItemVariant_PT@1117300000 : Record 5401);
+    BEGIN
+      IF NOT ItemVariant_PT.ISEMPTY THEN BEGIN
+        ReceiptLineNew_PT.Size := ItemVariant_PT.Size;
+        ReceiptLineNew_PT.Colour := ItemVariant_PT.Colour;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForEAN@5079216(VAR ReceiptLineNew_PT@5079203 : Record 5053501;EAN_P@5079200 : Code[50]) : Boolean;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+      Item_LT@5079202 : Record 27;
+    BEGIN
+      IF EAN_LT.GET(EAN_P) THEN BEGIN
+        IF Item_LT.GET(EAN_LT."Item No.") THEN BEGIN
+          ReceiptLineNew_PT."Identification No." := EAN_P;
+          ReceiptLineNew_PT."Item No." := EAN_LT."Item No.";
+          ReceiptLineNew_PT.VALIDATE("Variant Code",EAN_LT."Variant Code");
+          ReceiptLineNew_PT.VALIDATE("Item Category",Item_LT."Item Category Code");
+          ReceiptLineNew_PT.EAN := EAN_LT.Code;
+          ReceiptLineNew_PT."Sales Unit of Measure Code" := EAN_LT."Unit of Measure Code"; // TC100284
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForBrand@5079222(VAR ReceiptLineNew_PT@5079201 : Record 5053501;Item_PT@5079200 : Record 27);
+    VAR
+      Brand_LT@5079202 : Record 5079226;
+    BEGIN
+      IF (Item_PT.Brand <> '') THEN BEGIN
+        IF Brand_LT.GET(Item_PT.Brand) THEN
+          ReceiptLineNew_PT."Description 2" :=  Brand_LT.Description;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForIdentNo@50002(VAR ReceiptLineNew_PT@5079203 : Record 5053501;IdentNo_P@5079200 : Code[50]) : Boolean;
+    VAR
+      IdentCard_LT@5079201 : Record 5079201;
+      Item_LT@5079202 : Record 27;
+    BEGIN
+      // TC100093 +++
+      IF STRLEN(IdentNo_P) <= MAXSTRLEN(IdentCard_LT."No.") THEN
+        IF IdentCard_LT.GET(IdentNo_P) THEN BEGIN
+          IF Item_LT.GET(IdentCard_LT."Item No.") THEN BEGIN
+            ReceiptLineNew_PT."Identification No." := IdentNo_P;
+            ReceiptLineNew_PT."Item No." := IdentCard_LT."Item No.";
+            ReceiptLineNew_PT.VALIDATE("Variant Code",IdentCard_LT."Variant Code");
+            ReceiptLineNew_PT.VALIDATE("Item Category",Item_LT."Item Category Code");
+            ReceiptLineNew_PT."Ident No." := IdentCard_LT."No.";
+            EXIT(TRUE);
+          END;
+        END;
+      // TC100093 ---
+    END;
+
+    PROCEDURE ScanEAN@5079247(CampaignNo_P@5079200 : Code[50];Price_P@5079201 : Boolean);
+    VAR
+      EAN_LT@5079204 : Record 5079220;
+      EAN2_LT@5079203 : Record 5079220;
+      PricesAssignedPOSCampaign_LT@5079202 : Record 5053393;
+      ItemAssignedPOSCampaign_LT@5079205 : Record 5053399;
+      Text001_L@5079206 : TextConst 'DEU=EAN konnte nicht gefunden werden!;ENU=This EAN don''t exist!;ESP=EAN no se pudo encontrar!;FRA=EAN n''a pu être trouvée!;ITA=EAN non è stato trovato!;DES=EAN konnte nicht gefunden werden!;DEA=EAN konnte nicht gefunden werden!';
+      POSCampaignRequest_LT@5079207 : Record 5053384;
+      EANCode_L@5079209 : Code[50];
+      FilterColor_L@5079208 : Boolean;
+    BEGIN
+      IF POSCampaignRequest_LT.GET(1) THEN BEGIN
+        EANCode_L := POSCampaignRequest_LT.EAN;
+        FilterColor_L := POSCampaignRequest_LT.ColorFilter;
+      END;
+
+      IF NOT EAN_LT.GET(EANCode_L) THEN
+        ERROR(Text001_L);
+
+      IF NOT Price_P THEN BEGIN
+        IF FilterColor_L THEN BEGIN
+          EAN2_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+          EAN2_LT.SETRANGE("Vendor Colour",EAN_LT."Vendor Colour");
+          IF EAN2_LT.FINDSET THEN BEGIN
+            REPEAT
+              ItemAssignedPOSCampaign_LT.INIT;
+              ItemAssignedPOSCampaign_LT."Item No." := EAN2_LT."Item No.";
+              ItemAssignedPOSCampaign_LT.Campaign := CampaignNo_P;
+              ItemAssignedPOSCampaign_LT."Variant Code" := EAN2_LT."Variant Code";
+              IF NOT ItemAssignedPOSCampaign_LT.INSERT THEN
+                ItemAssignedPOSCampaign_LT.MODIFY;
+            UNTIL EAN2_LT.NEXT = 0;
+          END;
+        END ELSE BEGIN
+          ItemAssignedPOSCampaign_LT.INIT;
+          ItemAssignedPOSCampaign_LT."Item No." := EAN_LT."Item No.";
+          ItemAssignedPOSCampaign_LT.Campaign := CampaignNo_P;
+          IF NOT ItemAssignedPOSCampaign_LT.INSERT THEN
+            ItemAssignedPOSCampaign_LT.MODIFY;
+        END;
+      END ELSE BEGIN
+        IF FilterColor_L THEN BEGIN
+          EAN2_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+          EAN2_LT.SETRANGE("Vendor Colour",EAN_LT."Vendor Colour");
+          IF EAN2_LT.FINDSET THEN BEGIN
+            REPEAT
+              PricesAssignedPOSCampaign_LT.INIT;
+              PricesAssignedPOSCampaign_LT."Item No." := EAN_LT."Item No.";
+              PricesAssignedPOSCampaign_LT."Variant Code" := EAN2_LT."Variant Code";
+              PricesAssignedPOSCampaign_LT."POS Campaign" := CampaignNo_P;
+              PricesAssignedPOSCampaign_LT."Unit Price" := POSCampaignRequest_LT."Unit Price";
+              IF NOT PricesAssignedPOSCampaign_LT.INSERT THEN
+                PricesAssignedPOSCampaign_LT.MODIFY;
+            UNTIL EAN2_LT.NEXT = 0;
+          END;
+        END ELSE BEGIN
+          PricesAssignedPOSCampaign_LT."Item No." := EAN_LT."Item No.";
+          PricesAssignedPOSCampaign_LT."POS Campaign" := CampaignNo_P;
+          PricesAssignedPOSCampaign_LT."Unit Price" := POSCampaignRequest_LT."Unit Price";
+          IF NOT PricesAssignedPOSCampaign_LT.INSERT THEN
+            PricesAssignedPOSCampaign_LT.MODIFY;
+          END;
+      END;
+    END;
+
+    PROCEDURE GetAssignedColour@5079212(ReceiptLine_PT@5079201 : Record 5053251) : Text;
+    VAR
+      ColoursAssigned_LT@5079200 : Record 5079216;
+    BEGIN
+      IF ColoursAssigned_LT.GET(ReceiptLine_PT."Item No.",ReceiptLine_PT.Colour) THEN
+        EXIT(ColoursAssigned_LT."Colour Description")
+      ELSE
+        EXIT(ReceiptLine_PT.Colour);
+    END;
+
+    PROCEDURE GetHouseColour@5079232(ReceiptLine_PT@5079200 : Record 5053251) : Text;
+    VAR
+      ColoursAssigned_LT@5079201 : Record 5079216;
+    BEGIN
+      IF ColoursAssigned_LT.GET(ReceiptLine_PT."Item No.",ReceiptLine_PT.Colour) THEN
+        // BE-POS +++
+        //EXIT(ColoursAssigned_LT."House Colour");
+        EXIT(ColoursAssigned_LT."Colour Code");
+        // BE-POS ---
+    END;
+
+    PROCEDURE GetEAN@5079214(Code_P@5079200 : Code[50]) : Code[50];
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      IF STRLEN(Code_P) <= MAXSTRLEN(EAN_LT.Code) THEN BEGIN
+        IF EAN_LT.GET(Code_P) THEN
+          EXIT(EAN_LT.Code);
+      END;
+    END;
+
+    PROCEDURE SearchEAN@5079235(ItemNo_P@5079201 : Code[50];VariantCode_P@5079202 : Code[50];VAR EANCode_P@5079203 : Code[50]) : Boolean;
+    VAR
+      EAN_LT@5079200 : Record 5079220;
+    BEGIN
+      EAN_LT.SETRANGE("Item No.",ItemNo_P);
+      EAN_LT.SETRANGE("Variant Code",VariantCode_P);
+      IF EAN_LT.FINDFIRST() THEN BEGIN
+        EANCode_P := EAN_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CheckEAN@5079256(Code_P@5079200 : Code[50]) : Boolean;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      EXIT(EAN_LT.GET(Code_P));
+    END;
+
+    PROCEDURE Get_EAN_ItemNo@5079293(Code_P@5079200 : Code[50]) : Code[50];
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      IF EAN_LT.GET(Code_P) THEN
+        EXIT(EAN_LT."Item No.");
+    END;
+
+    PROCEDURE Get_EAN_VariantCode@5079294(Code_P@5079200 : Code[50]) : Code[50];
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      IF EAN_LT.GET(Code_P) THEN
+        EXIT(EAN_LT."Variant Code");
+    END;
+
+    PROCEDURE Get_SalesPrice_SuggestedRetailPrice@5079224(VAR SalesPrice_PT@5079200 : Record 7002) : Decimal;
+    BEGIN
+      EXIT(SalesPrice_PT."Suggested Retail Price");
+    END;
+
+    PROCEDURE Get_Item_Brand@5079229(Item_PT@5079200 : Record 27) : Text;
+    BEGIN
+      EXIT(Item_PT.Brand);
+    END;
+
+    PROCEDURE Get_Brand_Description@5079230(Item_PT@5079201 : Record 27) : Text;
+    VAR
+      Brand_LT@5079200 : Record 5079226;
+    BEGIN
+      IF Brand_LT.GET(Item_PT.Brand) THEN
+        EXIT(Brand_LT.Description);
+    END;
+
+    PROCEDURE Get_BOMComponent_ParentVariantCode@5079253(VAR BOMComponent_PT@5079200 : Record 90) : Code[50];
+    BEGIN
+
+      EXIT(BOMComponent_PT."Parent Variant Code");
+    END;
+
+    PROCEDURE Get_SalesPriceIdentNo@50003(POSReceiptLine_PT@50007 : Record 5053501;Item_PT@50000 : Record 27;VAR Decimal_P@50001 : Decimal;VAR AllowInvoiceDisc_P@50002 : Boolean;VAR AllowLineDisc_P@50003 : Boolean;VAR SalesItemUnitOfMeasure_P@50004 : Code[20];VAR ListPrice_P@50005 : Decimal);
+    VAR
+      IdentCard_LT@50006 : Record 5079201;
+    BEGIN
+      // TC100093 +++
+      IF (Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::"Group Ident") OR
+          (Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::"Single Ident") THEN BEGIN
+        IF IdentCard_LT.GET(POSReceiptLine_PT."Ident No.") THEN BEGIN
+          Decimal_P := IdentCard_LT."Gross Sales Price (LCY)";
+          ListPrice_P := IdentCard_LT."Label Price (LCY)";
+          AllowInvoiceDisc_P := IdentCard_LT."Gross Sales Price (LCY)" >= IdentCard_LT."Label Price (LCY)";
+          AllowLineDisc_P := IdentCard_LT."Gross Sales Price (LCY)" >= IdentCard_LT."Label Price (LCY)";
+          SalesItemUnitOfMeasure_P := Item_PT."Base Unit of Measure";
+        END;
+      END;
+      // TC100093 ---
+    END;
+
+    PROCEDURE GetIdentNo@50001(Code_P@5079200 : Code[50]) : Code[50];
+    VAR
+      IdentCard_LT@5079201 : Record 5079201;
+    BEGIN
+      // TC100093 +++
+      IF STRLEN(Code_P) <= MAXSTRLEN(IdentCard_LT."No.") THEN BEGIN
+        IF IdentCard_LT.GET(Code_P) THEN
+          EXIT(IdentCard_LT."No.");
+      END;
+      // TC100093 ---
+    END;
+
+    PROCEDURE SetRange_BOMComponent_ParentVariantCode@5079254(VAR BOMComponent_PT@5079200 : Record 90;Filter_P@5079201 : Code[50]);
+    BEGIN
+
+      BOMComponent_PT.SETRANGE("Parent Variant Code", Filter_P);
+    END;
+
+    PROCEDURE SetRange_Location_MainWarehouse@5079259(VAR Location_PT@5079200 : Record 14;Value_P@5079201 : Boolean);
+    BEGIN
+
+      Location_PT.SETRANGE("Main Warehouse", Value_P);
+    END;
+
+    PROCEDURE SetRange_Location_Shop@5079260(VAR Location_PT@5079201 : Record 14;Value_P@5079200 : Boolean);
+    BEGIN
+
+      Location_PT.SETRANGE(Shop, Value_P);
+    END;
+
+    PROCEDURE SetRange_Item_Season@1117300001(VAR Item_PT@5079201 : Record 27;Filter_P@1117300000 : Code[50]);
+    BEGIN
+      Item_PT.SETRANGE(Season, Filter_P);
+    END;
+
+    PROCEDURE SetRange_Item_Division@1117300002(VAR Item_PT@5079201 : Record 27;Filter_P@1117300000 : Code[50]);
+    BEGIN
+      Item_PT.SETRANGE(Division, Filter_P);
+    END;
+
+    PROCEDURE SetRange_Item_MainWaregroup@1117300003(VAR Item_PT@5079201 : Record 27;Filter_P@1117300000 : Code[50]);
+    BEGIN
+      Item_PT.SETRANGE("Main Waregroup", Filter_P);
+    END;
+
+    PROCEDURE SetRange_SalesHeader_ReserveStatus@1117300012(VAR SalesHeader_PT@1117300001 : Record 36;Filter_P@1117300000 : Integer);
+    BEGIN
+      // Feld <"Reserve Status"> muss angelegt werden in Tabelle <Sales Haeder>
+
+      // SalesHeader_PT.SETRANGE("Reserve Status",Filter_P);    // TC100019
+    END;
+
+    PROCEDURE Get_ItemVariant_SequenceSize@5079263(VAR ItemVariant_PT@5079200 : Record 5401) : Integer;
+    BEGIN
+
+      EXIT(ItemVariant_PT."Sequence Size");
+    END;
+
+    PROCEDURE Get_ItemVariant_Size@50051(ItemVariant_PT@50000 : Record 5401) : Code[50];
+    BEGIN
+      // TC100157
+
+      EXIT(ItemVariant_PT.Size);
+    END;
+
+    PROCEDURE Get_ItemVariant_SizeRun@50022(ItemVariant_PT@50000 : Record 5401) : Code[50];
+    BEGIN
+      // TC100157
+
+      EXIT(ItemVariant_PT."Size Run");
+    END;
+
+    PROCEDURE Get_ItemVariant_Colour@50070(ItemVariant_PT@50000 : Record 5401) : Code[50];
+    BEGIN
+      // TC100157
+
+      EXIT(ItemVariant_PT.Colour);
+    END;
+
+    PROCEDURE Get_ItemVariant_ColourDescription@50011(ItemVariant_PT@50000 : Record 5401) : Text;
+    BEGIN
+      // TC100157
+
+      ItemVariant_PT.CALCFIELDS("Colour Description");
+      EXIT(ItemVariant_PT."Colour Description");
+    END;
+
+    PROCEDURE Set_ItemJournaLine_VATBusPostingGroupPrice@5079267(VAR ItemJournalLine_PT@5079201 : Record 83;VATBusinessPostingGroup_P@5079200 : Code[50]);
+    BEGIN
+      ItemJournalLine_PT.VALIDATE("VAT Bus. Posting Gr. (Price)",VATBusinessPostingGroup_P);
+    END;
+
+    PROCEDURE Set_ItemJournalLine_GrossSalesPriceLCY@5079269(VAR ItemJournalLine_PT@5079201 : Record 83;PLU_P@5079200 : Decimal);
+    BEGIN
+      ItemJournalLine_PT.VALIDATE("Gross Sales Price (LCY)",PLU_P);
+    END;
+
+    PROCEDURE Set_ItemJournalLine_RealisedGrossSalesPriceL@5079271(VAR ItemJournalLine_PT@5079201 : Record 83;PayPrice_P@5079200 : Decimal);
+    BEGIN
+      ItemJournalLine_PT.VALIDATE("Realized Gross Sales Price (L.",PayPrice_P);
+    END;
+
+    PROCEDURE Set_ItemJournalLine_GrossStaffDiscGrLCY@5079272(VAR ItemJournalLine_PT@5079201 : Record 83;EmployeeDiscountAmount_P@5079200 : Decimal);
+    BEGIN
+      ItemJournalLine_PT."Gross Staff Disc. Gr. (LCY)" := EmployeeDiscountAmount_P;
+    END;
+
+    PROCEDURE Set_ItemJournalLine_ReceiptFields_FromXml@5079276(VAR ItemJournalLine_PT@5079200 : Record 83;CashRegisterNo_P@5079201 : Text;SaleTime_P@5079202 : Text;ProcessNo_P@5079203 : Text;ReceiptNo_P@5079204 : Text;ReceiptLineNo_P@5079205 : Integer;CampaignNo_P@5079206 : Text);
+    BEGIN
+      ItemJournalLine_PT."Cash Register No." := CashRegisterNo_P;
+      IF EVALUATE(ItemJournalLine_PT."Sale Time",SaleTime_P) THEN;
+      IF EVALUATE(ItemJournalLine_PT."POS Process No.",ProcessNo_P) THEN;
+      IF EVALUATE(ItemJournalLine_PT."Receipt No.",ReceiptNo_P) THEN;
+      ItemJournalLine_PT."Receipt Line No." := ReceiptLineNo_P;
+      ItemJournalLine_PT."Campaign No." := CampaignNo_P;
+    END;
+
+    PROCEDURE SetItemJournalLine_IdentNo_FromXml@50006(VAR ItemJournalLine_PT@50000 : Record 83;IdentNo_P@50001 : Code[20]);
+    VAR
+      IdentCard_LT@50002 : Record 5079201;
+      Item_LT@50003 : Record 27;
+      IdentNoMgmt_LC@50004 : Codeunit 5079473;
+    BEGIN
+      // TC100093 +++
+      IF (IdentNo_P <> '') AND IdentCard_LT.GET(IdentNo_P) THEN
+        IdentNoMgmt_LC.InsertReservationEntry(ItemJournalLine_PT,IdentCard_LT,ItemJournalLine_PT.Quantity);
+      // TC100093 ---
+    END;
+
+    PROCEDURE Set_ResJournalLine_TotalPriceGross@5079279(VAR ResJournalLine_PT@5079200 : Record 207;Amount_P@5079201 : Decimal);
+    BEGIN
+      ResJournalLine_PT.VALIDATE("Total Price Gross", Amount_P);
+    END;
+
+    PROCEDURE Set_ResJournalLine_TotalPrice@5079280(VAR ResJournalLine_PT@5079200 : Record 207;Currency_PT@5079201 : Record 4;CurrencyExchangeRate_PT@5079202 : Record 330);
+    BEGIN
+      ResJournalLine_PT."Total Price" := ROUND(CurrencyExchangeRate_PT.ExchangeAmtFCYToLCY(WORKDATE,
+                                         Currency_PT.Code,ResJournalLine_PT."Total Price Gross",
+                                         CurrencyExchangeRate_PT.ExchangeRate(WORKDATE,Currency_PT.Code)),
+                                         Currency_PT."Unit-Amount Rounding Precision");
+      ResJournalLine_PT.VALIDATE("Total Price Gross");
+    END;
+
+    PROCEDURE Set_ResJournalLine_UnitPriceGross_Absolute@5079281(VAR ResJournalLine_PT@5079200 : Record 207);
+    BEGIN
+      ResJournalLine_PT."Unit Price Gross" := ABS(ResJournalLine_PT."Unit Price Gross");
+    END;
+
+    PROCEDURE Set_ResJournaLine_VATBusPostingGroupPrice@5079285(VAR ResJournalLine_PT@5079200 : Record 207;VATBusinessPostingGroup_P@5079201 : Code[50]);
+    BEGIN
+      ResJournalLine_PT.VALIDATE("VAT Bus. Posting Gr. (Price)",VATBusinessPostingGroup_P);
+    END;
+
+    PROCEDURE Set_ResJournaLine_SalespersonPurchaserCode@5079289(VAR ResJournalLine_PT@5079200 : Record 207;SalespersonPurchaserCode_P@5079201 : Code[50]);
+    BEGIN
+      ResJournalLine_PT.VALIDATE("Salespers./Purch. Code",SalespersonPurchaserCode_P);
+    END;
+
+    PROCEDURE Set_SalesPrice_OriginSalesPrice@1117300004(VAR SalesPrice_PTT@1117300000 : TEMPORARY Record 7002;PricesAssignedPOSCampaign_PT@1117300001 : Record 5053393);
+    BEGIN
+      SalesPrice_PTT."Origin Price incl. VAT" := PricesAssignedPOSCampaign_PT."Origin Price incl. VAT";
+      SalesPrice_PTT."Suggested Retail Price" := PricesAssignedPOSCampaign_PT."Origin Price incl. VAT";
+    END;
+
+    PROCEDURE Set_SalesInvoiceLineQuantity@1117300006(VAR SalesInvoiceLine_PT@1117300000 : Record 113) : Boolean;
+    BEGIN
+      // @Set_SalesInvoiceLineQuantity()     TC100015
+
+      // !!! Feld <"Posted Return Quantity"> muss angelegt werden in Tabelle <Sales Invoice Line>
+      EXIT(TRUE);      // Wenn Feld angelegt auskommentieren / entfernen
+
+      // IF (SalesInvoiceLine_PT.Quantity - SalesInvoiceLine_PT."Posted Return Quantity") > 0 THEN
+      //   EXIT(TRUE)
+      // ELSE
+      //   EXIT(FALSE);
+    END;
+
+    PROCEDURE Get_SalesInvoiceLineQuantity@1117300007(VAR SalesInvoiceLine_PT@1117300000 : Record 113) : Integer;
+    BEGIN
+      // @Get_SalesInvoiceLineQuantity()     TC100015
+
+      // !!! Feld <"Posted Return Quantity"> muss angelegt werden in Tabelle <Sales Invoice Line>
+      // EXIT(SalesInvoiceLine_PT."Posted Return Quantity");
+
+      EXIT(0);      // Wenn Feld angelegt auskommentieren/ entfernen
+    END;
+
+    PROCEDURE Set_SalesInvoiceLineRetoureQuantity@1117300008(ReturnReceiptArchive_PT@1117300000 : Record 5053277) : Boolean;
+    VAR
+      SalesInvoiceLine_LT@1117300002 : Record 113;
+      InvoiceNo_L@1117300001 : Code[20];
+    BEGIN
+      // @Set_SalesInvoiceLineRetoureQuantity()       TC100015
+
+      // !!! Feld <"Posted Return Quantity"> muss angelegt werden in Tabelle <Sales Invoice Line>
+      EXIT(TRUE);      // Wenn Feld angelegt auskommentieren / entfernen
+
+      CLEAR(InvoiceNo_L);
+      InvoiceNo_L := DELCHR(ReturnReceiptArchive_PT."Retoure Location" + ReturnReceiptArchive_PT."Retoure POS",'<>',' ');
+      SalesInvoiceLine_LT.RESET();
+      SalesInvoiceLine_LT.SETRANGE("Document No.",InvoiceNo_L);
+      SalesInvoiceLine_LT.SETRANGE("Line No.",ReturnReceiptArchive_PT."Retoure Line No.");
+      IF SalesInvoiceLine_LT.FINDFIRST() THEN BEGIN
+      //  SalesInvoiceLine_LT."Posted Return Quantity" := ABS(SalesInvoiceLine_LT."Posted Return Quantity" + ABS(ReturnReceiptArchive_PT.Quantity));
+        SalesInvoiceLine_LT.MODIFY();
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE Get_ReceiptDataRetoureFromSalesInvoiceLine@1117300009(VAR POSWSReceiptRetoure_PT@1117300000 : Record 5053321;SalesInvoiceLine_PT@1117300001 : Record 113);
+    BEGIN
+      // @Get_ReceiptDataRetoureFromSalesInvoiceLine()  TC100015
+
+      POSWSReceiptRetoure_PT.Colour := SalesInvoiceLine_PT.Colour;
+      POSWSReceiptRetoure_PT.Size := SalesInvoiceLine_PT.Size;
+    END;
+
+    PROCEDURE Get_ReceiptDataSelectionFromOnlineOrder@1117300010(VAR POSWSSelectionSale_PT@1117300000 : Record 5053322;SalesLine_PT@1117300001 : Record 37;SalesHeader_PT@1117300002 : Record 36);
+    BEGIN
+      // @Get_ReceiptDataSelectionFromOnlineOrder()  TC100019
+
+      POSWSSelectionSale_PT.Colour := SalesLine_PT.Colour;
+      POSWSSelectionSale_PT.Size := SalesLine_PT.Size;
+      POSWSSelectionSale_PT.EAN := SalesLine_PT."EAN-Code";
+      POSWSSelectionSale_PT."Selection Location" := SalesHeader_PT."Transfer Cust. Location Code";
+    END;
+
+    PROCEDURE Set_SaleQuantity_SalesLine@1117300011(ReturnReceiptArchive_PT@1117300001 : Record 5053277) : Boolean;
+    VAR
+      SalesLine_LT@1117300000 : Record 37;
+    BEGIN
+      // @Set_SaleQuantity_SalesLine()  TC100019
+
+      EXIT(TRUE);      // Wenn Felder angelegt auskommentieren / entfernen
+
+      // Feld <"POS Location"> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <POS> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"POS Process No."> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"Receipt No."> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"Receipt Line No."> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"POS Sale Quantity (Base)"> muss angelegt werden in Tabelle <Sales Line>
+
+      SalesLine_LT.RESET();
+      SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+      SalesLine_LT.SETRANGE("Document No.",ReturnReceiptArchive_PT."Order No.");
+      SalesLine_LT.SETRANGE("Line No.",ReturnReceiptArchive_PT."Order Line");
+      IF SalesLine_LT.FINDFIRST() THEN BEGIN
+      //  SalesLine_LT."POS Location" := ReturnReceiptArchive_PT.Location;
+      //  SalesLine_LT.POS := ReturnReceiptArchive_PT.POS;
+      //  SalesLine_LT."POS Process No." := ReturnReceiptArchive_PT."POS Process No.";
+      //  SalesLine_LT."Receipt No." := ReturnReceiptArchive_PT."Receipt No.";
+      //  SalesLine_LT."Receipt Line No." := ReturnReceiptArchive_PT."Line No.";
+      //  SalesLine_LT."POS Sale Quantity (Base)" := ABS(ReturnReceiptArchive_PT.Quantity);
+      //  SalesLine_LT.MODIFY();
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE Set_ReserveStatus_SalesHeader@1117300014(ReturnReceiptArchive_PT@1117300000 : Record 5053277) : Boolean;
+    VAR
+      SalesHeader_LT@1117300001 : Record 36;
+    BEGIN
+      // @Set_ReserveStatus_SalesHeader()  TC100019
+
+      // Feld <"Reserve Status"> muss angelegt werden in Tabelle <Sales Haeder>
+      EXIT(TRUE);      // Wenn Feld angelegt auskommentieren / entfernen
+
+      SalesHeader_LT.RESET();
+      SalesHeader_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type"::Order);
+      SalesHeader_LT.SETRANGE("No.",ReturnReceiptArchive_PT."Order No.");
+      IF SalesHeader_LT.FINDFIRST() THEN BEGIN
+      //  SalesHeader_LT."Reserve Status" := SalesHeader_LT."Reserve Status"::"POS finished";
+      //  SalesHeader_LT.MODIFY();
+        // Evtl. Webshopfunktionen für Synchronisation hier aufrufen (s.BR)
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE RegisterWSOnlineOrder@1117300013(VAR SalesHeader_PT@1117300000 : Record 36);
+    BEGIN
+      // @RegisterWSOnlineOrder()  TC100019
+
+      // Feld <"Reserve Status"> muss angelegt werden in Tabelle <Sales Haeder>
+
+      // SalesHeader_PT.VALIDATE("Reserve Status",SalesHeader_PT."Reserve Status"::"POS processed");
+    END;
+
+    PROCEDURE SetVariantFilter@50000(VAR Variant_PT@50000 : Record 5401;Color_P@50001 : Code[10];SizeRun_P@50002 : Code[10];Size_P@50003 : Code[10]);
+    BEGIN
+      // TC100070
+
+      IF Color_P <> '' THEN
+        Variant_PT.SETRANGE(Colour, Color_P);
+
+      IF SizeRun_P <> '' THEN
+        Variant_PT.SETRANGE("Size Run", SizeRun_P);
+
+      IF Size_P <> '' THEN
+        Variant_PT.SETRANGE(Size, Size_P);
+    END;
+
+    PROCEDURE IdentCardLookup@50004(POSReceiptLineNew_PT@50000 : Record 5053501;VAR IdentItem@50005 : Boolean) : Code[20];
+    VAR
+      POSSetup_LT@50001 : Record 5053260;
+      IdentCard_LT@50002 : Record 5079201;
+      Item_LT@50003 : Record 27;
+      ItemVariant_LT@50004 : Record 5401;
+      TempLookupData_LTT@50006 : TEMPORARY Record 5053353;
+    BEGIN
+      // TC100093 +++
+      POSSetup_LT.GET;
+      IF POSSetup_LT."POS Module" <> POSSetup_LT."POS Module"::Fashion THEN
+        EXIT('');
+      IF NOT Item_LT.GET(POSReceiptLineNew_PT."Item No.") OR (POSReceiptLineNew_PT."Item No." = '') OR
+                                                             (POSReceiptLineNew_PT."Variant Code" = '') THEN
+        EXIT('');
+      IF (Item_LT."Ident Numbers Type" <> Item_LT."Ident Numbers Type"::"Group Ident") AND (Item_LT."Ident Numbers Type" <> Item_LT."Ident Numbers Type"::"Single Ident") THEN
+        EXIT('');
+      IdentItem := TRUE;
+      IF NOT ItemVariant_LT.GET(POSReceiptLineNew_PT."Item No.",POSReceiptLineNew_PT."Variant Code") THEN
+        EXIT('');
+      IdentCard_LT.SETCURRENTKEY("Item No.",Colour,"Size Run",Size);
+      IdentCard_LT.SETRANGE("Item No.",POSReceiptLineNew_PT."Item No.");
+      IdentCard_LT.SETRANGE(Colour,ItemVariant_LT.Colour);
+      IdentCard_LT.SETRANGE("Size Run",ItemVariant_LT."Size Run");
+      IdentCard_LT.SETRANGE(Size,ItemVariant_LT.Size);
+      COMMIT;
+      // TC100212 +++
+      //IF PAGE.RUNMODAL(5053634, IdentCard_LT) = ACTION::LookupOK THEN BEGIN
+      //  EXIT(IdentCard_LT."No.");
+      IF IdentCard_LT.FINDSET() THEN BEGIN
+        REPEAT
+          TempLookupData_LTT.INIT();
+          TempLookupData_LTT."Code 1" := IdentCard_LT."No.";
+          TempLookupData_LTT."Code 2" := IdentCard_LT."Item No.";
+          TempLookupData_LTT."Text 1" := IdentCard_LT.Description;
+          TempLookupData_LTT."Code 3" := IdentCard_LT."Size Run";
+          TempLookupData_LTT."Code 4" := IdentCard_LT.Size;
+          TempLookupData_LTT."Code 5" := IdentCard_LT.Colour;
+          TempLookupData_LTT."Decimal 1" := IdentCard_LT."Gross Sales Price (LCY)";
+          TempLookupData_LTT."Decimal 2" := IdentCard_LT."Label Price (LCY)";
+          TempLookupData_LTT.INSERT(TRUE);
+        UNTIL IdentCard_LT.NEXT() = 0;
+      END;
+      IF PAGE.RUNMODAL(5053634, TempLookupData_LTT) = ACTION::LookupOK THEN BEGIN
+        EXIT(TempLookupData_LTT."Code 1");
+      // TC100212 ---
+      END;
+      // TC100093 ---
+    END;
+
+    PROCEDURE ItemVariantLookup@1117300036(VAR ItemVariant_PT@1117300000 : Record 5401;VAR TempLookupData_PTT@1117300001 : Record 5053353);
+    BEGIN
+      // TC100212
+      TempLookupData_PTT."Code 2" := ItemVariant_PT."Size Run";
+      TempLookupData_PTT."Code 3" := ItemVariant_PT.Size;
+      TempLookupData_PTT."Text 1" := ItemVariant_PT."Colour Description";
+    END;
+
+    PROCEDURE CheckForSingleIdentNo@50005(IdentNo_P@50000 : Code[20]) : Boolean;
+    VAR
+      IdentCard_LT@50002 : Record 5079201;
+      Item_LT@50001 : Record 27;
+    BEGIN
+      // TC100093 +++
+      IF IdentCard_LT.GET(IdentNo_P) AND Item_LT.GET(IdentCard_LT."Item No.") AND (Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::"Single Ident") THEN
+        EXIT(TRUE);
+      // TC100093 ---
+    END;
+
+    PROCEDURE CheckIdentnumberstype@50008(Item_PT@50000 : Record 27) : Boolean;
+    VAR
+      IdentCard_LT@50002 : Record 5079201;
+      Item_LT@50001 : Record 27;
+    BEGIN
+      // TC100095 +++
+      IF (Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::"Single Ident") OR
+         (Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::"Group Ident") THEN
+        EXIT(TRUE);
+      // TC100095 ---
+    END;
+
+    PROCEDURE Get_PurchaseHeader_IC_TransCode@50009(PurchaseHeader_PT@50000 : Record 38) : Integer;
+    BEGIN
+      // TC100157
+
+      EXIT(PurchaseHeader_PT."IC Transaction No.");
+    END;
+
+    PROCEDURE Get_SalesHeader_IC_TransCode@50010(SalesHeader_PT@50000 : Record 36) : Integer;
+    BEGIN
+      // TC100157
+
+      EXIT(SalesHeader_PT."IC Transaction No.");
+    END;
+
+    PROCEDURE Get_ItemCategory_DefVATProdPostingGroup@50028(ItemCategory_PT@50000 : Record 5722) : Code[50];
+    BEGIN
+      // TC100157
+
+      EXIT(ItemCategory_PT."Def. VAT Prod. Posting Group");
+    END;
+
+    PROCEDURE Get_UserSetup_HideFashionDocuments@1117300035(VAR UserSetup_PT@1117300000 : Record 91) : Boolean;
+    BEGIN
+      // TC100212
+      EXIT(UserSetup_PT."Hide Fashion Documents");
+    END;
+
+    PROCEDURE Set_Item_PreviewPicture@1117300039(VAR Item_PT@1117300002 : Record 27;VAR TempBlob_PT@1117300000 : Record 99008535);
+    VAR
+      SourceRecordRef_LT@1117300001 : RecordRef;
+      FashionDocumentMgt_LC@50000 : Codeunit 5232724;
+    BEGIN
+      // TC100212
+      SourceRecordRef_LT.GETTABLE(Item_PT);
+      FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_PT, SourceRecordRef_LT);
+      Item_PT."Preview Picture" := TempBlob_PT.Blob;
+    END;
+
+    PROCEDURE Get_Location_MainWarehouse@1117300029(Location_PT@1117300000 : Record 14) : Boolean;
+    BEGIN
+      // TC100212
+      EXIT(Location_PT."Main Warehouse");
+    END;
+
+    PROCEDURE Get_Location_Active@1117300032(Location_PT@1117300000 : Record 14) : Boolean;
+    BEGIN
+      // TC100212
+      EXIT(Location_PT.Active);
+    END;
+
+    PROCEDURE Create_InventoryMatrix@1117300033(VAR InventoryMatrix_PT@1117300000 : Record 5053702;ItemsWithInventoryOnly_P@1117300011 : Boolean;VAR Item_PT@1117300001 : Record 27;VAR Location_PT@1117300002 : Record 14;VAR InventoryMatrixFilter_PT@1117300003 : Record 5053702;ShowInventory_P@1117300009 : Boolean;ShowSale_P@1117300008 : Boolean;ShowPurchase_P@1117300007 : Boolean;ShowSalesOrder_P@1117300006 : Boolean;ShowPurchaseOrder_P@1117300005 : Boolean;ShowKeepInStockQty_P@1117300004 : Boolean);
+    VAR
+      SizeRunsAssigned_LT@50000 : Record 5079206;
+      ColourAssigned_LT@50003 : Record 5079216;
+      Sizes_L@50004 : ARRAY [20] OF Code[10];
+      DateBuffer_L@50006 : Date;
+      NextLineNo_L@1117300010 : Integer;
+      CurrentSizeLineNo_L@50005 : Integer;
+      FirstItem_L@50001 : Boolean;
+    BEGIN
+      // TC100212
+      SizeRunsAssigned_LT.RESET;
+      SizeRunsAssigned_LT.SETFILTER("Size Run",InventoryMatrixFilter_PT.GETFILTER("Size Run Filter"));
+      SizeRunsAssigned_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
+        FirstItem_L := FALSE;
+        REPEAT
+          IF POSCreateInventoryMatrix_GC.CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_PT."No.",'',SizeRunsAssigned_LT."Size Run",'', ItemsWithInventoryOnly_P)
+          THEN BEGIN
+            ColourAssigned_LT.RESET;
+            ColourAssigned_LT.SETRANGE("Item No.",Item_PT."No.");
+            ColourAssigned_LT.SETFILTER("Colour Code",InventoryMatrixFilter_PT.GETFILTER("Colour Filter"));
+            IF ColourAssigned_LT.FIND('-') THEN BEGIN
+              CLEAR(Sizes_L);
+              POSCreateInventoryMatrix_GC.CreateSizeLine(Item_PT,SizeRunsAssigned_LT."Size Run",InventoryMatrix_PT,NextLineNo_L,Sizes_L);
+              CurrentSizeLineNo_L := InventoryMatrix_PT."Line No.";
+              REPEAT
+                IF POSCreateInventoryMatrix_GC.CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_PT."No.", ColourAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run",'', ItemsWithInventoryOnly_P)
+                THEN BEGIN
+                  Location_PT.FIND('-');
+                  // Zahlen für Gesamtunternehmen (lagerortunabhängig)...
+                  IF (InventoryMatrixFilter_PT.GETFILTER("Location Filter") = '') AND
+                      POSCreateInventoryMatrix_GC.CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_PT."No.", ColourAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run", '', ItemsWithInventoryOnly_P)
+                  THEN BEGIN
+                    IF ShowPurchase_P THEN
+                      POSCreateInventoryMatrix_GC.CreatePurchaseLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                                     '',InventoryMatrix_PT, InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase"),
+                                                                     NextLineNo_L,Sizes_L, CurrentSizeLineNo_L);
+
+                    IF ShowSale_P THEN
+                      POSCreateInventoryMatrix_GC.CreateSalesLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                                  '',InventoryMatrix_PT, InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales"),
+                                                                  NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                    IF ShowInventory_P THEN BEGIN
+                      CLEAR(DateBuffer_L);
+                      IF InventoryMatrixFilter_PT.GETFILTER("Date Filter Inventory") <> '' THEN
+                        DateBuffer_L := InventoryMatrixFilter_PT.GETRANGEMAX("Date Filter Inventory");
+
+                      POSCreateInventoryMatrix_GC.CreateInventoryLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                                      '',InventoryMatrix_PT,DateBuffer_L,NextLineNo_L,Sizes_L,'',CurrentSizeLineNo_L);
+                    END;
+
+                    IF ShowPurchaseOrder_P THEN
+                      POSCreateInventoryMatrix_GC.CreatePurchaseOrderLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                                          '',InventoryMatrix_PT,InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase Order"),
+                                                                          NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                    IF ShowSalesOrder_P THEN
+                      POSCreateInventoryMatrix_GC.CreateSalesOrderLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                                       '',InventoryMatrix_PT, InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales Order"),
+                                                                       NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                    POSCreateInventoryMatrix_GC.CreateEmptyLine(Item_PT."No.",SizeRunsAssigned_LT."Size Run",InventoryMatrix_PT,NextLineNo_L,CurrentSizeLineNo_L);
+                  END;
+                  //...Zahlen für Gesamtunternehmen
+                  REPEAT
+                    // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
+                    // D.h. inaktive Transitlager werden übersprungen
+                    IF POSCreateInventoryMatrix_GC.CheckLocation(Location_PT) THEN BEGIN
+                      IF POSCreateInventoryMatrix_GC.CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_PT."No.", ColourAssigned_LT."Colour Code",
+                                                                             SizeRunsAssigned_LT."Size Run",Location_PT.Code,ItemsWithInventoryOnly_P)
+                      THEN BEGIN
+                        IF ShowPurchase_P THEN
+                          POSCreateInventoryMatrix_GC.CreatePurchaseLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",Location_PT.Code,InventoryMatrix_PT,
+                                                                         InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase"),NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                        IF ShowSale_P THEN
+                          POSCreateInventoryMatrix_GC.CreateSalesLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",Location_PT.Code,InventoryMatrix_PT,
+                                                                      InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales"),NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                        IF ShowInventory_P THEN BEGIN
+                          CLEAR(DateBuffer_L);
+                          IF InventoryMatrixFilter_PT.GETFILTER("Date Filter Inventory") <> '' THEN
+                            DateBuffer_L := InventoryMatrixFilter_PT.GETRANGEMAX("Date Filter Inventory");
+
+                          POSCreateInventoryMatrix_GC.CreateInventoryLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",Location_PT.Code,InventoryMatrix_PT,
+                                                                          DateBuffer_L,NextLineNo_L,Sizes_L,'',CurrentSizeLineNo_L);
+                        END;
+
+                        IF ShowKeepInStockQty_P THEN
+                          InventoryMatrix_CreateKeepInStockQtyLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                                   Location_PT.Code,InventoryMatrix_PT,NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                        IF ShowPurchaseOrder_P THEN
+                          POSCreateInventoryMatrix_GC.CreatePurchaseOrderLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",Location_PT.Code,InventoryMatrix_PT,
+                                                                              InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase Order"),NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                        IF ShowSalesOrder_P THEN
+                          POSCreateInventoryMatrix_GC.CreateSalesOrderLine(Item_PT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",Location_PT.Code,InventoryMatrix_PT,
+                                                                           InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales Order"),NextLineNo_L,Sizes_L,CurrentSizeLineNo_L);
+
+                      END;
+                    END;
+                  UNTIL Location_PT.NEXT = 0;
+                  POSCreateInventoryMatrix_GC.CreateEmptyLine(Item_PT."No.",SizeRunsAssigned_LT."Size Run",InventoryMatrix_PT,NextLineNo_L,CurrentSizeLineNo_L);
+                END;
+              UNTIL ColourAssigned_LT.NEXT = 0;
+            END;
+          END;
+        UNTIL SizeRunsAssigned_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_DivisionLookup@1117300015(VAR DivisionCode_P@1117300000 : Code[10]) : Boolean;
+    VAR
+      Division_LT@50000 : Record 5079224;
+    BEGIN
+      // TC100212
+      IF PAGE.RUNMODAL(0, Division_LT) = ACTION::LookupOK THEN BEGIN
+        DivisionCode_P := Division_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_MainWaregroupLookup@1117300016(VAR MainWaregroupCode_P@1117300000 : Code[10]) : Boolean;
+    VAR
+      MainWaregroup_LT@50000 : Record 5079281;
+    BEGIN
+      // TC100212
+      IF PAGE.RUNMODAL(0, MainWaregroup_LT) = ACTION::LookupOK THEN BEGIN
+        MainWaregroupCode_P := MainWaregroup_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_BrandLookup@1117300017(VAR BrandCode_P@1117300000 : Code[10]) : Boolean;
+    VAR
+      Brand_LT@50000 : Record 5079226;
+    BEGIN
+      // TC100212
+      IF PAGE.RUNMODAL(0, Brand_LT) = ACTION::LookupOK THEN BEGIN
+        BrandCode_P := Brand_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_ColourLookup@1117300018(VAR ColourCode_P@1117300000 : Code[10]) : Boolean;
+    VAR
+      Colour_LT@50000 : Record 5079215;
+    BEGIN
+      // TC100212
+      IF (PAGE.RUNMODAL(0, Colour_LT) = ACTION::LookupOK) THEN BEGIN
+        ColourCode_P := Colour_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_ColoursAssignedLookup@1117300019(ItemNoFilter_P@1117300001 : Code[20];VAR ColoursAssignedCode_P@1117300000 : Code[10]) : Boolean;
+    VAR
+      ColoursAssigned_LT@50000 : Record 5079216;
+    BEGIN
+      // TC100212
+      ColoursAssigned_LT.SETRANGE("Item No.",ItemNoFilter_P);
+      IF (PAGE.RUNMODAL(0, ColoursAssigned_LT) = ACTION::LookupOK) THEN BEGIN
+        ColoursAssignedCode_P := ColoursAssigned_LT."Colour Code";
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_SizeRunLookup@1117300020(VAR SizeRunCode_L@1117300000 : Code[10]) : Boolean;
+    VAR
+      SizeRuns_LT@50000 : Record 5079205;
+    BEGIN
+      // TC100212
+      IF PAGE.RUNMODAL(0, SizeRuns_LT) = ACTION::LookupOK THEN BEGIN
+        SizeRunCode_L := SizeRuns_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_SeasonLookup@1117300021(VAR SeasonCode_L@1117300000 : Code[10]) : Boolean;
+    VAR
+      Season_LT@50000 : Record 5079230;
+    BEGIN
+      // TC100212
+      IF PAGE.RUNMODAL(0, Season_LT) = ACTION::LookupOK THEN BEGIN
+        SeasonCode_L := Season_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_Add_Item_Filter@1117300023(VAR Item_PT@1117300000 : Record 27;VAR POSInventoryMatrix_PT@1117300001 : Record 5053702);
+    BEGIN
+      // TC100212
+      Item_PT.SETFILTER(Division, POSInventoryMatrix_PT.GETFILTER("Division Filter"));
+      Item_PT.SETFILTER("Main Waregroup", POSInventoryMatrix_PT.GETFILTER("Main Waregroup Filter"));
+      Item_PT.SETFILTER(Brand, POSInventoryMatrix_PT.GETFILTER("Brand Filter"));
+      Item_PT.SETFILTER(Season, POSInventoryMatrix_PT.GETFILTER("Season Filter"));
+    END;
+
+    PROCEDURE InventoryMatrix_IsDefaultIdentNoType@1117300027(Item_PT@1117300000 : Record 27) : Boolean;
+    BEGIN
+      // TC100212
+      EXIT(Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::Default);
+    END;
+
+    PROCEDURE InventoryMatrix_Add_ItemLedger_Colour_Filter@1117300030(VAR ItemLedgerEntry_PT@1117300001 : Record 32;Colour_P@1117300000 : Code[10]);
+    BEGIN
+      // TC100212
+      ItemLedgerEntry_PT.SETRANGE(Colour, Colour_P);
+    END;
+
+    PROCEDURE InventoryMatrix_Add_ItemLedger_SizeRun_Filter@1117300031(VAR ItemLedgerEntry_PT@1117300001 : Record 32;SizeRun_P@1117300000 : Code[10]);
+    BEGIN
+      // TC100212
+      ItemLedgerEntry_PT.SETRANGE("Size Run", SizeRun_P);
+    END;
+
+    PROCEDURE InventoryMatrix_Add_ValueEntry_Filter@1117300037(VAR ValueEntry_PT@1117300000 : Record 5802;Colour_P@1117300001 : Code[10];SizeRun_P@1117300002 : Code[10]);
+    BEGIN
+      // TC100212
+      ValueEntry_PT.SETFILTER(Colour, Colour_P);
+      ValueEntry_PT.SETFILTER("Size Run", SizeRun_P);
+    END;
+
+    PROCEDURE InventoryMatrix_Add_ValueEntrySize_Filter@1117300022(VAR ValueEntry_PT@1117300000 : Record 5802;Size_P@1117300002 : Code[10]);
+    BEGIN
+      // TC100212
+      ValueEntry_PT.SETRANGE(Size, Size_P);
+    END;
+
+    PROCEDURE InventoryMatrix_Add_PurchaseLine_Filter@1117300025(VAR PurchaseLine_PT@1117300000 : Record 39;Colour_P@1117300003 : Code[10];SizeRun_P@1117300002 : Code[10]);
+    BEGIN
+      // TC100212
+      PurchaseLine_PT.SETRANGE(Colour, Colour_P);
+      PurchaseLine_PT.SETRANGE("Size Run", SizeRun_P);
+    END;
+
+    PROCEDURE InventoryMatrix_Add_PurchaseLineSize_Filter@1117300026(VAR PurchaseLine_PT@1117300000 : Record 39;Size_P@1117300002 : Code[10]);
+    BEGIN
+      // TC100212
+      PurchaseLine_PT.SETRANGE(Size, Size_P);
+    END;
+
+    PROCEDURE InventoryMatrix_Add_SalesLine_Filter@1117300034(VAR SalesLine_PT@1117300000 : Record 37;Colour_P@1117300003 : Code[10];SizeRun_P@1117300002 : Code[10]);
+    BEGIN
+      // TC100212
+      SalesLine_PT.SETRANGE(Colour, Colour_P);
+      SalesLine_PT.SETRANGE("Size Run", SizeRun_P);
+    END;
+
+    PROCEDURE InventoryMatrix_Get_ColourDescription@1117300040(POSInventoryMatrix_PT@1117300000 : Record 5053702;VAR ColourDescription_P@1117300001 : Text) : Boolean;
+    VAR
+      ColoursAssigned_LT@50000 : Record 5079216;
+    BEGIN
+      // TC100212
+      CLEAR(ColourDescription_P);
+      IF ColoursAssigned_LT.GET(POSInventoryMatrix_PT."Item No.", POSInventoryMatrix_PT.Colour) THEN BEGIN
+        ColourDescription_P := ColoursAssigned_LT."Colour Description";
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_Set_SizesAssigned@1117300042(VAR InventoryMatrix_PT@1117300000 : Record 5053702;SizesAssignedCode_P@1117300001 : Code[10];VAR Sizes_P@1117300002 : ARRAY [20] OF Code[10]);
+    VAR
+      SizesAssigned_LT@50000 : Record 5079208;
+      RecRef_L@50001 : RecordRef;
+      FieldRef_L@50003 : FieldRef;
+      Count_L@50002 : Integer;
+    BEGIN
+      // TC100212
+      SizesAssigned_LT.SETCURRENTKEY("Size Run", Sequence);
+      SizesAssigned_LT.SETRANGE("Size Run", SizesAssignedCode_P);
+      IF SizesAssigned_LT.FINDFIRST() THEN BEGIN
+        RecRef_L.GETTABLE(InventoryMatrix_PT);
+        REPEAT
+          Count_L += 1;
+          FieldRef_L := RecRef_L.FIELD(29 + Count_L);
+          FieldRef_L.VALUE(SizesAssigned_LT.Size);
+          Sizes_P[Count_L] := SizesAssigned_LT.Size;
+        UNTIL (SizesAssigned_LT.NEXT = 0) OR (Count_L = 20);
+        RecRef_L.MODIFY;
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_Set_ValueEntry_Key@1117300044(VAR ValueEntry_PT@1117300000 : Record 5802);
+    BEGIN
+      // TC100212
+      ValueEntry_PT.SETCURRENTKEY("Item No.", "Variant Code", Colour, "Size Run", Size, "Item Ledger Entry Type", "Location Code");
+    END;
+
+    PROCEDURE InventoryMatrix_Set_PurchaseLine_Key@1117300046(VAR PurchaseLine_PT@1117300000 : Record 39);
+    BEGIN
+      // TC100212
+      PurchaseLine_PT.SETCURRENTKEY("Document Type", "Document No.", Type,"No.", "Size Run",Size,
+                                     Colour, "Lot Code", "Location Code", "Expected Receipt Date");
+    END;
+
+    PROCEDURE InventoryMatrix_Set_ItemVariant_Filter@1117300048(VAR ItemVariant_PT@1117300004 : Record 5401;ItemNo_P@1117300000 : Code[20];SizeRun_P@1117300001 : Code[10];Size_P@1117300002 : Code[10];Colour_P@1117300003 : Code[10]);
+    BEGIN
+      // TC100212
+      ItemVariant_PT.SETCURRENTKEY("Item No.", "Size Run", Size, Colour);
+      ItemVariant_PT.SETRANGE("Item No.", ItemNo_P);
+      ItemVariant_PT.SETRANGE("Size Run", SizeRun_P);
+      ItemVariant_PT.SETRANGE(Size, Size_P);
+      ItemVariant_PT.SETRANGE(Colour, Colour_P);
+    END;
+
+    PROCEDURE InventoryMatrix_CreateKeepInStockQtyLine@1117300028(ItemNo_P@1140006 : Code[20];Colour_P@1140005 : Code[10];SizeRun_P@1140004 : Code[10];Location_P@1140003 : Code[10];VAR InventoryMatrix_PT@1140002 : Record 5053702;VAR NextLineNo_P@1140001 : Integer;Sizes_P@1140000 : ARRAY [20] OF Code[10];SizeLineNo_P@50001 : Integer);
+    VAR
+      Location_LT@50000 : Record 14;
+      KeepInStockQty_LT@1140007 : Record 5079395;
+      ItemVariant_LT@1140009 : Record 5401;
+      i_L@1140008 : Integer;
+      RecRef_L@1140010 : RecordRef;
+      FieldRef_L@1140011 : FieldRef;
+      QtyBuffer_L@1140012 : Decimal;
+      Item_LT@1140013 : Record 27;
+      ColoursAssigned_LT@1140014 : Record 5079216;
+    BEGIN
+      // TC100212
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities";
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := Location_P;
+      IF Location_LT.GET(Location_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description";
+      InventoryMatrix_PT."Size Line No." := SizeLineNo_P;
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+
+      FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+        IF Sizes_P[i_L] <> '' THEN BEGIN
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+            ItemVariant_LT.RESET;
+            ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+            ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+            ItemVariant_LT.SETRANGE(Code,Sizes_P[i_L]);
+          END ELSE BEGIN
+            ItemVariant_LT.RESET;
+            ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+            ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+            ItemVariant_LT.SETRANGE("Size Run",SizeRun_P);
+            ItemVariant_LT.SETRANGE(Size,Sizes_P[i_L]);
+            ItemVariant_LT.SETRANGE(Colour,Colour_P);
+          END;
+          IF ItemVariant_LT.FINDFIRST THEN BEGIN
+            IF KeepInStockQty_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code,Location_P,0D) AND
+              (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
+            THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+              FieldRef_L.VALUE(FORMAT(KeepInStockQty_LT."Keep in Stock Quantity"));
+              QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
+            END;
+          END;
+        END;
+      END;
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+        IF ItemVariant_LT.ISEMPTY THEN BEGIN
+          IF KeepInStockQty_LT.GET(ItemVariant_LT."Item No.",'',Location_P,0D) AND
+            (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
+          THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+            FieldRef_L.VALUE(FORMAT(KeepInStockQty_LT."Keep in Stock Quantity"));
+            QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
+          END;
+        END;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+
+      InventoryMatrix_PT.GET(InventoryMatrix_PT."Line No.");
+      InventoryMatrix_PT."Start Date Keep in Stock Qty." := KeepInStockQty_LT."Starting Date";
+      InventoryMatrix_PT.MODIFY;
+    END;
+
+    PROCEDURE InventoryMatrix_WriteKeepInStockQty@5079211(VAR InventoryMatrix_PT@1140000 : Record 5053702;SetConfirm_P@1140014 : Boolean);
+    VAR
+      RecRef_L@1140001 : RecordRef;
+      FieldRef_L@1140002 : FieldRef;
+      Sizes_L@1140003 : ARRAY [20] OF Code[10];
+      Text001_L@1140004 : TextConst 'DEU=Sollen die Sollmengen gespeichert werden?;ENU=Would you like to save the keep in stock quantities?';
+      KeepinStockQuantities_LT@1140005 : Record 5079395;
+      i_L@1140007 : Integer;
+      Count_L@1140006 : Integer;
+      DecimalBuffer_L@1140008 : Decimal;
+      ItemVariant_LT@1140009 : Record 5401;
+      Window_L@1140010 : Dialog;
+      Index_L@1140011 : Integer;
+      CountDialog_L@1140012 : Integer;
+      Text002_L@1140013 : TextConst 'DEU=Speichere Sollmengen @1@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Save keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
+      Item_LT@1119402001 : Record 27;
+      InventoryMatrix_LTT@50000 : TEMPORARY Record 5053702;
+    BEGIN
+      // TC100212
+      IF SetConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L) THEN
+          EXIT;
+      END;
+
+      InventoryMatrix_LTT.RESET;
+      InventoryMatrix_LTT.DELETEALL;
+      InventoryMatrix_PT.RESET;
+      IF InventoryMatrix_PT.FIND('-') THEN BEGIN
+        REPEAT
+          InventoryMatrix_LTT.INIT;
+          InventoryMatrix_LTT := InventoryMatrix_PT;
+          InventoryMatrix_LTT.INSERT;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+      END;
+
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.SETRANGE("Line Type",InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities");
+      IF InventoryMatrix_PT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text002_L);
+        CountDialog_L := InventoryMatrix_PT.COUNT;
+        REPEAT
+          Index_L := Index_L + 1;
+          Count_L := 0;
+          Window_L.UPDATE(1,ROUND(Index_L / CountDialog_L * 10000,1));
+
+          InventoryMatrix_LTT.GET(InventoryMatrix_PT."Line No.");
+          POSCreateInventoryMatrix_GC.GetSizes(InventoryMatrix_LTT,InventoryMatrix_LTT."Item No.",InventoryMatrix_LTT."Size Run",Sizes_L);
+          RecRef_L.GETTABLE(InventoryMatrix_PT);
+
+          FOR i_L := InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 1") TO
+                     InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 20") DO
+          BEGIN
+            Count_L := Count_L + 1;
+            Item_LT.GET(InventoryMatrix_PT."Item No.");
+            IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+              ItemVariant_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+              ItemVariant_LT.SETRANGE(Code,Sizes_L[Count_L]);
+            END ELSE BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+              ItemVariant_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+              ItemVariant_LT.SETRANGE("Size Run",InventoryMatrix_PT."Size Run");
+              ItemVariant_LT.SETRANGE(Size,Sizes_L[Count_L]);
+              ItemVariant_LT.SETRANGE(Colour,InventoryMatrix_PT.Colour);
+            END;
+            IF ItemVariant_LT.FINDFIRST THEN BEGIN
+              DecimalBuffer_L := 0;
+              FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + Count_L - 1);
+
+              IF (EVALUATE(DecimalBuffer_L,FORMAT(FieldRef_L.VALUE)) AND (DecimalBuffer_L <> 0)) THEN BEGIN
+                IF NOT KeepinStockQuantities_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code,InventoryMatrix_PT."Location Code",0D) THEN BEGIN
+                  KeepinStockQuantities_LT.INIT;
+                  KeepinStockQuantities_LT."Item No." := ItemVariant_LT."Item No.";
+                  KeepinStockQuantities_LT."Variant Code" := ItemVariant_LT.Code;
+                  KeepinStockQuantities_LT."Location Code" := InventoryMatrix_PT."Location Code";
+                  KeepinStockQuantities_LT.INSERT(TRUE);
+                END;
+
+                KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
+                KeepinStockQuantities_LT.MODIFY;
+              END ELSE BEGIN
+                IF KeepinStockQuantities_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code,InventoryMatrix_PT."Location Code",0D) THEN
+                  KeepinStockQuantities_LT.DELETE(TRUE);
+              END;
+            END;
+          END;
+
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+            CLEAR(ItemVariant_LT);
+            ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+            ItemVariant_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+            IF ItemVariant_LT.ISEMPTY THEN BEGIN
+              DecimalBuffer_L := 0;
+              FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+
+              IF EVALUATE(DecimalBuffer_L,FORMAT(FieldRef_L.VALUE)) AND (DecimalBuffer_L <> 0) OR
+                 (InventoryMatrix_PT."Start Date Keep in Stock Qty." <> 0D)
+              THEN BEGIN
+                IF NOT KeepinStockQuantities_LT.GET('',InventoryMatrix_PT."Item No.",InventoryMatrix_PT."Location Code")
+                THEN BEGIN
+                  KeepinStockQuantities_LT.INIT;
+                  KeepinStockQuantities_LT."Item No." := InventoryMatrix_PT."Item No.";
+                  KeepinStockQuantities_LT."Variant Code" := '';
+                  KeepinStockQuantities_LT."Location Code" := InventoryMatrix_PT."Location Code";
+                  KeepinStockQuantities_LT.INSERT(TRUE);
+                END;
+
+                KeepinStockQuantities_LT."Starting Date" := InventoryMatrix_PT."Start Date Keep in Stock Qty.";
+                KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
+                KeepinStockQuantities_LT.MODIFY;
+              END ELSE BEGIN
+                IF KeepinStockQuantities_LT.GET(InventoryMatrix_PT."Item No.",'',InventoryMatrix_PT."Location Code",0D) THEN
+                  KeepinStockQuantities_LT.DELETE(TRUE);
+              END;
+            END;
+          END;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE InventoryMatrix_CopyKeepInStockQty@1117300024(VAR InventoryMatrixRec_PT@1140003 : Record 5053702;VAR InventoryMatrix_PT@1140002 : Record 5053702;VAR Item_PT@1140001 : Record 27;IgnoreColours_P@1140000 : Boolean;DeleteExistingQuantities_P@1140022 : Boolean;LocationFilter_P@1140032 : Code[50]);
+    VAR
+      KeepInStockQty_LT@1140004 : Record 5079395;
+      InventoryMatrix_LTT@1140009 : TEMPORARY Record 5053702;
+      Item_LT@1140010 : Record 27;
+      ItemVariant_LT@1140011 : Record 5401;
+      UseLine_L@1140012 : Boolean;
+      Text001_L@1140013 : TextConst 'DEU=Artikel filtern auf Nr. oder Warengruppe.;ENU=Filter item of no. or item category is necessary.';
+      CountItemVariants_L@1140014 : Integer;
+      Text002_L@1140015 : TextConst 'DEU=Sollmengen wurden auf %1 Artikelvarianten kopiert.;ENU=Keep in Stock Quantities copied to %1 item variants.';
+      Dialog_L@1140016 : Dialog;
+      CountTotal_L@1140017 : Integer;
+      IndexTotal_L@1140019 : Integer;
+      CountItem_L@1140018 : Integer;
+      IndexItem_L@1140020 : Integer;
+      Text003_L@1140021 : TextConst 'DEU=Wollen Sie die Sollmengen von Artikel %1 auf die Artikelauswahl %2 kopieren?;ENU=Would you like to copy the keep in stock quantities from item %1 to itemselection %2?';
+      Text004_L@1119402000 : TextConst 'DEU=Kopiere von Artikel #1######## Farbe #2###### Größe #3###### Lagerort #4######\;ENU=Copy from item #1######## Colour #2###### Size #3###### Location #4######\';
+      Text005_L@1119402001 : TextConst 'DEU=Auf Artikel kopieren @5@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\;ENU=Copy to Item @5@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\';
+      Text006_L@1119402002 : TextConst 'DEU=Gesamt               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Total               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Item2_LT@1119402004 : Record 27;
+      Text100_L@1119402005 : TextConst 'DEU=Nicht möglich für Standard Artikel!;ENU=Not allowed for Default Items!';
+    BEGIN
+      // TC100212
+      IF NOT CONFIRM(STRSUBSTNO(Text003_L,InventoryMatrixRec_PT."Item No.",Item_PT.GETFILTERS)) THEN
+        EXIT;
+
+      Item2_LT.GET(InventoryMatrixRec_PT."Item No.");
+      IF Item2_LT."Ident Numbers Type" <> Item2_LT."Ident Numbers Type"::Default THEN
+        ERROR(Text100_L);
+
+      IF (Item_PT.GETFILTER("No.") = '') AND (Item_PT.GETFILTER("Item Category Code") = '') THEN
+        ERROR(Text001_L);
+
+      IF DeleteExistingQuantities_P THEN
+        InventoryMatrix_DeleteKeepInStockQtyFromCopy(Item_PT,InventoryMatrixRec_PT."Item No.");
+
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.SETRANGE("Item No.",InventoryMatrixRec_PT."Item No.");
+      InventoryMatrix_PT.SETRANGE("Line Type",InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities");
+
+      IF LocationFilter_P <> '' THEN
+        InventoryMatrix_PT.SETFILTER("Location Code",'%1',LocationFilter_P);
+
+      IF InventoryMatrix_PT.FIND('-') THEN BEGIN
+        Dialog_L.OPEN(Text004_L+
+                      Text005_L+
+                      Text006_L);
+        CountTotal_L := InventoryMatrix_PT.COUNT;
+        REPEAT
+          // bei "Farbfilter ignorieren" prüfen ob, Artikel Länge Lagerort schon verarbeitet
+          IF IgnoreColours_P THEN BEGIN
+            InventoryMatrix_LTT.RESET;
+            InventoryMatrix_LTT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+            InventoryMatrix_LTT.SETRANGE("Size Run",InventoryMatrix_PT."Size Run");
+            InventoryMatrix_LTT.SETRANGE("Location Code",InventoryMatrix_PT."Location Code");
+            IF NOT InventoryMatrix_LTT.FINDFIRST THEN BEGIN
+              InventoryMatrix_LTT.INIT;
+              InventoryMatrix_LTT.TRANSFERFIELDS(InventoryMatrix_PT);
+              InventoryMatrix_LTT.INSERT;
+              UseLine_L := TRUE;
+            END ELSE BEGIN
+              UseLine_L := FALSE;
+            END;
+          END ELSE BEGIN
+            UseLine_L := TRUE;
+          END;
+
+          Dialog_L.UPDATE(1,InventoryMatrix_PT."Item No.");
+          Dialog_L.UPDATE(2,InventoryMatrix_PT.Colour);
+          Dialog_L.UPDATE(3,InventoryMatrix_PT."Size Run");
+          Dialog_L.UPDATE(4,InventoryMatrix_PT."Location Code");
+          IndexTotal_L := IndexTotal_L + 1;
+          Dialog_L.UPDATE(6,ROUND(IndexTotal_L / CountTotal_L * 10000,1));
+
+          IF UseLine_L THEN BEGIN
+
+            KeepInStockQty_LT.RESET;
+            KeepInStockQty_LT.SETCURRENTKEY("Item No.",Colour,"Location Code");
+            KeepInStockQty_LT.SETRANGE("Location Code",InventoryMatrix_PT."Location Code");
+            KeepInStockQty_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+            KeepInStockQty_LT.SETRANGE("Size Run",InventoryMatrix_PT."Size Run");
+            KeepInStockQty_LT.SETRANGE(Colour,InventoryMatrix_PT.Colour);
+            IF KeepInStockQty_LT.FIND('-') THEN BEGIN
+              REPEAT
+                Item_LT.RESET;
+                Item_LT.COPYFILTERS(Item_PT);
+                CountItem_L := Item_LT.COUNT;
+                IndexItem_L := 0;
+                IF Item_LT.FIND('-') THEN BEGIN
+                  REPEAT
+                    IF Item_LT."Ident Numbers Type" <> Item_LT."Ident Numbers Type"::Default THEN
+                      ERROR(Text100_L);
+
+                    IndexItem_L := IndexItem_L + 1;
+                    Dialog_L.UPDATE(5,ROUND(IndexItem_L / CountItem_L * 10000,1));
+                    IF Item_LT."No." <> InventoryMatrix_PT."Item No." THEN BEGIN
+
+                      ItemVariant_LT.RESET;
+                      ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+                      ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+                      ItemVariant_LT.SETRANGE("Size Run",KeepInStockQty_LT."Size Run");
+                      ItemVariant_LT.SETRANGE(Size,KeepInStockQty_LT.Size);
+
+                      IF NOT IgnoreColours_P THEN
+                        ItemVariant_LT.SETRANGE(Colour,KeepInStockQty_LT.Colour);
+
+                      IF ItemVariant_LT.FIND('-') THEN BEGIN
+                        REPEAT
+                          InventoryMatrix_CreateKeepInStockQtyFromCopy(KeepInStockQty_LT."Location Code", KeepInStockQty_LT."Keep in Stock Quantity", ItemVariant_LT);
+                          CountItemVariants_L := CountItemVariants_L + 1;
+                        UNTIL ItemVariant_LT.NEXT = 0;
+                      END;
+                    END;
+                  UNTIL Item_LT.NEXT = 0;
+                END;
+              UNTIL KeepInStockQty_LT.NEXT = 0;
+            END;
+          END;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+        Dialog_L.CLOSE;
+      END;
+      MESSAGE(Text002_L,CountItemVariants_L);
+    END;
+
+    PROCEDURE InventoryMatrix_CreateKeepInStockQtyFromCopy@5079207(LocationCode_P@1140000 : Code[10];KeepInStockQuantity_P@50000 : Decimal;NewItemVariant_PT@1140001 : Record 5401);
+    VAR
+      KeepInStockQty_LT@1140002 : Record 5079395;
+    BEGIN
+      // TC100212
+      IF NOT KeepInStockQty_LT.GET(NewItemVariant_PT."Item No.", NewItemVariant_PT.Code, LocationCode_P, 0D) THEN
+      BEGIN
+        KeepInStockQty_LT.INIT;
+        KeepInStockQty_LT."Variant Code" := NewItemVariant_PT.Code;
+        KeepInStockQty_LT."Item No." := NewItemVariant_PT."Item No.";
+        KeepInStockQty_LT."Location Code" := LocationCode_P;
+        KeepInStockQty_LT.INSERT(TRUE);
+      END;
+
+      KeepInStockQty_LT."Keep in Stock Quantity" := KeepInStockQuantity_P;
+      KeepInStockQty_LT.MODIFY;
+    END;
+
+    PROCEDURE InventoryMatrix_DeleteKeepInStockQtyFromCopy@5079206(VAR Item_PT@1140000 : Record 27;SourceItemNo_P@1140002 : Code[20]);
+    VAR
+      KeepInStockQuantities_LT@1140001 : Record 5079395;
+      Dialog_L@1140003 : Dialog;
+      Index_L@1140004 : Integer;
+      Count_L@1140005 : Integer;
+      Text001_L@1140006 : TextConst 'DEU=Lösche Sollmengen für Artikel @1@@@@@@@@@@@@@@@@;ENU=Delete keep in stock quantities for items @1@@@@@@@@@@@';
+    BEGIN
+      // TC100212
+      IF Item_PT.FIND('-') THEN BEGIN
+        Dialog_L.OPEN(Text001_L);
+        Count_L := Item_PT.COUNT;
+        REPEAT
+          IF Item_PT."No." <> SourceItemNo_P THEN BEGIN
+            Index_L := Index_L + 1;
+            Dialog_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            KeepInStockQuantities_LT.RESET;
+            KeepInStockQuantities_LT.SETRANGE("Item No.",Item_PT."No.");
+            KeepInStockQuantities_LT.DELETEALL(TRUE);
+          END;
+        UNTIL Item_PT.NEXT = 0;
+        Dialog_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE InitFashionReplication@50034(ProcessMode_P@50015 : ' ,Initialize,SendData,CheckRecordDifferences';UseSql_P@50003 : Boolean;VAR ReplicationSetupFilter_PT@50016 : Record 5053718;VAR ErrorMessage_P@50024 : Text);
+    VAR
+      TempFieldMapping_LT@50028 : TEMPORARY Record 5053718;
+      SourceTableRef_L@50023 : RecordRef;
+      SourceTableVariant_L@50022 : Variant;
+      SourceTableIdArray_L@50021 : ARRAY [100] OF Integer;
+      ArrayLength_L@50020 : Integer;
+      ArrayIndex_L@50019 : Integer;
+      SourceTableId_L@50018 : Integer;
+      qty_L@50017 : Integer;
+      i_L@50002 : Integer;
+      Divisior_L@50001 : Integer;
+      IgnoreNonMappedColumns_L@50025 : Boolean;
+      SkipSqlProcessing_L@50027 : Boolean;
+      HasRecords_L@50026 : Boolean;
+      Location_LT@50004 : Record 14;
+      Item_LT@50000 : Record 27;
+      BOMComponent_LT@50005 : Record 90;
+      ItemVariant_LT@50006 : Record 5401;
+      SizeRunsTotal_LT@50007 : Record 5079205;
+      SizeRunsAssigned_LT@50008 : Record 5079206;
+      SizesAssigned_LT@50009 : Record 5079208;
+      ColoursAssigned_LT@50010 : Record 5079216;
+      EAN_LT@50011 : Record 5079220;
+      Division_LT@50012 : Record 5079224;
+      Brand_LT@50013 : Record 5079226;
+      MainWaregroup_LT@50014 : Record 5079281;
+    BEGIN
+      // @InitFashionReplication
+      // TC100197
+      // TC100218
+      // TC100250
+      // TC100257
+      // TC100262
+      IF GUIALLOWED THEN
+        Window_G.OPEN('#1##################   #2##################   @3@@@@@@@@@@@@@@@@@@');
+      // Filter übernehmen
+      InitReplication_GC.SetSourceTableFilter(ReplicationSetupFilter_PT);
+
+      ArrayLength_L := ARRAYLEN(SourceTableIdArray_L);
+
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := BOMComponent_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Brand_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ColoursAssigned_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Division_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := EAN_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Item_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemVariant_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Location_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := MainWaregroup_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := SizeRunsAssigned_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := SizeRunsTotal_LT.RECORDID.TABLENO;
+      ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := SizesAssigned_LT.RECORDID.TABLENO;
+
+      Setup_GT.GET();
+      IF (ProcessMode_P = ProcessMode_P::Initialize) OR UseSql_P THEN BEGIN
+        // Anzahl der hinterlegten Tabellennummern ermitteln
+        FOR ArrayIndex_L := 1 TO ArrayLength_L DO BEGIN
+          SourceTableId_L := SourceTableIdArray_L[ArrayIndex_L];
+          IF SourceTableId_L > 0 THEN BEGIN
+            IF (ProcessMode_P = ProcessMode_P::Initialize) OR InitReplication_GC.CheckSourceTableFilter(SourceTableId_L) THEN
+              qty_L += 1;
+          END;
+        END;
+        Divisior_L := 1;
+      END ELSE BEGIN
+        Divisior_L := 100;
+      END;
+
+      EventSubscriptionMgt_GC.Initialize(ProcessMode_P, UseSql_P);
+      FOR ArrayIndex_L := 1 TO ArrayLength_L DO BEGIN
+        SourceTableId_L := SourceTableIdArray_L[ArrayIndex_L];
+        IF (SourceTableId_L > 0) AND InitReplication_GC.CheckSourceTableFilter(SourceTableId_L) THEN BEGIN
+          SourceTableRef_L.OPEN(SourceTableId_L);
+          UpdateWindowCaption(ProcessMode_P, SourceTableRef_L.CAPTION);
+
+          IF UseSql_P THEN BEGIN
+            UpdateWindowProgress(qty_L, i_L, Divisior_L);
+
+            TempFieldMapping_LT.RESET();
+            TempFieldMapping_LT.DELETEALL(); // Temporär !!
+            CLEAR(IgnoreNonMappedColumns_L);
+            CLEAR(SkipSqlProcessing_L);
+            CASE SourceTableId_L OF
+              Location_LT.RECORDID.TABLENO:
+                Location_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+              Item_LT.RECORDID.TABLENO:
+                Item_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+              BOMComponent_LT.RECORDID.TABLENO:
+                BOMComponent_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+              ItemVariant_LT.RECORDID.TABLENO:
+                ItemVariant_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+              EAN_LT.RECORDID.TABLENO:
+                EAN_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+            END;
+
+            IF NOT SkipSqlProcessing_L THEN
+              InitReplication_GC.ProcessSqlReplication(ProcessMode_P, SourceTableId_L, TempFieldMapping_LT, IgnoreNonMappedColumns_L);
+          END ELSE BEGIN
+            CLEAR(HasRecords_L);
+            IF ProcessMode_P <> ProcessMode_P::Initialize THEN BEGIN
+              UpdateWindowResetProgress();
+              HasRecords_L := SourceTableRef_L.FINDSET(TRUE, FALSE);
+
+              IF ProcessMode_P = ProcessMode_P::SendData THEN
+                InitReplication_GC.CleanUpDestinationTable(SourceTableId_L);
+
+              qty_L := SourceTableRef_L.COUNT;
+              i_L := 0;
+            END;
+
+            IF EventSubscriptionMgt_GC.DoProcessing() OR SourceTableRef_L.FINDSET() THEN REPEAT
+              UpdateWindowProgress(qty_L, i_L, Divisior_L);
+              SourceTableVariant_L := SourceTableRef_L;
+
+              CASE SourceTableId_L OF
+                BOMComponent_LT.RECORDID.TABLENO:
+                  BOMComponent(FALSE, SourceTableVariant_L);
+                Brand_LT.RECORDID.TABLENO:
+                  Brand(FALSE, SourceTableVariant_L);
+                ColoursAssigned_LT.RECORDID.TABLENO:
+                  ColoursAssigned(FALSE, SourceTableVariant_L);
+                Division_LT.RECORDID.TABLENO:
+                  Division(FALSE, SourceTableVariant_L);
+                EAN_LT.RECORDID.TABLENO:
+                  EAN(FALSE, SourceTableVariant_L);
+                Item_LT.RECORDID.TABLENO:
+                  Item(FALSE, SourceTableVariant_L);
+                ItemVariant_LT.RECORDID.TABLENO:
+                  ItemVariant(FALSE, SourceTableVariant_L);
+                Location_LT.RECORDID.TABLENO:
+                  Location(FALSE, SourceTableVariant_L);
+                MainWaregroup_LT.RECORDID.TABLENO:
+                  MainWaregroup(FALSE, SourceTableVariant_L);
+                SizeRunsAssigned_LT.RECORDID.TABLENO:
+                  SizeRunsAssigned(FALSE, SourceTableVariant_L);
+                SizeRunsTotal_LT.RECORDID.TABLENO:
+                  SizeRunsTotal(FALSE, SourceTableVariant_L);
+                SizesAssigned_LT.RECORDID.TABLENO:
+                  SizesAssigned(FALSE, SourceTableVariant_L);
+                ELSE
+                  ErrorMessage_P += STRSUBSTNO(Text001_G, SourceTableRef_L.NAME, SourceTableId_L);
+              END;
+            UNTIL EventSubscriptionMgt_GC.CancelProcessing(SourceTableId_L) OR (SourceTableRef_L.NEXT = 0);
+          END;
+
+          SourceTableRef_L.CLOSE();
+        END;
+      END;
+
+      IF GUIALLOWED THEN
+        Window_G.CLOSE;
+    END;
+
+    LOCAL PROCEDURE "--- EventSubscriptions ----------"@50007();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE UpdateWindowCaption@50068(ProcessMode_P@1117300001 : Integer;TableCaption_P@1117300000 : Text);
+    BEGIN
+      // TC100250
+      IF GUIALLOWED THEN BEGIN
+        Window_G.UPDATE(1, InitReplication_GC.GetProcessCaption(ProcessMode_P));
+        Window_G.UPDATE(2, TableCaption_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateWindowResetProgress@50062();
+    BEGIN
+      // TC100250
+      IF GUIALLOWED THEN
+        Window_G.UPDATE(3, 0);
+    END;
+
+    LOCAL PROCEDURE UpdateWindowProgress@50045(Quantity_P@50002 : Integer;VAR Counter_P@50003 : Integer;Divisor_P@50000 : Integer);
+    BEGIN
+      // TC100250
+      IF GUIALLOWED THEN BEGIN
+        Counter_P += 1;
+        IF Divisor_P < 1 THEN
+          Divisor_P := 1;
+        IF Counter_P MOD Divisor_P = 0 THEN BEGIN
+          IF Quantity_P < 1 THEN
+            Quantity_P := 1;
+          Window_G.UPDATE(3, ROUND(Counter_P / Quantity_P * 10000,1));
+        END;
+      END;
+    END;
+
+    PROCEDURE Location@50015(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 14);
+    VAR
+      Repl_LT@50000 : Record 5053424;
+      Modify_L@50003 : Boolean;
+      SourceTableId_L@50007 : Integer;
+      DestinationTableId_L@50006 : Integer;
+    BEGIN
+      // @Location
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.Code := Source_PT.Code;
+          Repl_LT.INSERT;
+
+          Modify_L := TRUE;
+        END ELSE BEGIN
+          IF (Repl_LT.Name <> Source_PT.Name) OR
+             (Repl_LT."Country/Region Code" <> Source_PT."Country/Region Code") OR
+             (Repl_LT."Main Warehouse" <> Source_PT."Main Warehouse") OR
+             (Repl_LT.Shop <> Source_PT.Shop) THEN BEGIN
+            IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+              EXIT;
+            Modify_L := TRUE;
+          END;
+        END;
+
+        IF Modify_L THEN BEGIN
+          Repl_LT.Name := Source_PT.Name;
+          Repl_LT."Country/Region Code" := Source_PT."Country/Region Code";
+          Repl_LT."Main Warehouse" := Source_PT."Main Warehouse";
+          Repl_LT.Shop := Source_PT.Shop;
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE Location_SQL@50376(VAR TempFieldMapping_PT@50002 : Record 5053718;VAR IgnoreNonMappedColumns_P@50001 : Boolean;VAR SkipProcessing_P@50000 : Boolean);
+    VAR
+      Location_LT@1117300001 : Record 14;
+    BEGIN
+      // TC100250
+      // TC100262
+      CLEAR(SkipProcessing_P);
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      Setup_GT.GET;
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN BEGIN
+        SkipProcessing_P := TRUE;
+        EXIT;
+      END;
+
+      IgnoreNonMappedColumns_P := TRUE;
+      TempFieldMapping_PT.AppendFieldMapping(Location_LT.FIELDNO(Code));
+      TempFieldMapping_PT.AppendFieldMapping(Location_LT.FIELDNO(Name));
+      TempFieldMapping_PT.AppendFieldMapping(Location_LT.FIELDNO("Country/Region Code"));
+      TempFieldMapping_PT.AppendFieldMapping(Location_LT.FIELDNO("Main Warehouse"));
+      TempFieldMapping_PT.AppendFieldMapping(Location_LT.FIELDNO(Shop));
+    END;
+
+    [EventSubscriber(Table,14,OnAfterInsertEvent)]
+    LOCAL PROCEDURE Location_OnAfterInsert@50016(VAR Rec@50000 : Record 14;RunTrigger@50001 : Boolean);
+    BEGIN
+      Location(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,14,OnAfterModifyEvent)]
+    LOCAL PROCEDURE Location_OnAfterModify@50017(VAR Rec@50000 : Record 14;VAR xRec@50001 : Record 14;RunTrigger@50002 : Boolean);
+    BEGIN
+      Location(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,14,OnAfterRenameEvent)]
+    LOCAL PROCEDURE Location_OnAfterRename@50018(VAR Rec@50000 : Record 14;VAR xRec@50001 : Record 14;RunTrigger@50002 : Boolean);
+    BEGIN
+      Location(TRUE,xRec);
+      Location(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,14,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE Location_OnAfterDelete@50019(VAR Rec@50000 : Record 14;RunTrigger@50001 : Boolean);
+    BEGIN
+      Location(TRUE,Rec);
+    END;
+
+    PROCEDURE Item@50040(Delete_P@50000 : Boolean;VAR Source_PT@50001 : Record 27);
+    VAR
+      Repl_LT@50002 : Record 5053446;
+      Modify_L@50004 : Boolean;
+      SourceTableId_L@50007 : Integer;
+      DestinationTableId_L@50006 : Integer;
+    BEGIN
+      // @Item
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT."No." := Source_PT."No.";
+          Repl_LT.INSERT;
+
+          Modify_L := TRUE;
+        END ELSE BEGIN
+          IF (Repl_LT."No. 2" <> Source_PT."No. 2") OR
+             (Repl_LT.Description <> Source_PT.Description) OR
+             (Repl_LT."Search Description" <> Source_PT."Search Description") OR
+             (Repl_LT."Base Unit of Measure" <> Source_PT."Base Unit of Measure") OR
+             (Repl_LT."Inventory Posting Group" <> Source_PT."Inventory Posting Group") OR
+             (Repl_LT."Item Disc. Group" <> Source_PT."Item Disc. Group") OR
+             (Repl_LT."Allow Invoice Disc." <> Source_PT."Allow Invoice Disc.") OR
+             (Repl_LT."Unit Price" <> Source_PT."Unit Price") OR
+             (Repl_LT."Unit Cost" <> Source_PT."Unit Cost") OR
+             (Repl_LT."Vendor No." <> Source_PT."Vendor No.") OR
+             (Repl_LT."Vendor Item No." <> Source_PT."Vendor Item No.") OR
+             (Repl_LT.Blocked <> Source_PT.Blocked) OR
+             (Repl_LT."Price Includes VAT" <> Source_PT."Price Includes VAT") OR
+             (Repl_LT."Gen. Prod. Posting Group" <> Source_PT."Gen. Prod. Posting Group") OR
+             (Repl_LT."VAT Prod. Posting Group" <> Source_PT."VAT Prod. Posting Group") OR
+             (Repl_LT."Sales Unit of Measure" <> Source_PT."Sales Unit of Measure") OR
+             (Repl_LT."Item Category Code" <> Source_PT."Item Category Code") OR
+             // TC100246 +++
+             (Repl_LT."Ident Numbers Type" <> Source_PT."Ident Numbers Type") OR
+             (Repl_LT.Season <> Source_PT.Season) OR
+             // TC100246 ---
+             (Repl_LT.Brand <> Source_PT.Brand) OR
+             (Repl_LT.Division <> Source_PT.Division) OR
+             (Repl_LT."Main Waregroup" <> Source_PT."Main Waregroup") OR
+             (Repl_LT."Label Price (LCY)" <> Source_PT."Label Price (LCY)") OR
+             (Repl_LT.FDim1 <> Source_PT.FDim1) OR
+             (Repl_LT.FDim2 <> Source_PT.FDim2) OR
+             (Repl_LT.FDim3 <> Source_PT.FDim3) OR
+             (Repl_LT.FDim4 <> Source_PT.FDim4) OR
+             (Repl_LT.FDim5 <> Source_PT.FDim5) OR
+             (Repl_LT.FDim6 <> Source_PT.FDim6) OR
+             (Repl_LT.FDim7 <> Source_PT.FDim7) OR
+             (Repl_LT.FDim8 <> Source_PT.FDim8) OR
+             (Repl_LT.FDim9 <> Source_PT.FDim9) OR
+             (Repl_LT.FDim10 <> Source_PT.FDim10) THEN BEGIN
+            IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+              EXIT;
+            Modify_L := TRUE;
+          END;
+        END;
+
+        IF Modify_L THEN BEGIN
+          Repl_LT."No. 2" := Source_PT."No. 2";
+          Repl_LT.Description := Source_PT.Description;
+          Repl_LT."Search Description" := Source_PT."Search Description";
+          Repl_LT."Base Unit of Measure" := Source_PT."Base Unit of Measure";
+          Repl_LT."Inventory Posting Group" := Source_PT."Inventory Posting Group";
+          Repl_LT."Item Disc. Group" := Source_PT."Item Disc. Group";
+          Repl_LT."Allow Invoice Disc." := Source_PT."Allow Invoice Disc.";
+          Repl_LT."Unit Price" := Source_PT."Unit Price";
+          Repl_LT."Unit Cost" := Source_PT."Unit Cost";
+          Repl_LT."Vendor No." := Source_PT."Vendor No.";
+          Repl_LT."Vendor Item No." := Source_PT."Vendor Item No.";
+          Repl_LT.Blocked := Source_PT.Blocked;
+          Repl_LT."Price Includes VAT" := Source_PT."Price Includes VAT";
+          Repl_LT."Gen. Prod. Posting Group" := Source_PT."Gen. Prod. Posting Group";
+          Repl_LT."VAT Prod. Posting Group" := Source_PT."VAT Prod. Posting Group";
+          Repl_LT."Sales Unit of Measure" := Source_PT."Sales Unit of Measure";
+          Repl_LT."Item Category Code" := Source_PT."Item Category Code";
+          // TC100246 +++
+          Repl_LT."Ident Numbers Type" := Source_PT."Ident Numbers Type";
+          Repl_LT.Season := Source_PT.Season;
+          // TC100246 ---
+          Repl_LT.Brand := Source_PT.Brand;
+          Repl_LT.Division := Source_PT.Division;
+          Repl_LT."Main Waregroup" := Source_PT."Main Waregroup";
+          Repl_LT."Label Price (LCY)" := Source_PT."Label Price (LCY)";
+          Repl_LT.FDim1 := Source_PT.FDim1;
+          Repl_LT.FDim2 := Source_PT.FDim2;
+          Repl_LT.FDim3 := Source_PT.FDim3;
+          Repl_LT.FDim4 := Source_PT.FDim4;
+          Repl_LT.FDim5 := Source_PT.FDim5;
+          Repl_LT.FDim6 := Source_PT.FDim6;
+          Repl_LT.FDim7 := Source_PT.FDim7;
+          Repl_LT.FDim8 := Source_PT.FDim8;
+          Repl_LT.FDim9 := Source_PT.FDim9;
+          Repl_LT.FDim10 := Source_PT.FDim10;
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE Item_SQL@50075(VAR TempFieldMapping_PT@50002 : Record 5053718;VAR IgnoreNonMappedColumns_P@50001 : Boolean;VAR SkipProcessing_P@50000 : Boolean);
+    VAR
+      Item_LT@1117300001 : Record 27;
+    BEGIN
+      // TC100250
+      // TC100262
+      CLEAR(SkipProcessing_P);
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      Setup_GT.GET;
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN BEGIN
+        SkipProcessing_P := TRUE;
+        EXIT;
+      END;
+
+      IgnoreNonMappedColumns_P := TRUE;
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("No."));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("No. 2"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(Description));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Search Description"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Base Unit of Measure"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Inventory Posting Group"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Item Disc. Group"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Allow Invoice Disc."));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Unit Price"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Unit Cost"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Vendor No."));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Vendor Item No."));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(Blocked));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Price Includes VAT"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Gen. Prod. Posting Group"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("VAT Prod. Posting Group"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Sales Unit of Measure"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Item Category Code"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Ident Numbers Type"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(Season));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(Brand));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(Division));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Main Waregroup"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO("Label Price (LCY)"));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim1));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim2));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim3));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim4));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim5));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim6));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim7));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim8));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim9));
+      TempFieldMapping_PT.AppendFieldMapping(Item_LT.FIELDNO(FDim10));
+    END;
+
+    [EventSubscriber(Table,27,OnAfterInsertEvent)]
+    LOCAL PROCEDURE Item_OnAfterInsert@50041(VAR Rec@50000 : Record 27;RunTrigger@50001 : Boolean);
+    BEGIN
+      Item(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,27,OnAfterModifyEvent)]
+    LOCAL PROCEDURE Item_OnAfterModify@50042(VAR Rec@50000 : Record 27;VAR xRec@50001 : Record 27;RunTrigger@50002 : Boolean);
+    BEGIN
+      Item(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,27,OnAfterRenameEvent)]
+    LOCAL PROCEDURE Item_OnAfterRename@50043(VAR Rec@50000 : Record 27;VAR xRec@50001 : Record 27;RunTrigger@50002 : Boolean);
+    BEGIN
+      Item(TRUE,xRec);
+      Item(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,27,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE Item_OnAfterDelete@50044(VAR Rec@50000 : Record 27;RunTrigger@50001 : Boolean);
+    BEGIN
+      Item(TRUE,Rec);
+    END;
+
+    PROCEDURE BOMComponent@50056(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 90);
+    VAR
+      Repl_LT@50000 : Record 5053448;
+      Modify_L@50003 : Boolean;
+      SourceTableId_L@50007 : Integer;
+      DestinationTableId_L@50006 : Integer;
+    BEGIN
+      // @BOMComponent
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT."Parent Item No." := Source_PT."Parent Item No.";
+          Repl_LT."Line No." := Source_PT."Line No.";
+          Repl_LT."Parent Variant Code" := Source_PT."Parent Variant Code";
+          Repl_LT.INSERT;
+
+          Modify_L := TRUE;
+        END ELSE BEGIN
+          IF (Repl_LT."Line No." <> Source_PT."Line No.") OR
+             (Repl_LT.Type <> Source_PT.Type) OR
+             (Repl_LT."No." <> Source_PT."No.") OR
+             (Repl_LT.Description <> Source_PT.Description) OR
+             (Repl_LT."Unit of Measure Code" <> Source_PT."Unit of Measure Code") OR
+             (Repl_LT."Quantity per" <> Source_PT."Quantity per") OR
+             (Repl_LT."Variant Code" <> Source_PT."Variant Code") OR
+             (Repl_LT."Parent Variant Code" <> Source_PT."Parent Variant Code") THEN BEGIN
+            IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+              EXIT;
+            Modify_L := TRUE;
+          END;
+        END;
+
+        IF Modify_L THEN BEGIN
+          Repl_LT."Line No." := Source_PT."Line No.";
+          Repl_LT.Type := Source_PT.Type;
+          Repl_LT."No." := Source_PT."No.";
+          Repl_LT.Description := Source_PT.Description;
+          Repl_LT."Unit of Measure Code" := Source_PT."Unit of Measure Code";
+          Repl_LT."Quantity per" := Source_PT."Quantity per";
+          Repl_LT."Variant Code" := Source_PT."Variant Code";
+          Repl_LT."Parent Variant Code" := Source_PT."Parent Variant Code";
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE BOMComponent_SQL@50080(VAR TempFieldMapping_PT@50002 : Record 5053718;VAR IgnoreNonMappedColumns_P@50001 : Boolean;VAR SkipProcessing_P@50000 : Boolean);
+    VAR
+      BOMComponent_LT@1117300001 : Record 90;
+    BEGIN
+      // TC100250
+      // TC100262
+      CLEAR(SkipProcessing_P);
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      Setup_GT.GET;
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN BEGIN
+        SkipProcessing_P := TRUE;
+        EXIT;
+      END;
+
+      IgnoreNonMappedColumns_P := TRUE;
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO("Parent Item No."));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO("Line No."));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO(Type));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO("No."));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO(Description));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO("Unit of Measure Code"));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO("Quantity per"));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO("Variant Code"));
+      TempFieldMapping_PT.AppendFieldMapping(BOMComponent_LT.FIELDNO("Parent Variant Code"));
+    END;
+
+    [EventSubscriber(Table,90,OnAfterInsertEvent)]
+    LOCAL PROCEDURE BOMComponent_OnAfterInsert@50055(VAR Rec@50000 : Record 90;RunTrigger@50001 : Boolean);
+    BEGIN
+      BOMComponent(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,90,OnAfterModifyEvent)]
+    LOCAL PROCEDURE BOMComponent_OnAfterModify@50054(VAR Rec@50000 : Record 90;VAR xRec@50001 : Record 90;RunTrigger@50002 : Boolean);
+    BEGIN
+      BOMComponent(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,90,OnAfterRenameEvent)]
+    LOCAL PROCEDURE BOMComponent_OnAfterRename@50053(VAR Rec@50000 : Record 90;VAR xRec@50001 : Record 90;RunTrigger@50002 : Boolean);
+    BEGIN
+      BOMComponent(TRUE,xRec);
+      BOMComponent(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,90,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE BOMComponent_OnAfterDelete@50052(VAR Rec@50000 : Record 90;RunTrigger@50001 : Boolean);
+    BEGIN
+      BOMComponent(TRUE,Rec);
+    END;
+
+    PROCEDURE ItemVariant@50122(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5401);
+    VAR
+      Repl_LT@50000 : Record 5053443;
+      Modify_L@50003 : Boolean;
+      SourceTableId_L@50007 : Integer;
+      DestinationTableId_L@50006 : Integer;
+    BEGIN
+      // @ItemVariant
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.Code := Source_PT.Code;
+          Repl_LT."Item No." := Source_PT."Item No.";
+          Repl_LT.INSERT;
+
+          Modify_L := TRUE;
+        END ELSE BEGIN
+          IF (Repl_LT.Description <> Source_PT.Description) OR
+             (Repl_LT."Description 2" <> Source_PT."Description 2") OR
+             (Repl_LT."Size Run" <> Source_PT."Size Run") OR
+             (Repl_LT.Size <> Source_PT.Size) OR
+             (Repl_LT."Sequence Size" <> Source_PT."Sequence Size") OR
+             (Repl_LT.Colour <> Source_PT.Colour) THEN BEGIN
+            IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+              EXIT;
+            Modify_L := TRUE;
+          END;
+        END;
+
+        IF Modify_L THEN BEGIN
+          Repl_LT.Description := Source_PT.Description;
+          Repl_LT."Description 2" := Source_PT."Description 2";
+          Repl_LT."Size Run" := Source_PT."Size Run";
+          Repl_LT.Size := Source_PT.Size;
+          Repl_LT."Sequence Size" := Source_PT."Sequence Size";
+          Repl_LT.Colour := Source_PT.Colour;
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE ItemVariant_SQL@50083(VAR TempFieldMapping_PT@50002 : Record 5053718;VAR IgnoreNonMappedColumns_P@50001 : Boolean;VAR SkipProcessing_P@50000 : Boolean);
+    VAR
+      ItemVariant_LT@1117300001 : Record 5401;
+    BEGIN
+      // TC100250
+      // TC100262
+      CLEAR(SkipProcessing_P);
+      // Diese Tabelle wird auch bei einer POS-Standard Datenbank repliziert
+      Setup_GT.GET;
+      IF Setup_GT."POS Module" <> Setup_GT."POS Module"::Fashion THEN BEGIN
+        SkipProcessing_P := TRUE;
+        EXIT;
+      END;
+
+      IgnoreNonMappedColumns_P := TRUE;
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO(Code));
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO("Item No."));
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO(Description));
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO("Description 2"));
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO("Size Run"));
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO(Size));
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO("Sequence Size"));
+      TempFieldMapping_PT.AppendFieldMapping(ItemVariant_LT.FIELDNO(Colour));
+    END;
+
+    [EventSubscriber(Table,5401,OnAfterInsertEvent)]
+    LOCAL PROCEDURE ItemVariant_OnAfterInsert@50121(VAR Rec@50000 : Record 5401;RunTrigger@50001 : Boolean);
+    BEGIN
+      ItemVariant(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5401,OnAfterModifyEvent)]
+    LOCAL PROCEDURE ItemVariant_OnAfterModify@50120(VAR Rec@50000 : Record 5401;VAR xRec@50001 : Record 5401;RunTrigger@50002 : Boolean);
+    BEGIN
+      ItemVariant(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5401,OnAfterRenameEvent)]
+    LOCAL PROCEDURE ItemVariant_OnAfterRename@50119(VAR Rec@50000 : Record 5401;VAR xRec@50001 : Record 5401;RunTrigger@50002 : Boolean);
+    BEGIN
+      ItemVariant(TRUE,xRec);
+      ItemVariant(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5401,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE ItemVariant_OnAfterDelete@50118(VAR Rec@50000 : Record 5401;RunTrigger@50001 : Boolean);
+    BEGIN
+      ItemVariant(TRUE,Rec);
+    END;
+
+    PROCEDURE SizeRunsTotal@50441(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079205);
+    VAR
+      Repl_LT@50000 : Record 5053459;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+    BEGIN
+      // @SizeRunsTotal
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.TRANSFERFIELDS(Source_PT,TRUE);
+          Repl_LT.INSERT;
+        END ELSE BEGIN
+          IF EventSubscriptionMgt_GC.CompareRecords() THEN BEGIN
+            SourceRef_L.GETTABLE(Source_PT);
+            DestinationRef_L.GETTABLE(Repl_LT);
+            IF EventSubscriptionMgt_GC.RecordComparison(SourceRef_L, DestinationRef_L) THEN
+              EXIT;
+          END;
+          Repl_LT.TRANSFERFIELDS(Source_PT);
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5079205,OnAfterInsertEvent)]
+    LOCAL PROCEDURE SizeRunsTotal_OnAfterInsert@50440(VAR Rec@50000 : Record 5079205;RunTrigger@50001 : Boolean);
+    BEGIN
+      SizeRunsTotal(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079205,OnAfterModifyEvent)]
+    LOCAL PROCEDURE SizeRunsTotal_OnAfterModify@50439(VAR Rec@50000 : Record 5079205;VAR xRec@50001 : Record 5079205;RunTrigger@50002 : Boolean);
+    BEGIN
+      SizeRunsTotal(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079205,OnAfterRenameEvent)]
+    LOCAL PROCEDURE SizeRunsTotal_OnAfterRename@50438(VAR Rec@50000 : Record 5079205;VAR xRec@50001 : Record 5079205;RunTrigger@50002 : Boolean);
+    BEGIN
+      SizeRunsTotal(TRUE,xRec);
+      SizeRunsTotal(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079205,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE SizeRunsTotal_OnAfterDelete@50437(VAR Rec@50000 : Record 5079205;RunTrigger@50001 : Boolean);
+    BEGIN
+      SizeRunsTotal(TRUE,Rec);
+    END;
+
+    PROCEDURE SizeRunsAssigned@50021(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079206);
+    VAR
+      Repl_LT@50000 : Record 5053460;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+    BEGIN
+      // @SizeRunsAssigned
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.TRANSFERFIELDS(Source_PT,TRUE);
+          Repl_LT.INSERT;
+        END ELSE BEGIN
+          IF EventSubscriptionMgt_GC.CompareRecords() THEN BEGIN
+            SourceRef_L.GETTABLE(Source_PT);
+            DestinationRef_L.GETTABLE(Repl_LT);
+            IF EventSubscriptionMgt_GC.RecordComparison(SourceRef_L, DestinationRef_L) THEN
+              EXIT;
+          END;
+          Repl_LT.TRANSFERFIELDS(Source_PT);
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5079206,OnAfterInsertEvent)]
+    LOCAL PROCEDURE SizeRunsAssigned_OnAfterInsert@50020(VAR Rec@50000 : Record 5079206;RunTrigger@50001 : Boolean);
+    BEGIN
+      SizeRunsAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079206,OnAfterModifyEvent)]
+    LOCAL PROCEDURE SizeRunsAssigned_OnAfterModify@50014(VAR Rec@50000 : Record 5079206;VAR xRec@50001 : Record 5079206;RunTrigger@50002 : Boolean);
+    BEGIN
+      SizeRunsAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079206,OnAfterRenameEvent)]
+    LOCAL PROCEDURE SizeRunsAssigned_OnAfterRename@50013(VAR Rec@50000 : Record 5079206;VAR xRec@50001 : Record 5079206;RunTrigger@50002 : Boolean);
+    BEGIN
+      SizeRunsAssigned(TRUE,xRec);
+      SizeRunsAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079206,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE SizeRunsAssigned_OnAfterDelete@50012(VAR Rec@50000 : Record 5079206;RunTrigger@50001 : Boolean);
+    BEGIN
+      SizeRunsAssigned(TRUE,Rec);
+    END;
+
+    PROCEDURE SizesAssigned@50027(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079208);
+    VAR
+      Repl_LT@50000 : Record 5053461;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+    BEGIN
+      // @SizesAssigned
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.TRANSFERFIELDS(Source_PT,TRUE);
+          Repl_LT.INSERT;
+        END ELSE BEGIN
+          IF EventSubscriptionMgt_GC.CompareRecords() THEN BEGIN
+            SourceRef_L.GETTABLE(Source_PT);
+            DestinationRef_L.GETTABLE(Repl_LT);
+            IF EventSubscriptionMgt_GC.RecordComparison(SourceRef_L, DestinationRef_L) THEN
+              EXIT;
+          END;
+          Repl_LT.TRANSFERFIELDS(Source_PT);
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5079208,OnAfterInsertEvent)]
+    LOCAL PROCEDURE SizesAssigned_OnAfterInsert@50026(VAR Rec@50000 : Record 5079208;RunTrigger@50001 : Boolean);
+    BEGIN
+      SizesAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079208,OnAfterModifyEvent)]
+    LOCAL PROCEDURE SizesAssigned_OnAfterModify@50025(VAR Rec@50000 : Record 5079208;VAR xRec@50001 : Record 5079208;RunTrigger@50002 : Boolean);
+    BEGIN
+      SizesAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079208,OnAfterRenameEvent)]
+    LOCAL PROCEDURE SizesAssigned_OnAfterRename@50024(VAR Rec@50000 : Record 5079208;VAR xRec@50001 : Record 5079208;RunTrigger@50002 : Boolean);
+    BEGIN
+      SizesAssigned(TRUE,xRec);
+      SizesAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079208,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE SizesAssigned_OnAfterDelete@50023(VAR Rec@50000 : Record 5079208;RunTrigger@50001 : Boolean);
+    BEGIN
+      SizesAssigned(TRUE,Rec);
+    END;
+
+    PROCEDURE ColoursAssigned@50033(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079216);
+    VAR
+      Repl_LT@50000 : Record 5053462;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+    BEGIN
+      // @ColoursAssigned
+      // TC100197
+      // TC100206
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Source_PT.CALCFIELDS(Picture);
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.TRANSFERFIELDS(Source_PT,TRUE);
+          Repl_LT.INSERT;
+        END ELSE BEGIN
+          IF EventSubscriptionMgt_GC.CompareRecords() THEN BEGIN
+            SourceRef_L.GETTABLE(Source_PT);
+            DestinationRef_L.GETTABLE(Repl_LT);
+            IF EventSubscriptionMgt_GC.RecordComparison(SourceRef_L, DestinationRef_L) THEN
+              EXIT;
+          END;
+          Repl_LT.TRANSFERFIELDS(Source_PT);
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5079216,OnAfterInsertEvent)]
+    LOCAL PROCEDURE ColoursAssigned_OnAfterInsert@50032(VAR Rec@50000 : Record 5079216;RunTrigger@50001 : Boolean);
+    BEGIN
+      ColoursAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079216,OnAfterModifyEvent)]
+    LOCAL PROCEDURE ColoursAssigned_OnAfterModify@50031(VAR Rec@50000 : Record 5079216;VAR xRec@50001 : Record 5079216;RunTrigger@50002 : Boolean);
+    BEGIN
+      ColoursAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079216,OnAfterRenameEvent)]
+    LOCAL PROCEDURE ColoursAssigned_OnAfterRename@50030(VAR Rec@50000 : Record 5079216;VAR xRec@50001 : Record 5079216;RunTrigger@50002 : Boolean);
+    BEGIN
+      ColoursAssigned(TRUE,xRec);
+      ColoursAssigned(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079216,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE ColoursAssigned_OnAfterDelete@50029(VAR Rec@50000 : Record 5079216;RunTrigger@50001 : Boolean);
+    BEGIN
+      ColoursAssigned(TRUE,Rec);
+    END;
+
+    PROCEDURE EAN@50039(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079220);
+    VAR
+      Repl_LT@50000 : Record 5053456;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+      Modify_L@50003 : Boolean;
+    BEGIN
+      // @EAN
+      // TC100197
+      // TC100218
+      // TC100220
+      // TC100246
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.Code := Source_PT.Code;
+          Repl_LT.INSERT;
+
+          Modify_L := TRUE;
+        END ELSE BEGIN
+          IF (Repl_LT."Item No." <> Source_PT."Item No.") OR
+             (Repl_LT."Variant Code" <> Source_PT."Variant Code") OR
+             (Repl_LT."Unit of Measure Code" <> Source_PT."Unit of Measure Code") OR
+             (Repl_LT."Unit Cost (LCY)" <> Source_PT."Unit Cost (LCY)") OR
+             (Repl_LT."Gross Sales Price (LCY)" <> Source_PT."Gross Sales Price (LCY)") OR
+             (Repl_LT."Label Price (LCY)" <> Source_PT."Label Price (LCY)") THEN BEGIN
+            IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+              EXIT;
+            Modify_L := TRUE;
+          END;
+        END;
+
+        IF Modify_L THEN BEGIN
+          Repl_LT."Item No." := Source_PT."Item No.";
+          Repl_LT."Variant Code" := Source_PT."Variant Code";
+          Repl_LT."Unit of Measure Code" := Source_PT."Unit of Measure Code";
+          Repl_LT."Unit Cost (LCY)" := Source_PT."Unit Cost (LCY)";
+          Repl_LT."Gross Sales Price (LCY)" := Source_PT."Gross Sales Price (LCY)";
+          Repl_LT."Label Price (LCY)" := Source_PT."Label Price (LCY)";
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE EAN_SQL@50085(VAR TempFieldMapping_PT@50002 : Record 5053718;VAR IgnoreNonMappedColumns_P@50001 : Boolean;VAR SkipProcessing_P@50000 : Boolean);
+    VAR
+      EAN_LT@1117300001 : Record 5079220;
+    BEGIN
+      // TC100250
+      // TC100262
+      CLEAR(SkipProcessing_P); // wird immer verarbeitet
+      IgnoreNonMappedColumns_P := TRUE;
+      TempFieldMapping_PT.AppendFieldMapping(EAN_LT.FIELDNO(Code));
+      TempFieldMapping_PT.AppendFieldMapping(EAN_LT.FIELDNO("Item No."));
+      TempFieldMapping_PT.AppendFieldMapping(EAN_LT.FIELDNO("Variant Code"));
+      TempFieldMapping_PT.AppendFieldMapping(EAN_LT.FIELDNO("Unit of Measure Code"));
+      TempFieldMapping_PT.AppendFieldMapping(EAN_LT.FIELDNO("Unit Cost (LCY)"));
+      TempFieldMapping_PT.AppendFieldMapping(EAN_LT.FIELDNO("Gross Sales Price (LCY)"));
+      TempFieldMapping_PT.AppendFieldMapping(EAN_LT.FIELDNO("Label Price (LCY)"));
+    END;
+
+    [EventSubscriber(Table,5079220,OnAfterInsertEvent)]
+    LOCAL PROCEDURE EAN_OnAfterInsert@50038(VAR Rec@50000 : Record 5079220;RunTrigger@50001 : Boolean);
+    BEGIN
+      EAN(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079220,OnAfterModifyEvent)]
+    LOCAL PROCEDURE EAN_OnAfterModify@50037(VAR Rec@50000 : Record 5079220;VAR xRec@50001 : Record 5079220;RunTrigger@50002 : Boolean);
+    BEGIN
+      EAN(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079220,OnAfterRenameEvent)]
+    LOCAL PROCEDURE EAN_OnAfterRename@50036(VAR Rec@50000 : Record 5079220;VAR xRec@50001 : Record 5079220;RunTrigger@50002 : Boolean);
+    BEGIN
+      EAN(TRUE,xRec);
+      EAN(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079220,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE EAN_OnAfterDelete@50035(VAR Rec@50000 : Record 5079220;RunTrigger@50001 : Boolean);
+    BEGIN
+      EAN(TRUE,Rec);
+    END;
+
+    PROCEDURE Division@50050(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079224);
+    VAR
+      Repl_LT@50000 : Record 5053457;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+    BEGIN
+      // @Division
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.TRANSFERFIELDS(Source_PT,TRUE);
+          Repl_LT.INSERT;
+        END ELSE BEGIN
+          IF EventSubscriptionMgt_GC.CompareRecords() THEN BEGIN
+            SourceRef_L.GETTABLE(Source_PT);
+            DestinationRef_L.GETTABLE(Repl_LT);
+            IF EventSubscriptionMgt_GC.RecordComparison(SourceRef_L, DestinationRef_L) THEN
+              EXIT;
+          END;
+          Repl_LT.TRANSFERFIELDS(Source_PT);
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5079224,OnAfterInsertEvent)]
+    LOCAL PROCEDURE Division_OnAfterInsert@50049(VAR Rec@50000 : Record 5079224;RunTrigger@50001 : Boolean);
+    BEGIN
+      Division(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079224,OnAfterModifyEvent)]
+    LOCAL PROCEDURE Division_OnAfterModify@50048(VAR Rec@50000 : Record 5079224;VAR xRec@50001 : Record 5079224;RunTrigger@50002 : Boolean);
+    BEGIN
+      Division(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079224,OnAfterRenameEvent)]
+    LOCAL PROCEDURE Division_OnAfterRename@50047(VAR Rec@50000 : Record 5079224;VAR xRec@50001 : Record 5079224;RunTrigger@50002 : Boolean);
+    BEGIN
+      Division(TRUE,xRec);
+      Division(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079224,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE Division_OnAfterDelete@50046(VAR Rec@50000 : Record 5079224;RunTrigger@50001 : Boolean);
+    BEGIN
+      Division(TRUE,Rec);
+    END;
+
+    PROCEDURE Brand@50061(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079226);
+    VAR
+      Repl_LT@50000 : Record 5053455;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+    BEGIN
+      // @Brand
+      // TC100197
+      // TC100206
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Source_PT.CALCFIELDS(Picture);
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.TRANSFERFIELDS(Source_PT,TRUE);
+          Repl_LT.INSERT;
+        END ELSE BEGIN
+          IF EventSubscriptionMgt_GC.CompareRecords() THEN BEGIN
+            SourceRef_L.GETTABLE(Source_PT);
+            DestinationRef_L.GETTABLE(Repl_LT);
+            IF EventSubscriptionMgt_GC.RecordComparison(SourceRef_L, DestinationRef_L) THEN
+              EXIT;
+          END;
+          Repl_LT.TRANSFERFIELDS(Source_PT);
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5079226,OnAfterInsertEvent)]
+    LOCAL PROCEDURE Brand_OnAfterInsert@50060(VAR Rec@50000 : Record 5079226;RunTrigger@50001 : Boolean);
+    BEGIN
+      Brand(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079226,OnAfterModifyEvent)]
+    LOCAL PROCEDURE Brand_OnAfterModify@50059(VAR Rec@50000 : Record 5079226;VAR xRec@50001 : Record 5079226;RunTrigger@50002 : Boolean);
+    BEGIN
+      Brand(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079226,OnAfterRenameEvent)]
+    LOCAL PROCEDURE Brand_OnAfterRename@50058(VAR Rec@50000 : Record 5079226;VAR xRec@50001 : Record 5079226;RunTrigger@50002 : Boolean);
+    BEGIN
+      Brand(TRUE,xRec);
+      Brand(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079226,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE Brand_OnAfterDelete@50057(VAR Rec@50000 : Record 5079226;RunTrigger@50001 : Boolean);
+    BEGIN
+      Brand(TRUE,Rec);
+    END;
+
+    PROCEDURE MainWaregroup@50067(Delete_P@50002 : Boolean;VAR Source_PT@50001 : Record 5079281);
+    VAR
+      Repl_LT@50000 : Record 5053458;
+      SourceRef_L@50008 : RecordRef;
+      DestinationRef_L@50007 : RecordRef;
+      SourceTableId_L@50006 : Integer;
+      DestinationTableId_L@50005 : Integer;
+    BEGIN
+      // @MainWaregroup
+      // TC100197
+      // TC100218
+      // TC100220
+      IF Source_PT.ISTEMPORARY THEN
+        EXIT;
+
+      SourceTableId_L := Source_PT.RECORDID.TABLENO;
+      DestinationTableId_L := Repl_LT.RECORDID.TABLENO;
+      IF NOT EventSubscriptionMgt_GC.DoReplication(SourceTableId_L, DestinationTableId_L) THEN
+        EXIT;
+
+      IF Delete_P THEN BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF Repl_LT.FINDSET THEN
+          Repl_LT.DELETE;
+      END ELSE BEGIN
+        Repl_LT.TRANSFERFIELDS(Source_PT);
+        Repl_LT.SETRECFILTER;
+        IF NOT Repl_LT.FINDSET THEN BEGIN
+          IF EventSubscriptionMgt_GC.CheckForRecordDifferencesOnly(SourceTableId_L) THEN
+            EXIT;
+          Repl_LT.INIT;
+          Repl_LT.TRANSFERFIELDS(Source_PT,TRUE);
+          Repl_LT.INSERT;
+        END ELSE BEGIN
+          IF EventSubscriptionMgt_GC.CompareRecords() THEN BEGIN
+            SourceRef_L.GETTABLE(Source_PT);
+            DestinationRef_L.GETTABLE(Repl_LT);
+            IF EventSubscriptionMgt_GC.RecordComparison(SourceRef_L, DestinationRef_L) THEN
+              EXIT;
+          END;
+          Repl_LT.TRANSFERFIELDS(Source_PT);
+          Repl_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5079281,OnAfterInsertEvent)]
+    LOCAL PROCEDURE MainWaregroup_OnAfterInsert@50066(VAR Rec@50000 : Record 5079281;RunTrigger@50001 : Boolean);
+    BEGIN
+      MainWaregroup(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079281,OnAfterModifyEvent)]
+    LOCAL PROCEDURE MainWaregroup_OnAfterModify@50065(VAR Rec@50000 : Record 5079281;VAR xRec@50001 : Record 5079281;RunTrigger@50002 : Boolean);
+    BEGIN
+      MainWaregroup(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079281,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MainWaregroup_OnAfterRename@50064(VAR Rec@50000 : Record 5079281;VAR xRec@50001 : Record 5079281;RunTrigger@50002 : Boolean);
+    BEGIN
+      MainWaregroup(TRUE,xRec);
+      MainWaregroup(FALSE,Rec);
+    END;
+
+    [EventSubscriber(Table,5079281,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE MainWaregroup_OnAfterDelete@50063(VAR Rec@50000 : Record 5079281;RunTrigger@50001 : Boolean);
+    BEGIN
+      MainWaregroup(TRUE,Rec);
+    END;
+
+    BEGIN
+    {
+      Event Subscriptions nur für FN Modul - in Std. Datenbanken komplett löschen
+
+      TC100015
+      TC100019
+      TC100070
+      TC100093
+      TC100129
+      TC100155
+      TC100157
+      TC100197
+      TC100206
+      TC100212
+      TC100218
+      TC100220
+      TC100246
+      TC100250
+      TC100257
+      TC100262
+      TC100284
+    }
+    END.
+  }
+}
+

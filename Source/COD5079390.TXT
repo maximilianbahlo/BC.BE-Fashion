@@ -1,0 +1,162 @@
+﻿OBJECT Codeunit 5079390 CreatePurchOrderFromSalesOrder
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    TableNo=36;
+    OnRun=BEGIN
+            InitProcessing(Rec);
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE InitProcessing@1117300001(SalesHeader_PT@1117300000 : Record 36);
+    VAR
+      SalesLine_LT@1117300001 : Record 37;
+      Text001_L@1117300002 : TextConst 'DEU=Es konnte keine Bestellung erstellt werden.;ENU=No purchase order created.';
+      Item_LT@1117300003 : Record 27;
+      Text002_L@1117300004 : TextConst 'DEU=Für den Artikel %1 ist kein Kreditor hinterlegt. Dieser Artikel wurde in keine Bestellung übernommen.;ENU=There is no vendor for item %1. The item is not insert in a purchase order.';
+      Vendor_LT@1117300005 : Record 23;
+      PurchaseHeader_LT@1117300006 : Record 38;
+      Window_L@1117300007 : Dialog;
+      Ges_L@1117300008 : Integer;
+      i_L@1117300009 : Integer;
+      Text003_L@1117300010 : TextConst 'DEU=Orders erstellt.;ENU=Orders created.';
+      Text004_L@1000000000 : TextConst 'DEU=Erstelle Orders;ENU=Create Orders';
+      Text005_L@1000000001 : TextConst 'DEU=Artikel;ENU=Item';
+      Text006_L@1000000002 : TextConst 'DEU=Schreibe auf Order;ENU=Write on Order';
+      Text007_L@1000000003 : TextConst 'DEU=Bearbeitet;ENU=Handled';
+    BEGIN
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      SalesLine_LT.SETFILTER(Type,'%1',SalesLine_LT.Type::Item);
+      IF SalesLine_LT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text004_L +'                                  \'+
+                      Text005_L +'            #1########################\'+
+                      Text006_L +' #2########################\'+
+                      Text007_L +'         @3@@@@@@@@@@@@@@@@@@@@@@@@');
+        Ges_L := SalesLine_LT.COUNT;
+        i_L := 0;
+        REPEAT
+          i_L := i_L + 1;
+          Window_L.UPDATE(1,SalesLine_LT."No.");
+          IF NOT SalesLine_LT."Drop Shipment" AND NOT SalesLine_LT."Special Order" THEN BEGIN      //beterna DAN 10.08.17
+            Item_LT.RESET;
+            Item_LT.GET(SalesLine_LT."No.");
+            IF (Item_LT."Vendor No." <> '') AND (Vendor_LT.GET(Item_LT."Vendor No.")) THEN BEGIN
+              IF NOT PurchHeaderExists(Item_LT,PurchaseHeader_LT) THEN BEGIN
+                CreateNewPurchHeader(Item_LT,PurchaseHeader_LT,SalesLine_LT);
+              END;
+
+              Window_L.UPDATE(2,PurchaseHeader_LT."No.");
+              Window_L.UPDATE(3,ROUND(i_L / Ges_L * 10000,1));
+              CreateNewPurchLine(PurchaseHeader_LT,SalesLine_LT);
+
+            END ELSE BEGIN
+              MESSAGE(Text002_L,SalesLine_LT."No.");
+            END;
+          END;                                                                                    //beterna DAN 10.08.17
+        UNTIL SalesLine_LT.NEXT = 0;
+        MESSAGE(Text003_L);
+
+      END ELSE BEGIN
+        MESSAGE(Text001_L);
+      END;
+    END;
+
+    PROCEDURE PurchHeaderExists@1117300005(Item_PT@1117300000 : Record 27;VAR PurchHeader_PT@1117300001 : Record 38) : Boolean;
+    VAR
+      PurchHeader_LT@1117300002 : Record 38;
+    BEGIN
+      PurchHeader_LT.RESET;
+      PurchHeader_LT.SETCURRENTKEY("Document Type","Buy-from Vendor No.","No.");
+      PurchHeader_LT.SETRANGE("Document Type",PurchHeader_LT."Document Type"::Order);
+      PurchHeader_LT.SETRANGE("Buy-from Vendor No.",Item_PT."Vendor No.");
+      PurchHeader_LT.SETRANGE("Document Date",WORKDATE);                 // Anforderung: mit Workdate suchen!
+      PurchHeader_LT.SETRANGE(Status,PurchHeader_LT.Status::Open);       // Status muss offen sein
+      IF PurchHeader_LT.FIND('-') THEN BEGIN
+        PurchHeader_PT := PurchHeader_LT;
+        EXIT(TRUE);
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE CreateNewPurchHeader@1117300011(Item_PT@1117300001 : Record 27;VAR PurchHeader_PT@1117300000 : Record 38;SalesLine_PT@1117300003 : Record 37);
+    VAR
+      PurchHeader_LT@1117300002 : Record 38;
+    BEGIN
+      PurchHeader_LT.INIT;
+      PurchHeader_LT.VALIDATE("Document Type",PurchHeader_LT."Document Type"::Order);
+      PurchHeader_LT.INSERT(TRUE);  //beterna DAN
+      PurchHeader_LT.VALIDATE("Document Date",WORKDATE);
+      PurchHeader_LT.VALIDATE("Expected Receipt Date",WORKDATE);
+      PurchHeader_LT.VALIDATE("Posting Date",WORKDATE);
+      PurchHeader_LT.VALIDATE("Buy-from Vendor No.",Item_PT."Vendor No.");
+      PurchHeader_LT.VALIDATE("Location Code",SalesLine_PT."Location Code");
+      //beterna DAN
+      //PurchHeader_LT.INSERT(TRUE);
+      PurchHeader_LT.MODIFY(TRUE);
+      //beterna
+
+      PurchHeader_PT := PurchHeader_LT;
+    END;
+
+    PROCEDURE CreateNewPurchLine@1117300018(PurchHeader_PT@1117300000 : Record 38;VAR SalesLine_PT@1117300002 : Record 37);
+    VAR
+      PurchLine_LT@1117300001 : Record 39;
+      LineNo_L@1117300003 : Integer;
+    BEGIN
+      LineNo_L := 0;
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Order);
+      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+      IF NOT PurchLine_LT.FIND('+') THEN
+        LineNo_L := 10000
+      ELSE
+        LineNo_L := PurchLine_LT."Line No." + 10000;
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.INIT;
+      PurchLine_LT."Document Type" := PurchLine_LT."Document Type"::Order;
+      PurchLine_LT."Document No." := PurchHeader_PT."No.";
+      PurchLine_LT."Line No." := LineNo_L;
+      PurchLine_LT.INSERT(TRUE);
+
+      PurchLine_LT.VALIDATE("Buy-from Vendor No.",PurchHeader_PT."Buy-from Vendor No.");
+      PurchLine_LT.VALIDATE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.VALIDATE("No.",SalesLine_PT."No.");
+      PurchLine_LT.VALIDATE("Location Code",SalesLine_PT."Location Code");
+      PurchLine_LT.VALIDATE("Variant Code",SalesLine_PT."Variant Code");
+      PurchLine_LT.VALIDATE(Quantity,SalesLine_PT.Quantity);
+
+      // Felder von Spezialaufträgen sollten verwendet werden
+      PurchLine_LT."Special Order" := TRUE;
+      PurchLine_LT."Special Order Sales No." := SalesLine_PT."Document No.";
+      PurchLine_LT."Special Order Sales Line No." := SalesLine_PT."Line No.";
+      PurchLine_LT.MODIFY;
+
+      // Felder von Spezialaufträgen sollten verwendet werden
+      SalesLine_PT."Special Order" := TRUE;
+      SalesLine_PT."Special Order Purchase No." := PurchLine_LT."Document No.";
+      SalesLine_PT."Special Order Purch. Line No." := PurchLine_LT."Line No.";
+      SalesLine_PT.MODIFY(TRUE);
+    END;
+
+    BEGIN
+    {
+      beterna DAN 10.08.17 Verhindern mehrfache Erstellung
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,58 @@
+﻿OBJECT Codeunit 5407844 C_5740_TransferHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5740,OnAfterValidateEvent,"Transfer-from Code")]
+    LOCAL PROCEDURE OnAfterValidateTransferFromCode@5079205(VAR Rec@5079200 : Record 5740;VAR xRec@5079201 : Record 5740;CurrFieldNo@5079202 : Integer);
+    BEGIN
+      CheckDirectTransfer(Rec);
+    END;
+
+    [EventSubscriber(Table,5740,OnAfterValidateEvent,"Transfer-to Code")]
+    LOCAL PROCEDURE OnAfterValidateTransferToCode@5079201(VAR Rec@5079200 : Record 5740;VAR xRec@5079201 : Record 5740;CurrFieldNo@5079202 : Integer);
+    BEGIN
+      CheckDirectTransfer(Rec);
+    END;
+
+    LOCAL PROCEDURE CheckDirectTransfer@5079202(VAR TransferHeader_PT@5079200 : Record 5740);
+    VAR
+      FashionSetup_LT@5079201 : Record 5079200;
+      Location_LT@5079202 : Record 14;
+    BEGIN
+      IF (TransferHeader_PT."Transfer-from Code" = '') OR (TransferHeader_PT."Transfer-to Code" = '') THEN
+        EXIT;
+
+      IF TransferHeader_PT."In-Transit Code" <> '' THEN
+        EXIT;
+
+      //Prüfe Bedingungen für Direct Transfer
+      Location_LT.GET(TransferHeader_PT."Transfer-from Code");
+      IF Location_LT."Require Pick" OR Location_LT."Require Shipment" THEN
+        EXIT;
+      Location_LT.GET(TransferHeader_PT."Transfer-to Code");
+      IF Location_LT."Require Put-away" OR Location_LT."Require Receive" THEN
+        EXIT;
+
+      FashionSetup_LT.GET;
+      IF FashionSetup_LT."Post direct Transfer with FN" THEN
+        TransferHeader_PT.VALIDATE("Direct Transfer",TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

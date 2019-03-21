@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=09.12.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN12.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,14 @@
     SourceTable=Table5401;
     DataCaptionFields=Item No.;
     PageType=List;
+    OnOpenPage=BEGIN
+                 VariantEditable_G := NOT CalledFromItemCopy_G;  // Fashion
+                 // Fashion beterna SFI 06.07.18 ...
+                 IF NOT CalledFromItemCopy_G THEN
+                   CurrPage.EDITABLE := FALSE;
+                 // ... Fashion beterna SFI 06.07.18
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -41,31 +49,69 @@
     { 1   ;1   ;Group     ;
                 GroupType=Repeater }
 
+    { 5079203;2;Field     ;
+                SourceExpr=Selected;
+                Visible=CalledFromItemCopy_G;
+                Editable=CalledFromItemCopy_G }
+
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Artikelkarte an, von der aus Sie das Fenster "Artikelvariantenübersetzungen" geöffnet haben.;
                            ENU=Specifies the number of the item card from which you opened the Item Variant Translations window.];
                 ApplicationArea=#Planning;
                 SourceExpr="Item No.";
-                Visible=FALSE }
+                Visible=FALSE;
+                Editable=VariantEditable_G }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zum Kennzeichnen der Variante an.;
                            ENU=Specifies a code to identify the variant.];
                 ApplicationArea=#Planning;
-                SourceExpr=Code }
+                SourceExpr=Code;
+                Editable=VariantEditable_G }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Colour;
+                Editable=VariantEditable_G }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=VariantEditable_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size;
+                Editable=VariantEditable_G }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt beschreibenden Text für die Artikelvariante an.;
                            ENU=Specifies text that describes the item variant.];
                 ApplicationArea=#Planning;
-                SourceExpr=Description }
+                SourceExpr=Description;
+                Editable=VariantEditable_G }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelvariante detaillierter als im Feld "Beschreibung" an.;
                            ENU=Specifies the item variant in more detail than the Description field.];
                 ApplicationArea=#Planning;
                 SourceExpr="Description 2";
-                Visible=FALSE }
+                Visible=FALSE;
+                Editable=VariantEditable_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Blocked for Purchase";
+                Visible=FALSE;
+                Editable=VariantEditable_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Net Weight";
+                Visible=NOT CalledFromItemCopy_G }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Tara Weight";
+                Visible=NOT CalledFromItemCopy_G }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Gross Weight";
+                Visible=NOT CalledFromItemCopy_G }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -83,8 +129,22 @@
   }
   CODE
   {
+    VAR
+      CalledFromItemCopy_G@5079200 : Boolean INDATASET;
+      VariantEditable_G@5079201 : Boolean INDATASET;
+
+    PROCEDURE SetCalledFromItemCopy@5079200(Parameter_P@5079200 : Boolean);
+    BEGIN
+      // Fashion
+      CalledFromItemCopy_G := Parameter_P;
+    END;
 
     BEGIN
+    {
+      Fashion: Auswahl von Varianten bei "Artikel kopieren" eingebaut
+      beterna SFI 06.07.18 Page stand fest auf Editable = false, aber Artikelkopieren benötigt eine Änderung um Selected auszwählen
+      beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
+    }
     END.
   }
 }

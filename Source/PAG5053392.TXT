@@ -1,0 +1,52 @@
+﻿OBJECT Page 5053392 BEPOS Cockpit Activities3
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.09.17;
+    Time=13:37:33;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5053747;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 "Primary Key" := 1;
+                 IF NOT INSERT() THEN
+                   MODIFY();
+
+                 CurrPage.UPDATE();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300005;1;Group  ;
+                GroupType=CueGroup }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Click and Collect" }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Click and Reserve" }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Delivery to Store" }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Closed Omni Channel Orders" }
+
+  }
+  CODE
+  {
+    VAR
+      POSImportJournalonlinePOS_GT@1117300000 : Record 5053308;
+
+    BEGIN
+    END.
+  }
+}
+

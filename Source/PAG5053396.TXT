@@ -1,0 +1,58 @@
+﻿OBJECT Page 5053396 POS Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:31:01;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Übersetzung;
+               ENU=Translation;
+               ESP=Traducción;
+               FRA=Traduction;
+               ITA=Traduzione;
+               DES=Übersetzung;
+               DEA=Übersetzung];
+    SourceTable=Table5053396;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Language Code" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Description Button Line 1" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Description Button Line 2" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

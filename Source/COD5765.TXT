@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN8.02;
   }
   PROPERTIES
   {
@@ -27,6 +27,10 @@
     LOCAL PROCEDURE Code@1();
     VAR
       Invoice@1001 : Boolean;
+      CreateInvoice_L@5079200 : Boolean;
+      WhsePostShipShipInvoic_LC@5079201 : Codeunit 5764;
+      Text002_L@5079202 : TextConst 'DEU=&Liefern,,Liefern und &Rechnung errichten;ENU=&Ship,,Ship and &Create Invoice';
+      Text003_L@5079203 : TextConst 'DEU=&Liefern,,;ENU=&Ship,,';
       HideDialog@1000 : Boolean;
       IsPosted@1002 : Boolean;
     BEGIN
@@ -37,14 +41,27 @@
         EXIT;
 
       WITH WhseShptLine DO BEGIN
-        IF FIND THEN
+        IF FIND THEN BEGIN
           IF NOT HideDialog THEN BEGIN
-            Selection := STRMENU(ShipInvoiceQst,1);
+            // Fashion...
+            CASE TRUE OF
+              WhsePostShipShipInvoic_LC.IfCombineShipment_FN(WhseShptLine) :  Selection := STRMENU(Text003_L,1);
+              WhsePostShipShipInvoic_LC.IfTransferCustomer_FN(WhseShptLine) : Selection := STRMENU(Text003_L,1);
+              WhseShptLine."Source Type" = DATABASE::"Transfer Line" : Selection := STRMENU(Text003_L,1); //BEDAV TK 09.07.2015
+              ELSE                                                            Selection := STRMENU(Text002_L,3);
+            END;
             IF Selection = 0 THEN
               EXIT;
+            CreateInvoice_L := Selection IN [3];
+            // statt:
+            // Selection := STRMENU(ShipInvoiceQst,1);
+            // IF Selection = 0 THEN
+              // EXIT;
+            // ...Fashion
             Invoice := (Selection = 2);
           END;
-
+        END;
+        WhsePostShipment.SetCreateInvoice_FN(CreateInvoice_L);   // Fashion
         OnAfterConfirmPost(WhseShptLine,Invoice);
 
         WhsePostShipment.SetPostingSettings(Invoice);
@@ -66,6 +83,9 @@
     END;
 
     BEGIN
+    {
+      BEDAV TK 09.07.2015 Warenausgang aus Umlagerungsauftrag bucht keine Rechnung
+    }
     END.
   }
 }

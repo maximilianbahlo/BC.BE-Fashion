@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.05;
   }
   PROPERTIES
   {
@@ -268,6 +268,9 @@
                            END;
                             }
 
+    { 5079204;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Montagekomponente an.;
                            ENU=Specifies the description of the assembly component.];
@@ -280,6 +283,18 @@
                 ApplicationArea=#Assembly;
                 SourceExpr="Description 2";
                 Visible=False }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079200;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -509,6 +524,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

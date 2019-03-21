@@ -1313,7 +1313,7 @@
       SetTableFieldsToNormal(DATABASE::"User Login");
       SetTableFieldsToNormal(DATABASE::"Calendar Entry");
       SetTableFieldsToNormal(DATABASE::"Calendar Absence Entry");
-      SetTableFieldsToNormal(DATABASE::"Production Matrix  BOM Entry");
+      SetTableFieldsToNormal(DATABASE::"Production Matrix BOM Entry");
       SetTableFieldsToNormal(DATABASE::"Order Tracking Entry");
       SetTableFieldsToNormal(DATABASE::"Action Message Entry");
       SetTableFieldsToNormal(DATABASE::"Production Forecast Entry");

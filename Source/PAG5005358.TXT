@@ -4,15 +4,29 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH13.00,FN8.02;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchter Inventurauftrag;
                ENU=Posted Phys. Invt. Order];
     InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table5005354;
     PageType=Document;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                 END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -102,7 +116,8 @@
 
     { 1140000;1;Group     ;
                 CaptionML=[DEU=Allgemein;
-                           ENU=General] }
+                           ENU=General];
+                Editable=FALSE }
 
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Tabelle "Inventurauftragskopf" an.;
@@ -189,6 +204,10 @@
       PrintDocumentComfort@1140001 : Codeunit 5005396;
 
     BEGIN
+    {
+      Fashion INV
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+    }
     END.
   }
 }

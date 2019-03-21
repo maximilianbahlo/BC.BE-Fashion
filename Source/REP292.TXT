@@ -4,17 +4,22 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN10.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkaufsbeleg kopieren;
                ENU=Copy Sales Document];
     ProcessingOnly=Yes;
-    OnPreReport=BEGIN
+    OnPreReport=VAR
+                  Text001_L@5079200 : TextConst;
+                BEGIN
                   SalesSetup.GET;
                   CopyDocMgt.SetProperties(
                     IncludeHeader,RecalculateLines,FALSE,FALSE,FALSE,SalesSetup."Exact Cost Reversing Mandatory",FALSE);
+
+                  CopyDocMgt.SetCopyOnlyHeader_FN(CopyOnlyHeader_G);  // Fashion
+
                   CopyDocMgt.SetArchDocVal(DocNoOccurrence,DocVersionNo);
                   CopyDocMgt.CopySalesDoc(DocType,DocNo,SalesHeader);
                 END;
@@ -181,6 +186,25 @@
                   OnValidate=BEGIN
                                IF (DocType = DocType::"Posted Shipment") OR (DocType = DocType::"Posted Return Receipt") THEN
                                  RecalculateLines := TRUE;
+
+                               // Fashion beterna BL 16.05.2017 (#916) ...
+                               IF NOT RecalculateLines AND NOT IncludeHeader THEN BEGIN
+                                 IncludeHeader := TRUE;
+                               END;
+                               // ...Fashion beterna BL 16.05.2017
+                             END;
+                              }
+
+      { 5079200;2;Field     ;
+                  Name=OnlyDocHeader;
+                  CaptionML=[DEU=Nur Belegkopf;
+                             ENU=Only Document Header];
+                  SourceExpr=CopyOnlyHeader_G;
+                  OnValidate=BEGIN
+                               // Fashion...
+                               IF CopyOnlyHeader_G THEN
+                                 IncludeHeader := TRUE;
+                               // ...Fashion
                              END;
                               }
 
@@ -211,6 +235,7 @@
       Text003@1004 : TextConst 'DEU=Angebot,Rahmenauftrag,Auftrag,Rechnung,Reklamation,Gutschrift,Geb. Lieferung,Geb. Rechnung,Geb. Rücksendung,Geb. Gutschrift;ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
       DocNoOccurrence@1031 : Integer;
       DocVersionNo@1032 : Integer;
+      CopyOnlyHeader_G@1119402000 : Boolean;
 
     PROCEDURE SetSalesHeader@2(VAR NewSalesHeader@1000 : Record 36);
     BEGIN
@@ -298,6 +323,11 @@
 
       OnBeforeValidateIncludeHeader(IncludeHeader);
       ValidateIncludeHeader;
+
+      // Fashion...
+      IF CopyOnlyHeader_G THEN
+        IncludeHeader := TRUE;
+      // ...Fashion
     END;
 
     LOCAL PROCEDURE LookupDocNo@3();
@@ -442,6 +472,9 @@
     END;
 
     BEGIN
+    {
+      beterna BL 16.05.2017 : IncludeHeader und RecalculateLines dürfen nicht beide "Nein" sein (#916) -> Anp. in Request Page
+    }
     END.
   }
   RDLDATA

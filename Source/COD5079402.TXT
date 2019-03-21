@@ -1,0 +1,124 @@
+﻿OBJECT Codeunit 5079402 Purchase Header Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###PurchaseHeader###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE InitPurchaseHeader_FN@5079200(VAR PurchaseHeader_PT@5079201 : Record 38);
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+    BEGIN
+      // beterna USC 01.02.2018...
+      // aus T38
+      FashionSetup_LT.GET;
+      PurchaseHeader_PT."Order Season" := FashionSetup_LT."Current Purchase Season";
+      // ...beterna USC 01.02.2018
+    END;
+
+    PROCEDURE CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN@5079211(PurchaseHeader_PT@5079200 : Record 38);
+    VAR
+      PurchaseLine_LT@5079202 : Record 39;
+      Location_LT@5079201 : Record 14;
+      Text001_L@5079203 : TextConst 'DEU=Beleg mit Artikeln ohne Lieferzeile sind nicht zulässig (Beleg %1, Zeile %2) für Lagerort %3.;ENU=Document with items without a shipment is not allowed (Document %1, line %2) for location %3.';
+      Item_LT@5079204 : Record 27;
+    BEGIN
+      // beterna CLI 17.10.2018...
+      // Fashin BEDAV FL 23.02.16...
+      // Rechnungen / Gutschriften dürfen nur Artikelzeilen haben bei denen eine Lieferung wurde
+      IF NOT (PurchaseHeader_PT."Document Type" IN [PurchaseHeader_PT."Document Type"::Invoice,PurchaseHeader_PT."Document Type"::"Credit Memo"]) THEN
+        EXIT;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No." ,PurchaseHeader_PT."No.");
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+      PurchaseLine_LT.SETFILTER("No.",'<>%1','');
+      PurchaseLine_LT.SETFILTER("Variant Code",'<>%1','');
+      PurchaseLine_LT.SETRANGE("Is Innercompany Posting",FALSE);  //Fashion BEDAV TJ 13.02.17 wenn Innercompanybuchung Prüfung nicht notewendig, da Rechnung und Gutschrift ohne Lieferung erzeugt werden
+      CASE TRUE OF
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice:
+          PurchaseLine_LT.SETRANGE("Receipt No." ,'');
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo":
+          PurchaseLine_LT.SETRANGE("Return Shipment No.",'');
+      END;
+      IF NOT PurchaseLine_LT.ISEMPTY THEN BEGIN
+        PurchaseLine_LT.FINDSET;
+        REPEAT
+          // Fashion BEDAV DAN 17.10.16 Beachten Service Artikel
+          Item_LT.GET(PurchaseLine_LT."No.");
+          IF Item_LT.Type = Item_LT.Type::Inventory THEN BEGIN
+          // ..Fashion BEDAV DAN 17.10.16
+            Location_LT.GET(PurchaseLine_LT."Location Code");
+            // Fashion BEDAV DAN 17.10.16 Korrektur passende Felder
+        //    IF ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) AND (NOT Location_LT."Allow Sales Inv. with ItemShip")) OR
+        //     ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") AND (NOT Location_LT."Allow Sales CrM. with ItemShip"))
+            IF ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) AND (NOT Location_LT."Allow Purch Inv. with ItemShip")) OR
+             ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") AND (NOT Location_LT."Allow Purch CrM. with ItemShip"))
+            THEN
+              ERROR(Text001_L,PurchaseLine_LT."Document No.",PurchaseLine_LT."Line No.",PurchaseLine_LT."Location Code");
+          END;                   // Fashion BEDAV DAN 17.10.16
+        UNTIL PurchaseLine_LT.NEXT = 0;
+      END;
+      // ...Fashion BEDAV FL 23.02.16
+      // ...beterna CLI 17.10.2018
+    END;
+
+    LOCAL PROCEDURE "###PurchaseReceiptHeader###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeInsertRcptHeaderFromPurchHeader@5079203(VAR PurchRcptHeader_PT@5079201 : Record 120;PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // beterna USC 02.02.2018...
+      // aus C90
+      PurchRcptHeader_PT."Vendor Invoice No." := PurchaseHeader_PT."Vendor Invoice No.";
+      PurchRcptHeader_PT."Received Not Invoiced" := TRUE;
+      // ...beterna USC 02.02.2018
+    END;
+
+    LOCAL PROCEDURE "###ReturnShipmentHeader###"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeReturnShptHeaderInsert@5079205(VAR ReturnShptHeader_PT@5079200 : Record 6650;PurchHeader_PT@5079201 : Record 38);
+    BEGIN
+      // beterna CLI 15.10.2018...
+      // aus C90
+      ReturnShptHeader_PT."Buy-from IC Partner Code" := PurchHeader_PT."Buy-from IC Partner Code";  // Fashion
+
+      // Fashion...
+      ReturnShptHeader_PT."Vendor Shipment No." := PurchHeader_PT."Vendor Shipment No.";
+      ReturnShptHeader_PT."Vendor Invoice No." := PurchHeader_PT."Vendor Invoice No.";
+      // ...Fashion
+      // ...beterna CLI 15.10.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.2018 - Objekt angelegt
+      beterna USC 01.02.2018 - Auslagerung aus T38 InitPurchaseHeader_FN
+      beterna USC 02.02.2018 - Auslagerung aus C90 in Fkt. BeforeInsertRcptHeaderFromPurchHeader
+      beterna CLI 15.10.2018 - Auslagerung aus C90 in Fkt. BeforeReturnShptHeaderInsert
+      beterna CLI 17.10.2018 - Auslagerung aus T38 in Fkt. CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN
+    }
+    END.
+  }
+}
+

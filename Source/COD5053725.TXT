@@ -1,0 +1,45 @@
+﻿OBJECT Codeunit 5053725 POS Constant Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.06.18;
+    Time=14:52:47;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300002 : TextConst 'DEU=Kein %1 gefunden!;ENU=No %1 found!;ESP=No %1 encontrado;FRA=Non %1 trouvé;ITA=No %1 trovato;DES=Kein %1 gefunden!;DEA=Kein %1 gefunden!';
+      Text002_G@1117300004 : TextConst 'DEU=,;ENU=.;ESP=.;FRA=.;ITA=.;DES=,;DEA=,';
+      TableInstanceMgt_GC@50000 : Codeunit 5053348;
+
+    PROCEDURE GetRoundingPrecision@1117300000() : Text;
+    BEGIN
+
+      EXIT('<precision,2:2><sign><integer thousand><decimals>');
+    END;
+
+    PROCEDURE GetConstant@1117300005(ID_P@1117300000 : Integer) : Text;
+    BEGIN
+
+      CASE ID_P OF
+        1: EXIT(Text001_G);
+        2: EXIT(Text002_G);
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+    }
+    END.
+  }
+}
+

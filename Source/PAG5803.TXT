@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.04;
   }
   PROPERTIES
   {
@@ -239,7 +239,9 @@
                       ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=TestReport;
+                      PromotedCategory=Report;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  ReportPrint.PrintItemJnlLine(Rec);
@@ -384,6 +386,18 @@
                            ENU=Specifies a description of the item on the journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Colour Description" }
 
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;

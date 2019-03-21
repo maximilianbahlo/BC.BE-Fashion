@@ -1,0 +1,122 @@
+﻿OBJECT Codeunit 5053738 POS JSON Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.11.17;
+    Time=10:05:09;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Count_L@50000 : Integer;
+          BEGIN
+
+            Reset;
+            StartObject;
+            AddElement('update');
+            StartArray;
+            FOR Count_L := 1 TO 5 DO BEGIN
+              StartObject;
+              AddElement2('name', 'NAME' + FORMAT(Count_L));
+              AddElement2('address', 'ADDRESS' + FORMAT(Count_L));
+              AddElement2('City', 'CITY' + FORMAT(Count_L));
+              EndObject;
+            END;
+            EndArray;
+            EndObject;
+
+            MESSAGE(ToString);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Utility_GC@50002 : Codeunit 5053330;
+      JSON_G@50000 : Text;
+
+    PROCEDURE Reset@50028();
+    BEGIN
+
+      CLEAR(JSON_G);
+    END;
+
+    PROCEDURE ToString@50007() : Text;
+    BEGIN
+
+      EXIT(JSON_G);
+    END;
+
+    PROCEDURE Add@50000(SubJson_G@50000 : Text);
+    BEGIN
+
+      JSON_G += SubJson_G;
+    END;
+
+    PROCEDURE AddElement@50009(Name_P@50000 : Text);
+    BEGIN
+
+      Separate;
+      JSON_G += STRSUBSTNO('"%1":', Name_P);
+    END;
+
+    PROCEDURE AddElement2@50021(Name_P@50000 : Text;Value_P@50001 : Text);
+    BEGIN
+
+      Separate;
+      Escape(Value_P);
+      JSON_G += STRSUBSTNO('"%1":"%2"', Name_P, Value_P);
+    END;
+
+    PROCEDURE StartArray@50012();
+    BEGIN
+
+      Separate;
+      JSON_G += '[';
+    END;
+
+    PROCEDURE EndArray@50013();
+    BEGIN
+
+      JSON_G += ']';
+    END;
+
+    PROCEDURE StartObject@50018();
+    BEGIN
+
+      Separate;
+      JSON_G += '{';
+    END;
+
+    PROCEDURE EndObject@50019();
+    BEGIN
+
+      JSON_G += '}';
+    END;
+
+    LOCAL PROCEDURE Escape@50015(VAR Value_P@50000 : Text);
+    BEGIN
+
+      Utility_GC.StrReplaceAll(Value_P, '\', '\\');
+      Utility_GC.StrReplaceAll(Value_P, '/', '\/');
+      Utility_GC.StrReplaceAll(Value_P, '"', '\"');
+    END;
+
+    LOCAL PROCEDURE Separate@50001();
+    BEGIN
+
+      IF STRLEN(JSON_G) > 0 THEN
+        IF JSON_G[STRLEN(JSON_G)] IN ['"', ']', '}'] THEN
+          JSON_G += ',';
+    END;
+
+    BEGIN
+    {
+
+      TC100096
+    }
+    END.
+  }
+}
+

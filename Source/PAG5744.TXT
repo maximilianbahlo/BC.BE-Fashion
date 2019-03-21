@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.04;
   }
   PROPERTIES
   {
@@ -63,6 +63,10 @@
                 ApplicationArea=#Location;
                 SourceExpr="Item No." }
 
+    { 5079218;2;Field     ;
+                SourceExpr="Item No. 2";
+                Visible=FALSE }
+
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -82,6 +86,18 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Transfer-from Bin Code";
                 Visible=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="EAN-Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Size }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die umgelagert werden.;

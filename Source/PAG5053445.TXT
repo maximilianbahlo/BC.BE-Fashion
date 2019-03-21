@@ -1,0 +1,101 @@
+﻿OBJECT Page 5053445 POS Check Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassenprüfposten;
+               ENU=POS Check Entry;
+               ESP=Kassenprüfposten;
+               FRA=Kassenprüfposten;
+               ITA=Kassenprüfposten;
+               DES=Kassenprüfposten;
+               DEA=Kassenprüfposten];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053346;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71501;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 71502;2  ;Field     ;
+                SourceExpr="Entry No." }
+
+    { 71503;2  ;Field     ;
+                SourceExpr="POS Check No." }
+
+    { 71504;2  ;Field     ;
+                SourceExpr="Line No." }
+
+    { 71000;2  ;Field     ;
+                SourceExpr="POS Document No." }
+
+    { 71516;2  ;Field     ;
+                SourceExpr="Failed Check" }
+
+    { 71509;2  ;Field     ;
+                SourceExpr="Stop POS";
+                Visible=false }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="Check Order";
+                Visible=false }
+
+    { 71506;2  ;Field     ;
+                SourceExpr="Check Type" }
+
+    { 71507;2  ;Field     ;
+                SourceExpr="Value Type" }
+
+    { 71508;2  ;Field     ;
+                SourceExpr="Check Filter";
+                Visible=false }
+
+    { 71510;2  ;Field     ;
+                SourceExpr="Notification Code";
+                Visible=false }
+
+    { 71511;2  ;Field     ;
+                SourceExpr="G/L Account Filter" }
+
+    { 71512;2  ;Field     ;
+                SourceExpr=Description;
+                Visible=false }
+
+    { 71513;2  ;Field     ;
+                SourceExpr="Created from User" }
+
+    { 71514;2  ;Field     ;
+                SourceExpr="Created Date" }
+
+    { 71515;2  ;Field     ;
+                SourceExpr="Created Time" }
+
+    { 71517;2  ;Field     ;
+                SourceExpr="Notification sent" }
+
+    { 71518;2  ;Field     ;
+                SourceExpr="Notification Time" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

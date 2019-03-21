@@ -1,0 +1,981 @@
+﻿OBJECT Table 5053276 Data Transfer from POS Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.18;
+    Time=11:27:55;
+    Version List=BE.POS 10.00 SIL,ARCHIVE;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               DataTransferFromPOS_LT@1000000000 : Record 5053276;
+             BEGIN
+               //Prüfe auf doppelte Einlesung
+               IF "Line Type" <> 'DE' THEN BEGIN
+                 DataTransferFromPOS_LT.RESET;
+                 DataTransferFromPOS_LT.SETCURRENTKEY("Receipt No.","Receipt Line No.",Branch,"POS No.","POS Process No.");
+                 DataTransferFromPOS_LT.SETRANGE("Receipt No.","Receipt No.");
+                 DataTransferFromPOS_LT.SETRANGE("Receipt Line No.","Receipt Line No.");
+                 DataTransferFromPOS_LT.SETRANGE(Branch,Branch);
+                 DataTransferFromPOS_LT.SETRANGE("POS No.","POS No.");
+                 DataTransferFromPOS_LT.SETRANGE("POS Process No.","POS Process No.");
+                 DataTransferFromPOS_LT.SETRANGE("Line Type","Line Type");
+                 IF "Line Type" = '21' THEN
+                   DataTransferFromPOS_LT.SETRANGE(Process,Process);
+                 IF NOT DataTransferFromPOS_LT.ISEMPTY THEN
+                   ERROR(STRSUBSTNO(Text001,"Receipt No.",Branch,"POS No."));
+               END;
+             END;
+
+    CaptionML=[DEU=Datenübernahme von Kasse Arch.;
+               ENU=Data Transfer from POS Archive;
+               ESP=Transferencia de datos de archivo TPV;
+               FRA=Transfert données archive caisse;
+               ITA=Trasferimenti dati da archivio POS;
+               DES=Datenübernahme von Kasse Arch.;
+               DEA=Datenübernahme von Kasse Arch.];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ReadIn Ser.No.      ;Integer       ;CaptionML=[DEU=Lfd.-Nr. Einlesung;
+                                                              ENU=ReadIn Ser.No.;
+                                                              ESP=Nº servidor lectura;
+                                                              FRA=Lecture nº de série;
+                                                              ITA=Num. serie lettura;
+                                                              DES=Lfd.-Nr. Einlesung;
+                                                              DEA=Lfd.-Nr. Einlesung] }
+    { 2   ;   ;Calculation Code    ;Text2         ;CaptionML=[DEU=Kalkulationscode;
+                                                              ENU=Calculation Code;
+                                                              ESP=Código cálculo;
+                                                              FRA=Code calcul;
+                                                              ITA=Codice calcolo;
+                                                              DES=Kalkulationscode;
+                                                              DEA=Kalkulationscode] }
+    { 3   ;   ;Unit Price          ;Text20        ;CaptionML=[DEU=Einkaufspreis;
+                                                              ENU=Unit Price;
+                                                              ESP=Precio unidad;
+                                                              FRA=Prix unitaire;
+                                                              ITA=Prezzo unità;
+                                                              DES=Einkaufspreis;
+                                                              DEA=Einkaufspreis] }
+    { 4   ;   ;Location Code       ;Text10        ;CaptionML=[DEU=Lagerortkennz;
+                                                              ENU=Location Code;
+                                                              ESP=Código ubicación;
+                                                              FRA=Code site;
+                                                              ITA=Codice ubicazione;
+                                                              DES=Lagerortkennz;
+                                                              DEA=Lagerortkennz] }
+    { 5   ;   ;Item Code           ;Text4         ;CaptionML=[DEU=Artikelkennz;
+                                                              ENU=Item Code;
+                                                              ESP=Código elemento;
+                                                              FRA=Code article;
+                                                              ITA=Codice articolo;
+                                                              DES=Artikelkennz;
+                                                              DEA=Artikelkennz] }
+    { 6   ;   ;Cashier No.         ;Text20        ;CaptionML=[DEU=Kassierernummer;
+                                                              ENU=Cashier No.;
+                                                              ESP=Nº cajero;
+                                                              FRA=Nº caissier;
+                                                              ITA=Num. cassiere;
+                                                              DES=Kassierernummer;
+                                                              DEA=Kassierernummer] }
+    { 7   ;   ;Date                ;Text10        ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 8   ;   ;Clock Time          ;Text10        ;CaptionML=[DEU=Uhrzeit;
+                                                              ENU=Clock Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Uhrzeit;
+                                                              DEA=Uhrzeit] }
+    { 9   ;   ;Discount            ;Text1         ;CaptionML=[DEU=Rabatt;
+                                                              ENU=Discount;
+                                                              ESP=Descuento;
+                                                              FRA=Réduction;
+                                                              ITA=Sconto;
+                                                              DES=Rabatt;
+                                                              DEA=Rabatt] }
+    { 10  ;   ;Return              ;Text1         ;CaptionML=[DEU=Rückgabe;
+                                                              ENU=Return;
+                                                              ESP=Devolución;
+                                                              FRA=Retour;
+                                                              ITA=Reso;
+                                                              DES=Rückgabe;
+                                                              DEA=Rückgabe] }
+    { 11  ;   ;Reduce              ;Text1         ;CaptionML=[DEU=Nachlass;
+                                                              ENU=Reduce;
+                                                              ESP=Reducir;
+                                                              FRA=Remise;
+                                                              ITA=Ribasso;
+                                                              DES=Nachlass;
+                                                              DEA=Nachlass] }
+    { 12  ;   ;Gross               ;Text1         ;CaptionML=[DEU=Brutto;
+                                                              ENU=Gross;
+                                                              ESP=Bruto;
+                                                              FRA=Brut;
+                                                              ITA=Lordo;
+                                                              DES=Brutto;
+                                                              DEA=Brutto] }
+    { 13  ;   ;Waregroup Code      ;Text1         ;CaptionML=[DEU=WarengrKnz;
+                                                              ENU=Waregroup Code;
+                                                              ESP=Código almacén;
+                                                              FRA=Code groupe marchandises;
+                                                              ITA=Codice gruppo merci;
+                                                              DES=WarengrKnz;
+                                                              DEA=WarengrKnz] }
+    { 14  ;   ;PLU-Price           ;Text20        ;CaptionML=[DEU=PLU-Preis;
+                                                              ENU=PLU-Price;
+                                                              ESP=Precio-PLU;
+                                                              FRA=Prix PLU;
+                                                              ITA=Prezzo PLU;
+                                                              DES=PLU-Preis;
+                                                              DEA=PLU-Preis] }
+    { 15  ;   ;Amount              ;Text20        ;CaptionML=[DEU=IST-Preis;
+                                                              ENU=Amount;
+                                                              ESP=Importe;
+                                                              FRA=Montant;
+                                                              ITA=Importo;
+                                                              DES=IST-Preis;
+                                                              DEA=IST-Preis] }
+    { 16  ;   ;Item No.            ;Text20        ;CaptionML=[DEU=Artikelnummer;
+                                                              ENU=Item No.;
+                                                              ESP=Nº elemento;
+                                                              FRA=Nº article;
+                                                              ITA=Num. articolo;
+                                                              DES=Artikelnummer;
+                                                              DEA=Artikelnummer] }
+    { 17  ;   ;Total Quantity      ;Text10        ;CaptionML=[DEU=Gesmenge;
+                                                              ENU=Total Quantity;
+                                                              ESP=Cantidad total;
+                                                              FRA=Quantité totale;
+                                                              ITA=Quantità totale;
+                                                              DES=Gesmenge;
+                                                              DEA=Gesmenge] }
+    { 18  ;   ;Discount Amount     ;Text10        ;CaptionML=[DEU=Rabattbetrag;
+                                                              ENU=Discount Amount;
+                                                              ESP=Importe descuento;
+                                                              FRA=Montant réduction;
+                                                              ITA=Importo sconto;
+                                                              DES=Rabattbetrag;
+                                                              DEA=Rabattbetrag] }
+    { 19  ;   ;Discount %          ;Text10        ;CaptionML=[DEU=Rabattprozent;
+                                                              ENU=Discount %;
+                                                              ESP=Descuento %;
+                                                              FRA=% réduction;
+                                                              ITA=Sconto %;
+                                                              DES=Rabattprozent;
+                                                              DEA=Rabattprozent] }
+    { 20  ;   ;Reduce Amount       ;Text10        ;CaptionML=[DEU=Nachlassbetrag;
+                                                              ENU=Reduce Amount;
+                                                              ESP=Reducir importe;
+                                                              FRA=Montant remise;
+                                                              ITA=Ridurre importo;
+                                                              DES=Nachlassbetrag;
+                                                              DEA=Nachlassbetrag] }
+    { 21  ;   ;POS No.             ;Text10        ;CaptionML=[DEU=Kassennummer;
+                                                              ENU=POS No.;
+                                                              ESP=Nº TPV;
+                                                              FRA=Nº caisse;
+                                                              ITA=POS num.;
+                                                              DES=Kassennummer;
+                                                              DEA=Kassennummer] }
+    { 22  ;   ;Journal Batch Name  ;Code20        ;CaptionML=[DEU=BuchBlattName;
+                                                              ENU=Journal Batch Name;
+                                                              ESP=Nombre lote diario;
+                                                              FRA=Nom feuille;
+                                                              ITA=Nome registro;
+                                                              DES=BuchBlattName;
+                                                              DEA=BuchBlattName] }
+    { 23  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnummer;
+                                                              ENU=Document No.;
+                                                              ESP=Nº documento;
+                                                              FRA=Nº document;
+                                                              ITA=Num. documento;
+                                                              DES=Belegnummer;
+                                                              DEA=Belegnummer] }
+    { 24  ;   ;Price Unit          ;Text10        ;CaptionML=[DEU=Preiseinheit;
+                                                              ENU=Price Unit;
+                                                              ESP=Precio unidad;
+                                                              FRA=Unité de prix;
+                                                              ITA=Unità prezzo;
+                                                              DES=Preiseinheit;
+                                                              DEA=Preiseinheit] }
+    { 25  ;   ;Receipt Discout Amount;Text10      ;CaptionML=[DEU=Bonrabattbetr;
+                                                              ENU=Receipt Discout Amount;
+                                                              ESP=Importe descuento recibo;
+                                                              FRA=Montant réduction bon;
+                                                              ITA=Importo sconto scontrino;
+                                                              DES=Bonrabattbetr;
+                                                              DEA=Bonrabattbetr] }
+    { 26  ;   ;Receipt Discount %  ;Text10        ;CaptionML=[DEU=Bonrabattproz;
+                                                              ENU=Receipt Discount %;
+                                                              ESP=Descuento recibo %;
+                                                              FRA=% réduction bon;
+                                                              ITA=Sconto scontrino %;
+                                                              DES=Bonrabattproz;
+                                                              DEA=Bonrabattproz] }
+    { 27  ;   ;Receipt Quantity    ;Integer       ;CaptionML=[DEU=Bonanz;
+                                                              ENU=Receipt Quantity;
+                                                              ESP=Cantidad recibo;
+                                                              FRA=Quantité bons;
+                                                              ITA=Quantità scontrino;
+                                                              DES=Bonanz;
+                                                              DEA=Bonanz] }
+    { 28  ;   ;Sum                 ;Decimal       ;CaptionML=[DEU=Summe;
+                                                              ENU=Sum;
+                                                              ESP=Suma;
+                                                              FRA=Total;
+                                                              ITA=Somma;
+                                                              DES=Summe;
+                                                              DEA=Summe] }
+    { 29  ;   ;Total               ;Text20        ;CaptionML=[DEU=Bonendsumme;
+                                                              ENU=Total;
+                                                              ESP=Total;
+                                                              FRA=Total;
+                                                              ITA=Totale;
+                                                              DES=Bonendsumme;
+                                                              DEA=Bonendsumme] }
+    { 30  ;   ;Entry Type          ;Integer       ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type;
+                                                              ESP=Tipo de entrada;
+                                                              FRA=Type écriture;
+                                                              ITA=Tipo voce;
+                                                              DES=Postenart;
+                                                              DEA=Postenart] }
+    { 31  ;   ;Branch              ;Text10        ;CaptionML=[DEU=Filiale;
+                                                              ENU=Branch;
+                                                              ESP=Filial;
+                                                              FRA=Succursale;
+                                                              ITA=Filiale;
+                                                              DES=Filiale;
+                                                              DEA=Filiale] }
+    { 32  ;   ;New Branch          ;Text10        ;CaptionML=[DEU=NeuFiliale;
+                                                              ENU=New Branch;
+                                                              ESP=Nueva filial;
+                                                              FRA=Nouvelle succursale;
+                                                              ITA=Nuova filiale;
+                                                              DES=NeuFiliale;
+                                                              DEA=NeuFiliale] }
+    { 33  ;   ;Discount Receiver   ;Text20        ;CaptionML=[DEU=Rabattempfänger;
+                                                              ENU=Discount Receiver;
+                                                              ESP=Receptor descuento;
+                                                              FRA=Destinataire réduction;
+                                                              ITA=Beneficiario dello sconto;
+                                                              DES=Rabattempfänger;
+                                                              DEA=Rabattempfänger] }
+    { 34  ;   ;Customer No.        ;Text20        ;CaptionML=[DEU=Kundennummer;
+                                                              ENU=Customer No.;
+                                                              ESP=Nº cliente;
+                                                              FRA=Nº client;
+                                                              ITA=Num. cliente;
+                                                              DES=Kundennummer;
+                                                              DEA=Kundennummer] }
+    { 35  ;   ;Time                ;Text10        ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Zeit;
+                                                              DEA=Zeit] }
+    { 36  ;   ;Transaction Type    ;Text1         ;CaptionML=[DEU=Transaktionstyp;
+                                                              ENU=Transaction Type;
+                                                              ESP=Tipo transacción;
+                                                              FRA=Type transaction;
+                                                              ITA=Tipo transazione;
+                                                              DES=Transaktionstyp;
+                                                              DEA=Transaktionstyp] }
+    { 37  ;   ;Ware Group          ;Text10        ;CaptionML=[DEU=Warengruppe;
+                                                              ENU=Ware Group;
+                                                              ESP=Grupo almacén;
+                                                              FRA=Groupe marchandises;
+                                                              ITA=Gruppo merci;
+                                                              DES=Warengruppe;
+                                                              DEA=Warengruppe] }
+    { 38  ;   ;Receipt No.         ;Text10        ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 39  ;   ;Document Posting Type;Text1        ;CaptionML=[DEU=Belegbuchungstyp;
+                                                              ENU=Document Posting Type;
+                                                              ESP=Tipo publicación documento;
+                                                              FRA=Type comptabilisation document;
+                                                              ITA=Tipo registrazione documento;
+                                                              DES=Belegbuchungstyp;
+                                                              DEA=Belegbuchungstyp] }
+    { 40  ;   ;Position Posting Type;Text1        ;CaptionML=[DEU=Positionsbuchungstyp;
+                                                              ENU=Position Posting Type;
+                                                              ESP=Tipo publicación posición;
+                                                              FRA=Type comptabilisation position;
+                                                              ITA=Tipo registrazione posizione;
+                                                              DES=Positionsbuchungstyp;
+                                                              DEA=Positionsbuchungstyp] }
+    { 41  ;   ;Reversal Receipt No.;Text4         ;CaptionML=[DEU=StornoBonnr;
+                                                              ENU=Reversal Receipt No.;
+                                                              ESP=Nº recibo anulación;
+                                                              FRA=Nº bon annulation;
+                                                              ITA=Num. scontrino storno;
+                                                              DES=StornoBonnr;
+                                                              DEA=StornoBonnr] }
+    { 42  ;   ;Barcode             ;Text22        ;CaptionML=[DEU=Barcode;
+                                                              ENU=Barcode;
+                                                              ESP=Barcode;
+                                                              FRA=Barcode;
+                                                              ITA=Barcode;
+                                                              DES=Barcode;
+                                                              DEA=Barcode] }
+    { 43  ;   ;Currency Code       ;Text10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode] }
+    { 44  ;   ;Exchange Rate       ;Text10        ;CaptionML=[DEU=Wechselkurs;
+                                                              ENU=Exchange Rate;
+                                                              ESP=Tipo de cambio;
+                                                              FRA=Taux de change;
+                                                              ITA=Tasso di cambio;
+                                                              DES=Wechselkurs;
+                                                              DEA=Wechselkurs] }
+    { 45  ;   ;Process             ;Text1         ;CaptionML=[DEU=Vorgang;
+                                                              ENU=Process;
+                                                              ESP=Proceso;
+                                                              FRA=Processus;
+                                                              ITA=Processo;
+                                                              DES=Vorgang;
+                                                              DEA=Vorgang] }
+    { 46  ;   ;Type                ;Text1         ;CaptionML=[DEU=Art;
+                                                              ENU=Type;
+                                                              ESP=Tipo;
+                                                              FRA=Type;
+                                                              ITA=Tipo;
+                                                              DES=Art;
+                                                              DEA=Art] }
+    { 47  ;   ;Account Number      ;Text20        ;CaptionML=[DEU=Kontonummer;
+                                                              ENU=Account Number;
+                                                              ESP=Número cuenta;
+                                                              FRA=Numéro compte;
+                                                              ITA=Numero conto;
+                                                              DES=Kontonummer;
+                                                              DEA=Kontonummer] }
+    { 48  ;   ;Posting Text        ;Text50        ;CaptionML=[DEU=Buchungstext;
+                                                              ENU=Posting Text;
+                                                              ESP=Publicando texto;
+                                                              FRA=Texte comptabilisation;
+                                                              ITA=Testo registrazione;
+                                                              DES=Buchungstext;
+                                                              DEA=Buchungstext] }
+    { 49  ;   ;Identification No.  ;Text20        ;CaptionML=[DEU=Kennnummer;
+                                                              ENU=Identification No.;
+                                                              ESP=Nº identificación;
+                                                              FRA=Nº identification;
+                                                              ITA=Num. identificativo;
+                                                              DES=Kennnummer;
+                                                              DEA=Kennnummer] }
+    { 50  ;   ;External Document No.;Text20       ;CaptionML=[DEU=Ext. Belegnummer;
+                                                              ENU=External Document No.;
+                                                              ESP=Nº documento externo;
+                                                              FRA=Nº document externe;
+                                                              ITA=Num. documento esterno;
+                                                              DES=Ext. Belegnummer;
+                                                              DEA=Ext. Belegnummer] }
+    { 51  ;   ;Journal Template    ;Code10        ;CaptionML=[DEU=BuchBlattVorlage;
+                                                              ENU=Journal Template;
+                                                              ESP=Plantilla diario;
+                                                              FRA=Modèle feuille;
+                                                              ITA=Modello registro;
+                                                              DES=BuchBlattVorlage;
+                                                              DEA=BuchBlattVorlage] }
+    { 52  ;   ;Automatic Posting   ;Boolean       ;CaptionML=[DEU=Automatisch buchen;
+                                                              ENU=Automatic Posting;
+                                                              ESP=Publicación automática;
+                                                              FRA=Compta. automatique;
+                                                              ITA=Registrazione automatica;
+                                                              DES=automatisch buchen;
+                                                              DEA=automatisch buchen] }
+    { 53  ;   ;Amount of Currency  ;Text20        ;CaptionML=[DEU=Betrag in Währung;
+                                                              ENU=Amount of Currency;
+                                                              ESP=Importe de divisa;
+                                                              FRA=Montant en devise;
+                                                              ITA=Importo di valuta;
+                                                              DES=Betrag in Währung;
+                                                              DEA=Betrag in Währung] }
+    { 54  ;   ;Compress Financial Datas;Boolean   ;CaptionML=[DEU=FIBU-Daten komprimieren;
+                                                              ENU=Compress Financial Datas;
+                                                              ESP=Comprimir datos libro mayor;
+                                                              FRA=Comprimer données grand livre;
+                                                              ITA=Comprimere dati di contabilità generale;
+                                                              DES=Fibu-Daten komprimieren;
+                                                              DEA=Fibu-Daten komprimieren] }
+    { 55  ;   ;Reason Code         ;Code10        ;CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code;
+                                                              ESP=Razón código;
+                                                              FRA=Code motif;
+                                                              ITA=Codice motivazione;
+                                                              DES=Ursachencode;
+                                                              DEA=Ursachencode] }
+    { 58  ;   ;Card No.            ;Code10        ;CaptionML=[DEU=Kartennr.;
+                                                              ENU=Card No.;
+                                                              ESP=Nº tarjeta;
+                                                              FRA=Nº carte;
+                                                              ITA=Num. carta;
+                                                              DES=Kartennr.;
+                                                              DEA=Kartennr.] }
+    { 59  ;   ;Receipt Line        ;Text10        ;CaptionML=[DEU=BonZeilen;
+                                                              ENU=Receipt Line;
+                                                              ESP=Línea recibo;
+                                                              FRA=Ligne bon;
+                                                              ITA=Riga scontrino;
+                                                              DES=BonZeilen;
+                                                              DEA=BonZeilen] }
+    { 60  ;   ;Department          ;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Kostenstelle;
+                                                              ENU=Department;
+                                                              ESP=Departamento;
+                                                              FRA=Département;
+                                                              ITA=Dipartimento;
+                                                              DES=Kostenstelle;
+                                                              DEA=Kostenstelle] }
+    { 61  ;   ;Project             ;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Kostenträger;
+                                                              ENU=Project;
+                                                              ESP=Proyecto;
+                                                              FRA=Projet;
+                                                              ITA=Progetto;
+                                                              DES=Kostenträger;
+                                                              DEA=Kostenträger] }
+    { 70  ;   ;Purchase on Account ;Option        ;CaptionML=[DEU=Rechnungsverkauf;
+                                                              ENU=Purchase on Account;
+                                                              ESP=Compra a cuenta;
+                                                              FRA=Achat sur facture;
+                                                              ITA=Acquisto in acconto;
+                                                              DES=Rechnungsverkauf;
+                                                              DEA=Rechnungsverkauf];
+                                                   OptionString=0,1,2 }
+    { 71  ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code;
+                                                              ESP=Código variante;
+                                                              FRA=Code variante;
+                                                              ITA=Codice variante;
+                                                              DES=Variantencode;
+                                                              DEA=Variantencode] }
+    { 72  ;   ;G/L Account Tender  ;Code20        ;CaptionML=[DEU=Sachkonto ZAMI;
+                                                              ENU=G/L Account Tender;
+                                                              ESP=Medio pago cuenta libro mayor;
+                                                              FRA=Moyens de paiement compte général;
+                                                              ITA=Mezzo di pagamento conto Co.ge;
+                                                              DES=Sachkonto ZAMI;
+                                                              DEA=Sachkonto ZAMI] }
+    { 73  ;   ;Open Item Balance   ;Boolean       ;CaptionML=[DEU=OP Ausgleich;
+                                                              ENU=Open Item Balance;
+                                                              ESP=Abrir balance elemento;
+                                                              FRA=Rapprochement postes non soldés;
+                                                              ITA=Saldo voce aperta;
+                                                              DES=OP Ausgleich;
+                                                              DEA=OP Ausgleich] }
+    { 74  ;   ;Sales Type          ;Code1         ;CaptionML=[DEU=Verkaufsart;
+                                                              ENU=Sales Type;
+                                                              ESP=Tipo de venta;
+                                                              FRA=Type ventes;
+                                                              ITA=Tipo di vendite;
+                                                              DES=Verkaufsart;
+                                                              DEA=Verkaufsart] }
+    { 75  ;   ;Ident No.           ;Code20        ;CaptionML=[DEU=Identnummer;
+                                                              ENU=Ident No.;
+                                                              ESP=Nº identificación;
+                                                              FRA=Nº identification;
+                                                              ITA=Num. Ident.;
+                                                              DES=Identnummer;
+                                                              DEA=Identnummer] }
+    { 76  ;   ;EAN                 ;Code20        ;CaptionML=[DEU=EAN;
+                                                              ENU=EAN;
+                                                              ESP=EAN;
+                                                              FRA=EAN;
+                                                              ITA=EAN;
+                                                              DES=EAN;
+                                                              DEA=EAN] }
+    { 77  ;   ;Sales Location      ;Code10        ;CaptionML=[DEU=Verkaufslagerort;
+                                                              ENU=Sales Location;
+                                                              ESP=Ubicación venta;
+                                                              FRA=Site vente;
+                                                              ITA=Ubicazione vendita;
+                                                              DES=Verkaufslagerort;
+                                                              DEA=Verkaufslagerort] }
+    { 78  ;   ;Customer Name       ;Text50        ;CaptionML=[DEU=Kundenname;
+                                                              ENU=Customer Name;
+                                                              ESP=Nombre cliente;
+                                                              FRA=Nom client;
+                                                              ITA=Nome cliente;
+                                                              DES=Kundenname;
+                                                              DEA=Kundenname] }
+    { 79  ;   ;Customer First Name ;Text50        ;CaptionML=[DEU=Kundenvorname;
+                                                              ENU=Customer First Name;
+                                                              ESP=Nombre cliente;
+                                                              FRA=Prénom client;
+                                                              ITA=Primo nome cliente;
+                                                              DES=Kundenvorname;
+                                                              DEA=Kundenvorname] }
+    { 80  ;   ;Artikeltext         ;Text50        ;CaptionML=[DEU=Artikeltext;
+                                                              ENU=Artikeltext;
+                                                              ESP=Texto elemento;
+                                                              FRA=Texte article;
+                                                              ITA=Testo articolo;
+                                                              DES=Artikeltext;
+                                                              DEA=Artikeltext] }
+    { 81  ;   ;Swap Location       ;Boolean       ;CaptionML=[DEU=Lagerorte vertauschen;
+                                                              ENU=Swap Location;
+                                                              ESP=Cambiar ubicación;
+                                                              FRA=Échanger site;
+                                                              ITA=Scambiare ubicazione;
+                                                              DES=Lagerorte vertauschen;
+                                                              DEA=Lagerorte vertauschen] }
+    { 82  ;   ;Bonus               ;Code10        ;CaptionML=[DEU=Praemie;
+                                                              ENU=Bonus;
+                                                              ESP=Bono;
+                                                              FRA=Bonus;
+                                                              ITA=Bonus;
+                                                              DES=Praemie;
+                                                              DEA=Praemie] }
+    { 83  ;   ;Receipt Line No.    ;Integer       ;CaptionML=[DEU=Bonzeilennr.;
+                                                              ENU=Receipt Line No.;
+                                                              ESP=Nº línea recibo;
+                                                              FRA=Nº ligne bon;
+                                                              ITA=Num. riga scontrino;
+                                                              DES=Bonzeilennr.;
+                                                              DEA=Bonzeilennr.] }
+    { 85  ;   ;Customer Entrys Posting;Boolean    ;CaptionML=[DEU=Debitorenpostenbuchung;
+                                                              ENU=Customer Entrys Posting;
+                                                              ESP=Publicación entrada cliente;
+                                                              FRA=Compta. écriture client;
+                                                              ITA=Registrazione voce cliente;
+                                                              DES=Debitorenpostenbuchung;
+                                                              DEA=Debitorenpostenbuchung] }
+    { 86  ;   ;EntryType           ;Text1         ;CaptionML=[DEU=EntryType;
+                                                              ENU=EntryType;
+                                                              ESP=EntryType;
+                                                              FRA=EntryType;
+                                                              ITA=EntryType;
+                                                              DES=EntryType;
+                                                              DEA=EntryType] }
+    { 87  ;   ;Unknown ID          ;Text30        ;CaptionML=[DEU=Unbekannte ID;
+                                                              ENU=Unknown ID;
+                                                              ESP=ID desconocido;
+                                                              FRA=Nº ID inconnu;
+                                                              ITA=ID sconosciuto;
+                                                              DES=Unbekannte ID;
+                                                              DEA=Unbekannte ID];
+                                                   Editable=No }
+    { 88  ;   ;POS Process No.     ;Text30        ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 89  ;   ;Employee Discount Amount (LCY);Text10;
+                                                   CaptionML=[DEU=Mitarbeiterrabattbetrag (MW);
+                                                              ENU=Employee Discount Amount (LCY);
+                                                              ESP=Importe descuento empleado (LCY);
+                                                              FRA=Montant réduction employé DS;
+                                                              ITA=Importo sconto dipendente (VL);
+                                                              DES=Mitarbeiterrabattbetrag (MW);
+                                                              DEA=Mitarbeiterrabattbetrag (MW)] }
+    { 90  ;   ;Resource No.        ;Code20        ;CaptionML=[DEU=Ressourcennr.;
+                                                              ENU=Resource No.;
+                                                              ESP=Nº recurso;
+                                                              FRA=Nº ressource;
+                                                              ITA=Risorsa num.;
+                                                              DES=Ressourcennr.;
+                                                              DEA=Ressourcennr.] }
+    { 91  ;   ;Return Reason       ;Code10        ;CaptionML=[DEU=Reklamationscode;
+                                                              ENU=Return Reason;
+                                                              ESP=Razón devolución;
+                                                              FRA=Motif retour;
+                                                              ITA=Motivazione reso;
+                                                              DES=Reklamationscode;
+                                                              DEA=Reklamationscode] }
+    { 92  ;   ;Package No.         ;Code20        ;CaptionML=[DEU=Paketnr.;
+                                                              ENU=Package No.;
+                                                              ESP=número de paquetes.;
+                                                              FRA=Numéro de colis.;
+                                                              ITA=numero di pacchetto.;
+                                                              DES=Paketnr.;
+                                                              DEA=Paketnr.] }
+    { 93  ;   ;Warehouse Receipt No.;Code20       ;CaptionML=[DEU=Wareneingangsnummer;
+                                                              ENU=Warehouse Receipt No.;
+                                                              ESP=número de recibo;
+                                                              FRA=Numéro de réception;
+                                                              ITA=numero di ricevuta;
+                                                              DES=Wareneingangsnummer;
+                                                              DEA=Wareneingangsnummer] }
+    { 94  ;   ;Package registered  ;Boolean       ;CaptionML=[DEU=Packet registriert;
+                                                              ENU=Package registered;
+                                                              ESP=el paquete registrado;
+                                                              FRA=paquet enregistré;
+                                                              ITA=Packet registrati;
+                                                              DES=Packet registriert;
+                                                              DEA=Packet registriert] }
+    { 95  ;   ;Create Order        ;Boolean       ;CaptionML=[DEU=Kundenauftrag erstellen;
+                                                              ENU=Create Order;
+                                                              ESP=Crear pedido de cliente;
+                                                              FRA=Créer une commande de vente;
+                                                              ITA=Creare ordini di vendita;
+                                                              DES=Kundenauftrag erstellen;
+                                                              DEA=Kundenauftrag erstellen] }
+    { 96  ;   ;Campaign Code       ;Code20        ;CaptionML=[DEU=Kampagnencode;
+                                                              ENU=Campaign Code;
+                                                              ESP=Código campaña;
+                                                              FRA=Code campagne;
+                                                              ITA=Codice campagna;
+                                                              DES=Kampagnencode;
+                                                              DEA=Kampagnencode] }
+    { 100 ;   ;POS Document No.    ;Code20        ;CaptionML=[DEU=Kassenbelegnummer;
+                                                              ENU=POS Document No.;
+                                                              ESP=Nº documento TPV;
+                                                              FRA=Nº document caisse;
+                                                              ITA=Num. documento POS;
+                                                              DES=Kassenbelegnummer;
+                                                              DEA=Kassenbelegnummer] }
+    { 101 ;   ;Line Type           ;Code10        ;CaptionML=[DEU=Satzart;
+                                                              ENU=Line Type;
+                                                              ESP=Tipo línea;
+                                                              FRA=Type ligne;
+                                                              ITA=Tipo riga;
+                                                              DES=Satzart;
+                                                              DEA=Satzart] }
+    { 102 ;   ;Serial No.          ;BigInteger    ;CaptionML=[DEU=Lfd. Nr;
+                                                              ENU=Serial No.;
+                                                              ESP=Nº serie;
+                                                              FRA=Nº de série;
+                                                              ITA=Num. seriale;
+                                                              DES=Lfd. Nr;
+                                                              DEA=Lfd. Nr] }
+    { 10000;  ;Trans Location Code ;Code10        ;CaptionML=[DEU=Trans Location Code;
+                                                              ENU=Trans Location Code;
+                                                              ESP=Trans Location Code;
+                                                              FRA=Trans Location Code;
+                                                              ITA=Trans Location Code;
+                                                              DES=Trans Location Code;
+                                                              DEA=Trans Location Code] }
+    { 10001;  ;Trans POS           ;Code10        ;CaptionML=[DEU=Trans POS;
+                                                              ENU=Trans POS;
+                                                              ESP=Trans POS;
+                                                              FRA=Trans POS;
+                                                              ITA=Trans POS;
+                                                              DES=Trans POS;
+                                                              DEA=Trans POS] }
+    { 10002;  ;Trans Line No.      ;Integer       ;CaptionML=[DEU=Trans Line No.;
+                                                              ENU=Trans Line No.;
+                                                              ESP=Trans Line No.;
+                                                              FRA=Trans Line No.;
+                                                              ITA=Trans Line No.;
+                                                              DES=Trans Line No.;
+                                                              DEA=Trans Line No.] }
+    { 5053300;;Repl Reserve Text1  ;Text50        ;CaptionML=[DEU=Repl Reserve Text1;
+                                                              ENU=Repl Reserve Text1;
+                                                              ESP=Repl Reserve Text1;
+                                                              FRA=Repl Reserve Text1;
+                                                              ITA=Repl Reserve Text1;
+                                                              DES=Repl Reserve Text1;
+                                                              DEA=Repl Reserve Text1] }
+    { 5053301;;Repl Reserve Text2  ;Text50        ;CaptionML=[DEU=Repl Reserve Text2;
+                                                              ENU=Repl Reserve Text2;
+                                                              ESP=Repl Reserve Text2;
+                                                              FRA=Repl Reserve Text2;
+                                                              ITA=Repl Reserve Text2;
+                                                              DES=Repl Reserve Text2;
+                                                              DEA=Repl Reserve Text2] }
+    { 5053302;;Repl Reserve Text3  ;Text50        ;CaptionML=[DEU=Repl Reserve Text3;
+                                                              ENU=Repl Reserve Text3;
+                                                              ESP=Repl Reserve Text3;
+                                                              FRA=Repl Reserve Text3;
+                                                              ITA=Repl Reserve Text3;
+                                                              DES=Repl Reserve Text3;
+                                                              DEA=Repl Reserve Text3] }
+    { 5053303;;Repl Reserve Text4  ;Text50        ;CaptionML=[DEU=Repl Reserve Text4;
+                                                              ENU=Repl Reserve Text4;
+                                                              ESP=Repl Reserve Text4;
+                                                              FRA=Repl Reserve Text4;
+                                                              ITA=Repl Reserve Text4;
+                                                              DES=Repl Reserve Text4;
+                                                              DEA=Repl Reserve Text4] }
+    { 5053304;;Repl Reserve Text5  ;Text50        ;CaptionML=[DEU=Repl Reserve Text5;
+                                                              ENU=Repl Reserve Text5;
+                                                              ESP=Repl Reserve Text5;
+                                                              FRA=Repl Reserve Text5;
+                                                              ITA=Repl Reserve Text5;
+                                                              DES=Repl Reserve Text5;
+                                                              DEA=Repl Reserve Text5] }
+    { 5053305;;Repl Reserve Boolean1;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean1;
+                                                              ENU=Repl Reserve Boolean1;
+                                                              ESP=Repl Reserve Boolean1;
+                                                              FRA=Repl Reserve Boolean1;
+                                                              ITA=Repl Reserve Boolean1;
+                                                              DES=Repl Reserve Boolean1;
+                                                              DEA=Repl Reserve Boolean1] }
+    { 5053306;;Repl Reserve Boolean2;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean2;
+                                                              ENU=Repl Reserve Boolean2;
+                                                              ESP=Repl Reserve Boolean2;
+                                                              FRA=Repl Reserve Boolean2;
+                                                              ITA=Repl Reserve Boolean2;
+                                                              DES=Repl Reserve Boolean2;
+                                                              DEA=Repl Reserve Boolean2] }
+    { 5053307;;Repl Reserve Boolean3;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean3;
+                                                              ENU=Repl Reserve Boolean3;
+                                                              ESP=Repl Reserve Boolean3;
+                                                              FRA=Repl Reserve Boolean3;
+                                                              ITA=Repl Reserve Boolean3;
+                                                              DES=Repl Reserve Boolean3;
+                                                              DEA=Repl Reserve Boolean3] }
+    { 5053308;;Repl Reserve Boolean4;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean4;
+                                                              ENU=Repl Reserve Boolean4;
+                                                              ESP=Repl Reserve Boolean4;
+                                                              FRA=Repl Reserve Boolean4;
+                                                              ITA=Repl Reserve Boolean4;
+                                                              DES=Repl Reserve Boolean4;
+                                                              DEA=Repl Reserve Boolean4] }
+    { 5053309;;Repl Reserve Boolean5;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean5;
+                                                              ENU=Repl Reserve Boolean5;
+                                                              ESP=Repl Reserve Boolean5;
+                                                              FRA=Repl Reserve Boolean5;
+                                                              ITA=Repl Reserve Boolean5;
+                                                              DES=Repl Reserve Boolean5;
+                                                              DEA=Repl Reserve Boolean5] }
+    { 5053310;;Repl Reserve Option1;Option        ;CaptionML=[DEU=Repl Reserve Option1;
+                                                              ENU=Repl Reserve Option1;
+                                                              ESP=Repl Reserve Option1;
+                                                              FRA=Repl Reserve Option1;
+                                                              ITA=Repl Reserve Option1;
+                                                              DES=Repl Reserve Option1;
+                                                              DEA=Repl Reserve Option1];
+                                                   OptionString=0,1 }
+    { 5053311;;Repl Reserve Option2;Option        ;CaptionML=[DEU=Repl Reserve Option2;
+                                                              ENU=Repl Reserve Option2;
+                                                              ESP=Repl Reserve Option2;
+                                                              FRA=Repl Reserve Option2;
+                                                              ITA=Repl Reserve Option2;
+                                                              DES=Repl Reserve Option2;
+                                                              DEA=Repl Reserve Option2];
+                                                   OptionString=0,1 }
+    { 5053312;;Repl Reserve Option3;Option        ;CaptionML=[DEU=Repl Reserve Option3;
+                                                              ENU=Repl Reserve Option3;
+                                                              ESP=Repl Reserve Option3;
+                                                              FRA=Repl Reserve Option3;
+                                                              ITA=Repl Reserve Option3;
+                                                              DES=Repl Reserve Option3;
+                                                              DEA=Repl Reserve Option3];
+                                                   OptionString=0,1 }
+    { 5053313;;Repl Reserve Option4;Option        ;CaptionML=[DEU=Repl Reserve Option4;
+                                                              ENU=Repl Reserve Option4;
+                                                              ESP=Repl Reserve Option4;
+                                                              FRA=Repl Reserve Option4;
+                                                              ITA=Repl Reserve Option4;
+                                                              DES=Repl Reserve Option4;
+                                                              DEA=Repl Reserve Option4];
+                                                   OptionString=0,1 }
+    { 5053314;;Repl Reserve Option5;Option        ;CaptionML=[DEU=Repl Reserve Option5;
+                                                              ENU=Repl Reserve Option5;
+                                                              ESP=Repl Reserve Option5;
+                                                              FRA=Repl Reserve Option5;
+                                                              ITA=Repl Reserve Option5;
+                                                              DES=Repl Reserve Option5;
+                                                              DEA=Repl Reserve Option5];
+                                                   OptionString=0,1 }
+    { 5053315;;Repl Reserve Integer1;Integer      ;CaptionML=[DEU=Repl Reserve Integer1;
+                                                              ENU=Repl Reserve Integer1;
+                                                              ESP=Repl Reserve Integer1;
+                                                              FRA=Repl Reserve Integer1;
+                                                              ITA=Repl Reserve Integer1;
+                                                              DES=Repl Reserve Integer1;
+                                                              DEA=Repl Reserve Integer1] }
+    { 5053316;;Repl Reserve Integer2;Integer      ;CaptionML=[DEU=Repl Reserve Integer2;
+                                                              ENU=Repl Reserve Integer2;
+                                                              ESP=Repl Reserve Integer2;
+                                                              FRA=Repl Reserve Integer2;
+                                                              ITA=Repl Reserve Integer2;
+                                                              DES=Repl Reserve Integer2;
+                                                              DEA=Repl Reserve Integer2] }
+    { 5053317;;Repl Reserve Integer3;Integer      ;CaptionML=[DEU=Repl Reserve Integer3;
+                                                              ENU=Repl Reserve Integer3;
+                                                              ESP=Repl Reserve Integer3;
+                                                              FRA=Repl Reserve Integer3;
+                                                              ITA=Repl Reserve Integer3;
+                                                              DES=Repl Reserve Integer3;
+                                                              DEA=Repl Reserve Integer3] }
+    { 5053318;;Repl Reserve Integer4;Integer      ;CaptionML=[DEU=Repl Reserve Integer4;
+                                                              ENU=Repl Reserve Integer4;
+                                                              ESP=Repl Reserve Integer4;
+                                                              FRA=Repl Reserve Integer4;
+                                                              ITA=Repl Reserve Integer4;
+                                                              DES=Repl Reserve Integer4;
+                                                              DEA=Repl Reserve Integer4] }
+    { 5053319;;Repl Reserve Integer5;Integer      ;CaptionML=[DEU=Repl Reserve Integer5;
+                                                              ENU=Repl Reserve Integer5;
+                                                              ESP=Repl Reserve Integer5;
+                                                              FRA=Repl Reserve Integer5;
+                                                              ITA=Repl Reserve Integer5;
+                                                              DES=Repl Reserve Integer5;
+                                                              DEA=Repl Reserve Integer5] }
+    { 5053320;;Repl Reserve Code1  ;Code20        ;CaptionML=[DEU=Repl Reserve Code1;
+                                                              ENU=Repl Reserve Code1;
+                                                              ESP=Repl Reserve Code1;
+                                                              FRA=Repl Reserve Code1;
+                                                              ITA=Repl Reserve Code1;
+                                                              DES=Repl Reserve Code1;
+                                                              DEA=Repl Reserve Code1] }
+    { 5053321;;Repl Reserve Code2  ;Code20        ;CaptionML=[DEU=Repl Reserve Code2;
+                                                              ENU=Repl Reserve Code2;
+                                                              ESP=Repl Reserve Code2;
+                                                              FRA=Repl Reserve Code2;
+                                                              ITA=Repl Reserve Code2;
+                                                              DES=Repl Reserve Code2;
+                                                              DEA=Repl Reserve Code2] }
+    { 5053322;;Repl Reserve Code3  ;Code20        ;CaptionML=[DEU=Repl Reserve Code3;
+                                                              ENU=Repl Reserve Code3;
+                                                              ESP=Repl Reserve Code3;
+                                                              FRA=Repl Reserve Code3;
+                                                              ITA=Repl Reserve Code3;
+                                                              DES=Repl Reserve Code3;
+                                                              DEA=Repl Reserve Code3] }
+    { 5053323;;Repl Reserve Code4  ;Code20        ;CaptionML=[DEU=Repl Reserve Code4;
+                                                              ENU=Repl Reserve Code4;
+                                                              ESP=Repl Reserve Code4;
+                                                              FRA=Repl Reserve Code4;
+                                                              ITA=Repl Reserve Code4;
+                                                              DES=Repl Reserve Code4;
+                                                              DEA=Repl Reserve Code4] }
+    { 5053324;;Repl Reserve Code5  ;Code20        ;CaptionML=[DEU="Repl Reserve Code5 ";
+                                                              ENU=Repl Reserve Code5;
+                                                              ESP=Repl Código reserva 5;
+                                                              FRA=Repl Reserve Code5;
+                                                              ITA=Repl Reserve Code5;
+                                                              DES="Repl Reserve Code5 ";
+                                                              DEA="Repl Reserve Code5 "] }
+    { 5053325;;Repl Reserve Decimal1;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal1;
+                                                              ENU=Repl Reserve Decimal1;
+                                                              ESP=Repl Reserve Decimal1;
+                                                              FRA=Repl Reserve Decimal1;
+                                                              ITA=Repl Reserve Decimal1;
+                                                              DES=Repl Reserve Decimal1;
+                                                              DEA=Repl Reserve Decimal1] }
+    { 5053326;;Repl Reserve Decimal2;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal2;
+                                                              ENU=Repl Reserve Decimal2;
+                                                              ESP=Repl Reserve Decimal2;
+                                                              FRA=Repl Reserve Decimal2;
+                                                              ITA=Repl Reserve Decimal2;
+                                                              DES=Repl Reserve Decimal2;
+                                                              DEA=Repl Reserve Decimal2] }
+    { 5053327;;Repl Reserve Decimal3;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal3;
+                                                              ENU=Repl Reserve Decimal3;
+                                                              ESP=Repl Reserve Decimal3;
+                                                              FRA=Repl Reserve Decimal3;
+                                                              ITA=Repl Reserve Decimal3;
+                                                              DES=Repl Reserve Decimal3;
+                                                              DEA=Repl Reserve Decimal3] }
+    { 5053328;;Repl Reserve Decimal4;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal4;
+                                                              ENU=Repl Reserve Decimal4;
+                                                              ESP=Repl Reserve Decimal4;
+                                                              FRA=Repl Reserve Decimal4;
+                                                              ITA=Repl Reserve Decimal4;
+                                                              DES=Repl Reserve Decimal4;
+                                                              DEA=Repl Reserve Decimal4] }
+    { 5053329;;Repl Reserve Decimal5;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal5;
+                                                              ENU=Repl Reserve Decimal5;
+                                                              ESP=Repl Reserve Decimal5;
+                                                              FRA=Repl Reserve Decimal5;
+                                                              ITA=Repl Reserve Decimal5;
+                                                              DES=Repl Reserve Decimal5;
+                                                              DEA=Repl Reserve Decimal5] }
+    { 5053330;;Repl Reserve Time1  ;Time          ;CaptionML=[DEU=Repl Reserve Time1;
+                                                              ENU=Repl Reserve Time1;
+                                                              ESP=Repl Reserve Time1;
+                                                              FRA=Repl Reserve Time1;
+                                                              ITA=Repl Reserve Time1;
+                                                              DES=Repl Reserve Time1;
+                                                              DEA=Repl Reserve Time1] }
+    { 5053331;;Repl Reserve Time2  ;Time          ;CaptionML=[DEU=Repl Reserve Time2;
+                                                              ENU=Repl Reserve Time2;
+                                                              ESP=Repl Reserve Time2;
+                                                              FRA=Repl Reserve Time2;
+                                                              ITA=Repl Reserve Time2;
+                                                              DES=Repl Reserve Time2;
+                                                              DEA=Repl Reserve Time2] }
+    { 5053332;;Repl Reserve Date1  ;Date          ;CaptionML=[DEU=Repl Reserve Date1;
+                                                              ENU=Repl Reserve Date1;
+                                                              ESP=Repl Reserve Date1;
+                                                              FRA=Repl Reserve Date1;
+                                                              ITA=Repl Reserve Date1;
+                                                              DES=Repl Reserve Date1;
+                                                              DEA=Repl Reserve Date1] }
+    { 5053333;;Repl Reserve Date2  ;Date          ;CaptionML=[DEU=Repl Reserve Date2;
+                                                              ENU=Repl Reserve Date2;
+                                                              ESP=Repl Reserve Date2;
+                                                              FRA=Repl Reserve Date2;
+                                                              ITA=Repl Reserve Date2;
+                                                              DES=Repl Reserve Date2;
+                                                              DEA=Repl Reserve Date2] }
+    { 5053334;;Repl Reserve DateTime1;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime1;
+                                                              ENU=Repl Reserve DateTime1] }
+    { 5053335;;Repl Reserve DateTime2;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime2;
+                                                              ENU=Repl Reserve DateTime2] }
+    { 5053336;;Repl Reserve Blob1  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob1;
+                                                              ENU=Repl Reserve Blob1] }
+    { 5053337;;Repl Reserve Blob2  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob2;
+                                                              ENU=Repl Reserve Blob2] }
+  }
+  KEYS
+  {
+    {    ;Serial No.                              ;Clustered=Yes }
+    {    ;Receipt No.,Receipt Line No.,Branch,POS No.,POS Process No. }
+    {    ;POS Document No.,Line Type               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1000000000 : TextConst 'DEU=Der Bon Nr. %1 der Filiale %2, Kasse %3 wurde bereits eingelesen!;ENU=Slip Nr. %1 of Store %2, cash desk %3 has been imported already with cash voucher-no. %4!;ESP=Nº comprobante %1 de tienda %2, mostrador efectivo %3 se ha importado con vale efectivo nº %4;FRA=Bordereau nº %1 de succursale %2, caisse %3 a déjà été importé avec bon caisse nº %4 !;ITA=Num. modulo %1 del negozio %2, cassa %3 è già stato importato con voucher di cassa num. %4!;DES=Der Bon Nr. %1 der Filiale %2, Kasse %3 wurde bereits eingelesen!;DEA=Der Bon Nr. %1 der Filiale %2, Kasse %3 wurde bereits eingelesen!';
+
+    PROCEDURE CheckImport@1119402000(DataTransferFromPOSArchive_PT@1119402000 : Record 5053276) : Boolean;
+    VAR
+      DataTransferFromPOSArchive_LT@1119402001 : Record 5053276;
+    BEGIN
+      //Prüfe auf doppelte Einlesung
+      IF DataTransferFromPOSArchive_PT."Line Type" <> 'DE' THEN BEGIN
+        DataTransferFromPOSArchive_LT.RESET;
+        DataTransferFromPOSArchive_LT.SETCURRENTKEY("Receipt No.","Receipt Line No.",Branch,"POS No.","POS Process No.");
+        DataTransferFromPOSArchive_LT.SETRANGE("Receipt No.",DataTransferFromPOSArchive_PT."Receipt No.");
+        DataTransferFromPOSArchive_LT.SETRANGE("Receipt Line No.",DataTransferFromPOSArchive_PT."Receipt Line No.");
+        DataTransferFromPOSArchive_LT.SETRANGE(Branch,DataTransferFromPOSArchive_PT.Branch);
+        DataTransferFromPOSArchive_LT.SETRANGE("POS No.",DataTransferFromPOSArchive_PT."POS No.");
+        DataTransferFromPOSArchive_LT.SETRANGE("POS Process No.",DataTransferFromPOSArchive_PT."POS Process No.");
+        DataTransferFromPOSArchive_LT.SETRANGE("Line Type",DataTransferFromPOSArchive_PT."Line Type");
+        IF DataTransferFromPOSArchive_PT."Line Type" = '21' THEN
+          DataTransferFromPOSArchive_LT.SETRANGE(Process,DataTransferFromPOSArchive_PT.Process);
+        IF DataTransferFromPOSArchive_LT.ISEMPTY THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+
+      TC100211
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,50 @@
+﻿OBJECT Page 5053631 POS Lookup Return Reason
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.10.17;
+    Time=14:23:06;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reklamationsgrundauswahl;
+               ENU=Reclamation Reason Selection;
+               DES=Reklamationsgrundauswahl;
+               DEA=Reklamationsgrundauswahl];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table6635;
+    PageType=List;
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100059
+      TC100082
+    }
+    END.
+  }
+}
+

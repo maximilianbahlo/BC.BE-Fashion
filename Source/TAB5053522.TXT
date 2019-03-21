@@ -1,0 +1,544 @@
+﻿OBJECT Table 5053522 POS Quick Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.18;
+    Time=08:56:47;
+    Version List=BE.POS 10.00 SIL,REPL;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               QuickSelection_LT@1117300000 : Record 5053522;
+               Pos_L@1117300001 : Integer;
+               Qty_L@1117300002 : Integer;
+             BEGIN
+               CASE Type OF
+                 Type::Tender : Qty_L := 2;
+                 Type::Customer : Qty_L := 12;
+                 Type::Discount : Qty_L := 2;
+                 Type::Item : Qty_L := 12;
+               ELSE
+                 ERROR(Text000_G,Type);
+               END;
+
+               FOR Pos_L := 1 TO Qty_L DO BEGIN
+                 QuickSelection_LT.SETRANGE(Type,Type);
+                 QuickSelection_LT.SETRANGE(Location,Location);
+                 QuickSelection_LT.SETRANGE(POS,POS);
+                 QuickSelection_LT.SETRANGE(Position,Pos_L);
+                 IF NOT QuickSelection_LT.FINDFIRST THEN BEGIN
+                   Position := Pos_L;
+                   EXIT;
+                 END;
+               END;
+
+               ERROR(Text001_G,Qty_L,Type);
+             END;
+
+    CaptionML=[DEU=POS Schnellauswahl;
+               ENU=POS Quick Selection;
+               ESP=La selección rápida POS;
+               FRA=POS Sélection rapide;
+               ITA=La selezione breve POS;
+               DES=POS Schnellauswahl;
+               DEA=POS Schnellauswahl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation="Cash Register Setup".Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=almacén;
+                                                              FRA=entrepôt;
+                                                              ITA=magazzino;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=caja;
+                                                              FRA=caisse;
+                                                              ITA=cassa;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Code                ;Code20        ;OnValidate=VAR
+                                                                CashRegisterSetup_LT@1117300002 : Record 5053250;
+                                                                Customer_LT@1117300001 : Record 18;
+                                                                Contact_LT@1117300000 : Record 5050;
+                                                                Tender_LT@1117300003 : Record 5053256;
+                                                                Discount_LT@1117300005 : Record 5053258;
+                                                                Item_LT@1117300006 : Record 27;
+                                                                Int_L@1117300004 : Integer;
+                                                              BEGIN
+                                                                CASE Type OF
+                                                                  Type::Tender : BEGIN
+                                                                                   EVALUATE(Int_L,Code);
+                                                                                   Tender_LT.GET(Int_L,Location,POS);
+                                                                                   Description := Tender_LT.Description;
+                                                                                 END;
+                                                                  Type::Customer : BEGIN
+                                                                                     IF CashRegisterSetup_LT.GET(Location, POS) THEN BEGIN
+                                                                                       CASE CashRegisterSetup_LT."Customer Type" OF
+                                                                                         CashRegisterSetup_LT."Customer Type"::Customer:
+                                                                                         BEGIN
+                                                                                           Customer_LT.GET(Code);
+                                                                                           Description := Customer_LT.Name;
+                                                                                         END;
+                                                                                         CashRegisterSetup_LT."Customer Type"::Contact:
+                                                                                         BEGIN
+                                                                                           Contact_LT.GET(Code);
+                                                                                           Description := Contact_LT.Name;
+                                                                                         END;
+                                                                                       END;
+                                                                                     END;
+                                                                                   END;
+                                                                  Type::Discount : BEGIN
+                                                                                     Discount_LT.GET(Code);
+                                                                                     Description := Discount_LT."Button Caption";
+                                                                                   END;
+                                                                  Type::Item : BEGIN
+                                                                                 Item_LT.GET(Code);
+                                                                                 Description := Item_LT.Description;
+                                                                               END;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              CashRegisterSetup_LT@1117300000 : Record 5053250;
+                                                              Customer_LT@1117300002 : Record 18;
+                                                              Contact_LT@1117300001 : Record 5050;
+                                                              Tender_LT@1117300003 : Record 5053256;
+                                                              Discount_LT@1117300004 : Record 5053258;
+                                                              Item_LT@1117300005 : Record 27;
+                                                            BEGIN
+                                                              CASE Type OF
+                                                                Type::Tender : BEGIN
+                                                                                 Tender_LT.SETRANGE(Branch,Location);
+                                                                                 Tender_LT.SETRANGE(POS,POS);
+                                                                                 IF PAGE.RUNMODAL(5053256,Tender_LT) = ACTION::LookupOK THEN BEGIN
+                                                                                   Code := FORMAT(Tender_LT.Tender);
+                                                                                   Description := Tender_LT.Description;
+                                                                                 END;
+                                                                               END;
+                                                                Type::Customer : BEGIN
+                                                                                   IF CashRegisterSetup_LT.GET(Location, POS) THEN BEGIN
+                                                                                     CASE CashRegisterSetup_LT."Customer Type" OF
+                                                                                       CashRegisterSetup_LT."Customer Type"::Customer:
+                                                                                       BEGIN
+                                                                                         IF PAGE.RUNMODAL(22, Customer_LT) = ACTION::LookupOK THEN BEGIN
+                                                                                           Code := Customer_LT."No.";
+                                                                                           Description := Customer_LT.Name;
+                                                                                         END;
+                                                                                       END;
+                                                                                       CashRegisterSetup_LT."Customer Type"::Contact:
+                                                                                       BEGIN
+                                                                                         IF PAGE.RUNMODAL(5052, Contact_LT) = ACTION::LookupOK THEN BEGIN
+                                                                                           Code := Contact_LT."No.";
+                                                                                           Description := Contact_LT.Name;
+                                                                                         END;
+                                                                                       END;
+                                                                                     END;
+                                                                                   END;
+                                                                                 END;
+                                                                Type::Discount : BEGIN
+                                                                                   Discount_LT.RESET;
+                                                                                   IF PAGE.RUNMODAL(5053258,Discount_LT) = ACTION::LookupOK THEN BEGIN
+                                                                                     Code := Discount_LT."Discount Code";
+                                                                                     Description := Discount_LT."Button Caption";
+                                                                                   END;
+                                                                                 END;
+                                                                Type::Item : BEGIN
+                                                                               Item_LT.RESET;
+                                                                               IF PAGE.RUNMODAL(31,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                                                                 Code := Item_LT."No.";
+                                                                                 Description := Item_LT.Description;
+                                                                               END;
+                                                                             END;
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Customer no.;
+                                                              ESP=ID de cliente.;
+                                                              FRA=N ° de client.;
+                                                              ITA=ID cliente.;
+                                                              DES=Kundennr.;
+                                                              DEA=Kundennr.] }
+    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=descripción;
+                                                              FRA=description;
+                                                              ITA=descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 5   ;   ;Position            ;Integer       ;OnValidate=VAR
+                                                                POSQuickSelection_LT@1117300000 : Record 5053522;
+                                                              BEGIN
+                                                                POSQuickSelection_LT.RESET;
+                                                                POSQuickSelection_LT.SETRANGE(Type,Type);
+                                                                POSQuickSelection_LT.SETRANGE(Location,Location);
+                                                                POSQuickSelection_LT.SETRANGE(POS,POS);
+                                                                POSQuickSelection_LT.SETRANGE(Position,Position);
+                                                                IF POSQuickSelection_LT.FINDFIRST THEN
+                                                                  ERROR(Text002_G,Position);
+                                                              END;
+
+                                                   CaptionML=[DEU=Position;
+                                                              ENU=Position;
+                                                              ESP=Position;
+                                                              FRA=Position;
+                                                              ITA=Position;
+                                                              DES=Position;
+                                                              DEA=Position];
+                                                   MinValue=1;
+                                                   MaxValue=12 }
+    { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ESP=especie;
+                                                              FRA=genre;
+                                                              ITA=tipo;
+                                                              DES=Art;
+                                                              DEA=Art];
+                                                   OptionCaptionML=[DEU=Zahlungsmittel,Debitor,Rabatt,Artikel;
+                                                                    ENU=Tender,Customer,Discount,Item;
+                                                                    ESP=Medio pago,Cliente,Descuento,Artículo;
+                                                                    FRA=Moyens de paiement,Client,Réduction,Article;
+                                                                    ITA=Mezzo di pagamento,Cliente,Sconto,Articolo;
+                                                                    DES=Zahlungsmittel,Debitor,Rabatt,Artikel;
+                                                                    DEA=Zahlungsmittel,Debitor,Rabatt,Artikel];
+                                                   OptionString=Tender,Customer,Discount,Item }
+    { 21  ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date;
+                                                              ESP=la fecha de inicio;
+                                                              FRA=date de début;
+                                                              ITA=data di inizio;
+                                                              DES=Startdatum;
+                                                              DEA=Startdatum] }
+    { 23  ;   ;Ending Date         ;Date          ;CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date;
+                                                              ESP=fecha de finalización;
+                                                              FRA=Date de fin;
+                                                              ITA=data di fine;
+                                                              DES=Enddatum;
+                                                              DEA=Enddatum] }
+    { 5053300;;Repl Reserve Text1  ;Text50        ;CaptionML=[DEU=Repl Reserve Text1;
+                                                              ENU=Repl Reserve Text1;
+                                                              ESP=Repl Reserve Text1;
+                                                              FRA=Repl Reserve Text1;
+                                                              ITA=Repl Reserve Text1;
+                                                              DES=Repl Reserve Text1;
+                                                              DEA=Repl Reserve Text1] }
+    { 5053301;;Repl Reserve Text2  ;Text50        ;CaptionML=[DEU=Repl Reserve Text2;
+                                                              ENU=Repl Reserve Text2;
+                                                              ESP=Repl Reserve Text2;
+                                                              FRA=Repl Reserve Text2;
+                                                              ITA=Repl Reserve Text2;
+                                                              DES=Repl Reserve Text2;
+                                                              DEA=Repl Reserve Text2] }
+    { 5053302;;Repl Reserve Text3  ;Text50        ;CaptionML=[DEU=Repl Reserve Text3;
+                                                              ENU=Repl Reserve Text3;
+                                                              ESP=Repl Reserve Text3;
+                                                              FRA=Repl Reserve Text3;
+                                                              ITA=Repl Reserve Text3;
+                                                              DES=Repl Reserve Text3;
+                                                              DEA=Repl Reserve Text3] }
+    { 5053303;;Repl Reserve Text4  ;Text50        ;CaptionML=[DEU=Repl Reserve Text4;
+                                                              ENU=Repl Reserve Text4;
+                                                              ESP=Repl Reserve Text4;
+                                                              FRA=Repl Reserve Text4;
+                                                              ITA=Repl Reserve Text4;
+                                                              DES=Repl Reserve Text4;
+                                                              DEA=Repl Reserve Text4] }
+    { 5053304;;Repl Reserve Text5  ;Text50        ;CaptionML=[DEU=Repl Reserve Text5;
+                                                              ENU=Repl Reserve Text5;
+                                                              ESP=Repl Reserve Text5;
+                                                              FRA=Repl Reserve Text5;
+                                                              ITA=Repl Reserve Text5;
+                                                              DES=Repl Reserve Text5;
+                                                              DEA=Repl Reserve Text5] }
+    { 5053305;;Repl Reserve Boolean1;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean1;
+                                                              ENU=Repl Reserve Boolean1;
+                                                              ESP=Repl Reserve Boolean1;
+                                                              FRA=Repl Reserve Boolean1;
+                                                              ITA=Repl Reserve Boolean1;
+                                                              DES=Repl Reserve Boolean1;
+                                                              DEA=Repl Reserve Boolean1] }
+    { 5053306;;Repl Reserve Boolean2;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean2;
+                                                              ENU=Repl Reserve Boolean2;
+                                                              ESP=Repl Reserve Boolean2;
+                                                              FRA=Repl Reserve Boolean2;
+                                                              ITA=Repl Reserve Boolean2;
+                                                              DES=Repl Reserve Boolean2;
+                                                              DEA=Repl Reserve Boolean2] }
+    { 5053307;;Repl Reserve Boolean3;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean3;
+                                                              ENU=Repl Reserve Boolean3;
+                                                              ESP=Repl Reserve Boolean3;
+                                                              FRA=Repl Reserve Boolean3;
+                                                              ITA=Repl Reserve Boolean3;
+                                                              DES=Repl Reserve Boolean3;
+                                                              DEA=Repl Reserve Boolean3] }
+    { 5053308;;Repl Reserve Boolean4;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean4;
+                                                              ENU=Repl Reserve Boolean4;
+                                                              ESP=Repl Reserve Boolean4;
+                                                              FRA=Repl Reserve Boolean4;
+                                                              ITA=Repl Reserve Boolean4;
+                                                              DES=Repl Reserve Boolean4;
+                                                              DEA=Repl Reserve Boolean4] }
+    { 5053309;;Repl Reserve Boolean5;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean5;
+                                                              ENU=Repl Reserve Boolean5;
+                                                              ESP=Repl Reserve Boolean5;
+                                                              FRA=Repl Reserve Boolean5;
+                                                              ITA=Repl Reserve Boolean5;
+                                                              DES=Repl Reserve Boolean5;
+                                                              DEA=Repl Reserve Boolean5] }
+    { 5053310;;Repl Reserve Option1;Option        ;CaptionML=[DEU=Repl Reserve Option1;
+                                                              ENU=Repl Reserve Option1;
+                                                              ESP=Repl Reserve Option1;
+                                                              FRA=Repl Reserve Option1;
+                                                              ITA=Repl Reserve Option1;
+                                                              DES=Repl Reserve Option1;
+                                                              DEA=Repl Reserve Option1];
+                                                   OptionString=0,1 }
+    { 5053311;;Repl Reserve Option2;Option        ;CaptionML=[DEU=Repl Reserve Option2;
+                                                              ENU=Repl Reserve Option2;
+                                                              ESP=Repl Reserve Option2;
+                                                              FRA=Repl Reserve Option2;
+                                                              ITA=Repl Reserve Option2;
+                                                              DES=Repl Reserve Option2;
+                                                              DEA=Repl Reserve Option2];
+                                                   OptionString=0,1 }
+    { 5053312;;Repl Reserve Option3;Option        ;CaptionML=[DEU=Repl Reserve Option3;
+                                                              ENU=Repl Reserve Option3;
+                                                              ESP=Repl Reserve Option3;
+                                                              FRA=Repl Reserve Option3;
+                                                              ITA=Repl Reserve Option3;
+                                                              DES=Repl Reserve Option3;
+                                                              DEA=Repl Reserve Option3];
+                                                   OptionString=0,1 }
+    { 5053313;;Repl Reserve Option4;Option        ;CaptionML=[DEU=Repl Reserve Option4;
+                                                              ENU=Repl Reserve Option4;
+                                                              ESP=Repl Reserve Option4;
+                                                              FRA=Repl Reserve Option4;
+                                                              ITA=Repl Reserve Option4;
+                                                              DES=Repl Reserve Option4;
+                                                              DEA=Repl Reserve Option4];
+                                                   OptionString=0,1 }
+    { 5053314;;Repl Reserve Option5;Option        ;CaptionML=[DEU=Repl Reserve Option5;
+                                                              ENU=Repl Reserve Option5;
+                                                              ESP=Repl Reserve Option5;
+                                                              FRA=Repl Reserve Option5;
+                                                              ITA=Repl Reserve Option5;
+                                                              DES=Repl Reserve Option5;
+                                                              DEA=Repl Reserve Option5];
+                                                   OptionString=0,1 }
+    { 5053315;;Repl Reserve Integer1;Integer      ;CaptionML=[DEU=Repl Reserve Integer1;
+                                                              ENU=Repl Reserve Integer1;
+                                                              ESP=Repl Reserve Integer1;
+                                                              FRA=Repl Reserve Integer1;
+                                                              ITA=Repl Reserve Integer1;
+                                                              DES=Repl Reserve Integer1;
+                                                              DEA=Repl Reserve Integer1] }
+    { 5053316;;Repl Reserve Integer2;Integer      ;CaptionML=[DEU=Repl Reserve Integer2;
+                                                              ENU=Repl Reserve Integer2;
+                                                              ESP=Repl Reserve Integer2;
+                                                              FRA=Repl Reserve Integer2;
+                                                              ITA=Repl Reserve Integer2;
+                                                              DES=Repl Reserve Integer2;
+                                                              DEA=Repl Reserve Integer2] }
+    { 5053317;;Repl Reserve Integer3;Integer      ;CaptionML=[DEU=Repl Reserve Integer3;
+                                                              ENU=Repl Reserve Integer3;
+                                                              ESP=Repl Reserve Integer3;
+                                                              FRA=Repl Reserve Integer3;
+                                                              ITA=Repl Reserve Integer3;
+                                                              DES=Repl Reserve Integer3;
+                                                              DEA=Repl Reserve Integer3] }
+    { 5053318;;Repl Reserve Integer4;Integer      ;CaptionML=[DEU=Repl Reserve Integer4;
+                                                              ENU=Repl Reserve Integer4;
+                                                              ESP=Repl Reserve Integer4;
+                                                              FRA=Repl Reserve Integer4;
+                                                              ITA=Repl Reserve Integer4;
+                                                              DES=Repl Reserve Integer4;
+                                                              DEA=Repl Reserve Integer4] }
+    { 5053319;;Repl Reserve Integer5;Integer      ;CaptionML=[DEU=Repl Reserve Integer5;
+                                                              ENU=Repl Reserve Integer5;
+                                                              ESP=Repl Reserve Integer5;
+                                                              FRA=Repl Reserve Integer5;
+                                                              ITA=Repl Reserve Integer5;
+                                                              DES=Repl Reserve Integer5;
+                                                              DEA=Repl Reserve Integer5] }
+    { 5053320;;Repl Reserve Code1  ;Code20        ;CaptionML=[DEU=Repl Reserve Code1;
+                                                              ENU=Repl Reserve Code1;
+                                                              ESP=Repl Reserve Code1;
+                                                              FRA=Repl Reserve Code1;
+                                                              ITA=Repl Reserve Code1;
+                                                              DES=Repl Reserve Code1;
+                                                              DEA=Repl Reserve Code1] }
+    { 5053321;;Repl Reserve Code2  ;Code20        ;CaptionML=[DEU=Repl Reserve Code2;
+                                                              ENU=Repl Reserve Code2;
+                                                              ESP=Repl Reserve Code2;
+                                                              FRA=Repl Reserve Code2;
+                                                              ITA=Repl Reserve Code2;
+                                                              DES=Repl Reserve Code2;
+                                                              DEA=Repl Reserve Code2] }
+    { 5053322;;Repl Reserve Code3  ;Code20        ;CaptionML=[DEU=Repl Reserve Code3;
+                                                              ENU=Repl Reserve Code3;
+                                                              ESP=Repl Reserve Code3;
+                                                              FRA=Repl Reserve Code3;
+                                                              ITA=Repl Reserve Code3;
+                                                              DES=Repl Reserve Code3;
+                                                              DEA=Repl Reserve Code3] }
+    { 5053323;;Repl Reserve Code4  ;Code20        ;CaptionML=[DEU=Repl Reserve Code4;
+                                                              ENU=Repl Reserve Code4;
+                                                              ESP=Repl Reserve Code4;
+                                                              FRA=Repl Reserve Code4;
+                                                              ITA=Repl Reserve Code4;
+                                                              DES=Repl Reserve Code4;
+                                                              DEA=Repl Reserve Code4] }
+    { 5053324;;Repl Reserve Code5  ;Code20        ;CaptionML=[DEU="Repl Reserve Code5 ";
+                                                              ENU=Repl Reserve Code5;
+                                                              ESP=Repl Código reserva 5;
+                                                              FRA=Repl Reserve Code5;
+                                                              ITA=Repl Reserve Code5;
+                                                              DES="Repl Reserve Code5 ";
+                                                              DEA="Repl Reserve Code5 "] }
+    { 5053325;;Repl Reserve Decimal1;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal1;
+                                                              ENU=Repl Reserve Decimal1;
+                                                              ESP=Repl Reserve Decimal1;
+                                                              FRA=Repl Reserve Decimal1;
+                                                              ITA=Repl Reserve Decimal1;
+                                                              DES=Repl Reserve Decimal1;
+                                                              DEA=Repl Reserve Decimal1] }
+    { 5053326;;Repl Reserve Decimal2;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal2;
+                                                              ENU=Repl Reserve Decimal2;
+                                                              ESP=Repl Reserve Decimal2;
+                                                              FRA=Repl Reserve Decimal2;
+                                                              ITA=Repl Reserve Decimal2;
+                                                              DES=Repl Reserve Decimal2;
+                                                              DEA=Repl Reserve Decimal2] }
+    { 5053327;;Repl Reserve Decimal3;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal3;
+                                                              ENU=Repl Reserve Decimal3;
+                                                              ESP=Repl Reserve Decimal3;
+                                                              FRA=Repl Reserve Decimal3;
+                                                              ITA=Repl Reserve Decimal3;
+                                                              DES=Repl Reserve Decimal3;
+                                                              DEA=Repl Reserve Decimal3] }
+    { 5053328;;Repl Reserve Decimal4;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal4;
+                                                              ENU=Repl Reserve Decimal4;
+                                                              ESP=Repl Reserve Decimal4;
+                                                              FRA=Repl Reserve Decimal4;
+                                                              ITA=Repl Reserve Decimal4;
+                                                              DES=Repl Reserve Decimal4;
+                                                              DEA=Repl Reserve Decimal4] }
+    { 5053329;;Repl Reserve Decimal5;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal5;
+                                                              ENU=Repl Reserve Decimal5;
+                                                              ESP=Repl Reserve Decimal5;
+                                                              FRA=Repl Reserve Decimal5;
+                                                              ITA=Repl Reserve Decimal5;
+                                                              DES=Repl Reserve Decimal5;
+                                                              DEA=Repl Reserve Decimal5] }
+    { 5053330;;Repl Reserve Time1  ;Time          ;CaptionML=[DEU=Repl Reserve Time1;
+                                                              ENU=Repl Reserve Time1;
+                                                              ESP=Repl Reserve Time1;
+                                                              FRA=Repl Reserve Time1;
+                                                              ITA=Repl Reserve Time1;
+                                                              DES=Repl Reserve Time1;
+                                                              DEA=Repl Reserve Time1] }
+    { 5053331;;Repl Reserve Time2  ;Time          ;CaptionML=[DEU=Repl Reserve Time2;
+                                                              ENU=Repl Reserve Time2;
+                                                              ESP=Repl Reserve Time2;
+                                                              FRA=Repl Reserve Time2;
+                                                              ITA=Repl Reserve Time2;
+                                                              DES=Repl Reserve Time2;
+                                                              DEA=Repl Reserve Time2] }
+    { 5053332;;Repl Reserve Date1  ;Date          ;CaptionML=[DEU=Repl Reserve Date1;
+                                                              ENU=Repl Reserve Date1;
+                                                              ESP=Repl Reserve Date1;
+                                                              FRA=Repl Reserve Date1;
+                                                              ITA=Repl Reserve Date1;
+                                                              DES=Repl Reserve Date1;
+                                                              DEA=Repl Reserve Date1] }
+    { 5053333;;Repl Reserve Date2  ;Date          ;CaptionML=[DEU=Repl Reserve Date2;
+                                                              ENU=Repl Reserve Date2;
+                                                              ESP=Repl Reserve Date2;
+                                                              FRA=Repl Reserve Date2;
+                                                              ITA=Repl Reserve Date2;
+                                                              DES=Repl Reserve Date2;
+                                                              DEA=Repl Reserve Date2] }
+    { 5053334;;Repl Reserve DateTime1;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime1;
+                                                              ENU=Repl Reserve DateTime1] }
+    { 5053335;;Repl Reserve DateTime2;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime2;
+                                                              ENU=Repl Reserve DateTime2] }
+    { 5053336;;Repl Reserve Blob1  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob1;
+                                                              ENU=Repl Reserve Blob1] }
+    { 5053337;;Repl Reserve Blob2  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob2;
+                                                              ENU=Repl Reserve Blob2] }
+  }
+  KEYS
+  {
+    {    ;Type,Location,POS,Code                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000_G@1117300001 : TextConst 'DEU=Maximale Anzahl Schnelltasten für %1 wurde noch nicht definiert!;ENU=Maximum number of quick buttons for %1 has not yet been defined!;ESP=Número máximo de teclas de acceso rápido para %1 aún no ha sido definido!;FRA=Nombre maximum de touches de raccourci pour %1 n''a pas encore été défini!;ITA=Non è stato ancora definito il numero massimo di tasti di scelta rapida per %1!;DES=Maximale Anzahl Schnelltasten für %1 wurde noch nicht definiert!;DEA=Maximale Anzahl Schnelltasten für %1 wurde noch nicht definiert!';
+      Text001_G@1117300000 : TextConst 'DEU=Sie können nicht mehr als %1 %2 Schnelltasten pro Kasse anlegen!;ENU=You can''t create more than %1 %2 quick buttons per POS!;ESP=No se pueden crear más de %1 %2 teclas rápidas por taquilla!;FRA=Vous ne pouvez pas créer plus de %1 %2 clés rapides par POS!;ITA=Non è possibile creare più di %1 %2 tasti di accesso rapido per botteghino!;DES=Sie können nicht mehr als %1 %2 Schnelltasten pro Kasse anlegen!;DEA=Sie können nicht mehr als %1 %2 Schnelltasten pro Kasse anlegen!';
+      Text002_G@1117300002 : TextConst 'DEU=Position %1 wird bereits verwendet!;ENU=Position% 1 is already in use!;ESP=Posición %1 ya está en uso!;FRA=Position %1 est déjà utilisé!;ITA=Posizione %1 è già in uso!;DES=Position %1 wird bereits verwendet!;DEA=Position %1 wird bereits verwendet!';
+
+    PROCEDURE CopyForAllPOS@1117300000(Type_P@1117300005 : Integer;Location_P@1117300001 : Code[10];POS_P@1117300004 : Code[10]);
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      QuickSelection_LT@1117300002 : Record 5053522;
+      QuickSelection2_LT@1117300003 : Record 5053522;
+      QuickSelection3_LT@1117300006 : Record 5053522;
+      Tender_LT@1117300007 : Record 5053256;
+    BEGIN
+      QuickSelection_LT.SETRANGE(Type,Type_P);
+      QuickSelection_LT.SETRANGE(Location,Location_P);
+      QuickSelection_LT.SETRANGE(POS,POS_P);
+
+      IF CashRegisterSetup_LT.FINDSET THEN REPEAT
+        IF QuickSelection_LT.FINDSET THEN REPEAT
+          QuickSelection3_LT.RESET;
+          QuickSelection3_LT.SETRANGE(Type,QuickSelection_LT.Type);
+          QuickSelection3_LT.SETRANGE(Location,CashRegisterSetup_LT.Location);
+          QuickSelection3_LT.SETRANGE(POS,CashRegisterSetup_LT.POS);
+          QuickSelection3_LT.SETRANGE(Position,QuickSelection_LT.Position);
+          IF NOT QuickSelection3_LT.FINDFIRST THEN BEGIN
+            QuickSelection2_LT.INIT;
+            // TC100175 +++
+            QuickSelection2_LT.TRANSFERFIELDS(QuickSelection_LT);
+            //QuickSelection2_LT.Type := QuickSelection_LT.Type;
+            // TC100175 ---
+            QuickSelection2_LT.Location := CashRegisterSetup_LT.Location;
+            QuickSelection2_LT.POS := CashRegisterSetup_LT.POS;
+            // TC100175 +++
+            //QuickSelection2_LT.Code := QuickSelection_LT.Code;
+            //QuickSelection2_LT.Description := QuickSelection_LT.Description;
+            //QuickSelection2_LT.Position := QuickSelection_LT.Position;
+            //QuickSelection2_LT."Starting Date" := QuickSelection_LT."Starting Date";
+            //QuickSelection2_LT."Ending Date" := QuickSelection_LT."Ending Date";
+            // TC100175 ---
+            IF QuickSelection2_LT.Type = QuickSelection2_LT.Type::Tender THEN BEGIN
+              IF Tender_LT.GET(QuickSelection2_LT.Code,QuickSelection2_LT.Location,QuickSelection2_LT.POS) THEN
+                IF QuickSelection2_LT.INSERT THEN;
+            END ELSE
+              IF QuickSelection2_LT.INSERT THEN;
+          END;
+        UNTIL QuickSelection_LT.NEXT = 0;
+      UNTIL CashRegisterSetup_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      TC100009
+      TC100013
+      TC100175
+      TC100211
+    }
+    END.
+  }
+}
+

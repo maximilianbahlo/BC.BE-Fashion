@@ -1,0 +1,45 @@
+﻿OBJECT Table 99002 Version List Module
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.10.17;
+    Time=11:22:04;
+    Version List=FN,VL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versionsliste Modul;
+               ENU=Version List Module];
+  }
+  FIELDS
+  {
+    { 10  ;   ;Module Abbreviation ;Text50        ;CaptionML=[DEU=Modul Abkürzung;
+                                                              ENU=Module Abbreviation] }
+    { 20  ;   ;Object count CUSTOM ;Integer       ;CaptionML=DEU=Anzahl Objekte CUSTOM;
+                                                   BlankZero=Yes }
+    { 30  ;   ;Object count BASE   ;Integer       ;CaptionML=[DEU=Anzahl Objekte BASE;
+                                                              ENU=Object count BASE];
+                                                   BlankZero=Yes }
+    { 40  ;   ;Copy to RESULT Version;Boolean     ;CaptionML=[DEU=In RESULT übernehmen;
+                                                              ENU=Copy to RESULT Version] }
+    { 70  ;   ;Position            ;Integer        }
+    { 80  ;   ;Version No.         ;Code30        ;CaptionML=DEU=CUSTOM Versionsnr. }
+    { 90  ;   ;New Version No.     ;Code30        ;CaptionML=[DEU=Neue Versionsnr.;
+                                                              ENU=New Version No.] }
+  }
+  KEYS
+  {
+    {    ;Module Abbreviation                     ;Clustered=Yes }
+    {    ;Position                                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,61 @@
+﻿OBJECT Table 5407830 Providing Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Beistellung Einrichtung;
+               ENU=Providing Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 10  ;   ;Component Providing active;Boolean ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Komponentenbeistellung aktiv;
+                                                              ENU=Component Providing active] }
+    { 20  ;   ;Comp. neg.Adj. GenB.Post. Grp.;Code20;
+                                                   TableRelation="Gen. Business Posting Group";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Komponenten Abgänge Geschäftsbuchungsgruppe;
+                                                              ENU=Component neg. Adjustment Gen. Business Posting Group] }
+    { 21  ;   ;Comp. neg.Adj. Reason Code;Code20  ;TableRelation="Reason Code";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Komponenten Abgänge Ursachencode;
+                                                              ENU=Component negative Adjustment Reason Code] }
+    { 30  ;   ;Prod. Component Location Code;Code10;
+                                                   TableRelation=Location;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Produktion Komponentenlagerort Code;
+                                                              ENU=Prod. Component Location Code] }
+    { 40  ;   ;Purch. Component Order Type;Code10 ;TableRelation="Order Type".Code WHERE (Type=CONST(Purchase));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Einkauf Komponenten Auftragsart;
+                                                              ENU=Purch. Component Order Type] }
+    { 50  ;   ;Component Providing Nos.;Code20    ;TableRelation="No. Series";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Komponentenbeistellungen;
+                                                              ENU=Component Providings] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 Erstellt für Komponentenbeistellung (KBS)
+    }
+    END.
+  }
+}
+

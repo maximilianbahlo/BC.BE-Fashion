@@ -1,0 +1,98 @@
+﻿OBJECT Page 5053632 POS Lookup Location
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.10.17;
+    Time=14:23:24;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerortauswahl;
+               ENU=Location Selection;
+               DES=Lagerortauswahl;
+               DEA=Lagerortauswahl];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table14;
+    PageType=List;
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 50002;1  ;Group     ;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 50001;2  ;Field     ;
+                Name=CodeFilter;
+                CaptionML=[DEU=Code;
+                           ENU=Code;
+                           DES=Code;
+                           DEA=Code];
+                SourceExpr=Code_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 50000;2  ;Field     ;
+                Name=NameFilter;
+                CaptionML=[DEU=Name;
+                           ENU=Name;
+                           DES=Name;
+                           DEA=Name];
+                SourceExpr=Name_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Name }
+
+  }
+  CODE
+  {
+    VAR
+      Code_G@50000 : Code[10];
+      Name_G@50001 : Text;
+
+    LOCAL PROCEDURE PerformFilter@1117300002();
+    BEGIN
+
+      SETRANGE(Code);
+      SETRANGE(Name);
+
+      IF Code_G <> '' THEN
+        SETFILTER(Code, '%1', STRSUBSTNO('@*%1*', Code_G));
+
+      IF Name_G <> '' THEN
+        SETFILTER(Name, STRSUBSTNO('@*%1*', Name_G));
+
+      IF FINDSET THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+
+      TC100082
+    }
+    END.
+  }
+}
+
